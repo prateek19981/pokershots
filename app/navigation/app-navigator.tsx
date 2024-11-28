@@ -1,11 +1,11 @@
 import React from 'react'
-import { StyleSheet } from 'react-native'
 import { NavigationContainer } from '@react-navigation/native'
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs'
 import { createNativeStackNavigator } from '@react-navigation/native-stack'
 import Ionicons from 'react-native-vector-icons/Ionicons'
 import { WebRoutesConfig } from './web-routes.constants'
 import { ContactScreen, HomeScreen } from '@baazi-games/poker-shots/screens'
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 
 // Bottom Tab Navigator
 const Tab = createBottomTabNavigator()
@@ -37,11 +37,14 @@ const TabNavigator = () => (
 
 // Root Stack Navigator (for potential future extensions)
 const Stack = createNativeStackNavigator()
+const queryClient = new QueryClient()
 
 export const AppNavigator = () => (
-  <Stack.Navigator screenOptions={{ headerShown: false }}>
-    <Stack.Screen name="Main" component={TabNavigator} />
-  </Stack.Navigator>
+  <QueryClientProvider client={queryClient}>
+    <Stack.Navigator screenOptions={{ headerShown: false }}>
+      <Stack.Screen name="Main" component={TabNavigator} />
+    </Stack.Navigator>
+  </QueryClientProvider>
 )
 
 // App Entry Point

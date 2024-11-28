@@ -1,14 +1,76 @@
 import React from 'react'
-import { View, Text, Platform, StyleSheet } from 'react-native'
+import { View, Text, Platform, StyleSheet, Button, ActivityIndicator } from 'react-native'
 import { BarChart, Grid } from 'react-native-svg-charts'
+import { useQuery } from '@tanstack/react-query'
+import { create } from 'zustand'
+import { immer } from 'zustand/middleware/immer'
+import { fetchUsers } from '../services'
+
+interface CounterStateType {
+  counter: number;
+  increment: () => void;
+  decrement: () => void;
+}
+
+const useCounterStore = create<CounterStateType>()(immer(
+  (set) => ({
+    counter: 0,
+    increment: (() => {
+      set(state => {
+        state.counter++
+      })
+    }),
+    decrement: (() => {
+      set(state => {
+        state.counter--
+      })
+    })
+  })
+))
+
+
+// Define the user type
+interface User {
+  id: number;
+  name: string;
+  email: string;
+}
 
 // Screens
 export const HomeScreen = () => {
+  const { counter, increment, decrement } = useCounterStore()
+  const { data: users, isLoading, isError, error } = useQuery<User[], Error>({
+    queryKey: ['users'], 
+    queryFn: fetchUsers
+  })
   // Sample data for the chart
   const data = [50, 10, 40, 95, 85, 20, 35, 53, 24, 50]
 
+
+  if (isLoading) {
+    return (
+      <View style={styles.center}>
+        <ActivityIndicator size="large" />
+        <Text>Loading users...</Text>
+      </View>
+    );
+  }
+
+  if (isError) {
+    return (
+      <View style={styles.center}>
+        <Text>Error: {error.message}</Text>
+      </View>
+    );
+  }
+
   return (
     <View style={styles.container}>
+      <View style={styles.center}>
+        <Text>{counter}</Text>
+        <Button title='Decrement' onPress={decrement}/>
+        <Button title='Increment' onPress={increment}/>
+      </View>
       <BarChart
         style={styles.chart}
         data={data}
@@ -32,5 +94,10 @@ const styles = StyleSheet.create({
   },
   chart: {
     height: 200
-  }
+  },
+  center: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
 })
