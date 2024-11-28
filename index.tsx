@@ -1,4 +1,3 @@
-import { registerRootComponent } from 'expo'
-import App from './App'
+import { AppNavigator as PokerShotsNavigator } from "./app/navigation/app-navigator"
 
-registerRootComponent(App)
+export { PokerShotsNavigator }

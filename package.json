@@ -2,7 +2,7 @@
   "name": "poker-shots-app",
   "version": "1.0.0",
   "description": "Poker shots app",
-  "main": "index.tsx",
+  "main": "App.tsx",
   "scripts": {
     "start": "expo start",
     "test": "echo \"Error: no test specified\" && exit 1",

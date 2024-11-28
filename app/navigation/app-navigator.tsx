@@ -5,7 +5,7 @@ import { createBottomTabNavigator } from '@react-navigation/bottom-tabs'
 import { createNativeStackNavigator } from '@react-navigation/native-stack'
 import Ionicons from 'react-native-vector-icons/Ionicons'
 import { WebRoutesConfig } from './web-routes.constants'
-import { ContactScreen, HomeScreen } from '@screens'
+import { ContactScreen, HomeScreen } from '@baazi-games/poker-shots/screens'
 
 // Bottom Tab Navigator
 const Tab = createBottomTabNavigator()
@@ -57,17 +57,3 @@ export function RootRoutes() {
     </NavigationContainer>
   )
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    justifyContent: 'center',
-    padding: 16,
-    backgroundColor: '#f9f9f9'
-  },
-  chart: {
-    height: 200
-  },
-  screen: { flex: 1, justifyContent: 'center', alignItems: 'center' },
-  text: { fontSize: 18, fontWeight: 'bold', color: 'black' }
-})

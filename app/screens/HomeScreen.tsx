@@ -15,6 +15,7 @@ export const HomeScreen = () => {
         svg={{ fill: 'rgba(134, 65, 244, 0.8)' }}
         contentInset={{ top: 30, bottom: 30 }}
         spacingInner={0.2} // Adjust space between bars
+        animate={true}
       >
         <Grid />
       </BarChart>

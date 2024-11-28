@@ -1,8 +1,11 @@
 import React from "react";
-import { RootRoutes } from "./app/navigation/navigation";
+import { registerRootComponent } from 'expo'
+import { RootRoutes } from "./app/navigation/app-navigator";
 
 export default function App() {
   return (
     <RootRoutes />
   );
 }
+
+registerRootComponent(App)
