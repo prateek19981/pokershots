@@ -1,0 +1,3 @@
+declare module 'pokershots-app' {
+  
+}
