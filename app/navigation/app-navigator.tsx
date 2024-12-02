@@ -4,7 +4,7 @@ import { createBottomTabNavigator } from '@react-navigation/bottom-tabs'
 import { createNativeStackNavigator } from '@react-navigation/native-stack'
 import Ionicons from 'react-native-vector-icons/Ionicons'
 import { WebRoutesConfig } from './web-routes.constants'
-import { ContactScreen, HomeScreen } from '@baazi-games/poker-shots/screens'
+import { ContactScreen, HomeScreen, ChartsScreen } from '@baazi-games/poker-shots/screens'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 
 // Bottom Tab Navigator
@@ -43,6 +43,7 @@ export const AppNavigator = () => (
   <QueryClientProvider client={queryClient}>
     <Stack.Navigator screenOptions={{ headerShown: false }}>
       <Stack.Screen name="Main" component={TabNavigator} />
+      <Stack.Screen name="Charts" component={ChartsScreen} />
     </Stack.Navigator>
   </QueryClientProvider>
 )

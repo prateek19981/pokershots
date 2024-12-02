@@ -1,11 +1,12 @@
 import React from 'react'
-import { View, Text, Platform, StyleSheet, Button, ActivityIndicator } from 'react-native'
+import { View, Text, Platform, StyleSheet, Button, ActivityIndicator, Dimensions } from 'react-native'
 import { BarChart, Grid } from 'react-native-svg-charts'
 import { useQuery } from '@tanstack/react-query'
 import { create } from 'zustand'
 import { immer } from 'zustand/middleware/immer'
 import { Api, fetchUsers } from '@baazi-games/poker-shots/services'
 import { IconCard } from '@baazi-games/poker-shots/components'
+import { useNavigation } from '@react-navigation/native'
 
 interface CounterStateType {
   counter: number;
@@ -40,13 +41,13 @@ interface User {
 // Screens
 export const HomeScreen = () => {
   const { counter, increment, decrement } = useCounterStore()
+  const navigation = useNavigation()
   const { data: users, isLoading, isError, error } = useQuery<GetUserResult>({
     queryKey: ['users'], 
     queryFn: fetchUsers
   })
   // Sample data for the chart
   const data = [50, 10, 40, 95, 85, 20, 35, 53, 24, 50]
-
 
   if (isLoading) {
     return (
@@ -74,7 +75,8 @@ export const HomeScreen = () => {
         <Button title='Decrement' onPress={decrement}/>
         <Button title='Increment' onPress={increment}/>
       </View>
-      <BarChart
+      <Button title='Charts' onPress={() => navigation.navigate("Charts")}/>
+      {/* <BarChart
         style={styles.chart}
         data={data}
         svg={{ fill: 'rgba(134, 65, 244, 0.8)' }}
@@ -83,7 +85,8 @@ export const HomeScreen = () => {
         animate={true}
       >
         <Grid />
-      </BarChart>
+      </BarChart> */}
+      {/* <CustomLineChart /> */}
     </View>
   )
 }
