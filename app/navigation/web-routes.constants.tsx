@@ -3,7 +3,7 @@ export const WebRoutesConfig = {
     Main: {
       screens: {
         Home: 'home',
-        Contact: 'contact'
+        Contact: 'contact',
       }
     }
   }
