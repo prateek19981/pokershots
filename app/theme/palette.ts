@@ -564,6 +564,7 @@ export const palette = {
   greyE6E: "#E6E6E8",
   grey9D66: "#9D9D9D66",
   grey9D33: "#9D9D9D33",
+  grey021: 'rgba(77, 80, 82, 1)',
 
   orangeE3: "#FFF4E3",
   orange00: "#FF6E00",
@@ -1456,6 +1457,7 @@ export const palette = {
   greyb3: "#B3B4B9",
   grey3F: "#3F424E",
 
-  // Pokershots
-  grey1A: "#0000001a",
-};
+  // Pokershots 
+  grey1A: '#0000001a',
+  grey9901: 'rgba(189, 189, 190, 1)'
+}

@@ -1,7 +1,8 @@
 import React from 'react'
-import { View, StyleSheet, ScrollView } from 'react-native'
-import { CustomLineChart } from 'app/components/CustomLineChart'
-import { CustomBarChart } from 'app/components/CustomBarChart';
+import { ScrollView } from 'react-native'
+import { CustomLineChart } from '../../components/custom-line-chart'
+import { CustomBarChart } from '../../components/custom-bar-chart';
+import { styles } from './charts-screen.styles';
 
 const dataset1 = [
     {
@@ -48,11 +49,3 @@ export const ChartsScreen = () => {
     </ScrollView>
   )
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    padding: 16,
-    backgroundColor: '#f9f9f9'
-  },
-})

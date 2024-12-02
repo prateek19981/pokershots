@@ -1,0 +1,68 @@
+import { colors } from 'app/theme/colors';
+import { Dimensions, StyleSheet, TextStyle, ViewStyle } from 'react-native'
+
+const screenWidth = Dimensions.get("window").width;
+
+export const styles = StyleSheet.create({
+  Container: {
+    flex: 1,
+  },
+  FAQContainer: {
+    borderColor: colors.palette.blueD0,
+    backgroundColor: colors.palette.white,
+    marginHorizontal: 16,
+    marginTop: 16,
+  } as ViewStyle,
+
+  SectionContainerStyle: {
+    justifyContent: 'center',
+  } as ViewStyle,
+
+  ContentContainer: {
+    marginTop: 2,
+    borderBottomWidth: 1,
+    paddingBottom: 5,
+    borderColor: colors.palette.greyE2,
+  },
+
+  QuestionContainer: {
+    borderBottomWidth: 1,
+    borderColor: colors.palette.greyE2,
+    paddingVertical: 16,
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+  } as ViewStyle,
+
+  QuestionText: {
+    marginLeft: 10,
+    color: colors.palette.black1,
+    fontSize: 14,
+    fontWeight: '600',
+    width: (screenWidth - 32) - 62,
+  } as TextStyle,
+
+  ExpandIcon: {
+    marginRight: 16,
+  },
+
+  AnswerContainer: {
+    paddingBottom: 10,
+    borderBottomWidth: 0,
+    borderColor: colors.palette.greyE2,
+  } as ViewStyle,
+
+  AnswerText: {
+    marginLeft: 10,
+    color: colors.palette.grey021,
+    fontSize: 13,
+    lineHeight: 18
+  } as TextStyle,
+
+  LoaderContainer: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+  }
+
+})

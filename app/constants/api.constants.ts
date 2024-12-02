@@ -8,7 +8,7 @@ export const API_RESPONSE_TYPE = 'json'
 // API name constant
 export const API_PATH = {
   GET_USER_PATH: '/user-details.json',
-  
+  GET_FAQ_GLOSSARY_PATH: '/v1/faqglossary'
 }
 
 // Axios config

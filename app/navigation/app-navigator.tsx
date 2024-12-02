@@ -101,7 +101,7 @@ export const AppNavigator = () => (
       <Stack.Screen name={ScreensMap.ChartsScreen.name} component={ScreensMap.ChartsScreen.component} />
       <Stack.Screen name={ScreensMap.GameSessions.name} component={ScreensMap.GameSessions.component} />
       <Stack.Screen name={ScreensMap.HandListingScreen.name} component={ScreensMap.HandListingScreen.component} />
-
+      <Stack.Screen name={ScreensMap.FAQScreen.name} component={ScreensMap.FAQScreen.component} />
     </Stack.Navigator>
   </QueryClientProvider>
 )

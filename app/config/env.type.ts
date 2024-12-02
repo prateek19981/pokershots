@@ -18,6 +18,7 @@ interface AppConfigType {
   AUTH_ENV: 'prod' | 'qa';
   GAME_API_BASE_URL: string;
   API_BASE_URL: string;
+  FAQ_BASE_URL: string;
   REMOTE_ASSETS_URL: string;
   REMOTE_ASSETS_URL_STAGING: string;
   POKER_SHOTS_URL: string;
