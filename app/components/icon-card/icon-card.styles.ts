@@ -1,6 +1,6 @@
 import { StyleSheet, ViewStyle } from 'react-native'
 import { colors } from '@baazi-games/poker-shots/theme'
-import { Device } from '@baazi-games/rn-utils-device'
+import { Device } from '@baazi-games/poker-shots/utils'
 
 const cardAspectRatio = 58 / 86
 
