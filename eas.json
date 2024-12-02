@@ -1,0 +1,30 @@
+{
+  "build": {
+    "staging": {
+      "developmentClient": true,
+      "env": {
+        "APP_VARIANT": "qa"
+      },
+      "android": {
+        "buildType": "apk"
+      },
+      "ios": {
+        "simulator": true
+      },
+      "web": {}
+    },
+    "release": {
+      "developmentClient": false,
+      "env": {
+        "APP_VARIANT": "prod"
+      },
+      "android": {
+        "buildType": "aab"
+      },
+      "ios": {
+        "enterpriseProvisioning": "auto"
+      },
+      "web": {}
+    }
+  }
+}

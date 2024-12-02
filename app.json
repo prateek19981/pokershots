@@ -1,0 +1,38 @@
+{
+  "platforms": ["ios", "android", "web"],
+  "expo": {
+    "name": "poker-shots-2.0",
+    "slug": "poker-shots-2.0",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./app/assets/splash/icon.png",
+    "scheme": "myapp",
+    "userInterfaceStyle": "automatic",
+    "newArchEnabled": true,
+    "splash": {
+      "image": "./app/assets/splash/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#ffffff"
+    },
+    "ios": {
+      "supportsTablet": true
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./app/assets/splash/adaptive-icon.png",
+        "backgroundColor": "#ffffff"
+      }
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "single",
+      "favicon": "./app/assets/splash/favicon.png"
+    },
+    "plugins": [
+      "expo-font"
+    ],
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}

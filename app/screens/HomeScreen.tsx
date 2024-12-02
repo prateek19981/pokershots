@@ -4,7 +4,8 @@ import { BarChart, Grid } from 'react-native-svg-charts'
 import { useQuery } from '@tanstack/react-query'
 import { create } from 'zustand'
 import { immer } from 'zustand/middleware/immer'
-import { fetchUsers } from '../services'
+import { Api, fetchUsers } from '@baazi-games/poker-shots/services'
+import { IconCard } from '@baazi-games/poker-shots/components'
 
 interface CounterStateType {
   counter: number;
@@ -39,7 +40,7 @@ interface User {
 // Screens
 export const HomeScreen = () => {
   const { counter, increment, decrement } = useCounterStore()
-  const { data: users, isLoading, isError, error } = useQuery<User[], Error>({
+  const { data: users, isLoading, isError, error } = useQuery<GetUserResult>({
     queryKey: ['users'], 
     queryFn: fetchUsers
   })
@@ -66,6 +67,8 @@ export const HomeScreen = () => {
 
   return (
     <View style={styles.container}>
+      <IconCard deckType={'classic'}
+        cardType={'10H'} />
       <View style={styles.center}>
         <Text>{counter}</Text>
         <Button title='Decrement' onPress={decrement}/>
