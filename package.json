@@ -42,7 +42,7 @@
     "react-native-web": "^0.19.0",
     "zustand": "^5.0.1"
   },
-  "devDependencies": {
+  "dependencies": {
     "@baazi-games/js-common-utils": "0.2.42",
     "@baazi-games/rn-utils-images": "^0.2.1",
     "@eslint/compat": "1.1.1",
@@ -84,9 +84,10 @@
     "metro-react-native-babel-transformer": "^0.77.0",
     "npm-run-all": "4.1.5",
     "prettier": "2.8.8",
-    "react": "~18.2.0",
-    "react-dom": "~18.2.0",
+    "react": "*",
+    "react-dom": "*",
     "react-native": "0.73.9",
+    "react-native-chart-kit": "^6.12.0",
     "react-native-safe-area-context": "^4.11.0",
     "react-native-screens": "^3.32.0",
     "react-native-svg": "15.4.0",

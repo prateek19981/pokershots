@@ -7,7 +7,7 @@
     "resolveJsonModule": true,
     "jsx": "react-native",
     "module": "es2015",
-    "moduleResolution": "bundler",
+    "moduleResolution": "node",
     "noImplicitAny": false,
     "noImplicitReturns": true,
     "noImplicitThis": true,
