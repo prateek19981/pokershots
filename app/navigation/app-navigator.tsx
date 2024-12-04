@@ -6,6 +6,7 @@ import Ionicons from 'react-native-vector-icons/Ionicons'
 import { WebRoutesConfig } from './web-routes.constants'
 import { ContactScreen, HomeScreen, ChartsScreen } from '@baazi-games/poker-shots/screens'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
+import { EvChartsScreen } from 'app/screens/EVChartsScreen'
 
 // Bottom Tab Navigator
 const Tab = createBottomTabNavigator()
@@ -44,6 +45,7 @@ export const AppNavigator = () => (
     <Stack.Navigator screenOptions={{ headerShown: false }}>
       <Stack.Screen name="Main" component={TabNavigator} />
       <Stack.Screen name="Charts" component={ChartsScreen} />
+      <Stack.Screen name='EVCharts' component={EvChartsScreen} />
     </Stack.Navigator>
   </QueryClientProvider>
 )

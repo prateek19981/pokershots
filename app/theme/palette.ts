@@ -1451,5 +1451,8 @@ export const palette = {
   lightBlue200: '#252836',
   navyblue100: '#1A1E2C',
   greyb3: '#B3B4B9',
-  grey3F: '#3F424E'
+  grey3F: '#3F424E',
+
+  // Pokershots 
+  grey1A: '#0000001a'
 }

@@ -76,6 +76,7 @@ export const HomeScreen = () => {
         <Button title='Increment' onPress={increment}/>
       </View>
       <Button title='Charts' onPress={() => navigation.navigate("Charts")}/>
+      <Button title='Session Listing' onPress={() => navigation.navigate("EVCharts")} />
       {/* <BarChart
         style={styles.chart}
         data={data}

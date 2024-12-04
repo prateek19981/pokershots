@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64"
+     viewBox="0 0 64 64">
+  <defs>
+    <style>
+      .a{fill:#ebebeb;}.b{clip-path:url(#a);}.c,.d{fill:none;stroke-width:3px;}.c{stroke:#c9c9c9;}.d{stroke:#041b67;stroke-linecap:round;stroke-dasharray:19.478
+      175.301;}
+    </style>
+    <clipPath id="a">
+      <rect class="a" width="64" height="64" rx="8" transform="translate(148.237 326)"/>
+    </clipPath>
+  </defs>
+  <g class="b" transform="translate(-148.237 -326)">
+    <g transform="translate(150.844 328.844)">
+      <circle class="c" cx="22.674" cy="22.674" r="22.674" transform="translate(6.719 6.719)"/>
+      <circle class="d" cx="22.674" cy="22.674" r="22.674" transform="translate(16.575 58.785) rotate(-111.439)"/>
+    </g>
+  </g>
+</svg>

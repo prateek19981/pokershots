@@ -15,7 +15,7 @@ export declare type ResizeMode = 'contain' | 'cover' | 'stretch' | 'center'
 
 export interface CustomImageProps extends ViewProps {
   ref?: React.Ref<any>
-  source: CustomImageSource | null
+  source: CustomImageSource | string |  null | undefined
   contentFit?: ResizeMode | 'fill'
   resizeMode?: ResizeMode
   tintColor?: number | string

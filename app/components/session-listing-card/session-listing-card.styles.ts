@@ -1,0 +1,142 @@
+import { colors } from 'app/theme/colors'
+import { Device } from 'app/utils/device'
+import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
+
+export const styles = StyleSheet.create({
+  Container: {
+    borderRadius: 16,
+    borderWidth: 1,
+    borderColor: colors.palette.greyE9E,
+    backgroundColor:colors.palette.greyF2,
+    shadowOffset: {
+      width: 1,
+      height: 1
+    },
+    shadowColor: colors.palette.grey1A,
+    shadowRadius: 4,
+    shadowOpacity: 0.2,
+    width: '100%',
+  } as ViewStyle,
+
+  GameFormatContainer: {
+    justifyContent: 'center',
+    alignItems: 'center',
+    borderRadius: 2,
+    width : Device.horizontalScale(85),
+    height: 20,
+
+  } as ViewStyle,
+
+  GameFormatText: {
+    fontSize: 10,
+    color: colors.palette.white,
+    fontWeight: '500',
+    textTransform:'uppercase'
+  } as TextStyle,
+
+  TopContainer : {
+    paddingVertical:Device.horizontalScale(10),
+    paddingHorizontal:Device.horizontalScale(15),
+  } as ViewStyle, 
+
+  BottomContainer: {
+    paddingVertical: Device.verticalScale(10),
+    backgroundColor:colors.palette.white,
+    borderColor:colors.palette.greyE9E,
+    borderWidth: 1,
+    borderRadius: 16,
+    gap: 10,
+    paddingHorizontal: Device.horizontalScale(15),
+  } as ViewStyle, 
+
+  Line : {
+    height: 1, 
+    borderWidth: 1,
+    borderStyle: 'dashed',
+    borderColor: 'gray',
+    marginVertical: 10,
+  } as ViewStyle,
+
+  GameDetailsContainer : {
+    flexDirection:'row',
+    alignItems:'center',
+    gap:26,
+  } as ViewStyle,
+
+  CardItem : {
+    flexDirection:'row',
+    alignItems:'center',
+    gap: 2,
+  } as ViewStyle,
+
+  Icon : {
+    width: 20,
+    height: 20,
+  } as ImageStyle,
+
+  Value :{
+    fontSize:12,
+    fontWeight:'500',
+  } as TextStyle,
+
+  DisplayText: {
+    fontSize: 12,
+    color: colors.palette.gre7A7,
+  } as TextStyle,
+
+  SessionDate: {
+    fontSize:12,
+    color:colors.palette.gre7A7,
+  } as TextStyle,
+
+  PnlContainer: {
+    justifyContent:'space-between',
+    alignItems:'center',
+    flexDirection:'row',
+  } as ViewStyle,
+
+  AmountBlockContainer :{
+    flexDirection: 'row',
+    alignItems:'center',
+    gap:8,
+  } as ViewStyle,
+
+  AmountSectionIcon: {
+    width: 24,
+    height: 24,
+  } as ImageStyle,
+
+  AmountDetailsSection :{
+    flexDirection:'column',
+  } as ViewStyle,
+  AmountDetailTop : {
+    flexDirection:'row',
+    alignItems:'center',
+  } as ViewStyle,
+
+  AmountText: {
+    fontSize: 14,
+    fontWeight: '600',
+    color: colors.palette.black212
+  } as TextStyle,
+
+  BbText: {
+    fontSize: 10,
+    fontWeight: '500',
+    color: colors.palette.black80
+  } as TextStyle,
+
+  GreenText: {
+    color : colors.palette.green0F
+  } as TextStyle,
+
+  RedText: {
+    color: colors.palette.redD5
+  } as TextStyle,
+
+  AmountTitleText : {
+    fontSize: 8, 
+    fontWeight: '400',
+    color: colors.palette.greyA6A
+  } as TextStyle
+})
