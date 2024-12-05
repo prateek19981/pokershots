@@ -22,6 +22,7 @@ const STATUSBAR_DYNAMIC_ISLAND_HEIGHT = 54;
 
 const isAndroid = Platform.OS === 'android'
 const isIOS = Platform.OS === 'ios'
+const isWeb = Platform.OS === 'web'
 const BuildConfig = NativeModules.BuildConfig
 
 let isTablet: boolean
@@ -263,7 +264,7 @@ function setAccessibility() {
 
 export const Device = {
     orientations,
-
+    isWeb,
     isAndroid,
     isIOS,
     isRTL: I18nManager.isRTL,

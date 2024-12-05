@@ -1,5 +1,6 @@
 import React, { forwardRef, memo } from 'react'
-import { Image, ImageStyle, StyleProp, ViewProps } from 'react-native'
+import { ImageStyle, StyleProp, ViewProps, Image } from 'react-native'
+// import { Image } from 'expo-image'
 
 export type CustomImageSource = { uri: string } | number
 
@@ -54,7 +55,7 @@ const CustomImageComponent = forwardRef((props: CustomImageProps, ref: React.Ref
   return (
     <Image
       {...rest}
-      ref={ref}
+      // ref={ref}
       source={source}
       style={style}
       resizeMode={resizeMode || getResizeMode(contentFit)}

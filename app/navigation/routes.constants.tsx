@@ -1,0 +1,49 @@
+import * as Screens from '@baazi-games/poker-shots/screens'
+
+export const ScreensMap = {
+  PokerShotHome: {
+    name: 'PokerShotHome',
+    label: 'HOME',
+    route: '/home',
+    component: Screens.PokerShotHome
+  },
+  InsightsScreen: {
+    name: 'InsightsScreen',
+    label: 'INSIGHTS',
+    route: '/insight',
+    component: Screens.InsigthScreen
+  },
+  ChartsScreen: {
+    name: 'ChartsScreen',
+    label: 'Charts Screen',
+    route: '/charts',
+    component: Screens.ChartsScreen
+  },
+  GameSessions: {
+    name: 'GameSessions',
+    label: 'Game Sessions',
+    route: '/game-sessions',
+    component: Screens.GameSessions
+  },
+  EvChartsScreen: {
+    name: 'EvChartsScreen',
+    label: 'Ev Charts',
+    route: '/ev-charts',
+    component: Screens.EvChartsScreen
+  }
+}
+
+const createWebRoutes = () => ({
+  screens: {
+    Main: {
+      screens: {
+        [ScreensMap.PokerShotHome.name]: ScreensMap.PokerShotHome.route,
+        [ScreensMap.InsightsScreen.name]: ScreensMap.InsightsScreen.route
+      }
+    },
+    [ScreensMap.GameSessions.name]: ScreensMap.GameSessions.route,
+    [ScreensMap.ChartsScreen.name]: ScreensMap.ChartsScreen.route
+  }
+})
+
+export const WebRoutesConfig = createWebRoutes()

@@ -1,5 +1,5 @@
+import { ApiService } from "@baazi-games/js-api-services"
 import { config } from "@baazi-games/poker-shots/config"
-import ApiService from "../api/api-service"
 
 const apiLogger = {
   log: (message: string): void => { 

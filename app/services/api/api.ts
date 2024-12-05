@@ -1,4 +1,5 @@
 import { GetUser } from "../api-invokes/get-user";
+export * from '@baazi-games/js-api-services'
 
 /**
  * Manages all requests to the API.

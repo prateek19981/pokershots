@@ -1,7 +1,7 @@
 import React from 'react'
 import { View, Text, Platform, StyleSheet } from 'react-native'
 
-export const ContactScreen = () => (
+export const InsigthScreen = () => (
   <View style={styles.screen}>
     <Text style={styles.text}>Contact Screen</Text>
   </View>

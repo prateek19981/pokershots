@@ -1,18 +1,20 @@
 import { getRemoteSource, getSource } from '@baazi-games/rn-utils-images'
 import { CustomImageSource } from '@baazi-games/poker-shots/components'
-import { STATIC_IMAGE_CONFIG_BASE_URL } from '@baazi-games/poker-shots/assets'
+import { config } from '@baazi-games/poker-shots/config'
 
 export const AllImages = [
   'splash_icon',
-  'games-chip',
-  'card-deck'
+  'avatar_1',
+  'profile_bg',
 ] as const
 export type ImageType = (typeof AllImages)[number]
 
-export const remoteImageMap: Record<string, { uri: string } | null> = {
+export const STATIC_IMAGE_CONFIG_BASE_URL = `${config.STATIC_IMAGE_CONFIG_BASE_URL}/assets/migration`
+
+export const remoteImageMap: Record<ImageType, { uri: string } | null> = {
   'splash_icon': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/splash-the-pot/splash-icon.webp`),
-  'games-chip': getSource(require('../images/session-listing-card/games-chip.webp')),
-  'card-deck': getSource(require('../images/session-listing-card/card-deck.webp'))
+  'avatar_1': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/components/icon-avatar/avatar-17.webp`),
+  'profile_bg': getRemoteSource('https://res.cloudinary.com/dzo32o5wa/image/upload/v1733226907/pokershots/t5mtdbjjhekp6bef7zg8.webp'),
 }
 
 export type RemoteImageType = (keyof typeof remoteImageMap)

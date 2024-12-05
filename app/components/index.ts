@@ -1,2 +1,5 @@
 export * from './icon-card'
 export * from './custom-image'
+export * from './header'
+export * from './profile-header'
+export * from './tab-menu'

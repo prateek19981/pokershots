@@ -1,38 +1,91 @@
+/* eslint-disable func-style */
 import React from 'react'
-import { NavigationContainer } from '@react-navigation/native'
+import { NavigationContainer, useNavigation } from '@react-navigation/native'
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs'
 import { createNativeStackNavigator } from '@react-navigation/native-stack'
-import Ionicons from 'react-native-vector-icons/Ionicons'
-import { WebRoutesConfig } from './web-routes.constants'
-import { ContactScreen, HomeScreen, ChartsScreen } from '@baazi-games/poker-shots/screens'
+import { ScreensMap, WebRoutesConfig } from './routes.constants'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
-import { EvChartsScreen } from 'app/screens/EVChartsScreen'
+import {  View, Text, TouchableOpacity } from 'react-native'
+import IonIcons from 'react-native-vector-icons/Ionicons'
+import {styles} from './app-navigator.styles'
+import { palette } from '../theme'
 
 // Bottom Tab Navigator
 const Tab = createBottomTabNavigator()
 
+const EmptyScreen = () => <></>
+
+const tabBarLabel = ({ children, color }) => {
+  switch (children) {
+    case ScreensMap.PokerShotHome.name:
+      return <Text style={{ color }}>{ScreensMap.PokerShotHome.label}</Text>
+    case ScreensMap.InsightsScreen.name:
+      return <Text style={{ color }}>{ScreensMap.InsightsScreen.label}</Text>
+    default:
+      if (typeof children == 'string') {
+        return <Text style={{ color }}>{children}</Text>
+      } else {
+        return <></>
+      }
+  }
+}
+
+const tabBarButton = (props) => (
+  <TouchableOpacity
+    {...props}
+    style={[
+      styles.tabBarItemStyle,
+      props.accessibilityState?.selected ? styles.activeTab : styles.inactiveTab
+    ]}
+  />
+)
+
+const FloatingHelpButton = () => {
+  const navigation = useNavigation()
+
+  return (
+    <TouchableOpacity
+      style={styles.helpButton}
+      onPress={() => navigation.navigate('ChatBotHelper')}
+    >
+      <IonIcons name="help-circle" size={30} color="white" />
+    </TouchableOpacity>
+  )
+}
+
 const TabNavigator = () => (
   <Tab.Navigator
-    screenOptions={({ route }) => ({
-      tabBarIcon: ({ focused, color, size }) => {
-        let iconName
-
-        if (route.name === 'Home') {
-          iconName = focused ? 'home' : 'home-outline'
-        } else if (route.name === 'Contact') {
-          iconName = focused ? 'call' : 'call-outline'
-        }
-
-        // Return the appropriate icon
-        return <Ionicons name={iconName} size={size} color={color} />
-      },
-      tabBarActiveTintColor: '#007AFF',
-      tabBarInactiveTintColor: 'gray',
-      tabBarStyle: { backgroundColor: '#eee' }
+    screenOptions={() => ({
+      tabBarLabel,
+      tabBarActiveTintColor: palette.blue04,
+      tabBarInactiveTintColor: palette.white,
+      tabBarLabelStyle: styles.tabBarLabelStyle,
+      tabBarStyle: styles.tabBarStyle,
+      tabBarIconStyle: styles.tabBarIcon,
+      tabBarButton,
+      headerShown: false
     })}
   >
-    <Tab.Screen name="Home" component={HomeScreen} />
-    <Tab.Screen name="Contact" component={ContactScreen} />
+    <Tab.Screen name={ScreensMap.PokerShotHome.name} component={ScreensMap.PokerShotHome.component} />
+    <Tab.Screen name={ScreensMap.InsightsScreen.name} component={ScreensMap.InsightsScreen.component} />
+    <Tab.Screen
+      name="More"
+      component={EmptyScreen}
+      options={{
+        tabBarButton: (props) => (
+          <TouchableOpacity
+            style={[
+              styles.tabBarItemStyle,
+              props.accessibilityState?.selected ? styles.activeTab : styles.inactiveTab
+            ]}
+          >
+            <View style={styles.separator} />
+            <Text style={styles.tabBarLabelStyle}>MORE</Text>
+            <IonIcons name="chevron-up-outline" size={22} color={palette.white} />
+          </TouchableOpacity>
+        )
+      }}
+    />
   </Tab.Navigator>
 )
 
@@ -44,22 +97,21 @@ export const AppNavigator = () => (
   <QueryClientProvider client={queryClient}>
     <Stack.Navigator screenOptions={{ headerShown: false }}>
       <Stack.Screen name="Main" component={TabNavigator} />
-      <Stack.Screen name="Charts" component={ChartsScreen} />
-      <Stack.Screen name='EVCharts' component={EvChartsScreen} />
+      <Stack.Screen name={ScreensMap.EvChartsScreen.name} component={ScreensMap.EvChartsScreen.component} />
+      <Stack.Screen name={ScreensMap.ChartsScreen.name} component={ScreensMap.ChartsScreen.component} />
+      <Stack.Screen name={ScreensMap.GameSessions.name} component={ScreensMap.GameSessions.component} />
     </Stack.Navigator>
   </QueryClientProvider>
 )
 
 // App Entry Point
-export function RootRoutes() {
-  return (
-    <NavigationContainer
-      linking={{
-        prefixes: ['http://localhost:8081', 'myapp://'], // Customize prefixes as per your app's URL
-        config: WebRoutesConfig
-      }}
-    >
-      <AppNavigator />
-    </NavigationContainer>
-  )
-}
+export const RootRoutes = () => (
+  <NavigationContainer
+    linking={{
+      prefixes: ['http://localhost:8081', 'myapp://'], // Customize prefixes as per your app's URL
+      config: WebRoutesConfig
+    }}
+  >
+    <AppNavigator />
+  </NavigationContainer>
+)

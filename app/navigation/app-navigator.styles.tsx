@@ -1,0 +1,68 @@
+import { StyleSheet } from 'react-native'
+import { palette } from '../theme'
+
+export const styles = StyleSheet.create({
+  tabBarStyle: {
+    justifyContent: 'center',
+    bottom: 20,
+    left: 20,
+    elevation: 10,
+    backgroundColor: palette.blue04,
+    borderRadius: 30,
+    width: '80%',
+    height: 50,
+    shadowColor: palette.shadowColor,
+    shadowOpacity: 0.2,
+    shadowRadius: 5,
+    shadowOffset: { width: 0, height: 5 },
+    overflow: 'hidden'
+  },
+  tabBarIcon: {
+    display: 'none'
+  },
+  separator: {
+    width: 1,
+    height: '70%',
+    backgroundColor: palette.whiteF29,
+    marginHorizontal: 8,
+    left: -10,
+    position: 'absolute'
+  },
+  tabBarLabelStyle: {
+    fontSize: 14,
+    color: palette.white,
+    marginRight: 5
+  },
+  tabBarItemStyle: {
+    justifyContent: 'center',
+    alignItems: 'center',
+    flexDirection: 'row',
+    borderRadius: 32,
+    height: 42,
+    paddingHorizontal: 15,
+    marginVertical: 4,
+    marginHorizontal: 8,
+  },
+  activeTab: {
+    backgroundColor: palette.white
+  },
+  inactiveTab: {
+    backgroundColor: palette.transparent
+  },
+  helpButton: {
+    position: 'absolute',
+    bottom: 80, // Position above the tab bar
+    right: 20, // Position on the right
+    width: 60,
+    height: 60,
+    backgroundColor: palette.blueAFF,
+    borderRadius: 30,
+    justifyContent: 'center',
+    alignItems: 'center',
+    elevation: 10,
+    shadowColor: palette.shadowColor,
+    shadowOpacity: 0.2,
+    shadowRadius: 5,
+    shadowOffset: { width: 0, height: 5 },
+  },
+})
