@@ -1,0 +1,140 @@
+import { colors } from 'app/theme/colors'
+import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
+
+export const styles = StyleSheet.create({
+  FlexContainerBetween: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center'
+  } as ViewStyle,
+
+  FlexCardsContainer: {
+    flexDirection: 'row',
+    alignItems: 'flex-end',
+    justifyContent: 'space-evenly'
+  } as ViewStyle,
+
+  CardsView: {
+    alignItems: 'center',
+    gap: 8
+  } as ViewStyle,
+
+  DoubleCardsView: {
+    gap: 14
+  } as ViewStyle,
+
+  TripleCardsView: {
+    gap: 20
+  } as ViewStyle,
+
+  AmountSectionIcon: {
+    width: 24,
+    height: 24
+  } as ImageStyle,
+
+  CustomStyles: {
+    marginBottom: 16
+  } as ViewStyle,
+
+  CopyIcon: {
+    marginLeft: 4
+  } as ViewStyle,
+
+  HandId: {
+    fontSize: 11,
+    lineHeight: 13,
+    color: colors.palette.black212
+  } as TextStyle,
+
+  Date: {
+    fontSize: 10,
+    lineHeight: 13,
+    color: colors.palette.grey909
+  } as TextStyle,
+
+  DividerContainer: {
+    overflow: 'hidden',
+    height: 2,
+    marginVertical: 16
+  } as ViewStyle,
+
+  DashedDivider: {
+    borderStyle: 'dashed',
+    borderWidth: 0.5,
+    borderColor: colors.palette.greyD3D
+  } as ViewStyle,
+
+  Label: {
+    fontSize: 11,
+    lineHeight: 13,
+    color: colors.palette.grey373
+  } as TextStyle,
+
+  GradientLine: {
+    width: 0.5,
+    height: 65
+  } as ViewStyle,
+
+  CardMargin: {} as ViewStyle,
+
+  HandPlayButton: {
+    height: 32,
+    borderRadius: 8,
+    borderColor: colors.palette.white,
+    backgroundColor: colors.palette.blue100,
+    justifyContent: 'center',
+    alignItems: 'center',
+    paddingHorizontal: 16,
+    flexDirection: 'row'
+  } as ViewStyle,
+
+  ReplayText: {
+    color: colors.palette.white,
+    marginLeft: 4,
+    fontSize: 12
+  } as TextStyle,
+
+  SplashText: {
+    textAlign: 'center',
+    color: colors.palette.brown432,
+    fontSize: 10
+  } as TextStyle,
+
+  SplashTextAmount: {
+  } as TextStyle,
+
+  VerticalDivider: {
+    height: 24,
+    width: 1,
+    borderRadius: 20,
+    backgroundColor: colors.palette.greyE9E
+  } as ViewStyle,
+
+  HeaderContainer: {
+    flexDirection: 'row',
+    gap: 8,
+    paddingHorizontal: 16,
+    paddingVertical: 8
+  } as ViewStyle,
+
+  SplashContainer: {
+    paddingHorizontal: 4,
+    backgroundColor: colors.palette.yellowED,
+    borderRadius: 4,
+    borderWidth: 0.5,
+    borderColor: colors.palette.brown432,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 2
+  } as ViewStyle,
+
+  SplashAmount: {
+    fontSize: 10,
+    color: colors.palette.brown763
+  } as TextStyle,
+
+  MainInfo: {
+    padding: 16,
+    elevation: 2
+  } as ViewStyle
+})

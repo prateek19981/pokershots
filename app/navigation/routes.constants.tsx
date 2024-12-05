@@ -30,6 +30,12 @@ export const ScreensMap = {
     label: 'Ev Charts',
     route: '/ev-charts',
     component: Screens.EvChartsScreen
+  },
+  HandListingScreen: {
+    name: 'HandListingScreen',
+    label: 'HandListing',
+    route: '/hand-listing',
+    component: Screens.HandListingScreen
   }
 }
 
@@ -42,7 +48,8 @@ const createWebRoutes = () => ({
       }
     },
     [ScreensMap.GameSessions.name]: ScreensMap.GameSessions.route,
-    [ScreensMap.ChartsScreen.name]: ScreensMap.ChartsScreen.route
+    [ScreensMap.ChartsScreen.name]: ScreensMap.ChartsScreen.route,
+    [ScreensMap.HandListingScreen.name]: ScreensMap.HandListingScreen.route
   }
 })
 

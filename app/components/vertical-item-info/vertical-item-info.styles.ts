@@ -1,0 +1,47 @@
+import { StyleSheet, TextStyle, ViewStyle, ImageStyle } from 'react-native'
+import { colors } from 'app/theme/colors'
+
+export const styles = StyleSheet.create({
+  Container: {
+    flexDirection: 'row',
+    width: '50%',
+    alignItems: 'center'
+  } as ViewStyle,
+
+  IconContainer: {
+    borderRadius: 4,
+    alignItems: 'center',
+    justifyContent: 'center',
+    height: 24,
+    width: 24,
+    marginRight: 8,
+    padding: 4
+  } as ViewStyle,
+
+  Icon: {
+    height: 16,
+    width: 16
+  } as ImageStyle,
+
+  InformationContainer: {
+    justifyContent: 'center'
+  } as ViewStyle,
+
+  Information: {
+    fontSize: 14,
+    lineHeight: 17
+  } as TextStyle,
+
+  SubInformation: {
+    fontSize: 11,
+    lineHeight: 14,
+    color: colors.palette.black212
+  } as TextStyle,
+
+  Label: {
+    fontSize: 9,
+    lineHeight: 9,
+    color: colors.palette.greyA6A,
+    marginTop: 3
+  } as TextStyle
+})
