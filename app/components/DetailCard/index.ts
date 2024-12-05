@@ -1,1 +1,1 @@
-export * from "./HomeDetailCard";
+export * from "./home-detail-card.tsx";

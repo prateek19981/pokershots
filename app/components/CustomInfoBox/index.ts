@@ -1,1 +1,1 @@
-export * from './CustomInfoBox'
+export * from "./custom-info-box.tsx";
