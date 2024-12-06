@@ -1,0 +1,237 @@
+/* eslint-disable react-native/no-unused-styles */
+/* eslint-disable react-native/no-color-literals */
+import { CustomImage } from 'app/components/custom-image';
+import { ScreenHeader } from 'app/components/screen-header';
+import React, { useState } from 'react'
+import { View, Text, StyleSheet, TextInput, TouchableOpacity, Modal } from 'react-native'
+
+interface Tag {
+  id: number
+  name: string
+}
+
+export const  EditTagsScreen: React.FC = () => {
+  const [mockTagData, setMockTagData] = useState<Tag[]>([
+    { id: 1, name: 'Tag 1' },
+    { id: 2, name: 'Tag 2' },
+    { id: 3, name: 'Tag 3' },
+    { id: 4, name: 'Tag 4' },
+    { id: 5, name: 'Tag 5' },
+    { id: 6, name: 'Tag 6' },
+    { id: 7, name: 'Tag 7' },
+    { id: 8, name: 'Tag 8' },
+  ])
+  const [editingTag, setEditingTag] = useState<Tag | null>(null)
+  const [deletingTag, setDeletingTag] = useState<Tag | null>(null)
+
+  const [newTagName, setNewTagName] = useState('')
+
+  const handleEditTag = (tag: Tag) => {
+    setEditingTag(tag)
+    setNewTagName(tag.name)
+  };
+
+  const handleSaveTag = () => {
+    if (editingTag) {
+      const updatedTags = mockTagData.map((tag) =>
+        tag.id === editingTag.id ? { ...tag, name: newTagName } : tag
+      );
+      setMockTagData(updatedTags);
+      setEditingTag(null);
+    }
+  };
+
+  const handleCancelEdit = () => {
+    setEditingTag(null)
+    setNewTagName('')
+  };
+
+
+  const handleDeleteTag = (tag: Tag) => {
+    setDeletingTag(tag)
+  };
+
+  const handleConfirmDelete = () => {
+    if (deletingTag) {
+      const updatedTags = mockTagData.filter((tag) => tag.id !== deletingTag.id);
+      setMockTagData(updatedTags)
+      setDeletingTag(null)
+    }
+  };
+
+  const handleCancelDelete = () => {
+    setDeletingTag(null);
+  };
+
+  return (
+    <View style={styles.container}>
+      <ScreenHeader title={'Edit Tags'}/>
+      <View style={styles.tagContainer}>
+        {mockTagData.map((tag) => (
+          <View key={tag.id} style={styles.tagItem}>
+            <View style={styles.tagNameContainer}>
+              <CustomImage source={require('../../assets/images/tagged-hands/tag.webp')} resizeMode='contain' />
+              <Text style={styles.tagText}>{tag.name}</Text>
+            </View>
+            <View style={styles.actionContainer}>
+              <TouchableOpacity style={styles.actionButton} onPress={() => handleEditTag(tag)}>
+                <CustomImage source={require('../../assets/images/tagged-hands/edit.webp')} resizeMode='contain' />
+
+              </TouchableOpacity>
+              <TouchableOpacity style={styles.actionButton} onPress={() => handleDeleteTag(tag)}>
+                <CustomImage source={require('../../assets/images/tagged-hands/delete.webp')} resizeMode='contain' />
+              </TouchableOpacity>
+            </View>
+          </View>
+        ))}
+      </View>
+
+      {editingTag && (
+        <Modal visible={!!editingTag} animationType="slide" transparent>
+          <View style={styles.modalContainer}>
+            <View style={styles.modalContent}>
+              <Text style={styles.modalTitle}>Edit Your Tag</Text>
+              <TextInput
+                style={styles.modalInput}
+                value={newTagName}
+                onChangeText={setNewTagName}
+                placeholder="Tag name"
+              />
+              <View style={styles.modalButtonContainer}>
+                <TouchableOpacity style={styles.modalButton} onPress={handleCancelEdit}>
+                  <Text style={styles.modalButtonText}>Cancel</Text>
+                </TouchableOpacity>
+                <TouchableOpacity style={styles.modalButton} onPress={handleSaveTag}>
+                  <Text style={styles.modalButtonText}>Save</Text>
+                </TouchableOpacity>
+              </View>
+            </View>
+          </View>
+        </Modal>
+      )}
+
+{deletingTag && (
+        <Modal visible={!!deletingTag} animationType="slide" transparent>
+          <View style={styles.modalContainer}>
+            <View style={styles.modalContent}>
+              <Text style={styles.modalTitle}>Delete Tag</Text>
+              <Text style={styles.modalBody}>
+                Are you sure you want to delete the tag "{deletingTag.name}"?
+              </Text>
+              <View style={styles.modalButtonContainer}>
+                <TouchableOpacity style={styles.modalButton} onPress={handleCancelDelete}>
+                  <Text style={styles.modalButtonText}>Cancel</Text>
+                </TouchableOpacity>
+                <TouchableOpacity style={[styles.modalButton, styles.deleteButton]} onPress={handleConfirmDelete}>
+                  <Text style={[styles.modalButtonText, styles.deleteButtonText]}>Delete</Text>
+                </TouchableOpacity>
+              </View>
+            </View>
+          </View>
+        </Modal>
+      )}
+    </View>
+  );
+};
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: '#fff',
+  },
+
+  header: {
+    borderWidth: 1,
+    height: 80,
+    backgroundColor: '#041B67'
+  },
+
+  heading: {
+    color: 'white',
+    textAlign: 'center',
+    paddingTop: 50
+  },
+
+  tagContainer: {
+    marginTop: 16,
+  },
+
+  tagItem: {
+    alignItems: 'center',
+    borderBottomColor: '#E5E5E5',
+    borderColor: '#E9E9E9',
+    borderRadius: 16,
+    borderWidth: 1,
+    flexDirection: 'row',
+    height: 64,
+    justifyContent: 'space-between',
+    margin: 10,
+    marginBottom: 6,
+    paddingVertical: 8
+  },
+
+  tagNameContainer: {
+    marginLeft: 6,
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+  tagIcon: {
+    marginRight: 8,
+  },
+  tagText: {
+    fontSize: 16,
+  },
+  actionContainer: {
+    flexDirection: 'row',
+    marginRight: 6,
+  },
+  actionButton: {
+    marginLeft: 16,
+  },
+  modalContainer: {
+    flex: 1,
+    backgroundColor: 'rgba(0, 0, 0, 0.5)',
+    justifyContent: 'flex-end',
+    alignItems: 'center',
+  },
+  modalContent: {
+    backgroundColor: 'white',
+    width: '100%',
+    padding: 20,
+    borderTopLeftRadius: 16,
+    borderTopRightRadius: 16,
+  },
+  modalTitle: {
+    fontSize: 18,
+    fontWeight: 'bold',
+    marginBottom: 16,
+  },
+  modalInput: {
+    borderWidth: 1,
+    borderColor: '#ccc',
+    padding: 12,
+    marginBottom: 16,
+    borderRadius: 8,
+  },
+  modalButtonContainer: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+  },
+  modalButton: {
+    backgroundColor: '#007AFF',
+    paddingVertical: 12,
+    paddingHorizontal: 20,
+    borderRadius: 8,
+    marginLeft: 12,
+    width: 156,
+    height: 48,
+  },
+  modalButtonText: {
+    color: 'white',
+    fontSize: 16,
+    fontWeight: 'bold',
+    textAlign: 'center'
+  },
+});
+
+export default EditTagsScreen;

@@ -71,6 +71,8 @@ const TabNavigator = () => (
     <Tab.Screen name={ScreensMap.PokerShotHome.name} component={ScreensMap.PokerShotHome.component} />
     <Tab.Screen name={ScreensMap.FAQScreen.label} component={ScreensMap.FAQScreen.component} />
     <Tab.Screen name={ScreensMap.PreflopRange.label} component={ScreensMap.PreflopRange.component} />
+    <Tab.Screen name={ScreensMap.EditDeleteTags.label} component={ScreensMap.EditDeleteTags.component} />
+
     <Tab.Screen
       name="More"
       component={ScreensMap.HandListingScreen.component}
@@ -113,6 +115,7 @@ export const AppNavigator = () => {
         <Stack.Screen name={ScreensMap.FAQScreen.name} component={ScreensMap.FAQScreen.component} />
         {/* <Stack.Screen name={ScreensMap.PreflopRange.name} component={ScreensMap.PreflopRange.component} options={{ headerShown: false }} /> */}
         <Stack.Screen name={ScreensMap.HandListingScreen.name} component={ScreensMap.HandListingScreen.component} />
+        <Stack.Screen name={ScreensMap.EditDeleteTags.name} component={ScreensMap.EditDeleteTags.component} />
       </Stack.Navigator>
     </QueryClientProvider>
   )
