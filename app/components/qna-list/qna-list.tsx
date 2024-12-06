@@ -5,7 +5,7 @@ import React, { useCallback, useEffect, useState } from "react";
 import { View, Text, ScrollView, ActivityIndicator } from "react-native";
 import Accordion from "react-native-collapsible/Accordion";
 import Icon from "react-native-vector-icons/AntDesign";
-import { useQuery } from "react-query";
+import { useQuery } from "@tanstack/react-query";
 import { styles } from "./qna-list.styles";
 
 interface QnAListProps {
@@ -24,14 +24,16 @@ export const QnAList = (props: QnAListProps) => {
   const [activeSections, setActiveSections] = useState([]);
 
   const fetchFAQnGlossary = async () => {
-      const result = await Api.getFAQnGlossary({ filter: props.tabName });
-      return result
+    const result = await Api.getFAQnGlossary({ filter: props.tabName || 'faq' });
+    return result
   }
 
   const { data, isLoading, isError, error } = useQuery<APIResult>({
-    queryKey: ['faqGlossary'], 
+    queryKey: [props.tabName], 
     queryFn: fetchFAQnGlossary
   })
+
+  const { msg: sections } = data || {}
 
   const renderHeader = useCallback(
     (section: ObjectType, index: number, isActive: boolean) => {
@@ -87,7 +89,7 @@ export const QnAList = (props: QnAListProps) => {
     <ScrollView style={styles.Container}>
       <View style={styles.FAQContainer}>
         <Accordion
-          sections={data}
+          sections={sections}
           activeSections={activeSections}
           renderHeader={renderHeader}
           renderContent={renderContent}
