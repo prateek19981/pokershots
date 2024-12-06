@@ -1,0 +1,18 @@
+diff --git a/node_modules/@baazi-games/rn-icomoon/src/icon.tsx b/node_modules/@baazi-games/rn-icomoon/src/icon.tsx
+index fb47800..4ac5e66 100644
+--- a/node_modules/@baazi-games/rn-icomoon/src/icon.tsx
++++ b/node_modules/@baazi-games/rn-icomoon/src/icon.tsx
+@@ -1,6 +1,6 @@
+ import * as Font from 'expo-font'
+ import { createIconSetFromIcoMoon } from 'react-native-vector-icons'
+-import Reanimated from 'react-native-reanimated'
++// import Reanimated from 'react-native-reanimated'
+ 
+ import icoMoonConfig from './IcoMoon-Config.json'
+ 
+@@ -15,4 +15,4 @@ export const initIcons = async () => {
+ }
+ 
+ export const Icon = createIconSetFromIcoMoon(icoMoonConfig, 'custom-icons-fonts')
+-export const ReanimatedIcon = Reanimated.createAnimatedComponent(Icon)
++// export const ReanimatedIcon = Reanimated.createAnimatedComponent(Icon)

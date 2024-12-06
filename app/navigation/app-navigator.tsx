@@ -1,14 +1,16 @@
 /* eslint-disable func-style */
-import React from 'react'
+import React, { useEffect } from 'react'
 import { NavigationContainer, useNavigation } from '@react-navigation/native'
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs'
 import { createNativeStackNavigator } from '@react-navigation/native-stack'
 import { ScreensMap, WebRoutesConfig } from './routes.constants'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
-import {  View, Text, TouchableOpacity } from 'react-native'
+import { View, Text, TouchableOpacity } from 'react-native'
 import IonIcons from 'react-native-vector-icons/Ionicons'
-import {styles} from './app-navigator.styles'
-import { palette } from '../theme'
+import { styles } from './app-navigator.styles'
+import { fontSources, palette } from '../theme'
+import { useFonts } from 'expo-font'
+import { initIcons } from '@baazi-games/rn-icomoon'
 
 // Bottom Tab Navigator
 const Tab = createBottomTabNavigator()
@@ -70,10 +72,11 @@ const TabNavigator = () => (
     <Tab.Screen name={ScreensMap.FAQScreen.label} component={ScreensMap.FAQScreen.component} />
     <Tab.Screen
       name="More"
-      component={EmptyScreen}
+      component={ScreensMap.HandListingScreen.component}
       options={{
         tabBarButton: (props) => (
           <TouchableOpacity
+            {...props}
             style={[
               styles.tabBarItemStyle,
               props.accessibilityState?.selected ? styles.activeTab : styles.inactiveTab
@@ -93,18 +96,26 @@ const TabNavigator = () => (
 const Stack = createNativeStackNavigator()
 const queryClient = new QueryClient()
 
-export const AppNavigator = () => (
-  <QueryClientProvider client={queryClient}>
-    <Stack.Navigator screenOptions={{ headerShown: false }}>
-      <Stack.Screen name="Main" component={TabNavigator} />
-      <Stack.Screen name={ScreensMap.EvChartsScreen.name} component={ScreensMap.EvChartsScreen.component} />
-      <Stack.Screen name={ScreensMap.ChartsScreen.name} component={ScreensMap.ChartsScreen.component} />
-      <Stack.Screen name={ScreensMap.GameSessions.name} component={ScreensMap.GameSessions.component} />
-      <Stack.Screen name={ScreensMap.HandListingScreen.name} component={ScreensMap.HandListingScreen.component} />
-      <Stack.Screen name={ScreensMap.FAQScreen.name} component={ScreensMap.FAQScreen.component} />
-    </Stack.Navigator>
-  </QueryClientProvider>
-)
+export const AppNavigator = () => {
+  useFonts(fontSources)
+  useEffect(() => {
+    initIcons()
+  }, [])
+
+  return (
+    <QueryClientProvider client={queryClient}>
+      <Stack.Navigator screenOptions={{ headerShown: false }}>
+        <Stack.Screen name="Main" component={TabNavigator} />
+        <Stack.Screen name={ScreensMap.EvChartsScreen.name} component={ScreensMap.EvChartsScreen.component} />
+        <Stack.Screen name={ScreensMap.ChartsScreen.name} component={ScreensMap.ChartsScreen.component} />
+        <Stack.Screen name={ScreensMap.GameSessions.name} component={ScreensMap.GameSessions.component} />
+        <Stack.Screen name={ScreensMap.FAQScreen.name} component={ScreensMap.FAQScreen.component} />
+        {/* <Stack.Screen name={ScreensMap.PreflopRange.name} component={ScreensMap.PreflopRange.component} options={{ headerShown: false }} /> */}
+        <Stack.Screen name={ScreensMap.HandListingScreen.name} component={ScreensMap.HandListingScreen.component} />
+      </Stack.Navigator>
+    </QueryClientProvider>
+  )
+}
 
 // App Entry Point
 export const RootRoutes = () => (

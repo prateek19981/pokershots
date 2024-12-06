@@ -1,0 +1,30 @@
+diff --git a/node_modules/@baazi-games/js-api-services/src/api-invokes/get-my-leaderboards.ts b/node_modules/@baazi-games/js-api-services/src/api-invokes/get-my-leaderboards.ts
+index 0f278c8..9fe8563 100644
+--- a/node_modules/@baazi-games/js-api-services/src/api-invokes/get-my-leaderboards.ts
++++ b/node_modules/@baazi-games/js-api-services/src/api-invokes/get-my-leaderboards.ts
+@@ -1,4 +1,4 @@
+-import { config } from '@config'
++import { config } from './../config'
+ import ApiService from '../network/api-service'
+ import { API_PATH, API_OK } from '../network/api-constants'
+ import { getQueryString } from '../utils'
+diff --git a/node_modules/@baazi-games/js-api-services/src/network/api-service.ts b/node_modules/@baazi-games/js-api-services/src/network/api-service.ts
+index ee1130c..007aebb 100644
+--- a/node_modules/@baazi-games/js-api-services/src/network/api-service.ts
++++ b/node_modules/@baazi-games/js-api-services/src/network/api-service.ts
+@@ -162,13 +162,13 @@ class ApiService {
+   }
+ 
+   logRequest= async (request)=>{
+-    if(this.logger.onRequest){
++    if(this.logger?.onRequest){
+       this.logger?.onRequest(request)
+     }
+   }
+ 
+   logResponse= async (response)=>{
+-    if (this.logger.onResponse){
++    if (this.logger?.onResponse){
+       this.logger?.onResponse(response)
+     }
+   }

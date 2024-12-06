@@ -1,38 +1,41 @@
-import { palette } from "app/theme/palette";
-import { StyleSheet } from "react-native";
+import { colors } from 'app/theme/colors'
+import { Device } from 'app/utils/device'
+import { StyleSheet } from 'react-native'
 
-// Styles
 export const styles = StyleSheet.create({
   detailsContainer: {
     flex: 1,
     gap: 8,
-    justifyContent: "space-between",
-    margin: 16,
-  },
-  details: {
-    backgroundColor: palette.white,
+    justifyContent: 'space-between',
+    backgroundColor: colors.palette.white,
     borderRadius: 16,
+    marginHorizontal: 16,
+    marginBottom: 16,
     padding: 16,
-    gap: 8,
-    shadowColor: palette.grey3E3,
+    shadowColor: colors.palette.grey3E3,
     shadowOffset: {
       width: 0,
-      height: 8,
+      height: 10
     },
-    shadowOpacity: 0.7,
+    shadowOpacity: 1,
     shadowRadius: 6,
-    elevation: 14,
+    elevation: 14
+  },
+  containerWithoutStyles: {
+    width: Device.screenWidth,
+    marginHorizontal: 0,
+    borderRadius: 0
   },
   heading: {
-    fontSize: 24,
-    fontWeight: "800",
+    fontSize: 26,
+    fontWeight: '800'
   },
   childBox: {
-    flexDirection: "row",
-    justifyContent: "flex-start",
-    alignContent: "center",
-    flexWrap: "wrap",
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignContent: 'center',
+    flexWrap: 'wrap',
     marginTop: 8,
-    gap: 16,
-  },
-});
+    gap: 16
+  }
+})

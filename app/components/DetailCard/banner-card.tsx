@@ -1,0 +1,108 @@
+import React from 'react';
+import {
+  View,
+  Text,
+  Image,
+  TouchableOpacity,
+  StyleSheet,
+  ViewStyle,
+  TextStyle,
+  ImageStyle,
+} from 'react-native';
+
+type BannerCardProps = {
+  title?: string;
+  subtitle?: string;
+  buttonText?: string;
+  onButtonPress?: () => void;
+  imageUri?: string;
+  containerStyle?: ViewStyle;
+  titleStyle?: TextStyle;
+  subtitleStyle?: TextStyle;
+  buttonStyle?: ViewStyle;
+  buttonTextStyle?: TextStyle;
+  imageStyle?: ImageStyle;
+};
+
+export const BannerCard: React.FC<BannerCardProps> = ({
+  title = 'Won Mega Splash',
+  subtitle = "That's a MEGA Win!",
+  buttonText = 'Checkout',
+  onButtonPress,
+  imageUri = 'https://path-to-treasure-chest-image',
+  containerStyle,
+  titleStyle,
+  subtitleStyle,
+  buttonStyle,
+  buttonTextStyle,
+  imageStyle,
+}) => (
+  <View style={[styles.container, containerStyle]}>
+    <View style={styles.textContainer}>
+      <Text style={[styles.title, titleStyle]}>{title}</Text>
+      <Text style={[styles.subtitle, subtitleStyle]}>{subtitle}</Text>
+      <TouchableOpacity style={[styles.button, buttonStyle]} onPress={onButtonPress}>
+        <Text style={[styles.buttonText, buttonTextStyle]}>{buttonText}</Text>
+        <Text style={styles.arrow}>&gt;</Text>
+      </TouchableOpacity>
+    </View>
+    <Image
+      source={{ uri: imageUri }}
+      style={[styles.image, imageStyle]}
+      resizeMode="contain"
+    />
+  </View>
+);
+
+const styles = StyleSheet.create({
+  container: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    padding: 16,
+    borderRadius: 16,
+    backgroundColor: '#F7F7F7',
+    shadowColor: '#000',
+    shadowOpacity: 0.1,
+    shadowOffset: { width: 0, height: 4 },
+    shadowRadius: 10,
+    elevation: 5,
+  },
+  textContainer: {
+    flex: 1,
+    marginRight: 16,
+  },
+  title: {
+    fontSize: 18,
+    fontWeight: 'bold',
+    color: '#000',
+    marginBottom: 4,
+  },
+  subtitle: {
+    fontSize: 14,
+    color: '#6e6e6e',
+    marginBottom: 12,
+  },
+  button: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: '#EAF4FF',
+    paddingVertical: 8,
+    paddingHorizontal: 16,
+    borderRadius: 8,
+  },
+  buttonText: {
+    fontSize: 16,
+    fontWeight: 'bold',
+    color: '#007AFF',
+  },
+  arrow: {
+    fontSize: 16,
+    fontWeight: 'bold',
+    color: '#007AFF',
+    marginLeft: 8,
+  },
+  image: {
+    width: 80,
+    height: 80,
+  },
+});

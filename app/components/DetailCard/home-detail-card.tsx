@@ -1,58 +1,81 @@
-import React from "react";
-import { View, Text } from "react-native";
-import { CustomInfoBox } from "../CustomInfoBox";
-import { colors } from "app/theme/colors";
-import { styles } from "./home-detail-card.style";
+import React from 'react'
+import { View, Text, TouchableWithoutFeedback } from 'react-native'
+import { styles } from './home-detail-card.style'
+import { Device } from 'app/utils/device'
+import { BannerCard } from './banner-card'
+import { CustomInfoBox } from '../CustomInfoBox'
+
+interface ICustomInfoBoxData {
+  title: string
+  value: string
+  chipContent?: string
+  isTopHand?: boolean
+  backgroundColor: string
+}
 
 interface IHomeDetailCardProps {
-  cardTitle: string;
-  cardValue: string;
+  period?: string
+  timePlayed?: string
+  infoBoxes: ICustomInfoBoxData[]
+  onPress?: () => void
+  showHeader?: boolean
 }
-export const HomeDetailCard: React.FC<IHomeDetailCardProps> = (props) => {
-  const { cardTitle = "", cardValue = "" } = props;
 
-  return (
-    <View style={styles.detailsContainer}>
-      <View style={styles.details}>
-        <View>
-          <Text>{cardTitle}</Text>
-        </View>
-        <View>
-          <Text style={styles.heading}>{cardValue}</Text>
-        </View>
-        <View style={styles.childBox}>
+const INFO_SUPMMARY = [
+  {
+    title: 'Sessions Played',
+    value: '443',
+    backgroundColor: '#CBCAFF'
+  },
+  {
+    title: 'Top Hand',
+    value: '',
+    chipContent: '+23K',
+    isTopHand: true,
+    backgroundColor: '#ADE9B0'
+  },
+  {
+    title: 'Hands Played',
+    value: '3.5K+',
+    backgroundColor: '#FAF0D0'
+  },
+  {
+    title: 'Win Rate',
+    value: '-38.5BB',
+    backgroundColor: '#FFCBD1'
+  }
+]
+
+export const HomeDetailCard: React.FC<IHomeDetailCardProps> = ({
+  period,
+  timePlayed = '2232 Minutes',
+  infoBoxes = INFO_SUPMMARY,
+  onPress,
+  showHeader = true
+}) => (
+  <TouchableWithoutFeedback onPress={onPress}>
+    <View style={[styles.detailsContainer, !showHeader && styles.containerWithoutStyles]}>
+      {!!showHeader && <View>
+        <Text>Time Played</Text>
+      </View>}
+      {!!showHeader && <View>
+        <Text style={styles.heading}>{timePlayed}</Text>
+      </View>}
+      <View style={styles.childBox}>
+        {infoBoxes.map((box, index) => (
           <CustomInfoBox
-            infoBoxTitle="Sessions Played"
-            infoBoxValue="443"
+            key={index}
+            infoBoxTitle={box.title}
+            infoBoxValue={box.value}
+            infoBoxChipContent={box.chipContent}
+            isTopHand={box.isTopHand}
             height={100}
-            width={160}
-            backgroundColor={colors.palette.purpleAFF}
+            width={(Device.screenWidth - 80) / 2}
+            backgroundColor={box.backgroundColor}
           />
-          <CustomInfoBox
-            infoBoxTitle="Top Hand"
-            infoBoxValue=""
-            infoBoxChipContent="+23K"
-            isTopHand={true}
-            height={100}
-            width={160}
-            backgroundColor={colors.palette.green9B0}
-          />
-          <CustomInfoBox
-            infoBoxTitle="Hands Played"
-            infoBoxValue="3.5K+"
-            height={100}
-            width={160}
-            backgroundColor={colors.palette.yellowFAF}
-          />
-          <CustomInfoBox
-            infoBoxTitle="Win Rate"
-            infoBoxValue="-38.5BB"
-            height={100}
-            width={160}
-            backgroundColor={colors.palette.redFFC}
-          />
-        </View>
+        ))}
       </View>
+      {!!showHeader && <BannerCard />}
     </View>
-  );
-};
+  </TouchableWithoutFeedback>
+)

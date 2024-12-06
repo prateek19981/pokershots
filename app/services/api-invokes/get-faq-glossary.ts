@@ -12,8 +12,7 @@ export class GetFAQnGlossary implements BaseApiHandler {
       baseURL: config.FAQ_BASE_URL,
       transformResponse: this.transformResponse,
     })
-    
-    
+
     const { data = [], kind = '' } = response
 
     return { kind: kind, msg: data.data }

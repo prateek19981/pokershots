@@ -1,0 +1,124 @@
+import React, { memo, ReactNode } from 'react'
+import { ColorValue, StatusBarProps, StyleProp, TextStyle, View, ViewStyle, Text, TouchableOpacity } from 'react-native'
+import { useNavigation } from '@react-navigation/native'
+
+import { colors } from '../../theme'
+import { Device } from '../../utils'
+
+import { Header, HeaderProps } from '@rneui/base'
+import { IconHeader } from '../icon-header/icon-header'
+import { LinearGradient } from 'expo-linear-gradient'
+
+import { styles } from './screen-header.styles'
+
+export interface ScreenHeaderProps extends HeaderProps {
+  title?: string
+  titleStyle?: StyleProp<TextStyle>
+  showBackButton?: boolean
+  onBackButtonPress?: () => void
+  showUsername?: boolean
+  showTitleDropDown?: boolean
+  backButtonColor?: string
+  titleColor?: string
+  barStyle?: any
+  isModal?: boolean
+  isLinearGradient?: boolean
+  linearGradientProps?: object
+  titleIcon?: string
+  statusBarProps?: StatusBarProps
+}
+
+const DefaultStatusBarProps: StatusBarProps = {
+  animated: false,
+  hidden: false,
+  barStyle: 'light-content',
+  translucent: true,
+  networkActivityIndicatorVisible: true,
+  showHideTransition: 'fade'
+}
+
+const BackButtonComponent = ({ backButtonColor, onBackButtonPress, isModal }) => {
+  return (
+    <IconHeader
+      onPress={onBackButtonPress}
+      icon={isModal && Device.isIOS ? 'header-cross' : 'header-back'}
+      size={34}
+      color={backButtonColor}
+      style={styles.IconBack}
+      hitSlop={styles.IconBackHitSlop}
+    />
+  )
+}
+
+const HeaderLeftComponent = (props: any) => {
+  const { showBackButton = true, backButtonColor = colors.headerTitleColor, onBackButtonPress, isModal } = props
+  const navigation = useNavigation()
+
+  return (
+    showBackButton && (
+      <BackButtonComponent backButtonColor={backButtonColor} onBackButtonPress={onBackButtonPress || navigation.goBack} isModal={isModal} />
+    )
+  )
+}
+
+const HeaderRightComponent = ({ rightComponent }) => {
+  return <View style={styles.ContainerRight}>{rightComponent as ReactNode}</View>
+}
+
+const HeaderCenterComponent = ({ styles, title, titleStyle }) => {
+  return (
+    <TouchableOpacity style={styles.CenterContainer}>
+      <Text style={[styles.HeaderTitle, titleStyle]}>{title}</Text>
+    </TouchableOpacity>
+  )
+}
+
+const getTitleComponent = (
+  titleColor: ColorValue,
+  title?: string,
+  styles?: { [key: string]: ViewStyle },
+  titleStyle?: StyleProp<TextStyle>
+) => ({
+  text: title,
+  style: [styles?.HeaderTitle, styles?.HeaderTitleWidth, { color: titleColor }, titleStyle]
+})
+
+const ScreenHeaderComponent: React.FunctionComponent<ScreenHeaderProps> = (props) => {
+  const {
+    containerStyle,
+    title,
+    titleStyle,
+    leftComponent,
+    centerComponent,
+    rightComponent,
+    showTitleDropDown,
+    titleColor = colors.headerTitleColor,
+    barStyle = 'light-content',
+    isModal = false,
+    isLinearGradient = false,
+    linearGradientProps = {},
+    titleIcon = null,
+    statusBarProps = DefaultStatusBarProps
+  } = props
+
+  return (
+    <Header
+      ViewComponent={isLinearGradient ? LinearGradient : View}
+      linearGradientProps={isLinearGradient ? linearGradientProps : {}}
+      barStyle={barStyle}
+      containerStyle={[styles.Container, isModal && Device.isIOS ? styles.IosModalContainer : null, containerStyle]}
+      statusBarProps={statusBarProps}
+      leftComponent={leftComponent || <HeaderLeftComponent {...props} />}
+      rightComponent={<HeaderRightComponent rightComponent={rightComponent} />}
+      centerContainerStyle={styles.CenterContainer}
+      leftContainerStyle={[styles.LeftContainer]}
+      centerComponent={
+        centerComponent ||
+        ((showTitleDropDown || titleIcon) && <HeaderCenterComponent styles={styles} title={title} titleStyle={titleStyle} />) ||
+        getTitleComponent(titleColor, title, styles, titleStyle)
+      }
+    />
+  )
+}
+
+export const ScreenHeader = memo(ScreenHeaderComponent)

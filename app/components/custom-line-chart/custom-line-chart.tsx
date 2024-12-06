@@ -1,59 +1,59 @@
-import React from "react";
-import { Dimensions } from "react-native";
-import { LineChart } from "react-native-chart-kit";
+import { Device } from 'app/utils/device'
+import React from 'react'
+import { LineChart } from 'react-native-chart-kit'
 
-const screenWidth = Dimensions.get("window").width;
+const screenWidth = Device.screenWidth
 
 interface Dataset {
-  data: number[];
-  color: (opacity?: number) => string;
-  strokeWidth: number;
+  data: number[]
+  color: (opacity?: number) => string
+  strokeWidth: number
 }
 
 interface CustomLineChartProps {
-  datasets: Dataset[];
-  labels: string[];
-  withShadow: boolean;
-  chartWidth?: number;
-  chartHeight?: number;
-  yAxisSuffix?: string;
-  customChartStyle?: any;
-  customChartConfig?: any;
-  yAxisLabel?: string;
+  datasets: Dataset[]
+  labels: string[]
+  withShadow: boolean
+  chartWidth?: number
+  chartHeight?: number
+  yAxisSuffix?: string
+  customChartStyle?: any
+  customChartConfig?: any
+  yAxisLabel?: string
 }
 
 const defaultChartConfig = {
-  backgroundColor: "#f5f5f5",
-  backgroundGradientFrom: "#ffffff",
-  backgroundGradientTo: "#ffffff",
+  backgroundColor: '#f5f5f5',
+  backgroundGradientFrom: '#ffffff',
+  backgroundGradientTo: '#ffffff',
   decimalPlaces: 0,
   color: (opacity = 1) => `rgba(0, 0, 0, ${opacity})`,
   labelColor: (opacity = 1) => `rgba(0, 0, 0, ${opacity})`,
   propsForBackgroundLines: {
-    stroke: "#e0e0e0", // Color for grid lines
+    stroke: '#e0e0e0', // Color for grid lines
     strokeWidth: 1, // Line thickness
-    strokeDasharray: "", // Solid horizontal lines (use '4 4' for dashed)
+    strokeDasharray: '' // Solid horizontal lines (use '4 4' for dashed)
   },
   propsForDots: {
-    r: "2.5", // Adjust this to make dots smaller (e.g., '4' for larger dots)
+    r: '2.5' // Adjust this to make dots smaller (e.g., '4' for larger dots)
   },
   fillShadowGradientOpacity: 0.05, // Opacity for the shaded area
-  fillShadowGradientFrom: "#82caff", // Start color of the shaded area
-  fillShadowGradientTo: "#82caff80",
-};
+  fillShadowGradientFrom: '#82caff', // Start color of the shaded area
+  fillShadowGradientTo: '#82caff80'
+}
 
 export const CustomLineChart = (props: CustomLineChartProps) => {
   const {
     datasets = [],
     labels = [],
     withShadow = false,
-    chartWidth = screenWidth - 32,
+    chartWidth = screenWidth,
     chartHeight = 220,
-    yAxisSuffix = "",
-    yAxisLabel = "",
+    yAxisSuffix = '',
+    yAxisLabel = '',
     customChartStyle = {},
-    customChartConfig = defaultChartConfig,
-  } = props;
+    customChartConfig = defaultChartConfig
+  } = props
   return (
     <LineChart
       data={{
@@ -70,5 +70,5 @@ export const CustomLineChart = (props: CustomLineChartProps) => {
       withVerticalLines={false}
       style={customChartStyle}
     />
-  );
-};
+  )
+}

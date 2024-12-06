@@ -13,7 +13,7 @@ export const styles = StyleSheet.create({
     paddingLeft: 16,
     flexDirection: 'row',
     alignItems: 'center',
-    minHeight: Device.isWeb ? 155 : 60
+    minHeight: Device.isWeb ? Device.verticalScale(155) : Device.verticalScale(40)
   },
   profilePicture: {
     width: 72,

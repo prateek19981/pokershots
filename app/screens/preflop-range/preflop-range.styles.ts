@@ -1,0 +1,32 @@
+import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
+import { colors } from 'app/theme/colors'
+import { fonts } from 'app/theme/fonts'
+
+export const styles = StyleSheet.create({
+  Container: {
+    backgroundColor: colors.palette.white,
+  } as ViewStyle,
+
+  FilterContainer: {
+    backgroundColor: colors.screenBackgroundColorHigh,
+    paddingVertical: 5
+  } as ViewStyle,
+
+  TagTextContainer: {
+    justifyContent: 'center',
+    alignItems: 'center',
+    paddingVertical: 7,
+    backgroundColor: colors.palette.greyF2
+  } as ViewStyle,
+
+  TagText: {
+    fontSize: 10,
+    fontFamily: fonts.regular,
+    color: colors.palette.black212
+  } as TextStyle,
+
+  PreflopGridContainer: {
+    paddingLeft: 16,
+    paddingTop: 16,
+  } as ViewStyle
+})

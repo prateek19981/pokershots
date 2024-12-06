@@ -1,0 +1,77 @@
+import { colors } from 'app/theme/colors'
+import { StyleSheet } from 'react-native'
+
+export const styles = StyleSheet.create({
+  container: {
+    padding: 16,
+    backgroundColor: colors.palette.white,
+    borderTopColor: colors.palette.grayBE4,
+    borderTopWidth: 1
+  },
+  header: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginBottom: 16
+  },
+  row: {
+    flexDirection: 'row'
+  },
+  title: {
+    fontSize: 16,
+    fontWeight: 'bold',
+    color: colors.palette.black00,
+    marginRight: 8
+  },
+  subtitle: {
+    fontSize: 14,
+    color: colors.palette.gray5e
+  },
+  switchContainer: {
+    flexDirection: 'row',
+    alignItems: 'center'
+  },
+  icon: {
+    marginLeft: 8
+  },
+  bottomSection: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    gap: 20
+  },
+  buttonGroupContainer: {
+    flex: 1,
+    borderRadius: 10,
+    gap: 10
+  },
+  toggleButton: {
+    borderWidth: 1,
+    borderColor: colors.palette.greyCC,
+    borderRadius: 8
+  },
+  activeButton: {
+    backgroundColor: colors.palette.blue2SK,
+    borderColor: colors.palette.blueC67
+  },
+  buttonText: {
+    fontSize: 14,
+    color: colors.palette.gre7A7
+  },
+  activeButtonText: {
+    color: colors.palette.blueC67,
+    fontWeight: 'bold'
+  },
+  evChartToggleContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'flex-end'
+  },
+  evChartText: {
+    fontSize: 14,
+    color: colors.palette.black80
+  },
+  evChartCheckbox: {
+    padding: 0
+  }
+})

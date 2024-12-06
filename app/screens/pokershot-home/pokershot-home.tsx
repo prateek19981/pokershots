@@ -1,9 +1,7 @@
 import React from 'react'
-import { View, Text, ActivityIndicator, FlatList } from 'react-native'
+import { View, FlatList } from 'react-native'
 import { ProfileHeader, TabMenu } from '@baazi-games/poker-shots/components'
 import { getImage } from 'app/assets/images'
-import { useQuery } from '@tanstack/react-query'
-import { fetchUsers } from 'app/services/UserService'
 import { styles } from './pokershot-home.style'
 import { CashComponentSection } from './cash-section/cash-section'
 
@@ -49,27 +47,6 @@ const HomeComponentMappings = [
 
 // Screens
 export const PokerShotHome = () => {
-  const { data: users, isLoading, isError, error } = useQuery<GetUserResult>({
-    queryKey: ['users'],
-    queryFn: fetchUsers
-  })
-
-  if (isLoading) {
-    return (
-      <View style={styles.center}>
-        <ActivityIndicator size="large" />
-        <Text>Loading users...</Text>
-      </View>
-    )
-  }
-
-  if (isError) {
-    return (
-      <View style={styles.center}>
-        <Text>Error: {error.message}</Text>
-      </View>
-    )
-  }
 
   const userDetails = {
     profilePicture: getImage('avatar_1'),

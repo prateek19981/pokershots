@@ -14,7 +14,7 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     flex: 1,
-    paddingVertical: 10
+    paddingTop: 10
   },
   tabText: {
     fontSize: 14,

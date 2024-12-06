@@ -12,7 +12,12 @@ export const styles = StyleSheet.create({
   dateInfo: {
     flex: 1
   },
-  toggle: { height: 20, width: 20, borderRadius: 10, backgroundColor: colors.palette.white },
+  toggle: {
+    height: 20,
+    width: 20,
+    borderRadius: 10,
+    backgroundColor: colors.palette.white
+  },
   title: {
     fontSize: 16,
     fontWeight: 'bold',
@@ -62,6 +67,9 @@ export const styles = StyleSheet.create({
     paddingHorizontal: 3
   },
   activeText: {
+    color: colors.palette.white
+  },
+  inactiveText: {
     color: colors.palette.white
   },
   optionTextOutline: {
