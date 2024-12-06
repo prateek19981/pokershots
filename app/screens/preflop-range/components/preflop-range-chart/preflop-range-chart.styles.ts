@@ -1,5 +1,5 @@
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
-import { fonts } from 'app/theme/fonts'
+import { fonts } from '../../../../theme'
 
 export const styles = StyleSheet.create({
   RowContainer: {

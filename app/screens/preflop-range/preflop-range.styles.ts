@@ -1,9 +1,10 @@
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
-import { colors } from 'app/theme/colors'
-import { fonts } from 'app/theme/fonts'
+import { colors } from '../../theme/colors'
+import { fonts } from '../../theme/fonts'
 
 export const styles = StyleSheet.create({
   Container: {
+    height: '100%',
     backgroundColor: colors.palette.white,
   } as ViewStyle,
 

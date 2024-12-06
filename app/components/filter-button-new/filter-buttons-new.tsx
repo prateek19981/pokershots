@@ -115,7 +115,7 @@ export const FilterButtonsNew: FunctionComponent<FilterButtonsProps> = (props) =
   )
 
   return (
-    <View testID="games-lobby-filter" style={[styles.Container, !showViewAll && styles.ContainerNoViewAll]}>
+    <View style={[styles.Container, !showViewAll && styles.ContainerNoViewAll]}>
       {showViewAll ? (
         <FilterButton
           ref={mainButtonRef}

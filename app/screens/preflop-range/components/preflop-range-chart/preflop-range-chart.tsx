@@ -1,9 +1,9 @@
 import React from 'react'
 import { View, Text } from 'react-native'
-import { colors } from 'app/theme/colors'
+import { colors } from '../../../../theme'
 import { styles } from './preflop-range-chart.styles'
 import { FilterType, chartTable } from './preflop-range-chart.props'
-import { IFilterDetails } from '../preflop-range.props'
+import { IFilterDetails } from '../../preflop-range.props'
 
 interface PreflopRangeChart {
   filterDetails: IFilterDetails
@@ -11,15 +11,20 @@ interface PreflopRangeChart {
 
 export const PreflopRangeChart = (props: PreflopRangeChart) => {
   const { filterDetails } = props
-  const currentActiveFilter = filterDetails.filterShowAll
-    ? FilterType.FILTER_ALL
-    : filterDetails.filterTop
-    ? FilterType.FILTER_TOP
-    : filterDetails.filterMid
-    ? FilterType.FILTER_MID
-    : filterDetails.filterBottom
-    ? FilterType.FILTER_BOTTOM
-    : FilterType.FILTER_ALL
+
+  let currentActiveFilter: FilterType
+
+  if (filterDetails.filterShowAll) {
+    currentActiveFilter = FilterType.FILTER_ALL
+  } else if (filterDetails.filterTop) {
+    currentActiveFilter = FilterType.FILTER_TOP
+  } else if (filterDetails.filterMid) {
+    currentActiveFilter = FilterType.FILTER_MID
+  } else if (filterDetails.filterBottom) {
+    currentActiveFilter = FilterType.FILTER_BOTTOM
+  } else {
+    currentActiveFilter = FilterType.FILTER_ALL
+  }
 
   return (
     <View>

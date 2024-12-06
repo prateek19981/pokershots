@@ -7,8 +7,8 @@ import { IconHeaderProps } from './icon-header.props'
 import { styles } from './icon-header.styles'
 
 export const IconHeader: React.FunctionComponent<IconHeaderProps> = (props) => {
-  const { icon, style, disabled, onPress, color, size, hitSlop, testID } = props
-  const iconName = icon.toLowerCase()
+  const { icon, style, disabled, onPress, color, size, hitSlop, testID } = props || {}
+  const iconName = icon?.toLowerCase()
   return (
     <TouchableOpacity
       {...props}

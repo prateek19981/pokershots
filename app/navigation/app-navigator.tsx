@@ -70,6 +70,7 @@ const TabNavigator = () => (
   >
     <Tab.Screen name={ScreensMap.PokerShotHome.name} component={ScreensMap.PokerShotHome.component} />
     <Tab.Screen name={ScreensMap.FAQScreen.label} component={ScreensMap.FAQScreen.component} />
+    <Tab.Screen name={ScreensMap.PreflopRange.label} component={ScreensMap.PreflopRange.component} />
     <Tab.Screen
       name="More"
       component={ScreensMap.HandListingScreen.component}

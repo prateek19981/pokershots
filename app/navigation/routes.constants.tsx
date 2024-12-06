@@ -1,4 +1,4 @@
-import * as Screens from '@baazi-games/poker-shots/screens'
+import * as Screens from '../screens'
 
 export const ScreensMap = {
   PokerShotHome: {
@@ -31,12 +31,12 @@ export const ScreensMap = {
     route: '/ev-charts',
     component: Screens.EvChartsScreen
   },
-  // PreflopRange: {
-  //   name: 'PreflopRange',
-  //   label: 'Preflop Range',
-  //   route: 'pre-flop-range',
-  //   component: Screens.PreflopRange,
-  // },
+  PreflopRange: {
+    name: 'PreflopRange',
+    label: 'Preflop',
+    route: 'pre-flop-range',
+    component: Screens.PreflopRange,
+  },
   HandListingScreen: {
     name: 'HandListingScreen',
     label: 'HandListing',
@@ -62,7 +62,7 @@ const createWebRoutes = () => ({
     [ScreensMap.GameSessions.name]: ScreensMap.GameSessions.route,
     [ScreensMap.ChartsScreen.name]: ScreensMap.ChartsScreen.route,
     [ScreensMap.FAQScreen.name]: ScreensMap.FAQScreen.route,
-    // [ScreensMap.PreflopRange.name]: ScreensMap.PreflopRange.route,
+    [ScreensMap.PreflopRange.name]: ScreensMap.PreflopRange.route,
     [ScreensMap.EvChartsScreen.name]: ScreensMap.EvChartsScreen.route,
     [ScreensMap.HandListingScreen.name]: ScreensMap.HandListingScreen.route
   }

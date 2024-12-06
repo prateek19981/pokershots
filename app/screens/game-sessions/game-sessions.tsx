@@ -98,8 +98,8 @@ export const GameSessions: React.FC = () => {
             infoBoxes={INFO_SUPMMARY}
           />
         </View>
-        <CustomLineChart datasets={dataset1} labels={labels} withShadow={true} />
         <ProfitLossHeader />
+        <CustomLineChart datasets={dataset1} labels={labels} withShadow={true} />
         <EvChartsScreen />
       </ScrollView>
     </View>

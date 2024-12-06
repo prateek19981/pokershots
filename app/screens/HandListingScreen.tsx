@@ -3,6 +3,7 @@ import { StyleSheet, View, ViewStyle } from 'react-native'
 import { CustomFlashList } from 'app/components/custom-flash-list/custom-flash-list'
 import { HandListingCard } from 'app/components/hand-listing-card'
 import { colors } from '../theme'
+import { ScreenHeader } from '../components'
 
 const HAND_SESSION_ITEM_HEIGHT = 178
 
@@ -267,6 +268,7 @@ export const HandListingScreen = (): JSX.Element  => {
 
   return (
     <View style = {styles.Container}>
+      <ScreenHeader title={'Hand Listings'}/>
       <CustomFlashList
         estimatedItemSize={HAND_SESSION_ITEM_HEIGHT}
         data={handsData}
