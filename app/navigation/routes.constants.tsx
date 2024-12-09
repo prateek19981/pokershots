@@ -35,13 +35,19 @@ export const ScreensMap = {
     name: 'PreflopRange',
     label: 'Preflop',
     route: 'pre-flop-range',
-    component: Screens.PreflopRange,
+    component: Screens.PreflopRange
   },
   HandListingScreen: {
     name: 'HandListingScreen',
     label: 'HandListing',
     route: '/hand-listing',
     component: Screens.HandListingScreen
+  },
+  SearchAndCompare: {
+    name: 'SearchAndCompare',
+    label: 'Search',
+    route: '/search-and-compare',
+    component: Screens.SearchAndCompare
   },
   FAQScreen: {
     name: 'FAQScreen',
