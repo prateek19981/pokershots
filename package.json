@@ -13,7 +13,9 @@
     "lint": "eslint app --fix",
     "watchman:clean": "watchman watch-del './'; watchman watch-project './'",
     "patch": "patch-package",
-    "postinstall": "npm run patch"
+    "postinstall": "npm run patch",
+    "token:dev": "ENV=stag node get-token",
+    "token:prod": "ENV=prod node get-token"
   },
   "peerDependencies": {
     "@baazi-games/js-common-utils": "^0.2.42",
@@ -66,7 +68,6 @@
     "@types/react": "^18.3.12",
     "@types/react-native-svg-charts": "^5.0.16",
     "@types/react-native-vector-icons": "^6.4.18",
-    "react-native-vector-icons": "^10.1.0",
     "@typescript-eslint/eslint-plugin": "5.53.0",
     "@typescript-eslint/parser": "5.53.0",
     "axios": "^1.7.8",
@@ -108,12 +109,18 @@
     "react-native-svg": "15.4.0",
     "react-native-svg-charts": "5.4.0",
     "react-native-tab-view": "3.5.2",
-    "react-native-web": "^0.19.0", 
+    "react-native-vector-icons": "^10.1.0",
+    "react-native-web": "^0.19.0",
     "react-query": "^3.39.3",
     "typescript": "^5.0.0",
     "typescript-eslint": "8.6.0",
     "zustand": "^5.0.1"
   },
   "author": "",
-  "license": "ISC"
+  "license": "ISC",
+  "devDependencies": {
+    "fs": "^0.0.1-security",
+    "path": "^0.12.7",
+    "puppeteer": "^23.10.1"
+  }
 }

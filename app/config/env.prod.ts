@@ -4,7 +4,7 @@ export const coreEnv = {
   AUTH_ENV: 'prod',
 
   GAME_API_BASE_URL: 'https://prodmain.pokerbaazi.com',
-  API_BASE_URL: 'https://nxtgenapi.pokerbaazi.com',
+  API_BASE_URL: 'https://psa.pokerbaazi.com/ps',
   FAQ_BASE_URL: 'https://psa.pokerbaazi.com/ps/overview',
  
   // Remote Assets URL
