@@ -48,6 +48,12 @@ export const ScreensMap = {
     label: 'FAQs',
     route: '/faq-n-glossary',
     component: Screens.FAQScreen
+  },
+  EditDeleteTags: {
+    name: 'EditDeleteTagsScreen',
+    label: 'EditDeleteTags',
+    route: '/edit-tags',
+    component: Screens.EditTagsScreen
   }
 }
 
@@ -64,7 +70,8 @@ const createWebRoutes = () => ({
     [ScreensMap.FAQScreen.name]: ScreensMap.FAQScreen.route,
     [ScreensMap.PreflopRange.name]: ScreensMap.PreflopRange.route,
     [ScreensMap.EvChartsScreen.name]: ScreensMap.EvChartsScreen.route,
-    [ScreensMap.HandListingScreen.name]: ScreensMap.HandListingScreen.route
+    [ScreensMap.HandListingScreen.name]: ScreensMap.HandListingScreen.route,
+    [ScreensMap.EditDeleteTags.name]: ScreensMap.EditDeleteTags.route
   }
 })
 
