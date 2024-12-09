@@ -1,5 +1,4 @@
-/* eslint-disable react-native/no-unused-styles */
-/* eslint-disable react-native/no-color-literals */
+
 import { CustomImage } from 'app/components/custom-image';
 import { ScreenHeader } from 'app/components/screen-header';
 import React, { useState } from 'react'
@@ -9,6 +8,11 @@ interface Tag {
   id: number
   name: string
 }
+
+const TAG_ICON = require('../../assets/images/tagged-hands/tag.webp')
+const EDIT_ICON = require('../../assets/images/tagged-hands/edit.webp')
+const DELETE_ICON = require('../../assets/images/tagged-hands/delete.webp')
+const WARNING_ICON = require('../../assets/images/tagged-hands/warning.webp')
 
 export const  EditTagsScreen: React.FC = () => {
   const [mockTagData, setMockTagData] = useState<Tag[]>([
@@ -70,16 +74,16 @@ export const  EditTagsScreen: React.FC = () => {
         {mockTagData.map((tag) => (
           <View key={tag.id} style={styles.tagItem}>
             <View style={styles.tagNameContainer}>
-              <CustomImage source={require('../../assets/images/tagged-hands/tag.webp')} resizeMode='contain' />
+              <CustomImage source={TAG_ICON} resizeMode='contain' />
               <Text style={styles.tagText}>{tag.name}</Text>
             </View>
             <View style={styles.actionContainer}>
               <TouchableOpacity style={styles.actionButton} onPress={() => handleEditTag(tag)}>
-                <CustomImage source={require('../../assets/images/tagged-hands/edit.webp')} resizeMode='contain' />
+                <CustomImage source={EDIT_ICON} resizeMode='contain' />
 
               </TouchableOpacity>
               <TouchableOpacity style={styles.actionButton} onPress={() => handleDeleteTag(tag)}>
-                <CustomImage source={require('../../assets/images/tagged-hands/delete.webp')} resizeMode='contain' />
+                <CustomImage source={DELETE_ICON} resizeMode='contain' />
               </TouchableOpacity>
             </View>
           </View>
@@ -115,7 +119,7 @@ export const  EditTagsScreen: React.FC = () => {
           <View style={styles.modalContainer}>
             <View style={styles.modalContent}>
               <View style={styles.modalDelete}>
-                <CustomImage source={require('../../assets/images/tagged-hands/warning.webp')} resizeMode='contain' />
+                <CustomImage source={WARNING_ICON} resizeMode='contain' />
               </View>
               <Text style={styles.modalBody}>
                 Are you sure you want to delete the tag ?  
@@ -123,7 +127,7 @@ export const  EditTagsScreen: React.FC = () => {
               <Text style={styles.modalBody}>"{deletingTag.name}"</Text>
               <View style={styles.modalButtonContainer}>
                 <TouchableOpacity style={styles.editModal} onPress={handleCancelDelete}>
-                  <Text style={styles.modalButtonText}>Cancel</Text>
+                  <Text style={styles.modalCancelBtn}>Cancel</Text>
                 </TouchableOpacity>
                 <TouchableOpacity style={styles.modalButton} onPress={handleConfirmDelete}>
                   <Text style={styles.btnDelete}>Delete</Text>
@@ -253,6 +257,7 @@ const styles = StyleSheet.create({
     width: 156,
     height: 48,
     borderWidth: 1,
+    color: 'black'
   },
 
   btncancel: {
@@ -268,10 +273,15 @@ const styles = StyleSheet.create({
   },
 
   modalButtonText: {
-    color: 'black',
+    color: 'white',
     fontSize: 16,
     textAlign: 'center'
   },
-});
+  modalCancelBtn: {
+    color: 'black',
+    fontSize: 16,
+    textAlign: 'center'
+  }
+})
 
 export default EditTagsScreen;
