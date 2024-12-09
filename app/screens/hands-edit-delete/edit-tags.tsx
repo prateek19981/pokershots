@@ -98,8 +98,8 @@ export const  EditTagsScreen: React.FC = () => {
                 placeholder="Tag name"
               />
               <View style={styles.modalButtonContainer}>
-                <TouchableOpacity style={styles.modalButton} onPress={handleCancelEdit}>
-                  <Text style={styles.modalButtonText}>Cancel</Text>
+                <TouchableOpacity style={styles.editModal} onPress={handleCancelEdit}>
+                  <Text style={styles.btncancel}>Cancel</Text>
                 </TouchableOpacity>
                 <TouchableOpacity style={styles.modalButton} onPress={handleSaveTag}>
                   <Text style={styles.modalButtonText}>Save</Text>
@@ -114,16 +114,19 @@ export const  EditTagsScreen: React.FC = () => {
         <Modal visible={!!deletingTag} animationType="slide" transparent>
           <View style={styles.modalContainer}>
             <View style={styles.modalContent}>
-              <Text style={styles.modalTitle}>Delete Tag</Text>
+              <View style={styles.modalDelete}>
+                <CustomImage source={require('../../assets/images/tagged-hands/warning.webp')} resizeMode='contain' />
+              </View>
               <Text style={styles.modalBody}>
-                Are you sure you want to delete the tag "{deletingTag.name}"?
+                Are you sure you want to delete the tag ?  
               </Text>
+              <Text style={styles.modalBody}>"{deletingTag.name}"</Text>
               <View style={styles.modalButtonContainer}>
-                <TouchableOpacity style={styles.modalButton} onPress={handleCancelDelete}>
+                <TouchableOpacity style={styles.editModal} onPress={handleCancelDelete}>
                   <Text style={styles.modalButtonText}>Cancel</Text>
                 </TouchableOpacity>
-                <TouchableOpacity style={[styles.modalButton, styles.deleteButton]} onPress={handleConfirmDelete}>
-                  <Text style={[styles.modalButtonText, styles.deleteButtonText]}>Delete</Text>
+                <TouchableOpacity style={styles.modalButton} onPress={handleConfirmDelete}>
+                  <Text style={styles.btnDelete}>Delete</Text>
                 </TouchableOpacity>
               </View>
             </View>
@@ -206,6 +209,20 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
     marginBottom: 16,
   },
+
+  modalDelete: {
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginBottom: 20,
+  
+  },
+
+  modalBody: {
+    marginBottom: 20,
+    textAlign: 'center'
+  },
+
+
   modalInput: {
     borderWidth: 1,
     borderColor: '#ccc',
@@ -218,7 +235,7 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
   },
   modalButton: {
-    backgroundColor: '#007AFF',
+    backgroundColor: '#041B67',
     paddingVertical: 12,
     paddingHorizontal: 20,
     borderRadius: 8,
@@ -226,10 +243,33 @@ const styles = StyleSheet.create({
     width: 156,
     height: 48,
   },
-  modalButtonText: {
+
+  editModal: {
+    backgroundColor: 'white',
+    paddingVertical: 12,
+    paddingHorizontal: 20,
+    borderRadius: 8,
+    marginLeft: 12,
+    width: 156,
+    height: 48,
+    borderWidth: 1,
+  },
+
+  btncancel: {
+    fontSize: 16,
+    textAlign: 'center',
+    color: 'black',
+  },
+
+  btnDelete: {
     color: 'white',
     fontSize: 16,
-    fontWeight: 'bold',
+    textAlign: 'center'
+  },
+
+  modalButtonText: {
+    color: 'black',
+    fontSize: 16,
     textAlign: 'center'
   },
 });
