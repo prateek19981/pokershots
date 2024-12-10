@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import Icon from 'react-native-vector-icons/MaterialCommunityIcons'
+import {MaterialCommunityIcons as Icon} from '@expo/vector-icons'
 import { styles } from './data-selection.styles'
 import { View, Text, TouchableOpacity, StyleSheet, ViewStyle, TextStyle } from 'react-native'
 import { palette } from 'app/theme/palette'
