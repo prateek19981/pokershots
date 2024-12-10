@@ -37,18 +37,16 @@ const DefaultStatusBarProps: StatusBarProps = {
   showHideTransition: 'fade'
 }
 
-const BackButtonComponent = ({ backButtonColor, onBackButtonPress, isModal }) => {
-  return (
-    <IconHeader
-      onPress={onBackButtonPress}
-      icon={isModal && Device.isIOS ? 'header-cross' : 'header-back'}
-      size={34}
-      color={backButtonColor}
-      style={styles.IconBack}
-      hitSlop={styles.IconBackHitSlop}
-    />
-  )
-}
+const BackButtonComponent = ({ backButtonColor, onBackButtonPress, isModal }) => (
+  <IconHeader
+    onPress={onBackButtonPress}
+    icon={isModal && Device.isIOS ? 'header-cross' : 'header-back'}
+    size={34}
+    color={backButtonColor}
+    style={styles.IconBack}
+    hitSlop={styles.IconBackHitSlop}
+  />
+)
 
 const HeaderLeftComponent = (props: any) => {
   const { showBackButton = true, backButtonColor = colors.headerTitleColor, onBackButtonPress, isModal } = props
@@ -61,17 +59,13 @@ const HeaderLeftComponent = (props: any) => {
   )
 }
 
-const HeaderRightComponent = ({ rightComponent }) => {
-  return <View style={styles.ContainerRight}>{rightComponent as ReactNode}</View>
-}
+const HeaderRightComponent = ({ rightComponent }) => <View style={styles.ContainerRight}>{rightComponent as ReactNode}</View>
 
-const HeaderCenterComponent = ({ styles, title, titleStyle }) => {
-  return (
-    <TouchableOpacity style={styles.CenterContainer}>
-      <Text style={[styles.HeaderTitle, titleStyle]}>{title}</Text>
-    </TouchableOpacity>
-  )
-}
+const HeaderCenterComponent = ({ styles, title, titleStyle }) => (
+  <TouchableOpacity style={styles.CenterContainer}>
+    <Text style={[styles.HeaderTitle, titleStyle]}>{title}</Text>
+  </TouchableOpacity>
+)
 
 const getTitleComponent = (
   titleColor: ColorValue,

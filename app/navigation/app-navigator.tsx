@@ -69,9 +69,10 @@ const TabNavigator = () => (
     })}
   >
     <Tab.Screen name={ScreensMap.PokerShotHome.name} component={ScreensMap.PokerShotHome.component} />
-    <Tab.Screen name={ScreensMap.FAQScreen.label} component={ScreensMap.FAQScreen.component} />
-    <Tab.Screen name={ScreensMap.PreflopRange.label} component={ScreensMap.PreflopRange.component} />
-    <Tab.Screen name={ScreensMap.EditDeleteTags.label} component={ScreensMap.EditDeleteTags.component} />
+    <Tab.Screen name={ScreensMap.SearchAndCompare.name} component={ScreensMap.SearchAndCompare.component} />
+    {/* <Tab.Screen name={ScreensMap.FAQScreen.label} component={ScreensMap.FAQScreen.component} /> */}
+    {/* <Tab.Screen name={ScreensMap.PreflopRange.label} component={ScreensMap.PreflopRange.component} />
+    <Tab.Screen name={ScreensMap.EditDeleteTags.label} component={ScreensMap.EditDeleteTags.component} /> */}
 
     <Tab.Screen
       name="More"

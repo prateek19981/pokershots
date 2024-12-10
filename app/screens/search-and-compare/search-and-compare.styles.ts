@@ -1,0 +1,39 @@
+import { colors } from 'app/theme/colors'
+import { Device } from 'app/utils/device'
+import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
+
+export const styles = StyleSheet.create({
+  Container: {
+    flex: 1
+  } as ViewStyle,
+
+  SearchContainer: {
+    backgroundColor: colors.headerColor,
+    height: Device.verticalScale(40),
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingVertical: Device.horizontalScale(10),
+    paddingHorizontal: Device.horizontalScale(20)
+  } as ViewStyle,
+
+  SearchBox: {
+    backgroundColor: colors.palette.blue18,
+    width: '100%',
+    height: '100%',
+    borderRadius: 8,
+    paddingHorizontal: Device.horizontalScale(10),
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 15
+  } as ViewStyle,
+
+  SearchPlaceholder: {
+    color: colors.palette.white
+  } as TextStyle,
+
+  SearchInput: {
+    width: '90%',
+    height: '100%',
+    color: colors.palette.white
+  } as ViewStyle
+})

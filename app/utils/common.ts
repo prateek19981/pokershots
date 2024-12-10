@@ -1,0 +1,19 @@
+/**
+ * Common JS functions
+ *
+ */
+
+/**
+ *
+ * @param fn The function which needs to be debounced
+ * @param delay The number of milliseconds to wait
+ * @returns What the function will return
+ */
+
+export const debounce = <T extends (...args: any[]) => void>(fn: T, delay: number): (...args: Parameters<T>) => void => {
+  let timer: ReturnType<typeof setTimeout>
+  return (...args: Parameters<T>): void => {
+    if (timer) clearTimeout(timer)
+    timer = setTimeout(() => fn(...args), delay)
+  }
+}

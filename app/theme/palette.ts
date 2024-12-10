@@ -760,6 +760,7 @@ export const palette = {
   green12: 'rgba(34, 195, 71, 0.12)',
 
   blueCDE: '#CDE2FF',
+  blue18: '#182D73',
   blue1F2: '#1F2231',
   blue1619: '#161928',
   blueD8: '#2779D8',
