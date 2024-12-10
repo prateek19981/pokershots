@@ -1,18 +1,17 @@
-import { ApiService } from "@baazi-games/js-api-services"
-import { config } from "@baazi-games/poker-shots/config"
+import { ApiService } from '@baazi-games/js-api-services'
+import { config } from '@baazi-games/poker-shots/config'
+import { API_TOKEN } from 'token'
 
 const apiLogger = {
-  log: (message: string): void => { 
+  log: (message: string): void => {
   },
-  error: (message: string): void => { 
+  error: (message: string): void => {
   },
-  onRequest: (): void => { 
+  onRequest: (): void => {
   },
-  onResponse: (): void => { 
+  onResponse: (): void => {
   }
 }
-
-
 
 interface User {
   [key: string]: any
@@ -36,8 +35,6 @@ export interface ErrorHandlerType {
   isEnable: boolean
 }
 
-
-
 interface CustomOptions {
   errorHandler: ErrorHandlerType
   isRelease: boolean
@@ -51,25 +48,24 @@ export declare enum LogLevel {
 }
 
 export interface LoggerType {
-  init: (customOptions: CustomOptions) => void,
-  setEnableLogs: (enable: boolean) => void,
-  printLogs: (logLevel: LogLevel, message: string[]) => void,
-  log: (...messages: any[]) => void,
-  info: (...messages: any[]) => void,
-  error: (errorMessage: string, error: Error | unknown) => void,
-  warn: (...messages: any[]) => void,
-  deleteFiles: () => void,
-  getLogFiles: () => void,
-  logsEnabled: boolean,
-  isRelease: boolean,
-  ErrorHandler: ErrorHandlerType | undefined,
+  init: (customOptions: CustomOptions) => void
+  setEnableLogs: (enable: boolean) => void
+  printLogs: (logLevel: LogLevel, message: string[]) => void
+  log: (...messages: any[]) => void
+  info: (...messages: any[]) => void
+  error: (errorMessage: string, error: Error | unknown) => void
+  warn: (...messages: any[]) => void
+  deleteFiles: () => void
+  getLogFiles: () => void
+  logsEnabled: boolean
+  isRelease: boolean
+  ErrorHandler: ErrorHandlerType | undefined
 }
-
 
 export interface AppConfigType {
   ErrorHandler: ErrorHandlerType | null
-  Logger: LoggerType | null,
-  Device: any,
+  Logger: LoggerType | null
+  Device: any
   init: (params: any) => void
 }
 
@@ -79,7 +75,8 @@ export const AppInitialization: AppConfigType = {
   ErrorHandler: null,
 
   init({ getNewFirebaseToken, getDecodedTokenResult }) {
-    ApiService.getInstance().init({
+    // TODO @Ayush @pankaj hard coded token to removed from here.
+    ApiService.getInstance(API_TOKEN).init({
       configType: config.AUTH_ENV,
       config,
       commonRequestParams: { app_type: 'app_type' }, // TODO: Replace this
@@ -89,4 +86,3 @@ export const AppInitialization: AppConfigType = {
     })
   }
 }
-

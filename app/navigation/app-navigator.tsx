@@ -11,6 +11,7 @@ import { styles } from './app-navigator.styles'
 import { fontSources, palette } from '../theme'
 import { useFonts } from 'expo-font'
 import { initIcons } from '@baazi-games/rn-icomoon'
+import { AppInitialization } from 'app/services/aap-initialization'
 
 // Bottom Tab Navigator
 const Tab = createBottomTabNavigator()
@@ -104,6 +105,7 @@ export const AppNavigator = () => {
   useFonts(fontSources)
   useEffect(() => {
     initIcons()
+    AppInitialization.init({})
   }, [])
 
   return (
