@@ -76,6 +76,7 @@ const TabNavigator = () => (
     {/* <Tab.Screen name={ScreensMap.PreflopRange.label} component={ScreensMap.PreflopRange.component} />
     <Tab.Screen name={ScreensMap.EditDeleteTags.label} component={ScreensMap.EditDeleteTags.component} /> */}
 
+    <Tab.Screen name={ScreensMap.InsightsScreen.label} component={ScreensMap.InsightsScreen.component} />
     <Tab.Screen
       name="More"
       component={ScreensMap.HandListingScreen.component}

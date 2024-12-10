@@ -11,7 +11,7 @@ export const ScreensMap = {
     name: 'InsightsScreen',
     label: 'INSIGHTS',
     route: '/insight',
-    component: Screens.InsigthScreen
+    component: Screens.InsightScreen
   },
   ChartsScreen: {
     name: 'ChartsScreen',

@@ -18,34 +18,34 @@ const CARD_HEIGHT = (86 / 58) * CARD_WIDTH
 export const CustomInfoBox: React.FC<InfoBoxProps> = (props) => {
   const { infoBoxTitle = '', infoBoxValue = '', infoBoxChipContent = '', isTopHand = false, height, width, backgroundColor } = props
   const styles = StyleSheet.create({
-    infoBox: {
-      height: height,
+    InfoBox: {
       width: width,
       flexDirection: 'column',
       justifyContent: 'space-between',
       backgroundColor: backgroundColor,
       borderRadius: 16,
-      padding: 16
+      padding: 16,
+      flexWrap: 'nowrap',
     },
-    value: {
-      fontSize: 24,
+    Value: {
+      fontSize: 22,
       fontWeight: '800'
     },
-    content: {
+    Content: {
       fontSize: 14,
       flexDirection: 'row',
       justifyContent: 'space-between'
     },
-    cardIcon: {
+    CardIcon: {
       width: CARD_WIDTH,
       height: CARD_HEIGHT,
       borderRadius: 2
     } as ViewStyle,
-    cards: {
+    Cards: {
       flexDirection: 'row',
       justifyContent: 'flex-start'
     } as ViewStyle,
-    chip: {
+    Chip: {
       height: 16,
       justifyContent: 'center',
       alignItems: 'center',
@@ -54,8 +54,12 @@ export const CustomInfoBox: React.FC<InfoBoxProps> = (props) => {
       backgroundColor: palette.white,
       color: palette.black
     },
-    chipText: {
+    ChipText: {
       fontSize: 9
+    },
+    Title: {
+      fontSize: 11,
+      marginBottom: 10
     }
   })
   const cards: Array<any> = []
@@ -67,23 +71,23 @@ export const CustomInfoBox: React.FC<InfoBoxProps> = (props) => {
     for (let i = 0; i < renderCards.length; i++) {
       const left = overlap ? -i * 3 : 0
       cards.push(
-        <IconCard deckType={'classic'} key={`key${i}`} cardType={renderCards[i]} style={[styles.cardIcon, { marginRight, left }]} />
+        <IconCard deckType={'classic'} key={`key${i}`} cardType={renderCards[i]} style={[styles.CardIcon, { marginRight, left }]} />
       )
     }
-    return <View style={styles.cards}>{cards}</View>
+    return <View style={styles.Cards}>{cards}</View>
   }
 
   return (
-    <View style={styles.infoBox}>
-      <View style={styles.content}>
-        <Text>{infoBoxTitle}</Text>
+    <View style={styles.InfoBox}>
+      <View style={styles.Content}>
+        <Text style={styles.Title}>{infoBoxTitle}</Text>
         {!!infoBoxChipContent && (
-          <View style={styles.chip}>
-            <Text style={styles.chipText}>{infoBoxChipContent}</Text>
+          <View style={styles.Chip}>
+            <Text style={styles.ChipText}>{infoBoxChipContent}</Text>
           </View>
         )}
       </View>
-      {isTopHand ? renderDeck() : <Text style={styles.value}>{infoBoxValue || ''}</Text>}
+      {isTopHand ? renderDeck() : <Text style={styles.Value}>{infoBoxValue || ''}</Text>}
     </View>
   )
 }

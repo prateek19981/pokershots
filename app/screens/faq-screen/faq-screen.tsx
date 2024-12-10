@@ -6,7 +6,7 @@ import {
 } from 'react-native'
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
 import { colors } from '../../theme'
-import { QnAList } from '@baazi-games/poker-shots/components'
+import { QnAList, ScreenHeader } from '@baazi-games/poker-shots/components'
 import { makeTopTabBarScreenOptions } from 'app/navigation/navigator-styles'
 import { FAQ_TABS } from '../../constants'
 import { styles } from './faq-screen.styles'
@@ -14,10 +14,9 @@ import { styles } from './faq-screen.styles'
 const screenWidth = Dimensions.get('screen').width
 const Tab = createMaterialTopTabNavigator()
 
-export const TAB_BAR_TOURNEY_DETAILS_HEIGHT = 55
-export const TAB_BAR_DEFAULT_HEIGHT = 46
+const TAB_BAR_DEFAULT_HEIGHT = 46
 
-export const tabOptions = (colors, isDark) =>
+const tabOptions = (colors, isDark) =>
   makeTopTabBarScreenOptions(colors, isDark, false, 2, TAB_BAR_DEFAULT_HEIGHT, {
     tabBarIndicatorStyle: {
       backgroundColor: colors.palette.blue67,
@@ -56,6 +55,8 @@ export const FAQScreen = () => {
   const topTabBarScreenOptions = tabOptions(colors, false)
 
   return (
+    <>
+    <ScreenHeader title={"FAQs"} />
     <Tab.Navigator
       screenOptions={topTabBarScreenOptions}
       initialLayout={{ width: screenWidth, height: 100 }}
@@ -77,5 +78,6 @@ export const FAQScreen = () => {
         </Tab.Screen>
       ))}
     </Tab.Navigator>
+    </>
   )
 }
