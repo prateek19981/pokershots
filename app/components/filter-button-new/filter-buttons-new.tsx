@@ -27,7 +27,7 @@ export interface FilterButtonsProps {
 }
 
 export const FilterButtonsNew: FunctionComponent<FilterButtonsProps> = (props) => {
-  const { filterDetails, showViewAll = true, onViewAllFiltersPress, filters, mainFilterTitle = 'Filter', applyFilter, multiSelectAllowed = false } = props
+  const { filterDetails, showViewAll = false, onViewAllFiltersPress, filters, mainFilterTitle = 'Filter', applyFilter, multiSelectAllowed = false } = props
 
   const totalFilterCount = filterDetails.numberOfFilters
 
