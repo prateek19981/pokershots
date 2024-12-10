@@ -1,9 +1,12 @@
 import React from 'react'
-import { View, Text, TouchableWithoutFeedback } from 'react-native'
+import { Text, TouchableWithoutFeedback, View } from 'react-native'
 import { styles } from './home-detail-card.style'
 import { Device } from 'app/utils/device'
-import { BannerCard } from './banner-card'
 import { CustomInfoBox } from '../CustomInfoBox'
+import { DetailCardBanner } from '../DetailCardBanner'
+import { CustomImageSource } from '../custom-image'
+import { colors } from 'app/theme/colors'
+import Icon from '@expo/vector-icons/EvilIcons'
 
 interface ICustomInfoBoxData {
   title: string
@@ -19,6 +22,9 @@ interface IHomeDetailCardProps {
   infoBoxes: ICustomInfoBoxData[]
   onPress?: () => void
   showHeader?: boolean
+  bannerTitle: string
+  bannerSubTitle: string
+  bannerImage: CustomImageSource
 }
 
 const INFO_SUPMMARY = [
@@ -51,16 +57,24 @@ export const HomeDetailCard: React.FC<IHomeDetailCardProps> = ({
   timePlayed = '2232 Minutes',
   infoBoxes = INFO_SUPMMARY,
   onPress,
-  showHeader = true
+  showHeader = true,
+  bannerTitle = '',
+  bannerSubTitle = '',
+  bannerImage
 }) => (
   <TouchableWithoutFeedback onPress={onPress}>
     <View style={[styles.detailsContainer, !showHeader && styles.containerWithoutStyles]}>
-      {!!showHeader && <View>
-        <Text>Time Played</Text>
-      </View>}
-      {!!showHeader && <View>
-        <Text style={styles.heading}>{timePlayed}</Text>
-      </View>}
+      {!!showHeader && (
+        <View style={styles.detailCardHeader}>
+          <Text>Time Played</Text>
+          <Icon name={'chevron-right'} size={20} color={colors.palette.black} />
+        </View>
+      )}
+      {!!showHeader && (
+        <View>
+          <Text style={styles.heading}>{timePlayed}</Text>
+        </View>
+      )}
       <View style={styles.childBox}>
         {infoBoxes.map((box, index) => (
           <CustomInfoBox
@@ -74,8 +88,8 @@ export const HomeDetailCard: React.FC<IHomeDetailCardProps> = ({
             backgroundColor={box.backgroundColor}
           />
         ))}
+        {!!showHeader && <DetailCardBanner bannerTitle={bannerTitle} bannerSubTitle={bannerSubTitle} bannerImage={bannerImage} />}
       </View>
-      {!!showHeader && <BannerCard />}
     </View>
   </TouchableWithoutFeedback>
 )

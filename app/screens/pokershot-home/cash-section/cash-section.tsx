@@ -5,15 +5,18 @@ import { HomeDetailCard } from 'app/components/DetailCard'
 import { DateSelection } from '../date-selection/data-selection'
 import { ScreensMap } from 'app/navigation/routes.constants'
 import { styles } from './cash-section.style'
+import SupremeHand from './images/supreme-hand.webp'
+import MegaSplash from './images/mega-splash.webp'
+import { getImage } from 'app/assets/images'
 
 type Section = {
   type: string
   label: string
-};
+}
 
 type CashComponentSectionProps = {
   sections: Section[]
-};
+}
 
 const INFO_SUMMARY = [
   { title: 'Sessions Played', value: '443', backgroundColor: '#CBCAFF' },
@@ -37,7 +40,14 @@ export const CashComponentSection: React.FC<CashComponentSectionProps> = ({ sect
       return (
         <View style={styles.SummaryContainer}>
           <DateSelection />
-          <HomeDetailCard period={period} onPress={navigateToSessionDetails} infoBoxes={INFO_SUMMARY} />
+          <HomeDetailCard
+            period={period}
+            onPress={navigateToSessionDetails}
+            infoBoxes={INFO_SUMMARY}
+            bannerTitle="Supreme Hand"
+            bannerSubTitle="Won Big hand this week"
+            bannerImage={getImage('supreme_hand')}
+          />
         </View>
       )
     }
@@ -46,7 +56,14 @@ export const CashComponentSection: React.FC<CashComponentSectionProps> = ({ sect
       return (
         <View style={styles.SummaryContainer}>
           <DateSelection isLast={true} />
-          <HomeDetailCard period={period} onPress={navigateToSessionDetails} infoBoxes={INFO_SUMMARY} />
+          <HomeDetailCard
+            period={period}
+            onPress={navigateToSessionDetails}
+            infoBoxes={INFO_SUMMARY}
+            bannerTitle="Won Mega Splash"
+            bannerSubTitle="That's a mega win!"
+            bannerImage={getImage('mega_splash')}
+          />
         </View>
       )
     }
@@ -56,11 +73,7 @@ export const CashComponentSection: React.FC<CashComponentSectionProps> = ({ sect
 
   return (
     <View>
-      <FlatList
-        data={sections}
-        renderItem={renderSection}
-        keyExtractor={(item, index) => `${index}_${item.label}`}
-      />
+      <FlatList data={sections} renderItem={renderSection} keyExtractor={(item, index) => `${index}_${item.label}`} />
     </View>
   )
 }
