@@ -35,5 +35,21 @@ export const styles = StyleSheet.create({
     width: '90%',
     height: '100%',
     color: colors.palette.white
+  } as ViewStyle,
+
+  ListContainer: {
+    flexGrow: 1,
+    backgroundColor: colors.palette.white,
+    paddingHorizontal: Device.horizontalScale(20),
+    paddingBottom: Device.verticalScale(120)
+  } as ViewStyle,
+
+  InnerList: {
+    justifyContent: 'center',
+    marginTop: Device.verticalScale(10)
+  } as ViewStyle,
+
+  Seperator: {
+    height: Device.verticalScale(10)
   } as ViewStyle
 })
