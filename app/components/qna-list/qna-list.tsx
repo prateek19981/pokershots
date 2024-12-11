@@ -4,7 +4,7 @@ import { palette } from 'app/theme/palette'
 import React, { useCallback, useEffect, useState } from 'react'
 import { View, Text, ScrollView, ActivityIndicator } from 'react-native'
 import Accordion from 'react-native-collapsible/Accordion'
-import Icon from 'react-native-vector-icons/AntDesign'
+import { Ionicons } from '@expo/vector-icons';
 import { useQuery } from '@tanstack/react-query'
 import { styles } from './qna-list.styles'
 
@@ -50,7 +50,7 @@ export const QnAList = (props: QnAListProps) => {
             ]}
           >
             <Text style={styles.QuestionText}>{section?._source?.question}</Text>
-            <Icon
+            <Ionicons
               name={'down'}
               style={[styles.ExpandIcon, transformStyle]}
               size={16}
