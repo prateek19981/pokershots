@@ -12,6 +12,7 @@ import { fontSources, palette } from '../theme'
 import { useFonts } from 'expo-font'
 import { initIcons } from '@baazi-games/rn-icomoon'
 import { AppInitialization } from 'app/services/aap-initialization'
+import { GestureHandlerRootView } from 'react-native-gesture-handler'
 
 // Bottom Tab Navigator
 const Tab = createBottomTabNavigator()
@@ -123,7 +124,7 @@ export const AppNavigator = () => {
           <Stack.Screen name={ScreensMap.ChartsScreen.name} component={ScreensMap.ChartsScreen.component} />
           <Stack.Screen name={ScreensMap.GameSessions.name} component={ScreensMap.GameSessions.component} />
           <Stack.Screen name={ScreensMap.FAQScreen.name} component={ScreensMap.FAQScreen.component} />
-          {/* <Stack.Screen name={ScreensMap.PreflopRange.name} component={ScreensMap.PreflopRange.component} options={{ headerShown: false }} /> */}
+          <Stack.Screen name={ScreensMap.PreflopRange.name} component={ScreensMap.PreflopRange.component} options={{ headerShown: false }} />
           <Stack.Screen name={ScreensMap.HandListingScreen.name} component={ScreensMap.HandListingScreen.component} />
           <Stack.Screen name={ScreensMap.EditDeleteTags.name} component={ScreensMap.EditDeleteTags.component} />
         </Stack.Navigator>
@@ -134,11 +135,15 @@ export const AppNavigator = () => {
 }
 
 // App Entry Point
-export const RootRoutes = () => <NavigationContainer
-  linking={{
-    prefixes: ['http://localhost:8081', 'myapp://'], // Customize prefixes as per your app's URL
-    config: WebRoutesConfig
-  }}
->
-  <AppNavigator />
-</NavigationContainer>
+export const RootRoutes = () => (
+  <GestureHandlerRootView style={{flex: 1}}>
+    <NavigationContainer
+      linking={{
+        prefixes: ['http://localhost:8081', 'myapp://'], // Customize prefixes as per your app's URL
+        config: WebRoutesConfig
+      }}
+    >
+      <AppNavigator />
+    </NavigationContainer>
+  </GestureHandlerRootView>
+)

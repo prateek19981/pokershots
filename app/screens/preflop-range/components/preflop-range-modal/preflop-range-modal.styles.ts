@@ -1,0 +1,105 @@
+import { colors } from 'app/theme/colors'
+import { fonts } from 'app/theme/fonts'
+import { Device } from 'app/utils/device'
+import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
+
+const MODAL_HEIGHT = Device.screenHeight * 0.45
+
+export const styles = StyleSheet.create({
+  ModalContainer: {
+    justifyContent: 'flex-end'
+  } as ViewStyle,
+
+  HeaderContainer: {
+    backgroundColor: colors.palette.blue04,
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderTopLeftRadius: 20,
+    borderTopRightRadius: 20,
+    paddingVertical: 9
+  } as ViewStyle,
+
+  HeaderText: {
+    fontSize: 14,
+    fontFamily: fonts.semibold,
+    color: colors.palette.white
+  } as TextStyle,
+
+  Container: {
+    height: MODAL_HEIGHT,
+    backgroundColor: colors.palette.white
+  } as ViewStyle,
+
+  FilterContainer: {
+    marginTop: 12
+  } as ViewStyle,
+
+  PreflopActionsContainer: {
+    marginVertical: 16,
+    paddingHorizontal: 16
+  } as ViewStyle,
+
+  PreflopActionsHeading: {
+    fontSize: 14,
+    fontFamily: fonts.bold,
+    color: colors.palette.black212
+  } as TextStyle,
+
+  PreflopActionsItemContainer: {
+    flexDirection: 'row',
+    marginTop: 16,
+    justifyContent: 'space-between',
+    alignItems: 'center'
+  } as ViewStyle,
+
+  PreflopActionItem: {
+    flexDirection: 'row'
+  } as ViewStyle,
+
+  PreflopActionItemValue: {
+    fontSize: 12,
+    fontFamily: fonts.bold,
+    color: colors.palette.black212
+  } as TextStyle,
+
+  PreflopActionItemKey: {
+    fontSize: 12,
+    fontFamily: fonts.medium,
+    color: colors.palette.greyA6A,
+    marginTop: 4
+  } as TextStyle,
+
+  PreflopActionItemLineBreak: {
+    height: 22,
+    width: 1,
+    backgroundColor: colors.palette.greyE9E,
+    marginTop: 6,
+    marginLeft: 22
+  } as ViewStyle,
+
+  PreflopActionSubTextContainer: {
+    flexDirection: 'row',
+    marginTop: 16,
+    justifyContent: 'center',
+    alignItems: 'center',
+    backgroundColor: colors.palette.greyF2,
+    paddingVertical: 5,
+    borderRadius: 20
+  } as ViewStyle,
+
+  PreflopActionSubText: {
+    fontSize: 10,
+    fontFamily: fonts.regular,
+    color: colors.palette.blue04
+  } as TextStyle,
+
+  PreflopActionSubTextBold: {
+    fontFamily: fonts.bold
+  } as TextStyle,
+
+  LineBreak: {
+    height: 1,
+    backgroundColor: colors.palette.greyE9E,
+    marginHorizontal: 16
+  } as ViewStyle
+})

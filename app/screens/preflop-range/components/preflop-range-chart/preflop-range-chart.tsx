@@ -1,5 +1,5 @@
-import React from 'react'
-import { View, Text } from 'react-native'
+import React, { memo, useMemo } from 'react'
+import { View, Text, TouchableOpacity } from 'react-native'
 import { colors } from '../../../../theme'
 import { styles } from './preflop-range-chart.styles'
 import { FilterType, chartTable } from './preflop-range-chart.props'
@@ -7,49 +7,67 @@ import { IFilterDetails } from '../../preflop-range.props'
 
 interface PreflopRangeChart {
   filterDetails: IFilterDetails
+  onItemPress: (...args) => void
 }
 
-export const PreflopRangeChart = (props: PreflopRangeChart) => {
-  const { filterDetails } = props
+interface PreflopChartCellProps {
+  cell: { label: string; filterType: FilterType }
+  currentActiveFilter: FilterType
+  onItemPress: (...args) => void
+}
 
-  let currentActiveFilter: FilterType
-
-  if (filterDetails.filterShowAll) {
-    currentActiveFilter = FilterType.FILTER_ALL
-  } else if (filterDetails.filterTop) {
-    currentActiveFilter = FilterType.FILTER_TOP
-  } else if (filterDetails.filterMid) {
-    currentActiveFilter = FilterType.FILTER_MID
-  } else if (filterDetails.filterBottom) {
-    currentActiveFilter = FilterType.FILTER_BOTTOM
-  } else {
-    currentActiveFilter = FilterType.FILTER_ALL
+const PreflopChartCell = memo((props: PreflopChartCellProps) => {
+  const { cell, currentActiveFilter, onItemPress } = props
+  const getCellColor = (filterType: FilterType): string => {
+    switch (filterType) {
+      case FilterType.FILTER_TOP:
+        return colors.palette.green92D
+      case FilterType.FILTER_MID:
+        return colors.palette.yellowF3F
+      default:
+        return colors.palette.redFA
+    }
   }
+
+  const getOpacityStyle = (filterType: FilterType): object | null => {
+    if (currentActiveFilter === FilterType.FILTER_ALL) return null
+    return filterType !== currentActiveFilter ? { opacity: 0.3 } : null
+  }
+
+  const cellColor = getCellColor(cell.filterType)
+  const opacityStyle = getOpacityStyle(cell.filterType)
+
+  const [firstCard, secondCard, cardType] = cell?.label ?? []
+  return (
+    <TouchableOpacity
+      style={[styles.CellContainer, { backgroundColor: cellColor }, opacityStyle]}
+      onPress={() => onItemPress(firstCard, secondCard, cardType)}
+    >
+      {!!cell?.label && <Text style={styles.CellText}>{cell?.label}</Text>}
+    </TouchableOpacity>
+  )
+})
+
+export const PreflopRangeChart = memo((props: PreflopRangeChart) => {
+  const { filterDetails, onItemPress } = props
+
+  const currentActiveFilter = useMemo((): FilterType => {
+    if (filterDetails.filterShowAll) return FilterType.FILTER_ALL
+    if (filterDetails.filterTop) return FilterType.FILTER_TOP
+    if (filterDetails.filterMid) return FilterType.FILTER_MID
+    if (filterDetails.filterBottom) return FilterType.FILTER_BOTTOM
+    return FilterType.FILTER_ALL
+  }, [filterDetails])
 
   return (
     <View>
       {chartTable.map((row, rowIdx) => (
         <View key={rowIdx} style={styles.RowContainer}>
-          {row.map((cell, colIdx) => {
-            const colorCoding = {
-              backgroundColor:
-                cell?.filterType === FilterType.FILTER_TOP
-                  ? colors.palette.green92D
-                  : cell.filterType === FilterType.FILTER_MID
-                  ? colors.palette.yellowF3F
-                  : colors.palette.redFA
-            }
-
-            const opacityStyle =
-              currentActiveFilter === FilterType.FILTER_ALL ? null : cell?.filterType !== currentActiveFilter ? { opacity: 0.7 } : null
-            return (
-              <View key={`${rowIdx}-${colIdx}`} style={[styles.CellContainer, colorCoding, opacityStyle]}>
-                <Text style={styles.CellText}>{cell?.label}</Text>
-              </View>
-            )
-          })}
+          {row.map((cell, colIdx) => (
+            <PreflopChartCell key={`${rowIdx}-${colIdx}`} cell={cell} currentActiveFilter={currentActiveFilter} onItemPress={onItemPress} />
+          ))}
         </View>
       ))}
     </View>
   )
-}
+})

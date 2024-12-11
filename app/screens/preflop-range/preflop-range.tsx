@@ -1,10 +1,10 @@
-import React, { FC } from 'react'
+import React, { useRef, useCallback } from 'react'
 import { Text, View, ScrollView } from 'react-native'
 import { FilterButtonsNew, ScreenHeader } from '../../components'
 import { styles } from './preflop-range.styles'
 import { create } from 'zustand'
 import { immer } from 'zustand/middleware/immer'
-import { PreflopRangeChart } from './components/preflop-range-chart'
+import { PreflopRangeChart, PreflopRangeModal, PreflopModalRef } from './components'
 import { FilterStore, FILTERS, IFilterDetails, defaultFilterDetails } from './preflop-range.props'
 
 const useFilterStore = create<FilterStore>()(
@@ -23,8 +23,12 @@ const useFilterStore = create<FilterStore>()(
   }))
 )
 
-export const PreflopRange: FC = () => {
+export const PreflopRange = () => {
+  const preflopModal = useRef<PreflopModalRef>(null)
   const { filterDetails, applyFilter } = useFilterStore()
+  const onItemPress = useCallback((firstCard: string, secondCard: string, cardType: string) => {
+    preflopModal.current?.show(firstCard, secondCard, cardType)
+  }, [])
 
   return (
     <View style={styles.Container}>
@@ -36,8 +40,9 @@ export const PreflopRange: FC = () => {
         <Text style={styles.TagText}>{'Preflop Ranges for Cash Games'}</Text>
       </View>
       <ScrollView horizontal={true} showsHorizontalScrollIndicator={false} style={styles.PreflopGridContainer} overScrollMode={'always'}>
-        <PreflopRangeChart filterDetails={filterDetails} />
+        <PreflopRangeChart filterDetails={filterDetails} onItemPress={onItemPress} />
       </ScrollView>
+      <PreflopRangeModal ref={preflopModal} />
     </View>
   )
 }
