@@ -83,7 +83,7 @@ export const CustomInfoBox: React.FC<InfoBoxProps> = (props) => {
           </View>
         )}
       </View>
-      {isTopHand ? renderDeck() : <Text style={styles.value}>{infoBoxValue}</Text>}
+      {isTopHand ? renderDeck() : <Text style={styles.value}>{infoBoxValue || ''}</Text>}
     </View>
   )
 }

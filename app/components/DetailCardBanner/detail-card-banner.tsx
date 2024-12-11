@@ -7,9 +7,9 @@ import { colors } from 'app/theme/colors'
 import { getImage } from 'app/assets/images'
 
 interface IDetailCardBannerProps {
-  bannerTitle: string
-  bannerSubTitle: string
-  bannerImage: CustomImageSource
+  bannerTitle?: string
+  bannerSubTitle?: string
+  bannerImage?: CustomImageSource
 }
 export const DetailCardBanner: React.FC<IDetailCardBannerProps> = (props) => {
   const { bannerTitle, bannerSubTitle, bannerImage } = props

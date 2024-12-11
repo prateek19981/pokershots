@@ -5,8 +5,6 @@ import { HomeDetailCard } from 'app/components/DetailCard'
 import { DateSelection } from '../date-selection/data-selection'
 import { ScreensMap } from 'app/navigation/routes.constants'
 import { styles } from './cash-section.style'
-import SupremeHand from './images/supreme-hand.webp'
-import MegaSplash from './images/mega-splash.webp'
 import { getImage } from 'app/assets/images'
 
 type Section = {
@@ -24,6 +22,18 @@ const INFO_SUMMARY = [
   { title: 'Hands Played', value: '3.5K+', backgroundColor: '#FAF0D0' },
   { title: 'Win Rate', value: '-38.5BB', backgroundColor: '#FFCBD1' }
 ]
+
+const CURRENT_CARD_BANNER = {
+  title: 'Supreme Hand',
+  subTitle: 'Won Big hand this week',
+  image: 'supreme_hand'
+}
+
+const LAST_CARD_BANNER = {
+  title: 'Won Mega Splash',
+  subTitle: "That's a mega win!",
+  image: 'mega_splash'
+}
 
 export const CashComponentSection: React.FC<CashComponentSectionProps> = ({ sections }) => {
   const [isWeekly, setIsWeekly] = useState(false)
@@ -44,9 +54,9 @@ export const CashComponentSection: React.FC<CashComponentSectionProps> = ({ sect
             period={period}
             onPress={navigateToSessionDetails}
             infoBoxes={INFO_SUMMARY}
-            bannerTitle="Supreme Hand"
-            bannerSubTitle="Won Big hand this week"
-            bannerImage={getImage('supreme_hand')}
+            bannerTitle={CURRENT_CARD_BANNER.title}
+            bannerSubTitle={CURRENT_CARD_BANNER.subTitle}
+            bannerImage={getImage(CURRENT_CARD_BANNER.image)}
           />
         </View>
       )
@@ -60,9 +70,9 @@ export const CashComponentSection: React.FC<CashComponentSectionProps> = ({ sect
             period={period}
             onPress={navigateToSessionDetails}
             infoBoxes={INFO_SUMMARY}
-            bannerTitle="Won Mega Splash"
-            bannerSubTitle="That's a mega win!"
-            bannerImage={getImage('mega_splash')}
+            bannerTitle={LAST_CARD_BANNER.title}
+            bannerSubTitle={LAST_CARD_BANNER.subTitle}
+            bannerImage={getImage(LAST_CARD_BANNER.image)}
           />
         </View>
       )
