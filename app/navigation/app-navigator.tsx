@@ -1,12 +1,12 @@
 /* eslint-disable func-style */
-import React, { useEffect } from 'react'
+import React, { useEffect, useState } from 'react'
 import { NavigationContainer, useNavigation } from '@react-navigation/native'
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs'
 import { createNativeStackNavigator } from '@react-navigation/native-stack'
 import { ScreensMap, WebRoutesConfig } from './routes.constants'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { View, Text, TouchableOpacity } from 'react-native'
-import IonIcons from 'react-native-vector-icons/Ionicons'
+import { Ionicons } from '@expo/vector-icons'
 import { styles } from './app-navigator.styles'
 import { fontSources, palette } from '../theme'
 import { useFonts } from 'expo-font'
@@ -51,7 +51,7 @@ const FloatingHelpButton = () => {
       style={styles.helpButton}
       onPress={() => navigation.navigate('ChatBotHelper')}
     >
-      <IonIcons name="help-circle" size={30} color="white" />
+      <Ionicons name="help-circle" size={30} color="white" />
     </TouchableOpacity>
   )
 }
@@ -70,8 +70,8 @@ const TabNavigator = () => (
     })}
   >
     <Tab.Screen name={ScreensMap.PokerShotHome.name} component={ScreensMap.PokerShotHome.component} />
-    <Tab.Screen name={ScreensMap.SearchAndCompare.name} component={ScreensMap.SearchAndCompare.component} />
-    {/* <Tab.Screen name={ScreensMap.FAQScreen.label} component={ScreensMap.FAQScreen.component} /> */}
+    {/* <Tab.Screen name={ScreensMap.SearchAndCompare.name} component={ScreensMap.SearchAndCompare.component} /> */}
+    <Tab.Screen name={ScreensMap.FAQScreen.label} component={ScreensMap.FAQScreen.component} />
     {/* <Tab.Screen name={ScreensMap.PreflopRange.label} component={ScreensMap.PreflopRange.component} />
     <Tab.Screen name={ScreensMap.EditDeleteTags.label} component={ScreensMap.EditDeleteTags.component} /> */}
 
@@ -89,7 +89,7 @@ const TabNavigator = () => (
           >
             <View style={styles.separator} />
             <Text style={styles.tabBarLabelStyle}>MORE</Text>
-            <IonIcons name="chevron-up-outline" size={22} color={palette.white} />
+            <Ionicons name="chevron-up-outline" size={22} color={palette.white} />
           </TouchableOpacity>
         )
       }}
@@ -102,36 +102,43 @@ const Stack = createNativeStackNavigator()
 const queryClient = new QueryClient()
 
 export const AppNavigator = () => {
+  const [appLoaded, setAppLoaded] = useState(false)
   useFonts(fontSources)
+
   useEffect(() => {
-    initIcons()
-    AppInitialization.init({})
+    const initialise = async () => {
+      await initIcons()
+      await AppInitialization.init({})
+      setAppLoaded(true)
+    }
+    initialise()
   }, [])
 
-  return (
-    <QueryClientProvider client={queryClient}>
-      <Stack.Navigator screenOptions={{ headerShown: false }}>
-        <Stack.Screen name="Main" component={TabNavigator} />
-        <Stack.Screen name={ScreensMap.EvChartsScreen.name} component={ScreensMap.EvChartsScreen.component} />
-        <Stack.Screen name={ScreensMap.ChartsScreen.name} component={ScreensMap.ChartsScreen.component} />
-        <Stack.Screen name={ScreensMap.GameSessions.name} component={ScreensMap.GameSessions.component} />
-        <Stack.Screen name={ScreensMap.FAQScreen.name} component={ScreensMap.FAQScreen.component} />
-        {/* <Stack.Screen name={ScreensMap.PreflopRange.name} component={ScreensMap.PreflopRange.component} options={{ headerShown: false }} /> */}
-        <Stack.Screen name={ScreensMap.HandListingScreen.name} component={ScreensMap.HandListingScreen.component} />
-        <Stack.Screen name={ScreensMap.EditDeleteTags.name} component={ScreensMap.EditDeleteTags.component} />
-      </Stack.Navigator>
-    </QueryClientProvider>
-  )
+  if (appLoaded){
+    return (
+      <QueryClientProvider client={queryClient}>
+        <Stack.Navigator screenOptions={{ headerShown: false }}>
+          <Stack.Screen name="Main" component={TabNavigator} />
+          <Stack.Screen name={ScreensMap.EvChartsScreen.name} component={ScreensMap.EvChartsScreen.component} />
+          <Stack.Screen name={ScreensMap.ChartsScreen.name} component={ScreensMap.ChartsScreen.component} />
+          <Stack.Screen name={ScreensMap.GameSessions.name} component={ScreensMap.GameSessions.component} />
+          <Stack.Screen name={ScreensMap.FAQScreen.name} component={ScreensMap.FAQScreen.component} />
+          {/* <Stack.Screen name={ScreensMap.PreflopRange.name} component={ScreensMap.PreflopRange.component} options={{ headerShown: false }} /> */}
+          <Stack.Screen name={ScreensMap.HandListingScreen.name} component={ScreensMap.HandListingScreen.component} />
+          <Stack.Screen name={ScreensMap.EditDeleteTags.name} component={ScreensMap.EditDeleteTags.component} />
+        </Stack.Navigator>
+      </QueryClientProvider>
+    )} else {
+    return null
+  }
 }
 
 // App Entry Point
-export const RootRoutes = () => (
-  <NavigationContainer
-    linking={{
-      prefixes: ['http://localhost:8081', 'myapp://'], // Customize prefixes as per your app's URL
-      config: WebRoutesConfig
-    }}
-  >
-    <AppNavigator />
-  </NavigationContainer>
-)
+export const RootRoutes = () => <NavigationContainer
+  linking={{
+    prefixes: ['http://localhost:8081', 'myapp://'], // Customize prefixes as per your app's URL
+    config: WebRoutesConfig
+  }}
+>
+  <AppNavigator />
+</NavigationContainer>
