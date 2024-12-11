@@ -1,4 +1,5 @@
 import * as Screens from '../screens'
+import * as Component from '../components'
 
 export const ScreensMap = {
   PokerShotHome: {
@@ -60,6 +61,12 @@ export const ScreensMap = {
     label: 'EditDeleteTags',
     route: '/edit-tags',
     component: Screens.EditTagsScreen
+  },
+  MoreInfoModal: {
+    name: 'MoreInfoModal',
+    label: 'More',
+    route: 'more-info',
+    component: Component.MoreInfoModal
   }
 }
 

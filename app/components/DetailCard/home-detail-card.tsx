@@ -67,7 +67,7 @@ export const HomeDetailCard: React.FC<IHomeDetailCardProps> = ({
   customStyle = {}
 }) => (
   <TouchableWithoutFeedback onPress={onPress}>
-    <View style={[styles.detailsContainer, !showHeader && styles.containerWithoutStyles, customStyle && customStyle]}>
+    <View style={[styles.detailsContainer, !showHeader && styles.containerWithoutStyles, customStyle]}>
       {!!showHeader ? (
         <View style={styles.detailCardHeader}>
           <Text>Time Played</Text>

@@ -1474,5 +1474,6 @@ export const palette = {
   black391: 'rgba(33, 36, 39, 1)',
   grey154: 'rgba(157, 154, 154, 1)',
   blue235: 'rgba(6, 112, 235, 1)',
-  grey112: 'rgba(112, 112, 112, 0.39)'
+  grey112: 'rgba(112, 112, 112, 0.39)',
+  blue105: 'rgba(8, 30, 105, 1)'
 }
