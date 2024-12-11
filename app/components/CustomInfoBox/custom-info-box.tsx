@@ -16,15 +16,7 @@ interface InfoBoxProps {
 const CARD_WIDTH = 26
 const CARD_HEIGHT = (86 / 58) * CARD_WIDTH
 export const CustomInfoBox: React.FC<InfoBoxProps> = (props) => {
-  const {
-    infoBoxTitle = '',
-    infoBoxValue = '',
-    infoBoxChipContent = '',
-    isTopHand = false,
-    height,
-    width,
-    backgroundColor
-  } = props
+  const { infoBoxTitle = '', infoBoxValue = '', infoBoxChipContent = '', isTopHand = false, height, width, backgroundColor } = props
   const styles = StyleSheet.create({
     infoBox: {
       height: height,
@@ -75,12 +67,7 @@ export const CustomInfoBox: React.FC<InfoBoxProps> = (props) => {
     for (let i = 0; i < renderCards.length; i++) {
       const left = overlap ? -i * 3 : 0
       cards.push(
-        <IconCard
-          deckType={'classic'}
-          key={`key${i}`}
-          cardType={renderCards[i]}
-          style={[styles.cardIcon, { marginRight, left }]}
-        />
+        <IconCard deckType={'classic'} key={`key${i}`} cardType={renderCards[i]} style={[styles.cardIcon, { marginRight, left }]} />
       )
     }
     return <View style={styles.cards}>{cards}</View>
@@ -96,13 +83,7 @@ export const CustomInfoBox: React.FC<InfoBoxProps> = (props) => {
           </View>
         )}
       </View>
-      {isTopHand
-        ? (
-          renderDeck()
-        )
-        : (
-          <Text style={styles.value}>{infoBoxValue}</Text>
-        )}
+      {isTopHand ? renderDeck() : <Text style={styles.value}>{infoBoxValue || ''}</Text>}
     </View>
   )
 }

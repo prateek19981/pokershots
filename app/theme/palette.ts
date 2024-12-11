@@ -363,6 +363,7 @@ export const palette = {
   black141: '#141414',
   black302: '#302F2F',
   black292: '#292D3A',
+  black000: 'rgba(0, 0, 0, 0.04)',
 
   white: '#ffffff',
   whiteF29: '#FFFFFF29',
@@ -633,6 +634,7 @@ export const palette = {
   orange32: 'rgba(242, 118, 24, 0.32)',
   orange04: 'rgba(242, 148, 67, 0.04)',
   orange244: 'rgba(244, 121, 32, 0.20)',
+  orange215: 'rgba(194, 114, 21, 0.04)',
 
   green15: 'rgba(15, 88, 69, 0.08)',
   greenED: '#EDFAF0',

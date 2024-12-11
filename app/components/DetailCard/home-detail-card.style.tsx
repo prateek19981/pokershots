@@ -21,6 +21,10 @@ export const styles = StyleSheet.create({
     shadowRadius: 6,
     elevation: 14
   },
+  detailCardHeader: {
+    flexDirection: 'row',
+    justifyContent: 'space-between'
+  },
   containerWithoutStyles: {
     width: Device.screenWidth,
     marginHorizontal: 0,
