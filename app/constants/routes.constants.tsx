@@ -1,5 +1,20 @@
+import { SearchListingProps } from 'app/utils/mockData'
 import * as Screens from '../screens'
 import * as Component from '../components'
+
+export type ScreensMapParamList = {
+  PokerShotHome: undefined
+  InsightsScreen: undefined
+  ChartsScreen: undefined
+  GameSessions: undefined
+  EvChartsScreen: undefined
+  PreflopRange: undefined
+  HandListingScreen: undefined
+  SearchAndCompare: undefined
+  FAQScreen: undefined
+  EditDeleteTags: undefined
+  GameCareer: { userData: SearchListingProps }
+}
 
 export const ScreensMap = {
   PokerShotHome: {
@@ -67,8 +82,14 @@ export const ScreensMap = {
     label: 'More',
     route: 'more-info',
     component: Component.MoreInfoModal
+  },
+  GameCareer: {
+    name: 'GameCareer',
+    label: 'Game Career',
+    route: '/game-career',
+    component: Screens.GameCareer
   }
-}
+} as const
 
 const createWebRoutes = () => ({
   screens: {
@@ -84,7 +105,8 @@ const createWebRoutes = () => ({
     [ScreensMap.PreflopRange.name]: ScreensMap.PreflopRange.route,
     [ScreensMap.EvChartsScreen.name]: ScreensMap.EvChartsScreen.route,
     [ScreensMap.HandListingScreen.name]: ScreensMap.HandListingScreen.route,
-    [ScreensMap.EditDeleteTags.name]: ScreensMap.EditDeleteTags.route
+    [ScreensMap.EditDeleteTags.name]: ScreensMap.EditDeleteTags.route,
+    [ScreensMap.GameCareer.name]: ScreensMap.GameCareer.route
   }
 })
 

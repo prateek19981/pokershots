@@ -1,5 +1,5 @@
 
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useState, JSX } from 'react'
 import { NavigationContainer, useNavigation } from '@react-navigation/native'
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs'
 import { createNativeStackNavigator } from '@react-navigation/native-stack'
@@ -14,6 +14,7 @@ import { initIcons } from '@baazi-games/rn-icomoon'
 import { AppInitialization } from '@poker-shots/services'
 import { GestureHandlerRootView } from 'react-native-gesture-handler'
 import { DateRangeSelector, useFilterStore } from '../components'
+import { StackParamList } from './app-navigator.props'
 
 // Bottom Tab Navigator
 const Tab = createBottomTabNavigator()
@@ -56,7 +57,7 @@ const FloatingHelpButton = () => {
 }
 
 const TabNavigator = () => {
-  const{ showMoreFilterModal, setShowMoreFilterModal } = useFilterStore()
+  const { showMoreFilterModal, setShowMoreFilterModal } = useFilterStore()
 
   return (
     <Tab.Navigator
@@ -72,7 +73,7 @@ const TabNavigator = () => {
       })}
     >
       <Tab.Screen name={ScreensMap.PokerShotHome.name} component={ScreensMap.PokerShotHome.component} />
-      <Tab.Screen name={ScreensMap.InsightsScreen.label} component={ScreensMap.InsightsScreen.component} />
+      <Tab.Screen name={ScreensMap.SearchAndCompare.label} component={ScreensMap.SearchAndCompare.component} />
 
       <Tab.Screen
         name="More"
@@ -99,11 +100,10 @@ const TabNavigator = () => {
   )
 }
 
-// Root Stack Navigator (for potential future extensions)
-const Stack = createNativeStackNavigator()
+const Stack = createNativeStackNavigator<StackParamList>()
 const queryClient = new QueryClient()
 
-export const getPokerShotStack = (PokerStack) => (<>
+export const getPokerShotStack = (PokerStack): JSX.Element => (<>
   <PokerStack.Screen name={ScreensMap.EvChartsScreen.name} component={ScreensMap.EvChartsScreen.component} />
   <PokerStack.Screen name={ScreensMap.ChartsScreen.name} component={ScreensMap.ChartsScreen.component} />
   <PokerStack.Screen name={ScreensMap.GameSessions.name} component={ScreensMap.GameSessions.component} />
@@ -113,6 +113,7 @@ export const getPokerShotStack = (PokerStack) => (<>
     component={ScreensMap.PreflopRange.component}
     options={{ headerShown: false }}
   />
+  <PokerStack.Screen name={ScreensMap.SearchAndCompare.name} component={ScreensMap.SearchAndCompare.component}/>
   <PokerStack.Screen name={ScreensMap.HandListingScreen.name} component={ScreensMap.HandListingScreen.component} />
   <PokerStack.Screen name={ScreensMap.EditDeleteTags.name} component={ScreensMap.EditDeleteTags.component} />
   <PokerStack.Screen name={ScreensMap.InsightsScreen.name} component={ScreensMap.InsightsScreen.component} />

@@ -12,7 +12,9 @@ export const API_PATH = {
   GET_FAQ_GLOSSARY_PATH: '/overview/v1/faqglossary',
   GET_OPPONENT_STATS: '/myperformance/v1/byopponents',
   GET_OPPONENT_OVERALL_STATS: '/myperformance/v1/byopponentsaggstats',
-  GET_POKER_SHOT_SUMMARY: '/cash/v1/overview'
+  GET_POKER_SHOT_SUMMARY: '/cash/v1/overview',
+  TOURNAMENT_DATA: '/v2/tournament/winner-details',
+  SEARCH_AND_COMPARE: '/v2/leaderboard/skill-score/search'
 }
 
 // Axios config
@@ -25,10 +27,10 @@ export const INSTANCE_MAX_TIMEOUT = 120000
 export const API_CONFIG = {
   timeout: INSTANCE_MAX_TIMEOUT,
   headers: {
-    Authorization: '',
+    'Authorization': '',
     'Content-Type': 'application/json',
-    Accept: 'application/json',
-  },
+    'Accept': 'application/json'
+  }
 }
 
 export const MAX_RETRY = 2

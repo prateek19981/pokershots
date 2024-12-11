@@ -1,12 +1,12 @@
 import { Api } from '@poker-shots/services'
 import { colors } from '@poker-shots/theme'
 import { palette } from '@poker-shots/theme'
-import React, { useCallback, useEffect, useState } from 'react'
+import React, { useCallback, useState } from 'react'
 import { View, Text, ScrollView, ActivityIndicator } from 'react-native'
 import Accordion from 'react-native-collapsible/Accordion'
-import { Ionicons } from '@expo/vector-icons';
 import { useQuery } from '@tanstack/react-query'
 import { styles } from './qna-list.styles'
+import { IconHeader } from '../icon-header'
 
 interface QnAListProps {
   tabName: string
@@ -50,8 +50,8 @@ export const QnAList = (props: QnAListProps) => {
             ]}
           >
             <Text style={styles.QuestionText}>{section?._source?.question}</Text>
-            <Ionicons
-              name={'down'}
+            <IconHeader
+              icon={'down'}
               style={[styles.ExpandIcon, transformStyle]}
               size={16}
               color={palette.grey9901}

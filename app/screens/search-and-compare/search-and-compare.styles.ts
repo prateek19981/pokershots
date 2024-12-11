@@ -31,10 +31,25 @@ export const styles = StyleSheet.create({
     color: colors.palette.white
   } as TextStyle,
 
+  Footer: {
+    width: '100%',
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginLeft: -Device.horizontalScale(20)
+  },
+
   SearchInput: {
     width: '90%',
     height: '100%',
     color: colors.palette.white
+  } as ViewStyle,
+
+  EmptyContainer: {
+    flex: 1,
+    height: '100%',
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginLeft: -Device.horizontalScale(35)
   } as ViewStyle,
 
   ListContainer: {

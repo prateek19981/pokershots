@@ -21,7 +21,6 @@ const FILTERS = [
   { title: 'Last Week', key: 'last_week', enabled: true, order: 4 }
 ]
 
-
 const useFilterStore = create<FilterStore>()(
   immer((set) => ({
     filterDetails: defaultFilterDetails,
@@ -67,17 +66,15 @@ const dataset1 = [
   {
     data: [100, -300, 500, -1000, 600, -100, 800, -500, 900, -600, 200, -200, 300, 100],
     color: (opacity = 1) => `rgba(0, 0, 255, ${opacity})`, // Blue Line
-    strokeWidth: 1,
+    strokeWidth: 1
   },
   {
     data: [0, 100, -200, -300, -400, 100, -100, 150, -250, -300, 50, 200, 30, 200],
     color: (opacity = 1) => `rgba(255, 0, 0, ${opacity})`, // Red Line
-    strokeWidth: 1,
-  },
-];
+    strokeWidth: 1
+  }
+]
 const labels = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12', '13', '14']
-
-
 
 export const GameSessions: React.FC = () => {
   const { filterDetails, applyFilter } = useFilterStore()

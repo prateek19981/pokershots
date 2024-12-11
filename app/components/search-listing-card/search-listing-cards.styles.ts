@@ -7,6 +7,7 @@ export const styles = StyleSheet.create({
     height: Device.verticalScale(48),
     backgroundColor: colors.palette.white,
     padding: Device.horizontalScale(10),
+    marginVertical: Device.verticalScale(5),
     borderRadius: 8,
     borderWidth: 1,
     borderColor: colors.palette.greyE9E,
@@ -27,12 +28,16 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   Rank: {
-    fontSize: 14
+    textAlign: 'left'
   } as TextStyle,
 
+  RankSection: {
+    width: Device.horizontalScale(40)
+  } as ViewStyle,
+
   TopRanks: {
-    width: Device.horizontalScale(32),
-    height: Device.horizontalScale(32),
+    width: Device.horizontalScale(34),
+    height: Device.horizontalScale(34),
     justifyContent: 'center',
     alignItems: 'center'
   } as ViewStyle,

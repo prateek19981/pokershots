@@ -12,34 +12,34 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.headerColor,
     // paddingTop: Device.statusBarHeight,
     height: HEADER_HEIGHT,
-    paddingBottom:0
+    paddingBottom: 0
   } as ViewStyle,
 
   IosModalContainer: {
     paddingTop: 0,
-    height: 60,
+    height: 60
   } as ViewStyle,
 
   ContainerRight: {
     flexDirection: 'row',
     alignItems: 'center',
-    height:'100%',
+    height: '100%'
   } as ViewStyle,
 
   CenterContainer: {
     flexDirection: 'row',
     alignItems: 'center',
-    justifyContent:'center',
+    justifyContent: 'center'
   } as ViewStyle,
 
   LeftContainer: {
     flexDirection: 'row',
-    alignItems: 'center',
+    alignItems: 'center'
   } as ViewStyle,
 
   IconBack: {
     height: 32,
-    width: 32,
+    width: 32
   } as ViewStyle,
 
   IconBackHitSlop: {
@@ -50,14 +50,14 @@ export const styles = StyleSheet.create({
   } as Insets,
 
   HeaderTitleWidth: {
-    width: Device.screenWidth * 0.7,
+    width: Device.screenWidth * 0.7
   },
 
   HeaderTitle: {
     fontSize: 18,
-    fontFamily: fonts.regular,
-    color: '#ffffff',
+    fontFamily: '400',
+    color: colors.palette.white,
     textAlign: 'center'
-  } as TextStyle,
-  
+  } as TextStyle
+
 })

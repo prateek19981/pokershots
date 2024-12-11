@@ -1,22 +1,65 @@
-/* eslint-disable no-undef */
-import React, { JSX, useCallback, useRef } from 'react'
+import React, { useCallback, useEffect, useState, JSX } from 'react'
+import { View, TextInput, ActivityIndicator} from 'react-native'
 import { styles } from './search-and-compare.styles'
-import { ScreenHeader, CustomFlashList, SearchListingCard } from '@poker-shots/components'
-import { TextInput, View } from 'react-native'
-import { colors } from '@poker-shots/theme'
+import { ScreenHeader, CustomFlashList, SearchListingCard, NetworkError } from '@poker-shots/components'
+import { debounce, SearchListingProps } from '@poker-shots/utils'
+import { Api } from '@poker-shots/services'
 import Icon from '@expo/vector-icons/EvilIcons'
-import { debounce } from '@poker-shots/utils'
-import { SearchListing, SearchListingProps, Device } from '@poker-shots/utils'
+import { colors } from '@poker-shots/theme'
+import { useInfiniteQuery } from '@tanstack/react-query'
+import { Device } from '@poker-shots/utils'
+import { APIError } from '@baazi-games/js-api-services/src/network/api-problem'
 
 export const SearchAndCompare = (): JSX.Element => {
-  const searchValueRef = useRef<string>('')
+  const [searchValue, setSearchValue] = useState<string>('')
+  const [searchResults, setSearchResults] = useState<SearchListingProps[]>([])
+
+  const fetchSearchData = async ({ pageParam = 0 }: { pageParam: number }): Promise<APIResult | APIError> => {
+    const payload = {
+      query: searchValue,
+      offset: pageParam,
+      limit: 30
+    }
+    const result = await Api.getSearchResult(payload)
+    return result
+  }
+
+  const {
+    data,
+    isLoading,
+    fetchNextPage,
+    hasNextPage,
+    isError,
+    refetch
+  } = useInfiniteQuery({
+    queryKey: ['search-and-compare', searchValue],
+    queryFn: ({ pageParam = 0 }) => fetchSearchData({ pageParam }),
+    getNextPageParam: (lastPage) =>  lastPage.msg?.pagination?.nextOffset < lastPage?.msg?.pagination?.totalCount && lastPage?.msg?.pagination?.nextOffset !== 0 ? lastPage?.msg?.pagination?.nextOffset : undefined,
+    initialPageParam: 0,
+    enabled: !!searchValue
+  })
+
+  useEffect(() => {
+    if (data) {
+      const allResults = data.pages.flatMap((page) => page?.msg?.data)
+      setSearchResults(allResults)
+    }
+  }, [data])
+
+  useEffect(() => {
+    refetch()
+  }, [refetch])
 
   const debouncedSearch = debounce((text: string) => {
-    searchValueRef.current = text
-    console.log('Search Value:', searchValueRef.current)
-    // TODO [Ankit] : API Integration
+    setSearchValue(text)
+    refetch()
   }, 300)
 
+  const handleEndReached = (): void => {
+    if (hasNextPage && !isLoading) {
+      fetchNextPage()
+    }
+  }
   const renderSearchComponent = (): JSX.Element => (
     <View style={styles.SearchContainer}>
       <View style={styles.SearchBox}>
@@ -32,26 +75,42 @@ export const SearchAndCompare = (): JSX.Element => {
     </View>
   )
 
-  const renderItem = useCallback(({ item, index }: { item: SearchListingProps; index: number }) => (
-    <SearchListingCard data={item} key={index} />
+  const renderItem = useCallback(
+    ({ item }: { item: any }) => <SearchListingCard data={item} />,
+    []
+  )
+
+  const renderEmptyComponent = useCallback(() => (
+    <View style = {styles.EmptyContainer}>
+      <ActivityIndicator size={'large'}/>
+    </View>
   ), [])
 
-  const renderSeperator = useCallback(() => (
-    <View style={styles.Seperator} />
-  ), [])
+  const renderFooter = useCallback(() => {
+    if (!isLoading && hasNextPage) return (
+      <View style = {styles.Footer}>
+        <ActivityIndicator size="small" color={colors.palette.black00} />
+      </View>
+    )
 
+  }, [hasNextPage, isLoading])
+
+  if (isError) return <NetworkError onRetry={refetch} />
   return (
     <View style={styles.Container}>
       <ScreenHeader title="Search and Compare" />
       {renderSearchComponent()}
-
       <View style={styles.ListContainer}>
-        <CustomFlashList data={SearchListing}
+        <CustomFlashList
+          data={searchResults}
           renderItem={renderItem}
           keyExtractor={(_, index) => index.toString()}
           estimatedItemSize={Device.verticalScale(50)}
           containerStyle={styles.InnerList}
-          ItemSeparatorComponent={renderSeperator}
+          onEndReached={handleEndReached}
+          onEndReachedThreshold={0.5}
+          ListEmptyComponent={renderEmptyComponent}
+          ListFooterComponent={renderFooter}
         />
       </View>
     </View>
