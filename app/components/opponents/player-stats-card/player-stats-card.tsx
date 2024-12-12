@@ -1,0 +1,79 @@
+import React from 'react'
+import { View, Text, Image } from 'react-native'
+import { styles } from './player-stats-card.styles'
+
+export interface PlayerStatsCardProps {
+    cardInfo: any
+}
+
+const PlayerStatsCard = (props: PlayerStatsCardProps) => {
+  const { cardInfo } = props
+  const  { handsWon = '0', isAggresive = false, numberOfHands = '0', opponentUserAvatar, opponentUserName = 'Opponent', stats = {}, winRate = '0%'} = cardInfo || {}
+
+  return (
+    <View style={styles.CardContainer}>
+      {/* Top Section: Avatar, Username, and Tag */}
+      <View style={styles.Header}>
+        {/* <Image source={{ uri: avatar }} style={styles.avatar} /> */}
+        <Text style={styles.Username}>{opponentUserName}</Text>
+        {isAggresive ? (
+          <View style={styles.TagContainer}>
+            <Text style={styles.Tag}>{'Aggresive'}</Text>
+          </View>
+        ) : null}
+      </View>
+
+      <View style={styles.HorizontalDivider} />
+
+      {/* Stats Section */}
+      <View style={styles.StatsContainer}>
+        <View style={styles.StatItem}>
+          <Text style={styles.StatValue}>{numberOfHands}</Text>
+          <Text style={styles.StatLabel}>Hands</Text>
+        </View>
+
+        <View style={styles.VerticalDivider} />
+
+        <View style={styles.StatItem}>
+          <Text style={styles.StatValue}>{handsWon}</Text>
+          <Text style={styles.StatLabel}>Total Win</Text>
+        </View>
+
+        <View style={styles.VerticalDivider} />
+
+        <View style={styles.StatItem}>
+          <Text style={styles.StatValue}>{winRate}</Text>
+          <Text style={styles.StatLabel}>Win Rate</Text>
+        </View>
+      </View>
+
+      <View style={styles.MarginVertical}>
+        <View style={styles.HorizontalDivider} />
+      </View>
+
+      {/* Bottom Row */}
+      <View style={styles.StatsContainer}>
+        <View style={styles.StatItem}>
+          <Text style={styles.StatValue}>{stats.vpip || '0%'}</Text>
+          <Text style={styles.StatLabel}>VPIP</Text>
+        </View>
+
+        <View style={styles.VerticalDivider} />
+
+        <View style={styles.StatItem}>
+          <Text style={styles.StatValue}>{stats.pfr || '0%'}</Text>
+          <Text style={styles.StatLabel}>PFR</Text>
+        </View>
+
+        <View style={styles.VerticalDivider} />
+
+        <View style={styles.StatItem}>
+          <Text style={styles.StatValue}>{stats.wsd || '0%'}</Text>
+          <Text style={styles.StatLabel}>WSD</Text>
+        </View>
+      </View>
+    </View>
+  )
+}
+
+export default PlayerStatsCard

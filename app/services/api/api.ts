@@ -1,6 +1,8 @@
-import { GetFAQnGlossary } from '../api-invokes/get-faq-glossary'
-import { GetUser } from '../api-invokes/get-user'
 import { GetPreflopModalData } from '../api-invokes/get-preflop-modal-data'
+import { GetFAQnGlossary } from "../api-invokes/get-faq-glossary";
+import { GetOpponentOverallStats } from "../api-invokes/get-opponent-overall-stats";
+import { GetOpponentStats } from "../api-invokes/get-opponent-stats";
+import { GetUser } from "../api-invokes/get-user";
 export * from '@baazi-games/js-api-services'
 
 /**
@@ -21,4 +23,13 @@ export class Api {
   static async getPreflopModalData(payload, transformResponse?: TransformResponseType): Promise<APIResult> {
     return new GetPreflopModalData().invoke(payload, transformResponse)
   }
+
+  static async getOpponentStats(payload): Promise<APIResult> {
+    return new GetOpponentStats().invoke( payload )
+  }
+
+  static async getOpponentOverallStats(payload): Promise<APIResult> {
+    return new GetOpponentOverallStats().invoke( payload )
+  }
+  
 }

@@ -9,7 +9,7 @@ export const styles = StyleSheet.create({
     elevation: 10,
     backgroundColor: palette.blue04,
     borderRadius: 30,
-    width: '94%',
+    width: '84%',
     height: 50,
     shadowColor: palette.shadowColor,
     shadowOpacity: 0.2,

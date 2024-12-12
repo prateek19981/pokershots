@@ -25,6 +25,8 @@ interface IHomeDetailCardProps {
   bannerTitle: string
   bannerSubTitle: string
   bannerImage: CustomImageSource
+  customStyle?: any
+  customWidth?: number
 }
 
 const INFO_SUPMMARY = [
@@ -60,21 +62,23 @@ export const HomeDetailCard: React.FC<IHomeDetailCardProps> = ({
   showHeader = true,
   bannerTitle = '',
   bannerSubTitle = '',
-  bannerImage
+  bannerImage,
+  customWidth = 0,
+  customStyle = {}
 }) => (
   <TouchableWithoutFeedback onPress={onPress}>
-    <View style={[styles.detailsContainer, !showHeader && styles.containerWithoutStyles]}>
-      {!!showHeader && (
+    <View style={[styles.detailsContainer, !showHeader && styles.containerWithoutStyles, customStyle]}>
+      {!!showHeader ? (
         <View style={styles.detailCardHeader}>
           <Text>Time Played</Text>
           <Icon name={'chevron-right'} size={20} color={colors.palette.black} />
         </View>
-      )}
-      {!!showHeader && (
+      ) : null}
+      {!!showHeader ? (
         <View>
           <Text style={styles.heading}>{timePlayed}</Text>
         </View>
-      )}
+      ) : null}
       <View style={styles.childBox}>
         {infoBoxes.map((box, index) => (
           <CustomInfoBox
@@ -84,7 +88,7 @@ export const HomeDetailCard: React.FC<IHomeDetailCardProps> = ({
             infoBoxChipContent={box.chipContent}
             isTopHand={box.isTopHand}
             height={100}
-            width={(Device.screenWidth - 80) / 2}
+            width={customWidth || (Device.screenWidth - 80) / 2}
             backgroundColor={box.backgroundColor}
           />
         ))}

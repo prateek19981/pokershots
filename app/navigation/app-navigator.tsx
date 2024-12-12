@@ -13,6 +13,7 @@ import { useFonts } from 'expo-font'
 import { initIcons } from '@baazi-games/rn-icomoon'
 import { AppInitialization } from 'app/services/aap-initialization'
 import { GestureHandlerRootView } from 'react-native-gesture-handler'
+import { useFilterStore } from '../components'
 
 // Bottom Tab Navigator
 const Tab = createBottomTabNavigator()
@@ -37,10 +38,7 @@ const tabBarLabel = ({ children, color }) => {
 const tabBarButton = (props) => (
   <TouchableOpacity
     {...props}
-    style={[
-      styles.tabBarItemStyle,
-      props.accessibilityState?.selected ? styles.activeTab : styles.inactiveTab
-    ]}
+    style={[styles.tabBarItemStyle, props.accessibilityState?.selected ? styles.activeTab : styles.inactiveTab]}
   />
 )
 
@@ -48,55 +46,55 @@ const FloatingHelpButton = () => {
   const navigation = useNavigation()
 
   return (
-    <TouchableOpacity
-      style={styles.helpButton}
-      onPress={() => navigation.navigate('ChatBotHelper')}
-    >
+    <TouchableOpacity style={styles.helpButton} onPress={() => navigation.navigate('ChatBotHelper')}>
       <Ionicons name="help-circle" size={30} color="white" />
     </TouchableOpacity>
   )
 }
 
-const TabNavigator = () => (
-  <Tab.Navigator
-    screenOptions={() => ({
-      tabBarLabel,
-      tabBarActiveTintColor: palette.blue04,
-      tabBarInactiveTintColor: palette.white,
-      tabBarLabelStyle: styles.tabBarLabelStyle,
-      tabBarStyle: styles.tabBarStyle,
-      tabBarIconStyle: styles.tabBarIcon,
-      tabBarButton,
-      headerShown: false
-    })}
-  >
-    <Tab.Screen name={ScreensMap.PokerShotHome.name} component={ScreensMap.PokerShotHome.component} />
-    {/* <Tab.Screen name={ScreensMap.SearchAndCompare.name} component={ScreensMap.SearchAndCompare.component} /> */}
-    <Tab.Screen name={ScreensMap.FAQScreen.label} component={ScreensMap.FAQScreen.component} />
-    {/* <Tab.Screen name={ScreensMap.PreflopRange.label} component={ScreensMap.PreflopRange.component} />
-    <Tab.Screen name={ScreensMap.EditDeleteTags.label} component={ScreensMap.EditDeleteTags.component} /> */}
+const TabNavigator = () => {
+  const{ showMoreFilterModal, setShowMoreFilterModal } = useFilterStore()
 
-    <Tab.Screen
-      name="More"
-      component={ScreensMap.HandListingScreen.component}
-      options={{
-        tabBarButton: (props) => (
-          <TouchableOpacity
-            {...props}
-            style={[
-              styles.tabBarItemStyle,
-              props.accessibilityState?.selected ? styles.activeTab : styles.inactiveTab
-            ]}
-          >
-            <View style={styles.separator} />
-            <Text style={styles.tabBarLabelStyle}>MORE</Text>
-            <Ionicons name="chevron-up-outline" size={22} color={palette.white} />
-          </TouchableOpacity>
-        )
-      }}
-    />
-  </Tab.Navigator>
-)
+  return (
+    <Tab.Navigator
+      screenOptions={() => ({
+        tabBarLabel,
+        tabBarActiveTintColor: palette.blue04,
+        tabBarInactiveTintColor: palette.white,
+        tabBarLabelStyle: styles.tabBarLabelStyle,
+        tabBarStyle: styles.tabBarStyle,
+        tabBarIconStyle: styles.tabBarIcon,
+        tabBarButton,
+        headerShown: false
+      })}
+    >
+      <Tab.Screen name={ScreensMap.PokerShotHome.name} component={ScreensMap.PokerShotHome.component} />
+      <Tab.Screen name={ScreensMap.InsightsScreen.label} component={ScreensMap.InsightsScreen.component} />
+
+      <Tab.Screen
+        name="More"
+        component={() => null}
+        options={{
+          tabBarButton: (props) => (
+            <>
+              <TouchableOpacity
+                {...props}
+                style={[styles.tabBarItemStyle, props.accessibilityState?.selected ? styles.activeTab : styles.inactiveTab]}
+                onPress={() => setShowMoreFilterModal(!showMoreFilterModal)}
+              >
+                <View style={styles.separator} />
+                <Text style={[styles.tabBarLabelStyle, { color: props.accessibilityState?.selected ? palette.blue04 : palette.white }]}>
+                  MORE
+                </Text>
+                <Ionicons name="chevron-up-outline" size={22} color={props.accessibilityState?.selected ? palette.blue04 : palette.white} />
+              </TouchableOpacity>
+            </>
+          )
+        }}
+      />
+    </Tab.Navigator>
+  )
+}
 
 // Root Stack Navigator (for potential future extensions)
 const Stack = createNativeStackNavigator()
@@ -115,7 +113,7 @@ export const AppNavigator = () => {
     initialise()
   }, [])
 
-  if (appLoaded){
+  if (appLoaded) {
     return (
       <QueryClientProvider client={queryClient}>
         <Stack.Navigator screenOptions={{ headerShown: false }}>
@@ -124,19 +122,25 @@ export const AppNavigator = () => {
           <Stack.Screen name={ScreensMap.ChartsScreen.name} component={ScreensMap.ChartsScreen.component} />
           <Stack.Screen name={ScreensMap.GameSessions.name} component={ScreensMap.GameSessions.component} />
           <Stack.Screen name={ScreensMap.FAQScreen.name} component={ScreensMap.FAQScreen.component} />
-          <Stack.Screen name={ScreensMap.PreflopRange.name} component={ScreensMap.PreflopRange.component} options={{ headerShown: false }} />
+          <Stack.Screen
+            name={ScreensMap.PreflopRange.name}
+            component={ScreensMap.PreflopRange.component}
+            options={{ headerShown: false }}
+          />
           <Stack.Screen name={ScreensMap.HandListingScreen.name} component={ScreensMap.HandListingScreen.component} />
           <Stack.Screen name={ScreensMap.EditDeleteTags.name} component={ScreensMap.EditDeleteTags.component} />
+          <Stack.Screen name={ScreensMap.InsightsScreen.name} component={ScreensMap.InsightsScreen.component} />
         </Stack.Navigator>
       </QueryClientProvider>
-    )} else {
+    )
+  } else {
     return null
   }
 }
 
 // App Entry Point
 export const RootRoutes = () => (
-  <GestureHandlerRootView style={{flex: 1}}>
+  <GestureHandlerRootView style={{ flex: 1 }}>
     <NavigationContainer
       linking={{
         prefixes: ['http://localhost:8081', 'myapp://'], // Customize prefixes as per your app's URL

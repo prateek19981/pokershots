@@ -85,6 +85,8 @@ export const QnAList = (props: QnAListProps) => {
     )
   }
 
+  if (!sections?.length) return null
+
   return (
     <ScrollView style={styles.Container}>
       <View style={styles.FAQContainer}>

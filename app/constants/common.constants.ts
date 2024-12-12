@@ -14,3 +14,14 @@ export const FAQ_TABS = {
     label: "GLOSSARY",
   },
 };
+
+export const INSIGHTS_TABS = {
+  performanceAnalysis: {
+    name: "performanceAnalysis",
+    label: "Performance Analysis",
+  },
+  opponents: {
+    name: "opponents",
+    label: "Opponents",
+  },
+};

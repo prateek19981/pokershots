@@ -1,0 +1,84 @@
+import React from 'react'
+import {
+  View,
+  Dimensions,
+  Text
+} from 'react-native'
+import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
+import { colors } from '../../theme'
+import { makeTopTabBarScreenOptions } from 'app/navigation/navigator-styles'
+import { INSIGHTS_TABS } from '../../constants'
+import { styles } from './insights.styles'
+import { ScreenHeader } from '../../components/screen-header'
+import { Opponents } from '../../components/opponents'
+
+const screenWidth = Dimensions.get('screen').width
+const Tab = createMaterialTopTabNavigator()
+
+const TAB_BAR_DEFAULT_HEIGHT = 46
+
+const tabOptions = (colors, isDark) =>
+  makeTopTabBarScreenOptions(colors, isDark, false, 2, TAB_BAR_DEFAULT_HEIGHT, {
+    tabBarIndicatorStyle: {
+      backgroundColor: colors.palette.blue67,
+      height: 2,
+      borderTopStartRadius: 6,
+      borderTopEndRadius: 6,
+      width: screenWidth / 3,
+      marginLeft: (screenWidth / 2 - screenWidth / 3) / 2
+    }
+  })
+
+const TabBarLabel = ({ focused, tabLabel }) => (
+  <View style={styles.TabBarLabelContainer}>
+    <Text style={focused ? styles.TabBarLabelFocused : styles.TabBarLabel}>
+      {tabLabel}
+    </Text>
+  </View>
+)
+
+const TABS = [
+  {
+    name: INSIGHTS_TABS.performanceAnalysis.name,
+    component: Opponents,
+    options: { title: INSIGHTS_TABS.performanceAnalysis.label },
+    initialProps: { tabName: INSIGHTS_TABS.performanceAnalysis.name }
+  },
+  {
+    name: INSIGHTS_TABS.opponents.name,
+    component: Opponents,
+    options: { title: INSIGHTS_TABS.opponents.label },
+    initialProps: { tabName: INSIGHTS_TABS.opponents.name }
+  }
+]
+
+export const InsightScreen = () => {
+  const topTabBarScreenOptions = tabOptions(colors, false)
+
+  return (
+    <>
+    <ScreenHeader title={"Insights"}/>
+    <Tab.Navigator
+      screenOptions={topTabBarScreenOptions}
+      initialLayout={{ width: screenWidth, height: 100 }}
+      sceneContainerStyle={{
+        backgroundColor: colors.screenBackgroundColorHigh
+      }}
+    >
+      {TABS.map(({ name, initialProps, component: Screen, options }) => (
+        <Tab.Screen
+          key={name}
+          name={name}
+          options={{
+            tabBarLabel: ({ focused }) => (
+              <TabBarLabel focused={focused} tabLabel={options.title} />
+            )
+          }}
+        >
+          {(props) => <Screen {...props} {...initialProps} />}
+        </Tab.Screen>
+      ))}
+    </Tab.Navigator>
+    </>
+  )
+}

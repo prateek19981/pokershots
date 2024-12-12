@@ -23,3 +23,8 @@ export const defaultFilterDetails = {
   filterMid: false,
   filterBottom: false
 }
+
+export interface MoreInfoStore {
+  showMoreFilterModal: boolean
+  setShowMoreFilterModal: (status: boolean) => void
+}

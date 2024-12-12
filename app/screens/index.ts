@@ -1,6 +1,6 @@
 export * from './charts-screen'
 export * from './EVChartsScreen'
-export * from './Insigths'
+export * from './insights'
 export * from './pokershot-home'
 export * from './faq-screen'
 export * from './game-sessions'

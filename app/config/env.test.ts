@@ -10,7 +10,7 @@ export const coreEnv = {
   API_BASE_URL: 'https://psa.pokerbaazi.com/ps',
 
   // FAQ url to be changed later on
-  FAQ_BASE_URL: 'https://psa.pokerbaazi.com/ps/overview',
+  FAQ_BASE_URL: 'https://psa.pokerbaazi.com/ps',
  
   // Remote Assets URL
   REMOTE_ASSETS_URL: 'https://mobile.alphabetabox.com/assets/staging-test',

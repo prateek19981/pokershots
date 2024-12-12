@@ -1,6 +1,6 @@
-import React from 'react'
+import React, { useRef } from 'react'
 import { View, FlatList } from 'react-native'
-import { ProfileHeader, TabMenu } from '@baazi-games/poker-shots/components'
+import { MoreInfoModal, ProfileHeader, TabMenu } from '@baazi-games/poker-shots/components'
 import { getImage } from 'app/assets/images'
 import { styles } from './pokershot-home.style'
 import { CashComponentSection } from './cash-section/cash-section'
@@ -70,9 +70,16 @@ export const PokerShotHome = () => {
   }
 
   return (
-    <View style={styles.container}>
-      <FlatList data={HomeComponentMappings} renderItem={renderComponent} keyExtractor={(item, index) => `${item.type}_${index}`} stickyHeaderIndices={[1]} />
-
-    </View>
+    <>
+      <MoreInfoModal />
+      <View style={styles.container}>
+        <FlatList
+          data={HomeComponentMappings}
+          renderItem={renderComponent}
+          keyExtractor={(item, index) => `${item.type}_${index}`}
+          stickyHeaderIndices={[1]}
+        />
+      </View>
+    </>
   )
 }
