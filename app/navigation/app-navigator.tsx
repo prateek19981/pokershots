@@ -13,7 +13,7 @@ import { useFonts } from 'expo-font'
 import { initIcons } from '@baazi-games/rn-icomoon'
 import { AppInitialization } from 'app/services/aap-initialization'
 import { GestureHandlerRootView } from 'react-native-gesture-handler'
-import { useFilterStore } from '../components'
+import { DateRangeSelector, useFilterStore } from '../components'
 
 // Bottom Tab Navigator
 const Tab = createBottomTabNavigator()
@@ -46,7 +46,10 @@ const FloatingHelpButton = () => {
   const navigation = useNavigation()
 
   return (
-    <TouchableOpacity style={styles.helpButton} onPress={() => navigation.navigate('ChatBotHelper')}>
+    <TouchableOpacity
+      style={styles.helpButton}
+      onPress={() => navigation.navigate('ChatBotHelper')}
+    >
       <Ionicons name="help-circle" size={30} color="white" />
     </TouchableOpacity>
   )
@@ -116,21 +119,20 @@ export const AppNavigator = () => {
   if (appLoaded) {
     return (
       <QueryClientProvider client={queryClient}>
-        <Stack.Navigator screenOptions={{ headerShown: false }}>
-          <Stack.Screen name="Main" component={TabNavigator} />
-          <Stack.Screen name={ScreensMap.EvChartsScreen.name} component={ScreensMap.EvChartsScreen.component} />
-          <Stack.Screen name={ScreensMap.ChartsScreen.name} component={ScreensMap.ChartsScreen.component} />
-          <Stack.Screen name={ScreensMap.GameSessions.name} component={ScreensMap.GameSessions.component} />
-          <Stack.Screen name={ScreensMap.FAQScreen.name} component={ScreensMap.FAQScreen.component} />
-          <Stack.Screen
-            name={ScreensMap.PreflopRange.name}
-            component={ScreensMap.PreflopRange.component}
-            options={{ headerShown: false }}
-          />
-          <Stack.Screen name={ScreensMap.HandListingScreen.name} component={ScreensMap.HandListingScreen.component} />
-          <Stack.Screen name={ScreensMap.EditDeleteTags.name} component={ScreensMap.EditDeleteTags.component} />
-          <Stack.Screen name={ScreensMap.InsightsScreen.name} component={ScreensMap.InsightsScreen.component} />
-        </Stack.Navigator>
+        <View style={styles.rootContainer}>
+          <DateRangeSelector />
+          <Stack.Navigator screenOptions={{ headerShown: false }}>
+            <Stack.Screen name="Main" component={TabNavigator} />
+            <Stack.Screen name={ScreensMap.EvChartsScreen.name} component={ScreensMap.EvChartsScreen.component} />
+            <Stack.Screen name={ScreensMap.ChartsScreen.name} component={ScreensMap.ChartsScreen.component} />
+            <Stack.Screen name={ScreensMap.GameSessions.name} component={ScreensMap.GameSessions.component} />
+            <Stack.Screen name={ScreensMap.FAQScreen.name} component={ScreensMap.FAQScreen.component} />
+            <Stack.Screen name={ScreensMap.PreflopRange.name} component={ScreensMap.PreflopRange.component} options={{ headerShown: false }} />
+            <Stack.Screen name={ScreensMap.HandListingScreen.name} component={ScreensMap.HandListingScreen.component} />
+            <Stack.Screen name={ScreensMap.EditDeleteTags.name} component={ScreensMap.EditDeleteTags.component} />
+            <Stack.Screen name={ScreensMap.InsightsScreen.name} component={ScreensMap.InsightsScreen.component} />
+          </Stack.Navigator>
+        </View>
       </QueryClientProvider>
     )
   } else {
@@ -140,7 +142,7 @@ export const AppNavigator = () => {
 
 // App Entry Point
 export const RootRoutes = () => (
-  <GestureHandlerRootView style={{ flex: 1 }}>
+  <GestureHandlerRootView style={styles.rootContainer}>
     <NavigationContainer
       linking={{
         prefixes: ['http://localhost:8081', 'myapp://'], // Customize prefixes as per your app's URL

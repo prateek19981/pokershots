@@ -1,18 +1,20 @@
-import { CustomImage, CustomImageSource } from '@baazi-games/poker-shots/components'
-import { palette } from 'app/theme/palette'
 import React, { useMemo } from 'react'
+import { CustomImageSource } from '@baazi-games/poker-shots/components'
+import { SVGS } from '@baazi-games/poker-shots/assets'
+import { palette } from 'app/theme/palette'
 import { View, Text, ImageBackground } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { styles } from './profile-header.style'
 
+
 interface ProfileCardProps {
-  userDetails: {
+  userDetails: Partial<{
     profilePicture: CustomImageSource
     username: string
     skillScore: number
     rank: string
     backgroundImage: CustomImageSource
-  }
+  }>
 }
 
 enum TriangleDirection {
@@ -63,7 +65,7 @@ export const ProfileHeader: React.FC<ProfileCardProps> = ({ userDetails }) => {
     <ImageBackground source={backgroundImage} style={styles.background}>
       <SafeAreaView>
         <View style={styles.container}>
-          <CustomImage source={profilePicture} style={styles.profilePicture} />
+          <SVGS.CircleGradientIcon imageSource={profilePicture} imageStyle={styles.profilePicture}/>
           <View style={styles.profileContainer}>
             <Text style={styles.username}>{username}</Text>
             <View style={styles.infoContainer}>

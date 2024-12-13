@@ -1,0 +1,61 @@
+diff --git a/node_modules/react-native-daterange-picker/src/index.js b/node_modules/react-native-daterange-picker/src/index.js
+index 38517d4..69dae52 100644
+--- a/node_modules/react-native-daterange-picker/src/index.js
++++ b/node_modules/react-native-daterange-picker/src/index.js
+@@ -46,6 +46,7 @@ const DateRangePicker = ({
+   buttonStyle,
+   buttonTextStyle,
+   presetButtons,
++  onBackdropPress,
+   open,
+ }) => {
+   const [isOpen, setIsOpen] = useState(false);
+@@ -316,7 +317,7 @@ const DateRangePicker = ({
+           children
+         ) : (
+           <View>
+-            <Text>Click me to show date picker</Text>
++            {/* <Text>Click me to show date picker</Text> */}
+           </View>
+         )}
+       </TouchableWithoutFeedback>
+@@ -328,7 +329,7 @@ const DateRangePicker = ({
+       <View style={mergedStyles.backdrop}>
+         <TouchableWithoutFeedback
+           style={styles.closeTrigger}
+-          onPress={_onClose}
++          onPress={onBackdropPress}
+         >
+           <View style={styles.closeContainer} />
+         </TouchableWithoutFeedback>
+@@ -365,6 +366,15 @@ const DateRangePicker = ({
+               )}
+               {weeks}
+             </View>
++            {!!startDate && !!endDate && <View style={mergedStyles.buttonContainer}>
++              <Button
++                  buttonStyle={buttonStyle}
++                  buttonTextStyle={buttonTextStyle}
++                  onPress={onBackdropPress}
++                >
++                  Close
++                </Button>
++            </View>}
+             {presetButtons && (
+               <View style={mergedStyles.buttonContainer}>
+                 <Button
+@@ -431,12 +441,13 @@ DateRangePicker.propTypes = {
+   buttonStyle: PropTypes.object,
+   buttonContainerStyle: PropTypes.object,
+   presetButtons: PropTypes.bool,
++  onBackdropPress: PropTypes.func,
+ };
+ 
+ const styles = StyleSheet.create({
+   backdrop: {
+     backgroundColor: "rgba(0,0,0,0.6)",
+-    position: "absolute",
++    // position: "absolute",
+     width: width,
+     height: height,
+     justifyContent: "center",

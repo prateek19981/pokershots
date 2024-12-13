@@ -1,9 +1,12 @@
-import React, { useRef } from 'react'
+import React, { useMemo } from 'react'
 import { View, FlatList } from 'react-native'
-import { MoreInfoModal, ProfileHeader, TabMenu } from '@baazi-games/poker-shots/components'
-import { getImage } from 'app/assets/images'
+import { MoreInfoModal, ProfileHeader, TabMenu, LoaderView, NetworkError } from '@baazi-games/poker-shots/components'
+import { getAvatarImage, getImage } from 'app/assets/images'
 import { styles } from './pokershot-home.style'
 import { CashComponentSection } from './cash-section/cash-section'
+import { useQuery } from '@tanstack/react-query'
+import { Api } from '@baazi-games/poker-shots/services'
+import { UserData } from 'app/types/user-info.type'
 
 const HomeComponentMappings = [
   {
@@ -48,13 +51,23 @@ const HomeComponentMappings = [
 // Screens
 export const PokerShotHome = () => {
 
-  const userDetails = {
-    profilePicture: getImage('avatar_1'),
-    username: 'John Doe',
-    skillScore: 1500,
-    rank: '123',
-    backgroundImage: getImage('profile_bg')
+  const fetchUserData = async () => {
+    const result = await Api.getUserInfo({ 'user_id': 4045271 })
+    return result?.response?.data?.[0]
   }
+
+  const { data, isLoading, isError, refetch } = useQuery<UserData>({
+    queryKey: ['user-info'],
+    queryFn: fetchUserData
+  })
+
+  const userDetails = useMemo(() => ({
+    profilePicture: getAvatarImage(`image_avatar_${data?.rank?.avatar_img}`),
+    username: data?.username,
+    skillScore: Math.floor(data?.rank?.cumulative_score),
+    rank: data?.rank?.rank,
+    backgroundImage: getImage('profile_bg')
+  }), [data])
 
   const renderComponent = ({ key, item }) => {
     switch (item.type) {
@@ -67,6 +80,16 @@ export const PokerShotHome = () => {
       case 'LAST_COMPONENT':
         return <></>
     }
+  }
+
+  if (isError) {
+    return <NetworkError onRetry={refetch}/>
+  }
+
+  if (isLoading) {
+    return (
+      <LoaderView />
+    )
   }
 
   return (

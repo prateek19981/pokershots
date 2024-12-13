@@ -94,7 +94,7 @@ export const GameSessions: React.FC = () => {
         </View>
         <View style={{ flex: 1 }}>
           <HomeDetailCard
-            showHeader={false}
+            showFullCard={false}
             infoBoxes={INFO_SUPMMARY}
           />
         </View>

@@ -1,11 +1,17 @@
-import React, { useState } from 'react'
-import { View, FlatList, GestureResponderEvent } from 'react-native'
+import React, { useCallback } from 'react'
+import { View, FlatList } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { HomeDetailCard } from 'app/components/DetailCard'
 import { DateSelection } from '../date-selection/data-selection'
 import { ScreensMap } from 'app/navigation/routes.constants'
 import { styles } from './cash-section.style'
+import { colors } from 'app/theme/colors'
+import moment from 'moment'
+import { ToggleConstants, usePokerShotSummaryFilter } from './use-poker-shot-summary-filter'
 import { getImage } from 'app/assets/images'
+import { NetworkError } from 'app/components/network-error'
+import { getCommaSeparatedAmount } from 'app/utils/number.util'
+import { CustomShimmerPlaceholder } from 'app/components/shimmer-placeholder'
 
 type Section = {
   type: string
@@ -15,13 +21,6 @@ type Section = {
 type CashComponentSectionProps = {
   sections: Section[]
 }
-
-const INFO_SUMMARY = [
-  { title: 'Sessions Played', value: '443', backgroundColor: '#CBCAFF' },
-  { title: 'Top Hand', value: '', chipContent: '+23K', isTopHand: true, backgroundColor: '#ADE9B0' },
-  { title: 'Hands Played', value: '3.5K+', backgroundColor: '#FAF0D0' },
-  { title: 'Win Rate', value: '-38.5BB', backgroundColor: '#FFCBD1' }
-]
 
 const CURRENT_CARD_BANNER = {
   title: 'Supreme Hand',
@@ -35,50 +34,91 @@ const LAST_CARD_BANNER = {
   image: 'mega_splash'
 }
 
+function getLastWeekSelection(filterType) {
+  if (filterType === ToggleConstants.weekly) {
+    return ToggleConstants.last_week
+  } else if (filterType === ToggleConstants.monthly) {
+    return ToggleConstants.last_month
+  } else {
+    return ToggleConstants.last_week
+  }
+
+}
+
+const ShimmerCardLoader = () => {
+  return <View style={styles.shimmerContainerStyles}>
+    <View style={styles.shimmerColStyles}>
+      <CustomShimmerPlaceholder containerStyle={styles.shimmerInnerContainer} style={styles.shimmerInnerContainer} />
+      <CustomShimmerPlaceholder containerStyle={styles.shimmerInnerContainer} style={styles.shimmerInnerContainer} />
+    </View>
+    <View style={styles.shimmerColStyles}>
+      <CustomShimmerPlaceholder containerStyle={styles.shimmerInnerContainer} style={styles.shimmerInnerContainer} />
+      <CustomShimmerPlaceholder containerStyle={styles.shimmerInnerContainer} style={styles.shimmerInnerContainer} />
+    </View>
+  </View>
+}
+
 export const CashComponentSection: React.FC<CashComponentSectionProps> = ({ sections }) => {
-  const [isWeekly, setIsWeekly] = useState(false)
+  const { filters, setFilterType, toggleDateSelector, playerData, isLoading, isError, refetch } = usePokerShotSummaryFilter()
+  const { filters: lastSectionFilter, playerData: lastWeekPlayerData, isLoading: isLastLoading } = usePokerShotSummaryFilter({ defaultSelection: getLastWeekSelection(filters.filterType) })
   const navigation = useNavigation()
 
-  const togglePeriod = (event: GestureResponderEvent) => setIsWeekly((prev) => !prev)
+  const getInfoBoxData = useCallback((data) => ([
+    { title: 'Sessions Played', value: data?.sessionCount, backgroundColor: colors.palette.purpleAFF },
+    { title: 'Top Hand', value: data?.topHand, chipContent: '+23K', isTopHand: true, backgroundColor: colors.palette.green9B0 },
+    { title: 'Hands Played', value: `${data?.totalHands}+`, backgroundColor: colors.palette.yellowFAF },
+    { title: 'Win Rate', value: typeof data?.winRate === 'number' ? `${Math.round(data?.winRate)} BB` : data?.winRate, backgroundColor: colors.palette.redFFC }
+  ]), [])
+
+  const getTimePlayer = useCallback((data) => `${getCommaSeparatedAmount(data?.timePlayed)} Minutes`, [])
 
   const navigateToSessionDetails = () => navigation.navigate(ScreensMap.GameSessions.name)
 
-  const renderSection = ({ item }: { item: Section }) => {
-    const period = isWeekly ? 'Month' : 'Week'
+  const getDateRangeLabel = useCallback((data) => {
+    if (data.startDate && data.endDate) {
+      return `${moment(data.startDate)?.format("DD MMM' YY")} - ${moment(data.endDate).isSame(moment(), 'day') ? 'Today' : moment(data.endDate)?.format("DD MMM' YY")}`
+    }
+    return null
+  }, [])
 
+  const renderSection = ({ item }: { item: Section }) => {
     if (item.type === 'CURRENT_COMPONENT') {
+      if (isLoading) {
+        return (
+          <ShimmerCardLoader />
+        )
+      }
       return (
         <View style={styles.SummaryContainer}>
-          <DateSelection />
-          <HomeDetailCard
-            period={period}
-            onPress={navigateToSessionDetails}
-            infoBoxes={INFO_SUMMARY}
-            bannerTitle={CURRENT_CARD_BANNER.title}
+          <DateSelection setSelectedOption={setFilterType} openDateSelector={toggleDateSelector} selectedOption={filters.filterType} dateRangeLabel={getDateRangeLabel(filters)} />
+          <HomeDetailCard onPress={navigateToSessionDetails} timePlayed={getTimePlayer(playerData)} infoBoxes={getInfoBoxData(playerData)} bannerTitle={CURRENT_CARD_BANNER.title}
             bannerSubTitle={CURRENT_CARD_BANNER.subTitle}
-            bannerImage={getImage(CURRENT_CARD_BANNER.image)}
-          />
+            bannerImage={getImage('supreme_hand')} />
         </View>
       )
     }
 
-    if (item.type === 'LAST_COMPONENT') {
+    if (item.type === 'LAST_COMPONENT' && filters.filterType != ToggleConstants.custom) {
+      if (isLastLoading) {
+        return (
+          <ShimmerCardLoader />
+        )
+      }
       return (
         <View style={styles.SummaryContainer}>
-          <DateSelection isLast={true} />
-          <HomeDetailCard
-            period={period}
-            onPress={navigateToSessionDetails}
-            infoBoxes={INFO_SUMMARY}
-            bannerTitle={LAST_CARD_BANNER.title}
+          <DateSelection isLast={true} selectedOption={filters.filterType} dateRangeLabel={getDateRangeLabel(lastSectionFilter)} />
+          <HomeDetailCard onPress={navigateToSessionDetails} timePlayed={getTimePlayer(lastWeekPlayerData)} infoBoxes={getInfoBoxData(lastWeekPlayerData)} bannerTitle={LAST_CARD_BANNER.title}
             bannerSubTitle={LAST_CARD_BANNER.subTitle}
-            bannerImage={getImage(LAST_CARD_BANNER.image)}
-          />
+            bannerImage={getImage('mega_splash')} />
         </View>
       )
     }
 
     return null
+  }
+
+  if (isError) {
+    return <NetworkError onRetry={refetch} />
   }
 
   return (

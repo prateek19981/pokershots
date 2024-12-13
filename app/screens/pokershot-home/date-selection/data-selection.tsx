@@ -1,54 +1,46 @@
-import React, { useState } from 'react'
-import {MaterialCommunityIcons as Icon} from '@expo/vector-icons'
+import React from 'react'
+import { MaterialCommunityIcons as Icon } from '@expo/vector-icons'
 import { styles } from './data-selection.styles'
-import { View, Text, TouchableOpacity, StyleSheet, ViewStyle, TextStyle } from 'react-native'
+import { View, Text, TouchableOpacity, StyleSheet, ViewStyle, TextStyle, Button } from 'react-native'
 import { palette } from 'app/theme/palette'
+import EntypoIcon from 'react-native-vector-icons/Entypo'
+import { ToggleConstants } from '../cash-section/use-poker-shot-summary-filter'
 
 type DateSelectionProps = {
   isLast?: boolean
-  initialSelection?: 'weekly' | 'monthly' | 'custom'
-  dateRangeLabel?: string
-  onSelectionChange?: (selection: 'weekly' | 'monthly' | 'custom') => void
+  initialSelection?: keyof typeof ToggleConstants
+  dateRangeLabel?: string | null
+  setSelectedOption?: (selection: keyof typeof ToggleConstants) => void
+  selectedOption?: keyof typeof ToggleConstants,
   containerStyle?: ViewStyle
   dateInfoStyle?: TextStyle
   titleStyle?: TextStyle
   subtitleStyle?: TextStyle
   optionButtonStyle?: ViewStyle
-  optionTextStyle?: TextStyle
+  optionTextStyle?: TextStyle,
+  openDateSelector?: () => void
 };
-
-const ToggleConstants = {
-  weekly: 'weekly',
-  monthly: 'monthly',
-  custom: 'custom'
-}
 
 export const DateSelection: React.FC<DateSelectionProps> = ({
   isLast = false,
-  initialSelection = 'weekly',
+  selectedOption,
+  setSelectedOption,
   dateRangeLabel = '02 Sep - Today',
-  onSelectionChange,
   containerStyle,
   dateInfoStyle,
   titleStyle,
   subtitleStyle,
   optionButtonStyle,
-  optionTextStyle
+  optionTextStyle,
+  openDateSelector,
 }) => {
-  const [selectedOption, setSelectedOption] = useState(initialSelection)
 
   const toggleWeeklyMonthly = () => {
     const newSelection =
       selectedOption === ToggleConstants.weekly
         ? ToggleConstants.monthly
         : ToggleConstants.weekly
-    setSelectedOption(newSelection)
-    onSelectionChange?.(newSelection)
-  }
-
-  const handleCustomSelection = () => {
-    setSelectedOption(ToggleConstants.custom)
-    onSelectionChange?.(ToggleConstants.custom)
+    setSelectedOption?.(newSelection)
   }
 
   const Toggle = <View style={styles.toggle} />
@@ -68,12 +60,10 @@ export const DateSelection: React.FC<DateSelectionProps> = ({
       {!isLast && (
         <View style={styles.options}>
           {/* Weekly/Monthly Toggle Button */}
-          <TouchableOpacity
+          {selectedOption !== ToggleConstants.custom && <TouchableOpacity
             style={[
               styles.optionButton,
-              [ToggleConstants.weekly, ToggleConstants.monthly].includes(selectedOption)
-                ? styles.activeButton
-                : styles.inactiveButton,
+              styles.activeButton,
               optionButtonStyle
             ]}
             onPress={toggleWeeklyMonthly}
@@ -91,7 +81,7 @@ export const DateSelection: React.FC<DateSelectionProps> = ({
               {pluralLabel}
             </Text>
             {selectedOption === ToggleConstants.monthly && Toggle}
-          </TouchableOpacity>
+          </TouchableOpacity>}
 
           {/* Custom Button */}
           <TouchableOpacity
@@ -99,11 +89,11 @@ export const DateSelection: React.FC<DateSelectionProps> = ({
               styles.optionButtonOutline,
               selectedOption === ToggleConstants.custom && styles.activeOutlineButton
             ]}
-            onPress={handleCustomSelection}
+            onPress={openDateSelector}
           >
             <Icon
               name="calendar-outline"
-              size={16}
+              size={20}
               color={selectedOption === ToggleConstants.custom ? palette.blue04 : palette.greyB0B}
             />
             <Text
@@ -112,11 +102,14 @@ export const DateSelection: React.FC<DateSelectionProps> = ({
                 selectedOption === ToggleConstants.custom && styles.activeOutlineText
               ]}
             >
-              Custom
+              {selectedOption == ToggleConstants.custom ? dateRangeLabel : 'Custom'}
             </Text>
+            {selectedOption == ToggleConstants.custom && dateRangeLabel && <EntypoIcon name="circle-with-cross" size={16} color={palette.blue04} />}
           </TouchableOpacity>
         </View>
       )}
+
+
     </View>
   )
 }

@@ -1,7 +1,6 @@
 import React from 'react'
 import { Text, TouchableWithoutFeedback, View } from 'react-native'
 import { styles } from './home-detail-card.style'
-import { Device } from 'app/utils/device'
 import { CustomInfoBox } from '../CustomInfoBox'
 import { DetailCardBanner } from '../DetailCardBanner'
 import { CustomImageSource } from '../custom-image'
@@ -9,8 +8,8 @@ import { colors } from 'app/theme/colors'
 import Icon from '@expo/vector-icons/EvilIcons'
 
 interface ICustomInfoBoxData {
-  title: string
-  value: string
+  title?: string
+  value?: any
   chipContent?: string
   isTopHand?: boolean
   backgroundColor: string
@@ -21,7 +20,7 @@ interface IHomeDetailCardProps {
   timePlayed?: string
   infoBoxes: ICustomInfoBoxData[]
   onPress?: () => void
-  showHeader?: boolean
+  showFullCard?: boolean
   bannerTitle: string
   bannerSubTitle: string
   bannerImage: CustomImageSource
@@ -55,30 +54,27 @@ const INFO_SUPMMARY = [
 ]
 
 export const HomeDetailCard: React.FC<IHomeDetailCardProps> = ({
-  period,
   timePlayed = '2232 Minutes',
   infoBoxes = INFO_SUPMMARY,
   onPress,
-  showHeader = true,
+  showFullCard = true,
   bannerTitle = '',
   bannerSubTitle = '',
-  bannerImage,
-  customWidth = 0,
-  customStyle = {}
+  bannerImage
 }) => (
   <TouchableWithoutFeedback onPress={onPress}>
-    <View style={[styles.detailsContainer, !showHeader && styles.containerWithoutStyles, customStyle]}>
-      {!!showHeader ? (
+    <View style={[styles.detailsContainer, !showFullCard && styles.containerWithoutStyles]}>
+      {!!showFullCard && (
         <View style={styles.detailCardHeader}>
           <Text>Time Played</Text>
           <Icon name={'chevron-right'} size={20} color={colors.palette.black} />
         </View>
-      ) : null}
-      {!!showHeader ? (
+      )}
+      {!!showFullCard && (
         <View>
           <Text style={styles.heading}>{timePlayed}</Text>
         </View>
-      ) : null}
+      )}
       <View style={styles.childBox}>
         {infoBoxes.map((box, index) => (
           <CustomInfoBox
@@ -88,11 +84,11 @@ export const HomeDetailCard: React.FC<IHomeDetailCardProps> = ({
             infoBoxChipContent={box.chipContent}
             isTopHand={box.isTopHand}
             height={100}
-            width={customWidth || (Device.screenWidth - 80) / 2}
+            width={'47%'}
             backgroundColor={box.backgroundColor}
           />
         ))}
-        {!!showHeader && <DetailCardBanner bannerTitle={bannerTitle} bannerSubTitle={bannerSubTitle} bannerImage={bannerImage} />}
+        {!!showFullCard && <DetailCardBanner bannerTitle={bannerTitle} bannerSubTitle={bannerSubTitle} bannerImage={bannerImage} />}
       </View>
     </View>
   </TouchableWithoutFeedback>

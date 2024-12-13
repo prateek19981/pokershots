@@ -7,11 +7,12 @@ export const API_RESPONSE_TYPE = 'json'
 
 // API name constant
 export const API_PATH = {
-  GET_USER_PATH: '/user-details.json',
+  GET_USER_PATH: '/user/v1/details',
   GET_PREFLOP_MODAL_DATA_PATH: '/gameplayguides/v1/whole-card-matrix',
   GET_FAQ_GLOSSARY_PATH: '/overview/v1/faqglossary',
   GET_OPPONENT_STATS: '/myperformance/v1/byopponents',
-  GET_OPPONENT_OVERALL_STATS: '/myperformance/v1/byopponentsaggstats'
+  GET_OPPONENT_OVERALL_STATS: '/myperformance/v1/byopponentsaggstats',
+  GET_POKER_SHOT_SUMMARY: '/cash/v1/overview'
 }
 
 // Axios config

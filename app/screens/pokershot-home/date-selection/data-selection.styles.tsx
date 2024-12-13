@@ -13,43 +13,43 @@ export const styles = StyleSheet.create({
     flex: 1
   },
   toggle: {
-    height: 20,
-    width: 20,
-    borderRadius: 10,
-    backgroundColor: colors.palette.white
+    height: 24,
+    width: 24,
+    borderRadius: 12,
+    backgroundColor: colors.palette.white,
   },
   title: {
     fontSize: 16,
-    fontWeight: 'bold',
-    color: colors.palette.black
+    fontWeight: '900',
+    color: colors.palette.black,
   },
   subtitle: {
     fontSize: 14,
     color: colors.palette.greyA6A,
-    marginTop: 4
+    marginTop: 4,
+    fontWeight: '400'
   },
   options: {
     flexDirection: 'row',
-    alignItems: 'center'
+    alignItems: 'center',
   },
   optionButton: {
     flexDirection: 'row',
     justifyContent: 'center',
     alignItems: 'center',
-    paddingVertical: 6,
-    paddingRight: 6,
-    paddingLeft: 6,
+    paddingVertical: 2,
+    paddingHorizontal: 2,
     borderRadius: 20,
     marginRight: 8
   },
   optionButtonOutline: {
     flexDirection: 'row',
     alignItems: 'center',
-    paddingVertical: 6,
-    paddingHorizontal: 16,
+    paddingVertical: 3,
+    paddingHorizontal: 6,
     borderWidth: 1,
     borderColor: colors.palette.greyA6A,
-    borderRadius: 20
+    borderRadius: 10
   },
   activeButton: {
     backgroundColor: colors.palette.blue06
@@ -63,7 +63,7 @@ export const styles = StyleSheet.create({
   optionText: {
     fontSize: 14,
     color: colors.palette.white,
-    fontWeight: 'bold',
+    fontWeight: '400',
     paddingHorizontal: 3
   },
   activeText: {
@@ -76,7 +76,7 @@ export const styles = StyleSheet.create({
     fontSize: 14,
     color: colors.palette.greyB0B,
     fontWeight: 'bold',
-    marginLeft: 8
+    marginLeft: 4
   },
   activeOutlineText: {
     color: colors.palette.blue04

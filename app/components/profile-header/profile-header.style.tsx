@@ -11,19 +11,22 @@ export const styles = StyleSheet.create({
   },
   container: {
     paddingLeft: 16,
+    paddingVertical: Device.isAndroid ? 24 : 0,
     flexDirection: 'row',
     alignItems: 'center',
-    minHeight: Device.isWeb ? Device.verticalScale(155) : Device.verticalScale(40)
+    minHeight: Device.isWeb ? 165 : Device.verticalScale(40)
   },
   profilePicture: {
-    width: 72,
-    height: 72,
+    width: 70,
+    height: 70,
     borderRadius: 30,
     marginRight: 16
   },
   profileContainer: {
+    flex: 1,
     flexDirection: 'column',
-    gap: 10
+    justifyContent: 'space-between',
+    gap: 16
   },
   infoContainer: {
     flexDirection: 'row',
