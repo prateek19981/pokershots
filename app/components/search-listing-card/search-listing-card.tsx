@@ -1,11 +1,11 @@
-import { SearchListingProps } from 'app/utils/mockData'
+import { SearchListingProps } from '@poker-shots/utils'
 import React, { memo, JSX, useCallback } from 'react'
 import { styles } from './search-listing-cards.styles'
 import { Text, View } from 'react-native'
 import { CustomImage, CustomImageSource } from '../custom-image'
-import { getAvatarIcon, getAvatarImage } from 'app/assets/images'
+import { getAvatarIcon, getAvatarImage } from '@poker-shots/assets'
 import { LinearGradient } from 'expo-linear-gradient'
-import { colors } from 'app/theme/colors'
+import { colors } from '@poker-shots/theme'
 
 interface ImageMapProps {
   rank: number

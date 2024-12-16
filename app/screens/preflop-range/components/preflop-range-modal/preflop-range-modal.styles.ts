@@ -1,6 +1,5 @@
-import { colors } from 'app/theme/colors'
-import { fonts } from 'app/theme/fonts'
-import { Device } from 'app/utils/device'
+import { colors, fonts} from '@poker-shots/theme'
+import { Device } from '@poker-shots/utils'
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 
 const MODAL_HEIGHT = Device.screenHeight * 0.45

@@ -1,6 +1,6 @@
 import { getRemoteSource } from '@baazi-games/rn-utils-images'
-import { CustomImageSource } from '@baazi-games/poker-shots/components'
-import { config } from '@baazi-games/poker-shots/config'
+import { CustomImageSource } from '@poker-shots/components'
+import { config } from '@poker-shots/config'
 
 export const AllImages = ['splash_icon', 'avatar_1', 'profile_bg', 'supreme_hand', 'mega_splash', 'banner_decorator'] as const
 export type ImageType = (typeof AllImages)[number]

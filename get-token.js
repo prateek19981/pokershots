@@ -13,7 +13,7 @@ const path = require('path')
     headless: false, // Set to true to hide the browser
     defaultViewport: null,
     args: ['--start-maximized'],
-    userDataDir: './node_modules'
+    userDataDir: '../puppeteer-user-session'
   })
 
   const page = await browser.newPage()

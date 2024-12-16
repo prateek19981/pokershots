@@ -1,4 +1,4 @@
-import { colors } from 'app/theme/colors'
+import { colors } from '@poker-shots/theme'
 import React from 'react'
 import { StyleSheet, View, ActivityIndicator } from 'react-native'
 

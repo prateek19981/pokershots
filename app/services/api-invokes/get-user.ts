@@ -1,7 +1,7 @@
 import { ApiService } from '@baazi-games/js-api-services'
-import { config } from '@baazi-games/poker-shots/config'
-import { API_PATH } from '@baazi-games/poker-shots/constants'
-import { UserInfoResponse } from 'app/types/user-info.type'
+import { config } from '@poker-shots/config'
+import { API_PATH } from '@poker-shots/constants'
+import { UserInfoResponse } from '@poker-shots/types'
 
 
 

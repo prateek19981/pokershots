@@ -1,17 +1,15 @@
 import React, { useCallback } from 'react'
 import { View, FlatList } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
-import { HomeDetailCard } from 'app/components/DetailCard'
+import { HomeDetailCard, NetworkError, CustomShimmerPlaceholder } from '@poker-shots/components'
 import { DateSelection } from '../date-selection/data-selection'
-import { ScreensMap } from 'app/navigation/routes.constants'
+import { ScreensMap } from '@poker-shots/constants'
 import { styles } from './cash-section.style'
-import { colors } from 'app/theme/colors'
+import { colors } from '@poker-shots/theme'
 import moment from 'moment'
 import { ToggleConstants, usePokerShotSummaryFilter } from './use-poker-shot-summary-filter'
-import { getImage } from 'app/assets/images'
-import { NetworkError } from 'app/components/network-error'
-import { getCommaSeparatedAmount } from 'app/utils/number.util'
-import { CustomShimmerPlaceholder } from 'app/components/shimmer-placeholder'
+import { getImage } from '@poker-shots/assets'
+import { getCommaSeparatedAmount } from '@poker-shots/utils'
 
 type Section = {
   type: string

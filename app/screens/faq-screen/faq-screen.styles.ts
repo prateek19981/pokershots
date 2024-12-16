@@ -1,4 +1,4 @@
-import { colors } from 'app/theme/colors'
+import { colors } from '@poker-shots/theme'
 import { Dimensions, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 
 const screenWidth = Dimensions.get('screen').width

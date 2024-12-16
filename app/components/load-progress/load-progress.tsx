@@ -6,7 +6,7 @@ import { useTheme } from '@react-navigation/native'
 
 import { LoadProgressProps } from './load-progress.props'
 import { styles } from './load-progress.styles'
-import { colors } from 'app/theme/colors'
+import { colors } from '@poker-shots/theme'
 
 export const LoadProgress: React.FunctionComponent<LoadProgressProps> = (props) => {
  

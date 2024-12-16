@@ -1,8 +1,8 @@
 import { ViewStyle, StyleSheet, TextStyle } from 'react-native'
 
-import { colors } from 'app/theme/colors'
-import { Device } from 'app/utils/device'
-import { fonts } from 'app/theme/fonts'
+import { colors } from '@poker-shots/theme'
+import { Device } from '@poker-shots/utils'
+import { fonts } from '@poker-shots/theme'
 
 export const CONTAINER_HEIGHT = Device.screenHeight - Device.statusBarHeight
 

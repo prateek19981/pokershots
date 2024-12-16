@@ -3,9 +3,9 @@ import { Text, View } from 'react-native'
 import { styles } from './session-listing-card.styles'
 import { GameVariantColorPresets, GameVariants } from '../../constants/game.constants'
 import Svg, { Line } from 'react-native-svg'
-import { colors } from 'app/theme/colors'
+import { colors } from '@poker-shots/theme'
 import { CustomImage } from '../custom-image'
-import { SessionData } from 'app/screens/EVChartsScreen'
+import { SessionData } from '@poker-shots/screens'
 
 const DashedLine = (): JSX.Element => (
   <Svg height="5" width="100%">

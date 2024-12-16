@@ -3,7 +3,7 @@ import { View } from 'react-native'
 import { Text, Switch, ButtonGroup, CheckBox } from '@rneui/base'
 import { styles } from './chart-header.style'
 import {MaterialCommunityIcons as Icon} from '@expo/vector-icons'
-import { colors } from 'app/theme/colors'
+import { colors } from '@poker-shots/theme'
 
 export const ProfitLossHeader = () => {
   const [isRupeeEnabled, setIsRupeeEnabled] = useState(false)

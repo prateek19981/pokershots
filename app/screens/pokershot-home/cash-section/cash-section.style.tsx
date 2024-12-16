@@ -1,6 +1,5 @@
 import { Device } from '@baazi-games/rn-utils-device'
-import { colors } from 'app/theme/colors'
-import { palette } from 'app/theme/palette'
+import { colors } from '@poker-shots/theme'
 import { StyleSheet } from 'react-native'
 
 // Styles

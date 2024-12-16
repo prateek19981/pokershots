@@ -2,8 +2,8 @@ import React, { JSX, useRef, forwardRef, useImperativeHandle, Ref, useState } fr
 import { View, Text } from 'react-native'
 import { SwipeModal, SwipeModalRef } from '@baazi-games/rn-components-swipe-modal'
 import { styles } from './preflop-range-modal.styles'
-import { FilterButtonsNew } from 'app/components'
-import { Api } from 'app/services'
+import { FilterButtonsNew } from '@poker-shots/components'
+import { Api } from '@poker-shots/services'
 import {
   PREFLOP_ACTIONS_ENUM,
   PREFLOP_RANGE_MODAL_FILTERS_KEY,

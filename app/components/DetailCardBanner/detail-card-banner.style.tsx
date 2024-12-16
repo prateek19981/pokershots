@@ -1,4 +1,4 @@
-import { palette } from 'app/theme/palette'
+import { palette } from '@poker-shots/theme'
 import { StyleSheet } from 'react-native'
 
 // Styles

@@ -2,7 +2,7 @@ import { Text, View, ViewStyle } from 'react-native'
 import React, { useMemo, JSX } from 'react'
 import { IconCard } from '../icon-card'
 import { styles } from './overlap-card-holder.styles'
-import { CardType, DeckType } from 'app/assets/images'
+import { CardType, DeckType } from '@poker-shots/assets'
 
 //TODO [Ankit] : Change all card deck type at the time of integration
 interface OverlapCardHolderProps {

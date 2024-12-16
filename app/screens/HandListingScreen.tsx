@@ -1,9 +1,7 @@
 import React, { useCallback, JSX } from 'react'
 import { StyleSheet, View, ViewStyle } from 'react-native'
-import { CustomFlashList } from 'app/components/custom-flash-list/custom-flash-list'
-import { HandListingCard } from 'app/components/hand-listing-card'
+import { CustomFlashList, ScreenHeader, HandListingCard } from '@poker-shots/components'
 import { colors } from '../theme'
-import { ScreenHeader } from '../components'
 
 const HAND_SESSION_ITEM_HEIGHT = 178
 

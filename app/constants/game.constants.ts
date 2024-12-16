@@ -1,4 +1,4 @@
-import { colors } from 'app/theme/colors'
+import { colors } from '@poker-shots/theme'
 
 export const GameVariants = {
   '1': 'Hold\'em',

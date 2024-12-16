@@ -1,6 +1,6 @@
 import React, { JSX, memo } from 'react'
 import { Text, View } from 'react-native'
-import { Device } from 'app/utils/device'
+import { Device } from '@poker-shots/utils'
 import { LoadProgress } from '../load-progress'
 import { CustomFlashListProps } from './custom-flash-list.props'
 import { styles } from './custom-flash-list.styles'

@@ -1,4 +1,4 @@
-import { config } from '@baazi-games/poker-shots/config'
+import { config } from '@poker-shots/config'
 import { getImage } from './images-poker-shots'
 
 export { DeckType, CardType, CardFanType, getOFCDeckCardImage, getPokerDeckCardImage, getPokerDeckCardFanImage, AllCards } from './images-poker-cards'

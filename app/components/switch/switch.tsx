@@ -1,4 +1,4 @@
-import { colors } from '@baazi-games/poker-shots/theme'
+import { colors } from '@poker-shots/theme'
 import React, { ForwardedRef, forwardRef, memo, useCallback, useEffect, useImperativeHandle, useRef } from 'react'
 import { Text, TouchableOpacity, View } from 'react-native'
 

@@ -1,12 +1,12 @@
 import React, { useMemo } from 'react'
 import { View, FlatList } from 'react-native'
-import { MoreInfoModal, ProfileHeader, TabMenu, LoaderView, NetworkError } from '@baazi-games/poker-shots/components'
-import { getAvatarImage, getImage } from 'app/assets/images'
+import { MoreInfoModal, ProfileHeader, TabMenu, LoaderView, NetworkError } from '@poker-shots/components'
+import { getAvatarImage, getImage } from '@poker-shots/assets'
 import { styles } from './pokershot-home.style'
 import { CashComponentSection } from './cash-section/cash-section'
 import { useQuery } from '@tanstack/react-query'
-import { Api } from '@baazi-games/poker-shots/services'
-import { UserData } from 'app/types/user-info.type'
+import { Api } from '@poker-shots/services'
+import { UserData } from '@poker-shots/types'
 
 const HomeComponentMappings = [
   {

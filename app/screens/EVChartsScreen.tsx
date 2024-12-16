@@ -1,9 +1,8 @@
-import { SessionListingCard } from 'app/components/session-listing-card'
+import { SessionListingCard, CustomFlashList } from '@poker-shots/components'
 import React from 'react'
 import { StyleSheet, Text, TextStyle, View, ViewStyle } from 'react-native'
 import { Device } from '../utils'
 import { colors } from '../theme'
-import { CustomFlashList } from 'app/components/custom-flash-list/custom-flash-list'
 
 export interface SessionData {
   gameId: number

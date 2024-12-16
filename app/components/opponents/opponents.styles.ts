@@ -1,4 +1,4 @@
-import { colors } from 'app/theme/colors';
+import { colors } from '@poker-shots/theme';
 import { StyleSheet } from 'react-native'
 
 const TOGGLE_WIDTH = 100

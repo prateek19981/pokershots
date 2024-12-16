@@ -1,5 +1,5 @@
-import { colors } from 'app/theme/colors'
-import { Device } from 'app/utils/device'
+import { colors } from '@poker-shots/theme'
+import { Device } from '@poker-shots/utils'
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 
 export const styles = StyleSheet.create({

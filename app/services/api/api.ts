@@ -4,7 +4,7 @@ import { GetOpponentOverallStats } from "../api-invokes/get-opponent-overall-sta
 import { GetOpponentStats } from "../api-invokes/get-opponent-stats";
 export * from '@baazi-games/js-api-services'
 
-import { UserInfoResponse } from 'app/types/user-info.type'
+import { UserInfoResponse } from '@poker-shots/types'
 import { GetUser } from '../api-invokes/get-user'
 import { GetPokerShotSummary } from '../api-invokes/get-pokershot-summary'
 

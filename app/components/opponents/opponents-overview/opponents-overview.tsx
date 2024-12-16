@@ -2,7 +2,7 @@ import React from 'react'
 import { Text } from 'react-native'
 import { styles } from './opponents-overview.styles'
 import { HomeDetailCard } from '../..'
-import { Device } from 'app/utils/device'
+import { Device } from '@poker-shots/utils'
 
 interface OpponentsOverviewProps {
   info: any

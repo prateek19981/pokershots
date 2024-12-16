@@ -1,5 +1,5 @@
 import { StyleSheet, TextStyle, ViewStyle, ImageStyle } from 'react-native'
-import { colors } from 'app/theme/colors'
+import { colors } from '@poker-shots/theme'
 
 export const styles = StyleSheet.create({
   Container: {

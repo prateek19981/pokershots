@@ -5,7 +5,7 @@ import { useNavigation } from '@react-navigation/core'
 
 import { styles } from './network-error.styles.tsx'
 import { Icon } from '@baazi-games/rn-icomoon'
-import { colors } from '@baazi-games/poker-shots/theme'
+import { colors } from '@poker-shots/theme'
 
 export interface NetworkErrorProps {
   onRetry: () => void

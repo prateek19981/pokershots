@@ -1,7 +1,6 @@
 import { ApiService, API_SUCCESS } from '@baazi-games/js-api-services'
-import { config } from '@baazi-games/poker-shots/config'
-import { API_PATH } from '@baazi-games/poker-shots/constants'
-import { API_TOKEN } from '../../../token'
+import { config } from '@poker-shots/config'
+import { API_PATH } from '@poker-shots/constants'
 
 interface GetPreflopModalDataPayload {
   user_id: number
@@ -44,7 +43,7 @@ export class GetPreflopModalData implements BaseApiHandler {
    * Function to invoke POST API to fetch preflop range modal data
    */
   async invoke(payload: GetPreflopModalDataPayload, transformResponse?: TransformResponseType): Promise<APIResult> {
-    const response = await ApiService.getInstance(API_TOKEN).post(API_PATH.GET_PREFLOP_MODAL_DATA_PATH, payload, {
+    const response = await ApiService.getInstance().post(API_PATH.GET_PREFLOP_MODAL_DATA_PATH, payload, {
       baseURL: config.API_BASE_URL,
       transformResponse: transformResponse ? transformResponse : this.transformResponse
     })

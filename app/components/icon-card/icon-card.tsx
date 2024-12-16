@@ -2,10 +2,10 @@ import React, { forwardRef, useCallback, useEffect, useImperativeHandle, useMemo
 import { Animated, Easing, StyleProp, View, ViewStyle } from 'react-native'
 
 import { isNumber } from '@baazi-games/js-common-utils'
-import { CustomImage } from '@baazi-games/poker-shots/components'
+import { CustomImage } from '@poker-shots/components'
 
 import { styles } from './icon-card.styles'
-import { CardType, DeckType, getPokerDeckCardImage } from '@baazi-games/poker-shots/assets'
+import { CardType, DeckType, getPokerDeckCardImage } from '@poker-shots/assets'
 
 interface IconCardProps {
   cardType?: CardType

@@ -1,8 +1,6 @@
-import { ApiService } from '@baazi-games/js-api-services'
-import { config } from '@baazi-games/poker-shots/config'
-import { API_TOKEN } from 'token'
 import * as Font from 'expo-font'
 import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons'
+import { ApiService } from '@baazi-games/js-api-services'
 
 const apiLogger = {
   log: (message: string): void => {
@@ -68,7 +66,7 @@ export interface AppConfigType {
   ErrorHandler: ErrorHandlerType | null
   Logger: LoggerType | null
   Device: any
-  init: (params: any) => Promise<any>
+  init: (params: { initApi: boolean, Logger: LoggerType, ErrorHandler: ErrorHandlerType }) => Promise<any>
 }
 
 export const AppInitialization: AppConfigType = {
@@ -76,17 +74,19 @@ export const AppInitialization: AppConfigType = {
   Logger: null,
   ErrorHandler: null,
 
-  async init({ getNewFirebaseToken, getDecodedTokenResult }) {
-    // TODO @Ayush @pankaj hard coded token to removed from here.
-    ApiService.getInstance(API_TOKEN).init({
-      configType: config.AUTH_ENV,
-      config,
-      commonRequestParams: { app_type: 'app_type' }, // TODO: Replace this
-      logger: apiLogger,
-      getDecodedToken: getDecodedTokenResult,
-      getNewIdToken: getNewFirebaseToken
-    })
-
+  async init({ initApi = true, Logger, ErrorHandler }) {
+    if (initApi) {
+      ApiService.getInstance().init({ // For locall API calls pass the token in getInstance method
+        commonRequestParams: {},
+        logger: apiLogger
+      })
+    }
+    if (Logger) {
+      this.Logger = Logger
+    }
+    if (ErrorHandler) {
+      this.ErrorHandler = ErrorHandler
+    }
     return await Font.loadAsync({
       ...Ionicons.font,
       ...MaterialCommunityIcons.font

@@ -7,10 +7,10 @@ export const coreEnv = {
   AUTH_ENV: 'qa',
 
   GAME_API_BASE_URL: `https://${QA_SERVER}main.alphabetabox.com`,
-  API_BASE_URL: 'https://psa.pokerbaazi.com/ps',
+  API_BASE_URL: 'https://nxtgenapiqa.alphabetabox.com/pbshots',
 
   // FAQ url to be changed later on
-  FAQ_BASE_URL: 'https://psa.pokerbaazi.com/ps',
+  FAQ_BASE_URL: 'https://nxtgenapiqa.alphabetabox.com/pbshots',
  
   // Remote Assets URL
   REMOTE_ASSETS_URL: 'https://mobile.alphabetabox.com/assets/staging-test',

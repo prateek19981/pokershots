@@ -1,4 +1,4 @@
-import { getSource } from '@baazi-games/poker-shots/utils'
+import { getSource } from '@poker-shots/utils'
 
 export const AllDecks = ['classic', 'bigFoot', 'fourColor', 'fullColor', 'tabIcons'] as const
 export type DeckType = (typeof AllDecks)[number]

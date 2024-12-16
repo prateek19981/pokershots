@@ -1,15 +1,12 @@
 /* eslint-disable no-undef */
 import React, { JSX, useCallback, useRef } from 'react'
 import { styles } from './search-and-compare.styles'
-import { ScreenHeader } from 'app/components/screen-header'
+import { ScreenHeader, CustomFlashList, SearchListingCard } from '@poker-shots/components'
 import { TextInput, View } from 'react-native'
-import { colors } from 'app/theme/colors'
+import { colors } from '@poker-shots/theme'
 import Icon from '@expo/vector-icons/EvilIcons'
-import { debounce } from 'app/utils/common'
-import { CustomFlashList } from 'app/components/custom-flash-list/custom-flash-list'
-import { SearchListing, SearchListingProps } from 'app/utils/mockData'
-import { SearchListingCard } from 'app/components/search-listing-card'
-import { Device } from 'app/utils/device'
+import { debounce } from '@poker-shots/utils'
+import { SearchListing, SearchListingProps, Device } from '@poker-shots/utils'
 
 export const SearchAndCompare = (): JSX.Element => {
   const searchValueRef = useRef<string>('')
@@ -35,12 +32,12 @@ export const SearchAndCompare = (): JSX.Element => {
     </View>
   )
 
-  const renderItem = useCallback(({item, index}: {item: SearchListingProps; index: number}) => (
-    <SearchListingCard data={item} key ={index} />
+  const renderItem = useCallback(({ item, index }: { item: SearchListingProps; index: number }) => (
+    <SearchListingCard data={item} key={index} />
   ), [])
 
   const renderSeperator = useCallback(() => (
-    <View  style = {styles.Seperator}/>
+    <View style={styles.Seperator} />
   ), [])
 
   return (
@@ -48,12 +45,12 @@ export const SearchAndCompare = (): JSX.Element => {
       <ScreenHeader title="Search and Compare" />
       {renderSearchComponent()}
 
-      <View style = {styles.ListContainer}>
-        <CustomFlashList data = {SearchListing}
+      <View style={styles.ListContainer}>
+        <CustomFlashList data={SearchListing}
           renderItem={renderItem}
           keyExtractor={(_, index) => index.toString()}
           estimatedItemSize={Device.verticalScale(50)}
-          containerStyle = {styles.InnerList}
+          containerStyle={styles.InnerList}
           ItemSeparatorComponent={renderSeperator}
         />
       </View>

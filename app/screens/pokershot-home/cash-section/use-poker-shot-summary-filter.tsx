@@ -1,9 +1,9 @@
-import { PlayerData, PokerShotSummaryResponse } from "app/types/pokershot-home.type";
+import { PlayerData, PokerShotSummaryResponse } from "@poker-shots/types";
 import moment from "moment";
 import { useEffect, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { useDateRangeStore } from "app/components/custom-date-picker";
-import { Api } from "@baazi-games/poker-shots/services";
+import { useDateRangeStore } from "@poker-shots/components";
+import { Api } from "@poker-shots/services";
 
 type FilterState = {
   filterType: keyof typeof ToggleConstants;

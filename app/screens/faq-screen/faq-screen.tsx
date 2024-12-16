@@ -6,8 +6,8 @@ import {
 } from 'react-native'
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
 import { colors } from '../../theme'
-import { QnAList, ScreenHeader } from '@baazi-games/poker-shots/components'
-import { makeTopTabBarScreenOptions } from 'app/navigation/navigator-styles'
+import { QnAList, ScreenHeader } from '@poker-shots/components'
+import { makeTopTabBarScreenOptions } from '../../navigation/navigator-styles'
 import { FAQ_TABS } from '../../constants'
 import { styles } from './faq-screen.styles'
 

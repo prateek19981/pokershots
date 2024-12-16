@@ -2,13 +2,13 @@ import React, { forwardRef } from 'react'
 import { View, Text, TouchableOpacity } from 'react-native'
 import { Ionicons } from '@expo/vector-icons' // Ensure icons library is installed
 import { styles } from './more-info-modal.styles'
-import { colors } from 'app/theme/colors'
-import { ScreensMap } from 'app/navigation/routes.constants'
+import { colors } from '@poker-shots/theme'
+import { ScreensMap } from '@poker-shots/constants'
 import { useNavigation } from '@react-navigation/native'
 import { SwipeModal } from '@baazi-games/rn-components-swipe-modal'
 import { immer } from 'zustand/middleware/immer'
 import { create } from 'zustand'
-import { MoreInfoStore } from 'app/screens/preflop-range'
+import { MoreInfoStore } from '@poker-shots/screens'
 
 interface MenuItem {
   title: string

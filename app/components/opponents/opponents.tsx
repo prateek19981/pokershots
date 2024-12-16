@@ -1,5 +1,5 @@
-import { Api } from '@baazi-games/poker-shots/services'
-import { colors } from 'app/theme/colors'
+import { Api } from '@poker-shots/services'
+import { colors } from '@poker-shots/theme'
 import React, { useCallback, useState } from 'react'
 import { View, ActivityIndicator, Text } from 'react-native'
 import { useQueries } from '@tanstack/react-query'

@@ -1,4 +1,4 @@
-import { colors } from '@baazi-games/poker-shots/theme'
+import { colors } from '@poker-shots/theme'
 import { Dimensions, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 
 const screenWidth = Dimensions.get('screen').width

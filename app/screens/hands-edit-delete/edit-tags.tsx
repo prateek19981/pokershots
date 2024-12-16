@@ -1,6 +1,5 @@
 
-import { CustomImage } from 'app/components/custom-image';
-import { ScreenHeader } from 'app/components/screen-header';
+import { CustomImage, ScreenHeader } from '@poker-shots/components';
 import React, { useState } from 'react'
 import { View, Text, StyleSheet, TextInput, TouchableOpacity, Modal } from 'react-native'
 

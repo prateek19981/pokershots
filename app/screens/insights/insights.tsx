@@ -6,7 +6,7 @@ import {
 } from 'react-native'
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
 import { colors } from '../../theme'
-import { makeTopTabBarScreenOptions } from 'app/navigation/navigator-styles'
+import { makeTopTabBarScreenOptions } from '../../navigation/navigator-styles'
 import { INSIGHTS_TABS } from '../../constants'
 import { styles } from './insights.styles'
 import { ScreenHeader } from '../../components/screen-header'

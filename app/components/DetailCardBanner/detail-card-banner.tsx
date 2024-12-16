@@ -3,8 +3,8 @@ import { View, Text, Image, TouchableOpacity } from 'react-native'
 import { styles } from './detail-card-banner.style'
 import Icon from '@expo/vector-icons/EvilIcons'
 import { CustomImage, CustomImageSource } from '../custom-image'
-import { colors } from 'app/theme/colors'
-import { getImage } from 'app/assets/images'
+import { colors } from '@poker-shots/theme'
+import { getImage } from '@poker-shots/assets'
 
 interface IDetailCardBannerProps {
   bannerTitle?: string

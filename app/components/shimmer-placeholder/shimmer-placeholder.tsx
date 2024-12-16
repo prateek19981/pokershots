@@ -2,9 +2,8 @@ import React, { useEffect } from 'react';
 import { View, StyleSheet, StyleProp, ViewStyle, Dimensions } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import Reanimated, { useAnimatedStyle, useSharedValue, withRepeat, withTiming } from 'react-native-reanimated';
-import { Device } from '@baazi-games/rn-utils-device';
-import { colors } from 'app/theme/colors';
 import { styles } from './shimmer-placeholder.style';
+import { colors } from '@poker-shots/theme';
 
 export enum ShimmerType {
   SHIMMER = 'shimmer',

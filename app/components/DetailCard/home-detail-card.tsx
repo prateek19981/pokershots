@@ -4,7 +4,7 @@ import { styles } from './home-detail-card.style'
 import { CustomInfoBox } from '../CustomInfoBox'
 import { DetailCardBanner } from '../DetailCardBanner'
 import { CustomImageSource } from '../custom-image'
-import { colors } from 'app/theme/colors'
+import { colors } from '@poker-shots/theme'
 import Icon from '@expo/vector-icons/EvilIcons'
 
 interface ICustomInfoBoxData {

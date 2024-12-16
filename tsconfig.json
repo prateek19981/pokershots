@@ -19,38 +19,40 @@
       "webworker"
     ],
     "skipLibCheck": true,
-    "baseUrl": ".",
     "paths": {
-      "@baazi-games/poker-shots/app": [
+      "@poker-shots/app": [
         "./app"
       ],
-      "@baazi-games/poker-shots/components": [
+      "@poker-shots/components": [
         "./app/components"
       ],
-      "@baazi-games/poker-shots/config": [
+      "@poker-shots/config": [
         "./app/config"
       ],
-      "@baazi-games/poker-shots/navigation": [
+      "@poker-shots/navigation": [
         "./app/navigation"
       ],
-      "@baazi-games/poker-shots/services": [
+      "@poker-shots/services": [
         "./app/services"
       ],
-      "@baazi-games/poker-shots/screens": [
+      "@poker-shots/screens": [
         "./app/screens"
       ],
-      "@baazi-games/poker-shots/theme": [
+      "@poker-shots/theme": [
         "./app/theme"
       ],
-      "@baazi-games/poker-shots/utils": [
+      "@poker-shots/utils": [
         "./app/utils"
       ],
-      "@baazi-games/poker-shots/constants": [
+      "@poker-shots/constants": [
         "./app/constants"
       ],
-      "@baazi-games/poker-shots/assets": [
+      "@poker-shots/assets": [
         "./app/assets"
-      ]
+      ],
+      "@poker-shots/types": [
+        "./app/types"
+      ],
     }
   },
   "exclude": [

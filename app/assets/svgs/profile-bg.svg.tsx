@@ -1,4 +1,4 @@
-import { CustomImage, CustomImageSource } from '@baazi-games/poker-shots/components'
+import { CustomImage, CustomImageSource } from '@poker-shots/components'
 import { View, ViewStyle } from 'react-native'
 import { Svg, Path, Defs, LinearGradient, Stop } from 'react-native-svg';
 

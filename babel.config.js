@@ -2,16 +2,17 @@ module.exports = api => {
   api.cache(false)
 
   const aliases = {
-    '@baazi-games/poker-shots/app': './app',
-    '@baazi-games/poker-shots/components': './app/components',
-    '@baazi-games/poker-shots/config': './app/config',
-    "@baazi-games/poker-shots/navigation": './app/navigation',
-    "@baazi-games/poker-shots/services": './app/services',
-    '@baazi-games/poker-shots/screens': './app/screens',
-    "@baazi-games/poker-shots/theme": './app/theme',
-    '@baazi-games/poker-shots/utils': './app/utils',
-    '@baazi-games/poker-shots/constants': './app/constants',
-    '@baazi-games/poker-shots/assets': './app/assets',
+    '@poker-shots/app': './app',
+    '@poker-shots/components': './app/components',
+    '@poker-shots/config': './app/config',
+    "@poker-shots/navigation": './app/navigation',
+    "@poker-shots/services": './app/services',
+    '@poker-shots/screens': './app/screens',
+    "@poker-shots/theme": './app/theme',
+    '@poker-shots/utils': './app/utils',
+    '@poker-shots/constants': './app/constants',
+    '@poker-shots/assets': './app/assets',
+    '@poker-shots/types': './app/types',
   }
 
   const plugins = [

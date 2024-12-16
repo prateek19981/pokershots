@@ -1,4 +1,4 @@
-import { Device } from 'app/utils/device'
+import { Device } from '@poker-shots/utils'
 import React from 'react'
 import { LineChart } from 'react-native-chart-kit'
 
