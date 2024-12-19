@@ -2,6 +2,8 @@ import React from 'react'
 import { View, Text } from 'react-native'
 import { IconCard } from '../icon-card'
 import { makeStyles } from './custom-info-box.style'
+import { CustomImage } from '../custom-image'
+import { getImage } from '@poker-shots/assets'
 
 interface InfoBoxProps {
   infoBoxTitle: string
@@ -11,6 +13,7 @@ interface InfoBoxProps {
   height: number
   width: string | number
   backgroundColor: string
+  isDecorator: boolean
 }
 
 const CARD_WIDTH = 26
@@ -23,7 +26,8 @@ export const CustomInfoBox: React.FC<InfoBoxProps> = (props) => {
     isTopHand = false,
     height,
     width,
-    backgroundColor
+    backgroundColor,
+    isDecorator = false
   } = props
   const styles = makeStyles({
     height,
@@ -68,7 +72,10 @@ export const CustomInfoBox: React.FC<InfoBoxProps> = (props) => {
           </View>
         )}
       </View>
-      {isTopHand ? renderDeck() : <Text style={styles.Value}>{infoBoxValue || ''}</Text>}
+      <View style={styles.Content}>
+          {isTopHand ? renderDeck() : <Text style={styles.Value}>{infoBoxValue || ''}</Text>}
+          {isDecorator && <CustomImage source={getImage('info_box_decorator')} style={styles.InfoBoxDecorator} />}
+      </View>
     </View>
   )
 }

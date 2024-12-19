@@ -25,6 +25,10 @@ export const makeStyles = ((props) => (
       flexDirection: 'row',
       justifyContent: 'space-between'
     },
+    InfoBoxDecorator: {
+      height: 20,
+      width: 32
+    },
     CardIcon: {
       width: props.CARD_WIDTH,
       height: props.CARD_HEIGHT,

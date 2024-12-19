@@ -13,6 +13,7 @@ interface ICustomInfoBoxData {
   chipContent?: string
   isTopHand?: boolean
   backgroundColor: string
+  isDecorator?: boolean
 }
 
 interface IHomeDetailCardProps {
@@ -44,7 +45,8 @@ const INFO_SUPMMARY = [
   {
     title: 'Hands Played',
     value: '3.5K+',
-    backgroundColor: '#FAF0D0'
+    backgroundColor: '#FAF0D0',
+    isDecorator: true
   },
   {
     title: 'Win Rate',
@@ -83,6 +85,7 @@ export const HomeDetailCard: React.FC<IHomeDetailCardProps> = ({
             infoBoxValue={box.value}
             infoBoxChipContent={box.chipContent}
             isTopHand={box.isTopHand}
+            isDecorator={box.isDecorator}
             height={100}
             width={'47%'}
             backgroundColor={box.backgroundColor}

@@ -64,7 +64,7 @@ export const CashComponentSection: React.FC<CashComponentSectionProps> = ({ sect
   const getInfoBoxData = useCallback((data) => ([
     { title: 'Sessions Played', value: data?.sessionCount, backgroundColor: colors.palette.purpleAFF },
     { title: 'Top Hand', value: data?.topHand, chipContent: '+23K', isTopHand: true, backgroundColor: colors.palette.green9B0 },
-    { title: 'Hands Played', value: `${data?.totalHands}+`, backgroundColor: colors.palette.yellowFAF },
+    { title: 'Hands Played', isDecorator: true, value: `${data?.totalHands}+`, backgroundColor: colors.palette.yellowFAF },
     { title: 'Win Rate', value: typeof data?.winRate === 'number' ? `${Math.round(data?.winRate)} BB` : data?.winRate, backgroundColor: colors.palette.redFFC }
   ]), [])
 
