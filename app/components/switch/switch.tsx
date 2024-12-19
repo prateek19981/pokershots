@@ -92,11 +92,11 @@ const SwitchInternal = forwardRef((props: SwitchProps, ref: ForwardedRef<SwitchR
   const currentStateRef = useRef<boolean>(value)
 
   const setColor = useRef(() => {
-    switchRef.current?.setNativeProps({
-      style: !currentStateRef.current
-        ? { alignItems: 'flex-start', backgroundColor: inActiveTrackColor }
-        : { alignItems: 'flex-end', backgroundColor: activeTrackColor }
-    })
+    // switchRef.current?.setNativeProps({
+    //   style: !currentStateRef.current
+    //     ? { alignItems: 'flex-start', backgroundColor: inActiveTrackColor }
+    //     : { alignItems: 'flex-end', backgroundColor: activeTrackColor }
+    // })
   }).current
 
   useEffect(() => {

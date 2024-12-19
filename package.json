@@ -94,7 +94,6 @@
     "react-native-chart-kit": "6.12.0",
     "react-native-collapsible": "1.6.1",
     "react-native-daterange-picker": "1.5.1",
-    "react-native-pager-view": "6.3.3",
     "react-native-reanimated": "3.6.1",
     "react-native-safe-area-context": "4.11.0",
     "react-native-screens": "3.32.0",
@@ -137,6 +136,7 @@
     "@typescript-eslint/eslint-plugin": "5.53.0",
     "@typescript-eslint/parser": "5.53.0",
     "babel-plugin-module-resolver": "5.0.0",
-    "prettier": "2.8.8"
+    "prettier": "2.8.8",
+    "react-native-pager-view": "6.2.3"
   }
 }

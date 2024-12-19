@@ -1,4 +1,4 @@
-/* eslint-disable func-style */
+
 import React, { useEffect, useState } from 'react'
 import { NavigationContainer, useNavigation } from '@react-navigation/native'
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs'
@@ -103,7 +103,22 @@ const TabNavigator = () => {
 const Stack = createNativeStackNavigator()
 const queryClient = new QueryClient()
 
-export const AppNavigator = () => {
+export const getPokerShotStack = (PokerStack) => (<>
+  <PokerStack.Screen name={ScreensMap.EvChartsScreen.name} component={ScreensMap.EvChartsScreen.component} />
+  <PokerStack.Screen name={ScreensMap.ChartsScreen.name} component={ScreensMap.ChartsScreen.component} />
+  <PokerStack.Screen name={ScreensMap.GameSessions.name} component={ScreensMap.GameSessions.component} />
+  <PokerStack.Screen name={ScreensMap.FAQScreen.name} component={ScreensMap.FAQScreen.component} />
+  <PokerStack.Screen
+    name={ScreensMap.PreflopRange.name}
+    component={ScreensMap.PreflopRange.component}
+    options={{ headerShown: false }}
+  />
+  <PokerStack.Screen name={ScreensMap.HandListingScreen.name} component={ScreensMap.HandListingScreen.component} />
+  <PokerStack.Screen name={ScreensMap.EditDeleteTags.name} component={ScreensMap.EditDeleteTags.component} />
+  <PokerStack.Screen name={ScreensMap.InsightsScreen.name} component={ScreensMap.InsightsScreen.component} />
+</>)
+
+export const AppNavigator = ({ initPokerStack }: { initPokerStack: boolean }) => {
   const [appLoaded, setAppLoaded] = useState(false)
   useFonts(fontSources)
 
@@ -118,22 +133,13 @@ export const AppNavigator = () => {
 
   if (appLoaded) {
     return (
-      <QueryClientProvider client={queryClient}>
-        <View style={styles.rootContainer}>
-          <DateRangeSelector />
-          <Stack.Navigator screenOptions={{ headerShown: false }}>
-            <Stack.Screen name="Main" component={TabNavigator} />
-            <Stack.Screen name={ScreensMap.EvChartsScreen.name} component={ScreensMap.EvChartsScreen.component} />
-            <Stack.Screen name={ScreensMap.ChartsScreen.name} component={ScreensMap.ChartsScreen.component} />
-            <Stack.Screen name={ScreensMap.GameSessions.name} component={ScreensMap.GameSessions.component} />
-            <Stack.Screen name={ScreensMap.FAQScreen.name} component={ScreensMap.FAQScreen.component} />
-            <Stack.Screen name={ScreensMap.PreflopRange.name} component={ScreensMap.PreflopRange.component} options={{ headerShown: false }} />
-            <Stack.Screen name={ScreensMap.HandListingScreen.name} component={ScreensMap.HandListingScreen.component} />
-            <Stack.Screen name={ScreensMap.EditDeleteTags.name} component={ScreensMap.EditDeleteTags.component} />
-            <Stack.Screen name={ScreensMap.InsightsScreen.name} component={ScreensMap.InsightsScreen.component} />
-          </Stack.Navigator>
-        </View>
-      </QueryClientProvider>
+      <View style={styles.rootContainer}>
+        <DateRangeSelector />
+        <Stack.Navigator screenOptions={{ headerShown: false }}>
+          <Stack.Screen name="PokerShotMain" component={TabNavigator} />
+          {initPokerStack && getPokerShotStack(Stack)}
+        </Stack.Navigator>
+      </View>
     )
   } else {
     return null
@@ -142,14 +148,16 @@ export const AppNavigator = () => {
 
 // App Entry Point
 export const RootRoutes = () => (
-  <GestureHandlerRootView style={styles.rootContainer}>
-    <NavigationContainer
-      linking={{
-        prefixes: ['http://localhost:8081', 'myapp://'], // Customize prefixes as per your app's URL
-        config: WebRoutesConfig
-      }}
-    >
-      <AppNavigator />
-    </NavigationContainer>
-  </GestureHandlerRootView>
+  <QueryClientProvider client={queryClient}>
+    <GestureHandlerRootView style={styles.rootContainer}>
+      <NavigationContainer
+        linking={{
+          prefixes: ['http://localhost:8081', 'myapp://'], // Customize prefixes as per your app's URL
+          config: WebRoutesConfig
+        }}
+      >
+        <AppNavigator initPokerStack/>
+      </NavigationContainer>
+    </GestureHandlerRootView>
+  </QueryClientProvider>
 )

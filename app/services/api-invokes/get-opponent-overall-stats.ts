@@ -9,7 +9,7 @@ export class GetOpponentOverallStats implements BaseApiHandler {
   async invoke(payload): Promise<APIResult> {
 
     const response = await ApiService.getInstance().post(API_PATH.GET_OPPONENT_OVERALL_STATS, payload, {
-      baseURL: config.FAQ_BASE_URL,
+      baseURL: config.API_BASE_URL,
       transformResponse: this.transformResponse,
     })
 
