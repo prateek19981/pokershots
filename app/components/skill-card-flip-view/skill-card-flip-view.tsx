@@ -11,9 +11,7 @@ import Reanimated, {
   withDelay,
   withTiming
 } from 'react-native-reanimated'
-import { CustomFastText } from '../custom-fast-text'
-import { CustomTouchableOpacity } from '../custom-touchable-opacity'
-import { CustomReanimatedShadowedView } from '../custom-shadowed-view'
+import { CustomFastText, CustomTouchableOpacity, CustomReanimatedShadowedView } from '@poker-shots/components'
 import { Icon } from '../icon'
 import { CareerDataProps, StatKeysType } from '@poker-shots/utils'
 import { styles } from './skill-card-flip-view.styles'

@@ -3,7 +3,6 @@ import { GetFAQnGlossary } from '../api-invokes/get-faq-glossary'
 import { GetOpponentOverallStats } from '../api-invokes/get-opponent-overall-stats'
 import { GetOpponentStats } from '../api-invokes/get-opponent-stats'
 export * from '@baazi-games/js-api-services'
-
 import { APIResult, TransformResponseType, UserInfoResponse } from '@poker-shots/types'
 import { GetUser } from '../api-invokes/get-user'
 import { GetCashgameSessions } from '../api-invokes/get-cashgame-sessions'
@@ -19,6 +18,8 @@ import { GetPerformanceByTime } from '../api-invokes/get-performance-by-time'
 import { GetPerformanceByNumOfOpponents } from '../api-invokes/get-performance-by-num-of-opponents'
 import { GetHandHistory } from '../api-invokes/get-hand-history'
 import { GetReplayerInfo } from '../api-invokes/get-replayer-info'
+import { GetStats } from '../api-invokes/get-stats'
+import { GetOFPStats } from '../api-invokes/get-ofp-stats'
 
 /**
  * Manages all requests to the API.
@@ -92,5 +93,13 @@ export class Api {
 
   static getReplayerInfo(payload): Promise<APIResult> {
     return new GetReplayerInfo().invoke(payload)
+  }
+
+  static getStats(payload): Promise<APIResult> {
+    return new GetStats().invoke(payload)
+  }
+
+  static getOFPStats(payload): Promise<APIResult> {
+    return new GetOFPStats().invoke(payload)
   }
 }

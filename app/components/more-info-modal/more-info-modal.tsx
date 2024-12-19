@@ -1,6 +1,6 @@
 import React, { forwardRef } from 'react'
 import { View, Text, TouchableOpacity } from 'react-native'
-import { Ionicons } from '@expo/vector-icons' // Ensure icons library is installed
+import { Ionicons } from '@expo/vector-icons'
 import { styles } from './more-info-modal.styles'
 import { colors } from '@poker-shots/theme'
 import { ScreensMap } from '@poker-shots/constants'
@@ -82,7 +82,7 @@ export const MoreInfoModal = forwardRef((props: MoreInfoModalProps) => {
           <MenuItem title="Performance Analysis" iconName="analytics" onPress={() => navigateTo(ScreensMap.InsightsScreen.name)} />
         </View>
         <View style={styles.Row}>
-          <MenuItem title="Search Opponents" iconName="search" />
+          <MenuItem title="Search Opponents" iconName="search" onPress={() => navigateTo(ScreensMap.SearchAndCompare.name)} />
         </View>
 
         {/* Study Zone Section */}

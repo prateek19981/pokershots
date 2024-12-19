@@ -3,12 +3,18 @@ import * as Font from 'expo-font'
 import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons'
 import { ApiService } from '@baazi-games/js-api-services'
 import { ErrorHandlerType, LoggerType } from '@poker-shots/utils'
+import { API_TOKEN } from '../../../token'
 
 export interface AppConfigType {
   ErrorHandler: ErrorHandlerType | null
   Logger: LoggerType | null
   Device: any
-  init: (params: { initApi?: boolean; Logger?: LoggerType; ErrorHandler?: ErrorHandlerType; CustomImage?: React.ReactElement }) => Promise<any>
+  init: (params: {
+    initApi?: boolean
+    Logger?: LoggerType
+    ErrorHandler?: ErrorHandlerType
+    CustomImage?: React.ReactElement
+  }) => Promise<any>
   components: {
     CustomImage?: React.ReactElement
   }
