@@ -15,6 +15,7 @@ interface InfoBoxProps {
   width: string | number
   backgroundColor: string
   isDecorator?: boolean
+  valueStyling?: any
 }
 
 const CARD_WIDTH = 26
@@ -28,7 +29,8 @@ export const CustomInfoBox: React.FC<InfoBoxProps> = (props) => {
     height,
     width,
     backgroundColor,
-    isDecorator = false
+    isDecorator = false,
+    valueStyling
   } = props
   const styles = makeStyles({
     height,
@@ -66,7 +68,7 @@ export const CustomInfoBox: React.FC<InfoBoxProps> = (props) => {
         )}
       </View>
       <View style={styles.Content}>
-        {isTopHand ? renderDeck() : <Text style={styles.Value}>{infoBoxValue || ''}</Text>}
+        {isTopHand ? renderDeck() : <Text style={[styles.Value, valueStyling]}>{infoBoxValue || ''}</Text>}
         {isDecorator && <CustomImage source={getImage('info_box_decorator')} style={styles.InfoBoxDecorator} />}
       </View>
     </View>

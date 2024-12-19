@@ -1,0 +1,38 @@
+import { Device } from '@baazi-games/rn-utils-device'
+import React from 'react'
+import { View } from 'react-native'
+import { BAR_WIDTH, MIN_BAR_SPACING, styles } from './horizontal-grid-lines.styles'
+
+interface HorizontalGridLinesProps {
+  datasets: any
+  chartWidth?: number
+  chartHeight?: number
+  segments?: number
+}
+
+export const HorizontalGridLines = (props: HorizontalGridLinesProps) => {
+  const { datasets, chartWidth = 0, chartHeight = 220, segments = 2 } = props
+
+  const barCount = datasets?.[0]?.data?.length || 0
+  const CHART_WIDTH = Math.max(chartWidth || Device.screenWidth - 70, barCount * BAR_WIDTH + (barCount - 1) * MIN_BAR_SPACING)
+
+  return (
+    <View style={styles.Flex}>
+      {Array.from({ length: segments + 1 }).map((_, index) => {
+        const lineHeight = (index / segments) * chartHeight
+        return (
+          <View
+            key={`line-${index}`}
+            style={[
+              styles.HorizontalGridLine,
+              {
+                width: CHART_WIDTH,
+                top: chartHeight - lineHeight // Adjust line height relative to the chart height
+              }
+            ]}
+          />
+        )
+      })}
+    </View>
+  )
+}

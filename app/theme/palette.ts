@@ -1466,17 +1466,34 @@ export const palette = {
   grey1A: '#0000001a',
   grey9901: 'rgba(189, 189, 190, 1)',
   green92D: '#92D87A',
-  yellowF3F: '#F3E461',
-  redFA: '#FA5353',
   grey147: 'rgba(144, 146, 147, 1)',
   grey221: 'rgba(242, 242, 242, 1)',
   grey039: 'rgba(240, 240, 240, 0.39)',
-  orange232: 'rgba(249, 240, 232, 1)',
-  orange671: 'rgba(242, 148, 67, 1)',
-  black391: 'rgba(33, 36, 39, 1)',
   grey154: 'rgba(157, 154, 154, 1)',
-  blue235: 'rgba(6, 112, 235, 1)',
   grey112: 'rgba(112, 112, 112, 0.39)',
+  grey169: 'rgba(166, 167, 169, 1)',
+  grey104: 'rgba(100, 102, 104, 1)',
+  grey724: 'rgba(24, 56, 72, 0.04)',
+
+  yellowF3F: '#F3E461',
+
+  redFA: '#FA5353',
+
+  orange232: 'rgba(249, 240, 232, 1)',
+  orange678: 'rgba(242, 148, 67, 0.08)',
+  orange671: 'rgba(242, 148, 67, 1)',
+
+  black391: 'rgba(33, 36, 39, 1)',
+
+  blue235: 'rgba(6, 112, 235, 1)',
+  blue176: 'rgba(34, 128, 176, 1)',
   blue105: 'rgba(8, 30, 105, 1)',
-  blueEA: '#EAF4FF'
+  blueEA: '#EAF4FF',
+  blue080: '#617080',
+
+  black249: 'rgba(249, 249, 249, 1)',
+
+  green149: 'rgba(44, 149, 149, 1)',
+
+  white250: 'rgba(250, 250, 250, 0.70)'
 }

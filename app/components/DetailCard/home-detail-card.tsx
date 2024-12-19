@@ -63,6 +63,7 @@ export const HomeDetailCard: React.FC<IHomeDetailCardProps> = ({
             height={100}
             width={'47%'}
             backgroundColor={box.backgroundColor}
+            valueStyling={styles.Value}
           />
         ))}
         {!!showFullCard && <DetailCardBanner bannerTitle={bannerTitle} bannerSubTitle={bannerSubTitle} bannerImage={bannerImage} />}

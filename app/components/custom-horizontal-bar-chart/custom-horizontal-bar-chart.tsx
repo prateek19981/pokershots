@@ -1,0 +1,123 @@
+import React from 'react'
+import { ActivityIndicator, ScrollView, Text, ViewStyle } from 'react-native'
+import { View } from 'react-native'
+import { colors } from '../../theme'
+import { BAR_HEIGHT, MIN_BAR_SPACING, styles } from './custom-horizontal-bar-chart.styles'
+
+export interface LegendConfigInterface {
+  title: string
+  backgroundColor: string
+  dottedLine?: boolean
+}
+
+interface CustomBarChartProps {
+  datasets: any
+  labels: string[]
+  customChartConfig?: any
+  chartWidth?: number
+  chartHeight?: number
+  customChartStyle?: any
+  segments?: number
+  xAxisLabel?: string
+  yAxisSuffix?: string
+  customStyle?: ViewStyle
+  xAxisLabelStyle?: ViewStyle
+  showLegends?: boolean
+  legendConfig?: LegendConfigInterface[]
+  isLoadingChart?: boolean
+}
+
+export const CustomHorizontalBarChart = (props: CustomBarChartProps) => {
+  const {
+    customStyle,
+    datasets,
+    labels,
+    chartWidth = 0,
+    chartHeight = 220,
+    customChartConfig = {},
+    customChartStyle = {},
+    segments = 2,
+    xAxisLabel = '',
+    yAxisSuffix = '',
+    showLegends = false,
+    legendConfig = [],
+    xAxisLabelStyle = {},
+    isLoadingChart = false
+  } = props
+
+  // Extract dataset keys and values
+  const datasetKeys = Object.keys(datasets) // ['mobile', 'desktop']
+  const numberOfBars = datasets[datasetKeys?.[0]]?.length || 0 // Assuming all datasets have same length
+
+  // Calculate the max value for scaling the bars proportionally
+  const allData = datasetKeys.flatMap((key) => datasets[key])
+  const maxValue = Math.max(...allData, 0) || 1
+
+  if (isLoadingChart)
+    return (
+      // Extra (70) height added for bottom chart message area
+      <View style={[styles.EmptyContainer, { height: chartHeight + 70, width: '100%' }]}>
+        <ActivityIndicator size={'large'} color={colors.palette.blue67} />
+      </View>
+    )
+
+  if (!numberOfBars)
+    return (
+      // Extra (70) height added for bottom chart message area
+      <View style={[styles.EmptyContainer, { height: chartHeight + 70, width: '100%' }]}>
+        <Text style={styles.NoDataText}>No Data Available for this filter</Text>
+      </View>
+    )
+  return (
+    <View style={[styles.ContentContainerStyle, customStyle]}>
+      <View style={[styles.ChartContainer, { maxHeight: chartHeight }]}>
+        {/* Render horizontal bars */}
+        {Array.from({ length: numberOfBars }).map((_, barIndex) => (
+          <View
+            key={`bar-group-${barIndex}`}
+            style={styles.BarContainer}
+          >
+            <View
+              style={[
+                styles.HorizontalGridLines,
+                {
+                  marginTop: barIndex > 0 ? MIN_BAR_SPACING : 0, // Space between bars
+                  borderBottomStyle: customChartConfig?.strokeDasharray ? 'dashed' : 'solid'
+                }
+              ]}
+            />
+            {datasetKeys.map((key, index) => (
+              <View
+                key={`bar-${key}-${barIndex}`}
+                style={[
+                  styles.BarStyle,
+                  {
+                    width: `${(datasets[key][barIndex] / maxValue) * 100}%`,
+                    backgroundColor: customChartConfig?.barColors?.[key] || colors.palette.blue176,
+                    marginTop: index > 0 ? MIN_BAR_SPACING : 0 // Space between bars
+                  }
+                ]}
+              />
+            ))}
+          </View>
+        ))}
+      </View>
+
+      {/* Legends */}
+      {showLegends && legendConfig?.length ? (
+        <View style={styles.LegendContainer}>
+          {legendConfig.map((legend) => (
+            <View key={legend.title} style={[styles.Row, styles.Margin]}>
+              {legend.dottedLine ? (
+                <View style={styles.DottedLine} />
+              ) : (
+                <View style={[styles.LegendColor, { backgroundColor: legend?.backgroundColor || colors.palette.blue176 }]} />
+              )}
+              <Text style={styles.LegendTitle}>{legend.title}</Text>
+            </View>
+          ))}
+        </View>
+      ) : null}
+    </View>
+  )
+}

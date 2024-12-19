@@ -17,7 +17,11 @@ export const API_PATH = {
   GET_TOP_HANDS: '/cashgame/v1/top-hands',
   GET_HANDS_HISTORY: '/cashgame/v2/handhistory',
   TOURNAMENT_DATA: '/v2/tournament/winner-details',
-  SEARCH_AND_COMPARE: '/v2/leaderboard/skill-score/search'
+  SEARCH_AND_COMPARE: '/v2/leaderboard/skill-score/search',
+  GET_PERFORMANCE_BY_DEVICE: '/myperformance/v2/byenv/bydevice',
+  GET_PERFORMANCE_BY_SESSION_LENGTH: '/myperformance/v2/byenv/session-length',
+  GET_PERFORMANCE_BY_TIME_OF_DAY: '/myperformance/v2/byenv/time-of-day',
+  GET_PERFORMANCE_BY_NO_OPPONENTS: '/myperformance/v2/byenv/no-opponents'
 }
 
 // Axios config

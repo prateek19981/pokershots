@@ -10,7 +10,7 @@ import { makeTopTabBarScreenOptions } from '../../navigation/navigator-styles'
 import { INSIGHTS_TABS } from '../../constants'
 import { styles } from './insights.styles'
 import { ScreenHeader } from '../../components/screen-header'
-import { Opponents } from '../../components/opponents'
+import { Opponents, PerformanceAnalysis } from '../../components'
 
 const screenWidth = Dimensions.get('screen').width
 const Tab = createMaterialTopTabNavigator()
@@ -40,7 +40,7 @@ const TabBarLabel = ({ focused, tabLabel }) => (
 const TABS = [
   {
     name: INSIGHTS_TABS.performanceAnalysis.name,
-    component: Opponents,
+    component: PerformanceAnalysis,
     options: { title: INSIGHTS_TABS.performanceAnalysis.label },
     initialProps: { tabName: INSIGHTS_TABS.performanceAnalysis.name }
   },

@@ -1,28 +1,100 @@
-import { StyleSheet } from "react-native";
+import { StyleSheet } from 'react-native'
+import { colors } from '../../theme'
+
+export const CHART_BOTTOM_MARGIN = 25
+export const MAX_BAR_SPACING = 100 // Set a maximum value for spacing
+export const MIN_BAR_SPACING = 50
+export const BAR_WIDTH = 10
 
 export const styles = StyleSheet.create({
-    overlayContainer: {
-      position: "absolute",
-      bottom: 0,
-      left: 0,
-      right: 0,
-      top: 0,
-      marginBottom: 70,
-      justifyContent: "flex-end",
-    },
-    roundedBar: {
-      position: "absolute",
-      backgroundColor: "rgba(34, 128, 176, 1)",
-      borderTopLeftRadius: 8,
-      borderTopRightRadius: 8,
-    },
-    container: {
-      padding: 16,
-      paddingLeft: 0,
-      backgroundColor: "#fff",
-      overflow: "hidden",
-      borderRadius: 16, // Rounded corners
-      alignItems: "center",
-    },
-  });
-  
+  Row: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center'
+  },
+  EmptyContainer: {
+    alignItems: 'center',
+    justifyContent: 'center',
+    width: 'auto'
+  },
+  NoDataText: {
+    color: colors.palette.grey909,
+    fontSize: 12
+  },
+  Margin: {
+    marginVertical: 8,
+    marginHorizontal: 8,
+    marginBottom: 8
+  },
+  DottedLine: {
+    borderStyle: 'dotted',
+    borderBottomWidth: 1, // Thickness of the line
+    borderColor: colors.palette.grey021,
+    width: 18
+  },
+  LegendColor: {
+    height: 2,
+    width: 18,
+    borderRadius: 2
+  },
+  OverlayContainer: {
+    position: 'absolute',
+    bottom: 0,
+    left: 0,
+    right: 0,
+    top: 0,
+    justifyContent: 'flex-end'
+  },
+  RoundedBar: {
+    position: 'absolute',
+    bottom: 25,
+    marginLeft: 25,
+    borderTopLeftRadius: 8,
+    borderTopRightRadius: 8
+  },
+  LegendTitle: {
+    fontSize: 11,
+    color: colors.palette.grey021,
+    fontWeight: '600',
+    marginLeft: 4
+  },
+  YAxisLabel: {
+    minWidth: 20,
+    justifyContent: 'space-between',
+    marginRight: 5,
+    bottom: 20
+  },
+  YAxisLabelText: {
+    position: 'absolute',
+    fontSize: 9,
+    fontWeight: '500'
+  },
+  VerticalGridLine: {
+    position: 'absolute',
+    left: 0, // Position it at the start of the chart
+    top: 0,
+    bottom: CHART_BOTTOM_MARGIN,
+    width: 1, // Line thickness
+    backgroundColor: colors.palette.greyE0 // Color of the line
+  },
+  Flex: {
+    flex: 1
+  },
+  FlexRow: {
+    flexDirection: 'row'
+  },
+  HorizontalGridLine: {
+    position: 'absolute',
+    left: 0,
+    borderBottomWidth: 1,
+    borderBottomColor: colors.palette.grey909,
+    opacity: 0.4,
+  },
+  yAxisLabel: {
+    position: 'absolute',
+    bottom: 7, // Position above the bar, adjust based on your preference
+    fontSize: 8,
+    fontWeight: '400',
+    textAlign: 'center'
+  }
+})

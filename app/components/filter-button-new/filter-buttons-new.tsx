@@ -27,7 +27,15 @@ export interface FilterButtonsProps {
 }
 
 export const FilterButtonsNew: FunctionComponent<FilterButtonsProps> = (props) => {
-  const { filterDetails, showViewAll = false, onViewAllFiltersPress, filters, mainFilterTitle = 'Filter', applyFilter, multiSelectAllowed = false } = props
+  const {
+    filterDetails,
+    showViewAll = false,
+    onViewAllFiltersPress,
+    filters,
+    mainFilterTitle = 'Filter',
+    applyFilter,
+    multiSelectAllowed = false
+  } = props
 
   const totalFilterCount = filterDetails.numberOfFilters
 
@@ -38,21 +46,10 @@ export const FilterButtonsNew: FunctionComponent<FilterButtonsProps> = (props) =
 
   const filterValues = useMemo(
     () =>
-      filters
-        .map((filter: FilterType) => ({
-          ...filter,
-          value: !!filterDetails[filter.key]
-        }))
-        // .sort((a: FilterType, b: FilterType) => {
-        //   if (filterDetails[a.key] && !filterDetails[b.key]) {
-        //     return -1
-        //   }
-        //   if (filterDetails[b.key] && !filterDetails[a.key]) {
-        //     return 1
-        //   }
-        //   return a.order - b.order
-        // })
-        ,
+      filters.map((filter: FilterType) => ({
+        ...filter,
+        value: !!filterDetails[filter.key]
+      })),
     [isFocused]
   )
 
@@ -68,7 +65,8 @@ export const FilterButtonsNew: FunctionComponent<FilterButtonsProps> = (props) =
   const onPressButtonFilter = (filterKey: string, value: boolean) => {
     // TODO: [Chirayu] Check if vibration needed
     const newValue = !value
-
+    
+    if (!multiSelectAllowed && !newValue) return
     if (!multiSelectAllowed) {
       Object.keys(childButtonsRef).forEach((key) => {
         const val = filterKey !== key ? 0 : newValue ? 1 : 0
@@ -77,7 +75,6 @@ export const FilterButtonsNew: FunctionComponent<FilterButtonsProps> = (props) =
     } else {
       childButtonsRef[filterKey]?.toggleFilter(newValue ? 1 : 0)
     }
-   
     applyFilter({ [filterKey]: newValue })
   }
 

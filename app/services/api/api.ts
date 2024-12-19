@@ -13,6 +13,10 @@ import { GetHandsList } from '../api-invokes/get-hand-list'
 export * from '@baazi-games/js-api-services'
 import { GetTournamentData } from '../api-invokes/get-tournament-data'
 import { GetSearchQueryResult } from '../api-invokes/get-search-results'
+import { GetPerformanceBySession } from '../api-invokes/get-performance-by-session'
+import { GetPerformanceByDevice } from '../api-invokes/get-performance-by-device'
+import { GetPerformanceByTime } from '../api-invokes/get-performance-by-time'
+import { GetPerformanceByNumOfOpponents } from '../api-invokes/get-performance-by-num-of-opponents'
 
 /**
  * Manages all requests to the API.
@@ -26,7 +30,7 @@ export class Api {
   }
 
   static getFAQnGlossary(payload, transformResponse?: TransformResponseType): Promise<APIResult> {
-    return new GetFAQnGlossary().invoke(payload, transformResponse)
+    return new GetFAQnGlossary().invoke(payload)
   }
 
   static getPreflopModalData(payload, transformResponse?: TransformResponseType): Promise<APIResult> {
@@ -45,8 +49,8 @@ export class Api {
     return new GetOpponentOverallStats().invoke(payload)
   }
 
-  static getPokerShotSummary(payload): Promise<APIResult> {
-    return new GetPokerShotSummary().invoke(payload)
+  static getPerformanceBySession(payload): Promise<APIResult> {
+    return new GetPerformanceBySession().invoke(payload)
   }
 
   static getTopHands(payload): Promise<APIResult> {
@@ -63,5 +67,16 @@ export class Api {
 
   static getSearchResult(payload): Promise<APIResult> {
     return new GetSearchQueryResult().invoke(payload)
+  }
+  static getPerformanceByDevice(payload): Promise<APIResult> {
+    return new GetPerformanceByDevice().invoke(payload)
+  }
+
+  static getPerformanceByTime(payload): Promise<APIResult> {
+    return new GetPerformanceByTime().invoke(payload)
+  }
+
+  static getPerformanceByNumOfOpponents(payload): Promise<APIResult> {
+    return new GetPerformanceByNumOfOpponents().invoke(payload)
   }
 }

@@ -12,6 +12,7 @@ export const styles = StyleSheet.create({
     marginHorizontal: 16,
     marginBottom: 16,
     padding: 16,
+    paddingBottom: 24,
     shadowColor: colors.palette.grey3E3,
     shadowOffset: {
       width: 0,
@@ -19,7 +20,7 @@ export const styles = StyleSheet.create({
     },
     shadowOpacity: 1,
     shadowRadius: 6,
-    elevation: 14
+    elevation: 10
   },
   detailCardHeader: {
     flexDirection: 'row',
@@ -41,5 +42,8 @@ export const styles = StyleSheet.create({
     flexWrap: 'wrap',
     marginTop: 8,
     gap: 16
+  },
+  Value: {
+    fontSize: 22 * Device.tableScale
   }
 })

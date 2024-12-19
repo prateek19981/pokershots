@@ -42,7 +42,7 @@ export const Opponents = (props: OpponentsProps) => {
     ]
   })
 
-  const [opponentStatsResult, opponentOverallStatsResult] = results || {}
+  const [opponentStatsResult, opponentOverallStatsResult] = results || []
 
   const { data: opponentStats, isLoading: loadingOpponentStats, error: errorInOpponentStats } = opponentStatsResult || {}
   const {

@@ -1,0 +1,84 @@
+import React, { useCallback, useEffect, useRef, useState } from 'react'
+import { ImageStyle, Text, TouchableOpacity, View } from 'react-native'
+import { cloneDeep } from 'lodash'
+import { styles } from './dropdown-button.styles'
+import { Tooltip } from '../tooltip'
+import { CustomImage } from '../custom-image'
+import Icon from '@expo/vector-icons/EvilIcons'
+import { colors } from '../../theme'
+import { uuid } from 'expo-modules-core'
+
+interface DropdownData {
+  key: string
+  title: string
+  label: string
+}
+interface AnimatedDropdownButtonProps {
+  displayTitle?: string
+  dropDownData: DropdownData[]
+  index: number
+  icon?: string
+  iconStyle?: ImageStyle
+  isSng?: boolean
+  filterDetails: any
+  isGraphQL?: boolean
+  applyFilter?: (filter: { [key: string]: any }) => void
+}
+
+const customProps = {
+  dropDownHeight: 130,
+  dropDownWidth: 190
+}
+
+export const DropdownButton = (props: AnimatedDropdownButtonProps) => {
+  const tooltipRef = useRef(null)
+  const { index = uuid.v4(), displayTitle = 'Dropdown', dropDownData = [], icon = '', iconStyle, filterDetails = {}, applyFilter = null } = props
+  const [form, setForm] = useState<any>(cloneDeep(filterDetails))
+  const [isSelected, setIsSelected] = useState(false)
+
+  useEffect(() => {
+    setForm(cloneDeep(filterDetails))
+  }, [filterDetails])
+
+  const onPressApplyFilter = useCallback((updatedValue: boolean, prevValue: boolean, key: string) => {
+    if (prevValue !== updatedValue) {
+      applyFilter?.({ [key]: updatedValue })
+    }
+    tooltipRef.current.toggleTooltip()
+  }, [])
+
+  const renderPopover = () => (
+    <View style={styles.DropDownContentContainer}>
+      {dropDownData.map(({ key, title, label }, index) => {
+        const isSelected = form[key]
+        return (
+          <TouchableOpacity key={`key-${index}`} style={styles.DropDownItem} onPress={() => onPressApplyFilter(true, isSelected, key)}>
+            <Text style={styles.SelectionTitle}>{title}</Text>
+          </TouchableOpacity>
+        )
+      })}
+    </View>
+  )
+
+  return (
+    <Tooltip
+      ref={tooltipRef}
+      skipAndroidStatusBar={true}
+      containerStyle={styles.DropDownContainer}
+      backgroundColor={colors.palette.blue04}
+      overlayColor={colors.palette.transparent}
+      popover={renderPopover()}
+      closeOnlyOnBackdropPress={true}
+      height={customProps.dropDownHeight}
+      width={customProps.dropDownWidth}
+      onOpen={() => setIsSelected(true)}
+      onClose={() => setIsSelected(false)}
+    >
+      <View key={'button-' + index} style={[styles.ButtonBorder, styles.ButtonBorderNormal, styles.ButtonBorderSelected]}>
+        {icon ? <CustomImage source={icon} style={[styles.FilterIconStyle, iconStyle]} /> : null}
+        <Text style={styles.TableButtonTitleSelected}>{displayTitle}</Text>
+        <Icon name={isSelected ? 'chevron-up' : 'chevron-down'} size={25} color={colors.palette.gre7A7} style={styles.Margin}/>
+      </View>
+    </Tooltip>
+  )
+}
