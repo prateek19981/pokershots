@@ -1,11 +1,29 @@
-import { NativeModules } from 'react-native'
+import { NativeModules, Platform } from 'react-native'
 
 import packageJson from '../../package.json'
 
 import baseEnvCore from './env'
 import { AUTH_ENV } from '../constants'
 
-const isProd = NativeModules?.BuildConfig?.MODE === AUTH_ENV.PROD
+function checkIsProd() {
+  if (Platform.OS === 'web')  {
+    const webUrl = window.location.href
+    if (webUrl?.includes('localhost')) {
+      return true
+    } else if (webUrl?.includes('dashboard')) {
+      return false
+    }
+    return true
+  } else {
+    if (NativeModules?.BuildConfig) {
+      return NativeModules?.BuildConfig?.MODE === AUTH_ENV.PROD
+    } else {
+      return true
+    }
+  }
+}
+
+const isProd = checkIsProd()
 
 const { coreEnv } = isProd ? require('./env.prod') : require('./env.test')
 
