@@ -1,38 +1,22 @@
 import { SearchListingProps } from '@poker-shots/utils'
 import React, { memo, JSX, useCallback } from 'react'
 import { styles } from './search-listing-cards.styles'
-import { Text, View } from 'react-native'
-import { CustomImage, CustomImageSource } from '../custom-image'
+import { Text, TouchableOpacity, View } from 'react-native'
+import { CustomImage } from '@poker-shots/components'
 import { getAvatarIcon, getAvatarImage } from '@poker-shots/assets'
 import { LinearGradient } from 'expo-linear-gradient'
 import { colors } from '@poker-shots/theme'
+import { useNavigation } from '@react-navigation/native'
+import { ScreensMap } from '@poker-shots/constants'
+import { StackNavigationProps } from '../../navigation/app-navigator.props'
+import { imageMap } from '../../assets/images/ranks'
 
-interface ImageMapProps {
-  rank: number
-  imageUrl: CustomImageSource | string
-}
-
-const AVATAR_GRADIENT_COLORS  = [colors.palette.black1616, colors.palette.white, colors.palette.black1616]
+const AVATAR_GRADIENT_COLORS = [colors.palette.black1616, colors.palette.white, colors.palette.black1616]
 const defaultImage = getAvatarImage(getAvatarIcon(290))
-const imageMap: ImageMapProps[] = [
-  {
-    rank: 1,
-    imageUrl: require('../../assets/images/ranks/rank-1.webp')
-  },
-  {
-    rank: 2,
-    imageUrl: require('../../assets/images/ranks/rank-2.webp')
-  },
-  {
-    rank: 3,
-    imageUrl: require('../../assets/images/ranks/rank-3.webp')
-  }
 
-]
-
-const ListingCard = ({data}: {data: SearchListingProps}): JSX.Element => {
+const ListingCard = ({ data }: { data: SearchListingProps }): JSX.Element => {
   const {
-    user_id: userId,
+    user_id = 0,
     username = '',
     state = '',
     avatar_img: avatarImg = defaultImage,
@@ -42,46 +26,54 @@ const ListingCard = ({data}: {data: SearchListingProps}): JSX.Element => {
 
   const imageUrl = getAvatarImage(getAvatarIcon(Number(avatarImg)))
 
+  const navigation = useNavigation<StackNavigationProps<typeof ScreensMap.GameCareer.name>['navigation']>()
+
   const renderRank = useCallback((rank: number) => {
     const rankImage = imageMap.find((item) => item.rank === rank)
     if (rankImage) {
       return (
-        <View style = {styles.TopRanks}>
-          <CustomImage source={rankImage.imageUrl} resizeMode='center'/>
+        <View style={styles.TopRanks}>
+          <CustomImage source={rankImage.imageUrl} resizeMode="center" />
         </View>
       )
-
     }
-    return (
-      <Text style = {styles.Rank}>{rank}</Text>
-    )
-
+    return <View style={styles.TopRanks}>
+      <Text numberOfLines={1} style={styles.Rank}>{rank}</Text>
+    </View>
   }, [])
 
+  const navigateToCareers = (): void => {
+    navigation.navigate('GameCareer', {
+      userData: data
+    })
+  }
+
   const renderProfile = useCallback(() => (
-    <View style = {styles.AvatarSection}>
+    <View style={styles.AvatarSection}>
       <LinearGradient
         colors={AVATAR_GRADIENT_COLORS}
         locations={[0.2, 0.6, 0.8]}
-        style ={styles.AvatarContainer}>
-        <CustomImage source={imageUrl} resizeMode='contain' style={styles.AvatarImage} />
+        style={styles.AvatarContainer}>
+        <CustomImage source={imageUrl} resizeMode="contain" style={styles.AvatarImage} />
       </LinearGradient>
-      <View style = {styles.UserDetails}>
+      <View style={styles.UserDetails}>
         <Text style={styles.UserName}>{username || ''}</Text>
-        <Text style = {styles.StateName}>{state || ''}</Text>
+        <Text style={styles.StateName}>{state || ''}</Text>
       </View>
     </View>
   ), [imageUrl, state, username])
 
   return (
-    <View style = {styles.Container} key={userId}>
-      <View style = {styles.LeftSection}>
-        {renderRank(skillScoreRank)}
+    <TouchableOpacity style={styles.Container} key={user_id} onPress={navigateToCareers}>
+      <View style={styles.LeftSection}>
+        <View style={styles.RankSection}>
+          {renderRank(skillScoreRank)}
+        </View>
         {renderProfile()}
       </View>
 
       <Text style={styles.SkillScore}>{skillScore}</Text>
-    </View>
+    </TouchableOpacity>
   )
 }
 

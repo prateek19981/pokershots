@@ -1,5 +1,5 @@
 import { config } from '@poker-shots/config'
-import { getRemoteSource, getSource } from '@baazi-games/rn-utils-images'
+import { getRemoteSource } from '@baazi-games/rn-utils-images'
 export const AllAvatarImages = [
   'none',
   'image_avatar_1',

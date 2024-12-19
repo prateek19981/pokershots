@@ -66,7 +66,7 @@ export interface AppConfigType {
   ErrorHandler: ErrorHandlerType | null
   Logger: LoggerType | null
   Device: any
-  init: (params: { initApi: boolean, Logger: LoggerType, ErrorHandler: ErrorHandlerType }) => Promise<any>
+  init: (params: { initApi: boolean; Logger: LoggerType; ErrorHandler: ErrorHandlerType }) => Promise<any>
 }
 
 export const AppInitialization: AppConfigType = {

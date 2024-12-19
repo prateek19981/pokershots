@@ -10,7 +10,7 @@ export class GetFAQnGlossary implements BaseApiHandler {
 
     const response = await ApiService.getInstance().post(API_PATH.GET_FAQ_GLOSSARY_PATH, payload, {
       baseURL: config.FAQ_BASE_URL,
-      transformResponse: this.transformResponse,
+      transformResponse: this.transformResponse
     })
 
     const { data = [], kind = '' } = response

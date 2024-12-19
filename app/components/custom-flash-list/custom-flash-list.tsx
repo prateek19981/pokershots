@@ -55,8 +55,8 @@ export const CustomFlashList = memo((props: CustomFlashListProps) => {
     } else {
       return (
         <View style={styles.FlashListEmptyView}>
-           {/* TODO: Add lottie */}
-        <Text>Error</Text>
+          {/* TODO: Add lottie */}
+          <Text>Error</Text>
         </View>
       )
     }
