@@ -88,6 +88,7 @@ export const MoreInfoModal = forwardRef((props: MoreInfoModalProps) => {
         {/* Study Zone Section */}
         <Text style={styles.Header}>Study Zone</Text>
         <View style={styles.Row}>
+          <MenuItem title="Hand Listing" iconName="bar-chart" onPress={() => navigateTo(ScreensMap.HandListingScreen.name)}/>
           <MenuItem title="EV Chart" iconName="bar-chart" />
           <MenuItem title="Pre-Flop Ranges" iconName="git-branch" onPress={() => navigateTo(ScreensMap.PreflopRange.name)} />
         </View>

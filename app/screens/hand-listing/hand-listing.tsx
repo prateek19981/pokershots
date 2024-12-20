@@ -182,37 +182,95 @@ const handsData: HandData[] = [
 ]
 
 const SAMPLE_HAND_REPLAYER_DATA = {
-  index: 0,
-  handHistoryList: [
-    {
-      blinds: '50.00/100.00',
-      bigBlind: '100.00',
-      smallBlind: '50.00',
-      ante: '0',
-      handId: '16602681',
-      startDateTime: '2024-12-20 09:40:03',
-      tableRit: false,
-      winLoss: '25',
-      playerCards: ['KS', 'JS'],
-      tableCards: [],
-      tableRitCards: [],
-      evUsed: false,
-      splashDropped: true,
-      megaSplashDropped: false,
-      splashAmount: 100,
-      isDoubleBoard: false,
-      isBombPot: false,
-      doubleBoardCards: [],
-      bombAnte: 0
-    }
-  ],
-  isAPIHandHistory: true,
-  tableId: 376466,
+  isPokerShotsHandHistory: true,
   gameName: 'ring',
-  miniGamesTypeId: 1
+  handData: {
+    hand_id: '163468688',
+    type: 'cash',
+    hand_detail: {
+      total_pot_amount: 20,
+      hand_id: '163468688',
+      summary: [
+        {
+          position: 'BB',
+          username: 'bhupendra07',
+          user_id: 1530476,
+          player_cards: ['club_2', 'diamond_8'],
+          win_type: null,
+          win_loss: '-10',
+          is_muck_enabled: false,
+          round: 1,
+          seat_id: 1,
+          starting_chips: 150,
+          splash_details: { splash_dropped: false, mega_splash_dropped: false, splash_amount: 0, splash_pot_amount: -10 },
+          avatar_details: { avatar_img: 1006, active_avatar: 'internal', avatar_external_image: '' }
+        },
+        {
+          position: 'BTN',
+          username: 'Therock33',
+          user_id: 3171600,
+          player_cards: ['spade_3', 'spade_14'],
+          win_type: null,
+          win_loss: '5.59',
+          is_muck_enabled: false,
+          round: 1,
+          seat_id: 2,
+          starting_chips: 150,
+          splash_details: { splash_dropped: false, mega_splash_dropped: false, splash_amount: 0, splash_pot_amount: 5.59 },
+          avatar_details: { avatar_img: 9, active_avatar: 'undefined', avatar_external_image: 'undefined' }
+        }
+      ],
+      details: {
+        splash_details: { splash_dropped: false, mega_splash_dropped: false, splash_amount: 0 },
+        double_board_cards: [],
+        is_double_board: false,
+        is_bomb_pot: false,
+        bomb_ante: 0,
+        flop: {
+          table_cards: ['spade_4', 'diamond_3', 'spade_7'],
+          users_action: [
+            { action: 'CHECK', bet: '0', position: 'BB', username: 'bhupendra07', user_id: 1530476 },
+            { action: 'RAISE', bet: '10', position: 'BTN', username: 'Therock33', user_id: 3171600 },
+            { action: 'FOLD', bet: '0', position: 'BB', username: 'bhupendra07', user_id: 1530476 }
+          ]
+        },
+        turn: [],
+        river: [],
+        pre_flop: {
+          table_cards: [],
+          users_action: [
+            { action: 'SB', bet: '5', position: 'BTN', username: 'Therock33', user_id: 3171600 },
+            { action: 'BB', bet: '10', position: 'BB', username: 'bhupendra07', user_id: 1530476 },
+            { action: 'CALL', bet: '5', position: 'BTN', username: 'Therock33', user_id: 3171600 },
+            { action: 'CHECK', bet: '0', position: 'BB', username: 'bhupendra07', user_id: 1530476 }
+          ]
+        }
+      },
+      is_rit: false,
+      table_card: ['spade_4', 'diamond_3', 'spade_7'],
+      table_card_rit: []
+    },
+    start_datetime: '2024-11-11 16:10:56',
+    player_cards: ['club_2', 'diamond_8'],
+    table_cards: ['spade_4', 'diamond_3', 'spade_7'],
+    table_rit: false,
+    table_rit_cards: [],
+    win_loss: '-10',
+    ante: '0',
+    big_blind: '10.00',
+    small_blind: '5.00',
+    ev_used: false,
+    is_double_board: false,
+    is_bomb_pot: false,
+    double_board_cards: [],
+    bomb_ante: 0,
+    splash_dropped: false,
+    mega_splash_dropped: false,
+    splash_amount: 0,
+    game_id: 18153040001,
+    game_type: 'zoompoker'
+  }
 }
-
-//TODO : Implement below functions
 
 export const HandListingScreen = (): JSX.Element => {
   const [replayerData, setReplayerData] = useState(null)
@@ -268,44 +326,15 @@ export const HandListingScreen = (): JSX.Element => {
 
   const onHandPlayPress = useCallback((index: number): void => {
     console.log(index)
-
     // handHistory[index] when api will work
-    setReplayerData(SAMPLE_HAND_REPLAYER_DATA)
+    // setReplayerData(SAMPLE_HAND_REPLAYER_DATA)
+    navigation.navigate('PokerTableReplayer', SAMPLE_HAND_REPLAYER_DATA)
   }, [])
 
   useEffect(() => {
     if (replayerData) {
       // pass replayerInfo into hand replayer
-      navigation.navigate('PokerTableReplayer', {
-        index: 0,
-        handHistoryList: [
-          {
-            blinds: '50.00/100.00',
-            bigBlind: '100.00',
-            smallBlind: '50.00',
-            ante: '0',
-            handId: '16602681',
-            startDateTime: '2024-12-20 09:40:03',
-            tableRit: false,
-            winLoss: '25',
-            playerCards: ['KS', 'JS'],
-            tableCards: [],
-            tableRitCards: [],
-            evUsed: false,
-            splashDropped: true,
-            megaSplashDropped: false,
-            splashAmount: 100,
-            isDoubleBoard: false,
-            isBombPot: false,
-            doubleBoardCards: [],
-            bombAnte: 0
-          }
-        ],
-        isAPIHandHistory: true,
-        tableId: 376466,
-        gameName: 'ring',
-        miniGamesTypeId: 1
-      })
+      // navigation.navigate('PokerTableReplayer', SAMPLE_HAND_REPLAYER_DATA)
     }
   }, [replayerData])
 
