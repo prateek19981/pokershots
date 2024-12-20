@@ -17,6 +17,8 @@ import { GetPerformanceBySession } from '../api-invokes/get-performance-by-sessi
 import { GetPerformanceByDevice } from '../api-invokes/get-performance-by-device'
 import { GetPerformanceByTime } from '../api-invokes/get-performance-by-time'
 import { GetPerformanceByNumOfOpponents } from '../api-invokes/get-performance-by-num-of-opponents'
+import { GetHandHistory } from '../api-invokes/get-hand-history'
+import { GetReplayerInfo } from '../api-invokes/get-replayer-info'
 
 /**
  * Manages all requests to the API.
@@ -78,5 +80,13 @@ export class Api {
 
   static getPerformanceByNumOfOpponents(payload): Promise<APIResult> {
     return new GetPerformanceByNumOfOpponents().invoke(payload)
+  }
+
+  static getHandHistory(payload): Promise<APIResult> {
+    return new GetHandHistory().invoke(payload)
+  }
+
+  static getReplayerInfo(payload): Promise<APIResult> {
+    return new GetReplayerInfo().invoke(payload)
   }
 }
