@@ -21,7 +21,9 @@ export const API_PATH = {
   GET_PERFORMANCE_BY_DEVICE: '/myperformance/v2/byenv/bydevice',
   GET_PERFORMANCE_BY_SESSION_LENGTH: '/myperformance/v2/byenv/session-length',
   GET_PERFORMANCE_BY_TIME_OF_DAY: '/myperformance/v2/byenv/time-of-day',
-  GET_PERFORMANCE_BY_NO_OPPONENTS: '/myperformance/v2/byenv/no-opponents'
+  GET_PERFORMANCE_BY_NO_OPPONENTS: '/myperformance/v2/byenv/no-opponents',
+  HAND_HISTORY: '/cashgame/v2/handhistory',
+  HAND_REPLAYER: '/handhistory/v1/replay'
 }
 
 // Axios config
