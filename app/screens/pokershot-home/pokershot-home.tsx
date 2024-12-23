@@ -50,9 +50,8 @@ const HomeComponentMappings = [
 
 // Screens
 export const PokerShotHome = () => {
-
   const fetchUserData = async () => {
-    const result = await Api.getUserInfo({ 'user_id': 4045271 })
+    const result = await Api.getUserInfo({ user_id: 4045271 })
     return result?.response?.data?.[0]
   }
 
@@ -61,13 +60,16 @@ export const PokerShotHome = () => {
     queryFn: fetchUserData
   })
 
-  const userDetails = useMemo(() => ({
-    profilePicture: getAvatarImage(`image_avatar_${data?.rank?.avatar_img}`),
-    username: data?.username,
-    skillScore: Math.floor(data?.rank?.cumulative_score),
-    rank: data?.rank?.rank,
-    backgroundImage: getImage('profile_bg')
-  }), [data])
+  const userDetails = useMemo(
+    () => ({
+      profilePicture: getAvatarImage(`image_avatar_${data?.rank?.avatar_img}`),
+      username: data?.username,
+      skillScore: Math.floor(data?.rank?.cumulative_score),
+      rank: data?.rank?.rank,
+      backgroundImage: getImage('profile_bg')
+    }),
+    [data]
+  )
 
   const renderComponent = ({ key, item }) => {
     switch (item.type) {
@@ -83,13 +85,11 @@ export const PokerShotHome = () => {
   }
 
   if (isError) {
-    return <NetworkError onRetry={refetch}/>
+    return <NetworkError onRetry={refetch} />
   }
 
   if (isLoading) {
-    return (
-      <LoaderView />
-    )
+    return <LoaderView />
   }
 
   return (

@@ -1,15 +1,15 @@
-import moment, { Moment } from 'moment';
-import React from 'react';
-import { StyleSheet, View } from 'react-native';
-import DateRangePicker from 'react-native-daterange-picker';
-import { create } from 'zustand';
-import { immer } from 'zustand/middleware/immer';
+import moment, { Moment } from 'moment'
+import React from 'react'
+import { StyleSheet, View } from 'react-native'
+import DateRangePicker from 'react-native-daterange-picker'
+import { create } from 'zustand'
+import { immer } from 'zustand/middleware/immer'
 
 interface IDateRangeDetails {
-  startDate: Moment | null;
-  endDate: Moment | null;
-  displayedDate: Moment;
-  isOpen: boolean;
+  startDate: Moment | null
+  endDate: Moment | null
+  displayedDate: Moment
+  isOpen: boolean
   applyFilter: (filter: Partial<IDateRangeDetails>) => void
   openDateSelector: () => void
   closeDateSelector: () => void
@@ -25,10 +25,10 @@ export const useDateRangeStore = create<IDateRangeDetails>()(
     applyFilter: (payload) =>
       set((state) => {
         if (payload.startDate) {
-          state.startDate = payload.startDate;
+          state.startDate = payload.startDate
         }
         if (payload.endDate) {
-          state.endDate = payload.endDate;
+          state.endDate = payload.endDate
         }
         if (payload.displayedDate) {
           state.displayedDate = payload.displayedDate
@@ -55,7 +55,6 @@ export const useDateRangeStore = create<IDateRangeDetails>()(
   }))
 )
 
-
 export const DateRangeSelector = () => {
   const { startDate, endDate, isOpen, closeDateSelector, displayedDate, applyFilter } = useDateRangeStore()
 
@@ -73,11 +72,10 @@ export const DateRangeSelector = () => {
         range={true}
         open={isOpen}
         onBackdropPress={closeDateSelector}
-      >
-      </DateRangePicker>
+      ></DateRangePicker>
     </View>
-  );
-};
+  )
+}
 
 const styles = StyleSheet.create({
   datePickerContainer: { flex: 1, justifyContent: 'center', alignItems: 'center', position: 'absolute', zIndex: 999999 }

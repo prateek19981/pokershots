@@ -3,13 +3,15 @@ import { View, FlatList } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { HomeDetailCard, NetworkError, CustomShimmerPlaceholder } from '@poker-shots/components'
 import { DateSelection } from '../date-selection/data-selection'
-import { ScreensMap } from '@poker-shots/constants'
+import { RootStackParamList, ScreensMap } from '@poker-shots/constants'
 import { styles } from './cash-section.style'
 import { colors } from '@poker-shots/theme'
 import moment from 'moment'
 import { ToggleConstants, usePokerShotSummaryFilter } from './use-poker-shot-summary-filter'
 import { getImage } from '@poker-shots/assets'
 import { getCommaSeparatedAmount } from '@poker-shots/utils'
+import { kConverter } from './cash-section-props'
+import { NativeStackNavigationProp } from '@react-navigation/native-stack'
 
 type Section = {
   type: string
@@ -40,41 +42,63 @@ function getLastWeekSelection(filterType) {
   } else {
     return ToggleConstants.last_week
   }
-
 }
 
-const ShimmerCardLoader = () => {
-  return <View style={styles.shimmerContainerStyles}>
-    <View style={styles.shimmerColStyles}>
-      <CustomShimmerPlaceholder containerStyle={styles.shimmerInnerContainer} style={styles.shimmerInnerContainer} />
-      <CustomShimmerPlaceholder containerStyle={styles.shimmerInnerContainer} style={styles.shimmerInnerContainer} />
+export const ShimmerCardLoader = () => {
+  return (
+    <View style={styles.shimmerContainerStyles}>
+      <View style={styles.shimmerColStyles}>
+        <CustomShimmerPlaceholder containerStyle={styles.shimmerInnerContainer} style={styles.shimmerInnerContainer} />
+        <CustomShimmerPlaceholder containerStyle={styles.shimmerInnerContainer} style={styles.shimmerInnerContainer} />
+      </View>
+      <View style={styles.shimmerColStyles}>
+        <CustomShimmerPlaceholder containerStyle={styles.shimmerInnerContainer} style={styles.shimmerInnerContainer} />
+        <CustomShimmerPlaceholder containerStyle={styles.shimmerInnerContainer} style={styles.shimmerInnerContainer} />
+      </View>
     </View>
-    <View style={styles.shimmerColStyles}>
-      <CustomShimmerPlaceholder containerStyle={styles.shimmerInnerContainer} style={styles.shimmerInnerContainer} />
-      <CustomShimmerPlaceholder containerStyle={styles.shimmerInnerContainer} style={styles.shimmerInnerContainer} />
-    </View>
-  </View>
+  )
 }
+
+type NavigationType = NativeStackNavigationProp<RootStackParamList, 'GameSessions'>
 
 export const CashComponentSection: React.FC<CashComponentSectionProps> = ({ sections }) => {
   const { filters, setFilterType, toggleDateSelector, playerData, isLoading, isError, refetch } = usePokerShotSummaryFilter()
-  const { filters: lastSectionFilter, playerData: lastWeekPlayerData, isLoading: isLastLoading } = usePokerShotSummaryFilter({ defaultSelection: getLastWeekSelection(filters.filterType) })
-  const navigation = useNavigation()
+  const {
+    filters: lastSectionFilter,
+    playerData: lastWeekPlayerData,
+    isLoading: isLastLoading
+  } = usePokerShotSummaryFilter({ defaultSelection: getLastWeekSelection(filters.filterType) })
+  const navigation = useNavigation<NavigationType>()
 
-  const getInfoBoxData = useCallback((data) => ([
-    { title: 'Sessions Played', value: data?.sessionCount, backgroundColor: colors.palette.purpleAFF },
-    { title: 'Top Hand', value: data?.topHand, chipContent: '+23K', isTopHand: true, backgroundColor: colors.palette.green9B0 },
-    { title: 'Hands Played', value: `${data?.totalHands}+`, backgroundColor: colors.palette.yellowFAF },
-    { title: 'Win Rate', value: typeof data?.winRate === 'number' ? `${Math.round(data?.winRate)} BB` : data?.winRate, backgroundColor: colors.palette.redFFC }
-  ]), [])
+  const getInfoBoxData = useCallback(
+    (data) => [
+      { title: 'Sessions Played', value: data?.sessionCount, backgroundColor: colors.palette.purpleAFF },
+      {
+        title: 'Top Hand',
+        value: data?.topHand?.player_cards,
+        chipContent: kConverter(data?.topHand?.profit_loss),
+        isTopHand: true,
+        backgroundColor: colors.palette.green9B0
+      },
+      { title: 'Hands Played', isDecorator: true, value: `${data?.totalHands}+`, backgroundColor: colors.palette.yellowFAF },
+      {
+        title: 'Win Rate',
+        value: typeof data?.winRate === 'number' ? `${Math.round(data?.winRate)} BB` : data?.winRate,
+        backgroundColor: colors.palette.redFFC
+      }
+    ],
+    []
+  )
 
   const getTimePlayer = useCallback((data) => `${getCommaSeparatedAmount(data?.timePlayed)} Minutes`, [])
 
-  const navigateToSessionDetails = () => navigation.navigate(ScreensMap.GameSessions.name)
+  const navigateToSessionDetails = () => navigation.navigate(ScreensMap.GameSessions.name, {})
 
   const getDateRangeLabel = useCallback((data) => {
     if (data.startDate && data.endDate) {
-      return `${moment(data.startDate)?.format("DD MMM' YY")} - ${moment(data.endDate).isSame(moment(), 'day') ? 'Today' : moment(data.endDate)?.format("DD MMM' YY")}`
+      return `${moment(data.startDate)?.format("DD MMM' YY")} - ${
+        moment(data.endDate).isSame(moment(), 'day') ? 'Today' : moment(data.endDate)?.format("DD MMM' YY")
+      }`
     }
     return null
   }, [])
@@ -82,32 +106,43 @@ export const CashComponentSection: React.FC<CashComponentSectionProps> = ({ sect
   const renderSection = ({ item }: { item: Section }) => {
     if (item.type === 'CURRENT_COMPONENT') {
       if (isLoading) {
-        return (
-          <ShimmerCardLoader />
-        )
+        return <ShimmerCardLoader />
       }
       return (
         <View style={styles.SummaryContainer}>
-          <DateSelection setSelectedOption={setFilterType} openDateSelector={toggleDateSelector} selectedOption={filters.filterType} dateRangeLabel={getDateRangeLabel(filters)} />
-          <HomeDetailCard onPress={navigateToSessionDetails} timePlayed={getTimePlayer(playerData)} infoBoxes={getInfoBoxData(playerData)} bannerTitle={CURRENT_CARD_BANNER.title}
+          <DateSelection
+            setSelectedOption={setFilterType}
+            openDateSelector={toggleDateSelector}
+            selectedOption={filters.filterType}
+            dateRangeLabel={getDateRangeLabel(filters)}
+          />
+          <HomeDetailCard
+            onPress={navigateToSessionDetails}
+            timePlayed={getTimePlayer(playerData)}
+            infoBoxes={getInfoBoxData(playerData)}
+            bannerTitle={CURRENT_CARD_BANNER.title}
             bannerSubTitle={CURRENT_CARD_BANNER.subTitle}
-            bannerImage={getImage('supreme_hand')} />
+            bannerImage={getImage('supreme_hand')}
+          />
         </View>
       )
     }
 
     if (item.type === 'LAST_COMPONENT' && filters.filterType != ToggleConstants.custom) {
       if (isLastLoading) {
-        return (
-          <ShimmerCardLoader />
-        )
+        return <ShimmerCardLoader />
       }
       return (
         <View style={styles.SummaryContainer}>
           <DateSelection isLast={true} selectedOption={filters.filterType} dateRangeLabel={getDateRangeLabel(lastSectionFilter)} />
-          <HomeDetailCard onPress={navigateToSessionDetails} timePlayed={getTimePlayer(lastWeekPlayerData)} infoBoxes={getInfoBoxData(lastWeekPlayerData)} bannerTitle={LAST_CARD_BANNER.title}
+          <HomeDetailCard
+            onPress={navigateToSessionDetails}
+            timePlayed={getTimePlayer(lastWeekPlayerData)}
+            infoBoxes={getInfoBoxData(lastWeekPlayerData)}
+            bannerTitle={LAST_CARD_BANNER.title}
             bannerSubTitle={LAST_CARD_BANNER.subTitle}
-            bannerImage={getImage('mega_splash')} />
+            bannerImage={getImage('mega_splash')}
+          />
         </View>
       )
     }

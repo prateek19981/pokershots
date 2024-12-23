@@ -1,18 +1,30 @@
-import React from 'react'
-import { View, ScrollView } from 'react-native'
+import React, { useCallback, useEffect, useMemo } from 'react'
+import { View, ScrollView, Text } from 'react-native'
 import { styles } from './game-sessions.style'
-import { ScreenHeader, FilterButtonsNew, HomeDetailCard, CustomLineChart } from '@poker-shots/components'
+import {
+  ScreenHeader,
+  FilterButtonsNew,
+  HomeDetailCard,
+  CustomLineChart,
+  SessionListingCard,
+  CustomFlashList
+} from '@poker-shots/components'
 import { create } from 'zustand'
 import { immer } from 'zustand/middleware/immer'
-import { defaultFilterDetails, FilterStore, IFilterDetails } from '../preflop-range'
-import { EvChartsScreen } from '../EVChartsScreen'
+import { defaultFilterDetails, FilterStore, IFilterDetails } from './game-sessions.props'
 import { ProfitLossHeader } from './chart-header/chart-header'
-
-interface GameSession {
-  id: string
-  title: string
-  status: string
-}
+import { ToggleConstants, usePokerShotSummaryFilter } from '../pokershot-home/cash-section/use-poker-shot-summary-filter'
+import { colors } from '@poker-shots/theme'
+import { ShimmerCardLoader } from '../pokershot-home/cash-section/cash-section'
+import { Api } from '@poker-shots/services'
+import { useQuery } from '@tanstack/react-query'
+import { kConverter } from '../pokershot-home/cash-section/cash-section-props'
+import { CashgameSessionsData, GetTopHandsResponse } from './game-sessions.props'
+import { SessionData } from '../EVChartsScreen'
+import { RootStackParamList, ScreensMap } from '@poker-shots/constants'
+import { useNavigation } from '@react-navigation/native'
+import { NativeStackNavigationProp } from '@react-navigation/native-stack'
+import { ListShimmerCardLoader } from '../session-details'
 
 const FILTERS = [
   { title: 'Today', key: 'today', enabled: true, order: 1 },
@@ -27,74 +39,174 @@ const useFilterStore = create<FilterStore>()(
     applyFilter: (filter: Partial<IFilterDetails>) =>
       set((state) => {
         state.filterDetails = {
-          filterShowAll: false,
-          filterTop: false,
-          filterMid: false,
-          filterBottom: false,
+          filterToday: false,
+          filterYesterday: false,
+          filterCurrentWeek: false,
+          filterLastWeek: false,
+          filterCustom: false,
           ...filter
         }
       })
   }))
 )
 
-const INFO_SUPMMARY = [
-  {
-    title: 'Sessions Played',
-    value: '443',
-    backgroundColor: '#CBCAFF'
-  },
-  {
-    title: 'Top Hand',
-    value: '',
-    chipContent: '+23K',
-    isTopHand: true,
-    backgroundColor: '#ADE9B0'
-  },
-  {
-    title: 'Hands Played',
-    value: '3.5K+',
-    backgroundColor: '#FAF0D0'
-  },
-  {
-    title: 'Win Rate',
-    value: '-38.5BB',
-    backgroundColor: '#FFCBD1'
-  }
-]
-
-const dataset1 = [
-  {
-    data: [100, -300, 500, -1000, 600, -100, 800, -500, 900, -600, 200, -200, 300, 100],
-    color: (opacity = 1) => `rgba(0, 0, 255, ${opacity})`, // Blue Line
-    strokeWidth: 1
-  },
-  {
-    data: [0, 100, -200, -300, -400, 100, -100, 150, -250, -300, 50, 200, 30, 200],
-    color: (opacity = 1) => `rgba(255, 0, 0, ${opacity})`, // Red Line
-    strokeWidth: 1
-  }
-]
-const labels = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12', '13', '14']
+type NavigationType = NativeStackNavigationProp<RootStackParamList, 'SessionDetails'>
 
 export const GameSessions: React.FC = () => {
+  const navigation = useNavigation<NavigationType>()
+  const { setFilterType, playerData, isLoading } = usePokerShotSummaryFilter({ defaultSelection: ToggleConstants.weekly })
+  const getInfoBoxData = useCallback(
+    (data) => [
+      { title: 'Sessions Played', value: data?.sessionCount, backgroundColor: colors.palette.purpleAFF },
+      {
+        title: 'Top Hand',
+        value: data?.topHand?.player_cards,
+        chipContent: kConverter(data?.topHand),
+        isTopHand: true,
+        backgroundColor: colors.palette.green9B0
+      },
+      { title: 'Hands Played', value: `${data?.totalHands}+`, backgroundColor: colors.palette.yellowFAF },
+      {
+        title: 'Win Rate',
+        value: typeof data?.winRate === 'number' ? `${Math.round(data?.winRate)} BB` : data?.winRate,
+        backgroundColor: colors.palette.redFFC
+      }
+    ],
+    []
+  )
+
+  // Game sessions API call
+  const fetchCashgameSessions = async (): Promise<CashgameSessionsData> => {
+    const result = await Api.getCashgameSessions({
+      minigames_type_id: ['all'],
+      start_date: '2024-7-1',
+      end_date: '2024-07-31',
+      user_id: 4045271,
+      offset: 0,
+      limit: 100,
+      sortKey: 'session_start_time',
+      order: 'desc',
+      filter: { name: 'stakes', value: ['all'] }
+    })
+    return result?.msg[0] as CashgameSessionsData
+  }
+
+  const { data: gameSessionsList, isLoading: isSessionsLoading } = useQuery<CashgameSessionsData>({
+    queryKey: ['cashgame-sessions'],
+    queryFn: fetchCashgameSessions
+  })
+
+  // Top hands API call
+  const fetchTopHands = async (): Promise<GetTopHandsResponse> => {
+    const result = await Api.getTopHands({
+      minigame_type_id: 1,
+      order: 'desc',
+      period: '180',
+      size: 100,
+      sortKey: 'win',
+      user_id: 4045271
+    })
+    return result?.msg?.[0] as GetTopHandsResponse
+  }
+
+  const { data: topHandsData, isLoading: isTopHandsLoading } = useQuery<GetTopHandsResponse>({
+    queryKey: ['cashgame-top-hands'],
+    queryFn: fetchTopHands
+  })
+
   const { filterDetails, applyFilter } = useFilterStore()
 
+  useEffect(() => {
+    const selectedFilter: any = Object.entries(filterDetails)
+      .filter(([key, value]) => value === true) // Filter key-value pairs where value is true
+      .map(([key]) => key) // Extract the keys
+      .join(', ')
+
+    setFilterType(selectedFilter)
+  }, [filterDetails])
+
+  const onSessionListItemPressed = useCallback(
+    (data) => () => {
+      navigation.navigate(ScreensMap.SessionDetails.name, { sessionData: JSON.stringify(data) })
+    },
+    []
+  )
+
+  const renderItem = ({ item }: { item: SessionData }): React.ReactElement => (
+    <SessionListingCard data={item} onItemPresss={onSessionListItemPressed(item)} />
+  )
+  const renderItemSeperator = (): React.ReactElement => <View style={styles.ItemSeperator} />
+
+  const MyCustomHeader = ({ count }: { count?: number }): React.ReactElement => (
+    <View style={styles.HeaderContainer}>
+      <Text style={styles.HeaderTitle}>{`Sessions (${count})`}</Text>
+    </View>
+  )
+
+  const graphDataSet = useMemo(
+    () => ({
+      datasets: [
+        {
+          data: topHandsData?.topHands?.map((tophand) => parseInt(tophand.win)) ?? [],
+          color: (opacity = 1) => `rgba(0, 0, 255, ${opacity})`, // Blue Line
+          strokeWidth: 1
+        },
+        {
+          data: topHandsData?.topHands?.map((tophand) => tophand.profit_loss) ?? [],
+          color: (opacity = 1) => `rgba(255, 0, 0, ${opacity})`, // Red Line
+          strokeWidth: 1
+        }
+      ],
+      labels: topHandsData?.topHands?.map((_, index) => `${index}`) ?? []
+    }),
+    [topHandsData]
+  )
+
+  const HomeDetailComponent = isLoading
+    ? (
+      <ShimmerCardLoader />
+    )
+    : (
+      <View>
+        <HomeDetailCard showFullCard={false} infoBoxes={getInfoBoxData(playerData)} />
+      </View>
+    )
+
+  const ChartComponent = isTopHandsLoading
+    ? (
+      <ShimmerCardLoader />
+    )
+    : (
+      <CustomLineChart datasets={graphDataSet.datasets} labels={graphDataSet.labels} withShadow={true} />
+    )
+
+  const HandListingComponent = isSessionsLoading
+    ? (
+      <ListShimmerCardLoader />
+    )
+    : (
+      <CustomFlashList
+        data={gameSessionsList?.records}
+        renderItem={renderItem}
+        estimatedItemSize={150}
+        keyExtractor={(_, index) => index.toString()}
+        ItemSeparatorComponent={renderItemSeperator}
+        containerStyle={styles.ListComponent}
+        ListHeaderComponent={<MyCustomHeader count={gameSessionsList?.records.length} />}
+      />
+    )
+
   return (
-    <View>
+    <View style={styles.mainContainer}>
       <ScreenHeader title={'Cash Game Sessions'} />
       <ScrollView>
         <View style={styles.FilterContainer}>
           <FilterButtonsNew filters={FILTERS} filterDetails={filterDetails} showViewAll={false} applyFilter={applyFilter} />
         </View>
-        <View style={{ flex: 1 }}>
-          <HomeDetailCard
-            showFullCard={false}
-            infoBoxes={INFO_SUPMMARY}
-          />
-        </View>
+        {HomeDetailComponent}
         <ProfitLossHeader />
-        <CustomLineChart datasets={dataset1} labels={labels} withShadow={true} />
-        <EvChartsScreen />
+        {ChartComponent}
+        {HandListingComponent}
       </ScrollView>
     </View>
   )

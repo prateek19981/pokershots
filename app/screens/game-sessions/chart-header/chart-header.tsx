@@ -1,14 +1,19 @@
 import React, { useState } from 'react'
 import { View } from 'react-native'
-import { Text, Switch, ButtonGroup, CheckBox } from '@rneui/base'
+import { Text, Switch, CheckBox, Button } from '@rneui/base'
 import { styles } from './chart-header.style'
 import {MaterialCommunityIcons as Icon} from '@expo/vector-icons'
 import { colors } from '@poker-shots/theme'
 
+export const ButtonTypes = {
+  sessions: 'sessions',
+  hands: 'hands'
+} as const
+
 export const ProfitLossHeader = () => {
   const [isRupeeEnabled, setIsRupeeEnabled] = useState(false)
   const [isEVChartEnabled, setEVChartEnabled] = useState(false)
-  const [selectedButtonIndex, setSelectedButtonIndex] = useState(0)
+  const [selectedButton, setSelectedButton] = useState<keyof typeof ButtonTypes>(ButtonTypes.sessions)
 
   const buttons = ['Sessions', 'Hands']
 
@@ -41,16 +46,10 @@ export const ProfitLossHeader = () => {
 
       {/* Toggle Buttons and EV Chart Option */}
       <View style={styles.bottomSection}>
-        <ButtonGroup
-          buttons={buttons}
-          selectedIndex={selectedButtonIndex}
-          onPress={(value) => setSelectedButtonIndex(value)}
-          containerStyle={styles.buttonGroupContainer}
-          buttonStyle={styles.toggleButton}
-          selectedButtonStyle={styles.activeButton}
-          textStyle={styles.buttonText}
-          selectedTextStyle={styles.activeButtonText}
-        />
+        <View style={styles.buttonGroupContainer}>
+          <Button title="Sessions" type="clear" disabled={selectedButton == ButtonTypes.sessions} style={[styles.toggleButton, selectedButton == ButtonTypes.sessions && styles.activeButton]} titleStyle={styles.buttonText} disabledStyle={styles.disabledButton} disabledTitleStyle={styles.disabledButtonText}   onPress={(value) => setSelectedButton(ButtonTypes.sessions)} />
+          <Button title="Hands" type="clear" disabled={selectedButton == ButtonTypes.hands} style={[styles.toggleButton, selectedButton == ButtonTypes.hands && styles.activeButton]} titleStyle={styles.buttonText} disabledStyle={styles.disabledButton} disabledTitleStyle={styles.disabledButtonText} onPress={(value) => setSelectedButton(ButtonTypes.hands)} />
+        </View>
         <View style={styles.evChartToggleContainer}>
           <Text style={styles.evChartText}>EV Chart</Text>
           <CheckBox checked={isEVChartEnabled} onPress={enableEVChart} containerStyle={styles.evChartCheckbox} />

@@ -42,12 +42,13 @@ export const CustomFlashList = memo((props: CustomFlashListProps) => {
     keyboardShouldPersistTaps = 'never',
     onViewableItemsChanged,
     extraData,
-    horizontal = false
+    horizontal = false,
+    nestedScrollEnabled = false
   } = props
 
   const renderEmptyComponent = (): JSX.Element => {
     if (ListEmptyComponent) {
-      if (typeof ListEmptyComponent === 'function'){
+      if (typeof ListEmptyComponent === 'function') {
         return <ListEmptyComponent />
       } else {
         return ListEmptyComponent
@@ -62,7 +63,7 @@ export const CustomFlashList = memo((props: CustomFlashListProps) => {
     }
   }
 
-  const DefaultFooterComponent = (): JSX.Element  =>  <View style={styles.FlashListFooterView} />
+  const DefaultFooterComponent = (): JSX.Element => <View style={styles.FlashListFooterView} />
 
   const LoaderComponent = (): JSX.Element => loaderComponent || <LoadProgress absoluteCenter={true} visible />
 
@@ -94,6 +95,7 @@ export const CustomFlashList = memo((props: CustomFlashListProps) => {
           keyboardShouldPersistTaps={keyboardShouldPersistTaps}
           onViewableItemsChanged={onViewableItemsChanged}
           extraData={extraData}
+          nestedScrollEnabled={nestedScrollEnabled}
         />
       </View>
       {isLoading ? <LoaderComponent /> : null}

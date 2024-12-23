@@ -1,0 +1,91 @@
+import { colors, palette } from '@poker-shots/theme'
+import { Device } from '@poker-shots/utils'
+import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
+
+const HAND_HISTORY_LIST_PADDING_BOTTOM = 100
+export const styles = StyleSheet.create({
+  mainContainer: {
+    flex: 1,
+    backgroundColor: colors.palette.white
+  },
+
+  SessionContainer: {
+    backgroundColor: colors.screenBackgroundColorHigh,
+    paddingVertical: 16
+  },
+
+  SummaryContainer: {
+    backgroundColor: colors.palette.white,
+    width: '100%'
+  },
+
+  ItemSeperator: {
+    height: Device.verticalScale(20)
+  } as ViewStyle,
+
+  ListComponent: {
+    paddingHorizontal: Device.horizontalScale(10)
+  } as ViewStyle,
+
+  HeaderContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    paddingVertical: Device.verticalScale(10)
+  } as ViewStyle,
+
+  HeaderTitle: {
+    fontSize: 16,
+    fontWeight: '700',
+    color: colors.palette.black212
+  } as TextStyle,
+
+  FilterButton: {
+    height: 32,
+    paddingHorizontal: 10,
+    justifyContent: 'center',
+    alignItems: 'center',
+    flexDirection: 'row',
+    borderWidth: 1,
+    backgroundColor: colors.palette.greyF2,
+    borderRadius: 8,
+    borderColor: colors.palette.greyBDB
+  },
+
+  FilterTitle: {
+    color: colors.palette.black,
+    fontSize: 12,
+    fontWeight: '400',
+    marginRight: 3
+  },
+
+  FlatListContainer: {
+    paddingTop: 10,
+    paddingBottom: HAND_HISTORY_LIST_PADDING_BOTTOM,
+    paddingHorizontal: 16
+  } as ViewStyle,
+
+  shimmerContainerStyles: {
+    flexDirection: 'row',
+    width: '100%',
+    backgroundColor: colors.palette.white,
+    marginBottom: 10,
+    paddingHorizontal: 16,
+    paddingVertical: 16,
+    justifyContent: 'space-around',
+    alignItems: 'center',
+    gap: 16
+  },
+
+  shimmerColStyles: {
+    flexDirection: 'column',
+    gap: 16
+  },
+
+  shimmerInnerContainer: {
+    height: 87,
+    width: Device.screenWidth - 48,
+    borderRadius: 8
+  }
+
+})

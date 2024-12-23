@@ -1,7 +1,7 @@
 import { colors } from '@poker-shots/theme'
 import { StyleSheet, ViewStyle } from 'react-native'
 
-export const makeStyles = ((props) => (
+export const makeStyles = (props) =>
   StyleSheet.create({
     Title: {
       fontSize: 12,
@@ -25,6 +25,10 @@ export const makeStyles = ((props) => (
       flexDirection: 'row',
       justifyContent: 'space-between'
     },
+    InfoBoxDecorator: {
+      height: 20,
+      width: 32
+    },
     CardIcon: {
       width: props.CARD_WIDTH,
       height: props.CARD_HEIGHT,
@@ -47,4 +51,3 @@ export const makeStyles = ((props) => (
       fontSize: 9
     }
   })
-))

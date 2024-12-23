@@ -2,15 +2,19 @@ import React from 'react'
 import { View, Text } from 'react-native'
 import { IconCard } from '../icon-card'
 import { makeStyles } from './custom-info-box.style'
+import { transformCardMapping } from '@poker-shots/utils'
+import { CustomImage } from '../custom-image'
+import { getImage } from '@poker-shots/assets'
 
 interface InfoBoxProps {
-  infoBoxTitle: string
-  infoBoxValue: string
+  infoBoxTitle?: string
+  infoBoxValue?: string | string[]
   infoBoxChipContent?: string
   isTopHand?: boolean
   height: number
   width: string | number
   backgroundColor: string
+  isDecorator?: boolean
 }
 
 const CARD_WIDTH = 26
@@ -23,7 +27,8 @@ export const CustomInfoBox: React.FC<InfoBoxProps> = (props) => {
     isTopHand = false,
     height,
     width,
-    backgroundColor
+    backgroundColor,
+    isDecorator = false
   } = props
   const styles = makeStyles({
     height,
@@ -35,19 +40,11 @@ export const CustomInfoBox: React.FC<InfoBoxProps> = (props) => {
   const cards: Array<any> = []
   const overlap = true
 
-  // TODO: Move to utils
-  const formatCards = (cards) => {
-    const mapping = {
-      CLUB: 'C',
-      DIAMOND: 'D',
-      HEART: 'H',
-      SPADE: 'S'
-    }
-    return cards?.map(card => card?.split?.('_')?.[1] + mapping[card?.split?.('_')?.[0]]) || []
-  }
-
   const renderDeck = () => {
-    const renderCards: any = formatCards(infoBoxValue?.player_cards)
+    if (!Array.isArray(infoBoxValue)) {
+      return <></>
+    }
+    const renderCards: any = transformCardMapping(infoBoxValue)
     const marginRight = overlap ? 0 : 3
     for (let i = 0; i < renderCards.length; i++) {
       const left = overlap ? -2 * i * 3 : 0
@@ -68,7 +65,10 @@ export const CustomInfoBox: React.FC<InfoBoxProps> = (props) => {
           </View>
         )}
       </View>
-      {isTopHand ? renderDeck() : <Text style={styles.Value}>{infoBoxValue || ''}</Text>}
+      <View style={styles.Content}>
+        {isTopHand ? renderDeck() : <Text style={styles.Value}>{infoBoxValue || ''}</Text>}
+        {isDecorator && <CustomImage source={getImage('info_box_decorator')} style={styles.InfoBoxDecorator} />}
+      </View>
     </View>
   )
 }

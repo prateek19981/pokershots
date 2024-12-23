@@ -42,25 +42,29 @@ export const styles = StyleSheet.create({
   },
   buttonGroupContainer: {
     flex: 1,
+    flexDirection: 'row',
     borderRadius: 10,
-    gap: 10
+    borderColor: 'transparent',
+    gap: 10,
   },
   toggleButton: {
     borderWidth: 1,
-    borderColor: colors.palette.greyCC,
+    borderColor: colors.palette.blueC67,
     borderRadius: 8
   },
   activeButton: {
     backgroundColor: colors.palette.blue2SK,
-    borderColor: colors.palette.blueC67
+    borderColor: colors.palette.blueC67,
   },
-  buttonText: {
-    fontSize: 14,
-    color: colors.palette.gre7A7
+  disabledButton: {
+    borderColor: colors.palette.gre7A7,
   },
   activeButtonText: {
+    fontSize: 14,
     color: colors.palette.blueC67,
-    fontWeight: 'bold'
+  },
+  disabledButtonText: {
+    color: colors.palette.gre7A7,
   },
   evChartToggleContainer: {
     flexDirection: 'row',

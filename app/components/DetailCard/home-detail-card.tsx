@@ -13,6 +13,7 @@ interface ICustomInfoBoxData {
   chipContent?: string
   isTopHand?: boolean
   backgroundColor: string
+  isDecorator?: boolean
 }
 
 interface IHomeDetailCardProps {
@@ -21,41 +22,16 @@ interface IHomeDetailCardProps {
   infoBoxes: ICustomInfoBoxData[]
   onPress?: () => void
   showFullCard?: boolean
-  bannerTitle: string
-  bannerSubTitle: string
-  bannerImage: CustomImageSource
+  bannerTitle?: string
+  bannerSubTitle?: string
+  bannerImage?: CustomImageSource
   customStyle?: any
   customWidth?: number
 }
 
-const INFO_SUPMMARY = [
-  {
-    title: 'Sessions Played',
-    value: '443',
-    backgroundColor: '#CBCAFF'
-  },
-  {
-    title: 'Top Hand',
-    value: '',
-    chipContent: '+23K',
-    isTopHand: true,
-    backgroundColor: '#ADE9B0'
-  },
-  {
-    title: 'Hands Played',
-    value: '3.5K+',
-    backgroundColor: '#FAF0D0'
-  },
-  {
-    title: 'Win Rate',
-    value: '-38.5BB',
-    backgroundColor: '#FFCBD1'
-  }
-]
-
 export const HomeDetailCard: React.FC<IHomeDetailCardProps> = ({
   timePlayed = '2232 Minutes',
-  infoBoxes = INFO_SUPMMARY,
+  infoBoxes,
   onPress,
   showFullCard = true,
   bannerTitle = '',
@@ -83,6 +59,7 @@ export const HomeDetailCard: React.FC<IHomeDetailCardProps> = ({
             infoBoxValue={box.value}
             infoBoxChipContent={box.chipContent}
             isTopHand={box.isTopHand}
+            isDecorator={box.isDecorator}
             height={100}
             width={'47%'}
             backgroundColor={box.backgroundColor}

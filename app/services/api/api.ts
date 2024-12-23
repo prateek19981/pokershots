@@ -6,8 +6,11 @@ export * from '@baazi-games/js-api-services'
 
 import { UserInfoResponse } from '@poker-shots/types'
 import { GetUser } from '../api-invokes/get-user'
+import { GetCashgameSessions } from '../api-invokes/get-cashgame-sessions'
 import { GetPokerShotSummary } from '../api-invokes/get-pokershot-summary'
-import { GetTournamentWinners } from '@baazi-games/js-api-services/src/api-invokes/get-tournament-winners'
+import { GetTopHands } from '../api-invokes/get-top-hands'
+import { GetHandsList } from '../api-invokes/get-hand-list'
+export * from '@baazi-games/js-api-services'
 import { GetTournamentData } from '../api-invokes/get-tournament-data'
 import { GetSearchQueryResult } from '../api-invokes/get-search-results'
 
@@ -22,24 +25,36 @@ export class Api {
     return new GetUser().invoke(payload, transformResponse)
   }
 
-  static async getFAQnGlossary(payload, transformResponse?: TransformResponseType): Promise<APIResult> {
+  static getFAQnGlossary(payload, transformResponse?: TransformResponseType): Promise<APIResult> {
     return new GetFAQnGlossary().invoke(payload, transformResponse)
   }
 
-  static async getPreflopModalData(payload, transformResponse?: TransformResponseType): Promise<APIResult> {
+  static getPreflopModalData(payload, transformResponse?: TransformResponseType): Promise<APIResult> {
     return new GetPreflopModalData().invoke(payload, transformResponse)
   }
 
-  static async getOpponentStats(payload): Promise<APIResult> {
+  static getCashgameSessions(payload): Promise<APIResult> {
+    return new GetCashgameSessions().invoke(payload)
+  }
+
+  static getOpponentStats(payload): Promise<APIResult> {
     return new GetOpponentStats().invoke(payload)
   }
 
-  static async getOpponentOverallStats(payload): Promise<APIResult> {
-    return new GetOpponentOverallStats().invoke( payload )
+  static getOpponentOverallStats(payload): Promise<APIResult> {
+    return new GetOpponentOverallStats().invoke(payload)
   }
 
   static getPokerShotSummary(payload): Promise<APIResult> {
     return new GetPokerShotSummary().invoke(payload)
+  }
+
+  static getTopHands(payload): Promise<APIResult> {
+    return new GetTopHands().invoke(payload)
+  }
+
+  static getHandsList(payload): Promise<APIResult> {
+    return new GetHandsList().invoke(payload)
   }
 
   static getTournamentData(payload): Promise<APIResult> {

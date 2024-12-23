@@ -8,16 +8,16 @@ import { colors } from '@poker-shots/theme';
 export enum ShimmerType {
   SHIMMER = 'shimmer',
   FADE_IN_OUT = 'fade',
-  NONE = 'none',
+  NONE = 'none'
 }
 
 interface CustomShimmerPlaceholderProps {
-  style?: StyleProp<ViewStyle>;
-  shimmerColors?: string[];
-  count?: number;
-  containerStyle?: StyleProp<ViewStyle>;
-  shimmerType?: ShimmerType;
-  duration?: number;
+  style?: StyleProp<ViewStyle>
+  shimmerColors?: string[]
+  count?: number
+  containerStyle?: StyleProp<ViewStyle>
+  shimmerType?: ShimmerType
+  duration?: number
 }
 
 export const CustomShimmerPlaceholder: React.FC<CustomShimmerPlaceholderProps> = ({
@@ -26,32 +26,30 @@ export const CustomShimmerPlaceholder: React.FC<CustomShimmerPlaceholderProps> =
   count = 1,
   containerStyle,
   shimmerType = ShimmerType.SHIMMER,
-  duration = 1000,
+  duration = 1000
 }) => {
-  const screenWidth = Dimensions.get('window').width;
-  const shimmerWidth = screenWidth * 1.5;
-  const animatedValue = useSharedValue(-shimmerWidth);
+  const screenWidth = Dimensions.get('window').width
+  const shimmerWidth = screenWidth * 1.5
+  const animatedValue = useSharedValue(-shimmerWidth)
 
   const shimmerStyle = useAnimatedStyle(() => ({
-    transform: [{ translateX: animatedValue.value }],
-  }));
+    transform: [{ translateX: animatedValue.value }]
+  }))
 
   useEffect(() => {
     if (shimmerType === ShimmerType.SHIMMER) {
       animatedValue.value = withRepeat(
         withTiming(screenWidth, { duration }, () => {
-          animatedValue.value = -shimmerWidth;
+          animatedValue.value = -shimmerWidth
         }),
         -1, // Infinite repeat
         false // No reverse animation
-      );
+      )
     }
-  }, [shimmerType, duration, screenWidth]);
+  }, [shimmerType, duration, screenWidth])
 
   if (shimmerType === ShimmerType.NONE) {
-    return (
-      <View style={[styles.staticPlaceholder, style, { backgroundColor: shimmerColors[0] }]} />
-    );
+    return <View style={[styles.staticPlaceholder, style, { backgroundColor: shimmerColors[0] }]} />
   }
 
   return (
@@ -60,24 +58,13 @@ export const CustomShimmerPlaceholder: React.FC<CustomShimmerPlaceholderProps> =
         <View key={index} style={[styles.container, style]}>
           <View style={styles.overlay}>
             {shimmerType === ShimmerType.SHIMMER && (
-              <Reanimated.View
-                style={[
-                  StyleSheet.absoluteFill,
-                  shimmerStyle,
-                  { width: shimmerWidth },
-                ]}
-              >
-                <LinearGradient
-                  colors={shimmerColors}
-                  start={[0, 0.5]}
-                  end={[1, 0.5]}
-                  style={styles.gradient}
-                />
+              <Reanimated.View style={[StyleSheet.absoluteFill, shimmerStyle, { width: shimmerWidth }]}>
+                <LinearGradient colors={shimmerColors} start={[0, 0.5]} end={[1, 0.5]} style={styles.gradient} />
               </Reanimated.View>
             )}
           </View>
         </View>
       ))}
     </View>
-  );
-};
+  )
+}

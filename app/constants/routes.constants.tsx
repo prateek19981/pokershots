@@ -1,4 +1,4 @@
-import { SearchListingProps } from 'app/utils/mockData'
+import { SearchListingProps } from '@poker-shots/utils'
 import * as Screens from '../screens'
 import * as Component from '../components'
 
@@ -83,6 +83,12 @@ export const ScreensMap = {
     route: 'more-info',
     component: Component.MoreInfoModal
   },
+  SessionDetails: {
+    name: 'SessionDetails',
+    label: 'Session Details',
+    route: 'session-details',
+    component: Screens.SessionDetails
+  },
   GameCareer: {
     name: 'GameCareer',
     label: 'Game Career',
@@ -106,8 +112,17 @@ const createWebRoutes = () => ({
     [ScreensMap.EvChartsScreen.name]: ScreensMap.EvChartsScreen.route,
     [ScreensMap.HandListingScreen.name]: ScreensMap.HandListingScreen.route,
     [ScreensMap.EditDeleteTags.name]: ScreensMap.EditDeleteTags.route,
+    [ScreensMap.SessionDetails.name]: ScreensMap.SessionDetails.route,
     [ScreensMap.GameCareer.name]: ScreensMap.GameCareer.route
   }
 })
+
+export type RootStackParamList = {
+  SessionDetails: {
+    sessionData: string;
+  };
+  GameSessions: {},
+};
+
 
 export const WebRoutesConfig = createWebRoutes()

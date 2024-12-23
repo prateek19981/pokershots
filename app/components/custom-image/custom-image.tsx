@@ -1,3 +1,4 @@
+import { AppInitialization } from '@poker-shots/services';
 import React, { forwardRef, memo } from 'react'
 import { ImageStyle, StyleProp, ViewProps, Image } from 'react-native'
 // import { Image } from 'expo-image'
@@ -16,7 +17,7 @@ export declare type ResizeMode = 'contain' | 'cover' | 'stretch' | 'center'
 
 export interface CustomImageProps extends ViewProps {
   ref?: React.Ref<any>
-  source: CustomImageSource | string |  null | undefined
+  source: CustomImageSource | string | null | undefined
   contentFit?: ResizeMode | 'fill'
   resizeMode?: ResizeMode
   tintColor?: number | string
@@ -51,6 +52,22 @@ const CustomImageComponent = forwardRef((props: CustomImageProps, ref: React.Ref
   } = props
 
   if (!source) return null
+
+  // Using parent's custom image component with fast-image
+  if (AppInitialization.components?.CustomImage) {
+    const CustomImage = AppInitialization.components?.CustomImage
+    return <CustomImage
+      {...rest}
+      // ref={ref}
+      source={source}
+      style={style}
+      resizeMode={resizeMode || getResizeMode(contentFit)}
+      onLoadStart={onLoadStart}
+      onLoad={onLoad}
+      onError={onError}
+      onLoadEnd={onLoadEnd}
+    />
+  }
 
   return (
     <Image

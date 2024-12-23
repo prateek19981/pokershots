@@ -5,207 +5,49 @@ import { Device } from '../utils'
 import { colors } from '../theme'
 
 export interface SessionData {
-  gameId: number
-  gameSmallBlind: number
-  gameBigBlind: number
-  noOfHands: number
-  buyInAmount: string | number
-  buyInAmountInBb: number
-  pnlAmount: string | number
-  isPnl: boolean
-  pnlAmountInBB: number
+  minigames_type_id: string
+  session_start_time: string
+  small_blind: number
+  big_blind: number
+  number_of_hands: number
+  total_buyin: string | number
+  win_amount: string
+  profit_loss_bb: number
 }
 
-const MockData: SessionData[] = [
-  {
-    gameId: 1,
-    gameSmallBlind: 100,
-    gameBigBlind: 200,
-    noOfHands: 40,
-    buyInAmount: '1k',
-    buyInAmountInBb: 5,
-    pnlAmount: '9.12k',
-    isPnl: true,
-    pnlAmountInBB: 45.6
+interface IEvChartsProps {
+  sessionCount: number
+  sessions: SessionData[]
+}
 
-  },
-  {
-    gameId: 2,
-    gameSmallBlind: 200,
-    gameBigBlind: 400,
-    noOfHands: 20,
-    buyInAmount: '4k',
-    buyInAmountInBb: 5,
-    pnlAmount: '1.22k',
-    isPnl: false,
-    pnlAmountInBB: 14.6
+const renderItem = ({ item }: { item: SessionData }): JSX.Element => <SessionListingCard data={item} />
 
-  },
-  {
-    gameId: 17,
-    gameSmallBlind: 100,
-    gameBigBlind: 200,
-    noOfHands: 40,
-    buyInAmount: '1k',
-    buyInAmountInBb: 5,
-    pnlAmount: '9.12k',
-    isPnl: true,
-    pnlAmountInBB: 45.6
+const renderItemSeperator = (): JSX.Element => <View style={styles.ItemSeperator} />
 
-  },
-  {
-    gameId: 20,
-    gameSmallBlind: 100,
-    gameBigBlind: 200,
-    noOfHands: 40,
-    buyInAmount: '1k',
-    buyInAmountInBb: 5,
-    pnlAmount: '9.12k',
-    isPnl: true,
-    pnlAmountInBB: 45.6
-
-  },
-  {
-    gameId: 21,
-    gameSmallBlind: 100,
-    gameBigBlind: 200,
-    noOfHands: 40,
-    buyInAmount: '1k',
-    buyInAmountInBb: 5,
-    pnlAmount: '9.12',
-    isPnl: true,
-    pnlAmountInBB: 45.6
-
-  },
-  {
-    gameId: 2,
-    gameSmallBlind: 200,
-    gameBigBlind: 400,
-    noOfHands: 20,
-    buyInAmount: '4k',
-    buyInAmountInBb: 5,
-    pnlAmount: '1.22',
-    isPnl: false,
-    pnlAmountInBB: 14.6
-
-  },
-  {
-    gameId: 2,
-    gameSmallBlind: 200,
-    gameBigBlind: 400,
-    noOfHands: 20,
-    buyInAmount: '4k',
-    buyInAmountInBb: 5,
-    pnlAmount: '1.22',
-    isPnl: false,
-    pnlAmountInBB: 14.6
-
-  },
-  {
-    gameId: 2,
-    gameSmallBlind: 200,
-    gameBigBlind: 400,
-    noOfHands: 20,
-    buyInAmount: '4k',
-    buyInAmountInBb: 5,
-    pnlAmount: '1.22',
-    isPnl: false,
-    pnlAmountInBB: 14.6
-
-  },
-  {
-    gameId: 2,
-    gameSmallBlind: 200,
-    gameBigBlind: 400,
-    noOfHands: 20,
-    buyInAmount: '4k',
-    buyInAmountInBb: 5,
-    pnlAmount: '1.22',
-    isPnl: false,
-    pnlAmountInBB: 14.6
-
-  },
-  {
-    gameId: 2,
-    gameSmallBlind: 200,
-    gameBigBlind: 400,
-    noOfHands: 20,
-    buyInAmount: '4k',
-    buyInAmountInBb: 5,
-    pnlAmount: '1.22',
-    isPnl: false,
-    pnlAmountInBB: 14.6
-
-  },
-  {
-    gameId: 2,
-    gameSmallBlind: 200,
-    gameBigBlind: 400,
-    noOfHands: 20,
-    buyInAmount: '4k',
-    buyInAmountInBb: 5,
-    pnlAmount: '1.22k',
-    isPnl: false,
-    pnlAmountInBB: 14.6
-
-  },
-  {
-    gameId: 2,
-    gameSmallBlind: 200,
-    gameBigBlind: 400,
-    noOfHands: 20,
-    buyInAmount: '4k',
-    buyInAmountInBb: 5,
-    pnlAmount: '1.22k',
-    isPnl: false,
-    pnlAmountInBB: 14.6
-
-  },
-  {
-    gameId: 2,
-    gameSmallBlind: 200,
-    gameBigBlind: 400,
-    noOfHands: 20,
-    buyInAmount: '4k',
-    buyInAmountInBb: 5,
-    pnlAmount: '1.22',
-    isPnl: false,
-    pnlAmountInBB: 14.6
-
-  }
-]
-
-const renderItem = ({item}: {item: SessionData}): JSX.Element => (
-  <SessionListingCard data={item} />
-)
-
-const renderItemSeperator = (): JSX.Element => (
-  <View style = {styles.ItemSeperator} />
-)
-
-const renderHeader = (): JSX.Element => (
-  <View style = {styles.HeaderContainer}>
-    <Text style = {styles.HeaderTitle}>{`Sessions (${MockData.length})`}</Text>
+const MyCustomHeader = ({ headerTitle }: { headerTitle: number }): JSX.Element => (
+  <View style={styles.HeaderContainer}>
+    <Text style={styles.HeaderTitle}>{`Sessions (${headerTitle})`}</Text>
   </View>
-
 )
 
-export const EvChartsScreen = () => (
-  <View style={styles.Container}>
-    <View style = {styles.ListContainer}>
-      <CustomFlashList
-        data = {MockData}
-        renderItem={renderItem}
-        estimatedItemSize={150}
-        keyExtractor={(_, index) => index.toString()}
-        ItemSeparatorComponent={renderItemSeperator}
-        containerStyle={styles.ListComponent}
-        ListHeaderComponent={renderHeader}
-      />
+export const EvChartsScreen: React.FC<IEvChartsProps> = (props) => {
+  const { sessionCount, sessions } = props
+  return (
+    <View style={styles.Container}>
+      <View style={styles.ListContainer}>
+        <CustomFlashList
+          data={sessions}
+          renderItem={renderItem}
+          estimatedItemSize={150}
+          keyExtractor={(_, index) => index.toString()}
+          ItemSeparatorComponent={renderItemSeperator}
+          containerStyle={styles.ListComponent}
+          ListHeaderComponent={<MyCustomHeader headerTitle={sessionCount} />}
+        />
+      </View>
     </View>
-  </View>
-
-)
+  )
+}
 
 const styles = StyleSheet.create({
   Container: {

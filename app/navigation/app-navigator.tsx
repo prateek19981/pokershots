@@ -47,10 +47,7 @@ const FloatingHelpButton = () => {
   const navigation = useNavigation()
 
   return (
-    <TouchableOpacity
-      style={styles.helpButton}
-      onPress={() => navigation.navigate('ChatBotHelper')}
-    >
+    <TouchableOpacity style={styles.helpButton} onPress={() => navigation.navigate('ChatBotHelper')}>
       <Ionicons name="help-circle" size={30} color="white" />
     </TouchableOpacity>
   )
@@ -101,7 +98,13 @@ const TabNavigator = () => {
 }
 
 const Stack = createNativeStackNavigator<StackParamList>()
-const queryClient = new QueryClient()
+const queryClient = new QueryClient({
+  defaultOptions: {
+    queries: {
+      staleTime: 24 * 60 * 60 * 1000 // 24 hours
+    }
+  }
+})
 
 export const getPokerShotStack = (PokerStack): JSX.Element => (<>
   <PokerStack.Screen name={ScreensMap.EvChartsScreen.name} component={ScreensMap.EvChartsScreen.component} />
@@ -113,10 +116,11 @@ export const getPokerShotStack = (PokerStack): JSX.Element => (<>
     component={ScreensMap.PreflopRange.component}
     options={{ headerShown: false }}
   />
-  <PokerStack.Screen name={ScreensMap.SearchAndCompare.name} component={ScreensMap.SearchAndCompare.component}/>
+  <PokerStack.Screen name={ScreensMap.SearchAndCompare.name} component={ScreensMap.SearchAndCompare.component} />
   <PokerStack.Screen name={ScreensMap.HandListingScreen.name} component={ScreensMap.HandListingScreen.component} />
   <PokerStack.Screen name={ScreensMap.EditDeleteTags.name} component={ScreensMap.EditDeleteTags.component} />
   <PokerStack.Screen name={ScreensMap.InsightsScreen.name} component={ScreensMap.InsightsScreen.component} />
+  <PokerStack.Screen name={ScreensMap.SessionDetails.name} component={ScreensMap.SessionDetails.component} />
 </>)
 
 export const AppNavigator = ({ initPokerStack }: { initPokerStack: boolean }) => {
@@ -157,7 +161,7 @@ export const RootRoutes = () => (
           config: WebRoutesConfig
         }}
       >
-        <AppNavigator initPokerStack/>
+        <AppNavigator initPokerStack />
       </NavigationContainer>
     </GestureHandlerRootView>
   </QueryClientProvider>

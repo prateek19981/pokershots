@@ -8,11 +8,14 @@ export const API_RESPONSE_TYPE = 'json'
 // API name constant
 export const API_PATH = {
   GET_USER_PATH: '/user/v1/details',
+  GET_FAQ_GLOSSARY_PATH: '/v1/faqglossary',
+  GET_POKER_SHOT_SUMMARY: '/cash/v1/overview',
   GET_PREFLOP_MODAL_DATA_PATH: '/gameplayguides/v1/whole-card-matrix',
-  GET_FAQ_GLOSSARY_PATH: '/overview/v1/faqglossary',
+  GET_CASHGAME_SESSIONS: '/handhistory/v1/details',
   GET_OPPONENT_STATS: '/myperformance/v1/byopponents',
   GET_OPPONENT_OVERALL_STATS: '/myperformance/v1/byopponentsaggstats',
-  GET_POKER_SHOT_SUMMARY: '/cash/v1/overview',
+  GET_TOP_HANDS: '/cashgame/v1/top-hands',
+  GET_HANDS_HISTORY: '/cashgame/v2/handhistory',
   TOURNAMENT_DATA: '/v2/tournament/winner-details',
   SEARCH_AND_COMPARE: '/v2/leaderboard/skill-score/search'
 }

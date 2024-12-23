@@ -6,66 +6,80 @@ import { useDateRangeStore } from "@poker-shots/components";
 import { Api } from "@poker-shots/services";
 
 type FilterState = {
-  filterType: keyof typeof ToggleConstants;
-  startDate: string;
-  endDate: string;
-};
+  filterType: keyof typeof ToggleConstants
+  startDate: string
+  endDate: string
+}
 
 type UseFilterResult = {
-  filters: FilterState;
-  setFilterType: (filterType: keyof typeof ToggleConstants) => void;
-  toggleDateSelector: () => void;
-  updateFilters: (newFilters: Partial<FilterState>) => void;
-  playerData: PlayerData | undefined;
-  isLoading: boolean;
-  isError: boolean;
-  refetch: () => void;
-};
+  filters: FilterState
+  setFilterType: (filterType: keyof typeof ToggleConstants) => void
+  toggleDateSelector: () => void
+  updateFilters: (newFilters: Partial<FilterState>) => void
+  playerData: PlayerData | undefined
+  isLoading: boolean
+  isError: boolean
+  refetch: () => void
+}
 
 export const ToggleConstants = {
+  today: 'today',
+  yesterday: 'yesterday',
   weekly: 'weekly',
   monthly: 'monthly',
   last_week: 'last_week',
   last_month: 'last_month',
-  custom: 'custom',
+  custom: 'custom'
 } as const
 
-export interface FilterProps { defaultSelection?: keyof typeof ToggleConstants }
+export interface FilterProps {
+  defaultSelection?: keyof typeof ToggleConstants
+}
 
 function getDateRange(filters) {
-  let startDate: string;
-  let endDate: string;
+  let startDate: string
+  let endDate: string
 
   switch (filters.filterType) {
     case ToggleConstants.custom:
-      startDate = filters.startDate;
-      endDate = filters.endDate;
-      break;
+      startDate = filters.startDate
+      endDate = filters.endDate
+      break
+
+    case ToggleConstants.today:
+      startDate = moment().startOf('day').format('YYYY-MM-DD')
+      endDate = moment().format('YYYY-MM-DD')
+      break
+
+    case ToggleConstants.yesterday:
+      startDate = moment().subtract(1, 'day').startOf('day').format('YYYY-MM-DD')
+      endDate = moment().subtract(1, 'day').endOf('day').format('YYYY-MM-DD')
+      break
 
     case ToggleConstants.weekly:
-      startDate = moment().startOf("isoWeek").format("YYYY-MM-DD");
-      endDate = moment().format("YYYY-MM-DD");
-      break;
+      startDate = moment().startOf('isoWeek').format('YYYY-MM-DD')
+      endDate = moment().format('YYYY-MM-DD')
+      break
 
     case ToggleConstants.last_week:
-      startDate = moment().subtract(1, "week").startOf("isoWeek").format("YYYY-MM-DD");
-      endDate = moment().subtract(1, "week").endOf("isoWeek").format("YYYY-MM-DD");
-      break;
+      startDate = moment().subtract(1, 'week').startOf('isoWeek').format('YYYY-MM-DD')
+      endDate = moment().subtract(1, 'week').endOf('isoWeek').format('YYYY-MM-DD')
+      break
 
     case ToggleConstants.monthly:
-      startDate = moment().startOf("month").format("YYYY-MM-DD");
-      endDate = moment().format("YYYY-MM-DD");
-      break;
+      startDate = moment().startOf('month').format('YYYY-MM-DD')
+      endDate = moment().format('YYYY-MM-DD')
+      break
 
     case ToggleConstants.last_month:
-      startDate = moment().subtract(1, "month").startOf("month").format("YYYY-MM-DD");
-      endDate = moment().subtract(1, "month").endOf("month").format("YYYY-MM-DD");
-      break;
+      startDate = moment().subtract(1, 'month').startOf('month').format('YYYY-MM-DD')
+      endDate = moment().subtract(1, 'month').endOf('month').format('YYYY-MM-DD')
+      break
 
     default:
-      startDate = filters.startDate;
-      endDate = filters.endDate;
-      break;
+      startDate = filters.startDate
+      endDate = filters.endDate
+      break
   }
   return { startDate, endDate }
 }
@@ -74,10 +88,10 @@ export const usePokerShotSummaryFilter = ({ defaultSelection = ToggleConstants.w
   const [filters, setFilters] = useState<FilterState>({
     filterType: defaultSelection,
     startDate: '',
-    endDate: '',
-  });
+    endDate: ''
+  })
 
-  const { startDate: datePickerStartDate, endDate: datePickerEndDate, openDateSelector, isOpen, resetDate } = useDateRangeStore();
+  const { startDate: datePickerStartDate, endDate: datePickerEndDate, openDateSelector, isOpen, resetDate } = useDateRangeStore()
 
   const toggleDateSelector = () => {
     if (datePickerStartDate && datePickerEndDate) {
@@ -85,22 +99,22 @@ export const usePokerShotSummaryFilter = ({ defaultSelection = ToggleConstants.w
       setFilters({
         filterType: ToggleConstants.weekly,
         startDate,
-        endDate,
-      });
-      resetDate();
+        endDate
+      })
+      resetDate()
     } else {
-      openDateSelector();
+      openDateSelector()
     }
-  };
+  }
 
   const setFilterType = (filterType: keyof typeof ToggleConstants) => {
     const { startDate, endDate } = getDateRange({ filterType })
-    setFilters(filters => ({ ...filters, filterType, startDate, endDate }));
-  };
+    setFilters((filters) => ({ ...filters, filterType, startDate, endDate }))
+  }
 
   const updateFilters = (newFilters: Partial<FilterState>) => {
-    setFilters(filters => ({ ...filters, ...newFilters }));
-  };
+    setFilters((filters) => ({ ...filters, ...newFilters }))
+  }
 
   const fetchPokerShotSummary = async (): Promise<PokerShotSummaryResponse> => {
     const { startDate, endDate } = getDateRange(filters)
@@ -108,32 +122,32 @@ export const usePokerShotSummaryFilter = ({ defaultSelection = ToggleConstants.w
     const result = await Api.getPokerShotSummary({
       startDate,
       endDate,
-      userId: 14666, // TODO: Remove this
-    });
-    return result?.msg as PokerShotSummaryResponse;
-  };
+      userId: 14666 // TODO: Remove this
+    })
+    return result?.msg as PokerShotSummaryResponse
+  }
 
   const { data, isLoading, isError, refetch } = useQuery<PokerShotSummaryResponse>({
     queryKey: [`poker-shot-summary-${filters.startDate}-${filters.endDate}-${filters.filterType}`],
-    queryFn: fetchPokerShotSummary,
-  });
+    queryFn: fetchPokerShotSummary
+  })
 
   useEffect(() => {
     if (!isOpen && datePickerStartDate && datePickerEndDate) {
       setFilters({
         filterType: ToggleConstants.custom,
         startDate: datePickerStartDate?.format('YYYY-MM-DD') || '',
-        endDate: datePickerEndDate?.format('YYYY-MM-DD') || '',
-      });
+        endDate: datePickerEndDate?.format('YYYY-MM-DD') || ''
+      })
     }
-  }, [datePickerStartDate, datePickerEndDate, isOpen]);
+  }, [datePickerStartDate, datePickerEndDate, isOpen])
 
   useEffect(() => {
     const { startDate, endDate } = getDateRange({ filterType: defaultSelection })
     setFilters({
       filterType: defaultSelection,
       startDate,
-      endDate,
+      endDate
     })
   }, [defaultSelection])
 
@@ -145,6 +159,6 @@ export const usePokerShotSummaryFilter = ({ defaultSelection = ToggleConstants.w
     playerData: data?.[0],
     isLoading,
     isError,
-    refetch,
-  };
-};
+    refetch
+  }
+}
