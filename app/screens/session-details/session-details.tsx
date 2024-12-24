@@ -1,7 +1,7 @@
 import React, { ReactElement, useCallback, useMemo } from 'react'
 import { View, Text, TouchableOpacity } from 'react-native'
 import { styles } from './session-details.style'
-import { ScreenHeader, CustomLineChart, SessionListingCard, CustomFlashList, HandListingCard, CustomShimmerPlaceholder } from '@poker-shots/components'
+import { ScreenHeader, CustomLineChart, SessionListingCard, CustomFlashList, HandListingCard } from '@poker-shots/components'
 import { Api } from '@poker-shots/services'
 import { useInfiniteQuery, useQuery } from '@tanstack/react-query'
 import { HandDetailsResponse, HandRecord } from './session-details.prop'
@@ -9,9 +9,9 @@ import { ProfitLossHeader } from '../game-sessions/chart-header/chart-header'
 import { useRoute } from '@react-navigation/native'
 import { GetTopHandsResponse } from '../game-sessions/game-sessions.props'
 import { transformCardMapping } from '@poker-shots/utils'
-import { ShimmerCardLoader } from '../pokershot-home/cash-section/cash-section'
 import { useSelectionModal } from './selection-modal'
 import { AntDesign } from '@expo/vector-icons'
+import { ListShimmerCardLoader, ShimmerCardLoader } from '@poker-shots/components'
 
 const HAND_SESSION_ITEM_HEIGHT = 178
 
@@ -31,15 +31,6 @@ const transformHandData = (item: HandRecord) => ({
 })
 
 interface SessionDetailsParams { params: { sessionData: string } }
-
-export const ListShimmerCardLoader = () => (
-  <View style={styles.shimmerContainerStyles}>
-    <View style={styles.shimmerColStyles}>
-      <CustomShimmerPlaceholder containerStyle={styles.shimmerInnerContainer} style={styles.shimmerInnerContainer} />
-      <CustomShimmerPlaceholder containerStyle={styles.shimmerInnerContainer} style={styles.shimmerInnerContainer} />
-    </View>
-  </View>
-)
 
 const FILTER_MODAL_OPTIONS = [
   { label: 'Latest to oldest', value: 'LATEST_TO_OLDEST' },

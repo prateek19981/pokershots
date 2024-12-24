@@ -1,4 +1,4 @@
-import { colors } from "../../theme"
+import { colors } from '../../theme'
 
 export const OPPONENTS_CHART_SECTION = {
   title: 'No of Opponents',

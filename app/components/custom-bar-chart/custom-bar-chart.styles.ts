@@ -88,7 +88,7 @@ export const styles = StyleSheet.create({
     left: 0,
     borderBottomWidth: 1,
     borderBottomColor: colors.palette.grey909,
-    opacity: 0.4,
+    opacity: 0.4
   },
   yAxisLabel: {
     position: 'absolute',

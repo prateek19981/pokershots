@@ -58,11 +58,13 @@ export const SessionListingCard: FC<SessionListPropType> = ({ data, onItemPresss
               </View>
             </View>
             <View style={styles.AmountBlockContainer}>
-              {isPnl ? (
-                <CustomImage source={getImage('session_listing_profit')} resizeMode="contain" style={styles.AmountSectionIcon} />
-              ) : (
-                <CustomImage source={getImage('session_listing_loss')} resizeMode="contain" style={styles.AmountSectionIcon} />
-              )}
+              {isPnl
+                ? (
+                  <CustomImage source={getImage('session_listing_profit')} resizeMode="contain" style={styles.AmountSectionIcon} />
+                )
+                : (
+                  <CustomImage source={getImage('session_listing_loss')} resizeMode="contain" style={styles.AmountSectionIcon} />
+                )}
 
               <View style={styles.AmountDetailsSection}>
                 <View style={styles.AmountDetailTop}>

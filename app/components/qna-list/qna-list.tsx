@@ -7,6 +7,7 @@ import Accordion from 'react-native-collapsible/Accordion'
 import { useQuery } from '@tanstack/react-query'
 import { styles } from './qna-list.styles'
 import { IconHeader } from '../icon-header'
+import { APIResult } from '../../types/types'
 
 interface QnAListProps {
   tabName: string
@@ -28,7 +29,7 @@ export const QnAList = (props: QnAListProps) => {
     return result
   }
 
-  const { data, isLoading, isError, error } = useQuery<APIResult>({
+  const { data, isLoading } = useQuery<APIResult>({
     queryKey: [props.tabName],
     queryFn: fetchFAQnGlossary
   })
@@ -46,6 +47,7 @@ export const QnAList = (props: QnAListProps) => {
           <View
             style={[
               styles.QuestionContainer,
+              // eslint-disable-next-line react-native/no-inline-styles
               { borderBottomWidth: isActive ? 0 : 1 }
             ]}
           >

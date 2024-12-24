@@ -15,7 +15,7 @@ export const styles = StyleSheet.create({
     },
     shadowOpacity: 0.4,
     shadowRadius: 6,
-    elevation: 3,
+    elevation: 3
   },
 
   Header: {
@@ -23,7 +23,7 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
     marginBottom: 14,
-    paddingHorizontal: 16,
+    paddingHorizontal: 16
   },
 
   Avatar: {
@@ -65,7 +65,7 @@ export const styles = StyleSheet.create({
 
   StatValue: {
     fontSize: 15,
-    color: colors.palette.black391,
+    color: colors.palette.black391
   },
 
   StatLabel: {

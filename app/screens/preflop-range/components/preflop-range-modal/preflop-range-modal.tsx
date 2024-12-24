@@ -37,24 +37,22 @@ const PreflopActionsComponent = (props: PreflopActionsComponentProps): JSX.Eleme
     <View style={styles.PreflopActionsContainer}>
       <Text style={styles.PreflopActionsHeading}>{headingText}</Text>
       <View style={styles.PreflopActionsItemContainer}>
-        {preflopActions.map((item, index) => {
-          return (
-            <View key={index} style={styles.PreflopActionItem}>
-              <View>
-                <Text style={styles.PreflopActionItemValue}>{item?.value || 0}</Text>
-                <Text style={styles.PreflopActionItemKey}>{item?.key}</Text>
-              </View>
-              {index !== preflopActions.length - 1 && <View style={styles.PreflopActionItemLineBreak} />}
+        {preflopActions.map((item, index) => (
+          <View key={index} style={styles.PreflopActionItem}>
+            <View>
+              <Text style={styles.PreflopActionItemValue}>{item?.value || 0}</Text>
+              <Text style={styles.PreflopActionItemKey}>{item?.key}</Text>
             </View>
-          )
-        })}
+            {index !== preflopActions.length - 1 && <View style={styles.PreflopActionItemLineBreak} />}
+          </View>
+        ))}
       </View>
       <View style={styles.PreflopActionSubTextContainer}>
-        <Text style={[styles.PreflopActionSubText]}>{`${PreflopActionSubText?.subText1 || 'You were dealt'}`}</Text>
+        <Text style={styles.PreflopActionSubText}>{`${PreflopActionSubText?.subText1 || 'You were dealt'}`}</Text>
         <Text style={[styles.PreflopActionSubText, styles.PreflopActionSubTextBold]}>{`${preflopActionData?.cardCount || 0} `}</Text>
-        <Text style={[styles.PreflopActionSubText]}>{`${PreflopActionSubText?.subText2 || 'times and won '}`}</Text>
+        <Text style={styles.PreflopActionSubText}>{`${PreflopActionSubText?.subText2 || 'times and won '}`}</Text>
         <Text style={[styles.PreflopActionSubText, styles.PreflopActionSubTextBold]}>{`${preflopActionData?.wonCount || 0}(${preflopActionData?.timesWonPerc || 0}%) `}</Text>
-        <Text style={[styles.PreflopActionSubText]}>{`${PreflopActionSubText?.subText3 || 'time'}`}</Text>
+        <Text style={styles.PreflopActionSubText}>{`${PreflopActionSubText?.subText3 || 'time'}`}</Text>
       </View>
     </View>
   )

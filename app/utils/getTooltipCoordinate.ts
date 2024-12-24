@@ -95,7 +95,7 @@ const getTooltipCoordinate = (
     getArea(vOne, vFour),
     getArea(vOne, vTwo),
     getArea(vTwo, vThree),
-    getArea(vThree, vFour),
+    getArea(vThree, vFour)
   ].map((each, index) => ({ area: each, id: index }))
 
   // dislocated points
@@ -107,13 +107,13 @@ const getTooltipCoordinate = (
     [-1, -1],
     [1, -1],
     [1, 1],
-    [-1, 1],
+    [-1, 1]
   ]
   const dislocateReferencePoint = [
     [-tooltipWidth, -tooltipHeight],
     [0, -tooltipHeight],
     [0, 0],
-    [-tooltipWidth, 0],
+    [-tooltipWidth, 0]
   ]
 
   // Determine quadrant based on preferred direction
@@ -127,7 +127,7 @@ const getTooltipCoordinate = (
 
   return {
     x: constraintX(newX, qIndex, center[0], ScreenWidth, tooltipWidth),
-    y: center[1] + (dY * directionCorrection[qIndex][1] + dislocateReferencePoint[qIndex][1]) + getWithPointerOffsetY(),
+    y: center[1] + (dY * directionCorrection[qIndex][1] + dislocateReferencePoint[qIndex][1]) + getWithPointerOffsetY()
   }
 }
 

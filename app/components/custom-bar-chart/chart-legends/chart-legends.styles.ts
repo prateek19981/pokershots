@@ -33,7 +33,6 @@ export const styles = StyleSheet.create({
     color: colors.palette.grey021,
     fontWeight: '600',
     marginLeft: 4
-  },
-
+  }
 
 })

@@ -3,7 +3,7 @@ import { View, Text, Image } from 'react-native'
 import { styles } from './player-stats-card.styles'
 
 export interface PlayerStatsCardProps {
-    cardInfo: any
+  cardInfo: any
 }
 
 const PlayerStatsCard = (props: PlayerStatsCardProps) => {
@@ -16,11 +16,13 @@ const PlayerStatsCard = (props: PlayerStatsCardProps) => {
       <View style={styles.Header}>
         {/* <Image source={{ uri: avatar }} style={styles.avatar} /> */}
         <Text style={styles.Username}>{opponentUserName}</Text>
-        {isAggresive ? (
-          <View style={styles.TagContainer}>
-            <Text style={styles.Tag}>{'Aggresive'}</Text>
-          </View>
-        ) : null}
+        {isAggresive
+          ? (
+            <View style={styles.TagContainer}>
+              <Text style={styles.Tag}>{'Aggresive'}</Text>
+            </View>
+          )
+          : null}
       </View>
 
       <View style={styles.HorizontalDivider} />

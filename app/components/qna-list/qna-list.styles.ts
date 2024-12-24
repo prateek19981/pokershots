@@ -1,28 +1,28 @@
-import { colors } from '@poker-shots/theme';
+import { colors } from '@poker-shots/theme'
 import { Dimensions, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 
-const screenWidth = Dimensions.get("window").width;
+const screenWidth = Dimensions.get('window').width
 
 export const styles = StyleSheet.create({
   Container: {
-    flex: 1,
+    flex: 1
   },
   FAQContainer: {
     borderColor: colors.palette.blueD0,
     backgroundColor: colors.palette.white,
     marginHorizontal: 16,
-    marginTop: 16,
+    marginTop: 16
   } as ViewStyle,
 
   SectionContainerStyle: {
-    justifyContent: 'center',
+    justifyContent: 'center'
   } as ViewStyle,
 
   ContentContainer: {
     marginTop: 2,
     borderBottomWidth: 1,
     paddingBottom: 5,
-    borderColor: colors.palette.greyE2,
+    borderColor: colors.palette.greyE2
   },
 
   QuestionContainer: {
@@ -31,7 +31,7 @@ export const styles = StyleSheet.create({
     paddingVertical: 16,
     flexDirection: 'row',
     justifyContent: 'space-between',
-    alignItems: 'center',
+    alignItems: 'center'
   } as ViewStyle,
 
   QuestionText: {
@@ -39,17 +39,17 @@ export const styles = StyleSheet.create({
     color: colors.palette.black1,
     fontSize: 14,
     fontWeight: '600',
-    width: (screenWidth - 32) - 62,
+    width: (screenWidth - 32) - 62
   } as TextStyle,
 
   ExpandIcon: {
-    marginRight: 16,
+    marginRight: 16
   },
 
   AnswerContainer: {
     paddingBottom: 10,
     borderBottomWidth: 0,
-    borderColor: colors.palette.greyE2,
+    borderColor: colors.palette.greyE2
   } as ViewStyle,
 
   AnswerText: {
@@ -62,7 +62,7 @@ export const styles = StyleSheet.create({
   LoaderContainer: {
     flex: 1,
     justifyContent: 'center',
-    alignItems: 'center',
+    alignItems: 'center'
   }
 
 })

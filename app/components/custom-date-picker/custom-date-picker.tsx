@@ -72,7 +72,7 @@ export const DateRangeSelector = () => {
         range={true}
         open={isOpen}
         onBackdropPress={closeDateSelector}
-      ></DateRangePicker>
+      />
     </View>
   )
 }

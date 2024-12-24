@@ -84,7 +84,7 @@ export const Tooltip: FC<TooltipProps> = memo(forwardRef((props, ref: ForwardedR
             if (isVisible) {
               onClose?.()
             }
-            console.log("TOOL?TIP", toggleValue)
+            console.log('TOOL?TIP', toggleValue)
             if (toggleValue === undefined) {
               setIsVisible((prev) => !prev)
             } else {
@@ -262,7 +262,7 @@ export const Tooltip: FC<TooltipProps> = memo(forwardRef((props, ref: ForwardedR
   useImperativeHandle(ref, () => ({ toggleTooltip }))
 
   const onRequestClose = (): void => {
-    console.log("onrequest close")
+    console.log('onrequest close')
     setIsVisible(false)
     onClose?.()
   }

@@ -1,9 +1,9 @@
 import { StyleProp, ViewStyle } from 'react-native'
 
 interface HitSlopInterface{
-  top: number,
-  bottom: number,
-  left: number,
+  top: number
+  bottom: number
+  left: number
   right: number
 }
 

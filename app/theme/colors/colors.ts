@@ -1,6 +1,5 @@
 import { palette } from '../palette.ts'
-import { Device } from '@baazi-games/rn-utils-device'
- 
+
 /**
  * Roles for colors.  Prefer using these over the palette.  It makes it easier
  * to change things.
@@ -113,14 +112,14 @@ export const colors = {
 
   filterBackgroundColor: palette.transparent,
   filterInactiveBorderColor: palette.greyD2,
-  filterActiveBorderColor: palette.blueC67,//palette.blue5A,
+  filterActiveBorderColor: palette.blueC67, //palette.blue5A,
   numberOfFiltersBackgroundColor: palette.blue04,
   numberOfFiltersTextColor: palette.white,
   filtersButtonBackgroundColor: palette.transparent,
-  filtersButtonActiveBackgroundColor: palette.blue2SK,//palette.greyEDF,
+  filtersButtonActiveBackgroundColor: palette.blue2SK, //palette.greyEDF,
   filtersButtonInactiveBackgroundColor: palette.white,
   filterInactiveTextColor: palette.black2A3,
-  filterActiveTextColor: palette.blue04,//palette.black2A3,
+  filterActiveTextColor: palette.blue04, //palette.black2A3,
   filterCrossColor: palette.black2A3,
   filterIconColor: palette.grey70,
   filterActiveBackgroundColor: palette.blueF5,
@@ -147,6 +146,6 @@ export const colors = {
 
   tooltipColor: palette.blue01FF,
 
-  pokerShotsPrimaryColor: palette.purple1F,
+  pokerShotsPrimaryColor: palette.purple1F
 
 }

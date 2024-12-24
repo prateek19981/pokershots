@@ -6,26 +6,26 @@ export const FILTERS = [
 ]
 
 export type HandRecord = {
-  _index: string;
+  _index: string
   _source: {
-    hand_id: number;
-    community_cards: string;
-    user_id: number;
-    big_blind: number;
-    community_cards_rit: string;
-    session_id: string;
-    profit_loss: string;
-    profit_loss_bb: number;
-    hand_start_time: string;
-    player_cards: string;
-    splash_amount: number;
-    mega_splash_dropped: boolean;
-    bomb_ante: number;
-    is_bomb_pod: boolean;
-  };
+    hand_id: number
+    community_cards: string
+    user_id: number
+    big_blind: number
+    community_cards_rit: string
+    session_id: string
+    profit_loss: string
+    profit_loss_bb: number
+    hand_start_time: string
+    player_cards: string
+    splash_amount: number
+    mega_splash_dropped: boolean
+    bomb_ante: number
+    is_bomb_pod: boolean
+  }
 };
 
 export type HandDetailsResponse = {
-  rec_count: number;
-  record: HandRecord[];
+  rec_count: number
+  record: HandRecord[]
 };

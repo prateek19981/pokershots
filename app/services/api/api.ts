@@ -4,7 +4,7 @@ import { GetOpponentOverallStats } from '../api-invokes/get-opponent-overall-sta
 import { GetOpponentStats } from '../api-invokes/get-opponent-stats'
 export * from '@baazi-games/js-api-services'
 
-import { UserInfoResponse } from '@poker-shots/types'
+import { APIResult, TransformResponseType, UserInfoResponse } from '@poker-shots/types'
 import { GetUser } from '../api-invokes/get-user'
 import { GetCashgameSessions } from '../api-invokes/get-cashgame-sessions'
 import { GetPokerShotSummary } from '../api-invokes/get-pokershot-summary'
@@ -31,7 +31,11 @@ export class Api {
     return new GetUser().invoke(payload, transformResponse)
   }
 
-  static getFAQnGlossary(payload, transformResponse?: TransformResponseType): Promise<APIResult> {
+  static getPokerShotSummary(payload): Promise<APIResult> {
+    return new GetPokerShotSummary().invoke(payload)
+  }
+
+  static getFAQnGlossary(payload): Promise<APIResult> {
     return new GetFAQnGlossary().invoke(payload)
   }
 

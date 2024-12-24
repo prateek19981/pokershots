@@ -16,12 +16,12 @@ export const styles = StyleSheet.create({
     height: 24,
     width: 24,
     borderRadius: 12,
-    backgroundColor: colors.palette.white,
+    backgroundColor: colors.palette.white
   },
   title: {
     fontSize: 16,
     fontWeight: '900',
-    color: colors.palette.black,
+    color: colors.palette.black
   },
   subtitle: {
     fontSize: 14,
@@ -31,7 +31,7 @@ export const styles = StyleSheet.create({
   },
   options: {
     flexDirection: 'row',
-    alignItems: 'center',
+    alignItems: 'center'
   },
   optionButton: {
     flexDirection: 'row',

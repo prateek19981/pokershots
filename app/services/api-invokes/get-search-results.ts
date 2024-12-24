@@ -1,7 +1,8 @@
 import { ApiService, API_SUCCESS } from '@baazi-games/js-api-services'
 import { API_PATH, API_OK } from '@poker-shots/constants'
-import {config} from '@poker-shots/config'
+import { config } from '@poker-shots/config'
 import { SearchListingProps } from '@poker-shots/utils'
+import { APIResult, BaseApiHandler } from '@poker-shots/types'
 
 interface SearchQueryPayload {
   query: string
@@ -25,7 +26,7 @@ export class GetSearchQueryResult implements BaseApiHandler {
     .map((key) => `${encodeURIComponent(key)}=${encodeURIComponent(params[key])}`)
     .join('&')
 
-  async invoke(payload: SearchQueryPayload ): Promise<APIResult> {
+  async invoke(payload: SearchQueryPayload): Promise<APIResult> {
     const queryString = this.buildQueryString(payload)
     try {
       const result = await ApiService.getInstance().get(

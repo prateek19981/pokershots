@@ -6,7 +6,7 @@ export const styles = StyleSheet.create({
   Container: {
     flex: 1,
     justifyContent: 'center',
-    alignItems: 'center',
+    alignItems: 'center'
   } as ViewStyle,
 
   AbsoluteCenter: {
@@ -21,7 +21,7 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   ActivityIndicator: {
-    marginTop: 25,
+    marginTop: 25
   },
 
   AnimatedParentView: {
@@ -30,24 +30,24 @@ export const styles = StyleSheet.create({
     width: 114,
     borderRadius: 8,
     justifyContent: 'center',
-    alignItems: 'center',
+    alignItems: 'center'
   } as ViewStyle,
 
   Progress: {
     width: 72,
     height: 72,
     justifyContent: 'center',
-    alignItems: 'center',
+    alignItems: 'center'
   } as ViewStyle,
 
   LoadingTextContainer: {
     flex: 1,
-    justifyContent: 'flex-end',
+    justifyContent: 'flex-end'
   } as ViewStyle,
 
   LoadingText: {
     fontSize: 14,
     color: colors.palette.blue04,
-    marginBottom: 15,
-  },
+    marginBottom: 15
+  }
 })

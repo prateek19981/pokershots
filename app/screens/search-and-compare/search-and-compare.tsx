@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useState, JSX } from 'react'
-import { View, TextInput, ActivityIndicator} from 'react-native'
+import { View, TextInput, ActivityIndicator } from 'react-native'
 import { styles } from './search-and-compare.styles'
 import { ScreenHeader, CustomFlashList, SearchListingCard, NetworkError } from '@poker-shots/components'
 import { debounce, SearchListingProps } from '@poker-shots/utils'
@@ -9,6 +9,7 @@ import { colors } from '@poker-shots/theme'
 import { useInfiniteQuery } from '@tanstack/react-query'
 import { Device } from '@poker-shots/utils'
 import { APIError } from '@baazi-games/js-api-services/src/network/api-problem'
+import { APIResult } from '@poker-shots/types'
 
 export const SearchAndCompare = (): JSX.Element => {
   const [searchValue, setSearchValue] = useState<string>('')
@@ -34,7 +35,7 @@ export const SearchAndCompare = (): JSX.Element => {
   } = useInfiniteQuery({
     queryKey: ['search-and-compare', searchValue],
     queryFn: ({ pageParam = 0 }) => fetchSearchData({ pageParam }),
-    getNextPageParam: (lastPage) =>  lastPage.msg?.pagination?.nextOffset < lastPage?.msg?.pagination?.totalCount && lastPage?.msg?.pagination?.nextOffset !== 0 ? lastPage?.msg?.pagination?.nextOffset : undefined,
+    getNextPageParam: (lastPage) => lastPage.msg?.pagination?.nextOffset < lastPage?.msg?.pagination?.totalCount && lastPage?.msg?.pagination?.nextOffset !== 0 ? lastPage?.msg?.pagination?.nextOffset : undefined,
     initialPageParam: 0,
     enabled: !!searchValue
   })
@@ -81,14 +82,14 @@ export const SearchAndCompare = (): JSX.Element => {
   )
 
   const renderEmptyComponent = useCallback(() => (
-    <View style = {styles.EmptyContainer}>
-      <ActivityIndicator size={'large'}/>
+    <View style={styles.EmptyContainer}>
+      <ActivityIndicator size={'large'} />
     </View>
   ), [])
 
   const renderFooter = useCallback(() => {
     if (!isLoading && hasNextPage) return (
-      <View style = {styles.Footer}>
+      <View style={styles.Footer}>
         <ActivityIndicator size="small" color={colors.palette.black00} />
       </View>
     )

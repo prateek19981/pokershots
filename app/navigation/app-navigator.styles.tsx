@@ -42,7 +42,7 @@ export const styles = StyleSheet.create({
     height: 42,
     paddingHorizontal: 15,
     marginVertical: 4,
-    marginHorizontal: 8,
+    marginHorizontal: 8
   },
   activeTab: {
     backgroundColor: palette.white
@@ -64,6 +64,6 @@ export const styles = StyleSheet.create({
     shadowColor: palette.shadowColor,
     shadowOpacity: 0.2,
     shadowRadius: 5,
-    shadowOffset: { width: 0, height: 5 },
-  },
+    shadowOffset: { width: 0, height: 5 }
+  }
 })

@@ -6,22 +6,22 @@ export enum AUTH_ENV {
 
 export const FAQ_TABS = {
   faq: {
-    name: "faq",
-    label: "FAQ",
+    name: 'faq',
+    label: 'FAQ'
   },
   glossary: {
-    name: "glossary",
-    label: "GLOSSARY",
-  },
-};
+    name: 'glossary',
+    label: 'GLOSSARY'
+  }
+}
 
 export const INSIGHTS_TABS = {
   performanceAnalysis: {
-    name: "performanceAnalysis",
-    label: "Performance Analysis",
+    name: 'performanceAnalysis',
+    label: 'Performance Analysis'
   },
   opponents: {
-    name: "opponents",
-    label: "Opponents",
-  },
-};
+    name: 'opponents',
+    label: 'Opponents'
+  }
+}

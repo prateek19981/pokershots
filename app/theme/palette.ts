@@ -1496,4 +1496,5 @@ export const palette = {
   green149: 'rgba(44, 149, 149, 1)',
 
   white250: 'rgba(250, 250, 250, 0.70)'
+
 }

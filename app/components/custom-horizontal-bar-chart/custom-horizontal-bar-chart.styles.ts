@@ -17,11 +17,11 @@ export const styles = StyleSheet.create({
     height: 1,
     backgroundColor: colors.palette.grey909,
     opacity: 0.3,
-    top: BAR_HEIGHT / 2,
+    top: BAR_HEIGHT / 2
   },
   BarStyle: {
     height: BAR_HEIGHT,
-    borderRadius: 5,
+    borderRadius: 5
   },
   BarContainer: {
     flexDirection: 'row', // Bars side by side
@@ -64,7 +64,7 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     top: 0,
-    left: 0,
+    left: 0
   },
   ContentContainerStyle: {
     paddingBottom: 50,
@@ -79,14 +79,14 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     marginTop: 10,
-    position: 'absolute', 
-    bottom: 0, 
-    left: 0, 
+    position: 'absolute',
+    bottom: 0,
+    left: 0,
     right: 0
   },
   XAxisLabel: {
     fontSize: 12,
-    color: 'grey'
+    color: colors.palette.gray
   },
   LegendItem: {
     flexDirection: 'row',

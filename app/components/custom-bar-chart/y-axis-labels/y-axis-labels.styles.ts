@@ -17,7 +17,7 @@ export const styles = StyleSheet.create({
     fontSize: 9,
     fontWeight: '500'
   },
-  
+
   yAxisLabel: {
     position: 'absolute',
     bottom: 7, // Position above the bar, adjust based on your preference

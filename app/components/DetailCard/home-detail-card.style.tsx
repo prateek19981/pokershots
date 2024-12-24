@@ -28,6 +28,7 @@ export const styles = StyleSheet.create({
   },
   containerWithoutStyles: {
     width: Device.screenWidth,
+    marginBottom: 0,
     marginHorizontal: 0,
     borderRadius: 0
   },
