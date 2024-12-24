@@ -30,11 +30,11 @@ const CURRENT_CARD_BANNER = {
 
 const LAST_CARD_BANNER = {
   title: 'Won Mega Splash',
-  subTitle: "That's a mega win!",
+  subTitle: 'That\'s a mega win!',
   image: 'mega_splash'
 }
 
-function getLastWeekSelection(filterType) {
+const getLastWeekSelection = (filterType) => {
   if (filterType === ToggleConstants.weekly) {
     return ToggleConstants.last_week
   } else if (filterType === ToggleConstants.monthly) {
@@ -44,20 +44,18 @@ function getLastWeekSelection(filterType) {
   }
 }
 
-export const ShimmerCardLoader = () => {
-  return (
-    <View style={styles.shimmerContainerStyles}>
-      <View style={styles.shimmerColStyles}>
-        <CustomShimmerPlaceholder containerStyle={styles.shimmerInnerContainer} style={styles.shimmerInnerContainer} />
-        <CustomShimmerPlaceholder containerStyle={styles.shimmerInnerContainer} style={styles.shimmerInnerContainer} />
-      </View>
-      <View style={styles.shimmerColStyles}>
-        <CustomShimmerPlaceholder containerStyle={styles.shimmerInnerContainer} style={styles.shimmerInnerContainer} />
-        <CustomShimmerPlaceholder containerStyle={styles.shimmerInnerContainer} style={styles.shimmerInnerContainer} />
-      </View>
+export const ShimmerCardLoader = () => (
+  <View style={styles.shimmerContainerStyles}>
+    <View style={styles.shimmerColStyles}>
+      <CustomShimmerPlaceholder containerStyle={styles.shimmerInnerContainer} style={styles.shimmerInnerContainer} />
+      <CustomShimmerPlaceholder containerStyle={styles.shimmerInnerContainer} style={styles.shimmerInnerContainer} />
     </View>
-  )
-}
+    <View style={styles.shimmerColStyles}>
+      <CustomShimmerPlaceholder containerStyle={styles.shimmerInnerContainer} style={styles.shimmerInnerContainer} />
+      <CustomShimmerPlaceholder containerStyle={styles.shimmerInnerContainer} style={styles.shimmerInnerContainer} />
+    </View>
+  </View>
+)
 
 type NavigationType = NativeStackNavigationProp<RootStackParamList, 'GameSessions'>
 
@@ -96,9 +94,8 @@ export const CashComponentSection: React.FC<CashComponentSectionProps> = ({ sect
 
   const getDateRangeLabel = useCallback((data) => {
     if (data.startDate && data.endDate) {
-      return `${moment(data.startDate)?.format("DD MMM' YY")} - ${
-        moment(data.endDate).isSame(moment(), 'day') ? 'Today' : moment(data.endDate)?.format("DD MMM' YY")
-      }`
+      return `${moment(data.startDate)?.format('DD MMM\' YY')} - ${moment(data.endDate).isSame(moment(), 'day') ? 'Today' : moment(data.endDate)?.format('DD MMM\' YY')
+        }`
     }
     return null
   }, [])

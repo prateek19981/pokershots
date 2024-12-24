@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo } from 'react'
-import { View, ScrollView, Text } from 'react-native'
+import { View, Text } from 'react-native'
 import { styles } from './game-sessions.style'
 import {
   ScreenHeader,
@@ -17,7 +17,7 @@ import { ToggleConstants, usePokerShotSummaryFilter } from '../pokershot-home/ca
 import { colors } from '@poker-shots/theme'
 import { ShimmerCardLoader } from '../pokershot-home/cash-section/cash-section'
 import { Api } from '@poker-shots/services'
-import { useQuery } from '@tanstack/react-query'
+import { useInfiniteQuery, useQuery } from '@tanstack/react-query'
 import { kConverter } from '../pokershot-home/cash-section/cash-section-props'
 import { CashgameSessionsData, GetTopHandsResponse } from './game-sessions.props'
 import { SessionData } from '../EVChartsScreen'
@@ -25,6 +25,10 @@ import { RootStackParamList, ScreensMap } from '@poker-shots/constants'
 import { useNavigation } from '@react-navigation/native'
 import { NativeStackNavigationProp } from '@react-navigation/native-stack'
 import { ListShimmerCardLoader } from '../session-details'
+import { SortingFilterModal } from '../../components/sorting-filter-modal/sorting-filter-modal'
+import { IFilterStoreType, useFilterSortingStore } from '../../store/filter-sorting-store'
+import { TouchableOpacity } from 'react-native-gesture-handler'
+import { Entypo, SimpleLineIcons } from '@expo/vector-icons'
 
 const FILTERS = [
   { title: 'Today', key: 'today', enabled: true, order: 1 },
@@ -50,11 +54,39 @@ const useFilterStore = create<FilterStore>()(
   }))
 )
 
+const MyCustomHeader = ({ sessionCount, filterCount = 0, showFilters }: { sessionCount?: number; filterCount?: number; showFilters?: () => void }): React.ReactElement => {
+  const isFilterActive = filterCount > 0
+  return <View style={styles.HeaderContainer}>
+    <Text style={styles.HeaderTitle}>{`Sessions (${sessionCount})`}</Text>
+    <TouchableOpacity onPress={showFilters}>
+      <View style={[styles.FilterButton, isFilterActive && styles.ActiveFilterButton]}>
+        <SimpleLineIcons name='equalizer' size={16} style={[styles.FilterEqualizerButton, isFilterActive && styles.ActiveFilterEqualizerButton]} />
+        {isFilterActive && <View style={styles.FilterCountContainer}>
+          <Text style={styles.FilterCountText}>{filterCount}</Text>
+        </View>}
+        <Text style={[styles.FilterLabel, isFilterActive && styles.ActiveFilterLabel]}>Filter</Text>
+        {isFilterActive && <Entypo name='circle-with-cross' size={20} style={styles.CrossIcon} />}
+      </View>
+    </TouchableOpacity>
+  </View>
+}
+
+const getFilterParams = (filterSortingDetails: IFilterStoreType) => {
+  const { sortKey, order, stakes, gameType } = filterSortingDetails.getRequestParams()
+  return {
+    sortKey: sortKey,
+    order: order,
+    filter: { name: 'stakes', value: stakes },
+    minigames_type_id: gameType
+  }
+}
+
 type NavigationType = NativeStackNavigationProp<RootStackParamList, 'SessionDetails'>
 
 export const GameSessions: React.FC = () => {
+  const filterSortingDetails = useFilterSortingStore()
   const navigation = useNavigation<NavigationType>()
-  const { setFilterType, playerData, isLoading } = usePokerShotSummaryFilter({ defaultSelection: ToggleConstants.weekly })
+  const { filters, setFilterType, playerData, isLoading } = usePokerShotSummaryFilter({ defaultSelection: ToggleConstants.weekly })
   const getInfoBoxData = useCallback(
     (data) => [
       { title: 'Sessions Played', value: data?.sessionCount, backgroundColor: colors.palette.purpleAFF },
@@ -74,26 +106,36 @@ export const GameSessions: React.FC = () => {
     ],
     []
   )
+  const filterParams = useMemo(() => getFilterParams(filterSortingDetails), [filterSortingDetails])
 
   // Game sessions API call
-  const fetchCashgameSessions = async (): Promise<CashgameSessionsData> => {
+  const fetchCashgameSessions = async ({ pageParam }): Promise<CashgameSessionsData> => {
+
     const result = await Api.getCashgameSessions({
-      minigames_type_id: ['all'],
-      start_date: '2024-7-1',
-      end_date: '2024-07-31',
+      start_date: '',
+      end_date: '',
       user_id: 4045271,
-      offset: 0,
-      limit: 100,
-      sortKey: 'session_start_time',
-      order: 'desc',
-      filter: { name: 'stakes', value: ['all'] }
+      offset: pageParam,
+      limit: 10,
+      ...filterParams
     })
     return result?.msg[0] as CashgameSessionsData
   }
 
-  const { data: gameSessionsList, isLoading: isSessionsLoading } = useQuery<CashgameSessionsData>({
-    queryKey: ['cashgame-sessions'],
-    queryFn: fetchCashgameSessions
+  const {
+    data: gameSessionsList,
+    isLoading: isSessionsLoading,
+    fetchNextPage,
+    hasNextPage
+  } = useInfiniteQuery<CashgameSessionsData>({
+    queryKey: [`cashgame-sessions-${filters.startDate}-${filters.endDate}`, JSON.stringify(filterParams)],
+    queryFn: ({ pageParam = 0 }) => fetchCashgameSessions({ pageParam }),
+    getNextPageParam: (lastPage, allPages) => {
+      const totalCount = lastPage?.sessionCount
+      const nextOffset = allPages?.flatMap(page => page.records).length
+      return nextOffset < totalCount ? nextOffset : undefined
+    },
+    initialPageParam: 0
   })
 
   // Top hands API call
@@ -132,16 +174,19 @@ export const GameSessions: React.FC = () => {
     []
   )
 
-  const renderItem = ({ item }: { item: SessionData }): React.ReactElement => (
-    <SessionListingCard data={item} onItemPresss={onSessionListItemPressed(item)} />
-  )
-  const renderItemSeperator = (): React.ReactElement => <View style={styles.ItemSeperator} />
+  const onEndReachedHandListing = () => {
+    if (hasNextPage && !isSessionsLoading) {
+      fetchNextPage()
+    }
+  }
 
-  const MyCustomHeader = ({ count }: { count?: number }): React.ReactElement => (
-    <View style={styles.HeaderContainer}>
-      <Text style={styles.HeaderTitle}>{`Sessions (${count})`}</Text>
+  const renderItem = ({ item }: { item: SessionData }): React.ReactElement => (
+    <View style={styles.ListComponent}>
+      {!!item && <SessionListingCard data={item} onItemPresss={onSessionListItemPressed(item)} />}
     </View>
   )
+
+  const renderItemSeperator = (): React.ReactElement => <View style={styles.ItemSeperator} />
 
   const graphDataSet = useMemo(
     () => ({
@@ -161,15 +206,15 @@ export const GameSessions: React.FC = () => {
     }),
     [topHandsData]
   )
+  const gameSessionData = useMemo(() => (gameSessionsList?.pages.flatMap((page) => page?.records) || []), [gameSessionsList])
+  const totalSessionsCount = useMemo(() => (gameSessionsList?.pages?.[0]?.sessionCount || 0), [gameSessionsList])
 
   const HomeDetailComponent = isLoading
     ? (
       <ShimmerCardLoader />
     )
     : (
-      <View>
-        <HomeDetailCard showFullCard={false} infoBoxes={getInfoBoxData(playerData)} />
-      </View>
+      <HomeDetailCard showFullCard={false} infoBoxes={getInfoBoxData(playerData)} />
     )
 
   const ChartComponent = isTopHandsLoading
@@ -180,34 +225,42 @@ export const GameSessions: React.FC = () => {
       <CustomLineChart datasets={graphDataSet.datasets} labels={graphDataSet.labels} withShadow={true} />
     )
 
-  const HandListingComponent = isSessionsLoading
-    ? (
+  const renderListHeaderComponents = () => <>
+    <FilterButtonsNew filters={FILTERS} filterDetails={filterDetails} showViewAll={false} applyFilter={applyFilter} />
+    {HomeDetailComponent}
+    <ProfitLossHeader />
+    {ChartComponent}
+    <MyCustomHeader sessionCount={totalSessionsCount} filterCount={filterSortingDetails?.numberOfFilters?.()} showFilters={filterSortingDetails.showFilters} />
+  </>
+
+  const renderFooterComponent = useCallback(() => {
+    if (isSessionsLoading) {
+      return <ListShimmerCardLoader />
+    }
+    if (!isSessionsLoading && hasNextPage) return (
       <ListShimmerCardLoader />
     )
-    : (
-      <CustomFlashList
-        data={gameSessionsList?.records}
-        renderItem={renderItem}
-        estimatedItemSize={150}
-        keyExtractor={(_, index) => index.toString()}
-        ItemSeparatorComponent={renderItemSeperator}
-        containerStyle={styles.ListComponent}
-        ListHeaderComponent={<MyCustomHeader count={gameSessionsList?.records.length} />}
-      />
-    )
+  }, [hasNextPage, isSessionsLoading])
+
+  const HandListingComponent = <CustomFlashList
+    data={gameSessionData}
+    renderItem={renderItem}
+    estimatedItemSize={150}
+    keyExtractor={(_, index) => index.toString()}
+    ItemSeparatorComponent={renderItemSeperator}
+    onEndReached={onEndReachedHandListing}
+    contentContainerStyle={styles.FlatListContainer}
+    onEndReachedThreshold={0.5}
+    nestedScrollEnabled={true}
+    ListHeaderComponent={renderListHeaderComponents}
+    ListFooterComponent={renderFooterComponent}
+  />
 
   return (
     <View style={styles.mainContainer}>
       <ScreenHeader title={'Cash Game Sessions'} />
-      <ScrollView>
-        <View style={styles.FilterContainer}>
-          <FilterButtonsNew filters={FILTERS} filterDetails={filterDetails} showViewAll={false} applyFilter={applyFilter} />
-        </View>
-        {HomeDetailComponent}
-        <ProfitLossHeader />
-        {ChartComponent}
-        {HandListingComponent}
-      </ScrollView>
-    </View>
+      {HandListingComponent}
+      <SortingFilterModal isVisible={filterSortingDetails.isVisible} filterDetails={filterSortingDetails} onModalClose={filterSortingDetails.hideFilters} />
+    </View >
   )
 }

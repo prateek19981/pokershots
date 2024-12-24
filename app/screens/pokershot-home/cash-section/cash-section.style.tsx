@@ -13,24 +13,24 @@ export const styles = StyleSheet.create({
   shimmerContainerStyles: {
     flexDirection: 'row',
     width: '100%',
-    height: 328,
+    paddingVertical: 20,
     backgroundColor: colors.palette.white,
     marginBottom: 20,
     padding: 16,
     justifyContent: 'space-around',
     alignItems: 'center',
-    gap: 16,
+    gap: 16
   },
 
   shimmerColStyles: {
     flexDirection: 'column',
-    gap: 16,
+    gap: 16
   },
 
   shimmerInnerContainer: {
     height: 87,
     width: Device.screenWidth / 2 - 32,
-    borderRadius: 8,
+    borderRadius: 8
   }
 
 })

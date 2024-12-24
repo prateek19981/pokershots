@@ -8,6 +8,10 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.white
   },
 
+  FlatListContainer: {
+    paddingBottom: 150
+  },
+
   FilterContainer: {
     backgroundColor: colors.screenBackgroundColorHigh,
     paddingVertical: 5
@@ -19,26 +23,89 @@ export const styles = StyleSheet.create({
   },
 
   HandsContainer: {
-    backgroundColor: colors.palette.white,
+    backgroundColor: colors.palette.white
   },
 
   ItemSeperator: {
     height: Device.verticalScale(20)
   } as ViewStyle,
 
-
   ListComponent: {
     paddingHorizontal: Device.horizontalScale(10)
   } as ViewStyle,
 
   HeaderContainer: {
-    alignItems: 'flex-start',
-    paddingVertical: Device.verticalScale(15),
+    padding: Device.verticalScale(10),
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between'
   } as ViewStyle,
 
   HeaderTitle: {
     fontSize: 16,
-    fontWeight: '700',
+    fontWeight: '700'
   } as TextStyle,
+
+  FilterButton: {
+    borderWidth: 1,
+    borderColor: colors.palette.grayBE,
+    backgroundColor: colors.palette.white,
+    paddingHorizontal: 10,
+    paddingVertical: 10,
+    borderRadius: 8,
+    flexDirection: 'row'
+  },
+
+  ActiveFilterButton: {
+    borderWidth: 1,
+    borderColor: colors.palette.blue04,
+    backgroundColor: colors.palette.blueF4,
+    paddingHorizontal: 10,
+    paddingVertical: 10,
+    borderRadius: 8,
+    flexDirection: 'row'
+  },
+
+  FilterEqualizerButton: {
+    transform: [{ rotateZ: '90deg' }],
+    marginRight: 10,
+    color: colors.palette.grayBE
+  },
+
+  ActiveFilterEqualizerButton: {
+    color: colors.palette.blue04
+  },
+
+  CrossIcon: {
+    color: colors.palette.blue04,
+    marginLeft: 2
+  },
+
+  FilterCountContainer: {
+    backgroundColor: colors.palette.blue04,
+    paddingHorizontal: 5,
+    paddingVertical: 3,
+    position: 'absolute',
+    top: 6,
+    left: 18,
+    borderRadius: 10
+  },
+
+  FilterCountText: {
+    color: colors.palette.white,
+    fontSize: 8
+  },
+
+  ActiveFilterLabel: {
+    color: colors.palette.blue04,
+    fontSize: 16,
+    fontWeight: '700'
+  },
+
+  FilterLabel: {
+    color: colors.palette.grayBE,
+    fontSize: 16,
+    fontWeight: '700'
+  }
 
 })
