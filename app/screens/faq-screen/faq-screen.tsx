@@ -56,28 +56,28 @@ export const FAQScreen = () => {
 
   return (
     <>
-    <ScreenHeader title={"FAQs"} />
-    <Tab.Navigator
-      screenOptions={topTabBarScreenOptions}
-      initialLayout={{ width: screenWidth, height: 100 }}
-      sceneContainerStyle={{
-        backgroundColor: colors.screenBackgroundColorHigh
-      }}
-    >
-      {TABS.map(({ name, initialProps, component: Screen, options }) => (
-        <Tab.Screen
-          key={name}
-          name={name}
-          options={{
-            tabBarLabel: ({ focused }) => (
-              <TabBarLabel focused={focused} tabLabel={options.title} />
-            )
-          }}
-        >
-          {(props) => <Screen {...props} {...initialProps} />}
-        </Tab.Screen>
-      ))}
-    </Tab.Navigator>
+      <ScreenHeader title={'FAQs'} />
+      <Tab.Navigator
+        screenOptions={topTabBarScreenOptions}
+        initialLayout={{ width: screenWidth, height: 100 }}
+        sceneContainerStyle={{
+          backgroundColor: colors.screenBackgroundColorHigh
+        }}
+      >
+        {TABS.map(({ name, initialProps, component: Screen, options }) => (
+          <Tab.Screen
+            key={name}
+            name={name}
+            options={{
+              tabBarLabel: ({ focused }) => (
+                <TabBarLabel focused={focused} tabLabel={options.title} />
+              )
+            }}
+          >
+            {(props) => <Screen {...props} {...initialProps} />}
+          </Tab.Screen>
+        ))}
+      </Tab.Navigator>
     </>
   )
 }

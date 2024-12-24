@@ -4,9 +4,11 @@ import packageJson from '../../package.json'
 
 import baseEnvCore from './env'
 import { AUTH_ENV } from '../constants'
+import { AppConfigType } from './env.type'
 
 function checkIsProd() {
-  if (Platform.OS === 'web')  {
+  if (Platform.OS === 'web') {
+    // eslint-disable-next-line no-undef
     const webUrl = window.location.href
     if (webUrl?.includes('localhost')) {
       return true
@@ -27,12 +29,11 @@ const isProd = checkIsProd()
 
 const { coreEnv } = isProd ? require('./env.prod') : require('./env.test')
 
-let  appConfig: AppConfigType = {
+const appConfig: AppConfigType = {
   ...baseEnvCore,
   ...coreEnv,
-  VERSION_ROW: packageJson.version,
+  VERSION_ROW: packageJson.version
 }
-
 
 export const updateDefaultConfig = (configType, customConfig) => {
   const isProd = configType === AUTH_ENV.PROD
@@ -40,7 +41,7 @@ export const updateDefaultConfig = (configType, customConfig) => {
 
   const myConfig = {
     ...coreEnv,
-    ...customConfig,
+    ...customConfig
   }
 
   Object.keys(myConfig).forEach((key) => {
@@ -48,4 +49,4 @@ export const updateDefaultConfig = (configType, customConfig) => {
   })
 }
 
-export const config =  appConfig
+export const config = appConfig

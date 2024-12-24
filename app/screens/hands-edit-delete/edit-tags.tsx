@@ -1,5 +1,6 @@
 
-import { CustomImage, ScreenHeader } from '@poker-shots/components';
+import { CustomImage, ScreenHeader } from '@poker-shots/components'
+import { colors } from '@poker-shots/theme'
 import React, { useState } from 'react'
 import { View, Text, StyleSheet, TextInput, TouchableOpacity, Modal } from 'react-native'
 
@@ -13,7 +14,7 @@ const EDIT_ICON = require('../../assets/images/tagged-hands/edit.webp')
 const DELETE_ICON = require('../../assets/images/tagged-hands/delete.webp')
 const WARNING_ICON = require('../../assets/images/tagged-hands/warning.webp')
 
-export const  EditTagsScreen: React.FC = () => {
+export const EditTagsScreen: React.FC = () => {
   const [mockTagData, setMockTagData] = useState<Tag[]>([
     { id: 1, name: 'Tag 1' },
     { id: 2, name: 'Tag 2' },
@@ -22,7 +23,7 @@ export const  EditTagsScreen: React.FC = () => {
     { id: 5, name: 'Tag 5' },
     { id: 6, name: 'Tag 6' },
     { id: 7, name: 'Tag 7' },
-    { id: 8, name: 'Tag 8' },
+    { id: 8, name: 'Tag 8' }
   ])
   const [editingTag, setEditingTag] = useState<Tag | null>(null)
   const [deletingTag, setDeletingTag] = useState<Tag | null>(null)
@@ -32,43 +33,42 @@ export const  EditTagsScreen: React.FC = () => {
   const handleEditTag = (tag: Tag) => {
     setEditingTag(tag)
     setNewTagName(tag.name)
-  };
+  }
 
   const handleSaveTag = () => {
     if (editingTag) {
       const updatedTags = mockTagData.map((tag) =>
         tag.id === editingTag.id ? { ...tag, name: newTagName } : tag
-      );
-      setMockTagData(updatedTags);
-      setEditingTag(null);
+      )
+      setMockTagData(updatedTags)
+      setEditingTag(null)
     }
-  };
+  }
 
   const handleCancelEdit = () => {
     setEditingTag(null)
     setNewTagName('')
-  };
-
+  }
 
   const handleDeleteTag = (tag: Tag) => {
     setDeletingTag(tag)
-  };
+  }
 
   const handleConfirmDelete = () => {
     if (deletingTag) {
-      const updatedTags = mockTagData.filter((tag) => tag.id !== deletingTag.id);
+      const updatedTags = mockTagData.filter((tag) => tag.id !== deletingTag.id)
       setMockTagData(updatedTags)
       setDeletingTag(null)
     }
-  };
+  }
 
   const handleCancelDelete = () => {
-    setDeletingTag(null);
-  };
+    setDeletingTag(null)
+  }
 
   return (
     <View style={styles.container}>
-      <ScreenHeader title={'Edit Tags'}/>
+      <ScreenHeader title={'Edit Tags'} />
       <View style={styles.tagContainer}>
         {mockTagData.map((tag) => (
           <View key={tag.id} style={styles.tagItem}>
@@ -113,7 +113,7 @@ export const  EditTagsScreen: React.FC = () => {
         </Modal>
       )}
 
-{deletingTag && (
+      {deletingTag && (
         <Modal visible={!!deletingTag} animationType="slide" transparent>
           <View style={styles.modalContainer}>
             <View style={styles.modalContent}>
@@ -121,9 +121,9 @@ export const  EditTagsScreen: React.FC = () => {
                 <CustomImage source={WARNING_ICON} resizeMode='contain' />
               </View>
               <Text style={styles.modalBody}>
-                Are you sure you want to delete the tag ?  
+                Are you sure you want to delete the tag ?
               </Text>
-              <Text style={styles.modalBody}>"{deletingTag.name}"</Text>
+              <Text style={styles.modalBody}>{deletingTag.name}</Text>
               <View style={styles.modalButtonContainer}>
                 <TouchableOpacity style={styles.editModal} onPress={handleCancelDelete}>
                   <Text style={styles.modalCancelBtn}>Cancel</Text>
@@ -137,35 +137,35 @@ export const  EditTagsScreen: React.FC = () => {
         </Modal>
       )}
     </View>
-  );
-};
+  )
+}
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#fff',
+    backgroundColor: colors.palette.white
   },
 
-  header: {
-    borderWidth: 1,
-    height: 80,
-    backgroundColor: '#041B67'
-  },
+  // header: {
+  //   borderWidth: 1,
+  //   height: 80,
+  //   backgroundColor: colors.palette.blue04
+  // },
 
-  heading: {
-    color: 'white',
-    textAlign: 'center',
-    paddingTop: 50
-  },
+  // heading: {
+  //   color: colors.palette.white,
+  //   textAlign: 'center',
+  //   paddingTop: 50
+  // },
 
   tagContainer: {
-    marginTop: 16,
+    marginTop: 16
   },
 
   tagItem: {
     alignItems: 'center',
-    borderBottomColor: '#E5E5E5',
-    borderColor: '#E9E9E9',
+    borderBottomColor: colors.palette.greyE5,
+    borderColor: colors.palette.greyE9E,
     borderRadius: 16,
     borderWidth: 1,
     flexDirection: 'row',
@@ -179,45 +179,45 @@ const styles = StyleSheet.create({
   tagNameContainer: {
     marginLeft: 6,
     flexDirection: 'row',
-    alignItems: 'center',
+    alignItems: 'center'
   },
-  tagIcon: {
-    marginRight: 8,
-  },
+  // tagIcon: {
+  //   marginRight: 8
+  // },
   tagText: {
-    fontSize: 16,
+    fontSize: 16
   },
   actionContainer: {
     flexDirection: 'row',
-    marginRight: 6,
+    marginRight: 6
   },
   actionButton: {
-    marginLeft: 16,
+    marginLeft: 16
   },
   modalContainer: {
     flex: 1,
-    backgroundColor: 'rgba(0, 0, 0, 0.5)',
+    backgroundColor: colors.palette.black50,
     justifyContent: 'flex-end',
-    alignItems: 'center',
+    alignItems: 'center'
   },
   modalContent: {
-    backgroundColor: 'white',
+    backgroundColor: colors.palette.white,
     width: '100%',
     padding: 20,
     borderTopLeftRadius: 16,
-    borderTopRightRadius: 16,
+    borderTopRightRadius: 16
   },
   modalTitle: {
     fontSize: 18,
     fontWeight: 'bold',
-    marginBottom: 16,
+    marginBottom: 16
   },
 
   modalDelete: {
     justifyContent: 'center',
     alignItems: 'center',
-    marginBottom: 20,
-  
+    marginBottom: 20
+
   },
 
   modalBody: {
@@ -225,30 +225,29 @@ const styles = StyleSheet.create({
     textAlign: 'center'
   },
 
-
   modalInput: {
     borderWidth: 1,
-    borderColor: '#ccc',
+    borderColor: colors.palette.greyCC,
     padding: 12,
     marginBottom: 16,
-    borderRadius: 8,
+    borderRadius: 8
   },
   modalButtonContainer: {
     flexDirection: 'row',
-    justifyContent: 'space-between',
+    justifyContent: 'space-between'
   },
   modalButton: {
-    backgroundColor: '#041B67',
+    backgroundColor: colors.palette.blue04,
     paddingVertical: 12,
     paddingHorizontal: 20,
     borderRadius: 8,
     marginLeft: 12,
     width: 156,
-    height: 48,
+    height: 48
   },
 
   editModal: {
-    backgroundColor: 'white',
+    backgroundColor: colors.palette.white,
     paddingVertical: 12,
     paddingHorizontal: 20,
     borderRadius: 8,
@@ -256,31 +255,31 @@ const styles = StyleSheet.create({
     width: 156,
     height: 48,
     borderWidth: 1,
-    color: 'black'
+    color: colors.palette.black
   },
 
   btncancel: {
     fontSize: 16,
     textAlign: 'center',
-    color: 'black',
+    color: colors.palette.black
   },
 
   btnDelete: {
-    color: 'white',
+    color: colors.palette.white,
     fontSize: 16,
     textAlign: 'center'
   },
 
   modalButtonText: {
-    color: 'white',
+    color: colors.palette.white,
     fontSize: 16,
     textAlign: 'center'
   },
   modalCancelBtn: {
-    color: 'black',
+    color: colors.palette.black,
     fontSize: 16,
     textAlign: 'center'
   }
 })
 
-export default EditTagsScreen;
+export default EditTagsScreen

@@ -1,9 +1,7 @@
 import { ApiService } from '@baazi-games/js-api-services'
 import { config } from '@poker-shots/config'
 import { API_PATH } from '@poker-shots/constants'
-import { UserInfoResponse } from '@poker-shots/types'
-
-
+import { BaseApiHandler, TransformResponseType, UserInfoResponse } from '@poker-shots/types'
 
 export class GetUser implements BaseApiHandler {
   /**

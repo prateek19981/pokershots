@@ -65,7 +65,7 @@ export const FilterButtonsNew: FunctionComponent<FilterButtonsProps> = (props) =
   const onPressButtonFilter = (filterKey: string, value: boolean) => {
     // TODO: [Chirayu] Check if vibration needed
     const newValue = !value
-    
+
     if (!multiSelectAllowed && !newValue) return
     if (!multiSelectAllowed) {
       Object.keys(childButtonsRef).forEach((key) => {
@@ -113,17 +113,19 @@ export const FilterButtonsNew: FunctionComponent<FilterButtonsProps> = (props) =
 
   return (
     <View style={[styles.Container, !showViewAll && styles.ContainerNoViewAll]}>
-      {showViewAll ? (
-        <FilterButton
-          ref={mainButtonRef}
-          key={'button-filter'}
-          title={mainFilterTitle}
-          filterKey={'view-all'}
-          onPress={onViewAllFiltersPress}
-          totalFilterCount={totalFilterCount}
-          iconPosition={'left'}
-        />
-      ) : null}
+      {showViewAll
+        ? (
+          <FilterButton
+            ref={mainButtonRef}
+            key={'button-filter'}
+            title={mainFilterTitle}
+            filterKey={'view-all'}
+            onPress={onViewAllFiltersPress}
+            totalFilterCount={totalFilterCount}
+            iconPosition={'left'}
+          />
+        )
+        : null}
       {FilterButtons}
     </View>
   )

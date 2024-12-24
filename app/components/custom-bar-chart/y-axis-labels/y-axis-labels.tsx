@@ -26,7 +26,7 @@ export const YAxisLabels = (props: YAxislabelsProps) => {
   } = props
 
   // Calculate dynamic spacing
-  const maxValue = Math.max(...datasets?.[0]?.data, 0) || 1
+  const maxValue = Math.max(...datasets?.[0]?.data || [], 0) || 1
 
   /* Static Y-Axis Labels */
   return (

@@ -1,7 +1,7 @@
 import React, { useCallback } from 'react'
 import { View, FlatList } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
-import { HomeDetailCard, NetworkError, CustomShimmerPlaceholder } from '@poker-shots/components'
+import { HomeDetailCard, NetworkError } from '@poker-shots/components'
 import { DateSelection } from '../date-selection/data-selection'
 import { RootStackParamList, ScreensMap } from '@poker-shots/constants'
 import { styles } from './cash-section.style'
@@ -12,6 +12,7 @@ import { getImage } from '@poker-shots/assets'
 import { getCommaSeparatedAmount } from '@poker-shots/utils'
 import { kConverter } from './cash-section-props'
 import { NativeStackNavigationProp } from '@react-navigation/native-stack'
+import { ShimmerCardLoader } from '../../../components/shimmer-cards'
 
 type Section = {
   type: string
@@ -43,19 +44,6 @@ const getLastWeekSelection = (filterType) => {
     return ToggleConstants.last_week
   }
 }
-
-export const ShimmerCardLoader = () => (
-  <View style={styles.shimmerContainerStyles}>
-    <View style={styles.shimmerColStyles}>
-      <CustomShimmerPlaceholder containerStyle={styles.shimmerInnerContainer} style={styles.shimmerInnerContainer} />
-      <CustomShimmerPlaceholder containerStyle={styles.shimmerInnerContainer} style={styles.shimmerInnerContainer} />
-    </View>
-    <View style={styles.shimmerColStyles}>
-      <CustomShimmerPlaceholder containerStyle={styles.shimmerInnerContainer} style={styles.shimmerInnerContainer} />
-      <CustomShimmerPlaceholder containerStyle={styles.shimmerInnerContainer} style={styles.shimmerInnerContainer} />
-    </View>
-  </View>
-)
 
 type NavigationType = NativeStackNavigationProp<RootStackParamList, 'GameSessions'>
 
@@ -94,8 +82,7 @@ export const CashComponentSection: React.FC<CashComponentSectionProps> = ({ sect
 
   const getDateRangeLabel = useCallback((data) => {
     if (data.startDate && data.endDate) {
-      return `${moment(data.startDate)?.format('DD MMM\' YY')} - ${moment(data.endDate).isSame(moment(), 'day') ? 'Today' : moment(data.endDate)?.format('DD MMM\' YY')
-        }`
+      return `${moment(data.startDate)?.format('DD MMM\' YY')} - ${moment(data.endDate).isSame(moment(), 'day') ? 'Today' : moment(data.endDate)?.format('DD MMM\' YY')}`
     }
     return null
   }, [])

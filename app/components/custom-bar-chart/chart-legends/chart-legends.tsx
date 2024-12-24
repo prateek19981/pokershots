@@ -19,18 +19,22 @@ export const ChartLegends = (props: ChartLegendsProps) => {
   const { showLegends = false, legendConfig = [] } = props
 
   // Bar Chart Legends
-  return showLegends && legendConfig?.length ? (
-    <View style={styles.Row}>
-      {legendConfig.map((legend) => (
-        <View key={legend.title} style={[styles.Row, styles.Margin]}>
-          {legend.dottedLine ? (
-            <View style={styles.DottedLine} />
-          ) : (
-            <View style={[styles.LegendColor, { backgroundColor: legend?.backgroundColor || colors.palette.blue176 }]} />
-          )}
-          <Text style={styles.LegendTitle}>{legend.title}</Text>
-        </View>
-      ))}
-    </View>
-  ) : null
+  return showLegends && legendConfig?.length
+    ? (
+      <View style={styles.Row}>
+        {legendConfig.map((legend) => (
+          <View key={legend.title} style={[styles.Row, styles.Margin]}>
+            {legend.dottedLine
+              ? (
+                <View style={styles.DottedLine} />
+              )
+              : (
+                <View style={[styles.LegendColor, { backgroundColor: legend?.backgroundColor || colors.palette.blue176 }]} />
+              )}
+            <Text style={styles.LegendTitle}>{legend.title}</Text>
+          </View>
+        ))}
+      </View>
+    )
+    : null
 }

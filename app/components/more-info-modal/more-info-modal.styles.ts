@@ -4,6 +4,7 @@ import { StyleSheet } from 'react-native'
 
 // Styles
 export const styles = StyleSheet.create({
+  ModalContainerStyle: { flex: 1, justifyContent: 'flex-end' },
   Container: {
     backgroundColor: colors.palette.white,
     padding: 16,

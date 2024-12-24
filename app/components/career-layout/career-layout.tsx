@@ -1,4 +1,4 @@
-/* eslint-disable react-native/no-raw-text */
+
 import React, { memo, JSX, useRef } from 'react'
 import {View} from 'react-native'
 import Animated from 'react-native-reanimated'

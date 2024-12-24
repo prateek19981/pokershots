@@ -3,10 +3,11 @@ import { styles, TAB_WIDTH } from './game-career.styles'
 import { useNavigation, RouteProp } from '@react-navigation/native'
 import { ActivityIndicator, ScrollView, Text, View } from 'react-native'
 import { CareerHeader, CustomTouchableOpacity, ScreenHeader, CustomFastText, CareerLayout, NetworkError } from '@poker-shots/components'
-import { CAREER_TAB_ITEMS} from '@poker-shots/utils'
+import { CAREER_TAB_ITEMS } from '@poker-shots/utils'
 import { Api } from '@poker-shots/services'
 import { useQuery } from '@tanstack/react-query'
 import { colors } from '@poker-shots/theme'
+import { APIResult } from '@poker-shots/types'
 
 type GameCareerRouteParams = {
   userData: {
@@ -43,14 +44,14 @@ export const GameCareer = ({ route }: GameCareerProps): JSX.Element => {
     return result
   }
 
-  const {data: newData, isLoading, isError, refetch} = useQuery<APIResult>({
+  const { data: newData, isLoading, isError, refetch } = useQuery<APIResult>({
     queryKey: ['game-career'],
     queryFn: fetchUserTournamentData,
     retry: 3,
     retryDelay: 1000
   })
 
-  const {data} = newData?.msg || {}
+  const { data } = newData?.msg || {}
 
   const navigation = useNavigation()
   const [activeTab, setActiveTab] = useState<CAREER_TAB_ITEMS>(CAREER_TAB_ITEMS.TourCareer)

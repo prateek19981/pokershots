@@ -1,5 +1,5 @@
-import { colors } from '@poker-shots/theme';
-import React from 'react';
+import { colors } from '@poker-shots/theme'
+import React from 'react'
 import {
   View,
   Text,
@@ -8,26 +8,26 @@ import {
   StyleSheet,
   ViewStyle,
   TextStyle,
-  ImageStyle,
-} from 'react-native';
+  ImageStyle
+} from 'react-native'
 
 type BannerCardProps = {
-  title?: string;
-  subtitle?: string;
-  buttonText?: string;
-  onButtonPress?: () => void;
-  imageUri?: string;
-  containerStyle?: ViewStyle;
-  titleStyle?: TextStyle;
-  subtitleStyle?: TextStyle;
-  buttonStyle?: ViewStyle;
-  buttonTextStyle?: TextStyle;
-  imageStyle?: ImageStyle;
+  title?: string
+  subtitle?: string
+  buttonText?: string
+  onButtonPress?: () => void
+  imageUri?: string
+  containerStyle?: ViewStyle
+  titleStyle?: TextStyle
+  subtitleStyle?: TextStyle
+  buttonStyle?: ViewStyle
+  buttonTextStyle?: TextStyle
+  imageStyle?: ImageStyle
 };
 
 export const BannerCard: React.FC<BannerCardProps> = ({
   title = 'Won Mega Splash',
-  subtitle = "That's a MEGA Win!",
+  subtitle = 'That\'s a MEGA Win!',
   buttonText = 'Checkout',
   onButtonPress,
   imageUri = 'https://path-to-treasure-chest-image',
@@ -36,7 +36,7 @@ export const BannerCard: React.FC<BannerCardProps> = ({
   subtitleStyle,
   buttonStyle,
   buttonTextStyle,
-  imageStyle,
+  imageStyle
 }) => (
   <View style={[styles.container, containerStyle]}>
     <View style={styles.textContainer}>
@@ -53,7 +53,7 @@ export const BannerCard: React.FC<BannerCardProps> = ({
       resizeMode="contain"
     />
   </View>
-);
+)
 
 const styles = StyleSheet.create({
   container: {
@@ -66,22 +66,22 @@ const styles = StyleSheet.create({
     shadowOpacity: 0.1,
     shadowOffset: { width: 0, height: 4 },
     shadowRadius: 10,
-    elevation: 5,
+    elevation: 5
   },
   textContainer: {
     flex: 1,
-    marginRight: 16,
+    marginRight: 16
   },
   title: {
     fontSize: 18,
     fontWeight: 'bold',
-    color: '#000',
-    marginBottom: 4,
+    color: colors.palette.black,
+    marginBottom: 4
   },
   subtitle: {
     fontSize: 14,
     color: colors.palette.grey6E,
-    marginBottom: 12,
+    marginBottom: 12
   },
   button: {
     flexDirection: 'row',
@@ -89,21 +89,21 @@ const styles = StyleSheet.create({
     backgroundColor: colors.palette.blueEA,
     paddingVertical: 8,
     paddingHorizontal: 16,
-    borderRadius: 8,
+    borderRadius: 8
   },
   buttonText: {
     fontSize: 16,
     fontWeight: 'bold',
-    color: colors.palette.blueAFF,
+    color: colors.palette.blueAFF
   },
   arrow: {
     fontSize: 16,
     fontWeight: 'bold',
     color: colors.palette.blueAFF,
-    marginLeft: 8,
+    marginLeft: 8
   },
   image: {
     width: 80,
-    height: 80,
-  },
-});
+    height: 80
+  }
+})

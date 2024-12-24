@@ -11,13 +11,13 @@ type DateSelectionProps = {
   initialSelection?: keyof typeof ToggleConstants
   dateRangeLabel?: string | null
   setSelectedOption?: (selection: keyof typeof ToggleConstants) => void
-  selectedOption?: keyof typeof ToggleConstants,
+  selectedOption?: keyof typeof ToggleConstants
   containerStyle?: ViewStyle
   dateInfoStyle?: TextStyle
   titleStyle?: TextStyle
   subtitleStyle?: TextStyle
   optionButtonStyle?: ViewStyle
-  optionTextStyle?: TextStyle,
+  optionTextStyle?: TextStyle
   openDateSelector?: () => void
 };
 
@@ -32,7 +32,7 @@ export const DateSelection: React.FC<DateSelectionProps> = ({
   subtitleStyle,
   optionButtonStyle,
   optionTextStyle,
-  openDateSelector,
+  openDateSelector
 }) => {
 
   const toggleWeeklyMonthly = () => {
@@ -108,7 +108,6 @@ export const DateSelection: React.FC<DateSelectionProps> = ({
           </TouchableOpacity>
         </View>
       )}
-
 
     </View>
   )

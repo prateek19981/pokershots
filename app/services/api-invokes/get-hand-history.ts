@@ -2,6 +2,7 @@ import { ApiService } from '@baazi-games/js-api-services'
 import { config } from '@poker-shots/config'
 import { API_PATH } from '@poker-shots/constants'
 import { modifyCardsValue } from '../../utils/replayer.utils'
+import { APIResult, BaseApiHandler } from '@poker-shots/types'
 
 export class GetHandHistory implements BaseApiHandler {
   /**
@@ -11,7 +12,7 @@ export class GetHandHistory implements BaseApiHandler {
 
     const response = await ApiService.getInstance().post(API_PATH.HAND_HISTORY, payload, {
       baseURL: config.API_BASE_URL,
-      transformResponse: this.transformResponse,
+      transformResponse: this.transformResponse
     })
 
     const { data = [], kind = '' } = response
@@ -19,8 +20,8 @@ export class GetHandHistory implements BaseApiHandler {
     return { kind: kind, msg: data.data }
   }
 
-   /** func to transform account-api-invokes response */
-   transformResponse = ({ response }) : HandHistoryResponse => {
+  /** func to transform account-api-invokes response */
+  transformResponse = ({ response }) => {
     const result: any = {
       hands: [],
       totalRecords: 0,
@@ -39,7 +40,7 @@ export class GetHandHistory implements BaseApiHandler {
       tableRit: false,
       gameName: '',
       gameVariant: '',
-      tournamentId: null,
+      tournamentId: null
     }
     if (response?.data) {
       const tournamentDetail = response.data.tournament_detail

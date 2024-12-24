@@ -68,6 +68,7 @@
     "./App.tsx",
     "./custom.d.ts",
     ".expo/types/**/*.ts",
-    "expo-env.d.ts"
+    "expo-env.d.ts",
+    "./app/types/*.ts"
   ]
 }

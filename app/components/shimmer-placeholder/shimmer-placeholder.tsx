@@ -1,9 +1,9 @@
-import React, { useEffect } from 'react';
-import { View, StyleSheet, StyleProp, ViewStyle, Dimensions } from 'react-native';
-import { LinearGradient } from 'expo-linear-gradient';
-import Reanimated, { useAnimatedStyle, useSharedValue, withRepeat, withTiming } from 'react-native-reanimated';
-import { styles } from './shimmer-placeholder.style';
-import { colors } from '@poker-shots/theme';
+import React, { useEffect } from 'react'
+import { View, StyleSheet, StyleProp, ViewStyle, Dimensions } from 'react-native'
+import { LinearGradient } from 'expo-linear-gradient'
+import Reanimated, { useAnimatedStyle, useSharedValue, withRepeat, withTiming } from 'react-native-reanimated'
+import { styles } from './shimmer-placeholder.style'
+import { colors } from '@poker-shots/theme'
 
 export enum ShimmerType {
   SHIMMER = 'shimmer',
@@ -53,7 +53,7 @@ export const CustomShimmerPlaceholder: React.FC<CustomShimmerPlaceholderProps> =
   }
 
   return (
-    <View style={[containerStyle]}>
+    <View style={containerStyle}>
       {new Array(count).fill(0).map((_, index) => (
         <View key={index} style={[styles.container, style]}>
           <View style={styles.overlay}>

@@ -15,7 +15,6 @@ import { defaultFilterDetails, FilterStore, IFilterDetails } from './game-sessio
 import { ProfitLossHeader } from './chart-header/chart-header'
 import { ToggleConstants, usePokerShotSummaryFilter } from '../pokershot-home/cash-section/use-poker-shot-summary-filter'
 import { colors } from '@poker-shots/theme'
-import { ShimmerCardLoader } from '../pokershot-home/cash-section/cash-section'
 import { Api } from '@poker-shots/services'
 import { useInfiniteQuery, useQuery } from '@tanstack/react-query'
 import { kConverter } from '../pokershot-home/cash-section/cash-section-props'
@@ -24,11 +23,11 @@ import { SessionData } from '../EVChartsScreen'
 import { RootStackParamList, ScreensMap } from '@poker-shots/constants'
 import { useNavigation } from '@react-navigation/native'
 import { NativeStackNavigationProp } from '@react-navigation/native-stack'
-import { ListShimmerCardLoader } from '../session-details'
 import { SortingFilterModal } from '../../components/sorting-filter-modal/sorting-filter-modal'
 import { IFilterStoreType, useFilterSortingStore } from '../../store/filter-sorting-store'
 import { TouchableOpacity } from 'react-native-gesture-handler'
 import { Entypo, SimpleLineIcons } from '@expo/vector-icons'
+import { ListShimmerCardLoader, ShimmerCardLoader } from '@poker-shots/components'
 
 const FILTERS = [
   { title: 'Today', key: 'today', enabled: true, order: 1 },

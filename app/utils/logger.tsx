@@ -1,4 +1,4 @@
-import { AppInitialization } from "@poker-shots/services"
+import { AppInitialization } from '@poker-shots/services'
 
 interface User {
   [key: string]: any
@@ -73,5 +73,5 @@ export const Logger: LoggerType = {
     AppInitialization.Logger?.getLogFiles()
   },
   logsEnabled: AppInitialization.Logger?.logsEnabled,
-  isRelease: AppInitialization.Logger?.isRelease,
+  isRelease: AppInitialization.Logger?.isRelease
 }

@@ -8,7 +8,7 @@ export interface AppConfigType {
   ErrorHandler: ErrorHandlerType | null
   Logger: LoggerType | null
   Device: any
-  init: (params: { initApi?: boolean; Logger?: LoggerType; ErrorHandler?: ErrorHandlerType; CustomImage?: React.ElementType }) => Promise<any>
+  init: (params: { initApi?: boolean; Logger?: LoggerType; ErrorHandler?: ErrorHandlerType; CustomImage?: React.ReactElement }) => Promise<any>
   components: {
     CustomImage?: React.ReactElement
   }

@@ -13,6 +13,6 @@ export default {
 
   UPDATE_VERSION_URL_STAGING_TEST_ANDROID: 'https://mobile.alphabetabox.com/sources/staging-test/staging-test-android.json',
   UPDATE_VERSION_URL_STAGING_TEST_IOS: 'https://mobile.alphabetabox.com/sources/staging-test/staging-test-ios.json',
-  UPDATE_APK_PROVIDER_STAGING_TEST: 'com.baazigames.pokerbaaziqa.new.provider',
+  UPDATE_APK_PROVIDER_STAGING_TEST: 'com.baazigames.pokerbaaziqa.new.provider'
 
 }

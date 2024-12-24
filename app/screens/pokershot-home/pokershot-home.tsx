@@ -71,7 +71,7 @@ export const PokerShotHome = () => {
     [data]
   )
 
-  const renderComponent = ({ key, item }) => {
+  const renderComponent = ({ item }) => {
     switch (item.type) {
       case 'PROFILE_HEADER':
         return <ProfileHeader userDetails={userDetails} />

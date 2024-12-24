@@ -53,7 +53,7 @@ export const styles = StyleSheet.create({
     height: 1,
     borderWidth: 1,
     borderStyle: 'dashed',
-    borderColor: 'gray',
+    borderColor: colors.palette.gray,
     marginVertical: 10
   } as ViewStyle,
 

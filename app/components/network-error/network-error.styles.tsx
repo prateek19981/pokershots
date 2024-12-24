@@ -16,7 +16,7 @@ export const styles = StyleSheet.create({
     justifyContent: 'center',
     position: 'absolute',
     zIndex: 9999,
-    paddingHorizontal: 32,
+    paddingHorizontal: 32
   } as ViewStyle,
   IconContainer: {
     backgroundColor: colors.palette.redE1B,
@@ -26,14 +26,14 @@ export const styles = StyleSheet.create({
     width: 64,
     borderRadius: 32,
     alignSelf: 'center',
-    marginBottom: 16,
+    marginBottom: 16
   } as ViewStyle,
   ConnectionTitle: {
     color: colors.palette.white,
     fontSize: 18,
     fontFamily: fonts.medium,
     alignSelf: 'center',
-    lineHeight: 21,
+    lineHeight: 21
   } as TextStyle,
   ConnectionDescription: {
     color: colors.palette.grayBD,
@@ -41,7 +41,7 @@ export const styles = StyleSheet.create({
     fontFamily: fonts.regular,
     textAlign: 'center',
     marginTop: 8,
-    lineHeight: 17,
+    lineHeight: 17
   } as TextStyle,
   Button: {
     backgroundColor: colors.palette.green0F,
@@ -51,12 +51,12 @@ export const styles = StyleSheet.create({
     width: 136,
     height: 40,
     marginTop: 24,
-    alignSelf: 'center',
+    alignSelf: 'center'
   } as ViewStyle,
   ButtonText: {
     color: colors.palette.white,
     fontSize: 16,
     lineHeight: 19,
-    fontFamily: fonts.medium,
-  } as TextStyle,
+    fontFamily: fonts.medium
+  } as TextStyle
 })

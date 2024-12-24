@@ -12,6 +12,8 @@ export const styles = StyleSheet.create({
     paddingBottom: 150
   },
 
+  HomeDetailsContainer: { flex: 1 },
+
   FilterContainer: {
     backgroundColor: colors.screenBackgroundColorHigh,
     paddingVertical: 5

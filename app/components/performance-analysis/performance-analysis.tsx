@@ -12,10 +12,10 @@ export const PerformanceAnalysis = () => {
 
   const getTimeDuration = useCallback(
     (chartName: string) => {
-      if (dropdownFilter[chartName]['day']) return DURATION_FILTER_VALUES['day']
-      if (dropdownFilter[chartName]['month']) return DURATION_FILTER_VALUES['month']
-      if (dropdownFilter[chartName]['six_months']) return DURATION_FILTER_VALUES['six_months']
-      return DURATION_FILTER_VALUES['year']
+      if (dropdownFilter[chartName].day) return DURATION_FILTER_VALUES.day
+      if (dropdownFilter[chartName].month) return DURATION_FILTER_VALUES.month
+      if (dropdownFilter[chartName].six_months) return DURATION_FILTER_VALUES.six_months
+      return DURATION_FILTER_VALUES.year
     },
     [dropdownFilter]
   )
@@ -47,19 +47,19 @@ export const PerformanceAnalysis = () => {
   const results = useQueries({
     queries: [
       {
-        queryKey: [`device`, getTimeDuration('deviceComparison'), filterDetails['deviceComparison']], // Include the filter duration
+        queryKey: ['device', getTimeDuration('deviceComparison'), filterDetails.deviceComparison], // Include the filter duration
         queryFn: getPerformanceByDevice
       },
       {
-        queryKey: [`numOfOpponents`, getTimeDuration('numOfOpponents')], // Filter duration for Opponents
+        queryKey: ['numOfOpponents', getTimeDuration('numOfOpponents')], // Filter duration for Opponents
         queryFn: getPerformanceByNumOfOpponents
       },
       {
-        queryKey: [`timeOfDay`, getTimeDuration('timeOfDay')], // Filter duration for Time of Day
+        queryKey: ['timeOfDay', getTimeDuration('timeOfDay')], // Filter duration for Time of Day
         queryFn: getPerformanceByTime
       },
       {
-        queryKey: [`sessionLength`, getTimeDuration('sessionLength')], // Filter duration for Session Length
+        queryKey: ['sessionLength', getTimeDuration('sessionLength')], // Filter duration for Session Length
         queryFn: getPerformanceBySession
       }
     ]
