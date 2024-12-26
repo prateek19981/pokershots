@@ -31,7 +31,7 @@ const CURRENT_CARD_BANNER = {
 
 const LAST_CARD_BANNER = {
   title: 'Won Mega Splash',
-  subTitle: 'That\'s a mega win!',
+  subTitle: "That's a mega win!",
   image: 'mega_splash'
 }
 
@@ -82,7 +82,9 @@ export const CashComponentSection: React.FC<CashComponentSectionProps> = ({ sect
 
   const getDateRangeLabel = useCallback((data) => {
     if (data.startDate && data.endDate) {
-      return `${moment(data.startDate)?.format('DD MMM\' YY')} - ${moment(data.endDate).isSame(moment(), 'day') ? 'Today' : moment(data.endDate)?.format('DD MMM\' YY')}`
+      return `${moment(data.startDate)?.format("DD MMM' YY")} - ${
+        moment(data.endDate).isSame(moment(), 'day') ? 'Today' : moment(data.endDate)?.format("DD MMM' YY")
+      }`
     }
     return null
   }, [])
