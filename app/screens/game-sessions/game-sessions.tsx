@@ -11,7 +11,7 @@ import {
 } from '@poker-shots/components'
 import { create } from 'zustand'
 import { immer } from 'zustand/middleware/immer'
-import { defaultFilterDetails, FilterStore, IFilterDetails } from './game-sessions.props'
+import { FILTERS, defaultFilterDetails, FilterStore, IFilterDetails } from './game-sessions.props'
 import { ProfitLossHeader } from './chart-header/chart-header'
 import { ToggleConstants, usePokerShotSummaryFilter } from '../pokershot-home/cash-section/use-poker-shot-summary-filter'
 import { colors } from '@poker-shots/theme'
@@ -26,24 +26,17 @@ import { useNavigation } from '@react-navigation/native'
 import { NativeStackNavigationProp } from '@react-navigation/native-stack'
 import { ListShimmerCardLoader } from '../session-details'
 
-const FILTERS = [
-  { title: 'Today', key: 'today', enabled: true, order: 1 },
-  { title: 'Yesterday', key: 'yesterday', enabled: true, order: 2 },
-  { title: 'Current Week', key: 'current_week', enabled: true, order: 3 },
-  { title: 'Last Week', key: 'last_week', enabled: true, order: 4 }
-]
-
 const useFilterStore = create<FilterStore>()(
   immer((set) => ({
     filterDetails: defaultFilterDetails,
     applyFilter: (filter: Partial<IFilterDetails>) =>
       set((state) => {
         state.filterDetails = {
-          filterToday: false,
-          filterYesterday: false,
-          filterCurrentWeek: false,
-          filterLastWeek: false,
-          filterCustom: false,
+          today: false,
+          yesterday: false,
+          weekly: false,
+          last_week: false,
+          custom: false,
           ...filter
         }
       })
@@ -162,39 +155,33 @@ export const GameSessions: React.FC = () => {
     [topHandsData]
   )
 
-  const HomeDetailComponent = isLoading
-    ? (
-      <ShimmerCardLoader />
-    )
-    : (
-      <View>
-        <HomeDetailCard showFullCard={false} infoBoxes={getInfoBoxData(playerData)} />
-      </View>
-    )
+  const HomeDetailComponent = isLoading ? (
+    <ShimmerCardLoader />
+  ) : (
+    <View>
+      <HomeDetailCard showFullCard={false} infoBoxes={getInfoBoxData(playerData)} />
+    </View>
+  )
 
-  const ChartComponent = isTopHandsLoading
-    ? (
-      <ShimmerCardLoader />
-    )
-    : (
-      <CustomLineChart datasets={graphDataSet.datasets} labels={graphDataSet.labels} withShadow={true} />
-    )
+  const ChartComponent = isTopHandsLoading ? (
+    <ShimmerCardLoader />
+  ) : (
+    <CustomLineChart datasets={graphDataSet.datasets} labels={graphDataSet.labels} withShadow={true} />
+  )
 
-  const HandListingComponent = isSessionsLoading
-    ? (
-      <ListShimmerCardLoader />
-    )
-    : (
-      <CustomFlashList
-        data={gameSessionsList?.records}
-        renderItem={renderItem}
-        estimatedItemSize={150}
-        keyExtractor={(_, index) => index.toString()}
-        ItemSeparatorComponent={renderItemSeperator}
-        containerStyle={styles.ListComponent}
-        ListHeaderComponent={<MyCustomHeader count={gameSessionsList?.records.length} />}
-      />
-    )
+  const HandListingComponent = isSessionsLoading ? (
+    <ListShimmerCardLoader />
+  ) : (
+    <CustomFlashList
+      data={gameSessionsList?.records}
+      renderItem={renderItem}
+      estimatedItemSize={150}
+      keyExtractor={(_, index) => index.toString()}
+      ItemSeparatorComponent={renderItemSeperator}
+      containerStyle={styles.ListComponent}
+      ListHeaderComponent={<MyCustomHeader count={gameSessionsList?.records.length} />}
+    />
+  )
 
   return (
     <View style={styles.mainContainer}>

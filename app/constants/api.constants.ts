@@ -23,7 +23,10 @@ export const API_PATH = {
   GET_PERFORMANCE_BY_TIME_OF_DAY: '/myperformance/v2/byenv/time-of-day',
   GET_PERFORMANCE_BY_NO_OPPONENTS: '/myperformance/v2/byenv/no-opponents',
   HAND_HISTORY: '/cashgame/v2/handhistory',
-  HAND_REPLAYER: '/handhistory/v1/replay'
+  HAND_REPLAYER: '/handhistory/v1/replay',
+  GET_USER_TAGS: 'user/v1/tags',
+  EDIT_USER_TAG: 'v1/tags/edit',
+  DELETE_USER_TAG: 'v1/tags/delete'
 }
 
 // Axios config

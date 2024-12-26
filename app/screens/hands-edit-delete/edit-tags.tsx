@@ -1,88 +1,132 @@
-
-import { CustomImage, ScreenHeader } from '@poker-shots/components';
+import { CustomImage, ScreenHeader } from '@poker-shots/components'
 import React, { useState } from 'react'
-import { View, Text, StyleSheet, TextInput, TouchableOpacity, Modal } from 'react-native'
+import { View, Text, TextInput, TouchableOpacity, Modal } from 'react-native'
+import { EditTagResponse, Tag, UserTagsResponse } from './edit-tags.props'
+import { Api } from '@poker-shots/services'
+import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
+import { ListShimmerCardLoader } from '../session-details'
+import { getImage } from '@poker-shots/assets'
+import { styles } from './edit-tags.style'
 
-interface Tag {
-  id: number
-  name: string
-}
-
-const TAG_ICON = require('../../assets/images/tagged-hands/tag.webp')
-const EDIT_ICON = require('../../assets/images/tagged-hands/edit.webp')
-const DELETE_ICON = require('../../assets/images/tagged-hands/delete.webp')
-const WARNING_ICON = require('../../assets/images/tagged-hands/warning.webp')
-
-export const  EditTagsScreen: React.FC = () => {
-  const [mockTagData, setMockTagData] = useState<Tag[]>([
-    { id: 1, name: 'Tag 1' },
-    { id: 2, name: 'Tag 2' },
-    { id: 3, name: 'Tag 3' },
-    { id: 4, name: 'Tag 4' },
-    { id: 5, name: 'Tag 5' },
-    { id: 6, name: 'Tag 6' },
-    { id: 7, name: 'Tag 7' },
-    { id: 8, name: 'Tag 8' },
-  ])
+export const EditTagsScreen: React.FC = () => {
+  const queryClient = useQueryClient()
   const [editingTag, setEditingTag] = useState<Tag | null>(null)
   const [deletingTag, setDeletingTag] = useState<Tag | null>(null)
-
   const [newTagName, setNewTagName] = useState('')
+  const [isEditingTagLoading, setIsEditingTagLoading] = useState(false)
+  const [isDeletingTagLoading, setIsDeletingTagLoading] = useState(false)
+
+  // Fetch user tags
+  const fetchUserTags = async (): Promise<UserTagsResponse> => {
+    const result = await Api.getUserTags({
+      user_id: '4045271'
+    })
+    setEditingTag(null)
+    setNewTagName('')
+    setDeletingTag(null)
+    setIsEditingTagLoading(false)
+    setIsDeletingTagLoading(false)
+    return result?.msg as UserTagsResponse
+  }
+
+  const { data, isLoading } = useQuery<UserTagsResponse>({
+    queryKey: ['get-user-tags'],
+    queryFn: fetchUserTags
+  })
+
+  const editUserTag = async (): Promise<EditTagResponse> => {
+    if (editingTag) {
+      setIsEditingTagLoading(true)
+      const result = await Api.editUserTag({
+        user_id: '4045271',
+        tag_id: editingTag.tag_id,
+        tag_name: newTagName
+      })
+      return result?.msg as EditTagResponse
+    }
+    return {
+      kind: 'error',
+      data: ['error']
+    }
+  }
+
+  const editTagMutation = useMutation<EditTagResponse, Error, void>({
+    mutationFn: editUserTag,
+    onSuccess: () => {
+      // Refetch the 'items' query after the mutation succeeds
+      queryClient.invalidateQueries(['get-user-tags'])
+    }
+  })
+
+  const deleteUserTag = async (): Promise<EditTagResponse> => {
+    if (deletingTag) {
+      setIsDeletingTagLoading(true)
+      const result = await Api.deleteUserTag({
+        user_id: '4045271',
+        tag_id: deletingTag.tag_id
+      })
+      return result?.msg as EditTagResponse
+    }
+    return {
+      kind: 'error',
+      data: ['error']
+    }
+  }
+
+  const deleteTagMutation = useMutation<EditTagResponse, Error, void>({
+    mutationFn: deleteUserTag,
+    onSuccess: () => {
+      // Refetch the 'items' query after the mutation succeeds
+      queryClient.invalidateQueries(['get-user-tags'])
+    }
+  })
 
   const handleEditTag = (tag: Tag) => {
     setEditingTag(tag)
-    setNewTagName(tag.name)
-  };
+    setNewTagName(tag.tag)
+  }
 
   const handleSaveTag = () => {
-    if (editingTag) {
-      const updatedTags = mockTagData.map((tag) =>
-        tag.id === editingTag.id ? { ...tag, name: newTagName } : tag
-      );
-      setMockTagData(updatedTags);
-      setEditingTag(null);
-    }
-  };
+    editTagMutation.mutate()
+  }
 
   const handleCancelEdit = () => {
     setEditingTag(null)
     setNewTagName('')
-  };
-
+  }
 
   const handleDeleteTag = (tag: Tag) => {
     setDeletingTag(tag)
-  };
+  }
 
   const handleConfirmDelete = () => {
-    if (deletingTag) {
-      const updatedTags = mockTagData.filter((tag) => tag.id !== deletingTag.id);
-      setMockTagData(updatedTags)
-      setDeletingTag(null)
-    }
-  };
+    deleteTagMutation.mutate()
+  }
 
   const handleCancelDelete = () => {
-    setDeletingTag(null);
-  };
+    setDeletingTag(null)
+  }
+
+  if (isLoading) {
+    return <ListShimmerCardLoader />
+  }
 
   return (
     <View style={styles.container}>
-      <ScreenHeader title={'Edit Tags'}/>
+      <ScreenHeader title={'Edit Tags'} />
       <View style={styles.tagContainer}>
-        {mockTagData.map((tag) => (
-          <View key={tag.id} style={styles.tagItem}>
+        {data?.map((tag, index) => (
+          <View key={index} style={styles.tagItem}>
             <View style={styles.tagNameContainer}>
-              <CustomImage source={TAG_ICON} resizeMode='contain' />
-              <Text style={styles.tagText}>{tag.name}</Text>
+              <CustomImage source={getImage('tag_icon')} resizeMode="contain" style={styles.tagIcon} />
+              <Text style={styles.tagText}>{tag.tag}</Text>
             </View>
             <View style={styles.actionContainer}>
               <TouchableOpacity style={styles.actionButton} onPress={() => handleEditTag(tag)}>
-                <CustomImage source={EDIT_ICON} resizeMode='contain' />
-
+                <CustomImage source={getImage('edit_icon')} resizeMode="contain" style={styles.tagIcon} />
               </TouchableOpacity>
               <TouchableOpacity style={styles.actionButton} onPress={() => handleDeleteTag(tag)}>
-                <CustomImage source={DELETE_ICON} resizeMode='contain' />
+                <CustomImage source={getImage('delete_icon')} resizeMode="contain" style={styles.tagIcon} />
               </TouchableOpacity>
             </View>
           </View>
@@ -94,18 +138,13 @@ export const  EditTagsScreen: React.FC = () => {
           <View style={styles.modalContainer}>
             <View style={styles.modalContent}>
               <Text style={styles.modalTitle}>Edit Your Tag</Text>
-              <TextInput
-                style={styles.modalInput}
-                value={newTagName}
-                onChangeText={setNewTagName}
-                placeholder="Tag name"
-              />
+              <TextInput style={styles.modalInput} value={newTagName} onChangeText={setNewTagName} placeholder="Tag name" />
               <View style={styles.modalButtonContainer}>
                 <TouchableOpacity style={styles.editModal} onPress={handleCancelEdit}>
                   <Text style={styles.btncancel}>Cancel</Text>
                 </TouchableOpacity>
                 <TouchableOpacity style={styles.modalButton} onPress={handleSaveTag}>
-                  <Text style={styles.modalButtonText}>Save</Text>
+                  <Text style={styles.modalButtonText}>{isEditingTagLoading ? 'Saving tag...' : 'Save'}</Text>
                 </TouchableOpacity>
               </View>
             </View>
@@ -113,23 +152,21 @@ export const  EditTagsScreen: React.FC = () => {
         </Modal>
       )}
 
-{deletingTag && (
+      {deletingTag && (
         <Modal visible={!!deletingTag} animationType="slide" transparent>
           <View style={styles.modalContainer}>
             <View style={styles.modalContent}>
               <View style={styles.modalDelete}>
-                <CustomImage source={WARNING_ICON} resizeMode='contain' />
+                <CustomImage source={getImage('delete_icon')} resizeMode="contain" style={styles.confirmDelete} />
               </View>
-              <Text style={styles.modalBody}>
-                Are you sure you want to delete the tag ?  
-              </Text>
-              <Text style={styles.modalBody}>"{deletingTag.name}"</Text>
+              <Text style={styles.modalBody}>Are you sure you want to delete the tag?</Text>
+              <Text style={styles.modalBody}>{deletingTag.tag}</Text>
               <View style={styles.modalButtonContainer}>
                 <TouchableOpacity style={styles.editModal} onPress={handleCancelDelete}>
                   <Text style={styles.modalCancelBtn}>Cancel</Text>
                 </TouchableOpacity>
                 <TouchableOpacity style={styles.modalButton} onPress={handleConfirmDelete}>
-                  <Text style={styles.btnDelete}>Delete</Text>
+                  <Text style={styles.btnDelete}>{isDeletingTagLoading ? 'Deleting tag...' : 'Delete'}</Text>
                 </TouchableOpacity>
               </View>
             </View>
@@ -137,150 +174,7 @@ export const  EditTagsScreen: React.FC = () => {
         </Modal>
       )}
     </View>
-  );
-};
+  )
+}
 
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-  },
-
-  header: {
-    borderWidth: 1,
-    height: 80,
-    backgroundColor: '#041B67'
-  },
-
-  heading: {
-    color: 'white',
-    textAlign: 'center',
-    paddingTop: 50
-  },
-
-  tagContainer: {
-    marginTop: 16,
-  },
-
-  tagItem: {
-    alignItems: 'center',
-    borderBottomColor: '#E5E5E5',
-    borderColor: '#E9E9E9',
-    borderRadius: 16,
-    borderWidth: 1,
-    flexDirection: 'row',
-    height: 64,
-    justifyContent: 'space-between',
-    margin: 10,
-    marginBottom: 6,
-    paddingVertical: 8
-  },
-
-  tagNameContainer: {
-    marginLeft: 6,
-    flexDirection: 'row',
-    alignItems: 'center',
-  },
-  tagIcon: {
-    marginRight: 8,
-  },
-  tagText: {
-    fontSize: 16,
-  },
-  actionContainer: {
-    flexDirection: 'row',
-    marginRight: 6,
-  },
-  actionButton: {
-    marginLeft: 16,
-  },
-  modalContainer: {
-    flex: 1,
-    backgroundColor: 'rgba(0, 0, 0, 0.5)',
-    justifyContent: 'flex-end',
-    alignItems: 'center',
-  },
-  modalContent: {
-    backgroundColor: 'white',
-    width: '100%',
-    padding: 20,
-    borderTopLeftRadius: 16,
-    borderTopRightRadius: 16,
-  },
-  modalTitle: {
-    fontSize: 18,
-    fontWeight: 'bold',
-    marginBottom: 16,
-  },
-
-  modalDelete: {
-    justifyContent: 'center',
-    alignItems: 'center',
-    marginBottom: 20,
-  
-  },
-
-  modalBody: {
-    marginBottom: 20,
-    textAlign: 'center'
-  },
-
-
-  modalInput: {
-    borderWidth: 1,
-    borderColor: '#ccc',
-    padding: 12,
-    marginBottom: 16,
-    borderRadius: 8,
-  },
-  modalButtonContainer: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-  },
-  modalButton: {
-    backgroundColor: '#041B67',
-    paddingVertical: 12,
-    paddingHorizontal: 20,
-    borderRadius: 8,
-    marginLeft: 12,
-    width: 156,
-    height: 48,
-  },
-
-  editModal: {
-    backgroundColor: 'white',
-    paddingVertical: 12,
-    paddingHorizontal: 20,
-    borderRadius: 8,
-    marginLeft: 12,
-    width: 156,
-    height: 48,
-    borderWidth: 1,
-    color: 'black'
-  },
-
-  btncancel: {
-    fontSize: 16,
-    textAlign: 'center',
-    color: 'black',
-  },
-
-  btnDelete: {
-    color: 'white',
-    fontSize: 16,
-    textAlign: 'center'
-  },
-
-  modalButtonText: {
-    color: 'white',
-    fontSize: 16,
-    textAlign: 'center'
-  },
-  modalCancelBtn: {
-    color: 'black',
-    fontSize: 16,
-    textAlign: 'center'
-  }
-})
-
-export default EditTagsScreen;
+export default EditTagsScreen

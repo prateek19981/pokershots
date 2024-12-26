@@ -19,6 +19,9 @@ import { GetPerformanceByTime } from '../api-invokes/get-performance-by-time'
 import { GetPerformanceByNumOfOpponents } from '../api-invokes/get-performance-by-num-of-opponents'
 import { GetHandHistory } from '../api-invokes/get-hand-history'
 import { GetReplayerInfo } from '../api-invokes/get-replayer-info'
+import { GetUserTags } from '../api-invokes/get-user-tags'
+import { EditUserTag } from '../api-invokes/edit-user-tag'
+import { DeleteUserTag } from '../api-invokes/delete-user-tag'
 
 /**
  * Manages all requests to the API.
@@ -29,6 +32,10 @@ export class Api {
    */
   static getUserInfo(payload, transformResponse?: TransformResponseType): Promise<UserInfoResponse> {
     return new GetUser().invoke(payload, transformResponse)
+  }
+
+  static getPokerShotSummary(payload): Promise<APIResult> {
+    return new GetPokerShotSummary().invoke(payload)
   }
 
   static getFAQnGlossary(payload, transformResponse?: TransformResponseType): Promise<APIResult> {
@@ -88,5 +95,17 @@ export class Api {
 
   static getReplayerInfo(payload): Promise<APIResult> {
     return new GetReplayerInfo().invoke(payload)
+  }
+
+  static getUserTags(payload): Promise<APIResult> {
+    return new GetUserTags().invoke(payload)
+  }
+
+  static editUserTag(payload): Promise<APIResult> {
+    return new EditUserTag().invoke(payload)
+  }
+
+  static deleteUserTag(payload): Promise<APIResult> {
+    return new DeleteUserTag().invoke(payload)
   }
 }
