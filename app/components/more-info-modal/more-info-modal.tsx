@@ -3,7 +3,7 @@ import { View, Text, TouchableOpacity } from 'react-native'
 import { Ionicons } from '@expo/vector-icons'
 import { styles } from './more-info-modal.styles'
 import { colors } from '@poker-shots/theme'
-import { ScreensMap } from '@poker-shots/constants'
+import { FAQ_TABS, ScreensMap } from '@poker-shots/constants'
 import { useNavigation } from '@react-navigation/native'
 import { SwipeModal } from '@baazi-games/rn-components-swipe-modal'
 import { immer } from 'zustand/middleware/immer'
@@ -43,8 +43,8 @@ export const MoreInfoModal = forwardRef((props: MoreInfoModalProps) => {
   const navigation = useNavigation()
   const { showMoreFilterModal, setShowMoreFilterModal } = useFilterStore()
 
-  const navigateTo = (screenName: string) => {
-    navigation.navigate(screenName)
+  const navigateTo = (screenName: string, params?: {}) => {
+    navigation.navigate(screenName, params)
   }
 
   const hide = (): void => {
@@ -88,7 +88,7 @@ export const MoreInfoModal = forwardRef((props: MoreInfoModalProps) => {
         {/* Study Zone Section */}
         <Text style={styles.Header}>Study Zone</Text>
         <View style={styles.Row}>
-          <MenuItem title="Hand Listing" iconName="bar-chart" onPress={() => navigateTo(ScreensMap.HandListingScreen.name)}/>
+          <MenuItem title="Hand Listing" iconName="bar-chart" onPress={() => navigateTo(ScreensMap.HandListingScreen.name)} />
           <MenuItem title="EV Chart" iconName="bar-chart" />
           <MenuItem title="Pre-Flop Ranges" iconName="git-branch" onPress={() => navigateTo(ScreensMap.PreflopRange.name)} />
         </View>
@@ -100,8 +100,16 @@ export const MoreInfoModal = forwardRef((props: MoreInfoModalProps) => {
         {/* FAQ Section */}
         <Text style={styles.Header}>FAQ’s</Text>
         <View style={styles.Row}>
-          <MenuItem title="FAQS" iconName="help-circle" onPress={() => navigateTo(ScreensMap.FAQScreen.name)} />
-          <MenuItem title="Glossary of Terms" iconName="book" onPress={() => navigateTo(ScreensMap.FAQScreen.name)} />
+          <MenuItem
+            title="FAQS"
+            iconName="help-circle"
+            onPress={() => navigateTo(ScreensMap.FAQScreen.name, { tabName: FAQ_TABS.faq.name })}
+          />
+          <MenuItem
+            title="Glossary of Terms"
+            iconName="book"
+            onPress={() => navigateTo(ScreensMap.FAQScreen.name, { tabName: FAQ_TABS.glossary.name })}
+          />
         </View>
       </View>
     </SwipeModal>

@@ -122,6 +122,6 @@ export type RootStackParamList = {
     sessionData: string
   }
   GameSessions: {}
-};
+}
 
 export const WebRoutesConfig = createWebRoutes()
