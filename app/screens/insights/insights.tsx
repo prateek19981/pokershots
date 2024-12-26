@@ -1,9 +1,5 @@
 import React from 'react'
-import {
-  View,
-  Dimensions,
-  Text
-} from 'react-native'
+import { View, Dimensions, Text } from 'react-native'
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
 import { colors } from '../../theme'
 import { makeTopTabBarScreenOptions } from '../../navigation/navigator-styles'
@@ -16,6 +12,10 @@ const screenWidth = Dimensions.get('screen').width
 const Tab = createMaterialTopTabNavigator()
 
 const TAB_BAR_DEFAULT_HEIGHT = 46
+
+interface InsightScreenProps {
+  route: any
+}
 
 const tabOptions = (colors, isDark) =>
   makeTopTabBarScreenOptions(colors, isDark, false, 2, TAB_BAR_DEFAULT_HEIGHT, {
@@ -31,9 +31,7 @@ const tabOptions = (colors, isDark) =>
 
 const TabBarLabel = ({ focused, tabLabel }) => (
   <View style={styles.TabBarLabelContainer}>
-    <Text style={focused ? styles.TabBarLabelFocused : styles.TabBarLabel}>
-      {tabLabel}
-    </Text>
+    <Text style={focused ? styles.TabBarLabelFocused : styles.TabBarLabel}>{tabLabel}</Text>
   </View>
 )
 
@@ -52,27 +50,27 @@ const TABS = [
   }
 ]
 
-export const InsightScreen = () => {
+export const InsightScreen = (props: InsightScreenProps) => {
   const topTabBarScreenOptions = tabOptions(colors, false)
+  const { tabName } = props.route?.params || {}
 
   return (
     <>
-      <ScreenHeader title={'Insights'}/>
+      <ScreenHeader title={'Insights'} />
       <Tab.Navigator
         screenOptions={topTabBarScreenOptions}
         initialLayout={{ width: screenWidth, height: 100 }}
         sceneContainerStyle={{
           backgroundColor: colors.screenBackgroundColorHigh
         }}
+        initialRouteName={tabName || INSIGHTS_TABS.performanceAnalysis.name} // Use tabName or default to the first tab
       >
         {TABS.map(({ name, initialProps, component: Screen, options }) => (
           <Tab.Screen
             key={name}
             name={name}
             options={{
-              tabBarLabel: ({ focused }) => (
-                <TabBarLabel focused={focused} tabLabel={options.title} />
-              )
+              tabBarLabel: ({ focused }) => <TabBarLabel focused={focused} tabLabel={options.title} />
             }}
           >
             {(props) => <Screen {...props} {...initialProps} />}

@@ -3,7 +3,7 @@ import { View, Text, TouchableOpacity } from 'react-native'
 import { Ionicons } from '@expo/vector-icons'
 import { styles } from './more-info-modal.styles'
 import { colors } from '@poker-shots/theme'
-import { FAQ_TABS, ScreensMap } from '@poker-shots/constants'
+import { FAQ_TABS, INSIGHTS_TABS, ScreensMap } from '@poker-shots/constants'
 import { useNavigation } from '@react-navigation/native'
 import { immer } from 'zustand/middleware/immer'
 import { create } from 'zustand'
@@ -84,7 +84,7 @@ export const MoreInfoModal = forwardRef((props: MoreInfoModalProps) => {
       index={-1}
       ref={bottomSheetRef}
       onChange={handleSheetChanges}
-      snapPoints={['60%']}
+      snapPoints={['70%']}
       enablePanDownToClose
       backdropComponent={renderBackdrop}
     >
@@ -100,8 +100,16 @@ export const MoreInfoModal = forwardRef((props: MoreInfoModalProps) => {
           {/* Insights Section */}
           <Text style={styles.Header}>Insights</Text>
           <View style={styles.Row}>
-            <MenuItem title="Opponents" iconName="people" onPress={() => navigateTo(ScreensMap.InsightsScreen.name)} />
-            <MenuItem title="Performance Analysis" iconName="analytics" onPress={() => navigateTo(ScreensMap.InsightsScreen.name)} />
+            <MenuItem
+              title="Opponents"
+              iconName="people"
+              onPress={() => navigateTo(ScreensMap.InsightsScreen.name, { tabName: INSIGHTS_TABS.opponents.name })}
+            />
+            <MenuItem
+              title="Performance Analysis"
+              iconName="analytics"
+              onPress={() => navigateTo(ScreensMap.InsightsScreen.name, { tabName: INSIGHTS_TABS.performanceAnalysis.name })}
+            />
           </View>
           <View style={styles.Row}>
             <MenuItem title="Search Opponents" iconName="search" onPress={() => navigateTo(ScreensMap.SearchAndCompare.name)} />

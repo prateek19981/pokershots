@@ -2,6 +2,10 @@ import { colors } from '@poker-shots/theme'
 import { StyleSheet } from 'react-native'
 
 export const styles = StyleSheet.create({
+  UserAvatar: {
+    width: 30,
+    height: 30
+  },
   CardContainer: {
     flex: 1,
     backgroundColor: colors.palette.white,

@@ -54,20 +54,23 @@ export const Opponents = (props: OpponentsProps) => {
   const { msg: opponentStatsData } = opponentStats || []
   const { msg: opponentOverallStatsData } = opponentOverallStats || {}
 
-  const renderToggleComponent = useCallback(() => (
-    <View style={styles.ToggleContainer}>
-      <Text style={styles.ToggleDescText}>Compare top 10 {toggleValue ? 'winners' : 'opponents'} vs me</Text>
-      <Switch
-        value={toggleValue}
-        activeTrackColor={colors.palette.blue235}
-        inActiveTrackColor={colors.palette.blue235}
-        onValueChange={setToggleValue}
-        style={styles.ToggleStyle}
-        toggleTextValue={toggleValue ? 'Winners' : 'Opponents'}
-        toggleTextStyle={toggleValue ? styles.ToggleTextONStyle : styles.ToggleTextOFFStyle}
-      />
-    </View>
-  ), [toggleValue])
+  const renderToggleComponent = useCallback(
+    () => (
+      <View style={styles.ToggleContainer}>
+        <Text style={styles.ToggleDescText}>Compare top 10 {toggleValue ? 'winners' : 'opponents'} vs me</Text>
+        <Switch
+          value={toggleValue}
+          activeTrackColor={colors.palette.blue235}
+          inActiveTrackColor={colors.palette.blue235}
+          onValueChange={setToggleValue}
+          style={styles.ToggleStyle}
+          toggleTextValue={toggleValue ? 'Winners' : 'Opponents'}
+          toggleTextStyle={toggleValue ? styles.ToggleTextONStyle : styles.ToggleTextOFFStyle}
+        />
+      </View>
+    ),
+    [toggleValue]
+  )
 
   if (loadingOpponentStats || loadingOpponentOverallStats) {
     return (
@@ -86,21 +89,21 @@ export const Opponents = (props: OpponentsProps) => {
     </View>
   )
 
-  const listHeaderComponent = () => <OpponentsOverview info={opponentOverallStatsData} listTitle={toggleValue ? 'Your Opponents (10)' : 'Winners (10)'} />
+  const listHeaderComponent = () => (
+    <OpponentsOverview info={opponentOverallStatsData} listTitle={toggleValue ? 'Winners (10)' : 'Your Opponents (10)'} />
+  )
 
   return (
     <>
       {renderToggleComponent()}
-      {opponentStatsData?.length
-        ? (
-          <CustomFlashList
-            data={opponentStatsData}
-            renderItem={renderComponent}
-            ListHeaderComponent={listHeaderComponent}
-            keyExtractor={(item, index) => `${item.opponentUserName}${index}`}
-          />
-        )
-        : null}
+      {opponentStatsData?.length ? (
+        <CustomFlashList
+          data={opponentStatsData}
+          renderItem={renderComponent}
+          ListHeaderComponent={listHeaderComponent}
+          keyExtractor={(item, index) => `${item.opponentUserName}${index}`}
+        />
+      ) : null}
     </>
   )
 }

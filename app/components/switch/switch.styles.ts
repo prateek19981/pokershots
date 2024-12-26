@@ -5,8 +5,8 @@ export const styles = StyleSheet.create({
     alignItems: 'flex-start',
     justifyContent: 'center',
     borderRadius: 16,
-    height: 31,
-    width: 51
+    height: 28,
+    width: 5
   } as ViewStyle,
 
   ToggleText: {
@@ -16,8 +16,8 @@ export const styles = StyleSheet.create({
   },
 
   Thumb: {
-    height: 27,
-    width: 27,
+    height: 24,
+    width: 24,
     borderRadius: 27 / 2,
     margin: 2
   } as ViewStyle
