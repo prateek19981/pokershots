@@ -2,7 +2,7 @@ import { StyleSheet } from 'react-native'
 
 export const styles = StyleSheet.create({
   Container: {
-    flex: 1,
+    flex: 1
   },
 
   Title: {
@@ -13,13 +13,13 @@ export const styles = StyleSheet.create({
   },
 
   CardStyle: {
-    marginHorizontal: 4,
+    marginHorizontal: 4
   },
 
   LoaderContainer: {
     flex: 1,
     justifyContent: 'center',
-    alignItems: 'center',
+    alignItems: 'center'
   }
 
 })

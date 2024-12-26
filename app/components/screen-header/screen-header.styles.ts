@@ -55,7 +55,7 @@ export const styles = StyleSheet.create({
 
   HeaderTitle: {
     fontSize: 18,
-    fontWeight: '400',
+    fontFamily: fonts.regular,
     color: colors.palette.white,
     textAlign: 'center'
   } as TextStyle

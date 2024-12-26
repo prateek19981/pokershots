@@ -1,6 +1,7 @@
 import { ApiService, API_SUCCESS } from '@baazi-games/js-api-services'
 import { config } from '@poker-shots/config'
 import { API_PATH } from '@poker-shots/constants'
+import { APIResult, BaseApiHandler } from '@poker-shots/types'
 
 export class GetPerformanceByTime implements BaseApiHandler {
   /**

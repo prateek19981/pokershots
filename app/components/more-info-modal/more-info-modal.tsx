@@ -64,7 +64,7 @@ export const MoreInfoModal = forwardRef((props: MoreInfoModalProps) => {
       slideDirection={'bottom'}
       onBackdropPress={hide}
       onModalHide={hide}
-      containerStyle={{ flex: 1, justifyContent: 'flex-end' }}
+      containerStyle={styles.ModalContainerStyle}
       animationOffset={-500}
     >
       <View style={styles.Container}>

@@ -5,14 +5,14 @@ module.exports = api => {
     '@poker-shots/app': './app',
     '@poker-shots/components': './app/components',
     '@poker-shots/config': './app/config',
-    "@poker-shots/navigation": './app/navigation',
-    "@poker-shots/services": './app/services',
+    '@poker-shots/navigation': './app/navigation',
+    '@poker-shots/services': './app/services',
     '@poker-shots/screens': './app/screens',
-    "@poker-shots/theme": './app/theme',
+    '@poker-shots/theme': './app/theme',
     '@poker-shots/utils': './app/utils',
     '@poker-shots/constants': './app/constants',
     '@poker-shots/assets': './app/assets',
-    '@poker-shots/types': './app/types',
+    '@poker-shots/types': './app/types'
   }
 
   const plugins = [
@@ -26,9 +26,9 @@ module.exports = api => {
     presets: ['module:@react-native/babel-preset'],
     env: {
       production: {
-        plugins: ['transform-remove-console'],
-      },
+        plugins: ['transform-remove-console']
+      }
     },
-    plugins,
+    plugins
   }
 }

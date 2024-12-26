@@ -58,7 +58,7 @@ export const CustomLineChart = (props: CustomLineChartProps) => {
     <LineChart
       data={{
         labels: labels,
-        datasets: datasets,
+        datasets: datasets
       }}
       width={chartWidth}
       height={chartHeight}

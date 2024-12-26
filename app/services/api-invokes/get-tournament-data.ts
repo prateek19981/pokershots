@@ -1,8 +1,9 @@
 import { ApiService, API_SUCCESS } from '@baazi-games/js-api-services'
 import { API_PATH, API_OK } from '@poker-shots/constants'
-import {config} from '@poker-shots/config'
+import { config } from '@poker-shots/config'
 import { getQueryString } from '@baazi-games/js-api-services'
 import { CareerDataProps } from '@poker-shots/utils'
+import { APIResult, BaseApiHandler } from '@poker-shots/types'
 
 interface TournamentDataPayload {
   winner_id: string
@@ -17,7 +18,7 @@ export class GetTournamentData implements BaseApiHandler {
   /**
    * Function to invoke GET API to fetch winners for a tournament
    */
-  async invoke(payload: TournamentDataPayload ): Promise<APIResult> {
+  async invoke(payload: TournamentDataPayload): Promise<APIResult> {
     const queryString = getQueryString(payload)
     try {
       const result = await ApiService.getInstance().get(

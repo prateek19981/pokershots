@@ -5,7 +5,7 @@ import { fonts } from '../../theme/fonts'
 export const styles = StyleSheet.create({
   Container: {
     height: '100%',
-    backgroundColor: colors.palette.white,
+    backgroundColor: colors.palette.white
   } as ViewStyle,
 
   FilterContainer: {
@@ -28,6 +28,6 @@ export const styles = StyleSheet.create({
 
   PreflopGridContainer: {
     paddingLeft: 16,
-    paddingTop: 16,
+    paddingTop: 16
   } as ViewStyle
 })

@@ -1,1 +1,1 @@
-export * from "./detail-card-banner";
+export * from './detail-card-banner'

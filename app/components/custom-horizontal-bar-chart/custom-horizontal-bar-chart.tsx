@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useCallback, useMemo } from 'react'
 import { ActivityIndicator, ScrollView, Text, ViewStyle } from 'react-native'
 import { View } from 'react-native'
 import { colors } from '../../theme'
@@ -53,10 +53,12 @@ export const CustomHorizontalBarChart = (props: CustomBarChartProps) => {
   const allData = datasetKeys.flatMap((key) => datasets[key])
   const maxValue = Math.max(...allData, 0) || 1
 
+  const ContainerStyles = useMemo<ViewStyle>(() => ({ height: chartHeight + 70, width: '100%' }), [chartHeight])
+
   if (isLoadingChart)
     return (
       // Extra (70) height added for bottom chart message area
-      <View style={[styles.EmptyContainer, { height: chartHeight + 70, width: '100%' }]}>
+      <View style={[styles.EmptyContainer, ContainerStyles]}>
         <ActivityIndicator size={'large'} color={colors.palette.blue67} />
       </View>
     )
@@ -64,10 +66,16 @@ export const CustomHorizontalBarChart = (props: CustomBarChartProps) => {
   if (!numberOfBars)
     return (
       // Extra (70) height added for bottom chart message area
-      <View style={[styles.EmptyContainer, { height: chartHeight + 70, width: '100%' }]}>
+      <View style={[styles.EmptyContainer, ContainerStyles]}>
         <Text style={styles.NoDataText}>No Data Available for this filter</Text>
       </View>
     )
+
+  const getHorizontalGridLinesStyle = useCallback((barIndex) => ({
+    marginTop: barIndex > 0 ? MIN_BAR_SPACING : 0, // Space between bars
+    borderBottomStyle: customChartConfig?.strokeDasharray ? 'dashed' : 'solid'
+  }), [customChartConfig])
+
   return (
     <View style={[styles.ContentContainerStyle, customStyle]}>
       <View style={[styles.ChartContainer, { maxHeight: chartHeight }]}>
@@ -80,10 +88,7 @@ export const CustomHorizontalBarChart = (props: CustomBarChartProps) => {
             <View
               style={[
                 styles.HorizontalGridLines,
-                {
-                  marginTop: barIndex > 0 ? MIN_BAR_SPACING : 0, // Space between bars
-                  borderBottomStyle: customChartConfig?.strokeDasharray ? 'dashed' : 'solid'
-                }
+                getHorizontalGridLinesStyle(barIndex)
               ]}
             />
             {datasetKeys.map((key, index) => (
@@ -91,6 +96,7 @@ export const CustomHorizontalBarChart = (props: CustomBarChartProps) => {
                 key={`bar-${key}-${barIndex}`}
                 style={[
                   styles.BarStyle,
+                  // eslint-disable-next-line react-native/no-inline-styles
                   {
                     width: `${(datasets[key][barIndex] / maxValue) * 100}%`,
                     backgroundColor: customChartConfig?.barColors?.[key] || colors.palette.blue176,
@@ -104,20 +110,24 @@ export const CustomHorizontalBarChart = (props: CustomBarChartProps) => {
       </View>
 
       {/* Legends */}
-      {showLegends && legendConfig?.length ? (
-        <View style={styles.LegendContainer}>
-          {legendConfig.map((legend) => (
-            <View key={legend.title} style={[styles.Row, styles.Margin]}>
-              {legend.dottedLine ? (
-                <View style={styles.DottedLine} />
-              ) : (
-                <View style={[styles.LegendColor, { backgroundColor: legend?.backgroundColor || colors.palette.blue176 }]} />
-              )}
-              <Text style={styles.LegendTitle}>{legend.title}</Text>
-            </View>
-          ))}
-        </View>
-      ) : null}
+      {showLegends && legendConfig?.length
+        ? (
+          <View style={styles.LegendContainer}>
+            {legendConfig.map((legend) => (
+              <View key={legend.title} style={[styles.Row, styles.Margin]}>
+                {legend.dottedLine
+                  ? (
+                    <View style={styles.DottedLine} />
+                  )
+                  : (
+                    <View style={[styles.LegendColor, { backgroundColor: legend?.backgroundColor || colors.palette.blue176 }]} />
+                  )}
+                <Text style={styles.LegendTitle}>{legend.title}</Text>
+              </View>
+            ))}
+          </View>
+        )
+        : null}
     </View>
   )
 }

@@ -11,7 +11,7 @@ export const styles = StyleSheet.create({
 
   SessionContainer: {
     backgroundColor: colors.screenBackgroundColorHigh,
-    paddingVertical: 16
+    padding: 16
   },
 
   SummaryContainer: {
@@ -31,7 +31,7 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    paddingVertical: Device.verticalScale(10)
+    padding: 16
   } as ViewStyle,
 
   HeaderTitle: {
@@ -61,8 +61,7 @@ export const styles = StyleSheet.create({
 
   FlatListContainer: {
     paddingTop: 10,
-    paddingBottom: HAND_HISTORY_LIST_PADDING_BOTTOM,
-    paddingHorizontal: 16
+    paddingBottom: HAND_HISTORY_LIST_PADDING_BOTTOM
   } as ViewStyle,
 
   shimmerContainerStyles: {

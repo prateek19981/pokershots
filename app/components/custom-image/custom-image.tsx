@@ -1,4 +1,4 @@
-import { AppInitialization } from '@poker-shots/services';
+import { AppInitialization } from '@poker-shots/services'
 import React, { forwardRef, memo } from 'react'
 import { ImageStyle, StyleProp, ViewProps, Image } from 'react-native'
 // import { Image } from 'expo-image'

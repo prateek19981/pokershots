@@ -10,17 +10,17 @@ export const coreEnv = {
   API_BASE_URL: 'https://psa.pokerbaazi.com/ps',
 
   // FAQ url to be changed later on
-  FAQ_BASE_URL: 'https://psa.pokerbaazi.com/ps',
- 
+  FAQ_BASE_URL: 'https://nxtgenapiqa.alphabetabox.com/pbshots',
+
   // Remote Assets URL
   REMOTE_ASSETS_URL: 'https://mobile.alphabetabox.com/assets/staging-test',
   REMOTE_ASSETS_URL_STAGING: 'https://mobile.alphabetabox.com/assets/staging-test',
- 
+
   // M-SITE PAGES
   POKER_SHOTS_URL: 'https://pokershots-ui-pb-qa.alphabetabox.com/__SCREEN__?authToken=__AUTH_TOKEN__&userId=__USER_ID__',
- 
+
   STATIC_IMAGE_CONFIG_BASE_URL: 'https://mobile.alphabetabox.com/config',
 
-  ACCOUNT_API: 'https://nxtgenapiqa.alphabetabox.com/msc',
+  ACCOUNT_API: 'https://nxtgenapiqa.alphabetabox.com/msc'
 
 }

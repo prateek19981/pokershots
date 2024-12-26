@@ -3,7 +3,7 @@ import { colors } from '../../theme'
 
 export const styles = StyleSheet.create({
   Down: {
-    transform: [{ rotate: '180deg' }],
+    transform: [{ rotate: '180deg' }]
     // backgroundColor: colors.screenBackgroundColorLow,
   } as ViewStyle,
 
@@ -17,19 +17,19 @@ export const styles = StyleSheet.create({
     borderBottomWidth: 15,
     borderLeftColor: colors.palette.transparent,
     borderRightColor: colors.palette.transparent,
-    borderBottomColor: colors.palette.white,
+    borderBottomColor: colors.palette.white
   } as ViewStyle,
 
   Container: {
-    flex: 1,
+    flex: 1
   } as ViewStyle,
 
   CloseOnlyOnBackdropPressViewWrapper: {
-    position: 'absolute',
+    position: 'absolute'
   } as ViewStyle,
 
   PointerContainer: {
-    position: 'absolute',
+    position: 'absolute'
   } as ViewStyle,
 
   ContainerDefaultStyle: {
@@ -39,7 +39,7 @@ export const styles = StyleSheet.create({
     justifyContent: 'center',
     flex: 1,
     borderRadius: 10,
-    padding: 10,
+    padding: 10
   },
   DefaultAbsoluteStyle: {
     position: 'absolute'

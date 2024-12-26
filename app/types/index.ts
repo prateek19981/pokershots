@@ -1,2 +1,3 @@
-export * from './user-info.type'
-export * from './pokershot-home.type'
+export * from './user-info'
+export * from './pokershot-home'
+export * from './types'

@@ -20,11 +20,11 @@ interface IEvChartsProps {
   sessions: SessionData[]
 }
 
-const renderItem = ({ item }: { item: SessionData }): JSX.Element => <SessionListingCard data={item} />
+const renderItem = ({ item }: { item: SessionData }): React.ReactElement => <SessionListingCard data={item} />
 
-const renderItemSeperator = (): JSX.Element => <View style={styles.ItemSeperator} />
+const renderItemSeperator = (): React.ReactElement => <View style={styles.ItemSeperator} />
 
-const MyCustomHeader = ({ headerTitle }: { headerTitle: number }): JSX.Element => (
+const MyCustomHeader = ({ headerTitle }: { headerTitle: number }): React.ReactElement => (
   <View style={styles.HeaderContainer}>
     <Text style={styles.HeaderTitle}>{`Sessions (${headerTitle})`}</Text>
   </View>

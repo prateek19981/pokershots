@@ -7,7 +7,7 @@ export const styles = StyleSheet.create({
     borderRadius: 16,
     borderWidth: 1,
     borderColor: colors.palette.greyE9E,
-    backgroundColor:colors.palette.greyF2,
+    backgroundColor: colors.palette.greyF2,
     shadowOffset: {
       width: 1,
       height: 1
@@ -15,15 +15,15 @@ export const styles = StyleSheet.create({
     shadowColor: colors.palette.grey1A,
     shadowRadius: 4,
     shadowOpacity: 0.2,
-    width: '100%',
+    width: '100%'
   } as ViewStyle,
 
   GameFormatContainer: {
     justifyContent: 'center',
     alignItems: 'center',
     borderRadius: 2,
-    width : Device.horizontalScale(85),
-    height: 20,
+    width: Device.horizontalScale(85),
+    height: 20
 
   } as ViewStyle,
 
@@ -31,87 +31,87 @@ export const styles = StyleSheet.create({
     fontSize: 10,
     color: colors.palette.white,
     fontWeight: '500',
-    textTransform:'uppercase'
+    textTransform: 'uppercase'
   } as TextStyle,
 
-  TopContainer : {
-    paddingVertical:Device.horizontalScale(10),
-    paddingHorizontal:Device.horizontalScale(15),
-  } as ViewStyle, 
+  TopContainer: {
+    paddingVertical: Device.horizontalScale(10),
+    paddingHorizontal: Device.horizontalScale(15)
+  } as ViewStyle,
 
   BottomContainer: {
     paddingVertical: Device.verticalScale(10),
-    backgroundColor:colors.palette.white,
-    borderColor:colors.palette.greyE9E,
+    backgroundColor: colors.palette.white,
+    borderColor: colors.palette.greyE9E,
     borderWidth: 1,
     borderRadius: 16,
     gap: 10,
-    paddingHorizontal: Device.horizontalScale(15),
-  } as ViewStyle, 
+    paddingHorizontal: Device.horizontalScale(15)
+  } as ViewStyle,
 
-  Line : {
-    height: 1, 
+  Line: {
+    height: 1,
     borderWidth: 1,
     borderStyle: 'dashed',
-    borderColor: 'gray',
-    marginVertical: 10,
+    borderColor: colors.palette.gray,
+    marginVertical: 10
   } as ViewStyle,
 
-  GameDetailsContainer : {
-    flexDirection:'row',
-    alignItems:'center',
-    gap:26,
+  GameDetailsContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 26
   } as ViewStyle,
 
-  CardItem : {
-    flexDirection:'row',
-    alignItems:'center',
-    gap: 2,
+  CardItem: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 2
   } as ViewStyle,
 
-  Icon : {
+  Icon: {
     width: 20,
-    height: 20,
+    height: 20
   } as ImageStyle,
 
-  Value :{
-    fontSize:12,
-    fontWeight:'500',
+  Value: {
+    fontSize: 12,
+    fontWeight: '500'
   } as TextStyle,
 
   DisplayText: {
     fontSize: 12,
-    color: colors.palette.gre7A7,
+    color: colors.palette.gre7A7
   } as TextStyle,
 
   SessionDate: {
-    fontSize:12,
-    color:colors.palette.gre7A7,
+    fontSize: 12,
+    color: colors.palette.gre7A7
   } as TextStyle,
 
   PnlContainer: {
-    justifyContent:'space-between',
-    alignItems:'center',
-    flexDirection:'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    flexDirection: 'row'
   } as ViewStyle,
 
-  AmountBlockContainer :{
+  AmountBlockContainer: {
     flexDirection: 'row',
-    alignItems:'center',
-    gap:8,
+    alignItems: 'center',
+    gap: 8
   } as ViewStyle,
 
   AmountSectionIcon: {
     width: 24,
-    height: 24,
+    height: 24
   } as ImageStyle,
 
-  AmountDetailsSection :{
-    flexDirection:'column',
+  AmountDetailsSection: {
+    flexDirection: 'column'
   } as ViewStyle,
-  AmountDetailTop : {
-    flexDirection:'row',
-    alignItems:'center',
+  AmountDetailTop: {
+    flexDirection: 'row',
+    alignItems: 'center'
   } as ViewStyle,
 
   AmountText: {
@@ -127,15 +127,15 @@ export const styles = StyleSheet.create({
   } as TextStyle,
 
   GreenText: {
-    color : colors.palette.green0F
+    color: colors.palette.green0F
   } as TextStyle,
 
   RedText: {
     color: colors.palette.redD5
   } as TextStyle,
 
-  AmountTitleText : {
-    fontSize: 8, 
+  AmountTitleText: {
+    fontSize: 8,
     fontWeight: '400',
     color: colors.palette.greyA6A
   } as TextStyle

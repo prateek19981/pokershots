@@ -99,7 +99,7 @@ export const ScreensMap = {
 
 const createWebRoutes = () => ({
   screens: {
-    Main: {
+    PokerShotMain: {
       screens: {
         [ScreensMap.PokerShotHome.name]: ScreensMap.PokerShotHome.route,
         [ScreensMap.InsightsScreen.name]: ScreensMap.InsightsScreen.route
@@ -119,10 +119,9 @@ const createWebRoutes = () => ({
 
 export type RootStackParamList = {
   SessionDetails: {
-    sessionData: string;
-  };
-  GameSessions: {},
+    sessionData: string
+  }
+  GameSessions: {}
 };
-
 
 export const WebRoutesConfig = createWebRoutes()

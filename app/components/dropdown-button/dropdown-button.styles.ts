@@ -8,22 +8,22 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
     height: 48,
     alignItems: 'center',
-    backgroundColor: colors.palette.transparent,
+    backgroundColor: colors.palette.transparent
   } as ViewStyle,
 
   ContainerNoViewAll: {
-    marginLeft: -16,
+    marginLeft: -16
   } as ViewStyle,
 
   FilterButtonsScroll: {
     paddingRight: 16,
-    paddingLeft: 28,
+    paddingLeft: 28
   } as ViewStyle,
 
   FilterPanelContentContainer: {
     justifyContent: 'flex-start',
     paddingRight: 0,
-    marginRight: 0,
+    marginRight: 0
   } as ViewStyle,
 
   Margin: {
@@ -39,7 +39,7 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     marginHorizontal: 8,
     justifyContent: 'center',
-    marginRight: 16,
+    marginRight: 16
   } as ViewStyle,
 
   FiltersOverlayCountContainer: {
@@ -54,7 +54,7 @@ export const styles = StyleSheet.create({
   NumberOfFiltersContainer: {
     backgroundColor: colors.numberOfFiltersBackgroundColor,
     borderRadius: 32,
-    borderCurve: 'continuous',
+    borderCurve: 'continuous'
   } as ViewStyle,
 
   FilterOverlayIconContainer: {
@@ -70,22 +70,22 @@ export const styles = StyleSheet.create({
   } as TextStyle,
 
   FilterOverlayIcon: {
-    marginRight: 6,
+    marginRight: 6
   },
 
   ButtonContainer: {
-    zIndex: 1,
+    zIndex: 1
   } as ViewStyle,
 
   ButtonLeft: {
     overflow: 'hidden',
-    backgroundColor: 'red',
+    backgroundColor: colors.palette.red,
     flexDirection: 'row',
     alignItems: 'center',
     paddingLeft: 16,
     height: 48,
     justifyContent: 'space-between',
-    width: 80,
+    width: 80
   } as ViewStyle,
 
   ButtonBorder: {
@@ -99,11 +99,11 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     paddingHorizontal: 10,
     height: 36,
-    justifyContent: 'center',
+    justifyContent: 'center'
   } as ViewStyle,
 
   ButtonBorderNormal: {
-    marginRight: 12,
+    marginRight: 12
   } as ViewStyle,
 
   ButtonBorderSelected: {
@@ -119,18 +119,18 @@ export const styles = StyleSheet.create({
   TableButtonTitle: {
     color: colors.filterInactiveTextColor,
     fontSize: 12,
-    fontWeight: '500',
+    fontWeight: '500'
   } as TextStyle,
 
   TableButtonTitleMain: {
     color: colors.filterInactiveTextColor,
     lineHeight: 17,
     fontSize: 12,
-    fontWeight: '500',
+    fontWeight: '500'
   } as TextStyle,
 
   TableButtonTitleSelected: {
-    color: colors.filterActiveTextColor,
+    color: colors.filterActiveTextColor
   } as TextStyle,
 
   TableButtonTitleNotSelected: {
@@ -138,11 +138,11 @@ export const styles = StyleSheet.create({
   } as TextStyle,
 
   IconContainer: {
-    width: 16,
+    width: 16
   } as ViewStyle,
 
   TableRoundButton: {
-    marginLeft: 3,
+    marginLeft: 3
   },
 
   DropdownNumberOfFilters: {
@@ -175,7 +175,7 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'flex-start',
     alignItems: 'center',
-    paddingVertical: 8,
+    paddingVertical: 8
   } as ViewStyle,
 
   CheckBoxContainerStyle: {
@@ -189,11 +189,11 @@ export const styles = StyleSheet.create({
     fontSize: 14,
     fontWeight: '500',
     color: colors.palette.white,
-    marginLeft: 8,
+    marginLeft: 8
   } as TextStyle,
 
   RadioButtonTitleSelected: {
-    color: colors.filterActiveTextColor,
+    color: colors.filterActiveTextColor
   } as TextStyle,
 
   DownArrowIcon: {
@@ -202,14 +202,14 @@ export const styles = StyleSheet.create({
 
   DownArrowIconBuyin: {
     color: colors.filterIconColor,
-    marginLeft: 4,
+    marginLeft: 4
   },
 
   SearchInputContainer: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    height: 30,
+    height: 30
   },
   InputStyle: {
     fontSize: 12,
@@ -224,7 +224,7 @@ export const styles = StyleSheet.create({
   },
 
   ExpandIcon: {
-    marginRight: 16,
-  },
+    marginRight: 16
+  }
 
 })

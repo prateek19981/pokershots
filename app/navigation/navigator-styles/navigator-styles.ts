@@ -1,9 +1,9 @@
 import { MaterialTopTabNavigationOptions } from '@react-navigation/material-top-tabs'
-import { Dimensions } from 'react-native';
+import { Dimensions } from 'react-native'
 
 export const TAB_BAR_TOURNEY_DETAILS_HEIGHT = 55
 export const TAB_BAR_DEFAULT_HEIGHT = 46
-let screenWidth = Dimensions.get("screen").width;
+const screenWidth = Dimensions.get('screen').width
 
 export const makeTopTabBarScreenOptions = (
   colors: any,

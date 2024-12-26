@@ -87,8 +87,6 @@ function setStatusBarHeight() {
       statusBarHeight = STATUSBAR_IP12_HEIGHT
     } else if (windowWidth === IP12MAX_WIDTH && windowHeight === IP12MAX_HEIGHT) {
       statusBarHeight = STATUSBAR_IP12MAX_HEIGHT
-    } else if (false) { // DeviceInfo.hasDynamicIsland()
-      statusBarHeight = STATUSBAR_DYNAMIC_ISLAND_HEIGHT
     }
   }
 }
@@ -305,7 +303,7 @@ export const Device = {
   get brand() { return getBrand() },
   get oSBuildId() { return getOSBuildId() },
   get OS() { return Platform.OS },
-  getDeviceName: async () => {
+  getDeviceName: () => {
     try {
       return DeviceInfo.deviceName
     } catch (e) {

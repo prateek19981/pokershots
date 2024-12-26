@@ -6,7 +6,7 @@ export const styles = StyleSheet.create({
     justifyContent: 'center',
     borderRadius: 16,
     height: 31,
-    width: 51,
+    width: 51
   } as ViewStyle,
 
   ToggleText: {
@@ -20,5 +20,5 @@ export const styles = StyleSheet.create({
     width: 27,
     borderRadius: 27 / 2,
     margin: 2
-  } as ViewStyle,
+  } as ViewStyle
 })

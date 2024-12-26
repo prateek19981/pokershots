@@ -1,26 +1,26 @@
-import { StyleSheet } from "react-native";
-import { colors } from "../../../theme";
+import { StyleSheet } from 'react-native'
+import { colors } from '../../../theme'
 
 export const styles = StyleSheet.create({
   Container: {
     flex: 1,
-    backgroundColor: colors.palette.white,
+    backgroundColor: colors.palette.white
   },
   FilterContainer: {
     backgroundColor: colors.screenBackgroundColorHigh,
     paddingLeft: 16,
     flexDirection: 'row',
-    alignItems: 'center',
+    alignItems: 'center'
   },
   LoaderContainer: {
     flex: 1,
     justifyContent: 'center',
-    alignItems: 'center',
+    alignItems: 'center'
   },
   Row: {
     flexDirection: 'row',
     alignItems: 'center',
-    paddingHorizontal: 20,
+    paddingHorizontal: 20
   },
   ChartTitle: {
     fontSize: 11,
@@ -32,7 +32,7 @@ export const styles = StyleSheet.create({
     marginBottom: 2
   },
   Section: {
-    marginVertical: 10,
+    marginVertical: 10
   },
   Title: {
     fontSize: 18,
@@ -49,19 +49,19 @@ export const styles = StyleSheet.create({
   },
   InfoText: {
     color: colors.inverseWhiteBlackColor,
-    fontSize: 10,
+    fontSize: 10
   },
   SubText: {
     fontSize: 12,
     color: colors.palette.grey169,
     marginBottom: 10,
-    paddingHorizontal: 20,
+    paddingHorizontal: 20
   },
   ChartContainer: {
     backgroundColor: colors.palette.black249,
     marginVertical: 10,
     paddingVertical: 30,
-    paddingHorizontal: 20,
+    paddingHorizontal: 20
   },
   FooterContainer: {
     borderRadius: 24,
@@ -72,6 +72,6 @@ export const styles = StyleSheet.create({
   FooterText: {
     fontSize: 12,
     textAlign: 'center',
-    color: colors.palette.grey104,
-  },
-});
+    color: colors.palette.grey104
+  }
+})

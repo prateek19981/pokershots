@@ -1,1 +1,1 @@
-export * from "@baazi-games/rn-icomoon";
+export * from '@baazi-games/rn-icomoon'
