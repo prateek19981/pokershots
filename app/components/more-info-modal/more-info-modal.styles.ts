@@ -4,10 +4,14 @@ import { StyleSheet } from 'react-native'
 
 // Styles
 export const styles = StyleSheet.create({
-  ModalContainerStyle: { flex: 1, justifyContent: 'flex-end' },
+  ModalContainerStyle: {
+    flex: 1,
+    justifyContent: 'flex-end'
+  },
   Container: {
+    flex: 1,
     backgroundColor: colors.palette.white,
-    padding: 16,
+    paddingHorizontal: 16,
     maxHeight: Device.screenHeight * 0.9,
     borderTopLeftRadius: 20,
     borderTopRightRadius: 20,

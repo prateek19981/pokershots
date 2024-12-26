@@ -1,6 +1,6 @@
 import React, { useMemo } from 'react'
 import { View, FlatList } from 'react-native'
-import { MoreInfoModal, ProfileHeader, TabMenu, LoaderView, NetworkError } from '@poker-shots/components'
+import { ProfileHeader, TabMenu, LoaderView, NetworkError } from '@poker-shots/components'
 import { getAvatarImage, getImage } from '@poker-shots/assets'
 import { styles } from './pokershot-home.style'
 import { CashComponentSection } from './cash-section/cash-section'
@@ -94,7 +94,6 @@ export const PokerShotHome = () => {
 
   return (
     <>
-      <MoreInfoModal />
       <View style={styles.container}>
         <FlatList
           data={HomeComponentMappings}

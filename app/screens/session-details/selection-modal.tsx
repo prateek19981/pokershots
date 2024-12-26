@@ -4,8 +4,8 @@ import { CheckBox } from '@rneui/base'
 import { useRef, useState } from 'react'
 import { Text } from 'react-native'
 import { StyleSheet, View, ViewStyle } from 'react-native'
-import { TouchableOpacity } from 'react-native-gesture-handler'
 import { SafeAreaView } from 'react-native-safe-area-context'
+import { CustomTouchableOpacity } from '../../components/custom-touchable-opacity'
 
 interface IUseModalProps {
   options: { label: string; value: string }[]
@@ -29,29 +29,36 @@ export const useSelectionModal = ({ options, title }: IUseModalProps) => {
     modalRef.current?.show()
   }
 
-  const ModalComponent = <SwipeModal
-    tag={'PreflopRangeModal'}
-    ref={(ref) => modalRef.current = ref}
-    isVisible={false}
-    showHeader={false}
-    slideDirection={'bottom'}
-    onBackdropPress={onBackdropPress}
-    containerStyle={styles.ModalContainer}
-  >
-    <View style={styles.SelectionContainer}>
-      <SafeAreaView edges={['bottom']}>
-        <Text style={styles.SelectionTitle}>{title}</Text>
-        {options.map(option => <TouchableOpacity onPress={() => onItemPress(option)}>
-          <View style={styles.LabelContainer}>
-            <Text style={styles.LabelText}>{option.label}</Text>
-            <CheckBox checked={selectedValue === option.value} checkedIcon="dot-circle-o"
-              uncheckedIcon="circle-o" checkedColor={colors.palette.blue04}
-            />
-          </View>
-        </TouchableOpacity>)}
-      </SafeAreaView>
-    </View>
-  </SwipeModal>
+  const ModalComponent = (
+    <SwipeModal
+      tag={'PreflopRangeModal'}
+      ref={(ref) => (modalRef.current = ref)}
+      isVisible={false}
+      showHeader={false}
+      slideDirection={'bottom'}
+      onBackdropPress={onBackdropPress}
+      containerStyle={styles.ModalContainer}
+    >
+      <View style={styles.SelectionContainer}>
+        <SafeAreaView edges={['bottom']}>
+          <Text style={styles.SelectionTitle}>{title}</Text>
+          {options.map((option) => (
+            <CustomTouchableOpacity onPress={() => onItemPress(option)}>
+              <View style={styles.LabelContainer}>
+                <Text style={styles.LabelText}>{option.label}</Text>
+                <CheckBox
+                  checked={selectedValue === option.value}
+                  checkedIcon="dot-circle-o"
+                  uncheckedIcon="circle-o"
+                  checkedColor={colors.palette.blue04}
+                />
+              </View>
+            </CustomTouchableOpacity>
+          ))}
+        </SafeAreaView>
+      </View>
+    </SwipeModal>
+  )
 
   return { selectedValue, openModal, ModalComponent }
 }

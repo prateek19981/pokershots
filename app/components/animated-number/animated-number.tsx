@@ -1,4 +1,3 @@
-
 import React, { FC, memo, useCallback, useEffect, useRef } from 'react'
 import { Animated, StyleProp, TextStyle, View, ViewStyle } from 'react-native'
 import Reanimated, { runOnJS, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated'
@@ -78,11 +77,11 @@ const AnimatedNumberComponent: FC<AnimatedNumberProps> = (props) => {
 
   const onNumberUpdated = onAnimationFinished
     ? (): void => {
-      if (!animationEventSent.current) {
-        animationEventSent.current = true
-        onAnimationFinished?.()
+        if (!animationEventSent.current) {
+          animationEventSent.current = true
+          onAnimationFinished?.()
+        }
       }
-    }
     : null
 
   useEffect(() => {
