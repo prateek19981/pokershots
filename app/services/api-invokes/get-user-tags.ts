@@ -1,10 +1,11 @@
 import { ApiService, API_SUCCESS, getQueryString } from '@baazi-games/js-api-services'
 import { config } from '@poker-shots/config'
 import { API_PATH } from '@poker-shots/constants'
+import { APIResult, BaseApiHandler } from '@poker-shots/types'
 
 export class GetUserTags implements BaseApiHandler {
   /**
-   * Function to invoke GET API to fetch faq and glossary information
+   * Function to invoke GET API to fetch user tags
    */
   async invoke(payload): Promise<APIResult> {
     const queryString = getQueryString(payload)

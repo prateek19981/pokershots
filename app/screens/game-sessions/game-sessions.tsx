@@ -214,17 +214,21 @@ export const GameSessions: React.FC = () => {
   const gameSessionData = useMemo(() => gameSessionsList?.pages.flatMap((page) => page?.records) || [], [gameSessionsList])
   const totalSessionsCount = useMemo(() => gameSessionsList?.pages?.[0]?.sessionCount || 0, [gameSessionsList])
 
-  const HomeDetailComponent = isLoading ? (
-    <ShimmerCardLoader />
-  ) : (
-    <HomeDetailCard showFullCard={false} infoBoxes={getInfoBoxData(playerData)} />
-  )
+  const HomeDetailComponent = isLoading
+    ? (
+      <ShimmerCardLoader />
+    )
+    : (
+      <HomeDetailCard showFullCard={false} infoBoxes={getInfoBoxData(playerData)} />
+    )
 
-  const ChartComponent = isTopHandsLoading ? (
-    <ShimmerCardLoader />
-  ) : (
-    <CustomLineChart datasets={graphDataSet.datasets} labels={graphDataSet.labels} withShadow={true} />
-  )
+  const ChartComponent = isTopHandsLoading
+    ? (
+      <ShimmerCardLoader />
+    )
+    : (
+      <CustomLineChart datasets={graphDataSet.datasets} labels={graphDataSet.labels} withShadow={true} />
+    )
 
   const renderListHeaderComponents = () => (
     <>

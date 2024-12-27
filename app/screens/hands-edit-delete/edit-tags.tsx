@@ -1,31 +1,38 @@
-import { CustomImage, ScreenHeader } from '@poker-shots/components'
-import React, { useState } from 'react'
+import { CustomImage, ListShimmerCardLoader, ScreenHeader } from '@poker-shots/components'
+import React, { useCallback, useState } from 'react'
 import { View, Text, TextInput, TouchableOpacity, Modal } from 'react-native'
 import { EditTagResponse, Tag, UserTagsResponse } from './edit-tags.props'
 import { Api } from '@poker-shots/services'
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
-import { ListShimmerCardLoader } from '../session-details'
 import { getImage } from '@poker-shots/assets'
 import { styles } from './edit-tags.style'
 
 export const EditTagsScreen: React.FC = () => {
   const queryClient = useQueryClient()
-  const [editingTag, setEditingTag] = useState<Tag | null>(null)
-  const [deletingTag, setDeletingTag] = useState<Tag | null>(null)
-  const [newTagName, setNewTagName] = useState('')
-  const [isEditingTagLoading, setIsEditingTagLoading] = useState(false)
-  const [isDeletingTagLoading, setIsDeletingTagLoading] = useState(false)
+  const [tagState, setTagState] = useState({
+    editingTag: null as Tag | null,
+    deletingTag: null as Tag | null,
+    newTagName: '',
+    isEditingTagLoading: false,
+    isDeletingTagLoading: false
+  })
+
+  const handleTagStateUpdate = (updates: Partial<typeof tagState>) => {
+    setTagState((prev) => ({ ...prev, ...updates }))
+  }
 
   // Fetch user tags
   const fetchUserTags = async (): Promise<UserTagsResponse> => {
     const result = await Api.getUserTags({
       user_id: '4045271'
     })
-    setEditingTag(null)
-    setNewTagName('')
-    setDeletingTag(null)
-    setIsEditingTagLoading(false)
-    setIsDeletingTagLoading(false)
+    handleTagStateUpdate({
+      editingTag: null,
+      deletingTag: null,
+      newTagName: '',
+      isEditingTagLoading: false,
+      isDeletingTagLoading: false
+    })
     return result?.msg as UserTagsResponse
   }
 
@@ -35,12 +42,14 @@ export const EditTagsScreen: React.FC = () => {
   })
 
   const editUserTag = async (): Promise<EditTagResponse> => {
-    if (editingTag) {
-      setIsEditingTagLoading(true)
+    if (tagState.editingTag) {
+      handleTagStateUpdate({
+        isEditingTagLoading: true
+      })
       const result = await Api.editUserTag({
         user_id: '4045271',
-        tag_id: editingTag.tag_id,
-        tag_name: newTagName
+        tag_id: tagState.editingTag.tag_id,
+        tag_name: tagState.newTagName
       })
       return result?.msg as EditTagResponse
     }
@@ -53,17 +62,19 @@ export const EditTagsScreen: React.FC = () => {
   const editTagMutation = useMutation<EditTagResponse, Error, void>({
     mutationFn: editUserTag,
     onSuccess: () => {
-      // Refetch the 'items' query after the mutation succeeds
+      // Refetch the 'get-user-tags' query after the mutation succeeds
       queryClient.invalidateQueries(['get-user-tags'])
     }
   })
 
   const deleteUserTag = async (): Promise<EditTagResponse> => {
-    if (deletingTag) {
-      setIsDeletingTagLoading(true)
+    if (tagState.deletingTag) {
+      handleTagStateUpdate({
+        isDeletingTagLoading: true
+      })
       const result = await Api.deleteUserTag({
         user_id: '4045271',
-        tag_id: deletingTag.tag_id
+        tag_id: tagState.deletingTag.tag_id
       })
       return result?.msg as EditTagResponse
     }
@@ -76,57 +87,102 @@ export const EditTagsScreen: React.FC = () => {
   const deleteTagMutation = useMutation<EditTagResponse, Error, void>({
     mutationFn: deleteUserTag,
     onSuccess: () => {
-      // Refetch the 'items' query after the mutation succeeds
+      // Refetch the 'get-user-tags' query after the mutation succeeds
       queryClient.invalidateQueries(['get-user-tags'])
     }
   })
 
-  const handleEditTag = (tag: Tag) => {
-    setEditingTag(tag)
-    setNewTagName(tag.tag)
-  }
+  const handleTagUpdates = useCallback((tag: Tag | null, action: string) => {
+    switch (action) {
+      case 'edit':
+        handleTagStateUpdate({
+          editingTag: tag,
+          newTagName: tag.tag
+        })
+        break
 
-  const handleSaveTag = () => {
-    editTagMutation.mutate()
-  }
+      case 'save':
+        editTagMutation.mutate()
+        break
 
-  const handleCancelEdit = () => {
-    setEditingTag(null)
-    setNewTagName('')
-  }
+      case 'cancel':
+        handleTagStateUpdate({
+          editingTag: null,
+          deletingTag: null,
+          newTagName: ''
+        })
+        break
 
-  const handleDeleteTag = (tag: Tag) => {
-    setDeletingTag(tag)
-  }
+      case 'delete':
+        handleTagStateUpdate({
+          deletingTag: tag
+        })
+        break
 
-  const handleConfirmDelete = () => {
-    deleteTagMutation.mutate()
-  }
+      case 'confirm':
+        deleteTagMutation.mutate()
+        break
 
-  const handleCancelDelete = () => {
-    setDeletingTag(null)
-  }
+      default:
+        break
+    }
+  }, [])
+  // const handleEditTag = (tag: Tag) => {
+  //   handleTagStateUpdate({
+  //     editingTag: tag,
+  //     newTagName: tag.tag
+  //   })
+  // }
+
+  // const handleSaveTag = () => {
+  //   editTagMutation.mutate()
+  // }
+
+  // const handleCancelEdit = () => {
+  //   handleTagStateUpdate({
+  //     editingTag: null,
+  //     newTagName: ''
+  //   })
+  // }
+
+  // const handleDeleteTag = (tag: Tag) => {
+  //   handleTagStateUpdate({
+  //     deletingTag: tag
+  //   })
+  // }
+
+  // const handleConfirmDelete = () => {
+  //   deleteTagMutation.mutate()
+  // }
+
+  // const handleCancelDelete = () => {
+  //   handleTagStateUpdate({
+  //     deletingTag: null
+  //   })
+  // }
+
+  const { editingTag, deletingTag, newTagName, isEditingTagLoading, isDeletingTagLoading } = tagState
 
   if (isLoading) {
     return <ListShimmerCardLoader />
   }
 
   return (
-    <View style={styles.container}>
+    <View style={styles.Container}>
       <ScreenHeader title={'Edit Tags'} />
-      <View style={styles.tagContainer}>
+      <View style={styles.TagContainer}>
         {data?.map((tag, index) => (
-          <View key={index} style={styles.tagItem}>
-            <View style={styles.tagNameContainer}>
-              <CustomImage source={getImage('tag_icon')} resizeMode="contain" style={styles.tagIcon} />
-              <Text style={styles.tagText}>{tag.tag}</Text>
+          <View key={index} style={styles.TagItem}>
+            <View style={styles.TagNameContainer}>
+              <CustomImage source={getImage('tag_icon')} resizeMode="contain" style={styles.TagIcon} />
+              <Text style={styles.TagText}>{tag.tag}</Text>
             </View>
-            <View style={styles.actionContainer}>
-              <TouchableOpacity style={styles.actionButton} onPress={() => handleEditTag(tag)}>
-                <CustomImage source={getImage('edit_icon')} resizeMode="contain" style={styles.tagIcon} />
+            <View style={styles.ActionContainer}>
+              <TouchableOpacity style={styles.ActionButton} onPress={() => handleTagUpdates(tag, 'edit')}>
+                <CustomImage source={getImage('edit_icon')} resizeMode="contain" style={styles.TagIcon} />
               </TouchableOpacity>
-              <TouchableOpacity style={styles.actionButton} onPress={() => handleDeleteTag(tag)}>
-                <CustomImage source={getImage('delete_icon')} resizeMode="contain" style={styles.tagIcon} />
+              <TouchableOpacity style={styles.ActionButton} onPress={() => handleTagUpdates(tag, 'delete')}>
+                <CustomImage source={getImage('delete_icon')} resizeMode="contain" style={styles.TagIcon} />
               </TouchableOpacity>
             </View>
           </View>
@@ -135,16 +191,21 @@ export const EditTagsScreen: React.FC = () => {
 
       {editingTag && (
         <Modal visible={!!editingTag} animationType="slide" transparent>
-          <View style={styles.modalContainer}>
-            <View style={styles.modalContent}>
-              <Text style={styles.modalTitle}>Edit Your Tag</Text>
-              <TextInput style={styles.modalInput} value={newTagName} onChangeText={setNewTagName} placeholder="Tag name" />
-              <View style={styles.modalButtonContainer}>
-                <TouchableOpacity style={styles.editModal} onPress={handleCancelEdit}>
-                  <Text style={styles.btncancel}>Cancel</Text>
+          <View style={styles.ModalContainer}>
+            <View style={styles.ModalContent}>
+              <Text style={styles.ModalTitle}>Edit Your Tag</Text>
+              <TextInput
+                style={styles.ModalInput}
+                value={newTagName}
+                onChangeText={(text) => handleTagStateUpdate({ newTagName: text })}
+                placeholder="Tag name"
+              />
+              <View style={styles.ModalButtonContainer}>
+                <TouchableOpacity style={styles.EditModal} onPress={() => handleTagUpdates(null, 'cancel')}>
+                  <Text style={styles.BtnCancel}>Cancel</Text>
                 </TouchableOpacity>
-                <TouchableOpacity style={styles.modalButton} onPress={handleSaveTag}>
-                  <Text style={styles.modalButtonText}>{isEditingTagLoading ? 'Saving tag...' : 'Save'}</Text>
+                <TouchableOpacity style={styles.ModalButton} onPress={() => handleTagUpdates(editingTag, 'save')}>
+                  <Text style={styles.ModalButtonText}>{isEditingTagLoading ? 'Saving tag...' : 'Save'}</Text>
                 </TouchableOpacity>
               </View>
             </View>
@@ -154,19 +215,19 @@ export const EditTagsScreen: React.FC = () => {
 
       {deletingTag && (
         <Modal visible={!!deletingTag} animationType="slide" transparent>
-          <View style={styles.modalContainer}>
-            <View style={styles.modalContent}>
-              <View style={styles.modalDelete}>
-                <CustomImage source={getImage('delete_icon')} resizeMode="contain" style={styles.confirmDelete} />
+          <View style={styles.ModalContainer}>
+            <View style={styles.ModalContent}>
+              <View style={styles.ModalDelete}>
+                <CustomImage source={getImage('delete_icon')} resizeMode="contain" style={styles.ConfirmDelete} />
               </View>
-              <Text style={styles.modalBody}>Are you sure you want to delete the tag?</Text>
-              <Text style={styles.modalBody}>{deletingTag.tag}</Text>
-              <View style={styles.modalButtonContainer}>
-                <TouchableOpacity style={styles.editModal} onPress={handleCancelDelete}>
-                  <Text style={styles.modalCancelBtn}>Cancel</Text>
+              <Text style={styles.ModalBody}>Are you sure you want to delete the tag?</Text>
+              <Text style={styles.ModalBody}>{deletingTag.tag}</Text>
+              <View style={styles.ModalButtonContainer}>
+                <TouchableOpacity style={styles.EditModal} onPress={() => handleTagUpdates(null, 'cancel')}>
+                  <Text style={styles.ModalCancelBtn}>Cancel</Text>
                 </TouchableOpacity>
-                <TouchableOpacity style={styles.modalButton} onPress={handleConfirmDelete}>
-                  <Text style={styles.btnDelete}>{isDeletingTagLoading ? 'Deleting tag...' : 'Delete'}</Text>
+                <TouchableOpacity style={styles.ModalButton} onPress={() => handleTagUpdates(deletingTag, 'confirm')}>
+                  <Text style={styles.BtnDelete}>{isDeletingTagLoading ? 'Deleting tag...' : 'Delete'}</Text>
                 </TouchableOpacity>
               </View>
             </View>

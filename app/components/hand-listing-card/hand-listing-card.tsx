@@ -97,7 +97,7 @@ export const HandListingCard = (props: HandListingCardProps): JSX.Element => {
         <View style={styles.DateContainer}>
           <Text style={styles.Date}>{startDateTime}</Text>
           <TouchableOpacity onPress={onBookmarkClick}>
-            <CustomImage source={getImage('bookmark_icon')} style={styles.bookmarkIcon} />
+            <CustomImage source={getImage('bookmark_icon')} style={styles.BookmarkIcon} />
           </TouchableOpacity>
         </View>
       </View>
@@ -172,30 +172,26 @@ export const HandListingCard = (props: HandListingCardProps): JSX.Element => {
         {/* Replay Hand Section */}
         {showHandPlayIcon ? (
           <TouchableOpacity hitSlop={HAND_HISTORY_HIT_SLOP} style={styles.HandPlayButton} onPress={onHandPlayPress}>
-            <CustomImage
-              source={require('../../assets/images/session-listing-card/play-icon.webp')}
-              resizeMode="contain"
-              style={styles.AmountSectionIcon}
-            />
+            <CustomImage source={getImage('session_listing_play_icon')} resizeMode="contain" style={styles.AmountSectionIcon} />
             <Text style={styles.ReplayText}>Replay Hand</Text>
           </TouchableOpacity>
         ) : null}
       </View>
       {editingTag && (
         <Modal visible={!!editingTag} animationType="slide" transparent>
-          <View style={styles.modalContainer}>
-            <View style={styles.modalContent}>
-              <View style={styles.modalHeader}>
-                <CustomImage source={getImage('tag_icon')} resizeMode="contain" style={styles.tagIcon} />
-                <Text style={styles.modalTitle}>Add Hand to existing tags</Text>
+          <View style={styles.ModalContainer}>
+            <View style={styles.ModalContent}>
+              <View style={styles.ModalHeader}>
+                <CustomImage source={getImage('tag_icon')} resizeMode="contain" style={styles.TagIcon} />
+                <Text style={styles.ModalTitle}>Add Hand to existing tags</Text>
               </View>
-              {/* <TextInput style={styles.modalInput} value={newTagName} onChangeText={setNewTagName} placeholder="Tag name" /> */}
-              <View style={styles.modalButtonContainer}>
-                <TouchableOpacity style={styles.editModal} onPress={handleCancelEdit}>
-                  <Text style={styles.btncancel}>Cancel</Text>
+              {/* <TextInput style={styles.ModalInput} value={newTagName} onChangeText={setNewTagName} placeholder="Tag name" /> */}
+              <View style={styles.ModalButtonContainer}>
+                <TouchableOpacity style={styles.EditModal} onPress={handleCancelEdit}>
+                  <Text style={styles.BtnCancel}>Cancel</Text>
                 </TouchableOpacity>
-                <TouchableOpacity style={styles.modalButton} onPress={handleSaveTag}>
-                  <Text style={styles.modalButtonText}>Save</Text>
+                <TouchableOpacity style={styles.ModalButton} onPress={handleSaveTag}>
+                  <Text style={styles.ModalButtonText}>Save</Text>
                 </TouchableOpacity>
               </View>
             </View>

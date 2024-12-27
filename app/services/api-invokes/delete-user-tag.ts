@@ -1,10 +1,11 @@
 import { ApiService, API_SUCCESS } from '@baazi-games/js-api-services'
 import { config } from '@poker-shots/config'
 import { API_PATH } from '@poker-shots/constants'
+import { APIResult, BaseApiHandler } from '@poker-shots/types'
 
 export class DeleteUserTag implements BaseApiHandler {
   /**
-   * Function to invoke GET API to fetch faq and glossary information
+   * Function to invoke POST API to delete user tag
    */
   async invoke(payload): Promise<APIResult> {
     const response = await ApiService.getInstance().post(API_PATH.DELETE_USER_TAG, payload, {

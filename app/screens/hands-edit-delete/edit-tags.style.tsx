@@ -2,7 +2,7 @@ import { colors } from '@poker-shots/theme'
 import { StyleSheet } from 'react-native'
 
 export const styles = StyleSheet.create({
-  container: {
+  Container: {
     flex: 1,
     backgroundColor: colors.palette.white
   },
@@ -19,11 +19,11 @@ export const styles = StyleSheet.create({
     paddingTop: 50
   },
 
-  tagContainer: {
+  TagContainer: {
     marginTop: 16
   },
 
-  tagItem: {
+  TagItem: {
     alignItems: 'center',
     borderBottomColor: colors.palette.greyE5,
     borderColor: colors.palette.greyE9E,
@@ -37,73 +37,73 @@ export const styles = StyleSheet.create({
     paddingVertical: 8
   },
 
-  tagNameContainer: {
+  TagNameContainer: {
     marginLeft: 6,
     flexDirection: 'row',
     alignItems: 'center'
   },
-  tagIcon: {
+  TagIcon: {
     height: 32,
     width: 32,
     marginRight: 8
   },
-  confirmDelete: {
+  ConfirmDelete: {
     height: 72,
     width: 72
   },
 
-  tagText: {
+  TagText: {
     fontSize: 16
   },
-  actionContainer: {
+  ActionContainer: {
     flexDirection: 'row',
     marginRight: 6
   },
-  actionButton: {
+  ActionButton: {
     marginLeft: 16
   },
-  modalContainer: {
+  ModalContainer: {
     flex: 1,
     backgroundColor: colors.palette.black05,
     justifyContent: 'flex-end',
     alignItems: 'center'
   },
-  modalContent: {
+  ModalContent: {
     backgroundColor: colors.palette.white,
     width: '100%',
     padding: 20,
     borderTopLeftRadius: 16,
     borderTopRightRadius: 16
   },
-  modalTitle: {
+  ModalTitle: {
     fontSize: 18,
     fontWeight: 'bold',
     marginBottom: 16
   },
 
-  modalDelete: {
+  ModalDelete: {
     justifyContent: 'center',
     alignItems: 'center',
     marginBottom: 20
   },
 
-  modalBody: {
+  ModalBody: {
     marginBottom: 20,
     textAlign: 'center'
   },
 
-  modalInput: {
+  ModalInput: {
     borderWidth: 1,
     borderColor: colors.palette.greyCC,
     padding: 12,
     marginBottom: 16,
     borderRadius: 8
   },
-  modalButtonContainer: {
+  ModalButtonContainer: {
     flexDirection: 'row',
     justifyContent: 'space-between'
   },
-  modalButton: {
+  ModalButton: {
     backgroundColor: colors.palette.blue04,
     paddingVertical: 12,
     paddingHorizontal: 20,
@@ -113,7 +113,7 @@ export const styles = StyleSheet.create({
     height: 48
   },
 
-  editModal: {
+  EditModal: {
     backgroundColor: colors.palette.white,
     paddingVertical: 12,
     paddingHorizontal: 20,
@@ -125,24 +125,24 @@ export const styles = StyleSheet.create({
     color: colors.palette.black
   },
 
-  btncancel: {
+  BtnCancel: {
     fontSize: 16,
     textAlign: 'center',
     color: colors.palette.black
   },
 
-  btnDelete: {
+  BtnDelete: {
     color: colors.palette.white,
     fontSize: 16,
     textAlign: 'center'
   },
 
-  modalButtonText: {
+  ModalButtonText: {
     color: colors.palette.white,
     fontSize: 16,
     textAlign: 'center'
   },
-  modalCancelBtn: {
+  ModalCancelBtn: {
     color: colors.palette.black,
     fontSize: 16,
     textAlign: 'center'
