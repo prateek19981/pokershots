@@ -17,22 +17,22 @@ export const OpponentsOverview = (props: OpponentsOverviewProps) => {
     {
       title: 'Number Of Hands',
       value: info?.numberOfHands,
-      backgroundColor: colors.palette.purpleAFF,
+      backgroundColor: colors.palette.purpleAFF
     },
     {
       title: 'Winning Amount',
       value: info?.winningAmount,
-      backgroundColor: colors.palette.green9B0,
+      backgroundColor: colors.palette.green9B0
     },
     {
       title: 'Winning | Losing Hands',
       value: info?.winningAndLosingHands,
-      backgroundColor: colors.palette.yellowFAF,
+      backgroundColor: colors.palette.yellowFAF
     },
     {
       title: 'Win Rate',
       value: info?.winRate,
-      backgroundColor: colors.palette.redFFC,
+      backgroundColor: colors.palette.redFFC
     }
   ]
 
@@ -42,8 +42,8 @@ export const OpponentsOverview = (props: OpponentsOverviewProps) => {
         infoBoxes={OPPONENTS_OVERVIEW}
         customStyle={styles.CardStyle}
         customWidth={(Device.screenWidth - 60) / 2}
-        showHeader={false}
-        showFullCard={false}
+        showTimePlayed={false}
+        showHomeDetailsContainer={false}
       />
       {listTitle ? <Text style={styles.Title}>{listTitle}</Text> : null}
     </>

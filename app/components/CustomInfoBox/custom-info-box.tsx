@@ -9,9 +9,9 @@ import { CustomImage } from '@poker-shots/components'
 export interface InfoBoxItemInterface {
   title: string
   value: string
-  width: number
-  height: number
   backgroundColor: string
+  height?: number
+  width?: number
   chipContent?: string
   isTopHand?: boolean
   customInfoBoxContainerStyle?: StyleProp<ViewStyle>
@@ -72,7 +72,7 @@ const InfoBoxItem = (props: InfoBoxItemInterface) => {
         )}
       </View>
       <View style={styles.Content}>
-        {isTopHand ? renderDeck() : <Text style={[styles.Value, valueStyling, customInfoBoxValueStyle]}>{value || ''}</Text>}
+        {isTopHand ? renderDeck() : <Text style={[styles.Value, valueStyling, customInfoBoxValueStyle]}>{value || '-'}</Text>}
         {isDecorator && <CustomImage source={getImage('info_box_decorator')} style={styles.InfoBoxDecorator} />}
       </View>
     </View>

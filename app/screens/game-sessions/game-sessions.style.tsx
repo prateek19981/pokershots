@@ -1,4 +1,4 @@
-import { colors } from '@poker-shots/theme'
+import { colors, fonts } from '@poker-shots/theme'
 import { Device } from '@poker-shots/utils'
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 
@@ -12,12 +12,23 @@ export const styles = StyleSheet.create({
     paddingBottom: 150
   },
 
+  InfoBoxTitle: {
+    fontSize: 12,
+    fontFamily: fonts.regular
+  } as TextStyle,
+
+  InfoBoxValue: {
+    fontSize: 20,
+    fontFamily: fonts.bold
+  } as TextStyle,
+
   HomeDetailsContainer: { flex: 1 },
 
   FilterContainer: {
     backgroundColor: colors.screenBackgroundColorHigh,
-    paddingVertical: 5
-  },
+    paddingVertical: 5,
+    paddingHorizontal: 16
+  } as ViewStyle,
 
   SummaryContainer: {
     backgroundColor: colors.palette.white,

@@ -22,7 +22,9 @@ export const AllImages = [
   'delete_icon',
   'warning_icon',
   'bookmark_icon',
-  'pb_logo'
+  'pb_logo',
+  'tournament_rank_icon',
+  'tournament_trophy'
 ] as const
 
 export type ImageType = (typeof AllImages)[number]
@@ -48,7 +50,9 @@ export const remoteImageMap: Record<ImageType, { uri: string } | null> = {
   delete_icon: getRemoteSource('https://res.cloudinary.com/dwazskky2/image/upload/v1735156482/delete_icon_c3w0wt.webp'),
   warning_icon: getRemoteSource('https://res.cloudinary.com/dwazskky2/image/upload/v1735155891/warning_jtu42v.webp'),
   bookmark_icon: getRemoteSource('https://res.cloudinary.com/dwazskky2/image/upload/v1735124590/bookmark_tnnn6s.webp'),
-  pb_logo: require('./hand-info/pb-logo.webp')
+  pb_logo: require('./hand-info/pb-logo.webp'),
+  tournament_rank_icon: getSource(require('./tournament/rank-icon.webp')),
+  tournament_trophy: getSource(require('./tournament/tournament-trophy.webp'))
 }
 
 export type RemoteImageType = keyof typeof remoteImageMap

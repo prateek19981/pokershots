@@ -29,7 +29,10 @@ export const API_PATH = {
   EDIT_USER_TAG: 'v1/tags/edit',
   DELETE_USER_TAG: 'v1/tags/delete',
   GET_STATS: '/v2/stats/',
-  GET_OFP_STATS: '/v1/stats/open-face-poker'
+  GET_OFP_STATS: '/v1/stats/open-face-poker',
+  GET_TOURNAMENT_OVERVIEW: '/mycareer/tournament/v2/overview',
+  GET_TOURNAMENT_SESSIONS: '/tournament/v2/tournamentdetails',
+  GET_TOURNAMENT_HAND_DETAIL: '/tournament/v1/tournamenthanddetails'
 }
 
 // Axios config

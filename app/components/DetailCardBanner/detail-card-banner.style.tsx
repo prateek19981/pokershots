@@ -1,46 +1,50 @@
-import { palette } from '@poker-shots/theme'
-import { StyleSheet } from 'react-native'
+import { StyleSheet, ViewStyle, TextStyle, ImageStyle } from 'react-native'
+import { colors, fonts } from '@poker-shots/theme'
 
-// Styles
 export const styles = StyleSheet.create({
-  bannerBox: {
+  BannerContainer: {
     height: 100,
     width: '100%',
-    backgroundColor: palette.orange215,
+    backgroundColor: colors.palette.orange215,
     borderRadius: 16,
     marginTop: 8
-  },
-  banner: {
+  } as ViewStyle,
+
+  BannerContentContainer: {
     height: 100,
     borderRadius: 16,
-    marginTop: 8,
-    padding: 16,
     flexDirection: 'row',
     justifyContent: 'space-between'
-  },
-  image: {
+  } as ViewStyle,
+
+  BannerDecoratorImage: {
     position: 'absolute',
-    top: 0, // Distance from the top
-    right: 0, // Distance from the right
-    width: 100, // Image width
-    height: 50 // Image height
-  },
-  bannerContent: {
+    top: 0,
+    right: 0,
+    width: 100,
+    height: 50
+  } as ImageStyle,
+
+  BannerContent: {
+    marginTop: 8,
+    padding: 16,
     flexDirection: 'column',
     justifyContent: 'space-between'
-  },
+  } as ViewStyle,
+
   bannerButton: {
     flexDirection: 'row',
     gap: 8,
-    backgroundColor: palette.black000,
+    backgroundColor: colors.palette.black000,
     alignSelf: 'flex-start',
     paddingHorizontal: 8,
     paddingVertical: 4,
     borderRadius: 16,
     fontSize: 12
   },
+
   navigate: {
-    backgroundColor: palette.white,
+    backgroundColor: colors.palette.white,
     height: 16,
     width: 16,
     borderRadius: 8,
@@ -48,19 +52,22 @@ export const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center'
   },
-  bannerTitle: {
-    color: palette.black,
+
+  BannerTitle: {
+    color: colors.palette.black,
     fontSize: 16,
     fontWeight: 'bold'
-  },
-  bannerSubTitle: {
-    color: palette.black,
+  } as TextStyle,
+
+  BannerSubTitle: {
+    color: colors.palette.black,
     fontSize: 10,
     fontWeight: '500'
-  },
-  bannerImage: {
+  } as TextStyle,
+
+  BannerImage: {
     height: 100,
     width: 100,
     marginRight: 16
-  }
+  } as ImageStyle
 })
