@@ -94,6 +94,12 @@ export const ScreensMap = {
     label: 'Game Career',
     route: '/game-career',
     component: Screens.GameCareer
+  },
+  HandInfoScreen: {
+    name: 'HandInfoScreen',
+    label: 'Hand Info',
+    route: '/hand-info',
+    component: Screens.HandInfo
   }
 } as const
 

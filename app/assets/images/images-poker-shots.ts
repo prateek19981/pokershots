@@ -15,7 +15,10 @@ export const AllImages = [
   'session_listing_amount',
   'session_listing_profit',
   'session_listing_loss',
-  'info_box_decorator'
+  'info_box_decorator',
+  'bomb_pot_bomb_icon',
+  'tags_bookmark',
+  'edit'
 ] as const
 export type ImageType = (typeof AllImages)[number]
 
@@ -33,7 +36,10 @@ export const remoteImageMap: Record<ImageType, { uri: string } | null> = {
   session_listing_card_deck: getSource(require('../images/session-listing-card/card-deck.webp')),
   session_listing_amount: getSource(require('../images/session-listing-card/amount.webp')),
   session_listing_profit: getSource(require('../images/session-listing-card/profit.webp')),
-  session_listing_loss: getSource(require('../images/session-listing-card/loss.webp'))
+  session_listing_loss: getSource(require('../images/session-listing-card/loss.webp')),
+  bomb_pot_bomb_icon: require('./hand-info/bomb-pot-bomb-icon.webp'),
+  tags_bookmark: require('./hand-info/tags-bookmark.webp'),
+  edit: require('./tagged-hands/edit.webp')
 }
 
 export type RemoteImageType = keyof typeof remoteImageMap
