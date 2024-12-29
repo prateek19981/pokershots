@@ -21,8 +21,10 @@ export const AllImages = [
   'edit_icon',
   'delete_icon',
   'warning_icon',
-  'bookmark_icon'
+  'bookmark_icon',
+  'pb_logo'
 ] as const
+
 export type ImageType = (typeof AllImages)[number]
 
 export const STATIC_IMAGE_CONFIG_BASE_URL = `${config.STATIC_IMAGE_CONFIG_BASE_URL}/assets/pokershots`
@@ -45,7 +47,8 @@ export const remoteImageMap: Record<ImageType, { uri: string } | null> = {
   edit_icon: getRemoteSource('https://res.cloudinary.com/dwazskky2/image/upload/v1735156482/edit_icon_up0iy0.webp'),
   delete_icon: getRemoteSource('https://res.cloudinary.com/dwazskky2/image/upload/v1735156482/delete_icon_c3w0wt.webp'),
   warning_icon: getRemoteSource('https://res.cloudinary.com/dwazskky2/image/upload/v1735155891/warning_jtu42v.webp'),
-  bookmark_icon: getRemoteSource('https://res.cloudinary.com/dwazskky2/image/upload/v1735124590/bookmark_tnnn6s.webp')
+  bookmark_icon: getRemoteSource('https://res.cloudinary.com/dwazskky2/image/upload/v1735124590/bookmark_tnnn6s.webp'),
+  pb_logo: require('./hand-info/pb-logo.webp')
 }
 
 export type RemoteImageType = keyof typeof remoteImageMap

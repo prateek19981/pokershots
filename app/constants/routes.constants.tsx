@@ -94,6 +94,12 @@ export const ScreensMap = {
     label: 'Game Career',
     route: '/game-career',
     component: Screens.GameCareer
+  }, 
+  AnalyseTaggedHandsScreen: {
+    name: 'AnalyseTaggedHandsScreen',
+    label: 'Analyse Tagged Hands',
+    route: '/analyse-tagged-hands',
+    component: Screens.AnalyseTaggedHands
   }
 } as const
 

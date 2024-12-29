@@ -40,7 +40,7 @@ export const MORE_INFO_MODAL_CONFIG = [
         iconName: 'git-branch',
         navigationParams: { screen: 'PreflopRange' }
       },
-      { title: 'Analyse Tagged Hands', iconName: 'bar-chart', navigationParams: null },
+      { title: 'Analyse Tagged Hands', iconName: 'bar-chart', navigationParams: { screen: 'AnalyseTaggedHandsScreen' } },
       { title: 'Odds Calculator', iconName: 'calculator', navigationParams: null }
     ]
   },

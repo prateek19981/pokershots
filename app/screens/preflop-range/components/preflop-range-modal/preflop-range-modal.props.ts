@@ -57,3 +57,13 @@ export const PreflopActionSubText = {
   subText2: 'times and won ',
   subText3: 'time'
 }
+
+export const PREFLOP_RANGE_MODAL_FILTERS = [
+  { title: PREFLOP_RANGE_MODAL_FILTERS_TITLE.ALL, key: PREFLOP_RANGE_MODAL_FILTERS_KEY.ALL, enabled: true, order: 1 },
+  { title: PREFLOP_RANGE_MODAL_FILTERS_TITLE.BB, key: PREFLOP_RANGE_MODAL_FILTERS_KEY.BB, enabled: true, order: 2 },
+  { title: PREFLOP_RANGE_MODAL_FILTERS_TITLE.SB, key: PREFLOP_RANGE_MODAL_FILTERS_KEY.SB, enabled: true, order: 3 },
+  { title: PREFLOP_RANGE_MODAL_FILTERS_TITLE.UTG, key: PREFLOP_RANGE_MODAL_FILTERS_KEY.UTG, enabled: true, order: 4 },
+  { title: PREFLOP_RANGE_MODAL_FILTERS_TITLE.UTG_PLUS, key: PREFLOP_RANGE_MODAL_FILTERS_KEY.UTG_PLUS, enabled: true, order: 5 }
+]
+
+export type PreflopAction = {key: PREFLOP_ACTIONS_ENUM, value: UserCardsType[keyof UserCardsType]}

@@ -1,6 +1,6 @@
+import { StyleSheet, ViewStyle } from 'react-native'
 import { colors } from '@poker-shots/theme'
 import { Device } from '@poker-shots/utils'
-import { StyleSheet } from 'react-native'
 
 export const styles = StyleSheet.create({
   detailsContainer: {
@@ -20,31 +20,27 @@ export const styles = StyleSheet.create({
     },
     shadowOpacity: 1,
     shadowRadius: 6,
-    elevation: 10
-  },
+    elevation: 14
+  } as ViewStyle,
+
   detailCardHeader: {
     flexDirection: 'row',
     justifyContent: 'space-between'
   },
+
   containerWithoutStyles: {
     width: Device.screenWidth,
     marginBottom: 0,
     marginHorizontal: 0,
     borderRadius: 0
-  },
+  } as ViewStyle,
+
   heading: {
     fontSize: 26,
     fontWeight: '800'
-  },
-  childBox: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignContent: 'center',
-    flexWrap: 'wrap',
-    marginTop: 8,
-    gap: 16
-  },
-  Value: {
-    fontSize: 22 * Device.tableScale
-  }
+  } as ViewStyle,
+
+  ChildBox: {
+    marginTop: 8
+  } as ViewStyle
 })

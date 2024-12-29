@@ -6,26 +6,19 @@ import { FilterButtonsNew } from '@poker-shots/components'
 import { Api } from '@poker-shots/services'
 import {
   PREFLOP_ACTIONS_ENUM,
-  PREFLOP_RANGE_MODAL_FILTERS_KEY,
-  PREFLOP_RANGE_MODAL_FILTERS_TITLE,
   PreflopActionsComponentProps,
   PreflopModalRef,
   PreflopRangeData,
-  PreflopActionSubText
+  PreflopActionSubText,
+  PREFLOP_RANGE_MODAL_FILTERS,
+  UserCardsType,
+  PreflopAction
 } from './preflop-range-modal.props'
-
-const PREFLOP_RANGE_MODAL_FILTERS = [
-  { title: PREFLOP_RANGE_MODAL_FILTERS_TITLE.ALL, key: PREFLOP_RANGE_MODAL_FILTERS_KEY.ALL, enabled: true, order: 1 },
-  { title: PREFLOP_RANGE_MODAL_FILTERS_TITLE.BB, key: PREFLOP_RANGE_MODAL_FILTERS_KEY.BB, enabled: true, order: 2 },
-  { title: PREFLOP_RANGE_MODAL_FILTERS_TITLE.SB, key: PREFLOP_RANGE_MODAL_FILTERS_KEY.SB, enabled: true, order: 3 },
-  { title: PREFLOP_RANGE_MODAL_FILTERS_TITLE.UTG, key: PREFLOP_RANGE_MODAL_FILTERS_KEY.UTG, enabled: true, order: 4 },
-  { title: PREFLOP_RANGE_MODAL_FILTERS_TITLE.UTG_PLUS, key: PREFLOP_RANGE_MODAL_FILTERS_KEY.UTG_PLUS, enabled: true, order: 5 }
-]
 
 const PreflopActionsComponent = (props: PreflopActionsComponentProps): JSX.Element => {
   const { headingText, preflopActionData } = props
 
-  const preflopActions = [
+  const preflopActions: PreflopAction[] = [
     { key: PREFLOP_ACTIONS_ENUM.RAISE, value: preflopActionData?.raise },
     { key: PREFLOP_ACTIONS_ENUM.CALL, value: preflopActionData?.call },
     { key: PREFLOP_ACTIONS_ENUM.CHECK, value: preflopActionData?.check },
@@ -37,10 +30,10 @@ const PreflopActionsComponent = (props: PreflopActionsComponentProps): JSX.Eleme
     <View style={styles.PreflopActionsContainer}>
       <Text style={styles.PreflopActionsHeading}>{headingText}</Text>
       <View style={styles.PreflopActionsItemContainer}>
-        {preflopActions.map((item, index) => (
+        {preflopActions.map((item: PreflopAction, index: number) => (
           <View key={index} style={styles.PreflopActionItem}>
             <View>
-              <Text style={styles.PreflopActionItemValue}>{item?.value || 0}</Text>
+              <Text style={styles.PreflopActionItemValue}>{`${item?.value || 0}%`}</Text>
               <Text style={styles.PreflopActionItemKey}>{item?.key}</Text>
             </View>
             {index !== preflopActions.length - 1 && <View style={styles.PreflopActionItemLineBreak} />}
@@ -51,7 +44,9 @@ const PreflopActionsComponent = (props: PreflopActionsComponentProps): JSX.Eleme
         <Text style={styles.PreflopActionSubText}>{`${PreflopActionSubText?.subText1 || 'You were dealt'}`}</Text>
         <Text style={[styles.PreflopActionSubText, styles.PreflopActionSubTextBold]}>{`${preflopActionData?.cardCount || 0} `}</Text>
         <Text style={styles.PreflopActionSubText}>{`${PreflopActionSubText?.subText2 || 'times and won '}`}</Text>
-        <Text style={[styles.PreflopActionSubText, styles.PreflopActionSubTextBold]}>{`${preflopActionData?.wonCount || 0}(${preflopActionData?.timesWonPerc || 0}%) `}</Text>
+        <Text style={[styles.PreflopActionSubText, styles.PreflopActionSubTextBold]}>{`${preflopActionData?.wonCount || 0}(${
+          preflopActionData?.timesWonPerc || 0
+        }%) `}</Text>
         <Text style={styles.PreflopActionSubText}>{`${PreflopActionSubText?.subText3 || 'time'}`}</Text>
       </View>
     </View>
@@ -79,7 +74,7 @@ export const PreflopRangeModal = forwardRef((_, ref: Ref<PreflopModalRef>) => {
 
   const show = async (firstCard: string, secondCard: string, cardType: string): Promise<void> => {
     try {
-      setPreflopRangeData({ firstCard, secondCard, cardType })
+      setPreflopRangeData((prevState) => ({ ...prevState, firstCard, secondCard, cardType }))
       const data = await fetchPreflopModalData(firstCard, secondCard, cardType)
       const { userCards, top10PlayersCards } = data?.msg ?? {}
       setPreflopRangeData((prevState) => ({ ...prevState, userCards, top10PlayersCards }))

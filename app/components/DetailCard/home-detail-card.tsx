@@ -1,11 +1,13 @@
 import React from 'react'
 import { Text, TouchableWithoutFeedback, View } from 'react-native'
 import { styles } from './home-detail-card.style'
-import { CustomInfoBox } from '../CustomInfoBox'
 import { DetailCardBanner } from '../DetailCardBanner'
 import { CustomImageSource } from '../custom-image'
 import { colors } from '@poker-shots/theme'
 import Icon from '@expo/vector-icons/EvilIcons'
+import { Device } from '@poker-shots/utils'
+import { BannerCard } from './banner-card'
+import { CustomInfoBox, InfoBoxItemInterface } from '../CustomInfoBox'
 
 interface ICustomInfoBoxData {
   title?: string
@@ -19,7 +21,7 @@ interface ICustomInfoBoxData {
 interface IHomeDetailCardProps {
   period?: string
   timePlayed?: string
-  infoBoxes: ICustomInfoBoxData[]
+  infoBoxes: InfoBoxItemInterface[]
   onPress?: () => void
   showFullCard?: boolean
   bannerTitle?: string
@@ -29,9 +31,42 @@ interface IHomeDetailCardProps {
   customWidth?: number
 }
 
+const INFO_BOXES = [
+  {
+    title: 'Sessions Played',
+    value: '443',
+    backgroundColor: colors.palette.purpleAFF,
+    height: 100,
+    width: (Device.screenWidth - 80) / 2
+  },
+  {
+    title: 'Top Hand',
+    value: '',
+    chipContent: '+23K',
+    isTopHand: true,
+    backgroundColor: colors.palette.green9B0,
+    height: 100,
+    width: (Device.screenWidth - 80) / 2
+  },
+  {
+    title: 'Hands Played',
+    value: '3.5K+',
+    backgroundColor: colors.palette.yellowFAF,
+    height: 100,
+    width: (Device.screenWidth - 80) / 2
+  },
+  {
+    title: 'Win Rate',
+    value: '-38.5BB',
+    backgroundColor: colors.palette.redFFC,
+    height: 100,
+    width: (Device.screenWidth - 80) / 2
+  }
+]
+
 export const HomeDetailCard: React.FC<IHomeDetailCardProps> = ({
   timePlayed = '2232 Minutes',
-  infoBoxes,
+  infoBoxes = INFO_BOXES,
   onPress,
   showFullCard = true,
   bannerTitle = '',
@@ -51,23 +86,8 @@ export const HomeDetailCard: React.FC<IHomeDetailCardProps> = ({
           <Text style={styles.heading}>{timePlayed}</Text>
         </View>
       )}
-      <View style={styles.childBox}>
-        {infoBoxes.map((box, index) => (
-          <CustomInfoBox
-            key={index}
-            infoBoxTitle={box.title}
-            infoBoxValue={box.value}
-            infoBoxChipContent={box.chipContent}
-            isTopHand={box.isTopHand}
-            isDecorator={box.isDecorator}
-            height={100}
-            width={'47%'}
-            backgroundColor={box.backgroundColor}
-            valueStyling={styles.Value}
-          />
-        ))}
-        {!!showFullCard && <DetailCardBanner bannerTitle={bannerTitle} bannerSubTitle={bannerSubTitle} bannerImage={bannerImage} />}
-      </View>
+      <CustomInfoBox infoBoxes={infoBoxes} customInfoBoxesContainerStyle={styles.ChildBox} />
+      {!!showFullCard && <DetailCardBanner bannerTitle={bannerTitle} bannerSubTitle={bannerSubTitle} bannerImage={bannerImage} />}
     </View>
   </TouchableWithoutFeedback>
 )
