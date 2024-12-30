@@ -9,7 +9,8 @@ export const styles = StyleSheet.create({
     fontSize: 16,
     fontWeight: '600',
     marginHorizontal: 16,
-    marginVertical: 5
+    marginTop: 20,
+    marginBottom: 5
   },
 
   CardStyle: {
@@ -21,5 +22,4 @@ export const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center'
   }
-
 })

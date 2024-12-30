@@ -26,7 +26,7 @@ export const AppInitialization: AppConfigType = {
   components: {},
   async init({ initApi = true, Logger, ErrorHandler, CustomImage }) {
     if (initApi) {
-      ApiService.getInstance().init({
+      ApiService.getInstance(API_TOKEN).init({
         // For API calls pass the token in getInstance method
         commonRequestParams: {}
       })

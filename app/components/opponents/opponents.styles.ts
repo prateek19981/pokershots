@@ -22,7 +22,7 @@ export const styles = StyleSheet.create({
 
   ToggleContainer: {
     flexDirection: 'row',
-    paddingVertical: 15,
+    paddingVertical: 12,
     paddingHorizontal: 18,
     justifyContent: 'space-between',
     alignItems: 'center',
