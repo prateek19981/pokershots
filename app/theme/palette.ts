@@ -9,6 +9,7 @@ export const palette = {
   orange100: '#FEF1E7',
   angry: '#dd3333',
   darkBlue: '#0f2772',
+  grey05: '#E5E5E5',
   transparent: 'transparent',
   shadowColor: '#000',
   modalBackdropColor: '#0000007E',

@@ -1,110 +1,131 @@
-// import React, { memo, useCallback, useEffect, useMemo, useRef } from 'react'
-// import { View } from 'react-native'
+import React, { memo, useCallback, useEffect, useMemo } from 'react'
+import { View } from 'react-native'
+import { InitialOFPStatsData, InitialStatsData, SHOTS_GAME_STATS_GAME_TYPE } from '@poker-shots/utils'
+import { AofStats } from '../poker-stats/aof-poker-stats'
+import { RingStats } from '../poker-stats/game-poker-stats'
+import { StatsFilters } from '../stats-filters/stats-filters'
+import { styles } from './game-stats.styles'
+import { useGameStatsFiltersStore } from '../../store/game-stats-filter-store'
+import { OFPStats } from '../poker-stats/ofp-poker-stats'
+import { useQuery } from '@tanstack/react-query'
+import { Api } from '@poker-shots/services'
+import useMapGameStats from './use-game-map-stats'
+import { APIResult } from '@poker-shots/types'
+import { StatsData } from '../../services/api-invokes/get-stats'
 
-// import { SHOTS_GAME_STATS_GAME_TYPE } from '@services'
+interface IGameStatsProps {
+  userId: number
+  shotsGameType: SHOTS_GAME_STATS_GAME_TYPE
+}
 
-// import { PokerModalUserInfoUtils } from '../../../poker-tables/poker-modals/poker-modal-user-info/poker-modal-user-info.utils'
-// import { AofStats, IAofStatsRef } from '../aof-poker-stats/aof-poker-stats'
-// import { IRingStatsRef, RingStats } from '../game-poker-stats/game-poker-stats'
+const GameStatsComponent: React.FunctionComponent<IGameStatsProps> = ({ userId, shotsGameType }) => {
+  const {
+    gameStatsFilters,
+    miniGameTypeFilters,
+    fantasyGroupIdFilters,
+    selectedStatsFilter,
+    selectedMiniGameTypeFilter,
+    selectedFantasyGroupIdFilter,
+    setSelectedStatsFilter,
+    setSelectedMiniGameTypeFilter,
+    setSelectedFantasyGroupIdFilter
+  } = useGameStatsFiltersStore()
 
-// import { StatsFilters } from '../stats-filters/stats-filters'
-// import { styles } from './game-stats.styles'
-// import { useGameStatsFiltersStore } from 'app/store/game-stats-filter-store'
+  const fetchUserStatsData = async () => {
+    const payload = {
+      gameType: shotsGameType,
+      mini_game_type: selectedMiniGameTypeFilter?.value,
+      period: selectedStatsFilter?.value,
+      user_id: userId
+    }
 
-// interface IGameStatsProps {
-//   userId: number
-//   shotsGameType: SHOTS_GAME_STATS_GAME_TYPE
-// }
+    const result = await Api.getStats(payload)
+    return result as unknown as StatsData
+  }
 
-// const GameStatsComponent: React.FunctionComponent<IGameStatsProps> = ({ userId, shotsGameType }) => {
+  const fetchOFPUserStatsData = async () => {
+    const payload = {
+      fantasy_group_id: selectedFantasyGroupIdFilter?.value,
+      user_id: userId,
+      period: selectedStatsFilter?.value
+    }
 
-//   const {
-//     gameStatsFilters,
-//     miniGameTypeFilters,
-//     fantasyGroupIdFilters,
-//     selectedStatsFilter,
-//     selectedMiniGameTypeFilter,
-//     selectedFantasyGroupIdFilter,
-//     setSelectedStatsFilter,
-//     setSelectedMiniGameTypeFilter,
-//     setSelectedFantasyGroupIdFilter
-//   } = useGameStatsFiltersStore()
+    const result = await Api.getOFPStats(payload)
+    return result as APIResult
+  }
 
-//   const ringStatsRef = useRef<IRingStatsRef>(null)
-//   const aofStatsRef = useRef<IAofStatsRef>(null)
-//   const ofpStatsRef = useRef<IOFPStatsRef>(null)
+  const {
+    data: apiData,
+    isLoading: statsLoading,
+    refetch
+  } = useQuery({
+    queryKey: ['game-stats', selectedStatsFilter?.value, selectedMiniGameTypeFilter?.value],
+    queryFn: fetchUserStatsData,
+    retry: 3,
+    retryDelay: 1000
+  })
 
-//   const getGameStats = useCallback(
-//     async (period = selectedStatsFilter.value, miniGameTypeId = selectedMiniGameTypeFilter.value) => {
-//       const userStatsData = await PokerModalUserInfoUtils.getShotsGameStats(
-//         [userId],
-//         [miniGameTypeId],
-//         shotsGameType === SHOTS_GAME_STATS_GAME_TYPE.TOURNAMENT,
-//         false,
-//         shotsGameType === SHOTS_GAME_STATS_GAME_TYPE.All_IN_OR_FOLD,
-//         period
-//       )
-//       if (shotsGameType === SHOTS_GAME_STATS_GAME_TYPE.All_IN_OR_FOLD) {
-//         aofStatsRef.current?.setStatsData(userStatsData)
-//       } else {
-//         ringStatsRef.current?.setStatsData(userStatsData)
-//       }
-//     },
-//     [userId, shotsGameType, selectedStatsFilter, selectedMiniGameTypeFilter]
-//   )
+  const {
+    data: OFPdata,
+    isLoading: OFPstatsLoading,
+    refetch: OFPrefetch
+  } = useQuery({
+    queryKey: ['ofp-game-stats', selectedStatsFilter?.value, selectedFantasyGroupIdFilter?.value],
+    queryFn: fetchOFPUserStatsData,
+    retry: 3,
+    retryDelay: 1000
+  })
 
-//   const getOFPGameStats = useCallback(
-//     async (period = selectedStatsFilter.value, fantasyGroupId = selectedFantasyGroupIdFilter.value) => {
-//       const userOFPStatsData = await PokerModalUserInfoUtils.getShotsOFPGameStats([userId], [fantasyGroupId], period)
-//       ofpStatsRef.current?.setOFPStatsData(userOFPStatsData)
-//     },
-//     [userId, selectedStatsFilter, selectedFantasyGroupIdFilter]
-//   )
+  const { ratios } = apiData?.data?.[0] || {}
+  const { ratios: OFPratios } = OFPdata?.msg?.data?.[0] || {}
 
-//   const Stats = useMemo(() => {
-//     if (shotsGameType === SHOTS_GAME_STATS_GAME_TYPE.All_IN_OR_FOLD) {
-//       return <AofStats ref={aofStatsRef}  />
-//     } else if (shotsGameType === SHOTS_GAME_STATS_GAME_TYPE.OFP) {
-//       return <OFPStats ref={ofpStatsRef} />
-//     } else {
-//       return <RingStats ref={ringStatsRef}  />
-//     }
-//   }, [shotsGameType])
+  const { mapRatiosToKeys, mapOFPDataToKeys } = useMapGameStats()
 
-//   useEffect(() => {
-//     if (shotsGameType === SHOTS_GAME_STATS_GAME_TYPE.OFP) {
-//       getOFPGameStats()
-//     } else {
-//       getGameStats()
-//     }
-//   }, [shotsGameType, userId, selectedStatsFilter, selectedMiniGameTypeFilter, selectedFantasyGroupIdFilter])
+  const getGameStats = useCallback(() => {
+    refetch()
+  }, [refetch])
 
-//   return (
-//     <View style={styles.Container}>
-//       <StatsFilters
-//         gameStatsFilters={gameStatsFilters.filters}
-//         gameStatsGameTypeFilters={
-//           shotsGameType === SHOTS_GAME_STATS_GAME_TYPE.OFP
-//             ? fantasyGroupIdFilters.filters
-//             : miniGameTypeFilters.filters
-//         }
-//         getStats={shotsGameType === SHOTS_GAME_STATS_GAME_TYPE.OFP ? getOFPGameStats : getGameStats}
-//         selectedFilter={selectedStatsFilter}
-//         setSelectedFilter={setSelectedStatsFilter}
-//         selectedGameTypeFilter={
-//           shotsGameType === SHOTS_GAME_STATS_GAME_TYPE.OFP
-//             ? selectedFantasyGroupIdFilter
-//             : selectedMiniGameTypeFilter
-//         }
-//         setSelectedGameTypeFilter={
-//           shotsGameType === SHOTS_GAME_STATS_GAME_TYPE.OFP
-//             ? setSelectedFantasyGroupIdFilter
-//             : setSelectedMiniGameTypeFilter
-//         }
-//       />
-//       <View style={styles.Wrapper}>{Stats}</View>
-//     </View>
-//   )
-// }
+  const getOFPGameStats = useCallback(() => {
+    OFPrefetch()
+  }, [])
 
-// export const GameStats = memo(GameStatsComponent)
+  const isOfp = shotsGameType === SHOTS_GAME_STATS_GAME_TYPE.OFP
+
+  const Stats = useMemo(() => {
+    if (shotsGameType === SHOTS_GAME_STATS_GAME_TYPE.OFP) {
+      const updatedData = mapOFPDataToKeys(OFPratios)
+      return updatedData ? <OFPStats data={updatedData} /> : <OFPStats data={InitialOFPStatsData} />
+    } else {
+      const updatedData = mapRatiosToKeys(ratios?.[0])
+      if (shotsGameType === SHOTS_GAME_STATS_GAME_TYPE.All_IN_OR_FOLD) {
+        return updatedData ? <AofStats data={updatedData} /> : <AofStats data={InitialStatsData} />
+      }
+      return updatedData ? <RingStats data={updatedData} /> : <RingStats data={InitialStatsData} />
+    }
+  }, [shotsGameType, ratios])
+
+  useEffect(() => {
+    if (isOfp) {
+      getOFPGameStats()
+    } else {
+      getGameStats()
+    }
+  }, [shotsGameType, userId, selectedStatsFilter, selectedMiniGameTypeFilter, selectedFantasyGroupIdFilter, getGameStats])
+
+  return (
+    <View style={styles.Container}>
+      <StatsFilters
+        gameStatsFilters={gameStatsFilters.filters}
+        gameStatsGameTypeFilters={isOfp ? fantasyGroupIdFilters.filters : miniGameTypeFilters.filters}
+        getStats={isOfp ? getOFPGameStats : getGameStats}
+        selectedFilter={selectedStatsFilter}
+        setSelectedFilter={setSelectedStatsFilter}
+        selectedGameTypeFilter={isOfp ? selectedFantasyGroupIdFilter : selectedMiniGameTypeFilter}
+        setSelectedGameTypeFilter={isOfp ? setSelectedFantasyGroupIdFilter : setSelectedMiniGameTypeFilter}
+      />
+      <View style={styles.Wrapper}>{Stats}</View>
+    </View>
+  )
+}
+
+export const GameStats = memo(GameStatsComponent)

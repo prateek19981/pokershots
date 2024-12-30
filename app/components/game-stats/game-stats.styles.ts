@@ -70,6 +70,14 @@ export const styles = StyleSheet.create({
     flex: 1
   } as ViewStyle,
 
+  SVGContainer: {
+    justifyContent: 'center',
+    alignItems: 'center',
+    height: PIE_SIZE / 2,
+    width: PIE_SIZE,
+    overflow: 'hidden'
+  },
+
   PieContainer: {
     alignItems: 'center',
     justifyContent: 'space-around',
