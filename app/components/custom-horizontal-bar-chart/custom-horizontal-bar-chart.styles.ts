@@ -64,7 +64,8 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     top: 0,
-    left: 0
+    left: 0,
+    marginTop: 10
   },
   ContentContainerStyle: {
     paddingBottom: 50,

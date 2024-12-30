@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useRef } from 'react'
 import { View, Dimensions, Text } from 'react-native'
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
 import { colors } from '../../theme'
@@ -35,24 +35,24 @@ const TabBarLabel = ({ focused, tabLabel }) => (
   </View>
 )
 
-const TABS = [
-  {
-    name: INSIGHTS_TABS.performanceAnalysis.name,
-    component: PerformanceAnalysis,
-    options: { title: INSIGHTS_TABS.performanceAnalysis.label },
-    initialProps: { tabName: INSIGHTS_TABS.performanceAnalysis.name }
-  },
-  {
-    name: INSIGHTS_TABS.opponents.name,
-    component: Opponents,
-    options: { title: INSIGHTS_TABS.opponents.label },
-    initialProps: { tabName: INSIGHTS_TABS.opponents.name }
-  }
-]
-
 export const InsightScreen = (props: InsightScreenProps) => {
   const topTabBarScreenOptions = tabOptions(colors, false)
   const { tabName } = props.route?.params || {}
+
+  const TABS = [
+    {
+      name: INSIGHTS_TABS.performanceAnalysis.name,
+      component: PerformanceAnalysis,
+      options: { title: INSIGHTS_TABS.performanceAnalysis.label },
+      initialProps: {}
+    },
+    {
+      name: INSIGHTS_TABS.opponents.name,
+      component: Opponents,
+      options: { title: INSIGHTS_TABS.opponents.label },
+      initialProps: {}
+    }
+  ]
 
   return (
     <>

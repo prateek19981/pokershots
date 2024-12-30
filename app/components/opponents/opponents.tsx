@@ -9,11 +9,7 @@ import PlayerStatsCard from './player-stats-card/player-stats-card'
 import { Switch } from '../switch'
 import { CustomFlashList } from '../custom-flash-list/custom-flash-list'
 
-interface OpponentsProps {
-  tabName: string
-}
-
-export const Opponents = (props: OpponentsProps) => {
+export const Opponents = () => {
   const [toggleValue, setToggleValue] = useState(true)
 
   const fetchOpponentStats = async () => {

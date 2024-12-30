@@ -110,8 +110,8 @@ export const ChartSection = memo((props: ChartSectionProps) => {
     subText = '',
     chartTitle = '',
     chartDesc = '',
-    datasets,
-    labels,
+    datasets = {},
+    labels = [],
     legendConfig,
     customChartConfig = {},
     chartDescBackground
@@ -188,39 +188,34 @@ export const ChartSection = memo((props: ChartSectionProps) => {
             />
           </View>
         </ScrollView>
-
         <View style={styles.ChartContainer}>
           {chartTitle ? <Text style={styles.ChartTitle}>{getChartDataByFilter().chartTitle}</Text> : null}
-          {horizontalChart
-            ? (
-              <CustomHorizontalBarChart
-                datasets={datasets}
-                labels={[]}
-                customChartConfig={customChartConfig}
-                showLegends
-                legendConfig={legendConfig}
-                isLoadingChart={isLoading}
-              />
-            )
-            : (
-              <CustomBarChart
-                datasets={getChartDataByFilter().datasets}
-                labels={labels}
-                customChartConfig={customChartConfig}
-                showLegends
-                legendConfig={legendConfig}
-                isLoadingChart={isLoading}
-              />
-            )}
-          {getChartDataByFilter().chartDesc || (horizontalChart && chartDesc)
-            ? (
-              <View
-                style={[styles.FooterContainer, { backgroundColor: chartDescBackground ? chartDescBackground : colors.palette.orange678 }]}
-              >
-                <Text style={styles.FooterText}>{horizontalChart ? chartDesc : getChartDataByFilter().chartDesc}</Text>
-              </View>
-            )
-            : null}
+          {horizontalChart ? (
+            <CustomHorizontalBarChart
+              datasets={datasets}
+              labels={[]}
+              customChartConfig={customChartConfig}
+              showLegends
+              legendConfig={legendConfig}
+              isLoadingChart={isLoading}
+            />
+          ) : (
+            <CustomBarChart
+              datasets={getChartDataByFilter().datasets}
+              labels={labels}
+              customChartConfig={customChartConfig}
+              showLegends
+              legendConfig={legendConfig}
+              isLoadingChart={isLoading}
+            />
+          )}
+          {getChartDataByFilter().chartDesc || (horizontalChart && chartDesc) ? (
+            <View
+              style={[styles.FooterContainer, { backgroundColor: chartDescBackground ? chartDescBackground : colors.palette.orange678 }]}
+            >
+              <Text style={styles.FooterText}>{horizontalChart ? chartDesc : getChartDataByFilter().chartDesc}</Text>
+            </View>
+          ) : null}
         </View>
       </View>
     </View>
