@@ -1,6 +1,6 @@
 
 import React, { memo, JSX, useRef } from 'react'
-import {View} from 'react-native'
+import { View } from 'react-native'
 import Animated from 'react-native-reanimated'
 import { styles } from './career-layout.styles'
 import { CareerDataProps, TournamentData } from '@poker-shots/utils'
@@ -16,26 +16,23 @@ interface CareerLayoutProps {
 }
 
 const CareerLayoutComponent = (props: CareerLayoutProps): JSX.Element => {
-  const {data} = props
-  const renderItem = useRef(({item}: {item: TournamentData}) => (
+  const { data } = props
+  const renderItem = useRef(({ item }: { item: TournamentData }) => (
     <TournamentScore
       rank={item.rank}
       tournamentName={item.tournament_name}
       prizeCoinTypeId={item.prize_coin_type_id}
       prize={item.prize}
-      date={item.date} />
+      date={item.date}
+    />
   )).current
 
   return (
     <Animated.View style={styles.Container}>
-      <SkillCard
-        selfData={data[0]}
-        otherData={data[1]}
-
-      />
+      <SkillCard selfData={data[0]} otherData={data[1]} />
       <View style={styles.ScoreContainer}>
         <View style={styles.ScoreTitleContainer}>
-          <CustomImage source={topScoreYellow} style={styles.ImageIcon} resizeMode='contain' />
+          <CustomImage source={topScoreYellow} style={styles.ImageIcon} resizeMode="contain" />
           <CustomFastText style={styles.ScoreTitle}>
             Top Scores
             <CustomFastText style={[styles.ScoreTitle, styles.ScoreSubText]}>{' (Lifetime)'}</CustomFastText>
@@ -47,14 +44,14 @@ const CareerLayoutComponent = (props: CareerLayoutProps): JSX.Element => {
           keyExtractor={(_, index) => index.toString()}
           containerStyle={styles.ListContainer}
           contentContainerStyle={styles.FlashListContentContainer}
-          emptyListMessage='No Top Scores Available'
+          emptyListMessage="No Top Scores Available"
           emptyListImage={noLeaderboards}
           horizontal={!!data[0].top_scores?.length}
         />
       </View>
       <View style={styles.ScoreContainer}>
         <View style={styles.ScoreTitleContainer}>
-          <CustomImage source={historyYellow} style={styles.ImageIcon} resizeMode='contain' />
+          <CustomImage source={historyYellow} style={styles.ImageIcon} resizeMode="contain" />
           <CustomFastText style={styles.ScoreTitle}>Recent Scores</CustomFastText>
         </View>
         <CustomFlashList
@@ -70,7 +67,6 @@ const CareerLayoutComponent = (props: CareerLayoutProps): JSX.Element => {
       </View>
     </Animated.View>
   )
-
 }
 
 export const CareerLayout = memo(CareerLayoutComponent)

@@ -3,7 +3,6 @@ import { GetFAQnGlossary } from '../api-invokes/get-faq-glossary'
 import { GetOpponentOverallStats } from '../api-invokes/get-opponent-overall-stats'
 import { GetOpponentStats } from '../api-invokes/get-opponent-stats'
 export * from '@baazi-games/js-api-services'
-
 import { APIResult, TransformResponseType, UserInfoResponse } from '@poker-shots/types'
 import { GetUser } from '../api-invokes/get-user'
 import { GetCashgameSessions } from '../api-invokes/get-cashgame-sessions'
@@ -23,6 +22,8 @@ import { GetUserTags } from '../api-invokes/get-user-tags'
 import { EditUserTag } from '../api-invokes/edit-user-tag'
 import { DeleteUserTag } from '../api-invokes/delete-user-tag'
 import { CreateUpdateUserTag } from '../api-invokes/create-update-user-tag'
+import { GetStats } from '../api-invokes/get-stats'
+import { GetOFPStats } from '../api-invokes/get-ofp-stats'
 
 /**
  * Manages all requests to the API.
@@ -112,5 +113,13 @@ export class Api {
 
   static deleteUserTag(payload): Promise<APIResult> {
     return new DeleteUserTag().invoke(payload)
+  }
+
+  static getStats(payload): Promise<APIResult> {
+    return new GetStats().invoke(payload)
+  }
+
+  static getOFPStats(payload): Promise<APIResult> {
+    return new GetOFPStats().invoke(payload)
   }
 }
