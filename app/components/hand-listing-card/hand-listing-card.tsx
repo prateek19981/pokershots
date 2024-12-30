@@ -8,8 +8,9 @@ import { convertNumberToCommasKLC } from '@baazi-games/js-common-utils'
 import { getFormattedGameBalance } from '@poker-shots/utils'
 import { VerticalItemInfo } from '../vertical-item-info'
 import { CustomImage } from '../custom-image'
-import { GestureResponderEvent, Image, Text, TouchableOpacity, View, Modal, TextInput } from 'react-native'
+import { GestureResponderEvent, Text, TouchableOpacity, View } from 'react-native'
 import { DoubleDeckerCard } from '../double-decker-card'
+import { HandTaggingModal } from './hand-tagging-modal/hand-tagging-modal'
 
 const profitImage = require('../../assets/images/session-listing-card/profit.webp')
 const lossImage = require('../../assets/images/session-listing-card/loss.webp')
@@ -57,7 +58,9 @@ export const HandListingCard = (props: HandListingCardProps): JSX.Element => {
     bombAnte,
     isBombPot
   } = data
+
   const [editingTag, setEditingTag] = useState(false)
+
   const tripleBoardCards: CardType[] = doubleBoardCards.length || tableRitCards.length ? ['5H', 'TC', '2C', '8S', '9H'] : []
   const isWinning = +winLoss > 0
   const isWinningAmountZero = +winLoss === 0
@@ -77,14 +80,6 @@ export const HandListingCard = (props: HandListingCardProps): JSX.Element => {
 
   const onBookmarkClick = () => {
     setEditingTag(true)
-  }
-
-  const handleCancelEdit = () => {
-    setEditingTag(false)
-  }
-
-  const handleSaveTag = () => {
-    setEditingTag(false)
   }
 
   const MainInfoComponent = (): JSX.Element => (
@@ -177,27 +172,7 @@ export const HandListingCard = (props: HandListingCardProps): JSX.Element => {
           </TouchableOpacity>
         ) : null}
       </View>
-      {editingTag && (
-        <Modal visible={!!editingTag} animationType="slide" transparent>
-          <View style={styles.ModalContainer}>
-            <View style={styles.ModalContent}>
-              <View style={styles.ModalHeader}>
-                <CustomImage source={getImage('tag_icon')} resizeMode="contain" style={styles.TagIcon} />
-                <Text style={styles.ModalTitle}>Add Hand to existing tags</Text>
-              </View>
-              {/* <TextInput style={styles.ModalInput} value={newTagName} onChangeText={setNewTagName} placeholder="Tag name" /> */}
-              <View style={styles.ModalButtonContainer}>
-                <TouchableOpacity style={styles.EditModal} onPress={handleCancelEdit}>
-                  <Text style={styles.BtnCancel}>Cancel</Text>
-                </TouchableOpacity>
-                <TouchableOpacity style={styles.ModalButton} onPress={handleSaveTag}>
-                  <Text style={styles.ModalButtonText}>Save</Text>
-                </TouchableOpacity>
-              </View>
-            </View>
-          </View>
-        </Modal>
-      )}
+      <HandTaggingModal editingTag={editingTag} setEditingTag={setEditingTag} handId={handId} />
     </View>
   )
 

@@ -30,7 +30,9 @@ const transformHandData = (item: HandRecord) => ({
   isBombPot: item._source?.is_bomb_pod
 })
 
-interface SessionDetailsParams { params: { sessionData: string } }
+interface SessionDetailsParams {
+  params: { sessionData: string }
+}
 
 const FILTER_MODAL_OPTIONS = [
   { label: 'Latest to oldest', value: 'LATEST_TO_OLDEST' },
@@ -40,8 +42,8 @@ const FILTER_MODAL_OPTIONS = [
 ]
 
 const getSortingParams = (selectedValue) => ({
-  'sortKey': 'hand_start_time',
-  'order': 'asc'
+  sortKey: 'hand_start_time',
+  order: 'asc'
 })
 
 const HANDS_PAGE_SIZE = 10
@@ -56,12 +58,12 @@ export const SessionDetails: React.FC = () => {
   // Graph API call
   const fetchTopHands = async (): Promise<GetTopHandsResponse> => {
     const result = await Api.getTopHands({
-      'minigame_type_id': 1,
-      'order': 'desc',
-      'period': '180',
-      'size': 100,
-      'sortKey': 'win',
-      'user_id': 4045271
+      minigame_type_id: 1,
+      order: 'desc',
+      period: '180',
+      size: 100,
+      sortKey: 'win',
+      user_id: 4045271
     })
     return result?.msg?.[0] as GetTopHandsResponse
   }
@@ -75,11 +77,10 @@ export const SessionDetails: React.FC = () => {
   const fetchHandsList = async ({ pageParam }): Promise<HandDetailsResponse> => {
     const sortingParams = getSortingParams(selectedValue)
     const result = await Api.getHandsList({
-      'user_id': 4045271,
-
-      'session_id': sessionData?.session_id,
-      'from': pageParam,
-      'size': HANDS_PAGE_SIZE,
+      user_id: 4045271,
+      session_id: '40452711721279436769572',
+      from: pageParam,
+      size: HANDS_PAGE_SIZE,
       ...sortingParams
     })
     return result?.msg?.[0] as HandDetailsResponse
@@ -97,30 +98,33 @@ export const SessionDetails: React.FC = () => {
     queryFn: ({ pageParam = 0 }) => fetchHandsList({ pageParam }),
     getNextPageParam: (lastPage, allPages) => {
       const totalCount = lastPage?.rec_count
-      const nextOffset = allPages?.flatMap(page => page.record).length
+      const nextOffset = allPages?.flatMap((page) => page.record).length
       return nextOffset < totalCount ? nextOffset : undefined
     },
     initialPageParam: 0
   })
 
-  const handsListData = useMemo(() => (handsListPages?.pages.flatMap((page) => page?.record) || []), [handsListPages])
-  const totalHandsCount = useMemo(() => (handsListPages?.pages?.[0]?.rec_count || ''), [handsListPages])
+  const handsListData = useMemo(() => handsListPages?.pages.flatMap((page) => page?.record) || [], [handsListPages])
+  const totalHandsCount = useMemo(() => handsListPages?.pages?.[0]?.rec_count || '', [handsListPages])
 
-  const graphDataSet = useMemo(() => ({
-    datasets: [
-      {
-        data: topHandsData?.topHands?.map((tophand) => parseInt(tophand.win)) ?? [],
-        color: (opacity = 1) => `rgba(0, 0, 255, ${opacity})`, // Blue Line
-        strokeWidth: 1
-      },
-      {
-        data: topHandsData?.topHands?.map((tophand) => tophand.profit_loss) ?? [],
-        color: (opacity = 1) => `rgba(255, 0, 0, ${opacity})`, // Red Line
-        strokeWidth: 1
-      }
-    ],
-    labels: topHandsData?.topHands?.map((_, index) => index?.toString()) ?? []
-  }), [topHandsData])
+  const graphDataSet = useMemo(
+    () => ({
+      datasets: [
+        {
+          data: topHandsData?.topHands?.map((tophand) => parseInt(tophand.win)) ?? [],
+          color: (opacity = 1) => `rgba(0, 0, 255, ${opacity})`, // Blue Line
+          strokeWidth: 1
+        },
+        {
+          data: topHandsData?.topHands?.map((tophand) => tophand.profit_loss) ?? [],
+          color: (opacity = 1) => `rgba(255, 0, 0, ${opacity})`, // Red Line
+          strokeWidth: 1
+        }
+      ],
+      labels: topHandsData?.topHands?.map((_, index) => index?.toString()) ?? []
+    }),
+    [topHandsData]
+  )
 
   const onHandItemPressed = useCallback(() => {
     // Navigate to hand info screen
@@ -133,12 +137,7 @@ export const SessionDetails: React.FC = () => {
     if (!item) return <></>
 
     const handData = transformHandData(item)
-    return <HandListingCard
-      data={handData}
-      showHandPlayIcon={true}
-      onItemPress={onHandItemPressed}
-      onHandPlayPress={onHandPlayPressed}
-    />
+    return <HandListingCard data={handData} showHandPlayIcon={true} onItemPress={onHandItemPressed} onHandPlayPress={onHandPlayPressed} />
   }, [])
 
   const ListHeader = ({ count }): ReactElement => (
@@ -146,10 +145,8 @@ export const SessionDetails: React.FC = () => {
       <Text style={styles.HeaderTitle}>{`Hands ${count ? `( ${count} )` : ''}`}</Text>
       <TouchableOpacity onPress={openModal}>
         <View style={styles.FilterButton}>
-          <Text style={styles.FilterTitle}>
-            {FILTER_MODAL_OPTIONS.find(el => el.value === selectedValue)?.label}
-          </Text>
-          <AntDesign size={16} name='down' />
+          <Text style={styles.FilterTitle}>{FILTER_MODAL_OPTIONS.find((el) => el.value === selectedValue)?.label}</Text>
+          <AntDesign size={16} name="down" />
         </View>
       </TouchableOpacity>
     </View>
@@ -163,9 +160,11 @@ export const SessionDetails: React.FC = () => {
 
   const renderEmptyComponent = useCallback(() => {
     if (!isHandsListLoading) {
-      return <View >
-        <Text>No Hand History</Text>
-      </View >
+      return (
+        <View>
+          <Text>No Hand History</Text>
+        </View>
+      )
     }
   }, [])
 
@@ -173,41 +172,39 @@ export const SessionDetails: React.FC = () => {
     if (isHandsListLoading) {
       return <ListShimmerCardLoader />
     }
-    if (!isHandsListLoading && hasNextPage) return (
-      <ListShimmerCardLoader />
-    )
+    if (!isHandsListLoading && hasNextPage) return <ListShimmerCardLoader />
   }, [hasNextPage, isHandsListLoading])
 
-  const ChartComponent = isTopHandsLoading
-    ? (
-      <ShimmerCardLoader />
-    )
-    : (
-      <CustomLineChart datasets={graphDataSet.datasets} labels={graphDataSet.labels} withShadow={true} />
-    )
+  const ChartComponent = isTopHandsLoading ? (
+    <ShimmerCardLoader />
+  ) : (
+    <CustomLineChart datasets={graphDataSet.datasets} labels={graphDataSet.labels} withShadow={true} />
+  )
 
-  const renderListHeaderComponents = () => (<>
-    <View style={styles.SessionContainer}>
-      {!!sessionData && <SessionListingCard data={sessionData} />}
-    </View>
-    <ProfitLossHeader />
-    {ChartComponent}
-    <ListHeader count={totalHandsCount} />
-  </>)
+  const renderListHeaderComponents = () => (
+    <>
+      <View style={styles.SessionContainer}>{!!sessionData && <SessionListingCard data={sessionData} />}</View>
+      <ProfitLossHeader />
+      {ChartComponent}
+      <ListHeader count={totalHandsCount} />
+    </>
+  )
 
-  const HandsListingContainer = <CustomFlashList
-    estimatedItemSize={HAND_SESSION_ITEM_HEIGHT}
-    data={handsListData}
-    renderItem={renderHandItem}
-    onEndReached={onEndReachedHandListing}
-    onEndReachedThreshold={0.5}
-    keyExtractor={(item, index): string => `${item?._index}_${index}`}
-    contentContainerStyle={styles.FlatListContainer}
-    ListHeaderComponent={renderListHeaderComponents}
-    nestedScrollEnabled={true}
-    ListEmptyComponent={renderEmptyComponent}
-    ListFooterComponent={renderFooterComponent}
-  />
+  const HandsListingContainer = (
+    <CustomFlashList
+      estimatedItemSize={HAND_SESSION_ITEM_HEIGHT}
+      data={handsListData}
+      renderItem={renderHandItem}
+      onEndReached={onEndReachedHandListing}
+      onEndReachedThreshold={0.5}
+      keyExtractor={(item, index): string => `${item?._index}_${index}`}
+      contentContainerStyle={styles.FlatListContainer}
+      ListHeaderComponent={renderListHeaderComponents}
+      nestedScrollEnabled={true}
+      ListEmptyComponent={renderEmptyComponent}
+      ListFooterComponent={renderFooterComponent}
+    />
+  )
 
   return (
     <View style={styles.mainContainer}>

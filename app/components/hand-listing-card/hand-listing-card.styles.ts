@@ -172,14 +172,52 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.white,
     width: '100%',
     padding: 20,
+    flexDirection: 'column',
+    gap: 20,
     borderTopLeftRadius: 16,
     borderTopRightRadius: 16
   },
 
   ModalTitle: {
     fontSize: 18,
-    fontWeight: 'bold',
-    marginBottom: 16
+    fontWeight: 'bold'
+  },
+
+  TagsContainer: {
+    flexDirection: 'row',
+    gap: 8,
+    flexWrap: 'wrap'
+  },
+
+  TagHolder: {
+    height: 32,
+    borderRadius: 8,
+    padding: 8,
+    borderWidth: 1,
+    width: 'auto',
+    color: colors.palette.grey909,
+    borderColor: colors.palette.greyE9E
+  },
+
+  TagHolderSelected: {
+    flexDirection: 'row',
+    gap: 4,
+    backgroundColor: colors.palette.blueF4,
+    borderColor: colors.palette.blue04,
+    borderWidth: 1,
+    height: 32,
+    borderRadius: 8,
+    padding: 8
+  },
+
+  NewTagContainer: {
+    flexDirection: 'column',
+    gap: 8
+  },
+
+  NewTagHeading: {
+    fontSize: 14,
+    fontWeight: '600'
   },
 
   ModalInput: {
@@ -210,7 +248,6 @@ export const styles = StyleSheet.create({
     paddingVertical: 12,
     paddingHorizontal: 20,
     borderRadius: 8,
-    marginLeft: 12,
     width: 156,
     height: 48,
     borderWidth: 1,
@@ -231,11 +268,6 @@ export const styles = StyleSheet.create({
 
   ModalButtonText: {
     color: colors.palette.white,
-    fontSize: 16,
-    textAlign: 'center'
-  },
-  modalCancelBtn: {
-    color: colors.palette.black,
     fontSize: 16,
     textAlign: 'center'
   }
