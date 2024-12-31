@@ -8,7 +8,6 @@ export class GetOpponentOverallStats implements BaseApiHandler {
    * Function to invoke GET API to fetch opponent overall stats
    */
   async invoke(payload): Promise<APIResult> {
-
     const response = await ApiService.getInstance().post(API_PATH.GET_OPPONENT_OVERALL_STATS, payload, {
       baseURL: config.API_BASE_URL,
       transformResponse: this.transformResponse
@@ -21,10 +20,7 @@ export class GetOpponentOverallStats implements BaseApiHandler {
 
   transformResponse = (res) => {
     try {
-      if (
-        res.status === API_SUCCESS &&
-        res?.response?.data
-      ) {
+      if (res.status === API_SUCCESS && res?.response?.data) {
         const response = res.response.data[0]
         const updatedResponse = {
           numberOfHands: response.number_of_hands || '-',

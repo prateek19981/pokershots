@@ -1,17 +1,17 @@
 export const FILTERS = [
-  { title: 'Today', key: 'filterToday', enabled: true, order: 1 },
-  { title: 'Yesterday', key: 'filterYesterday', enabled: true, order: 2 },
-  { title: 'Current Week', key: 'filterCurrentWeek', enabled: true, order: 3 },
-  { title: 'Last Week', key: 'filterLastWeek', enabled: true, order: 4 },
-  { title: 'Custom', key: 'filterCustom', enabled: true, order: 5 }
+  { title: 'Today', key: 'today', enabled: true, order: 1 },
+  { title: 'Yesterday', key: 'yesterday', enabled: true, order: 2 },
+  { title: 'Current Week', key: 'weekly', enabled: true, order: 3 },
+  { title: 'Last Week', key: 'last_week', enabled: true, order: 4 },
+  { title: 'Custom', key: 'custom', enabled: true, order: 5 }
 ]
 
 export interface IFilterDetails {
-  filterToday: boolean
-  filterYesterday: boolean
-  filterCurrentWeek: boolean
-  filterLastWeek: boolean
-  filterCustom: boolean
+  today: boolean
+  yesterday: boolean
+  weekly: boolean
+  last_week: boolean
+  custom: boolean
 }
 
 export interface FilterStore {
@@ -20,11 +20,11 @@ export interface FilterStore {
 }
 
 export const defaultFilterDetails = {
-  filterToday: false,
-  filterYesterday: false,
-  filterCurrentWeek: true,
-  filterLastWeek: false,
-  filterCustom: false
+  today: false,
+  yesterday: false,
+  weekly: true,
+  last_week: false,
+  custom: false
 }
 
 export interface CashgameSessionsResponse {

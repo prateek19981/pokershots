@@ -11,7 +11,7 @@ import {
 } from '@poker-shots/components'
 import { create } from 'zustand'
 import { immer } from 'zustand/middleware/immer'
-import { defaultFilterDetails, FilterStore, IFilterDetails } from './game-sessions.props'
+import { FILTERS, defaultFilterDetails, FilterStore, IFilterDetails } from './game-sessions.props'
 import { ProfitLossHeader } from './chart-header/chart-header'
 import { ToggleConstants, usePokerShotSummaryFilter } from '../pokershot-home/cash-section/use-poker-shot-summary-filter'
 import { colors } from '@poker-shots/theme'
@@ -29,45 +29,54 @@ import { TouchableOpacity } from 'react-native-gesture-handler'
 import { Entypo, SimpleLineIcons } from '@expo/vector-icons'
 import { ListShimmerCardLoader, ShimmerCardLoader } from '@poker-shots/components'
 
-const FILTERS = [
-  { title: 'Today', key: 'today', enabled: true, order: 1 },
-  { title: 'Yesterday', key: 'yesterday', enabled: true, order: 2 },
-  { title: 'Current Week', key: 'current_week', enabled: true, order: 3 },
-  { title: 'Last Week', key: 'last_week', enabled: true, order: 4 }
-]
-
 const useFilterStore = create<FilterStore>()(
   immer((set) => ({
     filterDetails: defaultFilterDetails,
     applyFilter: (filter: Partial<IFilterDetails>) =>
       set((state) => {
         state.filterDetails = {
-          filterToday: false,
-          filterYesterday: false,
-          filterCurrentWeek: false,
-          filterLastWeek: false,
-          filterCustom: false,
+          today: false,
+          yesterday: false,
+          weekly: false,
+          last_week: false,
+          custom: false,
           ...filter
         }
       })
   }))
 )
 
-const MyCustomHeader = ({ sessionCount, filterCount = 0, showFilters }: { sessionCount?: number; filterCount?: number; showFilters?: () => void }): React.ReactElement => {
+const MyCustomHeader = ({
+  sessionCount,
+  filterCount = 0,
+  showFilters
+}: {
+  sessionCount?: number
+  filterCount?: number
+  showFilters?: () => void
+}): React.ReactElement => {
   const isFilterActive = filterCount > 0
-  return <View style={styles.HeaderContainer}>
-    <Text style={styles.HeaderTitle}>{`Sessions (${sessionCount})`}</Text>
-    <TouchableOpacity onPress={showFilters}>
-      <View style={[styles.FilterButton, isFilterActive && styles.ActiveFilterButton]}>
-        <SimpleLineIcons name='equalizer' size={16} style={[styles.FilterEqualizerButton, isFilterActive && styles.ActiveFilterEqualizerButton]} />
-        {isFilterActive && <View style={styles.FilterCountContainer}>
-          <Text style={styles.FilterCountText}>{filterCount}</Text>
-        </View>}
-        <Text style={[styles.FilterLabel, isFilterActive && styles.ActiveFilterLabel]}>Filter</Text>
-        {isFilterActive && <Entypo name='circle-with-cross' size={20} style={styles.CrossIcon} />}
-      </View>
-    </TouchableOpacity>
-  </View>
+  return (
+    <View style={styles.HeaderContainer}>
+      <Text style={styles.HeaderTitle}>{`Sessions (${sessionCount})`}</Text>
+      <TouchableOpacity onPress={showFilters}>
+        <View style={[styles.FilterButton, isFilterActive && styles.ActiveFilterButton]}>
+          <SimpleLineIcons
+            name="equalizer"
+            size={16}
+            style={[styles.FilterEqualizerButton, isFilterActive && styles.ActiveFilterEqualizerButton]}
+          />
+          {isFilterActive && (
+            <View style={styles.FilterCountContainer}>
+              <Text style={styles.FilterCountText}>{filterCount}</Text>
+            </View>
+          )}
+          <Text style={[styles.FilterLabel, isFilterActive && styles.ActiveFilterLabel]}>Filter</Text>
+          {isFilterActive && <Entypo name="circle-with-cross" size={20} style={styles.CrossIcon} />}
+        </View>
+      </TouchableOpacity>
+    </View>
+  )
 }
 
 const getFilterParams = (filterSortingDetails: IFilterStoreType) => {
@@ -109,7 +118,6 @@ export const GameSessions: React.FC = () => {
 
   // Game sessions API call
   const fetchCashgameSessions = async ({ pageParam }): Promise<CashgameSessionsData> => {
-
     const result = await Api.getCashgameSessions({
       start_date: '',
       end_date: '',
@@ -131,7 +139,7 @@ export const GameSessions: React.FC = () => {
     queryFn: ({ pageParam = 0 }) => fetchCashgameSessions({ pageParam }),
     getNextPageParam: (lastPage, allPages) => {
       const totalCount = lastPage?.sessionCount
-      const nextOffset = allPages?.flatMap(page => page.records).length
+      const nextOffset = allPages?.flatMap((page) => page.records).length
       return nextOffset < totalCount ? nextOffset : undefined
     },
     initialPageParam: 0
@@ -180,9 +188,7 @@ export const GameSessions: React.FC = () => {
   }
 
   const renderItem = ({ item }: { item: SessionData }): React.ReactElement => (
-    <View style={styles.ListComponent}>
-      {!!item && <SessionListingCard data={item} onItemPresss={onSessionListItemPressed(item)} />}
-    </View>
+    <View style={styles.ListComponent}>{!!item && <SessionListingCard data={item} onItemPresss={onSessionListItemPressed(item)} />}</View>
   )
 
   const renderItemSeperator = (): React.ReactElement => <View style={styles.ItemSeperator} />
@@ -205,8 +211,8 @@ export const GameSessions: React.FC = () => {
     }),
     [topHandsData]
   )
-  const gameSessionData = useMemo(() => (gameSessionsList?.pages.flatMap((page) => page?.records) || []), [gameSessionsList])
-  const totalSessionsCount = useMemo(() => (gameSessionsList?.pages?.[0]?.sessionCount || 0), [gameSessionsList])
+  const gameSessionData = useMemo(() => gameSessionsList?.pages.flatMap((page) => page?.records) || [], [gameSessionsList])
+  const totalSessionsCount = useMemo(() => gameSessionsList?.pages?.[0]?.sessionCount || 0, [gameSessionsList])
 
   const HomeDetailComponent = isLoading
     ? (
@@ -224,42 +230,52 @@ export const GameSessions: React.FC = () => {
       <CustomLineChart datasets={graphDataSet.datasets} labels={graphDataSet.labels} withShadow={true} />
     )
 
-  const renderListHeaderComponents = () => <>
-    <FilterButtonsNew filters={FILTERS} filterDetails={filterDetails} showViewAll={false} applyFilter={applyFilter} />
-    {HomeDetailComponent}
-    <ProfitLossHeader />
-    {ChartComponent}
-    <MyCustomHeader sessionCount={totalSessionsCount} filterCount={filterSortingDetails?.numberOfFilters?.()} showFilters={filterSortingDetails.showFilters} />
-  </>
+  const renderListHeaderComponents = () => (
+    <>
+      <FilterButtonsNew filters={FILTERS} filterDetails={filterDetails} showViewAll={false} applyFilter={applyFilter} />
+      {HomeDetailComponent}
+      <ProfitLossHeader />
+      {ChartComponent}
+      <MyCustomHeader
+        sessionCount={totalSessionsCount}
+        filterCount={filterSortingDetails?.numberOfFilters?.()}
+        showFilters={filterSortingDetails.showFilters}
+      />
+    </>
+  )
 
   const renderFooterComponent = useCallback(() => {
     if (isSessionsLoading) {
       return <ListShimmerCardLoader />
     }
-    if (!isSessionsLoading && hasNextPage) return (
-      <ListShimmerCardLoader />
-    )
+    if (!isSessionsLoading && hasNextPage) return <ListShimmerCardLoader />
   }, [hasNextPage, isSessionsLoading])
 
-  const HandListingComponent = <CustomFlashList
-    data={gameSessionData}
-    renderItem={renderItem}
-    estimatedItemSize={150}
-    keyExtractor={(_, index) => index.toString()}
-    ItemSeparatorComponent={renderItemSeperator}
-    onEndReached={onEndReachedHandListing}
-    contentContainerStyle={styles.FlatListContainer}
-    onEndReachedThreshold={0.5}
-    nestedScrollEnabled={true}
-    ListHeaderComponent={renderListHeaderComponents}
-    ListFooterComponent={renderFooterComponent}
-  />
+  const HandListingComponent = (
+    <CustomFlashList
+      data={gameSessionData}
+      renderItem={renderItem}
+      estimatedItemSize={150}
+      keyExtractor={(_, index) => index.toString()}
+      ItemSeparatorComponent={renderItemSeperator}
+      onEndReached={onEndReachedHandListing}
+      contentContainerStyle={styles.FlatListContainer}
+      onEndReachedThreshold={0.5}
+      nestedScrollEnabled={true}
+      ListHeaderComponent={renderListHeaderComponents}
+      ListFooterComponent={renderFooterComponent}
+    />
+  )
 
   return (
     <View style={styles.mainContainer}>
       <ScreenHeader title={'Cash Game Sessions'} />
       {HandListingComponent}
-      <SortingFilterModal isVisible={filterSortingDetails.isVisible} filterDetails={filterSortingDetails} onModalClose={filterSortingDetails.hideFilters} />
-    </View >
+      <SortingFilterModal
+        isVisible={filterSortingDetails.isVisible}
+        filterDetails={filterSortingDetails}
+        onModalClose={filterSortingDetails.hideFilters}
+      />
+    </View>
   )
 }

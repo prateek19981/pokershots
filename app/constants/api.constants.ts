@@ -24,6 +24,10 @@ export const API_PATH = {
   GET_PERFORMANCE_BY_NO_OPPONENTS: '/myperformance/v2/byenv/no-opponents',
   HAND_HISTORY: '/cashgame/v2/handhistory',
   HAND_REPLAYER: '/handhistory/v1/replay',
+  GET_USER_TAGS: 'user/v1/tags',
+  CREATE_UPDATE_USER_TAG: '/user/v1/tags/manage',
+  EDIT_USER_TAG: 'v1/tags/edit',
+  DELETE_USER_TAG: 'v1/tags/delete',
   GET_STATS: '/v2/stats/',
   GET_OFP_STATS: '/v1/stats/open-face-poker'
 }

@@ -18,6 +18,10 @@ import { GetPerformanceByTime } from '../api-invokes/get-performance-by-time'
 import { GetPerformanceByNumOfOpponents } from '../api-invokes/get-performance-by-num-of-opponents'
 import { GetHandHistory } from '../api-invokes/get-hand-history'
 import { GetReplayerInfo } from '../api-invokes/get-replayer-info'
+import { GetUserTags } from '../api-invokes/get-user-tags'
+import { EditUserTag } from '../api-invokes/edit-user-tag'
+import { DeleteUserTag } from '../api-invokes/delete-user-tag'
+import { CreateUpdateUserTag } from '../api-invokes/create-update-user-tag'
 import { GetStats } from '../api-invokes/get-stats'
 import { GetOFPStats } from '../api-invokes/get-ofp-stats'
 
@@ -93,6 +97,22 @@ export class Api {
 
   static getReplayerInfo(payload): Promise<APIResult> {
     return new GetReplayerInfo().invoke(payload)
+  }
+
+  static createUpdateUserTag(payload): Promise<APIResult> {
+    return new CreateUpdateUserTag().invoke(payload)
+  }
+
+  static getUserTags(payload): Promise<APIResult> {
+    return new GetUserTags().invoke(payload)
+  }
+
+  static editUserTag(payload): Promise<APIResult> {
+    return new EditUserTag().invoke(payload)
+  }
+
+  static deleteUserTag(payload): Promise<APIResult> {
+    return new DeleteUserTag().invoke(payload)
   }
 
   static getStats(payload): Promise<APIResult> {
