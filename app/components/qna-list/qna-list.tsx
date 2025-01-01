@@ -6,8 +6,8 @@ import { View, Text, ScrollView, ActivityIndicator } from 'react-native'
 import Accordion from 'react-native-collapsible/Accordion'
 import { useQuery } from '@tanstack/react-query'
 import { styles } from './qna-list.styles'
-import { IconHeader } from '../icon-header'
 import { APIResult } from '../../types/types'
+import Icon from '@expo/vector-icons/EvilIcons'
 
 interface QnAListProps {
   tabName: string
@@ -36,44 +36,38 @@ export const QnAList = (props: QnAListProps) => {
 
   const { msg: sections } = data || {}
 
-  const renderHeader = useCallback(
-    (section: ObjectType, index: number, isActive: boolean) => {
-      const transformStyle = {
-        transform: [{ rotate: `${isActive ? 180 : 0}deg` }]
-      }
+  const renderHeader = useCallback((section: ObjectType, index: number, isActive: boolean) => {
+    const transformStyle = {
+      transform: [{ rotate: `${isActive ? 180 : 0}deg` }]
+    }
 
-      return section?._source?.question
-        ? (
-          <View
-            style={[
-              styles.QuestionContainer,
-              // eslint-disable-next-line react-native/no-inline-styles
-              { borderBottomWidth: isActive ? 0 : 1 }
-            ]}
-          >
-            <Text style={styles.QuestionText}>{section?._source?.question}</Text>
-            <IconHeader
-              icon={'down'}
-              style={[styles.ExpandIcon, transformStyle]}
-              size={16}
-              color={palette.grey9901}
-            />
+    return section?._source?.question ? (
+      <View
+        style={[
+          styles.QuestionContainer,
+          // eslint-disable-next-line react-native/no-inline-styles
+          { borderBottomWidth: isActive ? 0 : 1 }
+        ]}
+      >
+        <Text style={styles.QuestionText}>{section?._source?.question}</Text>
+
+        <Icon name={'chevron-down'} style={[styles.ExpandIcon, transformStyle]} size={28} color={palette.grey9901} />
+      </View>
+    ) : null
+  }, [])
+
+  const renderContent = useCallback(
+    (section: ObjectType) => (
+      <View style={styles.ContentContainer}>
+        {section?._source?.answer?.map((listItem) => (
+          <View key={listItem.data} style={styles.AnswerContainer}>
+            <Text style={styles.AnswerText}>{listItem?.data}</Text>
           </View>
-        )
-        : null
-    },
+        ))}
+      </View>
+    ),
     []
   )
-
-  const renderContent = useCallback((section: ObjectType) => (
-    <View style={styles.ContentContainer}>
-      {section?._source?.answer?.map((listItem) => (
-        <View key={listItem.data} style={styles.AnswerContainer}>
-          <Text style={styles.AnswerText}>{listItem?.data}</Text>
-        </View>
-      ))}
-    </View>
-  ), [])
 
   const updateSections = (indexes: number[]) => {
     setActiveSections(indexes)

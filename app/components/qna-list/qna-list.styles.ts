@@ -39,7 +39,8 @@ export const styles = StyleSheet.create({
     color: colors.palette.black1,
     fontSize: 14,
     fontWeight: '600',
-    width: (screenWidth - 32) - 62
+    // Total screen width misus the margin (62) from Icon used and horizontal padding (32)
+    width: screenWidth - 32 - 62
   } as TextStyle,
 
   ExpandIcon: {
@@ -64,5 +65,4 @@ export const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center'
   }
-
 })

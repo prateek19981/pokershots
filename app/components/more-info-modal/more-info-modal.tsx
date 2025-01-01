@@ -1,22 +1,25 @@
-import React, { forwardRef } from 'react'
+import React, { forwardRef, useEffect, useRef } from 'react'
 import { View, Text, TouchableOpacity } from 'react-native'
 import { Ionicons } from '@expo/vector-icons'
 import { styles } from './more-info-modal.styles'
 import { colors } from '@poker-shots/theme'
-import { ScreensMap } from '@poker-shots/constants'
 import { useNavigation } from '@react-navigation/native'
-import { SwipeModal } from '@baazi-games/rn-components-swipe-modal'
 import { immer } from 'zustand/middleware/immer'
 import { create } from 'zustand'
 import { MoreInfoStore } from '@poker-shots/screens'
+import BottomSheet, { BottomSheetBackdrop, BottomSheetView } from '@gorhom/bottom-sheet'
+import { CustomFlashList } from '../custom-flash-list'
+import { MORE_INFO_MODAL_CONFIG } from './more-info-modal.constants'
 
+interface NavigationParams {
+  screen: string
+  params?: any
+}
 interface MenuItem {
   title: string
   iconName: string
   onPress?: () => void
 }
-
-interface MoreInfoModalProps {}
 
 // MenuItem Component
 const MenuItem = (props: MenuItem) => {
@@ -39,71 +42,81 @@ export const useFilterStore = create<MoreInfoStore>()(
   }))
 )
 
-export const MoreInfoModal = forwardRef((props: MoreInfoModalProps) => {
+export const MoreInfoModal = forwardRef(() => {
   const navigation = useNavigation()
   const { showMoreFilterModal, setShowMoreFilterModal } = useFilterStore()
+  const bottomSheetRef = useRef()
 
-  const navigateTo = (screenName: string) => {
-    navigation.navigate(screenName)
+  const navigateTo = (screenName: string, params?: {}) => {
+    if (screenName) {
+      navigation.navigate(screenName, params)
+      hideModal()
+    }
   }
 
-  const hide = (): void => {
+  const hideModal = (): void => {
+    bottomSheetRef.current?.close() // Close the bottom sheet
     setShowMoreFilterModal(false)
   }
 
-  const show = (): void => {
-    setShowMoreFilterModal(true)
+  const showModal = (): void => {
+    bottomSheetRef.current?.snapToIndex(0)
   }
 
-  if (!showMoreFilterModal) return null
-  return (
-    <SwipeModal
-      tag={'MoreInfoModal'}
-      isVisible={true}
-      showHeader={false}
-      slideDirection={'bottom'}
-      onBackdropPress={hide}
-      onModalHide={hide}
-      containerStyle={styles.ModalContainerStyle}
-      animationOffset={-500}
-    >
-      <View style={styles.Container}>
-        {/* Home Section */}
-        <Text style={styles.Header}>Home</Text>
-        <View style={styles.Row}>
-          <MenuItem title="Cash Games" iconName="cash" />
-          <MenuItem title="Tournaments" iconName="trophy" />
-        </View>
+  const handleSheetChanges = (index) => {
+    if (index === -1) setShowMoreFilterModal(false) // Close modal when dismissed
+  }
 
-        {/* Insights Section */}
-        <Text style={styles.Header}>Insights</Text>
-        <View style={styles.Row}>
-          <MenuItem title="Opponents" iconName="people" onPress={() => navigateTo(ScreensMap.InsightsScreen.name)} />
-          <MenuItem title="Performance Analysis" iconName="analytics" onPress={() => navigateTo(ScreensMap.InsightsScreen.name)} />
-        </View>
-        <View style={styles.Row}>
-          <MenuItem title="Search Opponents" iconName="search" onPress={() => navigateTo(ScreensMap.SearchAndCompare.name)} />
-        </View>
+  const renderBackdrop = (props) => (
+    <BottomSheetBackdrop
+      {...props}
+      disappearsOnIndex={-1}
+      opacity={0.5} // Customize the backdrop opacity (adjust as needed)
+      enableTouchThrough={false}
+    />
+  )
 
-        {/* Study Zone Section */}
-        <Text style={styles.Header}>Study Zone</Text>
-        <View style={styles.Row}>
-          <MenuItem title="Hand Listing" iconName="bar-chart" onPress={() => navigateTo(ScreensMap.HandListingScreen.name)}/>
-          <MenuItem title="EV Chart" iconName="bar-chart" />
-          <MenuItem title="Pre-Flop Ranges" iconName="git-branch" onPress={() => navigateTo(ScreensMap.PreflopRange.name)} />
-        </View>
-        <View style={styles.Row}>
-          <MenuItem title="Analyse Tagged Hands" iconName="bar-chart" />
-          <MenuItem title="Odds Calculator" iconName="calculator" />
-        </View>
+  useEffect(() => {
+    if (showMoreFilterModal) {
+      showModal()
+    } else {
+      hideModal()
+    }
+  }, [showMoreFilterModal])
 
-        {/* FAQ Section */}
-        <Text style={styles.Header}>FAQ’s</Text>
-        <View style={styles.Row}>
-          <MenuItem title="FAQS" iconName="help-circle" onPress={() => navigateTo(ScreensMap.FAQScreen.name)} />
-          <MenuItem title="Glossary of Terms" iconName="book" onPress={() => navigateTo(ScreensMap.FAQScreen.name)} />
-        </View>
+  const renderItem = ({ item }) => (
+    <View key={item.section}>
+      <Text style={styles.Header}>{item.section}</Text>
+      <View style={styles.Row}>
+        {item.items.map((menuItem, index) => (
+          <MenuItem
+            key={index}
+            title={menuItem.title}
+            iconName={menuItem.iconName}
+            onPress={() => menuItem.navigationParams && navigateTo(menuItem.navigationParams?.screen, menuItem.navigationParams?.params)}
+          />
+        ))}
       </View>
-    </SwipeModal>
+    </View>
+  )
+
+  return (
+    <BottomSheet
+      index={-1}
+      ref={bottomSheetRef}
+      onChange={handleSheetChanges}
+      snapPoints={['70%']}
+      enablePanDownToClose
+      backdropComponent={renderBackdrop}
+    >
+      <BottomSheetView>
+        <CustomFlashList
+          data={MORE_INFO_MODAL_CONFIG}
+          keyExtractor={(item, index) => `${item.section}-${index}`}
+          renderItem={renderItem}
+          contentContainerStyle={styles.Container}
+        />
+      </BottomSheetView>
+    </BottomSheet>
   )
 })

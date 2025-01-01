@@ -1,11 +1,14 @@
-import { colors } from '@poker-shots/theme'
 import React, { ForwardedRef, forwardRef, memo, useCallback, useEffect, useImperativeHandle, useRef } from 'react'
-import { Text, TouchableOpacity, View } from 'react-native'
+import { TouchableOpacity, View } from 'react-native'
 
-import Animated, { Extrapolation, interpolate, useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
+import Animated, { Extrapolation, interpolate, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated'
 
 import { SwitchProps } from '../switch/switch.props'
 import { styles } from './switch.styles'
+import { CustomFastText } from '../custom-fast-text'
+import { AppHaptics } from '../../utils/haptics'
+import { CustomTouchableOpacity } from '../custom-touchable-opacity'
+import { colors } from '../../theme/colors'
 
 export interface SwitchRef {
   setValue: (value: boolean, shouldVibrate?: boolean) => void
@@ -37,12 +40,10 @@ const AnimatedSwitch: React.FunctionComponent<SwitchProps> = memo((props) => {
 
   const setValue = useCallback(
     (val: boolean, shouldVibrate = true) => {
-      // TODO: Haptics to be added later
-
-      // shouldVibrate && AppHaptics.impactAsync(AppHaptics.ImpactFeedbackStyle.Medium)
-      // animatedValue.value = withTiming(val ? 1 : 0, {
-      //   duration: 150
-      // })
+      shouldVibrate && AppHaptics.impactAsync(AppHaptics.ImpactFeedbackStyle.Medium)
+      animatedValue.value = withTiming(val ? 1 : 0, {
+        duration: 150
+      })
       onValueChange && onValueChange(val)
     },
     [animatedValue, onValueChange]
@@ -59,7 +60,7 @@ const AnimatedSwitch: React.FunctionComponent<SwitchProps> = memo((props) => {
   }
 
   return (
-    <TouchableOpacity
+    <CustomTouchableOpacity
       {...props}
       style={[styles.Container, { backgroundColor: value ? activeTrackColor : inActiveTrackColor }, style]}
       onPress={onPress}
@@ -68,7 +69,7 @@ const AnimatedSwitch: React.FunctionComponent<SwitchProps> = memo((props) => {
       hitSlop={hitSlop}
     >
       <Animated.View style={[styles.Thumb, { backgroundColor: thumbColor }, thumbStyle, animatedStyle]} />
-    </TouchableOpacity>
+    </CustomTouchableOpacity>
   )
 })
 
@@ -92,11 +93,11 @@ const SwitchInternal = forwardRef((props: SwitchProps, ref: ForwardedRef<SwitchR
   const currentStateRef = useRef<boolean>(value)
 
   const setColor = useRef(() => {
-    // switchRef.current?.setNativeProps({
-    //   style: !currentStateRef.current
-    //     ? { alignItems: 'flex-start', backgroundColor: inActiveTrackColor }
-    //     : { alignItems: 'flex-end', backgroundColor: activeTrackColor }
-    // })
+    switchRef.current?.setNativeProps({
+      style: !currentStateRef.current
+        ? { alignItems: 'flex-start', backgroundColor: inActiveTrackColor }
+        : { alignItems: 'flex-end', backgroundColor: activeTrackColor }
+    })
   }).current
 
   useEffect(() => {
@@ -107,7 +108,7 @@ const SwitchInternal = forwardRef((props: SwitchProps, ref: ForwardedRef<SwitchR
   const setValue = useCallback(
     (val: boolean, shouldVibrate = true) => {
       currentStateRef.current = val
-      // shouldVibrate && AppHaptics.impactAsync(AppHaptics.ImpactFeedbackStyle.Medium)
+      shouldVibrate && AppHaptics.impactAsync(AppHaptics.ImpactFeedbackStyle.Medium)
       setColor()
       onValueChange && onValueChange(currentStateRef.current)
     },
@@ -127,7 +128,7 @@ const SwitchInternal = forwardRef((props: SwitchProps, ref: ForwardedRef<SwitchR
   }).current
 
   return (
-    <TouchableOpacity
+    <CustomTouchableOpacity
       ref={switchRef}
       {...props}
       style={[styles.Container, { backgroundColor: currentStateRef.current ? activeTrackColor : inActiveTrackColor }, style]}
@@ -136,9 +137,9 @@ const SwitchInternal = forwardRef((props: SwitchProps, ref: ForwardedRef<SwitchR
       disabled={disabled}
       hitSlop={hitSlop}
     >
-      <Text style={[styles.ToggleText, toggleTextStyle]}>{toggleTextValue}</Text>
+      <CustomFastText style={[styles.ToggleText, toggleTextStyle]}>{toggleTextValue}</CustomFastText>
       <View style={[styles.Thumb, { backgroundColor: thumbColor }, thumbStyle]} />
-    </TouchableOpacity>
+    </CustomTouchableOpacity>
   )
 })
 

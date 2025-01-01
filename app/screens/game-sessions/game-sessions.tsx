@@ -7,7 +7,8 @@ import {
   HomeDetailCard,
   CustomLineChart,
   SessionListingCard,
-  CustomFlashList
+  CustomFlashList,
+  CustomTouchableOpacity
 } from '@poker-shots/components'
 import { create } from 'zustand'
 import { immer } from 'zustand/middleware/immer'
@@ -25,7 +26,6 @@ import { useNavigation } from '@react-navigation/native'
 import { NativeStackNavigationProp } from '@react-navigation/native-stack'
 import { SortingFilterModal } from '../../components/sorting-filter-modal/sorting-filter-modal'
 import { IFilterStoreType, useFilterSortingStore } from '../../store/filter-sorting-store'
-import { TouchableOpacity } from 'react-native-gesture-handler'
 import { Entypo, SimpleLineIcons } from '@expo/vector-icons'
 import { ListShimmerCardLoader, ShimmerCardLoader } from '@poker-shots/components'
 
@@ -59,7 +59,7 @@ const MyCustomHeader = ({
   return (
     <View style={styles.HeaderContainer}>
       <Text style={styles.HeaderTitle}>{`Sessions (${sessionCount})`}</Text>
-      <TouchableOpacity onPress={showFilters}>
+      <CustomTouchableOpacity onPress={showFilters}>
         <View style={[styles.FilterButton, isFilterActive && styles.ActiveFilterButton]}>
           <SimpleLineIcons
             name="equalizer"
@@ -74,7 +74,7 @@ const MyCustomHeader = ({
           <Text style={[styles.FilterLabel, isFilterActive && styles.ActiveFilterLabel]}>Filter</Text>
           {isFilterActive && <Entypo name="circle-with-cross" size={20} style={styles.CrossIcon} />}
         </View>
-      </TouchableOpacity>
+      </CustomTouchableOpacity>
     </View>
   )
 }
@@ -214,21 +214,17 @@ export const GameSessions: React.FC = () => {
   const gameSessionData = useMemo(() => gameSessionsList?.pages.flatMap((page) => page?.records) || [], [gameSessionsList])
   const totalSessionsCount = useMemo(() => gameSessionsList?.pages?.[0]?.sessionCount || 0, [gameSessionsList])
 
-  const HomeDetailComponent = isLoading
-    ? (
-      <ShimmerCardLoader />
-    )
-    : (
-      <HomeDetailCard showFullCard={false} infoBoxes={getInfoBoxData(playerData)} />
-    )
+  const HomeDetailComponent = isLoading ? (
+    <ShimmerCardLoader />
+  ) : (
+    <HomeDetailCard showFullCard={false} infoBoxes={getInfoBoxData(playerData)} />
+  )
 
-  const ChartComponent = isTopHandsLoading
-    ? (
-      <ShimmerCardLoader />
-    )
-    : (
-      <CustomLineChart datasets={graphDataSet.datasets} labels={graphDataSet.labels} withShadow={true} />
-    )
+  const ChartComponent = isTopHandsLoading ? (
+    <ShimmerCardLoader />
+  ) : (
+    <CustomLineChart datasets={graphDataSet.datasets} labels={graphDataSet.labels} withShadow={true} />
+  )
 
   const renderListHeaderComponents = () => (
     <>

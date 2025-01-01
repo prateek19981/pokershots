@@ -10,5 +10,22 @@ export const styles = StyleSheet.create({
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center'
+  },
+  ContentContainer: {
+    paddingTop: 15
+  },
+  DragButton: {
+    position: 'absolute',
+    top: 10,
+    right: 10,
+    paddingVertical: 8,
+    paddingHorizontal: 15,
+    backgroundColor: colors.palette.grey221,
+    borderRadius: 5
+  },
+  ButtonText: {
+    color: colors.palette.grey147,
+    fontWeight: 'bold',
+    fontSize: 12
   }
 })

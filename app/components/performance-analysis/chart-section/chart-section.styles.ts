@@ -67,6 +67,7 @@ export const styles = StyleSheet.create({
     borderRadius: 24,
     marginVertical: 3,
     paddingVertical: 8,
+    marginTop: 12,
     paddingHorizontal: 40
   },
   FooterText: {

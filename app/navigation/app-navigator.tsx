@@ -12,7 +12,7 @@ import { useFonts } from 'expo-font'
 import { initIcons } from '@baazi-games/rn-icomoon'
 import { AppInitialization } from '@poker-shots/services'
 import { GestureHandlerRootView } from 'react-native-gesture-handler'
-import { DateRangeSelector, useFilterStore } from '../components'
+import { DateRangeSelector, MoreInfoModal, useFilterStore } from '../components'
 import { StackParamList } from './app-navigator.props'
 
 // Bottom Tab Navigator
@@ -52,6 +52,10 @@ const FloatingHelpButton = () => {
   )
 }
 
+const EmptyComponent = () => {
+  return null
+}
+
 const TabNavigator = () => {
   const { showMoreFilterModal, setShowMoreFilterModal } = useFilterStore()
 
@@ -73,7 +77,7 @@ const TabNavigator = () => {
 
       <Tab.Screen
         name="More"
-        component={() => null}
+        component={EmptyComponent}
         options={{
           tabBarButton: (props) => (
             <>
@@ -160,6 +164,7 @@ export const RootRoutes = () => (
         }}
       >
         <AppNavigator initPokerStack />
+        <MoreInfoModal />
       </NavigationContainer>
     </GestureHandlerRootView>
   </QueryClientProvider>

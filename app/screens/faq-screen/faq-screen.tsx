@@ -1,9 +1,5 @@
 import React from 'react'
-import {
-  View,
-  Dimensions,
-  Text
-} from 'react-native'
+import { View, Dimensions, Text } from 'react-native'
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
 import { colors } from '../../theme'
 import { QnAList, ScreenHeader } from '@poker-shots/components'
@@ -30,9 +26,7 @@ const tabOptions = (colors, isDark) =>
 
 const TabBarLabel = ({ focused, tabLabel }) => (
   <View style={styles.TabBarLabelContainer}>
-    <Text style={focused ? styles.TabBarLabelFocused : styles.TabBarLabel}>
-      {tabLabel}
-    </Text>
+    <Text style={focused ? styles.TabBarLabelFocused : styles.TabBarLabel}>{tabLabel}</Text>
   </View>
 )
 
@@ -51,8 +45,13 @@ const TABS = [
   }
 ]
 
-export const FAQScreen = () => {
+interface FAQScreenProps {
+  route: any
+}
+
+export const FAQScreen = (props: FAQScreenProps) => {
   const topTabBarScreenOptions = tabOptions(colors, false)
+  const { tabName } = props.route?.params || {}
 
   return (
     <>
@@ -63,15 +62,14 @@ export const FAQScreen = () => {
         sceneContainerStyle={{
           backgroundColor: colors.screenBackgroundColorHigh
         }}
+        initialRouteName={tabName || FAQ_TABS.faq.name} // Use tabName or default to the first tab
       >
         {TABS.map(({ name, initialProps, component: Screen, options }) => (
           <Tab.Screen
             key={name}
             name={name}
             options={{
-              tabBarLabel: ({ focused }) => (
-                <TabBarLabel focused={focused} tabLabel={options.title} />
-              )
+              tabBarLabel: ({ focused }) => <TabBarLabel focused={focused} tabLabel={options.title} />
             }}
           >
             {(props) => <Screen {...props} {...initialProps} />}
