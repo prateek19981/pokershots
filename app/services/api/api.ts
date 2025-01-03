@@ -19,6 +19,7 @@ import { GetPerformanceByTime } from '../api-invokes/get-performance-by-time'
 import { GetPerformanceByNumOfOpponents } from '../api-invokes/get-performance-by-num-of-opponents'
 import { GetHandHistory } from '../api-invokes/get-hand-history'
 import { GetReplayerInfo } from '../api-invokes/get-replayer-info'
+import { GetHandInfoDetails } from '../api-invokes/hand-info-details'
 
 /**
  * Manages all requests to the API.
@@ -65,6 +66,10 @@ export class Api {
 
   static getHandsList(payload): Promise<APIResult> {
     return new GetHandsList().invoke(payload)
+  }
+
+  static getHandInfoDetails(payload): Promise<APIResult> {
+    return new GetHandInfoDetails().invoke(payload)
   }
 
   static getTournamentData(payload): Promise<APIResult> {

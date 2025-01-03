@@ -1,14 +1,23 @@
 import React from 'react'
 import { View, TouchableOpacity, Text } from 'react-native'
 import { styles } from './hand-info.styles'
-import { CustomImage, ScreenHeader, TagsDetailsItem } from '@poker-shots/components'
+import { CustomImage, LoaderView, ScreenHeader, TagsDetailsItem } from '@poker-shots/components'
 import { HandInfoNavigator } from '../../navigation/hand-info-navigator'
 import { Icon } from '@baazi-games/rn-icomoon'
-import { Button } from '@rneui/base'
 import { colors } from '@poker-shots/theme'
+import { Api } from '@poker-shots/services'
+import { useQuery } from '@tanstack/react-query'
+
 import { getImage } from '@poker-shots/assets'
 import { useNavigation } from '@react-navigation/native'
 import { ScreensMap } from '../../constants/routes.constants'
+import { HandInfoDetailsResponse } from '../../types/hand-info-details.type'
+
+interface IHandInfoProps {
+  hand_id: string
+  big_blind: number
+  user_id: number
+}
 
 const tagsDetails: Array<TagsDetailsItem> = [
   { key: 'tagTopHand', title: 'Top Hand', order: 1, isTagImage: true },
@@ -18,22 +27,42 @@ const tagsDetails: Array<TagsDetailsItem> = [
   { key: 'tagBadBeatGiven', title: 'Bad Beat Given', order: 5, isTagImage: false }
 ]
 
-export const HandInfo: React.FC = () => {
-  const navigation = useNavigation()
-  const ScreenHeaderRightComponent = () => {
-    return (
-      // TODO: [Chirayu] tags_bookmark issue with designers
-      <TouchableOpacity onPress={() => navigation.navigate(ScreensMap.EditDeleteTags.name)}>
-        <CustomImage source={getImage('tags_bookmark')} style={{ height: 20, width: 20 }} />
-      </TouchableOpacity>
-    )
+export const HandInfo: React.FC<IHandInfoProps> = (props) => {
+  const { big_blind = 1, hand_id = '13101100045', user_id = 4045271 } = props
+  const showHandPlayButton: boolean = true
+
+  const fetchHandInfoDetails = async (): Promise<HandInfoDetailsResponse> => {
+    const result = await Api.getHandInfoDetails({
+      hand_id,
+      user_id,
+      big_blind
+    })
+    return result?.msg as HandInfoDetailsResponse
   }
 
+  const { data, isLoading, isError } = useQuery<HandInfoDetailsResponse>({
+    queryKey: ['hand-info-details'],
+    queryFn: fetchHandInfoDetails
+  })
+
+  if (isLoading) {
+    return <LoaderView />
+  }
+
+  const navigation = useNavigation()
+  const ScreenHeaderRightComponent = () => (
+    // TODO: [Chirayu] tags_bookmark issue with designers
+    <TouchableOpacity onPress={() => navigation.navigate(ScreensMap.EditDeleteTags.name)}>
+      <CustomImage source={getImage('tags_bookmark')} style={{ height: 20, width: 20 }} />
+    </TouchableOpacity>
+  )
+
   const handleHandReplay = () => {}
+
   return (
     <View style={styles.Container}>
       <ScreenHeader title={'Hand Info'} rightComponent={<ScreenHeaderRightComponent />} />
-      <HandInfoNavigator tagsDetails={tagsDetails} />
+      <HandInfoNavigator tagsDetails={tagsDetails} handInfoDetails={data?.[0]} />
       <View style={styles.HandInfoFooter}>
         <TouchableOpacity style={styles.Button}>
           <Text style={styles.AskBaaziTitle}>Ask Baazi</Text>

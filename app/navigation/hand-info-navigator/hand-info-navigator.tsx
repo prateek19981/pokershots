@@ -14,10 +14,9 @@ const tabs: any[] = [
 ]
 
 interface HandInfoNavigatorProps {
-  sessionData: any
-  handData: any
-  miniGamesTypeId: any
-  tableId: any
+  handInfoDetails?: any
+  miniGamesTypeId?: any
+  tableId?: any
   isLoading?: boolean
   tagsDetails?: Array<TagsDetailsItem>
 }

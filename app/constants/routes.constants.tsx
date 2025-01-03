@@ -119,7 +119,8 @@ const createWebRoutes = () => ({
     [ScreensMap.HandListingScreen.name]: ScreensMap.HandListingScreen.route,
     [ScreensMap.EditDeleteTags.name]: ScreensMap.EditDeleteTags.route,
     [ScreensMap.SessionDetails.name]: ScreensMap.SessionDetails.route,
-    [ScreensMap.GameCareer.name]: ScreensMap.GameCareer.route
+    [ScreensMap.GameCareer.name]: ScreensMap.GameCareer.route,
+    [ScreensMap.HandInfoScreen.name]: ScreensMap.HandInfoScreen.route
   }
 })
 
@@ -128,6 +129,6 @@ export type RootStackParamList = {
     sessionData: string
   }
   GameSessions: {}
-};
+}
 
 export const WebRoutesConfig = createWebRoutes()

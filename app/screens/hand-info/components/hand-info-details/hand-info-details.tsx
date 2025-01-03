@@ -137,27 +137,13 @@ const DetailItem = (props): JSX.Element => {
 }
 
 interface DetailProps {
-  sessionData: {
-    gameName: string
-  }
-  handData: {
-    bigBlind: number
-    handId: number | string
-    tableCards: CardType[]
-    tableRitCards: CardType[]
-    tableRit: boolean
-    isBombPot: boolean
-    doubleBoardCards: CardType[]
-    isDoubleBoard: boolean
-  }
-  miniGamesTypeId: number
-  tableId: number
+  handInfoDetails?: any
   tagsDetails?: Array<TagsDetailsItem>
 }
 
 export const HandInfoDetails = (props: DetailProps) => {
   //   const { handData, sessionData, miniGamesTypeId, tableId } = props
-  const { tagsDetails } = props
+  const { tagsDetails, handInfoDetails } = props
   const handData = {
     blinds: '0.50/1.00',
     bigBlind: 1.0,
@@ -368,12 +354,15 @@ export const HandInfoDetails = (props: DetailProps) => {
     if (item?.key === 'overview') {
       return (
         <HandInfoSummary
-          containerStyle={styles.SummaryCardContainer}
-          sessionData={sessionData}
-          handData={handData}
-          miniGamesTypeId={miniGamesTypeId}
-          tableId={tableId}
-          isSummaryScreen={false}
+          // containerStyle={styles.SummaryCardContainer}
+          // sessionData={sessionData}
+          // handData={handData}
+          // miniGamesTypeId={miniGamesTypeId}
+          // tableId={tableId}
+          // isSummaryScreen={false}
+          handInfoDetails={handInfoDetails}
+          tagsDetails={tagsDetails}
+          displayTags={false}
         />
       )
     } else {

@@ -10,6 +10,7 @@ import { getFormattedGameBalance } from '@poker-shots/utils'
 import { styles } from './hand-info-summary.styles'
 import { CardType, getImage } from '@poker-shots/assets'
 import { ThemeColor } from '../hand-info-details/hand-info-details.props'
+import { HandInfoDetailsResponse } from '../../../../types/hand-info-details.type'
 
 const actionThemeColor = (action: string): ThemeColor => {
   switch (action) {
@@ -24,35 +25,32 @@ const actionThemeColor = (action: string): ThemeColor => {
 }
 
 const HandRecord = ({
-  playerCards,
-  position,
-  username,
-  userId,
-  winLoss,
-  winType,
-  isMuckEnabled,
+  player_cards,
+  player_position,
+  player_username,
+  player_user_id,
+  player_win_type,
+  player_won_amount,
   rit = false,
   lastItem = false,
-  bigBlind,
-  splashAmount,
-  megaSplashDropped,
-  splashPotAmount
+  isMuckEnabled = false,
+  big_blind
 }): JSX.Element => {
-  const isWinning = winLoss > 0
-  const isFolded = Array.isArray(playerCards) ? playerCards.includes('folded') : false
+  const isWinning = player_won_amount > 0
+  const isFolded = Array.isArray(player_cards) ? player_cards.includes('folded') : false
 
-  //   const currentTheme = store.PokerTables.pokerTableSettings.currentTheme
+  // const currentTheme = store.PokerTables.pokerTableSettings.currentTheme
   const currentTheme = { backCardType: 'classic', backgroundType: 'classic', frontCardType: 'classic' }
   const { frontCardType, backCardType } = currentTheme
 
   const getWinType = (): string => {
-    if (winType) {
-      return winType && isFolded && isMuckEnabled ? 'Muck' : winType
+    if (player_win_type) {
+      return player_win_type && isFolded && isMuckEnabled ? 'Muck' : player_win_type
     } else {
-      if (+winLoss < 0 && !isFolded) {
+      if (+player_won_amount < 0 && !isFolded) {
         return 'Fold'
       } else {
-        return +winLoss > 0 ? '' : isFolded ? 'Fold' : isMuckEnabled ? 'Muck' : ''
+        return +player_won_amount > 0 ? '' : isFolded ? 'Fold' : isMuckEnabled ? 'Muck' : ''
       }
     }
   }
@@ -74,18 +72,18 @@ const HandRecord = ({
         <View>
           <View style={styles.ActionSplashContainer}>
             <View style={styles.ActionTextContainer}>
-              <Text style={styles.ActionText}>{position}</Text>
+              <Text style={styles.ActionText}>{player_position}</Text>
             </View>
-            {splashAmount ? (
+            {/* {splashAmount ? (
               <View style={styles.SplashTextHeaderContainer}>
                 <Text ellipsizeMode={'tail'} style={styles.SplashTextHeader}>{`${megaSplashDropped ? 'MEGA ' : ''}SPLASH`}</Text>
               </View>
             ) : (
               <></>
-            )}
+            )} */}
           </View>
-          <TouchableOpacity disabled={!(userId && username)} onPress={handlePlayerInfo}>
-            <Text style={styles.HeaderText}>{username}</Text>
+          <TouchableOpacity disabled={!(player_user_id && player_username)} onPress={handlePlayerInfo}>
+            <Text style={styles.HeaderText}>{player_username}</Text>
           </TouchableOpacity>
         </View>
         <View style={styles.AmountWinContainer}>
@@ -94,9 +92,9 @@ const HandRecord = ({
           </View>
           <View style={styles.AmountTextContainer}>
             <Text style={[styles.AmountText, !isWinning && styles.AmountTextLoss]}>
-              {convertNumberToCommasKLC(winLoss, true)}
+              {convertNumberToCommasKLC(player_won_amount, true)}
               <Text style={[styles.BbInfoText, !isWinning && styles.BbInfoTextLoss]}>
-                {bigBlind ? `(${getFormattedGameBalance(winLoss, bigBlind, true)})` : ''}
+                {big_blind ? `(${getFormattedGameBalance(player_won_amount, big_blind, true)})` : ''}
               </Text>
             </Text>
           </View>
@@ -104,7 +102,7 @@ const HandRecord = ({
       </View>
       <View style={styles.BodyContainer}>
         <OverlapCardHolder
-          cards={[playerCards]}
+          cards={[player_cards]}
           style={styles.OverviewPlayerCard}
           cardHeight={30}
           cardWidth={20}
@@ -113,7 +111,7 @@ const HandRecord = ({
           frontCardType={frontCardType}
           backCardType={backCardType}
         />
-        {splashAmount ? (
+        {/* {splashAmount ? (
           <View style={styles.UserSplashContainer}>
             <View style={styles.UserSplashAmountContainer}>
               <Text ellipsizeMode={'tail'} style={styles.SplashAmountValue}>
@@ -134,161 +132,112 @@ const HandRecord = ({
               </Text>
             </View>
           </View>
-        ) : null}
+        ) : null} */}
       </View>
     </View>
   )
 }
 
 interface SummaryProps {
-  sessionData: {
-    gameName: string
-  }
-  handData: {
-    bigBlind: number
-    handId: number | string
-    tableCards: CardType[]
-    tableRitCards: CardType[]
-    tableRit: boolean
-    isBombPot: boolean
-    doubleBoardCards: CardType[]
-    isDoubleBoard: boolean
-  }
-  miniGamesTypeId: number
-  tableId: number
-  containerStyle?: StyleProp<ViewStyle>
-  isSummaryScreen?: boolean
+  handInfoDetails: any
   tagsDetails?: Array<TagsDetailsItem>
+  displayTags?: boolean
 }
 
-export const HandInfoSummary = (props: SummaryProps) => {
-  //   const { sessionData, handData, miniGamesTypeId, tableId, containerStyle, isSummaryScreen = true } = props
-  const { isSummaryScreen = true, tagsDetails } = props
+export const HandInfoSummary: React.FC<SummaryProps> = (props: SummaryProps) => {
+  const isSummaryScreen = true
+  const { tagsDetails, handInfoDetails, displayTags = true } = props
 
   const handData = {
     blinds: '0.50/1.00',
-    bigBlind: 1.0,
-    smallBlind: '0.50',
+    big_blind: 1.0,
+    small_blind: '0.50',
     ante: '0',
-    handId: '168707643',
-    startDateTime: '2024-11-27 13:23:41',
-    tableRit: false,
-    winLoss: '-1',
-    playerCards: ['6D', 'AH'],
-    tableCards: [],
-    tableRitCards: [],
+    hand_id: '168707643',
+    rit_game: false,
+    community_cards: [],
+    community_cards_rit: [],
     evUsed: false,
     splashDropped: false,
     megaSplashDropped: false,
     splashAmount: 0,
-    isDoubleBoard: false,
     isBombPot: false,
-    doubleBoardCards: [],
     bombAnte: 0
   }
-
-  const miniGamesTypeId = 1
-
-  const tableId = 1888219
-
   const containerStyle = {}
 
-  const { bigBlind, handId, tableCards, tableRitCards, tableRit, isBombPot, doubleBoardCards, isDoubleBoard } = handData
-  //   const summaryData = store.GamingHistoryStore.handsData[handId]?.summaryList || []
+  const { big_blind, hand_id, community_cards, community_cards_rit, rit_game, total_pot, summary } = handInfoDetails
+  //   const summaryData = store.GamingHistoryStore.handsData[hand_id]?.summaryList || []
   const summaryData = [
     {
-      userId: 4330577,
-      username: 'exaltedStrength',
-      position: 'BTN',
-      winType: null,
-      winLoss: '-0.5',
-      isMuckEnabled: false,
-      round: 1,
-      playerCards: ['6D', 'AH'],
-      startingChips: 14,
+      player_user_id: 4330577,
+      player_username: 'exaltedStrength',
+      player_position: 'BTN',
+      player_win_type: null,
+      player_cards: ['6D', 'AH'],
       seatId: 1,
-      evUsed: false,
-      evProfitLoss: 0,
-      potAmount: 0,
-      equityPercentage: 0,
-      evRoundName: null,
-      amountWon: null,
-      fees: null,
+      player_won_amount: null,
       megaSplashDropped: false,
       splashDropped: false,
       splashAmount: 0,
       splashPotAmount: -0.5
     },
     {
-      userId: 4043637,
-      username: 'Abhi2khicuxu',
-      position: 'BB',
-      winType: null,
-      winLoss: '-0.08',
-      isMuckEnabled: false,
-      round: 1,
-      playerCards: ['folded', 'folded'],
-      startingChips: 10,
-      seatId: 6,
-      evUsed: false,
-      evProfitLoss: 0,
-      potAmount: 0,
-      equityPercentage: 0,
-      evRoundName: null,
-      amountWon: null,
-      fees: null,
+      player_user_id: 4330577,
+      player_username: 'exaltedStrength',
+      player_position: 'BTN',
+      player_win_type: null,
+      player_cards: ['6D', 'AH'],
+      seatId: 1,
+      player_won_amount: null,
       megaSplashDropped: false,
       splashDropped: false,
       splashAmount: 0,
-      splashPotAmount: -0.08
+      splashPotAmount: -0.5
     }
   ]
-  //   const totalPotAmount = store.GamingHistoryStore.handsData[handId]?.totalPotAmount || 0
-  const totalPotAmount = 1
 
   //   const currentTheme = store.PokerTables.pokerTableSettings.currentTheme
   const currentTheme = { backCardType: 'classic', backgroundType: 'classic', frontCardType: 'classic' }
 
   const { frontCardType, backCardType } = currentTheme
 
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const userHands: any = groupBy(summaryData, 'username')
-  const ritUsers: Array<ObjectType> = []
+  // const userHands: any = groupBy(summaryData, 'username')
+  // const ritUsers: Array<ObjectType> = []
 
-  if (tableRit || isDoubleBoard) {
-    Object.keys(userHands).forEach((userHand) => {
-      const winLossRoundOne = parseFloat(userHands[userHand][0]?.winLoss) || 0
-      const winLossRoundTwo = parseFloat(userHands[userHand][1]?.winLoss) || 0
+  // if (tableRitCards.length > 0) {
+  //   Object.keys(userHands).forEach((userHand) => {
+  //     const winLossRoundOne = parseFloat(userHands[userHand][0]?.winLoss) || 0
+  //     const winLossRoundTwo = parseFloat(userHands[userHand][1]?.winLoss) || 0
 
-      const pushed: ObjectType = {
-        ...userHands[userHand][0],
-        winType: userHands[userHand][0]?.winType
-          ? `${userHands[userHand][0]?.winType || ''}, ${userHands[userHand][1]?.winType || ''}`
-          : '',
-        winLoss: (winLossRoundOne + winLossRoundTwo).toString()
-      }
-      ritUsers.push(pushed)
-    })
-  }
+  //     const pushed: ObjectType = {
+  //       ...userHands[userHand][0],
+  //       winType: userHands[userHand][0]?.winType
+  //         ? `${userHands[userHand][0]?.winType || ''}, ${userHands[userHand][1]?.winType || ''}`
+  //         : '',
+  //       winLoss: (winLossRoundOne + winLossRoundTwo).toString()
+  //     }
+  //     ritUsers.push(pushed)
+  //   })
+  // }
 
-  const summaryDataToRender = tableRit || isDoubleBoard ? ritUsers : summaryData
+  // const summaryDataToRender = tableRitCards.length > 0 ? ritUsers : summaryData
 
   const renderItem = useRef(({ item, index }) => {
-    const lastItemIndex = summaryDataToRender.length - 1 === index
-    return <HandRecord key={index} {...item} bigBlind={bigBlind} lastItem={lastItemIndex} rit={tableRit} />
+    // const lastItemIndex = summaryDataToRender.length - 1 === index
+    const lastItemIndex = summaryData.length - 1 === index
+    return <HandRecord key={index} {...item} big_blind={big_blind} lastItem={lastItemIndex} rit={rit_game} />
   }).current
 
   const TopContainer = (): JSX.Element => (
     <View style={styles.SummaryCardHeader}>
-      <Text style={styles.SummaryCardTitle}>{isSummaryScreen ? 'Board Cards' : 'Overview'}</Text>
+      <Text style={styles.SummaryCardTitle}>{isSummaryScreen ? 'Community Cards' : 'Overview'}</Text>
       <OverlapCardHolder
-        cards={[tableCards, doubleBoardCards.length ? doubleBoardCards : tableRitCards]}
+        cards={[community_cards, community_cards_rit]}
         style={styles.OverviewHeaderCard}
         cardHeight={30}
         cardWidth={20}
         cardOverlapLeftMargin={18}
-        isBoardCard={true}
-        isDoubleBoard={doubleBoardCards.length > 0}
         frontCardType={frontCardType}
         backCardType={backCardType}
       />
@@ -300,13 +249,13 @@ export const HandInfoSummary = (props: SummaryProps) => {
       <View style={styles.TotalPotContainer}>
         <Text style={styles.TotalPotText}>Total Pot</Text>
         <View style={styles.TotalPotValueContainer}>
-          {isBombPot ? <CustomImage source={getImage('bomb_pot_bomb_icon')} contentFit={'contain'} style={styles.BombPotIcon} /> : null}
+          {/* {isBombPot ? <CustomImage source={getImage('bomb_pot_bomb_icon')} contentFit={'contain'} style={styles.BombPotIcon} /> : null} */}
           <Text style={styles.TotalPotValue}>
-            {convertNumberToCommasKLC(totalPotAmount, true, false)} ({getFormattedGameBalance(totalPotAmount, bigBlind, true)})
+            {convertNumberToCommasKLC(total_pot, true, false)} ({getFormattedGameBalance(total_pot, big_blind, true)})
           </Text>
         </View>
       </View>
-      {summaryDataToRender.map((item: ObjectType, index: number) => renderItem({ item, index }))}
+      {summary.map((item: ObjectType, index: number) => renderItem({ item, index }))}
     </View>
   )
 
@@ -322,7 +271,7 @@ export const HandInfoSummary = (props: SummaryProps) => {
 
   return isSummaryScreen ? (
     <>
-      {tagsDetails && tagsDetails.length > 0 ? (
+      {displayTags && tagsDetails && tagsDetails.length > 0 ? (
         <View style={styles.TagsParentContainer}>
           <Tags tagsDetails={tagsDetails} containerStyle={styles.TagsConatainer} />
         </View>
