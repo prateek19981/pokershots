@@ -53,7 +53,7 @@ export const HandInfo: React.FC<IHandInfoProps> = (props) => {
   const ScreenHeaderRightComponent = () => (
     // TODO: [Chirayu] tags_bookmark issue with designers
     <TouchableOpacity onPress={() => navigation.navigate(ScreensMap.EditDeleteTags.name)}>
-      <CustomImage source={getImage('tags_bookmark')} style={{ height: 20, width: 20 }} />
+      <CustomImage source={getImage('tags_bookmark')} style={styles.BookmarkTag} />
     </TouchableOpacity>
   )
 

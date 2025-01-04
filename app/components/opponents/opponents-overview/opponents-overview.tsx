@@ -3,6 +3,7 @@ import { Text } from 'react-native'
 import { styles } from './opponents-overview.styles'
 import { HomeDetailCard } from '../..'
 import { Device } from '@poker-shots/utils'
+import { colors } from '@poker-shots/theme'
 
 interface OpponentsOverviewProps {
   info: any
@@ -16,22 +17,22 @@ export const OpponentsOverview = (props: OpponentsOverviewProps) => {
     {
       title: 'Number Of Hands',
       value: info?.numberOfHands,
-      backgroundColor: '#CBCAFF'
+      backgroundColor: colors.palette.purpleAFF
     },
     {
       title: 'Winning Amount',
       value: info?.winningAmount,
-      backgroundColor: '#ADE9B0'
+      backgroundColor: colors.palette.green9B0
     },
     {
       title: 'Winning | Losing Hands',
       value: info?.winningAndLosingHands,
-      backgroundColor: '#FAF0D0'
+      backgroundColor: colors.palette.yellowFAF
     },
     {
       title: 'Win Rate',
       value: info?.winRate,
-      backgroundColor: '#FFCBD1'
+      backgroundColor: colors.palette.redFFC
     }
   ]
 

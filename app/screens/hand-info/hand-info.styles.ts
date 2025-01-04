@@ -49,5 +49,10 @@ export const styles = StyleSheet.create({
     fontFamily: fonts.semibold,
     color: colors.palette.lightBlue,
     fontSize: 14
-  } as TextStyle
+  } as TextStyle,
+
+  BookmarkTag: {
+    height: 20,
+    width: 20
+  }
 })

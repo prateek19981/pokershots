@@ -1,9 +1,7 @@
-
 import { FilterButton, IFilterButtonRef } from '../filter-button-new'
 import { useGameStatsFiltersStore } from '../../store/game-stats-filter-store'
 import React, { memo, useCallback, useEffect, useMemo, useRef } from 'react'
 import { ScrollView, View } from 'react-native'
-import { ContextMenuAction } from 'react-native-context-menu-view'
 import { FilterContextMenu } from '../filter-context-menu'
 import { styles } from './stats-filters.styles'
 
@@ -16,7 +14,7 @@ export interface StatsFilterInterface {
 }
 
 interface StatsFiltersProps {
-  getStats: (period?: number, gameType?: number) => Promise<void>
+  getStats: () => void
   gameStatsFilters: StatsFilterInterface[]
   gameStatsGameTypeFilters: StatsFilterInterface[]
   selectedFilter: StatsFilterInterface
@@ -36,31 +34,34 @@ export const StatsFilters = memo((props: StatsFiltersProps) => {
     setSelectedGameTypeFilter
   } = props
 
-  const {
-    selectedStatsFilter,
-    selectedMiniGameTypeFilter,
-    setSelectedStatsFilter,
-    setSelectedMiniGameTypeFilter
-  } = useGameStatsFiltersStore()
+  const { selectedStatsFilter, selectedMiniGameTypeFilter, setSelectedStatsFilter, setSelectedMiniGameTypeFilter } =
+    useGameStatsFiltersStore()
 
   const filterButtonsRef = useRef<Array<IFilterButtonRef | null>>(gameStatsGameTypeFilters.map(() => null)).current
   const currentFilterSelectedIndex = useRef(0)
   const filtersScrollRef = useRef<ScrollView>(null)
 
-  const ContextMenuActionsFilters: Array<ContextMenuAction> = useMemo(() => gameStatsFilters?.map((filter) => ({
-    title: filter.title,
-    selected: selectedFilter.key === filter.key
-  })), [gameStatsFilters, selectedFilter])
+  const ContextMenuActionsFilters: Array<any> = useMemo(
+    () =>
+      gameStatsFilters?.map((filter) => ({
+        title: filter.title,
+        actionKey: filter.key,
+        selected: selectedFilter.key === filter.key
+      })),
+    [gameStatsFilters, selectedFilter]
+  )
 
   const onContextMenuPress = useCallback(
-    ({ nativeEvent }) => {
-      if (nativeEvent?.index === 0 || nativeEvent?.index) {
-        const userSelection = gameStatsFilters[nativeEvent.index]
-        if (userSelection?.value || userSelection?.value === 0) {
-          setSelectedFilter(userSelection)
-          getStats(userSelection.value, selectedGameTypeFilter.value)
-        }
-      }
+    (item) => {
+      setSelectedFilter(gameStatsFilters.find((filter) => filter.key === item) || gameStatsFilters[0])
+      getStats()
+      // if (nativeEvent?.index === 0 || nativeEvent?.index) {
+      //   const userSelection = gameStatsFilters[nativeEvent.index]
+      //   if (userSelection?.value || userSelection?.value === 0) {
+      //     setSelectedFilter(userSelection)
+      //     getStats(userSelection.value, selectedGameTypeFilter.value)
+      //   }
+      // }
     },
     [getStats, selectedGameTypeFilter, gameStatsFilters]
   )
@@ -70,15 +71,12 @@ export const StatsFilters = memo((props: StatsFiltersProps) => {
       if (index !== currentFilterSelectedIndex.current) {
         const currentIndex = currentFilterSelectedIndex.current
         filtersScrollRef.current?.scrollTo({ x: index * 60, y: 0, animated: true })
-        await Promise.all([
-          filterButtonsRef[currentIndex]?.toggleFilter(0),
-          filterButtonsRef[index]?.toggleFilter(1)
-        ])
+        await Promise.all([filterButtonsRef[currentIndex]?.toggleFilter(0), filterButtonsRef[index]?.toggleFilter(1)])
 
         const selected = gameStatsGameTypeFilters.find((filter) => filter.key === key)
         if (selected) {
           setSelectedGameTypeFilter(selected)
-          getStats(selectedStatsFilter.value, selected.value)
+          getStats()
         }
         currentFilterSelectedIndex.current = index
       }
@@ -93,7 +91,7 @@ export const StatsFilters = memo((props: StatsFiltersProps) => {
   return (
     <View style={styles.Container}>
       <FilterContextMenu
-        onContextMenuPress={onContextMenuPress}
+        onContextMenuPress={(item) => onContextMenuPress(item)}
         ContextMenuActionsFilters={ContextMenuActionsFilters}
         selectedTitle={selectedFilter.title}
         width={100}

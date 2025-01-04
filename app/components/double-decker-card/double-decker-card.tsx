@@ -1,6 +1,6 @@
 import React from 'react'
 import { styles } from './double-decker-card.styles'
-import {TouchableOpacity, View, ViewStyle } from 'react-native'
+import { TouchableOpacity, View, ViewStyle } from 'react-native'
 
 interface DoubleDeckerCardProps {
   mainInfoComponent: React.ReactElement

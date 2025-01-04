@@ -1,5 +1,6 @@
-import {create} from 'zustand'
-import { persist } from 'zustand/middleware'
+import AsyncStorage from '@react-native-async-storage/async-storage'
+import { create } from 'zustand'
+import { createJSONStorage, persist } from 'zustand/middleware'
 
 export interface StatsFilterInterface {
   title: string
@@ -9,8 +10,22 @@ export interface StatsFilterInterface {
   selected: boolean
 }
 
-export const DEFAULT_STATS_FILTER: StatsFilterInterface = { title: '7 Days', key: '7-days', value: 7, selected: true, desc: '' }
-export const DEFAULT_MINI_GAME_TYPE_STATS_FILTER: StatsFilterInterface = { title: 'Holdem', key: 'holdem', value: 1, selected: true, desc: '' }
+export const DEFAULT_STATS_FILTER: StatsFilterInterface = {
+  title: '7 Days',
+  key: '7-days',
+  value: 7,
+  selected: true,
+  desc: ''
+}
+
+export const DEFAULT_MINI_GAME_TYPE_STATS_FILTER: StatsFilterInterface = {
+  title: 'Holdem',
+  key: 'holdem',
+  value: 1,
+  selected: true,
+  desc: ''
+}
+
 export const DEFAULT_FANTASY_GROUP_STATS_FILTER: StatsFilterInterface = {
   title: 'Progressive',
   key: 'progressive',
@@ -18,6 +33,91 @@ export const DEFAULT_FANTASY_GROUP_STATS_FILTER: StatsFilterInterface = {
   selected: true,
   desc: ''
 }
+
+export const INITIAL_GAME_STATS_FILTERS: StatsFilterInterface[] = [
+  {
+    desc: '',
+    key: '7-days',
+    selected: true,
+    title: '7 Days',
+    value: 7
+  },
+  {
+    desc: '',
+    key: '30-days',
+    selected: false,
+    title: '30 Days',
+    value: 30
+  },
+  {
+    desc: '',
+    key: '90-days',
+    selected: false,
+    title: '90 Days',
+    value: 90
+  },
+  {
+    desc: '',
+    key: 'lifetime',
+    selected: false,
+    title: 'Lifetime',
+    value: 0
+  }
+]
+
+export const ofpGameStatsFantasyGroupIdFilters: StatsFilterInterface[] = [
+  {
+    desc: '',
+    key: 'progressive',
+    selected: true,
+    title: 'Progressive',
+    value: 2
+  },
+  {
+    desc: '',
+    key: 'ultimate',
+    selected: false,
+    title: 'Ultimate',
+    value: 17
+  }
+]
+export const gameStatsMiniGameTypeFilters: StatsFilterInterface[] = [
+  {
+    desc: '',
+    key: 'holdem',
+    selected: true,
+    title: 'Holdem',
+    value: 1
+  },
+  {
+    desc: '',
+    key: '4-plo',
+    selected: false,
+    title: '4 PLO',
+    value: 2
+  },
+  {
+    desc: '',
+    key: '5-plo',
+    selected: false,
+    title: '5 PLO',
+    value: 17
+  },
+  {
+    desc: '',
+    key: '6-plo',
+    selected: false,
+    title: '6 PLO',
+    value: 20
+  },
+  {
+    desc: '',
+    key: 'super-holdem',
+    selected: false,
+    title: 'Super Holdem',
+    value: 21
+  }
+]
 
 export interface GameStatsFiltersDataInterface {
   filters: StatsFilterInterface[]
@@ -45,9 +145,9 @@ interface GameStatsFiltersStore {
 export const useGameStatsFiltersStore = create<GameStatsFiltersStore>()(
   persist(
     (set) => ({
-      gameStatsFilters: { filters: [], period: 7 },
-      miniGameTypeFilters: { filters: [], period: 1 },
-      fantasyGroupIdFilters: { filters: [], period: 1 },
+      gameStatsFilters: { filters: INITIAL_GAME_STATS_FILTERS, period: 7 },
+      miniGameTypeFilters: { filters: gameStatsMiniGameTypeFilters, period: 1 },
+      fantasyGroupIdFilters: { filters: ofpGameStatsFantasyGroupIdFilters, period: 1 },
 
       selectedStatsFilter: DEFAULT_STATS_FILTER,
       selectedMiniGameTypeFilter: DEFAULT_MINI_GAME_TYPE_STATS_FILTER,
@@ -62,7 +162,8 @@ export const useGameStatsFiltersStore = create<GameStatsFiltersStore>()(
       setSelectedFantasyGroupIdFilter: (filter): void => set({ selectedFantasyGroupIdFilter: filter })
     }),
     {
-      name: 'game-stats-filters-store' // Key for persistent storage
+      name: 'game-stats-filters-store',
+      storage: createJSONStorage(() => AsyncStorage)
     }
   )
 )

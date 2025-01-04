@@ -1,5 +1,7 @@
 import React from 'react'
-import { View, Text, Image } from 'react-native'
+import { View, Text } from 'react-native'
+import { getAvatarIcon, getAvatarImage } from '../../../assets/images'
+import { CustomImage } from '../../custom-image'
 import { styles } from './player-stats-card.styles'
 
 export interface PlayerStatsCardProps {
@@ -8,13 +10,21 @@ export interface PlayerStatsCardProps {
 
 const PlayerStatsCard = (props: PlayerStatsCardProps) => {
   const { cardInfo } = props
-  const  { handsWon = '0', isAggresive = false, numberOfHands = '0', opponentUserAvatar, opponentUserName = 'Opponent', stats = {}, winRate = '0%'} = cardInfo || {}
+  const {
+    handsWon = '0',
+    isAggresive = false,
+    numberOfHands = '0',
+    opponentUserAvatar,
+    opponentUserName = 'Opponent',
+    stats = {},
+    winRate = '0%'
+  } = cardInfo || {}
 
   return (
     <View style={styles.CardContainer}>
       {/* Top Section: Avatar, Username, and Tag */}
       <View style={styles.Header}>
-        {/* <Image source={{ uri: avatar }} style={styles.avatar} /> */}
+        <CustomImage source={getAvatarImage(getAvatarIcon(opponentUserAvatar))} style={styles.UserAvatar} />
         <Text style={styles.Username}>{opponentUserName}</Text>
         {isAggresive
           ? (

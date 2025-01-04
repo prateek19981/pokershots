@@ -20,8 +20,17 @@ export const AllImages = [
   'tags_bookmark',
   'edit',
   'pb_logo',
-  'tags_icon'
+  'tags_icon',
+  'session_listing_play_icon',
+  'info_box_decorator',
+  'tag_icon',
+  'edit_icon',
+  'delete_icon',
+  'warning_icon',
+  'bookmark_icon',
+  'pb_logo'
 ] as const
+
 export type ImageType = (typeof AllImages)[number]
 
 export const STATIC_IMAGE_CONFIG_BASE_URL = `${config.STATIC_IMAGE_CONFIG_BASE_URL}/assets/pokershots`
@@ -43,7 +52,13 @@ export const remoteImageMap: Record<ImageType, { uri: string } | null> = {
   session_listing_amount: getSource(require('../images/session-listing-card/amount.webp')),
   session_listing_profit: getSource(require('../images/session-listing-card/profit.webp')),
   session_listing_loss: getSource(require('../images/session-listing-card/loss.webp')),
-  edit: require('./tagged-hands/edit.webp')
+  edit: require('./tagged-hands/edit.webp'),
+  session_listing_play_icon: getSource(require('../images/session-listing-card/play-icon.webp')),
+  tag_icon: getRemoteSource('https://res.cloudinary.com/dwazskky2/image/upload/v1735156482/tag_icon_axbj1h.webp'),
+  edit_icon: getRemoteSource('https://res.cloudinary.com/dwazskky2/image/upload/v1735156482/edit_icon_up0iy0.webp'),
+  delete_icon: getRemoteSource('https://res.cloudinary.com/dwazskky2/image/upload/v1735156482/delete_icon_c3w0wt.webp'),
+  warning_icon: getRemoteSource('https://res.cloudinary.com/dwazskky2/image/upload/v1735155891/warning_jtu42v.webp'),
+  bookmark_icon: getRemoteSource('https://res.cloudinary.com/dwazskky2/image/upload/v1735124590/bookmark_tnnn6s.webp')
 }
 
 export type RemoteImageType = keyof typeof remoteImageMap

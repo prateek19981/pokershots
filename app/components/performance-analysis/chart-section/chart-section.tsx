@@ -110,8 +110,8 @@ export const ChartSection = memo((props: ChartSectionProps) => {
     subText = '',
     chartTitle = '',
     chartDesc = '',
-    datasets,
-    labels,
+    datasets = {},
+    labels = [],
     legendConfig,
     customChartConfig = {},
     chartDescBackground
@@ -152,6 +152,8 @@ export const ChartSection = memo((props: ChartSectionProps) => {
     applyFilter(chartName, filter)
   }
 
+  const { datasets: filteredDatasets, chartDesc: filteredChartDesc, chartTitle: filteredChartTitle } = getChartDataByFilter()
+
   return (
     <View style={styles.Container}>
       <View style={styles.Section}>
@@ -188,9 +190,8 @@ export const ChartSection = memo((props: ChartSectionProps) => {
             />
           </View>
         </ScrollView>
-
         <View style={styles.ChartContainer}>
-          {chartTitle ? <Text style={styles.ChartTitle}>{getChartDataByFilter().chartTitle}</Text> : null}
+          {chartTitle ? <Text style={styles.ChartTitle}>{filteredChartTitle}</Text> : null}
           {horizontalChart
             ? (
               <CustomHorizontalBarChart
@@ -204,7 +205,7 @@ export const ChartSection = memo((props: ChartSectionProps) => {
             )
             : (
               <CustomBarChart
-                datasets={getChartDataByFilter().datasets}
+                datasets={filteredDatasets}
                 labels={labels}
                 customChartConfig={customChartConfig}
                 showLegends
@@ -212,12 +213,12 @@ export const ChartSection = memo((props: ChartSectionProps) => {
                 isLoadingChart={isLoading}
               />
             )}
-          {getChartDataByFilter().chartDesc || (horizontalChart && chartDesc)
+          {filteredChartDesc || (horizontalChart && chartDesc)
             ? (
               <View
                 style={[styles.FooterContainer, { backgroundColor: chartDescBackground ? chartDescBackground : colors.palette.orange678 }]}
               >
-                <Text style={styles.FooterText}>{horizontalChart ? chartDesc : getChartDataByFilter().chartDesc}</Text>
+                <Text style={styles.FooterText}>{horizontalChart ? chartDesc : filteredChartDesc}</Text>
               </View>
             )
             : null}

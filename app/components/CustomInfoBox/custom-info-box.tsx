@@ -1,52 +1,55 @@
-import React from 'react'
-import { View, Text } from 'react-native'
+import React, { FC, useMemo } from 'react'
+import { View, Text, ViewStyle, StyleProp, TextStyle } from 'react-native'
 import { IconCard } from '../icon-card'
-import { makeStyles } from './custom-info-box.style'
-import { transformCardMapping } from '@poker-shots/utils'
-import { CustomImage } from '../custom-image'
 import { getImage } from '@poker-shots/assets'
+import { transformCardMapping, Device } from '@poker-shots/utils'
+import { styles } from './custom-info-box.styles'
+import { CustomImage } from '@poker-shots/components'
 
-interface InfoBoxProps {
-  infoBoxTitle?: string
-  infoBoxValue?: string | string[]
-  infoBoxChipContent?: string
-  isTopHand?: boolean
+export interface InfoBoxItemInterface {
+  title: string
+  value: string
+  width: number
   height: number
-  width: string | number
   backgroundColor: string
+  chipContent?: string
+  isTopHand?: boolean
+  customInfoBoxContainerStyle?: StyleProp<ViewStyle>
+  customInfoBoxTitleStyle?: StyleProp<TextStyle>
+  customInfoBoxValueStyle?: StyleProp<TextStyle>
   isDecorator?: boolean
   valueStyling?: any
 }
 
-const CARD_WIDTH = 26
-const CARD_HEIGHT = (86 / 58) * CARD_WIDTH
-export const CustomInfoBox: React.FC<InfoBoxProps> = (props) => {
+interface CustomInfoBoxProps {
+  infoBoxes: Array<InfoBoxItemInterface>
+  customInfoBoxesContainerStyle: StyleProp<ViewStyle>
+}
+
+const InfoBoxItem = (props: InfoBoxItemInterface) => {
   const {
-    infoBoxTitle = '',
-    infoBoxValue = '',
-    infoBoxChipContent = '',
-    isTopHand = false,
-    height,
-    width,
+    title,
+    value,
+    chipContent = '',
+    height = 100,
+    width = (Device.screenWidth - 80) / 2,
     backgroundColor,
+    customInfoBoxContainerStyle,
+    customInfoBoxTitleStyle,
+    customInfoBoxValueStyle,
+    isTopHand = false,
     isDecorator = false,
     valueStyling
   } = props
-  const styles = makeStyles({
-    height,
-    width,
-    backgroundColor,
-    CARD_HEIGHT,
-    CARD_WIDTH
-  })
+
   const cards: Array<any> = []
   const overlap = true
 
   const renderDeck = () => {
-    if (!Array.isArray(infoBoxValue)) {
+    if (!Array.isArray(value)) {
       return <></>
     }
-    const renderCards: any = transformCardMapping(infoBoxValue)
+    const renderCards: any = transformCardMapping(value)
     const marginRight = overlap ? 0 : 3
     for (let i = 0; i < renderCards.length; i++) {
       const left = overlap ? -2 * i * 3 : 0
@@ -57,20 +60,45 @@ export const CustomInfoBox: React.FC<InfoBoxProps> = (props) => {
     return <View style={styles.Cards}>{cards}</View>
   }
 
+  const customStyles = { height, width, backgroundColor }
   return (
-    <View style={styles.InfoBox}>
+    <View style={[styles.InfoBox, customStyles, customInfoBoxContainerStyle]}>
       <View style={styles.Content}>
-        <Text style={styles.Title}>{infoBoxTitle}</Text>
-        {!!infoBoxChipContent && (
+        <Text style={[styles.InfoBoxTitle, customInfoBoxTitleStyle]}>{title}</Text>
+        {!!chipContent && (
           <View style={styles.Chip}>
-            <Text style={styles.ChipText}>{infoBoxChipContent}</Text>
+            <Text style={styles.ChipText}>{chipContent}</Text>
           </View>
         )}
       </View>
       <View style={styles.Content}>
-        {isTopHand ? renderDeck() : <Text style={[styles.Value, valueStyling]}>{infoBoxValue || ''}</Text>}
+        {isTopHand ? renderDeck() : <Text style={[styles.Value, valueStyling, customInfoBoxValueStyle]}>{value || ''}</Text>}
         {isDecorator && <CustomImage source={getImage('info_box_decorator')} style={styles.InfoBoxDecorator} />}
       </View>
+    </View>
+  )
+}
+
+export const CustomInfoBox: FC<CustomInfoBoxProps> = (props) => {
+  const { infoBoxes, customInfoBoxesContainerStyle } = props
+
+  return (
+    <View style={[styles.InfoBoxesContainer, customInfoBoxesContainerStyle]}>
+      {infoBoxes?.map((infoBox: InfoBoxItemInterface, index: number) => (
+        <InfoBoxItem
+          key={index}
+          title={infoBox?.title}
+          value={infoBox?.value}
+          chipContent={infoBox?.chipContent}
+          isTopHand={infoBox?.isTopHand}
+          height={infoBox?.height}
+          width={infoBox?.width}
+          backgroundColor={infoBox?.backgroundColor}
+          customInfoBoxContainerStyle={infoBox?.customInfoBoxContainerStyle}
+          customInfoBoxTitleStyle={infoBox?.customInfoBoxTitleStyle}
+          customInfoBoxValueStyle={infoBox?.customInfoBoxValueStyle}
+        />
+      ))}
     </View>
   )
 }

@@ -14,6 +14,18 @@ export const styles = StyleSheet.create({
     justifyContent: 'space-evenly'
   } as ViewStyle,
 
+  DateContainer: {
+    flexDirection: 'row',
+    justifyContent: 'center',
+    alignItems: 'center',
+    gap: 4
+  },
+
+  BookmarkIcon: {
+    height: 20,
+    width: 20
+  },
+
   CardsView: {
     alignItems: 'center',
     gap: 8
@@ -100,8 +112,7 @@ export const styles = StyleSheet.create({
     fontSize: 10
   } as TextStyle,
 
-  SplashTextAmount: {
-  } as TextStyle,
+  SplashTextAmount: {} as TextStyle,
 
   VerticalDivider: {
     height: 24,
@@ -136,5 +147,128 @@ export const styles = StyleSheet.create({
   MainInfo: {
     padding: 16,
     elevation: 2
-  } as ViewStyle
+  } as ViewStyle,
+
+  TagIcon: {
+    height: 20,
+    width: 20
+  } as ImageStyle,
+
+  ModalHeader: {
+    flexDirection: 'row',
+    justifyContent: 'flex-start',
+    alignItems: 'center',
+    gap: 4
+  },
+
+  ModalContainer: {
+    flex: 1,
+    backgroundColor: colors.palette.black05,
+    justifyContent: 'flex-end',
+    alignItems: 'center'
+  },
+
+  ModalContent: {
+    backgroundColor: colors.palette.white,
+    width: '100%',
+    padding: 20,
+    flexDirection: 'column',
+    gap: 20,
+    borderTopLeftRadius: 16,
+    borderTopRightRadius: 16
+  },
+
+  ModalTitle: {
+    fontSize: 18,
+    fontWeight: 'bold'
+  },
+
+  TagsContainer: {
+    flexDirection: 'row',
+    gap: 8,
+    flexWrap: 'wrap'
+  },
+
+  TagHolder: {
+    height: 32,
+    borderRadius: 8,
+    padding: 8,
+    borderWidth: 1,
+    width: 'auto',
+    color: colors.palette.grey909,
+    borderColor: colors.palette.greyE9E
+  },
+
+  TagHolderSelected: {
+    flexDirection: 'row',
+    gap: 4,
+    backgroundColor: colors.palette.blueF4,
+    borderColor: colors.palette.blue04,
+    borderWidth: 1,
+    height: 32,
+    borderRadius: 8,
+    padding: 8
+  },
+
+  NewTagContainer: {
+    flexDirection: 'column',
+    gap: 8
+  },
+
+  NewTagHeading: {
+    fontSize: 14,
+    fontWeight: '600'
+  },
+
+  ModalInput: {
+    borderWidth: 1,
+    borderColor: colors.palette.greyCC,
+    padding: 12,
+    marginBottom: 16,
+    borderRadius: 8
+  },
+
+  ModalButtonContainer: {
+    flexDirection: 'row',
+    justifyContent: 'space-between'
+  },
+
+  ModalButton: {
+    backgroundColor: colors.palette.blue04,
+    paddingVertical: 12,
+    paddingHorizontal: 20,
+    borderRadius: 8,
+    marginLeft: 12,
+    width: 156,
+    height: 48
+  },
+
+  EditModal: {
+    backgroundColor: colors.palette.white,
+    paddingVertical: 12,
+    paddingHorizontal: 20,
+    borderRadius: 8,
+    width: 156,
+    height: 48,
+    borderWidth: 1,
+    color: colors.palette.black
+  },
+
+  BtnCancel: {
+    fontSize: 16,
+    textAlign: 'center',
+    color: colors.palette.black
+  },
+
+  btnDelete: {
+    color: colors.palette.white,
+    fontSize: 16,
+    textAlign: 'center'
+  },
+
+  ModalButtonText: {
+    color: colors.palette.white,
+    fontSize: 16,
+    textAlign: 'center'
+  }
 })

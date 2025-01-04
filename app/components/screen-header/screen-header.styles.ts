@@ -12,7 +12,7 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.headerColor,
     // paddingTop: Device.statusBarHeight,
     height: HEADER_HEIGHT,
-    paddingBottom: 0
+    paddingBottom: 5
   } as ViewStyle,
 
   IosModalContainer: {

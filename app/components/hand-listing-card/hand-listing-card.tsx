@@ -1,8 +1,8 @@
-import { CardType } from '@poker-shots/assets'
-import React, {JSX} from 'react'
+import React, { useState, JSX } from 'react'
 import { OverlapCardHolder } from '../overlap-card-holder'
 import { styles } from './hand-listing-card.styles'
 import { colors } from '@poker-shots/theme'
+import { CardType, getImage } from '@poker-shots/assets'
 import { LinearGradient } from 'expo-linear-gradient'
 import { convertNumberToCommasKLC } from '@baazi-games/js-common-utils'
 import { getFormattedGameBalance } from '@poker-shots/utils'
@@ -10,6 +10,7 @@ import { VerticalItemInfo } from '../vertical-item-info'
 import { CustomImage } from '../custom-image'
 import { GestureResponderEvent, Text, TouchableOpacity, View } from 'react-native'
 import { DoubleDeckerCard } from '../double-decker-card'
+import { HandTaggingModal } from './hand-tagging-modal/hand-tagging-modal'
 
 const profitImage = require('../../assets/images/session-listing-card/profit.webp')
 const lossImage = require('../../assets/images/session-listing-card/loss.webp')
@@ -42,9 +43,24 @@ interface HandListingCardProps {
 }
 
 export const HandListingCard = (props: HandListingCardProps): JSX.Element => {
+  const { data, showHandPlayIcon, onItemPress, onHandPlayPress } = props
+  const {
+    handId,
+    startDateTime,
+    playerCards,
+    tableCards,
+    tableRitCards,
+    doubleBoardCards,
+    winLoss,
+    bigBlind,
+    splashAmount,
+    megaSplashDropped,
+    bombAnte,
+    isBombPot
+  } = data
 
-  const {data, showHandPlayIcon, onItemPress, onHandPlayPress  } = props
-  const { handId, startDateTime, playerCards, tableCards, tableRitCards, doubleBoardCards, winLoss, bigBlind, splashAmount, megaSplashDropped, bombAnte, isBombPot } = data
+  const [editingTag, setEditingTag] = useState(false)
+
   const tripleBoardCards: CardType[] = doubleBoardCards.length || tableRitCards.length ? ['5H', 'TC', '2C', '8S', '9H'] : []
   const isWinning = +winLoss > 0
   const isWinningAmountZero = +winLoss === 0
@@ -53,27 +69,17 @@ export const HandListingCard = (props: HandListingCardProps): JSX.Element => {
     if (isWinningAmountZero) {
       return (
         <View style={styles.FlexContainerBetween}>
-          <CustomImage
-            source={profitImage}
-            resizeMode="contain"
-            style={styles.AmountSectionIcon}
-          />
-          <CustomImage
-            source={lossImage}
-            resizeMode="contain"
-            style={styles.AmountSectionIcon}
-          />
+          <CustomImage source={profitImage} resizeMode="contain" style={styles.AmountSectionIcon} />
+          <CustomImage source={lossImage} resizeMode="contain" style={styles.AmountSectionIcon} />
         </View>
       )
     }
 
-    return (
-      <CustomImage
-        source={isWinning ? profitImage : lossImage}
-        resizeMode="contain"
-        style={styles.AmountSectionIcon}
-      />
-    )
+    return <CustomImage source={isWinning ? profitImage : lossImage} resizeMode="contain" style={styles.AmountSectionIcon} />
+  }
+
+  const onBookmarkClick = () => {
+    setEditingTag(true)
   }
 
   const MainInfoComponent = (): JSX.Element => (
@@ -83,7 +89,12 @@ export const HandListingCard = (props: HandListingCardProps): JSX.Element => {
           Hand Id: {handId}
           {/* TODO: Add Icon from icomoon */}
         </Text>
-        <Text style={styles.Date}>{startDateTime}</Text>
+        <View style={styles.DateContainer}>
+          <Text style={styles.Date}>{startDateTime}</Text>
+          <TouchableOpacity onPress={onBookmarkClick}>
+            <CustomImage source={getImage('bookmark_icon')} style={styles.BookmarkIcon} />
+          </TouchableOpacity>
+        </View>
       </View>
 
       <View style={styles.DividerContainer}>
@@ -106,10 +117,7 @@ export const HandListingCard = (props: HandListingCardProps): JSX.Element => {
         </View>
 
         {/* Divider Line */}
-        <LinearGradient
-          colors={[colors.palette.grey06, colors.palette.grey524, colors.palette.grey06]}
-          style={styles.GradientLine}
-        />
+        <LinearGradient colors={[colors.palette.grey06, colors.palette.grey524, colors.palette.grey06]} style={styles.GradientLine} />
 
         {/* Board Cards Section */}
         <View
@@ -152,37 +160,21 @@ export const HandListingCard = (props: HandListingCardProps): JSX.Element => {
           information={`${convertNumberToCommasKLC(winLoss, true)}`}
           subInformation={`(${getFormattedGameBalance(winLoss, bigBlind, true)})`}
           label="Profit/Loss"
-          primaryColor={
-            isWinningAmountZero
-              ? colors.palette.black212
-              : isWinning
-                ? colors.palette.green0F
-                : colors.palette.redA80
-          }
-          secondaryColor={
-            isWinningAmountZero
-              ? colors.palette.gold32
-              : isWinning
-                ? colors.palette.green16
-                : colors.palette.red1606
-          }
+          primaryColor={isWinningAmountZero ? colors.palette.black212 : isWinning ? colors.palette.green0F : colors.palette.redA80}
+          secondaryColor={isWinningAmountZero ? colors.palette.gold32 : isWinning ? colors.palette.green16 : colors.palette.red1606}
         />
 
         {/* Replay Hand Section */}
-        { showHandPlayIcon
+        {showHandPlayIcon
           ? (
             <TouchableOpacity hitSlop={HAND_HISTORY_HIT_SLOP} style={styles.HandPlayButton} onPress={onHandPlayPress}>
-              <CustomImage
-                source={require('../../assets/images/session-listing-card/play-icon.webp')}
-                resizeMode="contain"
-                style={styles.AmountSectionIcon}
-              />
+              <CustomImage source={getImage('session_listing_play_icon')} resizeMode="contain" style={styles.AmountSectionIcon} />
               <Text style={styles.ReplayText}>Replay Hand</Text>
             </TouchableOpacity>
           )
           : null}
-
       </View>
+      <HandTaggingModal editingTag={editingTag} setEditingTag={setEditingTag} handId={handId} />
     </View>
   )
 

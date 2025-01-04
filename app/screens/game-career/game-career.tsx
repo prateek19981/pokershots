@@ -1,12 +1,22 @@
 import React, { JSX, useCallback, useMemo, useRef, useState } from 'react'
 import { styles, TAB_WIDTH } from './game-career.styles'
 import { useNavigation, RouteProp } from '@react-navigation/native'
-import { ActivityIndicator, ScrollView, Text, View } from 'react-native'
-import { CareerHeader, CustomTouchableOpacity, ScreenHeader, CustomFastText, CareerLayout, NetworkError } from '@poker-shots/components'
-import { CAREER_TAB_ITEMS } from '@poker-shots/utils'
+import { ActivityIndicator, ScrollView, View } from 'react-native'
+import {
+  CareerHeader,
+  CustomTouchableOpacity,
+  ScreenHeader,
+  CustomFastText,
+  CareerLayout,
+  NetworkError,
+  TopScoresCash
+} from '@poker-shots/components'
+import { CAREER_TAB_ITEMS, SHOTS_GAME_STATS_GAME_TYPE } from '@poker-shots/utils'
 import { Api } from '@poker-shots/services'
 import { useQuery } from '@tanstack/react-query'
 import { colors } from '@poker-shots/theme'
+import { GameStats } from '../../components/game-stats/game-stats'
+
 import { APIResult } from '@poker-shots/types'
 
 type GameCareerRouteParams = {
@@ -18,7 +28,7 @@ type GameCareerRouteParams = {
     state: string
     username: string
   }
-};
+}
 
 const CAREER_TABS: CAREER_TAB_ITEMS[] = [
   CAREER_TAB_ITEMS.TourCareer,
@@ -30,7 +40,7 @@ const CAREER_TABS: CAREER_TAB_ITEMS[] = [
 
 type GameCareerProps = {
   route: RouteProp<{ params: GameCareerRouteParams }, 'params'>
-};
+}
 
 export const GameCareer = ({ route }: GameCareerProps): JSX.Element => {
   const { params } = route
@@ -44,7 +54,12 @@ export const GameCareer = ({ route }: GameCareerProps): JSX.Element => {
     return result
   }
 
-  const { data: newData, isLoading, isError, refetch } = useQuery<APIResult>({
+  const {
+    data: newData,
+    isLoading,
+    isError,
+    refetch
+  } = useQuery<APIResult>({
     queryKey: ['game-career'],
     queryFn: fetchUserTournamentData,
     retry: 3,
@@ -57,22 +72,25 @@ export const GameCareer = ({ route }: GameCareerProps): JSX.Element => {
   const [activeTab, setActiveTab] = useState<CAREER_TAB_ITEMS>(CAREER_TAB_ITEMS.TourCareer)
   const tabScrollRef = useRef<ScrollView>(null)
 
-  const onTabPress = useCallback((item: CAREER_TAB_ITEMS) => {
-    const currentTab = activeTab
-    const oldIndex = CAREER_TABS.findIndex((tab: CAREER_TAB_ITEMS) => tab === currentTab)
-    const newIndex = CAREER_TABS.findIndex((tab: CAREER_TAB_ITEMS) => tab === item)
-    if (newIndex === oldIndex) {
-      return
-    }
-    setActiveTab(item)
-    if ([0, 1].includes(newIndex)) {
-      tabScrollRef.current?.scrollTo({ x: 0, y: 0, animated: true })
-    } else if ([CAREER_TABS.length - 1, CAREER_TABS.length - 2].includes(newIndex)) {
-      tabScrollRef.current?.scrollToEnd({ animated: true })
-    } else {
-      tabScrollRef.current?.scrollTo({ x: (newIndex - 1) * TAB_WIDTH, y: 0, animated: true })
-    }
-  }, [activeTab])
+  const onTabPress = useCallback(
+    (item: CAREER_TAB_ITEMS) => {
+      const currentTab = activeTab
+      const oldIndex = CAREER_TABS.findIndex((tab: CAREER_TAB_ITEMS) => tab === currentTab)
+      const newIndex = CAREER_TABS.findIndex((tab: CAREER_TAB_ITEMS) => tab === item)
+      if (newIndex === oldIndex) {
+        return
+      }
+      setActiveTab(item)
+      if ([0, 1].includes(newIndex)) {
+        tabScrollRef.current?.scrollTo({ x: 0, y: 0, animated: true })
+      } else if ([CAREER_TABS.length - 1, CAREER_TABS.length - 2].includes(newIndex)) {
+        tabScrollRef.current?.scrollToEnd({ animated: true })
+      } else {
+        tabScrollRef.current?.scrollTo({ x: (newIndex - 1) * TAB_WIDTH, y: 0, animated: true })
+      }
+    },
+    [activeTab]
+  )
 
   const CareerTabs = useMemo(
     () => (
@@ -99,19 +117,26 @@ export const GameCareer = ({ route }: GameCareerProps): JSX.Element => {
     [activeTab]
   )
 
-  const TabContent = useMemo(() => {
-    if (activeTab === CAREER_TAB_ITEMS.TourCareer) {
-      return (
-        <CareerLayout data={data} />
-      )
-    } else {
-      return (
-        <View style={styles.EmptyContainer}>
-          <Text>Main App</Text>
-        </View>
-      )
-    }
+  //TODO[Ankit] : Add the correct user id
 
+  const TabContent = useMemo(() => {
+    switch (activeTab) {
+      case CAREER_TAB_ITEMS.Cash:
+        return (
+          <>
+            <GameStats shotsGameType={SHOTS_GAME_STATS_GAME_TYPE.CASH} userId={1280327} />
+            <TopScoresCash data={data[0] || {}} />
+          </>
+        )
+      case CAREER_TAB_ITEMS.Tour:
+        return <GameStats shotsGameType={SHOTS_GAME_STATS_GAME_TYPE.TOURNAMENT} userId={1280327} />
+      case CAREER_TAB_ITEMS.Aof:
+        return <GameStats shotsGameType={SHOTS_GAME_STATS_GAME_TYPE.All_IN_OR_FOLD} userId={1280327} />
+      case CAREER_TAB_ITEMS.OFP:
+        return <GameStats shotsGameType={SHOTS_GAME_STATS_GAME_TYPE.OFP} userId={1280327} />
+      case CAREER_TAB_ITEMS.TourCareer:
+        return <CareerLayout data={data} />
+    }
   }, [activeTab, data])
 
   const renderHeader = useMemo(() => {
@@ -124,19 +149,16 @@ export const GameCareer = ({ route }: GameCareerProps): JSX.Element => {
         userName={firstUser.username ?? ''}
         mobile={firstUser.mobile ?? ''}
         location={firstUser.location ?? ''}
-        activeSince={firstUser.reg_date ?? ''} />
+        activeSince={firstUser.reg_date ?? ''}
+      />
     )
-
   }, [data])
 
   if (isError) return <NetworkError onRetry={refetch} />
 
   return (
     <View style={styles.Container}>
-      <ScreenHeader
-        title="Career"
-        onBackButtonPress={() => navigation.goBack()}
-      />
+      <ScreenHeader title="Career" onBackButtonPress={() => navigation.goBack()} />
       {isLoading || !newData?.msg
         ? (
           <View style={styles.LoaderContainer}>
@@ -160,8 +182,6 @@ export const GameCareer = ({ route }: GameCareerProps): JSX.Element => {
             </ScrollView>
           </>
         )}
-
     </View>
   )
-
 }

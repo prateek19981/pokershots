@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useState, useCallback } from 'react'
 import { ScrollView, ViewStyle } from 'react-native'
 import { styles } from './filter-v2.styles'
 import { FilterItem } from '../filter-item/filter-item'
@@ -39,18 +39,21 @@ export const FilterComponent: React.FC<FilterComponentProps> = (props) => {
     }
   }
 
-  const handleSelect = (filter: string) => {
-    if (isMultipleSelect) {
-      const isSelected = selectedFilters.includes(filter)
-      const newSelectedFilters = isSelected ? selectedFilters.filter((item) => item !== filter) : [...selectedFilters, filter]
+  const handleSelect = useCallback(
+    (filter: string) => {
+      if (isMultipleSelect) {
+        const isSelected = selectedFilters.includes(filter)
+        const newSelectedFilters = isSelected ? selectedFilters.filter((item) => item !== filter) : [...selectedFilters, filter]
 
-      setSelectedFilters(newSelectedFilters)
-      onSelect(newSelectedFilters)
-    } else {
-      setSelectedFilters([filter])
-      onSelect([filter])
-    }
-  }
+        setSelectedFilters(newSelectedFilters)
+        onSelect(newSelectedFilters)
+      } else {
+        setSelectedFilters([filter])
+        onSelect([filter])
+      }
+    },
+    [isMultipleSelect, selectedFilters]
+  )
 
   return (
     <CardView style={styles.Container}>

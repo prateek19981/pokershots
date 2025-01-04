@@ -1,14 +1,32 @@
-import React, { useCallback } from 'react'
-import { ActivityIndicator, ScrollView, View } from 'react-native'
+import React, { useCallback, useEffect, useState } from 'react'
+import { ActivityIndicator, View } from 'react-native'
 import { styles } from './performance-analysis.styles'
 import { useQueries } from '@tanstack/react-query'
 import { Api } from '@poker-shots/services'
 import { ChartSection, useChartsFilterStore } from './chart-section'
-import { DEVICE_COMPARISON, DURATION_FILTER_VALUES, OPPONENTS_CHART_SECTION, SESSION_LENGTH, TIME_OF_DAY } from './performance-analysis.constants'
-import { colors } from '../../theme'
+import {
+  DEVICE_COMPARISON,
+  DURATION_FILTER_VALUES,
+  OPPONENTS_CHART_SECTION,
+  SESSION_LENGTH,
+  TIME_OF_DAY
+} from './performance-analysis.constants'
+import DraggableFlatList from 'react-native-draggable-flatlist'
+import { CustomFastText } from '../custom-fast-text'
+import { CustomTouchableOpacity } from '../custom-touchable-opacity'
+import { colors } from '../../theme/colors'
+import { GestureHandlerRootView } from 'react-native-gesture-handler'
+
+interface ChartsDataInterface {
+  key: string
+  data: any
+  isLoading: boolean
+  chartName: string
+}
 
 export const PerformanceAnalysis = () => {
   const { filterDetails, dropdownFilter } = useChartsFilterStore()
+  const [data, setData] = useState<ChartsDataInterface[]>([])
 
   const getTimeDuration = useCallback(
     (chartName: string) => {
@@ -70,6 +88,71 @@ export const PerformanceAnalysis = () => {
   const { data: sessionData, isLoading: loadingSessionData, error: errorInSessionData } = sessionLengthStats || {}
   const { data: durationStats, isLoading: loadingDurationStats, error: errorInDurationStats } = timeOfDayStats || {}
   const { data: numOfOpponentStats, isLoading: loadingNumOfOpponentStats, error: errorInNumOfOpponentStats } = numOfOpponentsStats || {}
+  const getChartsData = useCallback(
+    () => [
+      {
+        key: 'numOfOpponents',
+        data: {
+          ...OPPONENTS_CHART_SECTION,
+          datasets: numOfOpponentStats?.msg?.datasets || {},
+          labels: numOfOpponentStats?.msg?.labels,
+          chartDesc: numOfOpponentStats?.msg?.chartMessage
+        },
+        isLoading: loadingNumOfOpponentStats && !errorInNumOfOpponentStats,
+        chartName: 'numOfOpponents'
+      },
+      {
+        key: 'timeOfDay',
+        data: {
+          ...TIME_OF_DAY,
+          datasets: durationStats?.msg?.datasets || {},
+          labels: durationStats?.msg?.labels,
+          chartDesc: durationStats?.msg?.chartMessage
+        },
+        isLoading: loadingDurationStats && !errorInDurationStats,
+        chartName: 'timeOfDay'
+      },
+      {
+        key: 'sessionLength',
+        data: {
+          ...SESSION_LENGTH,
+          datasets: sessionData?.msg?.datasets || {},
+          labels: sessionData?.msg?.labels,
+          chartDesc: sessionData?.msg?.chartMessage
+        },
+        isLoading: loadingSessionData && !errorInSessionData,
+        chartName: 'sessionLength'
+      },
+      {
+        key: 'deviceComparison',
+        data: {
+          ...DEVICE_COMPARISON,
+          datasets: deviceData?.msg?.datasets || {},
+          labels: ['10', '20', '30', '40'],
+          chartDesc: deviceData?.msg?.chartMessage
+        },
+        horizontalChart: true,
+        isLoading: loadingDeviceData && !errorInDeviceData,
+        chartName: 'deviceComparison'
+      }
+    ],
+    [
+      numOfOpponentStats,
+      durationStats,
+      sessionData,
+      deviceData,
+      errorInNumOfOpponentStats,
+      errorInDurationStats,
+      errorInSessionData,
+      errorInDeviceData
+    ]
+  )
+
+  useEffect(() => {
+    if (!(loadingDeviceData && loadingSessionData && loadingDurationStats && loadingNumOfOpponentStats)) {
+      setData(getChartsData())
+    }
+  }, [loadingDeviceData, loadingSessionData, loadingDurationStats, loadingNumOfOpponentStats])
 
   if (loadingDeviceData && loadingSessionData && loadingDurationStats && loadingNumOfOpponentStats) {
     return (
@@ -79,49 +162,36 @@ export const PerformanceAnalysis = () => {
     )
   }
 
+  const renderItem = ({ item, drag, isActive }) => (
+    <>
+      <ChartSection
+        data={item.data || {}}
+        isLoading={item.isLoading || false}
+        chartName={item.chartName || item.key}
+        horizontalChart={item.horizontalChart || false}
+      />
+      <CustomTouchableOpacity
+        onPressIn={drag} // Trigger drag when button is pressed
+        disabled={isActive}
+        style={styles.DragButton}
+      >
+        <CustomFastText style={styles.ButtonText}>Drag</CustomFastText>
+      </CustomTouchableOpacity>
+    </>
+  )
+
   return (
-    <ScrollView style={styles.Container}>
-      <ChartSection
-        data={{
-          ...OPPONENTS_CHART_SECTION,
-          datasets: numOfOpponentStats?.msg?.datasets || {},
-          labels: numOfOpponentStats?.msg?.labels,
-          chartDesc: numOfOpponentStats?.msg?.chartMessage
+    <GestureHandlerRootView style={styles.MainContainer}>
+      <DraggableFlatList
+        data={data}
+        onDragEnd={({ data }) => {
+          setData(data)
         }}
-        isLoading={loadingNumOfOpponentStats}
-        chartName={'numOfOpponents'}
+        keyExtractor={(item) => item.key}
+        renderItem={renderItem}
+        contentContainerStyle={styles.ContentContainer}
+        activationDistance={10}
       />
-      <ChartSection
-        data={{
-          ...TIME_OF_DAY,
-          datasets: durationStats?.msg?.datasets || {},
-          labels: durationStats?.msg?.labels,
-          chartDesc: durationStats?.msg?.chartMessage
-        }}
-        isLoading={loadingDurationStats}
-        chartName={'timeOfDay'}
-      />
-      <ChartSection
-        data={{
-          ...SESSION_LENGTH,
-          datasets: sessionData?.msg?.datasets || {},
-          labels: sessionData?.msg?.labels,
-          chartDesc: sessionData?.msg?.chartMessage
-        }}
-        isLoading={loadingSessionData}
-        chartName={'sessionLength'}
-      />
-      <ChartSection
-        data={{
-          ...DEVICE_COMPARISON,
-          datasets: deviceData?.msg?.datasets || [],
-          labels: ['10', '20', '30', '40'],
-          chartDesc: deviceData?.msg?.chartMessage
-        }}
-        horizontalChart={true}
-        isLoading={loadingDeviceData}
-        chartName={'deviceComparison'}
-      />
-    </ScrollView>
+    </GestureHandlerRootView>
   )
 }

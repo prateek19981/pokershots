@@ -12,7 +12,7 @@ import { useFonts } from 'expo-font'
 import { initIcons } from '@baazi-games/rn-icomoon'
 import { AppInitialization } from '@poker-shots/services'
 import { GestureHandlerRootView } from 'react-native-gesture-handler'
-import { DateRangeSelector, useFilterStore } from '../components'
+import { DateRangeSelector, MoreInfoModal, useFilterStore } from '../components'
 import { StackParamList } from './app-navigator.props'
 
 // Bottom Tab Navigator
@@ -52,6 +52,8 @@ const FloatingHelpButton = () => {
   )
 }
 
+const EmptyComponent = () => null
+
 const TabNavigator = () => {
   const { showMoreFilterModal, setShowMoreFilterModal } = useFilterStore()
 
@@ -69,11 +71,11 @@ const TabNavigator = () => {
       })}
     >
       <Tab.Screen name={ScreensMap.PokerShotHome.name} component={ScreensMap.PokerShotHome.component} />
-      <Tab.Screen name={ScreensMap.SearchAndCompare.label} component={ScreensMap.SearchAndCompare.component} />
+      <Tab.Screen name={ScreensMap.InsightsScreen.name} component={ScreensMap.InsightsScreen.component} />
 
       <Tab.Screen
         name="More"
-        component={() => null}
+        component={EmptyComponent}
         options={{
           tabBarButton: (props) => (
             <>
@@ -113,11 +115,13 @@ export const getPokerShotStack = (PokerStack): JSX.Element => (
     <PokerStack.Screen name={ScreensMap.FAQScreen.name} component={ScreensMap.FAQScreen.component} />
     <PokerStack.Screen name={ScreensMap.PreflopRange.name} component={ScreensMap.PreflopRange.component} options={{ headerShown: false }} />
     <PokerStack.Screen name={ScreensMap.SearchAndCompare.name} component={ScreensMap.SearchAndCompare.component} />
+    <PokerStack.Screen name={ScreensMap.GameCareer.name} component={ScreensMap.GameCareer.component} />
     <PokerStack.Screen name={ScreensMap.HandListingScreen.name} component={ScreensMap.HandListingScreen.component} />
     <PokerStack.Screen name={ScreensMap.EditDeleteTags.name} component={ScreensMap.EditDeleteTags.component} />
     <PokerStack.Screen name={ScreensMap.InsightsScreen.name} component={ScreensMap.InsightsScreen.component} />
     <PokerStack.Screen name={ScreensMap.SessionDetails.name} component={ScreensMap.SessionDetails.component} />
     <PokerStack.Screen name={ScreensMap.HandInfoScreen.name} component={ScreensMap.HandInfoScreen.component} />
+    <PokerStack.Screen name={ScreensMap.AnalyseTaggedHandsScreen.name} component={ScreensMap.AnalyseTaggedHandsScreen.component} />
   </>
 )
 
@@ -160,6 +164,7 @@ export const RootRoutes = () => (
         }}
       >
         <AppNavigator initPokerStack />
+        <MoreInfoModal />
       </NavigationContainer>
     </GestureHandlerRootView>
   </QueryClientProvider>

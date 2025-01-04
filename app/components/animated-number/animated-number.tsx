@@ -1,8 +1,7 @@
-
 import React, { FC, memo, useCallback, useEffect, useRef } from 'react'
 import { Animated, StyleProp, TextStyle, View, ViewStyle } from 'react-native'
 import Reanimated, { runOnJS, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated'
-import { CustomFastText } from '../custom-fast-text'
+import { CustomFastText } from '@poker-shots/components'
 
 import { styles } from './animated-number.styles'
 import AnimatedNode = Animated.AnimatedNode

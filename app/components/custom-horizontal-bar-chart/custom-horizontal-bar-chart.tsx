@@ -71,26 +71,21 @@ export const CustomHorizontalBarChart = (props: CustomBarChartProps) => {
       </View>
     )
 
-  const getHorizontalGridLinesStyle = useCallback((barIndex) => ({
-    marginTop: barIndex > 0 ? MIN_BAR_SPACING : 0, // Space between bars
-    borderBottomStyle: customChartConfig?.strokeDasharray ? 'dashed' : 'solid'
-  }), [customChartConfig])
+  const getHorizontalGridLinesStyle = useCallback(
+    (barIndex) => ({
+      marginTop: barIndex > 0 ? MIN_BAR_SPACING : 0, // Space between bars
+      borderBottomStyle: customChartConfig?.strokeDasharray ? 'dashed' : 'solid'
+    }),
+    [customChartConfig]
+  )
 
   return (
     <View style={[styles.ContentContainerStyle, customStyle]}>
       <View style={[styles.ChartContainer, { maxHeight: chartHeight }]}>
         {/* Render horizontal bars */}
         {Array.from({ length: numberOfBars }).map((_, barIndex) => (
-          <View
-            key={`bar-group-${barIndex}`}
-            style={styles.BarContainer}
-          >
-            <View
-              style={[
-                styles.HorizontalGridLines,
-                getHorizontalGridLinesStyle(barIndex)
-              ]}
-            />
+          <View key={`bar-group-${barIndex}`} style={styles.BarContainer}>
+            <View style={[styles.HorizontalGridLines, getHorizontalGridLinesStyle(barIndex)]} />
             {datasetKeys.map((key, index) => (
               <View
                 key={`bar-${key}-${barIndex}`}

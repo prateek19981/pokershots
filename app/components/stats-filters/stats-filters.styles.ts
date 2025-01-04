@@ -17,6 +17,7 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.filtersButtonBackgroundColor,
     borderColor: colors.filterInactiveBorderColor,
     flexDirection: 'row',
+
     alignItems: 'center'
   } as ViewStyle,
 

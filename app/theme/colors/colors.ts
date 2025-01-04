@@ -10,7 +10,6 @@ import { palette } from '../palette.ts'
  * put that in the <Spinner /> assets.
  */
 export const colors = {
-
   /**
    * The palette is available to use, but prefer using the name.
    */
@@ -27,6 +26,12 @@ export const colors = {
    * The screen background.
    */
   background: palette.white,
+
+  /**
+   * The main tinting color.
+   */
+
+  shadowBackground: 'rgba(0, 0, 0, 0.5)',
 
   /**
    * The main tinting color.
@@ -147,5 +152,4 @@ export const colors = {
   tooltipColor: palette.blue01FF,
 
   pokerShotsPrimaryColor: palette.purple1F
-
 }
