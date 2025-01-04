@@ -18,7 +18,9 @@ export const AllImages = [
   'info_box_decorator',
   'bomb_pot_bomb_icon',
   'tags_bookmark',
-  'edit'
+  'edit',
+  'pb_logo',
+  'tags_icon'
 ] as const
 export type ImageType = (typeof AllImages)[number]
 
@@ -31,14 +33,16 @@ export const remoteImageMap: Record<ImageType, { uri: string } | null> = {
   supreme_hand: getRemoteSource('https://res.cloudinary.com/dwazskky2/image/upload/v1733476252/supreme-hand_mzn1g3.webp'),
   mega_splash: getRemoteSource('https://res.cloudinary.com/dwazskky2/image/upload/v1733474985/mega-splash_p6cp6i.webp'),
   banner_decorator: getRemoteSource('https://res.cloudinary.com/dwazskky2/image/upload/v1733838149/banner-decorator.webp'),
+  pb_logo: require('./hand-info/pb-logo.webp'),
+  bomb_pot_bomb_icon: require('./hand-info/bomb-pot-bomb-icon.webp'),
+  tags_icon: require('./tagged-hands/tag.webp'),
+  tags_bookmark: require('./hand-info/tags-bookmark.webp'),
   info_box_decorator: getRemoteSource('https://res.cloudinary.com/dwazskky2/image/upload/v1734603118/info_box_decorator_xwjnj8.webp'),
   session_listing_games_chip: getSource(require('../images/session-listing-card/games-chip.webp')),
   session_listing_card_deck: getSource(require('../images/session-listing-card/card-deck.webp')),
   session_listing_amount: getSource(require('../images/session-listing-card/amount.webp')),
   session_listing_profit: getSource(require('../images/session-listing-card/profit.webp')),
   session_listing_loss: getSource(require('../images/session-listing-card/loss.webp')),
-  bomb_pot_bomb_icon: require('./hand-info/bomb-pot-bomb-icon.webp'),
-  tags_bookmark: require('./hand-info/tags-bookmark.webp'),
   edit: require('./tagged-hands/edit.webp')
 }
 

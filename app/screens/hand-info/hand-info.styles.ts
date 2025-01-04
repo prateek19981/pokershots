@@ -20,11 +20,11 @@ export const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     paddingBottom: Device.insetBottom,
-    shadowOpacity: 0.08,
+    shadowOpacity: 0.08
   } as ViewStyle,
 
   ReplayHandButtonContainer: {
-    backgroundColor: colors.palette.lightblue,
+    backgroundColor: colors.palette.lightblue
   } as ViewStyle,
 
   Button: {

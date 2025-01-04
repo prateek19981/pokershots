@@ -1,7 +1,7 @@
 import { ApiService, API_SUCCESS } from '@baazi-games/js-api-services'
 import { config } from '@poker-shots/config'
 import { API_PATH } from '@poker-shots/constants'
-import { BaseApiHandler, TransformResponseType, APIResult } from '@poker-shots/types'
+import { BaseApiHandler, APIResult } from '@poker-shots/types'
 
 export class GetHandInfoDetails implements BaseApiHandler {
   /**

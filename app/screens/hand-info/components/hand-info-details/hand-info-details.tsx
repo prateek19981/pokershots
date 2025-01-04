@@ -65,69 +65,81 @@ const DetailRow = (props): JSX.Element => {
         <View style={[styles.UserActionTextContainer, { backgroundColor }]}>
           <Text style={[styles.UserActionText, { color }]}>{actionText?.replace('Allin', 'All In')}</Text>
         </View>
-        {bet && Number(bet) > 0 ? (
-          <Text style={styles.ChipText}>
-            {convertNumberToCommasKLC(bet, true)} {bigBlind ? `(${getFormattedGameBalance(bet, bigBlind, true)})` : ''}
-          </Text>
-        ) : null}
+        {bet && Number(bet) > 0
+          ? (
+            <Text style={styles.ChipText}>
+              {convertNumberToCommasKLC(bet, true)} {bigBlind ? `(${getFormattedGameBalance(bet, bigBlind, true)})` : ''}
+            </Text>
+          )
+          : null}
       </View>
     </View>
   )
 }
 
 const DetailItem = (props): JSX.Element => {
-  const { type, tableCards, usersAction, bigBlind, handData } = props
+  const { big_blind, usersAction, tableCards, type, handData } = props
   const { splashAmount, megaSplashDropped, isBombPot, bombAnte, doubleBoardCards } = handData
-  const filteredTableCards = tableCards.filter((card) => card !== 'folded')
+  const filteredTableCards = tableCards?.filter((card) => card !== 'folded')
 
   const HeaderComponent = (): JSX.Element => (
     <View style={styles.ItemHeaderContainer}>
       <Text style={styles.ItemHeaderText}>{type}</Text>
-      {tableCards.length && type !== 'Pre-Flop' ? (
-        <OverlapCardHolder
-          cards={[filteredTableCards, doubleBoardCards.slice(0, filteredTableCards.length)]}
-          style={styles.OverLapCardContainer}
-          cardHeight={30}
-          cardWidth={20}
-          cardOverlapLeftMargin={18}
-          isBoardCard={true}
-          noCardVisible={false}
-          isDoubleBoard={doubleBoardCards.length}
-        />
-      ) : splashAmount || isBombPot ? (
-        <View style={styles.PreflopHeaderContainer}>
-          {splashAmount ? (
-            <View style={styles.SplashDetailHeaderContainer}>
-              <Text ellipsizeMode={'tail'} style={styles.SplashType}>{`${megaSplashDropped ? 'MEGA ' : ''}SPLASH`}</Text>
-              <Text ellipsizeMode={'tail'} style={styles.SplashAmount}>
-                {convertNumberToCommasKLC(splashAmount, false, true)}
-              </Text>
+      {tableCards?.length && type !== 'Pre-Flop'
+        ? (
+          <OverlapCardHolder
+            cards={[filteredTableCards, doubleBoardCards.slice(0, filteredTableCards.length)]}
+            style={styles.OverLapCardContainer}
+            cardHeight={30}
+            cardWidth={20}
+            cardOverlapLeftMargin={18}
+            isBoardCard={true}
+            noCardVisible={false}
+            isDoubleBoard={doubleBoardCards.length}
+          />
+        )
+        : splashAmount || isBombPot
+          ? (
+            <View style={styles.PreflopHeaderContainer}>
+              {splashAmount
+                ? (
+                  <View style={styles.SplashDetailHeaderContainer}>
+                    <Text ellipsizeMode={'tail'} style={styles.SplashType}>{`${megaSplashDropped ? 'MEGA ' : ''}SPLASH`}</Text>
+                    <Text ellipsizeMode={'tail'} style={styles.SplashAmount}>
+                      {convertNumberToCommasKLC(splashAmount, false, true)}
+                    </Text>
+                  </View>
+                )
+                : null}
+              {isBombPot
+                ? (
+                  <View style={styles.SplashDetailHeaderContainer}>
+                    <Text ellipsizeMode={'tail'} style={styles.SplashType}>
+                      BOMB POT
+                    </Text>
+                    <Text ellipsizeMode={'tail'} style={styles.SplashAmount}>{`${bombAnte / big_blind}BB Ante`}</Text>
+                  </View>
+                )
+                : null}
             </View>
-          ) : null}
-          {isBombPot ? (
-            <View style={styles.SplashDetailHeaderContainer}>
-              <Text ellipsizeMode={'tail'} style={styles.SplashType}>
-                BOMB POT
-              </Text>
-              <Text ellipsizeMode={'tail'} style={styles.SplashAmount}>{`${bombAnte / bigBlind}BB Ante`}</Text>
-            </View>
-          ) : null}
-        </View>
-      ) : (
-        <></>
-      )}
+          )
+          : (
+            <></>
+          )}
     </View>
   )
 
   const MainComponent = (): JSX.Element => (
     <>
-      {usersAction.length ? (
-        <View style={styles.ItemBodyContainer}>
-          {usersAction?.map((item, index) => (
-            <DetailRow key={index} isLastItem={usersAction?.length - 1 === index} {...item} bigBlind={bigBlind} />
-          ))}
-        </View>
-      ) : null}
+      {usersAction.length
+        ? (
+          <View style={styles.ItemBodyContainer}>
+            {usersAction?.map((item, index) => (
+              <DetailRow key={index} isLastItem={usersAction?.length - 1 === index} {...item} bigBlind={big_blind} />
+            ))}
+          </View>
+        )
+        : null}
     </>
   )
 
@@ -137,175 +149,154 @@ const DetailItem = (props): JSX.Element => {
 }
 
 interface DetailProps {
-  handInfoDetails?: any
+  handInfoDetails: any
   tagsDetails?: Array<TagsDetailsItem>
 }
 
 export const HandInfoDetails = (props: DetailProps) => {
   //   const { handData, sessionData, miniGamesTypeId, tableId } = props
   const { tagsDetails, handInfoDetails } = props
-  const handData = {
-    blinds: '0.50/1.00',
-    bigBlind: 1.0,
-    smallBlind: '0.50',
-    ante: '0',
-    handId: '168707643',
-    startDateTime: '2024-11-27 13:23:41',
-    tableRit: false,
-    winLoss: '-1',
-    playerCards: ['6D', 'AH'],
-    tableCards: [],
-    tableRitCards: [],
-    evUsed: false,
-    splashDropped: false,
-    megaSplashDropped: false,
-    splashAmount: 0,
-    isDoubleBoard: false,
-    isBombPot: false,
-    doubleBoardCards: [],
-    bombAnte: 0
-  }
-  const sessionData = {
-    totalRecords: 1,
-    blinds: '0.50/1.00',
-    buyIn: '14.00',
-    gameType: "Texas Hold'em",
-    miniGamesTypeId: 1,
-    startDateTime: '2024-11-27 13:24:10',
-    winLoss: '-0.50',
-    hands: [
-      {
-        blinds: '0.50/1.00',
-        bigBlind: 1.0,
-        smallBlind: '0.50',
-        ante: '0',
-        handId: '168707643',
-        startDateTime: '2024-11-27 13:23:41',
-        tableRit: false,
-        winLoss: '-1',
-        playerCards: ['6D', 'AH'],
-        tableCards: [],
-        tableRitCards: [],
-        evUsed: false,
-        splashDropped: false,
-        megaSplashDropped: false,
-        splashAmount: 0,
-        isDoubleBoard: false,
-        isBombPot: false,
-        doubleBoardCards: [],
-        bombAnte: 0
-      }
-    ],
-    tourTypeId: 6,
-    gameName: 'ring',
-    tableId: 1888219,
-    bigBlind: 1.0,
-    smallBlind: '0.50',
-    tableRit: false,
-    gameVariant: 'ring',
-    tournamentId: null
-  }
+  // const handData = {
+  //   blinds: '0.50/1.00',
+  //   bigBlind: 1.0,
+  //   smallBlind: '0.50',
+  //   ante: '0',
+  //   handId: '168707643',
+  //   startDateTime: '2024-11-27 13:23:41',
+  //   tableRit: false,
+  //   winLoss: '-1',
+  //   playerCards: ['6D', 'AH'],
+  //   tableCards: [],
+  //   tableRitCards: [],
+  //   evUsed: false,
+  //   splashDropped: false,
+  //   megaSplashDropped: false,
+  //   splashAmount: 0,
+  //   isDoubleBoard: false,
+  //   isBombPot: false,
+  //   doubleBoardCards: [],
+  //   bombAnte: 0
+  // }
+  // const sessionData = {
+  //   totalRecords: 1,
+  //   blinds: '0.50/1.00',
+  //   buyIn: '14.00',
+  //   gameType: "Texas Hold'em",
+  //   miniGamesTypeId: 1,
+  //   startDateTime: '2024-11-27 13:24:10',
+  //   winLoss: '-0.50',
+  //   hands: [
+  //     {
+  //       blinds: '0.50/1.00',
+  //       bigBlind: 1.0,
+  //       smallBlind: '0.50',
+  //       ante: '0',
+  //       handId: '168707643',
+  //       startDateTime: '2024-11-27 13:23:41',
+  //       tableRit: false,
+  //       winLoss: '-1',
+  //       playerCards: ['6D', 'AH'],
+  //       tableCards: [],
+  //       tableRitCards: [],
+  //       evUsed: false,
+  //       splashDropped: false,
+  //       megaSplashDropped: false,
+  //       splashAmount: 0,
+  //       isDoubleBoard: false,
+  //       isBombPot: false,
+  //       doubleBoardCards: [],
+  //       bombAnte: 0
+  //     }
+  //   ],
+  //   tourTypeId: 6,
+  //   gameName: 'ring',
+  //   tableId: 1888219,
+  //   bigBlind: 1.0,
+  //   smallBlind: '0.50',
+  //   tableRit: false,
+  //   gameVariant: 'ring',
+  //   tournamentId: null
+  // }
 
-  const miniGamesTypeId = 1
+  // const miniGamesTypeId = 1
 
-  const tableId = 1888219
-  const { bigBlind, handId } = handData
+  // const tableId = 1888219
+  const { big_blind, hand_id } = handInfoDetails
 
   //   const { flop, preFlop, river, turn, ante } = store.GamingHistoryStore.handsData[handId]?.detailList || {}
   const flop = {
-    tableCards: [],
-    usersAction: []
+    tableCards: handInfoDetails.details.flop.board_cards,
+    usersAction: handInfoDetails.details.flop.actions
   }
 
   const preFlop = {
-    tableCards: [],
-    usersAction: [
-      {
-        action: 'SB',
-        bet: '0.5',
-        position: 'BTN',
-        username: 'exaltedStrength',
-        userId: 4330577
-      },
-      {
-        action: 'BB',
-        bet: '1',
-        position: 'BB',
-        username: 'Abhi2khicuxu',
-        userId: 4043637
-      },
-      {
-        action: 'FOLD',
-        bet: '0',
-        position: 'BTN',
-        username: 'exaltedStrength',
-        userId: 4330577
-      }
-    ]
+    tableCards: handInfoDetails.details.preflop.board_cards,
+    usersAction: handInfoDetails.details.preflop.actions
   }
 
   const river = {
-    tableCards: [],
-    usersAction: []
+    tableCards: handInfoDetails.details.river.board_cards,
+    usersAction: handInfoDetails.details.river.actions
   }
+
   const turn = {
-    tableCards: [],
-    usersAction: []
+    tableCards: handInfoDetails.details.turn.board_cards,
+    usersAction: handInfoDetails.details.turn.actions
   }
-  const ante = {
-    tableCards: [],
-    usersAction: []
-  }
+  // const ante = {
+  //   tableCards: [],
+  //   usersAction: []
+  // }
   //   const summaryData = store.GamingHistoryStore.handsData[handId]?.summaryList || []
-  const summaryData = [
-    {
-      amountWon: null,
-      equityPercentage: 0,
-      evProfitLoss: 0,
-      evRoundName: null,
-      evUsed: false,
-      fees: null,
-      isMuckEnabled: false,
-      megaSplashDropped: false,
-      playerCards: ['6D', 'AH'],
-      position: 'BTN',
-      potAmount: 0,
-      round: 1,
-      seatId: 1,
-      splashAmount: 0,
-      splashDropped: false,
-      splashPotAmount: -0.5,
-      startingChips: 14,
-      userId: 4330577,
-      username: 'exaltedStrength',
-      winLoss: '-0.5',
-      winType: null
-    },
-    {
-      amountWon: null,
-      equityPercentage: 0,
-      evProfitLoss: 0,
-      evRoundName: null,
-      evUsed: false,
-      fees: null,
-      isMuckEnabled: false,
-      megaSplashDropped: false,
-      playerCards: ['folded', 'folded'],
-      position: 'BB',
-      potAmount: 0,
-      round: 1,
-      seatId: 6,
-      splashAmount: 0,
-      splashDropped: false,
-      splashPotAmount: -0.08,
-      startingChips: 10,
-      userId: 4043637,
-      username: 'Abhi2khicuxu',
-      winLoss: '-0.08',
-      winType: null
-    }
-  ]
-  const { evRoundName = null } = summaryData.length > 0 && summaryData[0]
+  // const summaryData = [
+  //   {
+  //     amountWon: null,
+  //     equityPercentage: 0,
+  //     evProfitLoss: 0,
+  //     evRoundName: null,
+  //     evUsed: false,
+  //     fees: null,
+  //     isMuckEnabled: false,
+  //     megaSplashDropped: false,
+  //     playerCards: ['6D', 'AH'],
+  //     position: 'BTN',
+  //     potAmount: 0,
+  //     round: 1,
+  //     seatId: 1,
+  //     splashAmount: 0,
+  //     splashDropped: false,
+  //     splashPotAmount: -0.5,
+  //     startingChips: 14,
+  //     userId: 4330577,
+  //     username: 'exaltedStrength',
+  //     winLoss: '-0.5',
+  //     winType: null
+  //   },
+  //   {
+  //     amountWon: null,
+  //     equityPercentage: 0,
+  //     evProfitLoss: 0,
+  //     evRoundName: null,
+  //     evUsed: false,
+  //     fees: null,
+  //     isMuckEnabled: false,
+  //     megaSplashDropped: false,
+  //     playerCards: ['folded', 'folded'],
+  //     position: 'BB',
+  //     potAmount: 0,
+  //     round: 1,
+  //     seatId: 6,
+  //     splashAmount: 0,
+  //     splashDropped: false,
+  //     splashPotAmount: -0.08,
+  //     startingChips: 10,
+  //     userId: 4043637,
+  //     username: 'Abhi2khicuxu',
+  //     winLoss: '-0.08',
+  //     winType: null
+  //   }
+  // ]
+  // const { evRoundName = null } = summaryData.length > 0 && summaryData[0]
 
   const flatListRef = useRef(null)
   const [activeFilter, setActiveFilter] = useState('')
@@ -314,7 +305,7 @@ export const HandInfoDetails = (props: DetailProps) => {
   const [sections, filters] = useMemo(() => {
     const sectionsArr: Array<ObjectType> = []
     const filtersArr: Array<FilterOptions> = []
-    if (preFlop?.usersAction?.length || ante?.usersAction?.length) {
+    if (preFlop?.usersAction?.length) {
       sectionsArr?.push({ key: 'preFlop', data: preFlop, type: 'Pre-Flop' })
       filtersArr?.push(HAND_INFO_FILTER_OPTIONS.preflop)
     }
@@ -331,10 +322,10 @@ export const HandInfoDetails = (props: DetailProps) => {
       filtersArr?.push(HAND_INFO_FILTER_OPTIONS.river)
     }
 
-    sectionsArr.push({ key: 'overview', data: sessionData, type: 'Community Cards' })
+    sectionsArr.push({ key: 'overview', data: handInfoDetails, type: 'Community Cards' })
     filtersArr.push(HAND_INFO_FILTER_OPTIONS.overview)
     return [sectionsArr, filtersArr]
-  }, [ante?.usersAction?.length, flop, preFlop, river, sessionData, turn])
+  }, [flop, preFlop, river, turn])
 
   const onPressFilter = (filter: string[]): void => {
     const [filterName] = filter
@@ -366,15 +357,11 @@ export const HandInfoDetails = (props: DetailProps) => {
         />
       )
     } else {
-      return item?.data?.usersAction?.length || item?.key === 'preFlop' ? (
-        <DetailItem
-          handData={handData}
-          type={item.type}
-          {...item.data}
-          bigBlind={bigBlind}
-          summaryData={evRoundName === item.type ? summaryData : null}
-        />
-      ) : null
+      return item?.data?.usersAction?.length || item?.key === 'preFlop'
+        ? (
+          <DetailItem handData={handInfoDetails} type={item.type} {...item.data} bigBlind={big_blind} />
+        )
+        : null
     }
   }
 
@@ -393,11 +380,13 @@ export const HandInfoDetails = (props: DetailProps) => {
 
   return (
     <View style={styles.SceneContainer}>
-      {tagsDetails && tagsDetails.length > 0 ? (
-        <View style={styles.TagsParentContainer}>
-          <Tags tagsDetails={tagsDetails} containerStyle={styles.TagsContainer} />
-        </View>
-      ) : null}
+      {tagsDetails && tagsDetails.length > 0
+        ? (
+          <View style={styles.TagsParentContainer}>
+            <Tags tagsDetails={tagsDetails} containerStyle={styles.TagsContainer} />
+          </View>
+        )
+        : null}
       <FilterComponent filterItems={filters} onSelect={onPressFilter} activeFilter={activeFilter} />
       <FlatList
         ref={flatListRef}

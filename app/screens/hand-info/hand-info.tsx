@@ -7,11 +7,11 @@ import { Icon } from '@baazi-games/rn-icomoon'
 import { colors } from '@poker-shots/theme'
 import { Api } from '@poker-shots/services'
 import { useQuery } from '@tanstack/react-query'
+import { HandInfoDetailsResponse } from '../../types/hand-info-details.type'
 
 import { getImage } from '@poker-shots/assets'
 import { useNavigation } from '@react-navigation/native'
 import { ScreensMap } from '../../constants/routes.constants'
-import { HandInfoDetailsResponse } from '../../types/hand-info-details.type'
 
 interface IHandInfoProps {
   hand_id: string
