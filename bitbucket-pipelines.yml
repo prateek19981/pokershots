@@ -1,0 +1,17 @@
+---
+image: node:18.1.0
+options:
+  docker: true
+pipelines:
+  tags:
+    version-*:
+      - step:
+          size: 2x
+          deployment: staging
+          name: Publish NPM package
+          caches:
+            - node
+          script:
+            - pipe: atlassian/npm-publish:1.1.0
+              variables:
+                NPM_TOKEN: $NPM_TOKEN

@@ -15,9 +15,6 @@ import { GestureResponderEvent, Text, TouchableOpacity, View } from 'react-nativ
 import { DoubleDeckerCard } from '../double-decker-card'
 import { HandTaggingModal } from './hand-tagging-modal/hand-tagging-modal'
 
-const profitImage = require('../../assets/images/session-listing-card/profit.webp')
-const lossImage = require('../../assets/images/session-listing-card/loss.webp')
-
 const CARD_DIMENSIONS = {
   cardHeight: 30,
   cardWidth: 20,
@@ -73,13 +70,13 @@ export const HandListingCard = (props: HandListingCardProps): JSX.Element => {
     if (isWinningAmountZero) {
       return (
         <View style={styles.FlexContainerBetween}>
-          <CustomImage source={profitImage} resizeMode="contain" style={styles.AmountSectionIcon} />
-          <CustomImage source={lossImage} resizeMode="contain" style={styles.AmountSectionIcon} />
+          <CustomImage source={getImage('session_listing_profit')} resizeMode="contain" style={styles.AmountSectionIcon} />
+          <CustomImage source={getImage('session_listing_loss')} resizeMode="contain" style={styles.AmountSectionIcon} />
         </View>
       )
     }
 
-    return <CustomImage source={isWinning ? profitImage : lossImage} resizeMode="contain" style={styles.AmountSectionIcon} />
+    return <CustomImage source={isWinning ? getImage('session_listing_profit') : getImage('session_listing_loss')} resizeMode="contain" style={styles.AmountSectionIcon} />
   }
 
   const onBookmarkClick = () => {
@@ -134,8 +131,8 @@ export const HandListingCard = (props: HandListingCardProps): JSX.Element => {
             tripleBoardCards.length
               ? styles.TripleCardsView
               : doubleBoardCards.length || tableRitCards.length
-              ? styles.DoubleCardsView
-              : null
+                ? styles.DoubleCardsView
+                : null
           ]}
         >
           <View style={{ width: tableCards.length ? tableCards.length * CARD_DIMENSIONS.cardWidth : 5 * CARD_DIMENSIONS.cardWidth }}>
@@ -173,12 +170,14 @@ export const HandListingCard = (props: HandListingCardProps): JSX.Element => {
         />
 
         {/* Replay Hand Section */}
-        {showHandPlayIcon ? (
-          <TouchableOpacity hitSlop={HAND_HISTORY_HIT_SLOP} style={styles.HandPlayButton} onPress={onHandPlayPress}>
-            <CustomImage source={getImage('session_listing_play_icon')} resizeMode="contain" style={styles.AmountSectionIcon} />
-            <Text style={styles.ReplayText}>Replay Hand</Text>
-          </TouchableOpacity>
-        ) : null}
+        {showHandPlayIcon
+          ? (
+            <TouchableOpacity hitSlop={HAND_HISTORY_HIT_SLOP} style={styles.HandPlayButton} onPress={onHandPlayPress}>
+              <CustomImage source={getImage('session_listing_play_icon')} resizeMode="contain" style={styles.AmountSectionIcon} />
+              <Text style={styles.ReplayText}>Replay Hand</Text>
+            </TouchableOpacity>
+          )
+          : null}
       </View>
       <HandTaggingModal editingTag={editingTag} setEditingTag={setEditingTag} handId={handId} />
     </TouchableOpacity>

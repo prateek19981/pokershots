@@ -8,7 +8,7 @@ import { Text, View } from 'react-native'
 import { IconCard } from '../icon-card'
 import { ITEM_HEIGHT, styles } from './top-scores-cash.styles'
 import { CareerDataProps, TopScoresCash as ITopScoresCash } from '@poker-shots/utils'
-import { noLeaderboards, topScoreYellow } from '../../assets/images/career-header'
+import { getImage } from '@poker-shots/assets'
 
 const valueMap: { [key: string]: string } = {
   '1': 'A',
@@ -185,7 +185,7 @@ const TopScoresCashComponent: React.FunctionComponent<ITopScoresCashProps> = (pr
           </View>
           <View style={styles.BlindsContainer}>
             <View style={styles.BlindIconValueContainer}>
-              <CustomImage source={require('../../assets/images/session-listing-card/games-chip.webp')} style={styles.BlindIcon} />
+              <CustomImage source={getImage('session_listing_games_chip')} style={styles.BlindIcon} />
               <CustomFastText style={styles.BlindAmountText}>{getContentValue(Number(smallBlind), Number(item.bigBlind))}</CustomFastText>
             </View>
             <CustomFastText style={[styles.LabelText, styles.BlindsLabelText]}>Blinds</CustomFastText>
@@ -226,26 +226,28 @@ const TopScoresCashComponent: React.FunctionComponent<ITopScoresCashProps> = (pr
   return (
     <View style={styles.ScoreContainer}>
       <View style={styles.ScoreTitleContainer}>
-        <CustomImage source={topScoreYellow} style={styles.ImageIcon} />
+        <CustomImage source={getImage('topScoreYellow')} style={styles.ImageIcon} />
         <Text style={styles.ScoreTitle}>
           <Text>Top 5 Hands </Text>
           <CustomFastText style={[styles.ScoreTitle, styles.ScoreSubText]}>(Last 3 Months)</CustomFastText>
         </Text>
       </View>
-      {isCareerDataLoading ? (
-        <Loader />
-      ) : (
-        <CustomFlashList
-          data={formattedData || []}
-          renderItem={renderItem}
-          estimatedItemSize={ITEM_HEIGHT}
-          keyExtractor={(item) => `${String(item.date)}-${item.bigBlind}-${item.win}-${String(item.playerCards)}`}
-          containerStyle={styles.ListContainer}
-          contentContainerStyle={styles.FlashListContentContainer}
-          emptyListMessage={'No top scores available'}
-          emptyListImage={noLeaderboards}
-        />
-      )}
+      {isCareerDataLoading
+        ? (
+          <Loader />
+        )
+        : (
+          <CustomFlashList
+            data={formattedData || []}
+            renderItem={renderItem}
+            estimatedItemSize={ITEM_HEIGHT}
+            keyExtractor={(item) => `${String(item.date)}-${item.bigBlind}-${item.win}-${String(item.playerCards)}`}
+            containerStyle={styles.ListContainer}
+            contentContainerStyle={styles.FlashListContentContainer}
+            emptyListMessage={'No top scores available'}
+            emptyListImage={getImage('noLeaderboards')}
+          />
+        )}
     </View>
   )
 }
