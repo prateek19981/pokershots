@@ -8,6 +8,9 @@ import { convertNumberToCommasKLC } from '@baazi-games/js-common-utils'
 import { getFormattedGameBalance } from '@poker-shots/utils'
 import { VerticalItemInfo } from '../vertical-item-info'
 import { CustomImage } from '../custom-image'
+import { useNavigation } from '@react-navigation/native'
+import { ScreensMap } from '@poker-shots/constants'
+import { StackNavigationProps } from '../../navigation/app-navigator.props'
 import { GestureResponderEvent, Text, TouchableOpacity, View } from 'react-native'
 import { DoubleDeckerCard } from '../double-decker-card'
 import { HandTaggingModal } from './hand-tagging-modal/hand-tagging-modal'
@@ -59,6 +62,7 @@ export const HandListingCard = (props: HandListingCardProps): JSX.Element => {
     isBombPot
   } = data
 
+  const navigation = useNavigation<StackNavigationProps<typeof ScreensMap.HandInfoScreen.name>['navigation']>()
   const [editingTag, setEditingTag] = useState(false)
 
   const tripleBoardCards: CardType[] = doubleBoardCards.length || tableRitCards.length ? ['5H', 'TC', '2C', '8S', '9H'] : []
@@ -82,8 +86,12 @@ export const HandListingCard = (props: HandListingCardProps): JSX.Element => {
     setEditingTag(true)
   }
 
+  const navigateToHandInfo = (): void => {
+    navigation.navigate('HandInfoScreen')
+  }
+
   const MainInfoComponent = (): JSX.Element => (
-    <View>
+    <TouchableOpacity onPress={navigateToHandInfo}>
       <View style={styles.FlexContainerBetween}>
         <Text style={styles.HandId}>
           Hand Id: {handId}
@@ -126,8 +134,8 @@ export const HandListingCard = (props: HandListingCardProps): JSX.Element => {
             tripleBoardCards.length
               ? styles.TripleCardsView
               : doubleBoardCards.length || tableRitCards.length
-                ? styles.DoubleCardsView
-                : null
+              ? styles.DoubleCardsView
+              : null
           ]}
         >
           <View style={{ width: tableCards.length ? tableCards.length * CARD_DIMENSIONS.cardWidth : 5 * CARD_DIMENSIONS.cardWidth }}>
@@ -165,17 +173,15 @@ export const HandListingCard = (props: HandListingCardProps): JSX.Element => {
         />
 
         {/* Replay Hand Section */}
-        {showHandPlayIcon
-          ? (
-            <TouchableOpacity hitSlop={HAND_HISTORY_HIT_SLOP} style={styles.HandPlayButton} onPress={onHandPlayPress}>
-              <CustomImage source={getImage('session_listing_play_icon')} resizeMode="contain" style={styles.AmountSectionIcon} />
-              <Text style={styles.ReplayText}>Replay Hand</Text>
-            </TouchableOpacity>
-          )
-          : null}
+        {showHandPlayIcon ? (
+          <TouchableOpacity hitSlop={HAND_HISTORY_HIT_SLOP} style={styles.HandPlayButton} onPress={onHandPlayPress}>
+            <CustomImage source={getImage('session_listing_play_icon')} resizeMode="contain" style={styles.AmountSectionIcon} />
+            <Text style={styles.ReplayText}>Replay Hand</Text>
+          </TouchableOpacity>
+        ) : null}
       </View>
       <HandTaggingModal editingTag={editingTag} setEditingTag={setEditingTag} handId={handId} />
-    </View>
+    </TouchableOpacity>
   )
 
   const HeaderComponent = (): JSX.Element | null => {

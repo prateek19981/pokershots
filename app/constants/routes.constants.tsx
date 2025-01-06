@@ -13,6 +13,7 @@ export type ScreensMapParamList = {
   SearchAndCompare: undefined
   FAQScreen: undefined
   EditDeleteTags: undefined
+  HandInfoScreen: undefined
   GameCareer: { userData: SearchListingProps }
 }
 
