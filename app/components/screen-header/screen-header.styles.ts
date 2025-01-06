@@ -29,7 +29,7 @@ export const styles = StyleSheet.create({
   CenterContainer: {
     flexDirection: 'row',
     alignItems: 'center',
-    justifyContent:'center'
+    justifyContent: 'center'
   } as ViewStyle,
 
   LeftContainer: {

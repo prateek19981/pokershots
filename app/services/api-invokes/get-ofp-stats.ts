@@ -2,6 +2,7 @@ import { ApiService, API_SUCCESS } from '@baazi-games/js-api-services'
 import { API_PATH, API_OK } from '@poker-shots/constants'
 import { config } from '@poker-shots/config'
 import { getQueryString } from '@baazi-games/js-api-services'
+import { BaseApiHandler, APIResult } from '@poker-shots/types'
 
 interface StatType {
   gameType: string

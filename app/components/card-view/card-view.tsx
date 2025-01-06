@@ -6,7 +6,7 @@ import { shadow, styles } from './card-view.styles'
 const DEFAULT_SPEED = 75
 const SHADOW_RATIO = 1
 
-const AnimatedCardView: React.FunctionComponent<CardViewProps> = memo(props => {
+const AnimatedCardView: React.FunctionComponent<CardViewProps> = memo((props) => {
   const { disabled, style, speed = DEFAULT_SPEED, shadowRatio = SHADOW_RATIO, disableTranslation = false, ...rest } = props
 
   const animated = useRef(new Animated.Value(1)).current
@@ -17,7 +17,7 @@ const AnimatedCardView: React.FunctionComponent<CardViewProps> = memo(props => {
     Animated.timing(animated, {
       toValue: 1,
       duration: speed,
-      useNativeDriver: false,
+      useNativeDriver: false
     }).start(rest.onPress)
   }
 
@@ -25,29 +25,25 @@ const AnimatedCardView: React.FunctionComponent<CardViewProps> = memo(props => {
     Animated.timing(animated, {
       toValue: 0,
       duration: speed,
-      useNativeDriver: false,
+      useNativeDriver: false
     }).start()
   }
 
   const translateY = animated.interpolate({
     inputRange: [0, 1],
-    outputRange: [0, -10],
+    outputRange: [0, -10]
   })
 
   return (
-    <Animated.View style={[
-      styles.Container,
-      style,
-      disabled ? styles.Disabled : shadow(animatedShadow),
-      !disableTranslation && { transform: [{ translateY }] },
-    ]}>
-      <TouchableOpacity
-        activeOpacity={1}
-        disabled={disabled}
-        onPressIn={shadowInActive}
-        onPressOut={shadowActive}
-        {...rest}
-      />
+    <Animated.View
+      style={[
+        styles.Container,
+        style,
+        disabled ? styles.Disabled : shadow(animatedShadow),
+        !disableTranslation && { transform: [{ translateY }] }
+      ]}
+    >
+      <TouchableOpacity activeOpacity={1} disabled={disabled} onPressIn={shadowInActive} onPressOut={shadowActive} {...rest} />
     </Animated.View>
   )
 })
@@ -55,30 +51,26 @@ const AnimatedCardView: React.FunctionComponent<CardViewProps> = memo(props => {
 const TouchableCardView = (props: CardViewProps) => {
   const { style, ...rest } = props
 
-  return (<TouchableOpacity style={[styles.ContainerWithShadow, style]} {...rest} />)
+  return <TouchableOpacity style={[styles.ContainerWithShadow, style]} {...rest} />
 }
 
-const DefaultCardView = (props:CardViewProps) => {
+const DefaultCardView = (props: CardViewProps) => {
   const { style, ...rest } = props
 
-  return (<View style={[styles.ContainerWithShadow, style]} {...rest}/>)
+  return <View style={[styles.ContainerWithShadow, style]} {...rest} />
 }
 
-export const CardView: React.FunctionComponent<CardViewProps> = memo(props => {
-
+export const CardView: React.FunctionComponent<CardViewProps> = memo((props) => {
   const { isShowAnimation, isTouchable, ...rest } = props
 
   switch (true) {
-
     case isShowAnimation:
-      return (<AnimatedCardView {...rest}/>)
+      return <AnimatedCardView {...rest} />
 
     case isTouchable:
-      return (<TouchableCardView {...rest}/>)
+      return <TouchableCardView {...rest} />
 
     default:
-      return (<DefaultCardView {...rest}/>)
-
+      return <DefaultCardView {...rest} />
   }
-
 })

@@ -2,6 +2,9 @@ import { StyleSheet } from 'react-native'
 import { colors } from '../../theme'
 
 export const styles = StyleSheet.create({
+  MainContainer: {
+    flex: 1
+  },
   Container: {
     flex: 1,
     backgroundColor: colors.palette.white

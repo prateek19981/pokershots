@@ -84,23 +84,21 @@ export const CustomInfoBox: FC<CustomInfoBoxProps> = (props) => {
 
   return (
     <View style={[styles.InfoBoxesContainer, customInfoBoxesContainerStyle]}>
-      {infoBoxes?.map((infoBox: InfoBoxItemInterface, index: number) => {
-        return (
-          <InfoBoxItem
-            key={index}
-            title={infoBox?.title}
-            value={infoBox?.value}
-            chipContent={infoBox?.chipContent}
-            isTopHand={infoBox?.isTopHand}
-            height={infoBox?.height}
-            width={infoBox?.width}
-            backgroundColor={infoBox?.backgroundColor}
-            customInfoBoxContainerStyle={infoBox?.customInfoBoxContainerStyle}
-            customInfoBoxTitleStyle={infoBox?.customInfoBoxTitleStyle}
-            customInfoBoxValueStyle={infoBox?.customInfoBoxValueStyle}
-          />
-        )
-      })}
+      {infoBoxes?.map((infoBox: InfoBoxItemInterface, index: number) => (
+        <InfoBoxItem
+          key={index}
+          title={infoBox?.title}
+          value={infoBox?.value}
+          chipContent={infoBox?.chipContent}
+          isTopHand={infoBox?.isTopHand}
+          height={infoBox?.height}
+          width={infoBox?.width}
+          backgroundColor={infoBox?.backgroundColor}
+          customInfoBoxContainerStyle={infoBox?.customInfoBoxContainerStyle}
+          customInfoBoxTitleStyle={infoBox?.customInfoBoxTitleStyle}
+          customInfoBoxValueStyle={infoBox?.customInfoBoxValueStyle}
+        />
+      ))}
     </View>
   )
 }

@@ -121,6 +121,7 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
       user_id: 4045271,
       offset: pageParam,
       limit: 10,
+      minigames_type_id: ['all'],
       ...filterParams
     })
     return result?.msg[0] || []
@@ -155,7 +156,8 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
       const nextOffset = allPages?.flatMap((page) => page.records).length
       return nextOffset < totalCount ? nextOffset : undefined
     },
-    initialPageParam: 0
+    initialPageParam: 0,
+    enabled: !isTournament
   })
 
   const {
@@ -171,7 +173,8 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
       const nextOffset = allPages?.flatMap((page) => page?.record).length
       return nextOffset < totalCount ? nextOffset : undefined
     },
-    initialPageParam: 0
+    initialPageParam: 0,
+    enabled: isTournament
   })
 
   const fetchTopHands = async (): Promise<GetTopHandsResponse> => {

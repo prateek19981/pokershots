@@ -39,18 +39,21 @@ export const FilterComponent: React.FC<FilterComponentProps> = (props) => {
     }
   }
 
-  const handleSelect = useCallback((filter: string) => {
-    if (isMultipleSelect) {
-      const isSelected = selectedFilters.includes(filter)
-      const newSelectedFilters = isSelected ? selectedFilters.filter((item) => item !== filter) : [...selectedFilters, filter]
+  const handleSelect = useCallback(
+    (filter: string) => {
+      if (isMultipleSelect) {
+        const isSelected = selectedFilters.includes(filter)
+        const newSelectedFilters = isSelected ? selectedFilters.filter((item) => item !== filter) : [...selectedFilters, filter]
 
-      setSelectedFilters(newSelectedFilters)
-      onSelect(newSelectedFilters)
-    } else {
-      setSelectedFilters([filter])
-      onSelect([filter])
-    }
-  }, [isMultipleSelect, selectedFilters])
+        setSelectedFilters(newSelectedFilters)
+        onSelect(newSelectedFilters)
+      } else {
+        setSelectedFilters([filter])
+        onSelect([filter])
+      }
+    },
+    [isMultipleSelect, selectedFilters]
+  )
 
   return (
     <CardView style={styles.Container}>

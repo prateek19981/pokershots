@@ -83,22 +83,26 @@ export const HandTaggingModal: React.FC<IHandTaggingModalProps> = (props: IHandT
             <Text style={styles.ModalTitle}>Add Hand to existing tags</Text>
           </View>
           <View style={styles.TagsContainer}>
-            {isLoading ? (
-              <Text>Loading...</Text>
-            ) : (
-              tagsData?.map((tag: Tag, id: number) => (
-                <TouchableOpacity onPress={() => onTagSelect(tag)} key={id}>
-                  {selectedTags.includes(tag) ? (
-                    <View style={styles.TagHolderSelected}>
-                      <Text>{tag.tag}</Text>
-                      <Text>X</Text>
-                    </View>
-                  ) : (
-                    <Text style={styles.TagHolder}>{tag.tag}</Text>
-                  )}
-                </TouchableOpacity>
-              ))
-            )}
+            {isLoading
+              ? (
+                <Text>Loading...</Text>
+              )
+              : (
+                tagsData?.map((tag: Tag, id: number) => (
+                  <TouchableOpacity onPress={() => onTagSelect(tag)} key={id}>
+                    {selectedTags.includes(tag)
+                      ? (
+                        <View style={styles.TagHolderSelected}>
+                          <Text>{tag.tag}</Text>
+                          <Text>X</Text>
+                        </View>
+                      )
+                      : (
+                        <Text style={styles.TagHolder}>{tag.tag}</Text>
+                      )}
+                  </TouchableOpacity>
+                ))
+              )}
           </View>
           <View style={styles.NewTagContainer}>
             <Text style={styles.NewTagHeading}>Create New Tag</Text>

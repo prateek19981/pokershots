@@ -1,6 +1,6 @@
 export const AnalyseTaggedHandsStatic = {
   HandsText: 'Hands (123)',
-  screenHeaderTitle: 'Analyse Tagged Hands',
+  screenHeaderTitle: 'Analyse Tagged Hands'
 }
 
 export const handsData = [

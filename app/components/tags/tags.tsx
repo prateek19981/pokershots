@@ -22,7 +22,7 @@ interface TagsInterface {
 }
 
 export const Tags: FC<TagsInterface> = (props) => {
-  const { tagsDetails, containerStyle, tagItemContainerStyle, tagItemTextStyle, tagImageStyle, showTagsTitleAndIcon = true,  } = props
+  const { tagsDetails, containerStyle, tagItemContainerStyle, tagItemTextStyle, tagImageStyle, showTagsTitleAndIcon = true } = props
 
   return (
     <ScrollView
@@ -32,22 +32,24 @@ export const Tags: FC<TagsInterface> = (props) => {
       style={[styles.Container, containerStyle]}
       contentContainerStyle={styles.TagsContentContainer}
     >
-      {showTagsTitleAndIcon ? (
-        <View style={styles.TagsTitleAndIconContainer}>
-          <CustomImage source={getImage('tags_icon')} style={styles.TagsIconImage}/>
-          <Text style={styles.TagsText}>{'Tags'}</Text>
-        </View>
-      ) : null}
-      {tagsDetails?.map((item: TagsDetailsItem, _) => {
-        return (
-          <View key={item?.key} style={[styles.TagItemContainer, tagItemContainerStyle]}>
-            {item?.isTagImage || item?.tagImage ? (
-              <CustomImage source={getImage(item?.tagImage || 'pb_logo')} style={[styles.TagImage, tagImageStyle]} />
-            ) : null}
-            <Text style={[styles.TagItemText, tagItemTextStyle]}>{item?.title}</Text>
+      {showTagsTitleAndIcon
+        ? (
+          <View style={styles.TagsTitleAndIconContainer}>
+            <CustomImage source={getImage('tags_icon')} style={styles.TagsIconImage} />
+            <Text style={styles.TagsText}>{'Tags'}</Text>
           </View>
         )
-      })}
+        : null}
+      {tagsDetails?.map((item: TagsDetailsItem, _) => (
+        <View key={item?.key} style={[styles.TagItemContainer, tagItemContainerStyle]}>
+          {item?.isTagImage || item?.tagImage
+            ? (
+              <CustomImage source={getImage(item?.tagImage || 'pb_logo')} style={[styles.TagImage, tagImageStyle]} />
+            )
+            : null}
+          <Text style={[styles.TagItemText, tagItemTextStyle]}>{item?.title}</Text>
+        </View>
+      ))}
     </ScrollView>
   )
 }

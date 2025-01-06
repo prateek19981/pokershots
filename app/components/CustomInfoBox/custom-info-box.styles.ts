@@ -62,5 +62,5 @@ export const styles = StyleSheet.create({
   InfoBoxDecorator: {
     height: 20,
     width: 32
-  } as ImageStyle,
+  } as ImageStyle
 })

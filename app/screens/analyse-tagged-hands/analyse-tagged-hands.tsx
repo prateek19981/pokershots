@@ -106,7 +106,7 @@ export const AnalyseTaggedHands = () => {
   }, [])
 
   const renderItem = useCallback(
-    ({ item, index }): JSX.Element => (
+    ({ item, index }) => (
       <HandListingCard
         data={item}
         showHandPlayIcon={true}

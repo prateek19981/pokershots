@@ -66,4 +66,4 @@ export const PREFLOP_RANGE_MODAL_FILTERS = [
   { title: PREFLOP_RANGE_MODAL_FILTERS_TITLE.UTG_PLUS, key: PREFLOP_RANGE_MODAL_FILTERS_KEY.UTG_PLUS, enabled: true, order: 5 }
 ]
 
-export type PreflopAction = {key: PREFLOP_ACTIONS_ENUM, value: UserCardsType[keyof UserCardsType]}
+export type PreflopAction = {key: PREFLOP_ACTIONS_ENUM; value: UserCardsType[keyof UserCardsType]}

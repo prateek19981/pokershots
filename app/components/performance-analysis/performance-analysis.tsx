@@ -162,28 +162,26 @@ export const PerformanceAnalysis = () => {
     )
   }
 
-  const renderItem = ({ item, drag, isActive }) => {
-    return (
-      <>
-        <ChartSection
-          data={item.data || {}}
-          isLoading={item.isLoading || false}
-          chartName={item.chartName || item.key}
-          horizontalChart={item.horizontalChart || false}
-        />
-        <CustomTouchableOpacity
-          onPressIn={drag} // Trigger drag when button is pressed
-          disabled={isActive}
-          style={styles.DragButton}
-        >
-          <CustomFastText style={styles.ButtonText}>Drag</CustomFastText>
-        </CustomTouchableOpacity>
-      </>
-    )
-  }
+  const renderItem = ({ item, drag, isActive }) => (
+    <>
+      <ChartSection
+        data={item.data || {}}
+        isLoading={item.isLoading || false}
+        chartName={item.chartName || item.key}
+        horizontalChart={item.horizontalChart || false}
+      />
+      <CustomTouchableOpacity
+        onPressIn={drag} // Trigger drag when button is pressed
+        disabled={isActive}
+        style={styles.DragButton}
+      >
+        <CustomFastText style={styles.ButtonText}>Drag</CustomFastText>
+      </CustomTouchableOpacity>
+    </>
+  )
 
   return (
-    <GestureHandlerRootView style={{ flex: 1 }}>
+    <GestureHandlerRootView style={styles.MainContainer}>
       <DraggableFlatList
         data={data}
         onDragEnd={({ data }) => {

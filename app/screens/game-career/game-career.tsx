@@ -159,27 +159,29 @@ export const GameCareer = ({ route }: GameCareerProps): JSX.Element => {
   return (
     <View style={styles.Container}>
       <ScreenHeader title="Career" onBackButtonPress={() => navigation.goBack()} />
-      {isLoading || !newData?.msg ? (
-        <View style={styles.LoaderContainer}>
-          <ActivityIndicator size={'large'} color={colors.palette.blue67} />
-        </View>
-      ) : (
-        <>
-          <View>
-            {renderHeader}
-            {CareerTabs}
+      {isLoading || !newData?.msg
+        ? (
+          <View style={styles.LoaderContainer}>
+            <ActivityIndicator size={'large'} color={colors.palette.blue67} />
           </View>
-          <ScrollView
-            horizontal={false}
-            style={styles.ScrollContainer}
-            contentContainerStyle={styles.ParentScrollContainer}
-            scrollEventThrottle={16}
-            showsVerticalScrollIndicator={false}
-          >
-            <View>{TabContent}</View>
-          </ScrollView>
-        </>
-      )}
+        )
+        : (
+          <>
+            <View>
+              {renderHeader}
+              {CareerTabs}
+            </View>
+            <ScrollView
+              horizontal={false}
+              style={styles.ScrollContainer}
+              contentContainerStyle={styles.ParentScrollContainer}
+              scrollEventThrottle={16}
+              showsVerticalScrollIndicator={false}
+            >
+              <View>{TabContent}</View>
+            </ScrollView>
+          </>
+        )}
     </View>
   )
 }

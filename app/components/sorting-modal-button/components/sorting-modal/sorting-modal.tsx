@@ -55,7 +55,7 @@ export const SortingModal = forwardRef((props: ISortingModal, ref: Ref<SortingMo
             return (
               <Pressable key={index} style={[styles.SortingItemContiner, customBorderBottomStyles]} onPress={() => updateSelectedSortCategory(item)}>
                 <Text style={styles.SortingItemText}>{item}</Text>
-                <Icon name={isSelected ? 'radio-checked': 'radio-unchecked'} size={18} color={isSelected ? colors.palette.blue04 : colors.palette.gre7A7} />
+                <Icon name={isSelected ? 'radio-checked' : 'radio-unchecked'} size={18} color={isSelected ? colors.palette.blue04 : colors.palette.gre7A7} />
               </Pressable>
             )
           })}

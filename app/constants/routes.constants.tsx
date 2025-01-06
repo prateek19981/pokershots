@@ -13,6 +13,7 @@ export type ScreensMapParamList = {
   SearchAndCompare: undefined
   FAQScreen: undefined
   EditDeleteTags: undefined
+  HandInfoScreen: undefined
   GameCareer: { userData: SearchListingProps }
 }
 
@@ -94,7 +95,13 @@ export const ScreensMap = {
     label: 'Game Career',
     route: '/game-career',
     component: Screens.GameCareer
-  }, 
+  },
+  HandInfoScreen: {
+    name: 'HandInfoScreen',
+    label: 'Hand Info',
+    route: '/hand-info',
+    component: Screens.HandInfo
+  },
   AnalyseTaggedHandsScreen: {
     name: 'AnalyseTaggedHandsScreen',
     label: 'Analyse Tagged Hands',
@@ -119,7 +126,8 @@ const createWebRoutes = () => ({
     [ScreensMap.HandListingScreen.name]: ScreensMap.HandListingScreen.route,
     [ScreensMap.EditDeleteTags.name]: ScreensMap.EditDeleteTags.route,
     [ScreensMap.SessionDetails.name]: ScreensMap.SessionDetails.route,
-    [ScreensMap.GameCareer.name]: ScreensMap.GameCareer.route
+    [ScreensMap.GameCareer.name]: ScreensMap.GameCareer.route,
+    [ScreensMap.HandInfoScreen.name]: ScreensMap.HandInfoScreen.route
   }
 })
 

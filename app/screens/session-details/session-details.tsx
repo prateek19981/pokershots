@@ -31,7 +31,7 @@ const transformHandData = (item: HandRecord) => ({
 })
 
 interface SessionDetailsParams {
-  params: { isTournament: boolean, sessionData: string }
+  params: { isTournament: boolean; sessionData: string }
 }
 
 const FILTER_MODAL_OPTIONS = [
@@ -101,7 +101,8 @@ export const SessionDetails: React.FC = () => {
       const nextOffset = allPages?.flatMap((page) => page.record).length
       return nextOffset < totalCount ? nextOffset : undefined
     },
-    initialPageParam: 0
+    initialPageParam: 0,
+    enabled: !isTournament
   })
 
   const fetchTournamentHandsList = async ({ pageParam }): Promise<HandDetailsResponse> => {
@@ -121,7 +122,7 @@ export const SessionDetails: React.FC = () => {
     data: tournamentHandsListPages,
     isLoading: isTournamentHandsListLoading,
     fetchNextPage: fetchTournamentNextPage,
-    hasNextPage: hasTournamentNextPage,
+    hasNextPage: hasTournamentNextPage
   } = useInfiniteQuery({
     queryKey: [`tournament-hand-list-${sessionData?.session_id}`, selectedValue],
     queryFn: ({ pageParam = 0 }) => fetchTournamentHandsList({ pageParam }),
@@ -130,7 +131,8 @@ export const SessionDetails: React.FC = () => {
       const nextOffset = allPages?.flatMap((page) => page.record).length
       return nextOffset < totalCount ? nextOffset : undefined
     },
-    initialPageParam: 0
+    initialPageParam: 0,
+    enabled: isTournament
   })
 
   // const handsListData = useMemo(() => handsListPages?.pages.flatMap((page) => page?.record) || [], [handsListPages])
@@ -226,7 +228,9 @@ export const SessionDetails: React.FC = () => {
 
   const renderListHeaderComponents = () => (
     <>
-      <View style={styles.SessionContainer}>{!!sessionData && <SessionListingCard data={isTournament ? sessionData?._source : sessionData} isTournament={isTournament} />}</View>
+      <View style={styles.SessionContainer}>
+        {!!sessionData && <SessionListingCard data={isTournament ? sessionData?._source : sessionData} isTournament={isTournament} />}
+      </View>
       <ProfitLossHeader isTournament={isTournament} />
       {ChartComponent}
       <ListHeader count={totalHandsCount} />

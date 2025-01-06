@@ -92,14 +92,16 @@ export const Opponents = () => {
   return (
     <>
       {renderToggleComponent()}
-      {opponentStatsData?.length ? (
-        <CustomFlashList
-          data={opponentStatsData}
-          renderItem={renderComponent}
-          ListHeaderComponent={listHeaderComponent}
-          keyExtractor={(item, index) => `${item.opponentUserName}${index}`}
-        />
-      ) : null}
+      {opponentStatsData?.length
+        ? (
+          <CustomFlashList
+            data={opponentStatsData}
+            renderItem={renderComponent}
+            ListHeaderComponent={listHeaderComponent}
+            keyExtractor={(item, index) => `${item.opponentUserName}${index}`}
+          />
+        )
+        : null}
     </>
   )
 }

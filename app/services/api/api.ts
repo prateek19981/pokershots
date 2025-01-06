@@ -2,7 +2,6 @@ import { GetPreflopModalData } from '../api-invokes/get-preflop-modal-data'
 import { GetFAQnGlossary } from '../api-invokes/get-faq-glossary'
 import { GetOpponentOverallStats } from '../api-invokes/get-opponent-overall-stats'
 import { GetOpponentStats } from '../api-invokes/get-opponent-stats'
-export * from '@baazi-games/js-api-services'
 import { APIResult, TransformResponseType, UserInfoResponse } from '@poker-shots/types'
 import { GetUser } from '../api-invokes/get-user'
 import { GetCashgameSessions } from '../api-invokes/get-cashgame-sessions'
@@ -18,6 +17,7 @@ import { GetPerformanceByTime } from '../api-invokes/get-performance-by-time'
 import { GetPerformanceByNumOfOpponents } from '../api-invokes/get-performance-by-num-of-opponents'
 import { GetHandHistory } from '../api-invokes/get-hand-history'
 import { GetReplayerInfo } from '../api-invokes/get-replayer-info'
+import { GetHandInfoDetails } from '../api-invokes/hand-info-details'
 import { GetUserTags } from '../api-invokes/get-user-tags'
 import { EditUserTag } from '../api-invokes/edit-user-tag'
 import { DeleteUserTag } from '../api-invokes/delete-user-tag'
@@ -73,6 +73,10 @@ export class Api {
 
   static getHandsList(payload): Promise<APIResult> {
     return new GetHandsList().invoke(payload)
+  }
+
+  static getHandInfoDetails(payload): Promise<APIResult> {
+    return new GetHandInfoDetails().invoke(payload)
   }
 
   static getTournamentData(payload): Promise<APIResult> {

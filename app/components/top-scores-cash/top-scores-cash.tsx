@@ -89,35 +89,37 @@ const getContentValue = (smallBlind: number, bigBlind: number): string => {
 const TopScoresCashComponent: React.FunctionComponent<ITopScoresCashProps> = (props) => {
   const { data } = props
 
-  const formattedData = useMemo(() => {
-    return data?.top_scores_cash?.map((item: ITopScoresCash) => ({
-      bigBlind: item.big_blind,
-      date: item.created_at,
-      isRIT: item.is_rit_game,
-      playerCards: item.player_cards.split(',').map((card) => {
-        const [suit, value] = card.split('_')
-        const mappedValue = valueMap[value] || value.toUpperCase()
-        return `${mappedValue}${suit[0].toUpperCase()}`
-      }),
-      tableCards: item.community_cards.map((card) => {
-        const [suit, value] = card.split('_')
-        const mappedValue = valueMap[value] || value.toUpperCase()
-        return `${mappedValue}${suit[0].toUpperCase()}`
-      }),
-      tableCardsRIT: item.community_cards_rit.map((card) => {
-        const [suit, value] = card.split('_')
-        const mappedValue = valueMap[value] || value.toUpperCase()
-        return `${mappedValue}${suit[0].toUpperCase()}`
-      }),
-      win: item.win,
-      winResultType: item.win_type_rit || [],
-      winType: item.win_type || ''
-    }))
-  }, [data, valueMap])
+  const formattedData = useMemo(
+    () =>
+      data?.top_scores_cash?.map((item: ITopScoresCash) => ({
+        bigBlind: item.big_blind,
+        date: item.created_at,
+        isRIT: item.is_rit_game,
+        playerCards: item.player_cards.split(',').map((card) => {
+          const [suit, value] = card.split('_')
+          const mappedValue = valueMap[value] || value.toUpperCase()
+          return `${mappedValue}${suit[0].toUpperCase()}`
+        }),
+        tableCards: item.community_cards.map((card) => {
+          const [suit, value] = card.split('_')
+          const mappedValue = valueMap[value] || value.toUpperCase()
+          return `${mappedValue}${suit[0].toUpperCase()}`
+        }),
+        tableCardsRIT: item.community_cards_rit.map((card) => {
+          const [suit, value] = card.split('_')
+          const mappedValue = valueMap[value] || value.toUpperCase()
+          return `${mappedValue}${suit[0].toUpperCase()}`
+        }),
+        win: item.win,
+        winResultType: item.win_type_rit || [],
+        winType: item.win_type || ''
+      })),
+    [data, valueMap]
+  )
 
   const [isCareerDataLoading, setIsCareerDataLoading] = useState<boolean>(true)
 
-  const getCareerStats = useRef(async () => {
+  const getCareerStats = useRef(() => {
     setIsCareerDataLoading(false)
   }).current
 
