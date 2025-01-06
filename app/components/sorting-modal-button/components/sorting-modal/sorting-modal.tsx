@@ -14,7 +14,7 @@ export interface SortingModalRef {
 interface ISortingModal {
   sortCategoriesList: string[]
   selectedSortCategory: string
-  updateSelectedSortCategory: (newSortCategory: string) => void
+  updateSelectedSortCategory: (newSortCategory) => void
 }
 
 export const SortingModal = forwardRef((props: ISortingModal, ref: Ref<SortingModalRef>) => {

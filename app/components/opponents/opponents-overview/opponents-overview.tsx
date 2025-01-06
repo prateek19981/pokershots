@@ -42,8 +42,8 @@ export const OpponentsOverview = (props: OpponentsOverviewProps) => {
         infoBoxes={OPPONENTS_OVERVIEW}
         customStyle={styles.CardStyle}
         customWidth={(Device.screenWidth - 60) / 2}
-        showHeader={false}
-        showFullCard={false}
+        showTimePlayed={false}
+        showHomeDetailsContainer={false}
       />
       {listTitle ? <Text style={styles.Title}>{listTitle}</Text> : null}
     </>

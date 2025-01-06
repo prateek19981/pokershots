@@ -1,6 +1,6 @@
-import { colors } from '@poker-shots/theme'
-import { Device } from '@poker-shots/utils'
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
+import { colors, fonts } from '@poker-shots/theme'
+import { Device } from '@poker-shots/utils'
 
 export const styles = StyleSheet.create({
   Container: {
@@ -24,7 +24,6 @@ export const styles = StyleSheet.create({
     borderRadius: 2,
     width: Device.horizontalScale(85),
     height: 20
-
   } as ViewStyle,
 
   GameFormatText: {
@@ -39,6 +38,21 @@ export const styles = StyleSheet.create({
     paddingHorizontal: Device.horizontalScale(15)
   } as ViewStyle,
 
+  TopContainerGoldRank : {
+    backgroundColor: colors.palette.yellowFBA9,
+    borderColor: colors.palette.yellowFBA9
+  } as ViewStyle,
+
+  TopContainerSilverRank : {
+    backgroundColor: colors.palette.greyE9E,
+    borderColor: colors.palette.greyE9E
+  } as ViewStyle,
+
+  TopContainerBronzeRank: {
+    backgroundColor: colors.palette.redAE34,
+    borderColor: colors.palette.redAE34
+  } as ViewStyle,
+
   BottomContainer: {
     paddingVertical: Device.verticalScale(10),
     backgroundColor: colors.palette.white,
@@ -47,6 +61,18 @@ export const styles = StyleSheet.create({
     borderRadius: 16,
     gap: 10,
     paddingHorizontal: Device.horizontalScale(15)
+  } as ViewStyle,
+
+  BottomContainerGoldRank: {
+    borderColor: colors.palette.yellowF7
+  } as ViewStyle,
+
+  BottomContainerSilverRank: {
+    borderColor: colors.palette.grayBE
+  } as ViewStyle,
+
+  BottomContainerBronzeRank: {
+    borderColor: colors.palette.orange43
   } as ViewStyle,
 
   Line: {
@@ -60,7 +86,8 @@ export const styles = StyleSheet.create({
   GameDetailsContainer: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 26
+    gap: 26,
+    justifyContent: 'space-between'
   } as ViewStyle,
 
   CardItem: {
@@ -138,5 +165,11 @@ export const styles = StyleSheet.create({
     fontSize: 8,
     fontWeight: '400',
     color: colors.palette.greyA6A
+  } as TextStyle,
+
+  TournamentHeaderText: {
+    fontSize: 12,
+    fontFamily: fonts.regular,
+    color: colors.palette.black212
   } as TextStyle
 })

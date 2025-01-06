@@ -10,7 +10,8 @@ export const styles = StyleSheet.create({
 
   FilterContainer: {
     backgroundColor: colors.screenBackgroundColorHigh,
-    paddingVertical: 5
+    paddingVertical: 5,
+    paddingHorizontal: 16
   } as ViewStyle,
 
   TagTextContainer: {

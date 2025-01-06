@@ -28,7 +28,9 @@ export const AllImages = [
   'delete_icon',
   'warning_icon',
   'bookmark_icon',
-  'pb_logo'
+  'pb_logo',
+  'tournament_rank_icon',
+  'tournament_trophy'
 ] as const
 
 export type ImageType = (typeof AllImages)[number]
@@ -42,7 +44,6 @@ export const remoteImageMap: Record<ImageType, { uri: string } | null> = {
   supreme_hand: getRemoteSource('https://res.cloudinary.com/dwazskky2/image/upload/v1733476252/supreme-hand_mzn1g3.webp'),
   mega_splash: getRemoteSource('https://res.cloudinary.com/dwazskky2/image/upload/v1733474985/mega-splash_p6cp6i.webp'),
   banner_decorator: getRemoteSource('https://res.cloudinary.com/dwazskky2/image/upload/v1733838149/banner-decorator.webp'),
-  pb_logo: require('./hand-info/pb-logo.webp'),
   bomb_pot_bomb_icon: require('./hand-info/bomb-pot-bomb-icon.webp'),
   tags_icon: require('./tagged-hands/tag.webp'),
   tags_bookmark: require('./hand-info/tags-bookmark.webp'),
@@ -58,7 +59,10 @@ export const remoteImageMap: Record<ImageType, { uri: string } | null> = {
   edit_icon: getRemoteSource('https://res.cloudinary.com/dwazskky2/image/upload/v1735156482/edit_icon_up0iy0.webp'),
   delete_icon: getRemoteSource('https://res.cloudinary.com/dwazskky2/image/upload/v1735156482/delete_icon_c3w0wt.webp'),
   warning_icon: getRemoteSource('https://res.cloudinary.com/dwazskky2/image/upload/v1735155891/warning_jtu42v.webp'),
-  bookmark_icon: getRemoteSource('https://res.cloudinary.com/dwazskky2/image/upload/v1735124590/bookmark_tnnn6s.webp')
+  bookmark_icon: getRemoteSource('https://res.cloudinary.com/dwazskky2/image/upload/v1735124590/bookmark_tnnn6s.webp'),
+  pb_logo: require('./hand-info/pb-logo.webp'),
+  tournament_rank_icon: getSource(require('./tournament/rank-icon.webp')),
+  tournament_trophy: getSource(require('./tournament/tournament-trophy.webp'))
 }
 
 export type RemoteImageType = keyof typeof remoteImageMap

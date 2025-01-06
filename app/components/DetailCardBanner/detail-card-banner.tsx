@@ -1,5 +1,5 @@
 import React from 'react'
-import { View, Text, Image, TouchableOpacity } from 'react-native'
+import { View, Text, Image, TouchableOpacity, StyleProp, TextStyle, ImageStyle } from 'react-native'
 import { styles } from './detail-card-banner.style'
 import Icon from '@expo/vector-icons/EvilIcons'
 import { CustomImage, CustomImageSource } from '../custom-image'
@@ -10,30 +10,41 @@ interface IDetailCardBannerProps {
   bannerTitle?: string
   bannerSubTitle?: string
   bannerImage?: CustomImageSource
+  showCheckoutButtonInBanner?: boolean
+  customBannerTitleStyle?: StyleProp<TextStyle>
+  customBannerSubTitleStyle?: StyleProp<TextStyle>
+  customBannerImageStyle?: StyleProp<ImageStyle>
 }
 export const DetailCardBanner: React.FC<IDetailCardBannerProps> = (props) => {
-  const { bannerTitle, bannerSubTitle, bannerImage } = props
+  const {
+    bannerTitle,
+    bannerSubTitle,
+    bannerImage,
+    showCheckoutButtonInBanner = false,
+    customBannerTitleStyle,
+    customBannerSubTitleStyle,
+    customBannerImageStyle
+  } = props
   return (
-    <View style={styles.bannerBox}>
-      <Image
-        source={getImage('banner_decorator')} // Replace with your image URL or local image
-        style={styles.image}
-      />
-      <View style={styles.banner}>
-        <View style={styles.bannerContent}>
+    <View style={styles.BannerContainer}>
+      <Image source={getImage('banner_decorator')} style={styles.BannerDecoratorImage} />
+      <View style={styles.BannerContentContainer}>
+        <View style={styles.BannerContent}>
           <View>
-            <Text style={styles.bannerTitle}>{bannerTitle}</Text>
-            <Text style={styles.bannerSubTitle}>{bannerSubTitle}</Text>
+            <Text style={[styles.BannerTitle, customBannerTitleStyle]}>{bannerTitle}</Text>
+            <Text style={[styles.BannerSubTitle, customBannerSubTitleStyle]}>{bannerSubTitle}</Text>
           </View>
-          <TouchableOpacity style={styles.bannerButton}>
-            <Text>Checkout</Text>
-            <View style={styles.navigate}>
-              <Icon name={'chevron-right'} size={20} color={colors.palette.black} />
-            </View>
-          </TouchableOpacity>
+          {showCheckoutButtonInBanner && (
+            <TouchableOpacity style={styles.bannerButton}>
+              <Text>Checkout</Text>
+              <View style={styles.navigate}>
+                <Icon name={'chevron-right'} size={20} color={colors.palette.black} />
+              </View>
+            </TouchableOpacity>
+          )}
         </View>
         <View>
-          <CustomImage style={styles.bannerImage} source={bannerImage} />
+          <CustomImage source={bannerImage} style={[styles.BannerImage, customBannerImageStyle]} />
         </View>
       </View>
     </View>

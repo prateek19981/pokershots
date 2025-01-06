@@ -1,52 +1,14 @@
 import React, { useMemo } from 'react'
-import { View, FlatList } from 'react-native'
-import { ProfileHeader, TabMenu, LoaderView, NetworkError } from '@poker-shots/components'
+import { View } from 'react-native'
+import { ProfileHeader, LoaderView, NetworkError } from '@poker-shots/components'
 import { getAvatarImage, getImage } from '@poker-shots/assets'
 import { styles } from './pokershot-home.style'
 import { CashComponentSection } from './cash-section/cash-section'
 import { useQuery } from '@tanstack/react-query'
 import { Api } from '@poker-shots/services'
 import { UserData } from '@poker-shots/types'
-
-const HomeComponentMappings = [
-  {
-    type: 'PROFILE_HEADER'
-  },
-  {
-    type: 'TOP_TAB',
-    props: {
-      tabs: [
-        {
-          type: 'CASH_GAME',
-          icon: 'cash-multiple',
-          label: 'Cash Games'
-        },
-        {
-          type: 'TOURNAMENTS',
-          icon: 'trophy-outline',
-          label: 'Tournaments'
-        }
-      ]
-    }
-  },
-  {
-    type: 'CASH_GAME_SECTION',
-    sections: [
-      {
-        type: 'CURRENT_COMPONENT',
-        props: {}
-      },
-      {
-        type: 'LAST_COMPONENT',
-        props: {}
-      }
-    ]
-  },
-  {
-    type: 'TOURNAMENTS_SECTION',
-    props: {}
-  }
-]
+import { PokerShotsHomeNavigator } from '../../navigation/pokershots-home-navigator/pokershots-home-navigator'
+import { Section } from './pokershot-home.utils'
 
 // Screens
 export const PokerShotHome = () => {
@@ -71,19 +33,6 @@ export const PokerShotHome = () => {
     [data]
   )
 
-  const renderComponent = ({ item }) => {
-    switch (item.type) {
-      case 'PROFILE_HEADER':
-        return <ProfileHeader userDetails={userDetails} />
-      case 'TOP_TAB':
-        return <TabMenu tabs={item?.props?.tabs} />
-      case 'CASH_GAME_SECTION':
-        return <CashComponentSection sections={item.sections} />
-      case 'LAST_COMPONENT':
-        return <></>
-    }
-  }
-
   if (isError) {
     return <NetworkError onRetry={refetch} />
   }
@@ -92,15 +41,39 @@ export const PokerShotHome = () => {
     return <LoaderView />
   }
 
+  const sections: Section[] = [
+    {
+      type: 'CURRENT_COMPONENT',
+      label: 'CURRENT_COMPONENT',
+    },
+    {
+      type: 'LAST_COMPONENT',
+      label: 'LAST_COMPONENT',
+    }
+  ]
+
+  const tabs = [
+    {
+      key: 'CASH_GAME',
+      type: 'CASH_GAME',
+      icon: 'cash-multiple',
+      label: 'Cash Games',
+      component: () => <CashComponentSection sections={sections} isTournament={false} />
+    },
+    {
+      key: 'TOURNAMENTS',
+      type: 'TOURNAMENTS',
+      icon: 'trophy-outline',
+      label: 'Tournaments',
+      component: () => <CashComponentSection sections={sections} isTournament={true} />
+    }
+  ]
+
   return (
     <>
       <View style={styles.container}>
-        <FlatList
-          data={HomeComponentMappings}
-          renderItem={renderComponent}
-          keyExtractor={(item, index) => `${item.type}_${index}`}
-          stickyHeaderIndices={[1]}
-        />
+        <ProfileHeader userDetails={userDetails} />
+        <PokerShotsHomeNavigator tabs={tabs} />
       </View>
     </>
   )

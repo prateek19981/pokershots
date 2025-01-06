@@ -24,6 +24,9 @@ import { DeleteUserTag } from '../api-invokes/delete-user-tag'
 import { CreateUpdateUserTag } from '../api-invokes/create-update-user-tag'
 import { GetStats } from '../api-invokes/get-stats'
 import { GetOFPStats } from '../api-invokes/get-ofp-stats'
+import { GetTournamentOverview } from '../api-invokes/get-tournament-overview'
+import { GetTournamentSessions } from '../api-invokes/get-tournament-sessions'
+import { GetTournamentHandDetails } from '../api-invokes/get-tournament-hand-details'
 
 /**
  * Manages all requests to the API.
@@ -125,5 +128,17 @@ export class Api {
 
   static getOFPStats(payload): Promise<APIResult> {
     return new GetOFPStats().invoke(payload)
+  }
+
+  static getTournamentOverview(payload, transformResponse?: TransformResponseType): Promise<APIResult> {
+    return new GetTournamentOverview().invoke(payload, transformResponse)
+  }
+
+  static getTournamentSessions(payload): Promise<APIResult> {
+    return new GetTournamentSessions().invoke(payload)
+  }
+
+  static getTournamentHandDetails(payload): Promise<APIResult> {
+    return new GetTournamentHandDetails().invoke(payload)
   }
 }

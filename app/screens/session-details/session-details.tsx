@@ -31,7 +31,7 @@ const transformHandData = (item: HandRecord) => ({
 })
 
 interface SessionDetailsParams {
-  params: { sessionData: string }
+  params: { isTournament: boolean; sessionData: string }
 }
 
 const FILTER_MODAL_OPTIONS = [
@@ -51,7 +51,7 @@ const HANDS_PAGE_SIZE = 10
 export const SessionDetails: React.FC = () => {
   const { selectedValue, ModalComponent, openModal } = useSelectionModal({ options: FILTER_MODAL_OPTIONS, title: 'Select to Sort' })
   const route = useRoute() as SessionDetailsParams
-  const { sessionData: stringifiedSessionData } = route.params || {}
+  const { isTournament, sessionData: stringifiedSessionData } = route.params || {}
 
   const sessionData = JSON.parse(stringifiedSessionData) || {}
 
@@ -101,11 +101,56 @@ export const SessionDetails: React.FC = () => {
       const nextOffset = allPages?.flatMap((page) => page.record).length
       return nextOffset < totalCount ? nextOffset : undefined
     },
-    initialPageParam: 0
+    initialPageParam: 0,
+    enabled: !isTournament
   })
 
-  const handsListData = useMemo(() => handsListPages?.pages.flatMap((page) => page?.record) || [], [handsListPages])
-  const totalHandsCount = useMemo(() => handsListPages?.pages?.[0]?.rec_count || '', [handsListPages])
+  const fetchTournamentHandsList = async ({ pageParam }): Promise<HandDetailsResponse> => {
+    const sortingParams = getSortingParams(selectedValue)
+    const result = await Api.getTournamentHandDetails({
+      user_id: 4045271,
+      tournament_id: 1911153,
+      from: pageParam,
+      size: HANDS_PAGE_SIZE,
+      ...sortingParams
+    })
+    return result?.msg?.[0] || []
+  }
+
+  //TODO: API not working from BE
+  const {
+    data: tournamentHandsListPages,
+    isLoading: isTournamentHandsListLoading,
+    fetchNextPage: fetchTournamentNextPage,
+    hasNextPage: hasTournamentNextPage
+  } = useInfiniteQuery({
+    queryKey: [`tournament-hand-list-${sessionData?.session_id}`, selectedValue],
+    queryFn: ({ pageParam = 0 }) => fetchTournamentHandsList({ pageParam }),
+    getNextPageParam: (lastPage, allPages) => {
+      const totalCount = lastPage?.rec_count
+      const nextOffset = allPages?.flatMap((page) => page.record).length
+      return nextOffset < totalCount ? nextOffset : undefined
+    },
+    initialPageParam: 0,
+    enabled: isTournament
+  })
+
+  // const handsListData = useMemo(() => handsListPages?.pages.flatMap((page) => page?.record) || [], [handsListPages])
+  // const totalHandsCount = useMemo(() => handsListPages?.pages?.[0]?.rec_count || '', [handsListPages])
+
+  const handsListData = useMemo(() => {
+    if (isTournament) {
+      return tournamentHandsListPages?.pages.flatMap((page) => page?.record) || []
+    }
+    return handsListPages?.pages.flatMap((page) => page?.record) || []
+  }, [isTournament, tournamentHandsListPages, handsListPages])
+
+  const totalHandsCount = useMemo(() => {
+    if (isTournament) {
+      return tournamentHandsListPages?.pages?.[0]?.rec_count || ''
+    }
+    return handsListPages?.pages?.[0]?.rec_count || ''
+  }, [isTournament, tournamentHandsListPages, handsListPages])
 
   const graphDataSet = useMemo(
     () => ({
@@ -175,18 +220,18 @@ export const SessionDetails: React.FC = () => {
     if (!isHandsListLoading && hasNextPage) return <ListShimmerCardLoader />
   }, [hasNextPage, isHandsListLoading])
 
-  const ChartComponent = isTopHandsLoading
-    ? (
-      <ShimmerCardLoader />
-    )
-    : (
-      <CustomLineChart datasets={graphDataSet.datasets} labels={graphDataSet.labels} withShadow={true} />
-    )
+  const ChartComponent = isTopHandsLoading ? (
+    <ShimmerCardLoader />
+  ) : (
+    <CustomLineChart datasets={graphDataSet.datasets} labels={graphDataSet.labels} withShadow={true} />
+  )
 
   const renderListHeaderComponents = () => (
     <>
-      <View style={styles.SessionContainer}>{!!sessionData && <SessionListingCard data={sessionData} />}</View>
-      <ProfitLossHeader />
+      <View style={styles.SessionContainer}>
+        {!!sessionData && <SessionListingCard data={isTournament ? sessionData?._source : sessionData} isTournament={isTournament} />}
+      </View>
+      <ProfitLossHeader isTournament={isTournament} />
       {ChartComponent}
       <ListHeader count={totalHandsCount} />
     </>
