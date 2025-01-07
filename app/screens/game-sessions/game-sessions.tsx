@@ -99,15 +99,20 @@ interface IGameSessions {
     params: {
       isTournament: boolean
       tournamentSummaryData?: any
+      preFillFilters?: any
     }
   }
 }
 
 export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
-  const { isTournament, tournamentSummaryData } = route?.params || {}
+  const { isTournament, tournamentSummaryData, preFillFilters } = route?.params || {}
   const filterSortingDetails = useFilterSortingStore()
   const navigation = useNavigation<NavigationType>()
-  const { filters, setFilterType, playerData, isLoading } = usePokerShotSummaryFilter({ defaultSelection: ToggleConstants.weekly })
+  const { filters, setFilterType, playerData, isLoading } = usePokerShotSummaryFilter({
+    defaultSelection: preFillFilters.filterType,
+    defaultStartDate: preFillFilters.startDate,
+    defaultEndDate: preFillFilters.endDate
+  })
 
   const sessionsInfoBoxData = isTournament
     ? getTournamentInfoBoxData(tournamentSummaryData, INFO_BOX_HEIGHT, INFO_BOX_WIDTH, styles.InfoBoxTitle, styles.InfoBoxValue)
@@ -194,14 +199,41 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
     queryFn: fetchTopHands
   })
 
+  const adjustedFilters = useMemo(() => {
+    const baseFilters = FILTERS
+
+    if (preFillFilters.filterType !== 'custom') {
+      // Filter out the 'Custom' item if filterType is not 'custom'
+      return baseFilters.filter((filter) => filter.key !== 'custom')
+    }
+
+    // Return the full array if filterType is 'custom'
+    return baseFilters.map((filter) =>
+      filter.key === 'custom'
+        ? {
+            ...filter,
+            title: `${preFillFilters.startDate} - ${preFillFilters.endDate}`
+          }
+        : filter
+    )
+  }, [preFillFilters])
+
   const { filterDetails, applyFilter } = useFilterStore()
+
+  useEffect(() => {
+    // Change the filter details when the component loads
+    if (preFillFilters.filterType === 'monthly' || preFillFilters.filterType === 'last_month') {
+      applyFilter({ weekly: true })
+    } else {
+      applyFilter({ [preFillFilters.filterType]: true })
+    }
+  }, [applyFilter])
 
   useEffect(() => {
     const selectedFilter: any = Object.entries(filterDetails)
       .filter(([key, value]) => value === true) // Filter key-value pairs where value is true
       .map(([key]) => key) // Extract the keys
       .join(', ')
-
     setFilterType(selectedFilter)
   }, [filterDetails])
 
@@ -280,7 +312,7 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
   const renderListHeaderComponents = () => (
     <>
       <View style={styles.FilterContainer}>
-        <FilterButtonsNew filters={FILTERS} filterDetails={filterDetails} showViewAll={false} applyFilter={applyFilter} />
+        <FilterButtonsNew filters={adjustedFilters} filterDetails={filterDetails} showViewAll={false} applyFilter={applyFilter} />
       </View>
       {HomeDetailComponent}
       <ProfitLossHeader isTournament={isTournament} />
