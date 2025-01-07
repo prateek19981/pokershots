@@ -39,7 +39,7 @@ const path = require('path')
         if (authToken) {
           const tokenValue = authToken.split(' ')[1]
           // Write token to token.js
-          const filePath = path.resolve(__dirname, 'token.js')
+          const filePath = path.resolve(__dirname, './app/config/token.ts')
           const tokenContent = `export const API_TOKEN = '${tokenValue}'`
 
           try {

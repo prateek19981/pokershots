@@ -125,47 +125,49 @@ export const getPokerShotStack = (PokerStack): JSX.Element => (
   </>
 )
 
-export const AppNavigator = ({ initPokerStack }: { initPokerStack: boolean }) => {
+export const AppNavigator = ({ initPokerStack }: { initPokerStack: boolean }) => (
+  <View style={styles.rootContainer}>
+    <DateRangeSelector />
+    <Stack.Navigator screenOptions={{ headerShown: false }}>
+      <Stack.Screen name="PokerShotMain" component={TabNavigator} />
+      {initPokerStack && getPokerShotStack(Stack)}
+    </Stack.Navigator>
+  </View>
+)
+
+// App Entry Point
+export const RootRoutes = () => {
   const [appLoaded, setAppLoaded] = useState(false)
   useFonts(fontSources)
 
   useEffect(() => {
     const initialise = async () => {
       await initIcons()
-      await AppInitialization.init({})
+      await AppInitialization.init({
+      })
       setAppLoaded(true)
     }
     initialise()
   }, [])
 
   if (appLoaded) {
+
     return (
-      <View style={styles.rootContainer}>
-        <DateRangeSelector />
-        <Stack.Navigator screenOptions={{ headerShown: false }}>
-          <Stack.Screen name="PokerShotMain" component={TabNavigator} />
-          {initPokerStack && getPokerShotStack(Stack)}
-        </Stack.Navigator>
-      </View>
+      <QueryClientProvider client={queryClient}>
+        <GestureHandlerRootView style={styles.rootContainer}>
+          <NavigationContainer
+            linking={{
+              prefixes: ['http://localhost:8081', 'myapp://'], // Customize prefixes as per your app's URL
+              config: WebRoutesConfig
+            }}
+          >
+            <AppNavigator initPokerStack />
+            <MoreInfoModal />
+          </NavigationContainer>
+        </GestureHandlerRootView>
+      </QueryClientProvider>
     )
   } else {
     return null
   }
 }
-
-// App Entry Point
-export const RootRoutes = () => (
-  <QueryClientProvider client={queryClient}>
-    <GestureHandlerRootView style={styles.rootContainer}>
-      <NavigationContainer
-        linking={{
-          prefixes: ['http://localhost:8081', 'myapp://'], // Customize prefixes as per your app's URL
-          config: WebRoutesConfig
-        }}
-      >
-        <AppNavigator initPokerStack />
-        <MoreInfoModal />
-      </NavigationContainer>
-    </GestureHandlerRootView>
-  </QueryClientProvider>
-)

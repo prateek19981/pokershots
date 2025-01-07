@@ -3,7 +3,7 @@ import * as Font from 'expo-font'
 import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons'
 import { ApiService } from '@baazi-games/js-api-services'
 import { ErrorHandlerType, LoggerType } from '@poker-shots/utils'
-import { API_TOKEN } from '../../../token'
+import { API_TOKEN } from '../../config/token'
 
 export interface AppConfigType {
   ErrorHandler: ErrorHandlerType | null
