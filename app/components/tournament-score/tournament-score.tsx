@@ -1,11 +1,28 @@
 import React, { memo, JSX, FC } from 'react'
 import { View } from 'react-native'
 import { styles } from './tournament-score.styles'
-import { CustomShadowedView, CustomImage, CustomFastText } from '@poker-shots/components'
+import { CustomShadowedView, CustomImage, CustomFastText, CustomImageSource } from '@poker-shots/components'
 import moment from 'moment'
 import { convertNumberToCommasKLC } from '@baazi-games/js-common-utils'
-import { imageMap } from '../../assets/images/ranks'
-import { tournamentTicketIcon, tournamentEntryIcon } from '../../assets/images/career-header'
+import { getImage } from '@poker-shots/assets'
+
+interface ImageMapProps {
+  rank: number
+  imageUrl: CustomImageSource | string
+}
+
+export const rankImageMap: ImageMapProps[] = [{
+  rank: 1,
+  imageUrl: getImage('rank_one')
+},
+{
+  rank: 2,
+  imageUrl: getImage('rank_two')
+},
+{
+  rank: 3,
+  imageUrl: getImage('rank_three')
+}]
 
 interface TournamentScoreProps {
   rank: number
@@ -22,14 +39,14 @@ interface IRankProps {
 const TicketPrize: FC = () => (
   <View style={styles.PrizeContainer}>
     <CustomFastText style={styles.PrizeLabel}>Prize:</CustomFastText>
-    <CustomImage source={tournamentTicketIcon} style={styles.PrizeImage} />
+    <CustomImage source={getImage('tournamentTicketIcon')} style={styles.PrizeImage} />
     <CustomFastText style={styles.PrizeTicket}>Ticket</CustomFastText>
   </View>
 )
 
 const Rank = memo((props: IRankProps) => {
   const { itemRank } = props
-  const rankImage = imageMap.find((item) => item.rank === itemRank)
+  const rankImage = rankImageMap.find((item) => item.rank === itemRank)
 
   if (rankImage) {
     return <CustomImage source={rankImage.imageUrl} style={styles.RankImage} resizeMode={'contain'} />
@@ -65,9 +82,9 @@ const TournamentScoreComponent = (props: TournamentScoreProps): JSX.Element => {
             ? <TicketPrize />
             : (
               <View style={styles.PrizeContainer}>
-                <CustomImage source={tournamentEntryIcon} style={styles.PrizeImage} />
+                <CustomImage source={getImage('tournamentTicketIcon')} style={styles.PrizeImage} />
                 <CustomFastText style={styles.Prize}>
-                  {'\u20B9'}{convertNumberToCommasKLC(prize, false, true)}{}
+                  {'\u20B9'}{convertNumberToCommasKLC(prize, false, true)}{ }
                 </CustomFastText>
               </View>
             )

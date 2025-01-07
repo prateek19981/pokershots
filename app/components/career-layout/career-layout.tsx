@@ -7,7 +7,7 @@ import { CareerDataProps, TournamentData } from '@poker-shots/utils'
 import { SkillCard } from '../skill-card/skill-card'
 import { CustomFlashList, CustomImage, CustomFastText } from '@poker-shots/components'
 import { TournamentScore } from '../tournament-score'
-import { topScoreYellow, noLeaderboards, historyYellow } from '../../assets/images/career-header'
+import { getImage } from '@poker-shots/assets'
 
 export const ITEM_HEIGHT = 200
 
@@ -32,7 +32,7 @@ const CareerLayoutComponent = (props: CareerLayoutProps): JSX.Element => {
       <SkillCard selfData={data[0]} otherData={data[1]} />
       <View style={styles.ScoreContainer}>
         <View style={styles.ScoreTitleContainer}>
-          <CustomImage source={topScoreYellow} style={styles.ImageIcon} resizeMode="contain" />
+          <CustomImage source={getImage('topScoreYellow')} style={styles.ImageIcon} resizeMode="contain" />
           <CustomFastText style={styles.ScoreTitle}>
             Top Scores
             <CustomFastText style={[styles.ScoreTitle, styles.ScoreSubText]}>{' (Lifetime)'}</CustomFastText>
@@ -45,13 +45,13 @@ const CareerLayoutComponent = (props: CareerLayoutProps): JSX.Element => {
           containerStyle={styles.ListContainer}
           contentContainerStyle={styles.FlashListContentContainer}
           emptyListMessage="No Top Scores Available"
-          emptyListImage={noLeaderboards}
+          emptyListImage={getImage('noLeaderboards')}
           horizontal={!!data[0].top_scores?.length}
         />
       </View>
       <View style={styles.ScoreContainer}>
         <View style={styles.ScoreTitleContainer}>
-          <CustomImage source={historyYellow} style={styles.ImageIcon} resizeMode="contain" />
+          <CustomImage source={getImage('historyYellow')} style={styles.ImageIcon} resizeMode="contain" />
           <CustomFastText style={styles.ScoreTitle}>Recent Scores</CustomFastText>
         </View>
         <CustomFlashList
@@ -61,7 +61,7 @@ const CareerLayoutComponent = (props: CareerLayoutProps): JSX.Element => {
           keyExtractor={(_, index) => index.toString()}
           containerStyle={styles.ListContainer}
           contentContainerStyle={styles.FlashListContentContainer}
-          emptyListImage={noLeaderboards}
+          emptyListImage={getImage('noLeaderboards')}
           horizontal={!!data[0]?.top_scores?.length}
         />
       </View>

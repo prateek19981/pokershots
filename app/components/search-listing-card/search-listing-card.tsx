@@ -9,7 +9,7 @@ import { colors } from '@poker-shots/theme'
 import { useNavigation } from '@react-navigation/native'
 import { ScreensMap } from '@poker-shots/constants'
 import { StackNavigationProps } from '../../navigation/app-navigator.props'
-import { imageMap } from '../../assets/images/ranks'
+import { rankImageMap } from '../tournament-score'
 
 const AVATAR_GRADIENT_COLORS = [colors.palette.black1616, colors.palette.white, colors.palette.black1616]
 const defaultImage = getAvatarImage(getAvatarIcon(290))
@@ -29,7 +29,7 @@ const ListingCard = ({ data }: { data: SearchListingProps }): JSX.Element => {
   const navigation = useNavigation<StackNavigationProps<typeof ScreensMap.GameCareer.name>['navigation']>()
 
   const renderRank = useCallback((rank: number) => {
-    const rankImage = imageMap.find((item) => item.rank === rank)
+    const rankImage = rankImageMap.find((item) => item.rank === rank)
     if (rankImage) {
       return (
         <View style={styles.TopRanks}>

@@ -1,6 +1,6 @@
 import React, { memo, JSX, useRef, FC } from 'react'
 import { ImageStyle, TextStyle, View, ViewStyle } from 'react-native'
-import {AVATAR_CROWN_GRADIENT_COLORS, AVATAR_GRADIENT_COLORS, styles} from './skill-card.styles'
+import { AVATAR_CROWN_GRADIENT_COLORS, AVATAR_GRADIENT_COLORS, styles } from './skill-card.styles'
 import { CareerDataProps } from '@poker-shots/utils'
 import { ISkillCardFlipViewRef, SkillCardFlipView } from '../skill-card-flip-view'
 import { convertNumberToCommasKLC } from '@baazi-games/js-common-utils'
@@ -8,10 +8,10 @@ import { CustomTouchableOpacity, CustomImageBackground, CustomImage, CustomFastT
 import { TriangleDown, TriangleUp } from '../shapes'
 import { colors } from '@poker-shots/theme'
 import Icon from '@expo/vector-icons/AntDesign'
-import { getAvatarIcon, getAvatarImage } from '@poker-shots/assets'
+import { getAvatarIcon, getAvatarImage, getImage } from '@poker-shots/assets'
 import { LinearGradient } from 'expo-linear-gradient'
 import { ESkillScorePlayerType, SkillNumber } from '../skill-number'
-import { skillCardVersusIconLight, skillCardRankBlueBg, skillCardRankRedBg, skillCardAheadCrown, skillCardHeaderBgDark } from '../../assets/images/career-header'
+
 interface SkillCardProps {
   selfData: CareerDataProps
   otherData: CareerDataProps
@@ -76,7 +76,7 @@ const SkillCardAvatar: FC<ISkillCardAvatarProps> = (props) => {
         locations={[0.2, 0.6, 0.8]}>
         <CustomImage source={getAvatarImage(getAvatarIcon(avatarId))} style={styles.UserAvatar} />
       </LinearGradient>
-      {showAheadCrown ? <CustomImage source={skillCardAheadCrown} resizeMode={'contain'} style={styles.Crown} /> : null}
+      {showAheadCrown ? <CustomImage source={getImage('skillCardAheadCrown')} resizeMode={'contain'} style={styles.Crown} /> : null}
       <SkillNumber
         containerStyle={styles.SkillScoreContainer}
         textContainerStyle={styles.SkillScoreTextContainer}
@@ -88,7 +88,7 @@ const SkillCardAvatar: FC<ISkillCardAvatarProps> = (props) => {
 }
 
 const StatsHeader: FC<IStatsHeaderProps> = ({ username, selfUsername, isSelf, style, location, selfLocation }) => {
-  const locationFormatted =  location ?? ''
+  const locationFormatted = location ?? ''
   const selfLocationFormatted = selfLocation ?? ''
 
   return (
@@ -106,7 +106,7 @@ const StatsHeader: FC<IStatsHeaderProps> = ({ username, selfUsername, isSelf, st
               </CustomFastText>
             </View>
             <CustomImage
-              source={skillCardVersusIconLight}
+              source={getImage('skillCardVersusIconLight')}
               style={style.VersusImage}
             />
           </>
@@ -129,7 +129,7 @@ const SkillCardHeader: FC<ISkillCardHeaderProps> = (props) => {
 
   return (
     <CustomImageBackground
-      source={skillCardHeaderBgDark}
+      source={getImage('skillCardHeaderBgDark')}
       resizeMode={'stretch'}
       style={styles.VersusAvatarContainer}
     >
@@ -138,7 +138,7 @@ const SkillCardHeader: FC<ISkillCardHeaderProps> = (props) => {
         : (
           <>
             <View style={styles.VersusDataHeaderColumn}>
-              <CustomImageBackground source={skillCardRankRedBg} resizeMode={'contain'} style={styles.RankContainer}>
+              <CustomImageBackground source={getImage('skillCardRankRedBg')} resizeMode={'contain'} style={styles.RankContainer}>
                 <CustomFastText style={styles.RankTextLabel}>{'Rank: '}</CustomFastText>
                 <CustomFastText style={styles.RankText}>{otherData?.skill_score?.skill_score_rank ? convertNumberToCommasKLC(otherData?.skill_score.skill_score_rank, false, true, true, false) : '-'}</CustomFastText>
               </CustomImageBackground>
@@ -150,14 +150,14 @@ const SkillCardHeader: FC<ISkillCardHeaderProps> = (props) => {
             </View>
             <View style={styles.HeaderLabelContainer}>
               <View style={styles.HeaderDivider} />
-              <CustomTouchableOpacity style={styles.Parallelogram}  activeOpacity={0.95}>
+              <CustomTouchableOpacity style={styles.Parallelogram} activeOpacity={0.95}>
                 <TriangleDown style={styles.ParallelogramLeft} />
                 <TriangleUp style={styles.ParallelogramRight} />
                 <View style={styles.ParallelogramInner}>
                   <CustomFastText style={styles.SkillText}>SKILL</CustomFastText>
                   <View style={styles.ScoreTextContainer}>
                     <CustomFastText style={styles.ScoreText}>SCORE</CustomFastText>
-                    <Icon name='infocirlceo' color={ colors.palette.blue04} size={8} />
+                    <Icon name='infocirlceo' color={colors.palette.blue04} size={8} />
                   </View>
                 </View>
               </CustomTouchableOpacity>
@@ -165,7 +165,7 @@ const SkillCardHeader: FC<ISkillCardHeaderProps> = (props) => {
           </>
         )}
       <View style={styles.VersusDataHeaderColumn}>
-        <CustomImageBackground source={skillCardRankBlueBg} resizeMode={'contain'} style={styles.RankContainer}>
+        <CustomImageBackground source={getImage('skillCardRankBlueBg')} resizeMode={'contain'} style={styles.RankContainer}>
           <CustomFastText style={styles.RankTextLabel}>{'Rank: '}</CustomFastText>
           <CustomFastText style={styles.RankText}>{selfData?.skill_score?.skill_score_rank ? convertNumberToCommasKLC(selfData?.skill_score?.skill_score_rank, false, true, true, false) : '-'}</CustomFastText>
         </CustomImageBackground>
@@ -180,7 +180,7 @@ const SkillCardHeader: FC<ISkillCardHeaderProps> = (props) => {
 }
 
 const SkillCardComponent = (props: SkillCardProps): JSX.Element => {
-  const { selfData, otherData} = props
+  const { selfData, otherData } = props
 
   const skillCardFlipViewRef = useRef<ISkillCardFlipViewRef>(null)
   return (
@@ -188,7 +188,7 @@ const SkillCardComponent = (props: SkillCardProps): JSX.Element => {
       <View style={styles.StatsVersusContainerInner}>
         <SkillCardHeader
           isSelf={false}
-          selfData ={selfData}
+          selfData={selfData}
           otherData={otherData}
         />
       </View>
@@ -202,9 +202,9 @@ const SkillCardComponent = (props: SkillCardProps): JSX.Element => {
           selfLocation={selfData?.location || ''}
         />
         <SkillCardFlipView
-          ref ={skillCardFlipViewRef}
+          ref={skillCardFlipViewRef}
           isSelf={false}
-          careerData ={otherData}
+          careerData={otherData}
           selfCareerData={selfData}
         />
       </CustomShadowedView>
