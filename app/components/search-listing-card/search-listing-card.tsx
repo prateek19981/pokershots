@@ -22,7 +22,7 @@ const ListingCard = ({ data }: { data: SearchListingProps }): JSX.Element => {
     avatar_img: avatarImg = defaultImage,
     skill_score: skillScore = 1000,
     skill_score_rank: skillScoreRank = 20
-  } = data
+  } = data || {}
 
   const imageUrl = getAvatarImage(getAvatarIcon(Number(avatarImg)))
 
@@ -37,9 +37,13 @@ const ListingCard = ({ data }: { data: SearchListingProps }): JSX.Element => {
         </View>
       )
     }
-    return <View style={styles.TopRanks}>
-      <Text numberOfLines={1} style={styles.Rank}>{rank}</Text>
-    </View>
+    return (
+      <View style={styles.TopRanks}>
+        <Text numberOfLines={1} style={styles.Rank}>
+          {rank}
+        </Text>
+      </View>
+    )
   }, [])
 
   const navigateToCareers = (): void => {
@@ -48,27 +52,25 @@ const ListingCard = ({ data }: { data: SearchListingProps }): JSX.Element => {
     })
   }
 
-  const renderProfile = useCallback(() => (
-    <View style={styles.AvatarSection}>
-      <LinearGradient
-        colors={AVATAR_GRADIENT_COLORS}
-        locations={[0.2, 0.6, 0.8]}
-        style={styles.AvatarContainer}>
-        <CustomImage source={imageUrl} resizeMode="contain" style={styles.AvatarImage} />
-      </LinearGradient>
-      <View style={styles.UserDetails}>
-        <Text style={styles.UserName}>{username || ''}</Text>
-        <Text style={styles.StateName}>{state || ''}</Text>
+  const renderProfile = useCallback(
+    () => (
+      <View style={styles.AvatarSection}>
+        <LinearGradient colors={AVATAR_GRADIENT_COLORS} locations={[0.2, 0.6, 0.8]} style={styles.AvatarContainer}>
+          <CustomImage source={imageUrl} resizeMode="contain" style={styles.AvatarImage} />
+        </LinearGradient>
+        <View style={styles.UserDetails}>
+          <Text style={styles.UserName}>{username || ''}</Text>
+          <Text style={styles.StateName}>{state || ''}</Text>
+        </View>
       </View>
-    </View>
-  ), [imageUrl, state, username])
+    ),
+    [imageUrl, state, username]
+  )
 
   return (
     <TouchableOpacity style={styles.Container} key={user_id} onPress={navigateToCareers}>
       <View style={styles.LeftSection}>
-        <View style={styles.RankSection}>
-          {renderRank(skillScoreRank)}
-        </View>
+        <View style={styles.RankSection}>{renderRank(skillScoreRank)}</View>
         {renderProfile()}
       </View>
 
