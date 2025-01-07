@@ -125,6 +125,7 @@ export const getPokerShotStack = (PokerStack): JSX.Element => (
   </>
 )
 
+// Navigator used by parent app
 export const AppNavigator = ({ initPokerStack }: { initPokerStack: boolean }) => (
   <View style={styles.rootContainer}>
     <DateRangeSelector />
@@ -132,6 +133,7 @@ export const AppNavigator = ({ initPokerStack }: { initPokerStack: boolean }) =>
       <Stack.Screen name="PokerShotMain" component={TabNavigator} />
       {initPokerStack && getPokerShotStack(Stack)}
     </Stack.Navigator>
+    <MoreInfoModal />
   </View>
 )
 
@@ -162,7 +164,6 @@ export const RootRoutes = () => {
             }}
           >
             <AppNavigator initPokerStack />
-            <MoreInfoModal />
           </NavigationContainer>
         </GestureHandlerRootView>
       </QueryClientProvider>
