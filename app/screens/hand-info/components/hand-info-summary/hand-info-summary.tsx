@@ -4,7 +4,7 @@ import { CustomImage, DoubleDeckerCard, OverlapCardHolder, Tags, TagsDetailsItem
 import { Icon } from '@baazi-games/rn-icomoon'
 import { colors } from '@poker-shots/theme'
 import { convertNumberToCommasKLC } from '@baazi-games/js-common-utils'
-import { groupBy } from '@poker-shots/utils'
+import { groupBy, transformCardMapping } from '@poker-shots/utils'
 import { getFormattedGameBalance } from '@poker-shots/utils'
 
 import { styles } from './hand-info-summary.styles'
@@ -38,6 +38,7 @@ const HandRecord = ({
 }): JSX.Element => {
   const isWinning = player_won_amount > 0
   const isFolded = Array.isArray(player_cards) ? player_cards.includes('folded') : false
+  const playerCards = transformCardMapping(player_cards)
 
   // const currentTheme = store.PokerTables.pokerTableSettings.currentTheme
   const currentTheme = { backCardType: 'classic', backgroundType: 'classic', frontCardType: 'classic' }
@@ -102,7 +103,7 @@ const HandRecord = ({
       </View>
       <View style={styles.BodyContainer}>
         <OverlapCardHolder
-          cards={[player_cards]}
+          cards={[playerCards]}
           style={styles.OverviewPlayerCard}
           cardHeight={30}
           cardWidth={20}
@@ -167,6 +168,10 @@ export const HandInfoSummary: React.FC<SummaryProps> = (props: SummaryProps) => 
   const containerStyle = {}
 
   const { big_blind, hand_id, community_cards, community_cards_rit, rit_game, total_pot, summary } = handInfoDetails
+
+  const communityCards = transformCardMapping(community_cards)
+  const CommunityCardsRit = transformCardMapping(community_cards_rit)
+
   //   const summaryData = store.GamingHistoryStore.handsData[hand_id]?.summaryList || []
   const summaryData = [
     {
@@ -233,7 +238,7 @@ export const HandInfoSummary: React.FC<SummaryProps> = (props: SummaryProps) => 
     <View style={styles.SummaryCardHeader}>
       <Text style={styles.SummaryCardTitle}>{isSummaryScreen ? 'Community Cards' : 'Overview'}</Text>
       <OverlapCardHolder
-        cards={[community_cards, community_cards_rit]}
+        cards={[communityCards, CommunityCardsRit]}
         style={styles.OverviewHeaderCard}
         cardHeight={30}
         cardWidth={20}
@@ -269,22 +274,18 @@ export const HandInfoSummary: React.FC<SummaryProps> = (props: SummaryProps) => 
     </View>
   )
 
-  return isSummaryScreen
-    ? (
-      <>
-        {displayTags && tagsDetails && tagsDetails.length > 0
-          ? (
-            <View style={styles.TagsParentContainer}>
-              <Tags tagsDetails={tagsDetails} containerStyle={styles.TagsConatainer} />
-            </View>
-          )
-          : null}
-        <ScrollView contentContainerStyle={[styles.FullFlex, containerStyle]} style={styles.Container}>
-          {doubleDeckerCardComponent}
-        </ScrollView>
-      </>
-    )
-    : (
-      <View>{doubleDeckerCardComponent}</View>
-    )
+  return isSummaryScreen ? (
+    <>
+      {displayTags && tagsDetails && tagsDetails.length > 0 ? (
+        <View style={styles.TagsParentContainer}>
+          <Tags tagsDetails={tagsDetails} containerStyle={styles.TagsConatainer} />
+        </View>
+      ) : null}
+      <ScrollView contentContainerStyle={[styles.FullFlex, containerStyle]} style={styles.Container}>
+        {doubleDeckerCardComponent}
+      </ScrollView>
+    </>
+  ) : (
+    <View>{doubleDeckerCardComponent}</View>
+  )
 }
