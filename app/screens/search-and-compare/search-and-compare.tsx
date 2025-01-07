@@ -25,17 +25,13 @@ export const SearchAndCompare = (): JSX.Element => {
     return result
   }
 
-  const {
-    data,
-    isLoading,
-    fetchNextPage,
-    hasNextPage,
-    isError,
-    refetch
-  } = useInfiniteQuery({
+  const { data, isLoading, fetchNextPage, hasNextPage, isError, refetch } = useInfiniteQuery({
     queryKey: ['search-and-compare', searchValue],
     queryFn: ({ pageParam = 0 }) => fetchSearchData({ pageParam }),
-    getNextPageParam: (lastPage) => lastPage.msg?.pagination?.nextOffset < lastPage?.msg?.pagination?.totalCount && lastPage?.msg?.pagination?.nextOffset !== 0 ? lastPage?.msg?.pagination?.nextOffset : undefined,
+    getNextPageParam: (lastPage) =>
+      lastPage.msg?.pagination?.nextOffset < lastPage?.msg?.pagination?.totalCount && lastPage?.msg?.pagination?.nextOffset !== 0
+        ? lastPage?.msg?.pagination?.nextOffset
+        : undefined,
     initialPageParam: 0,
     enabled: !!searchValue
   })
@@ -76,27 +72,27 @@ export const SearchAndCompare = (): JSX.Element => {
     </View>
   )
 
-  const renderItem = useCallback(
-    ({ item }: { item: any }) => <SearchListingCard data={item} />,
+  const renderItem = useCallback(({ item }: { item: any }) => <SearchListingCard data={item} />, [])
+
+  const renderEmptyComponent = useCallback(
+    () => (
+      <View style={styles.EmptyContainer}>
+        <ActivityIndicator size={'large'} />
+      </View>
+    ),
     []
   )
 
-  const renderEmptyComponent = useCallback(() => (
-    <View style={styles.EmptyContainer}>
-      <ActivityIndicator size={'large'} />
-    </View>
-  ), [])
-
   const renderFooter = useCallback(() => {
-    if (!isLoading && hasNextPage) return (
-      <View style={styles.Footer}>
-        <ActivityIndicator size="small" color={colors.palette.black00} />
-      </View>
-    )
-
+    if (!isLoading && hasNextPage)
+      return (
+        <View style={styles.Footer}>
+          <ActivityIndicator size="small" color={colors.palette.black00} />
+        </View>
+      )
   }, [hasNextPage, isLoading])
 
-  if (isError) return <NetworkError onRetry={refetch} />
+  if (isError && !data) return <NetworkError onRetry={refetch} />
   return (
     <View style={styles.Container}>
       <ScreenHeader title="Search and Compare" />
