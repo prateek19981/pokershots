@@ -17,6 +17,7 @@ import { GetPerformanceByTime } from '../api-invokes/get-performance-by-time'
 import { GetPerformanceByNumOfOpponents } from '../api-invokes/get-performance-by-num-of-opponents'
 import { GetHandHistory } from '../api-invokes/get-hand-history'
 import { GetReplayerInfo } from '../api-invokes/get-replayer-info'
+import { GetAskBaaziChatResponse } from '../api-invokes/get-ask-baazi-chat-response'
 import { GetHandInfoDetails } from '../api-invokes/hand-info-details'
 import { GetUserTags } from '../api-invokes/get-user-tags'
 import { EditUserTag } from '../api-invokes/edit-user-tag'
@@ -104,6 +105,9 @@ export class Api {
 
   static getReplayerInfo(payload): Promise<APIResult> {
     return new GetReplayerInfo().invoke(payload)
+  }
+  static getAskBaaziChatResponse(payload): Promise<APIResult> {
+    return new GetAskBaaziChatResponse().invoke(payload)
   }
 
   static createUpdateUserTag(payload): Promise<APIResult> {

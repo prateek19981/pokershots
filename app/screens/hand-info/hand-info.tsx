@@ -12,6 +12,7 @@ import { HandInfoDetailsResponse } from '../../types/hand-info-details.type'
 import { getImage } from '@poker-shots/assets'
 import { useNavigation } from '@react-navigation/native'
 import { ScreensMap } from '../../constants/routes.constants'
+import { CHAT_TYPE } from '../ask-baazi/constants'
 
 interface IHandInfoProps {
   hand_id: string
@@ -59,12 +60,25 @@ export const HandInfo: React.FC<IHandInfoProps> = (props) => {
 
   const handleHandReplay = () => { }
 
+  const onAskBaaziBtnPress = () => {
+    navigation.navigate(ScreensMap.AskBaaziScreen.name, {
+      query: {
+        data: 'analyse hand',
+        intent: 'analyze_hand',
+        intentParams: {
+          hand_id: hand_id
+        },
+        type: CHAT_TYPE.TEXT
+      }
+    })
+  }
+
   return (
     <View style={styles.Container}>
       <ScreenHeader title={'Hand Info'} rightComponent={<ScreenHeaderRightComponent />} />
       <HandInfoNavigator tagsDetails={tagsDetails} handInfoDetails={data?.[0]} />
       <View style={styles.HandInfoFooter}>
-        <TouchableOpacity style={styles.Button}>
+        <TouchableOpacity style={styles.Button} onPress={onAskBaaziBtnPress}>
           <Text style={styles.AskBaaziTitle}>Ask Baazi</Text>
         </TouchableOpacity>
         <TouchableOpacity style={[styles.Button, styles.ReplayHandButtonContainer]}>
