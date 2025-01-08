@@ -3,7 +3,6 @@ import * as Font from 'expo-font'
 import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons'
 import { ApiService } from '@baazi-games/js-api-services'
 import { ErrorHandlerType, LoggerType } from '@poker-shots/utils'
-import { API_TOKEN } from '../../config/token'
 
 export interface AppConfigType {
   ErrorHandler: ErrorHandlerType | null
@@ -30,7 +29,7 @@ export const AppConfig: AppConfigType = {
   userId: 14666,
   async init({ initApi = true, Logger, ErrorHandler, CustomImage, userId }) {
     if (initApi) {
-      ApiService.getInstance(API_TOKEN).init({
+      ApiService.getInstance().init({
         // For API calls pass the token in getInstance method
         commonRequestParams: {}
       })
