@@ -2,7 +2,7 @@ import { CustomImage, ListShimmerCardLoader, ScreenHeader } from '@poker-shots/c
 import React, { useCallback, useState } from 'react'
 import { View, Text, TextInput, TouchableOpacity, Modal } from 'react-native'
 import { EditTagResponse, Tag, UserTagsResponse } from './edit-tags.props'
-import { Api } from '@poker-shots/services'
+import { Api, AppConfig } from '@poker-shots/services'
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
 import { getImage } from '@poker-shots/assets'
 import { styles } from './edit-tags.style'
@@ -24,7 +24,7 @@ export const EditTagsScreen: React.FC = () => {
   // Fetch user tags
   const fetchUserTags = async (): Promise<UserTagsResponse> => {
     const result = await Api.getUserTags({
-      user_id: '4045271'
+      user_id: AppConfig.userId
     })
     handleTagStateUpdate({
       editingTag: null,
@@ -47,7 +47,7 @@ export const EditTagsScreen: React.FC = () => {
         isEditingTagLoading: true
       })
       const result = await Api.editUserTag({
-        user_id: '4045271',
+        user_id: AppConfig.userId,
         tag_id: tagState.editingTag.tag_id,
         tag_name: tagState.newTagName
       })
@@ -73,7 +73,7 @@ export const EditTagsScreen: React.FC = () => {
         isDeletingTagLoading: true
       })
       const result = await Api.deleteUserTag({
-        user_id: '4045271',
+        user_id: AppConfig.userId,
         tag_id: tagState.deletingTag.tag_id
       })
       return result?.msg as EditTagResponse

@@ -5,7 +5,7 @@ import { getAvatarImage, getImage } from '@poker-shots/assets'
 import { styles } from './pokershot-home.style'
 import { CashComponentSection } from './cash-section/cash-section'
 import { useQuery } from '@tanstack/react-query'
-import { Api } from '@poker-shots/services'
+import { Api, AppConfig } from '@poker-shots/services'
 import { UserData } from '@poker-shots/types'
 import { PokerShotsHomeNavigator } from '../../navigation/pokershots-home-navigator/pokershots-home-navigator'
 import { Section } from './pokershot-home.utils'
@@ -13,8 +13,12 @@ import { Section } from './pokershot-home.utils'
 // Screens
 export const PokerShotHome = () => {
   const fetchUserData = async () => {
-    const result = await Api.getUserInfo({ user_id: 4045271 })
-    return result?.response?.data?.[0]
+    const result = await Api.getUserInfo({ user_id: AppConfig.userId })
+    const userData = result?.response?.data?.[0]
+    if (userData && userData.rank && userData.rank.user_id) {
+      AppConfig.userId = userData.rank.user_id
+    }
+    return userData
   }
 
   const { data, isLoading, isError, refetch } = useQuery<UserData>({
@@ -44,11 +48,11 @@ export const PokerShotHome = () => {
   const sections: Section[] = [
     {
       type: 'CURRENT_COMPONENT',
-      label: 'CURRENT_COMPONENT',
+      label: 'CURRENT_COMPONENT'
     },
     {
       type: 'LAST_COMPONENT',
-      label: 'LAST_COMPONENT',
+      label: 'LAST_COMPONENT'
     }
   ]
 

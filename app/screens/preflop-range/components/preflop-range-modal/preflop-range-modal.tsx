@@ -3,7 +3,7 @@ import { View, Text } from 'react-native'
 import { SwipeModal, SwipeModalRef } from '@baazi-games/rn-components-swipe-modal'
 import { styles } from './preflop-range-modal.styles'
 import { FilterButtonsNew } from '@poker-shots/components'
-import { Api } from '@poker-shots/services'
+import { Api, AppConfig } from '@poker-shots/services'
 import {
   PREFLOP_ACTIONS_ENUM,
   PreflopActionsComponentProps,
@@ -44,9 +44,8 @@ const PreflopActionsComponent = (props: PreflopActionsComponentProps): JSX.Eleme
         <Text style={styles.PreflopActionSubText}>{`${PreflopActionSubText?.subText1 || 'You were dealt'}`}</Text>
         <Text style={[styles.PreflopActionSubText, styles.PreflopActionSubTextBold]}>{`${preflopActionData?.cardCount || 0} `}</Text>
         <Text style={styles.PreflopActionSubText}>{`${PreflopActionSubText?.subText2 || 'times and won '}`}</Text>
-        <Text style={[styles.PreflopActionSubText, styles.PreflopActionSubTextBold]}>{`${preflopActionData?.wonCount || 0}(${
-          preflopActionData?.timesWonPerc || 0
-        }%) `}</Text>
+        <Text style={[styles.PreflopActionSubText, styles.PreflopActionSubTextBold]}>{`${preflopActionData?.wonCount || 0}(${preflopActionData?.timesWonPerc || 0
+          }%) `}</Text>
         <Text style={styles.PreflopActionSubText}>{`${PreflopActionSubText?.subText3 || 'time'}`}</Text>
       </View>
     </View>
@@ -59,7 +58,7 @@ export const PreflopRangeModal = forwardRef((_, ref: Ref<PreflopModalRef>) => {
 
   const fetchPreflopModalData = async (firstCard: string, secondCard: string, cardType: string) => {
     const payload = {
-      user_id: 4045271,
+      user_id: AppConfig.userId,
       first_card: firstCard,
       second_card: secondCard,
       card_type: cardType
@@ -101,7 +100,7 @@ export const PreflopRangeModal = forwardRef((_, ref: Ref<PreflopModalRef>) => {
       </View>
       <View style={styles.Container}>
         <View style={styles.FilterContainer}>
-          <FilterButtonsNew filters={PREFLOP_RANGE_MODAL_FILTERS} filterDetails={[]} applyFilter={() => {}} />
+          <FilterButtonsNew filters={PREFLOP_RANGE_MODAL_FILTERS} filterDetails={[]} applyFilter={() => { }} />
         </View>
         <PreflopActionsComponent headingText={'My preflop actions:'} preflopActionData={preflopRangeData?.userCards} />
         <View style={styles.LineBreak} />

@@ -5,12 +5,11 @@ export const styles = StyleSheet.create({
   rootContainer: { flex: 1 },
   tabBarStyle: {
     justifyContent: 'center',
-    bottom: 20,
-    left: 20,
+    left: 16,
     elevation: 10,
     backgroundColor: palette.blue04,
     borderRadius: 30,
-    width: '84%',
+    width: '75%',
     height: 50,
     shadowColor: palette.shadowColor,
     shadowOpacity: 0.2,
@@ -52,10 +51,10 @@ export const styles = StyleSheet.create({
   },
   helpButton: {
     position: 'absolute',
-    bottom: 80, // Position above the tab bar
-    right: 20, // Position on the right
-    width: 60,
-    height: 60,
+    bottom: 0, // Position above the tab bar
+    right: 16, // Position on the right
+    width: 50,
+    height: 50,
     backgroundColor: palette.blueAFF,
     borderRadius: 30,
     justifyContent: 'center',

@@ -1,0 +1,10 @@
+export enum CHAT_TYPE {
+  'OPTIONS_CARD' = 'OPTIONS_CARD',
+  'TEXT' = 'TEXT',
+  'PLAIN_TEXT' = 'PLAIN_TEXT'
+}
+
+export enum SENDER_TYPE {
+  user = 'user',
+  bot = 'bot'
+}

@@ -18,7 +18,7 @@ import {
 } from './cash-section-props'
 import { NativeStackNavigationProp } from '@react-navigation/native-stack'
 import { ShimmerCardLoader } from '../../../components/shimmer-cards'
-import { Api } from '@poker-shots/services'
+import { Api, AppConfig } from '@poker-shots/services'
 import { useQuery } from '@tanstack/react-query'
 import { Section, getTournamentInfoBoxData, getCashInfoBoxData } from '../pokershot-home.utils'
 
@@ -45,7 +45,7 @@ export const CashComponentSection: React.FC<CashComponentSectionProps> = ({ sect
 
   const fetchPokerShotsTournamentSummary = async () => {
     //TODO: [Chirayu] change the payload
-    const payload = { minigames_type_id: '1', period: '180', user_id: 4045271 }
+    const payload = { minigames_type_id: '1', period: '180', user_id: AppConfig.userId }
     const result = await Api.getTournamentOverview(payload)
     return result?.msg[0]
   }
@@ -91,7 +91,7 @@ export const CashComponentSection: React.FC<CashComponentSectionProps> = ({ sect
               showTimePlayed={false}
               showBanner={true}
               onPress={() => navigateToSessionDetails(true)}
-              timePlayed={getTimePlayer(lastWeekPlayerData)}
+              timePlayed={getTimePlayer(playerData)}
               infoBoxes={getTournamentInfoBoxData(tournamentSummaryData)}
               bannerTitle={TOURNAMENT_BANNER.title}
               bannerSubTitle={TOURNAMENT_BANNER.subTitle}
@@ -105,7 +105,7 @@ export const CashComponentSection: React.FC<CashComponentSectionProps> = ({ sect
               showTimePlayed={true}
               showBanner={true}
               onPress={() => navigateToSessionDetails(false)}
-              timePlayed={getTimePlayer(lastWeekPlayerData)}
+              timePlayed={getTimePlayer(playerData)}
               infoBoxes={getCashInfoBoxData(lastWeekPlayerData)}
               bannerTitle={CURRENT_CARD_BANNER.title}
               bannerSubTitle={CURRENT_CARD_BANNER.subTitle}

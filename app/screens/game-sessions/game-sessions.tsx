@@ -15,7 +15,7 @@ import { immer } from 'zustand/middleware/immer'
 import { FILTERS, defaultFilterDetails, FilterStore, IFilterDetails } from './game-sessions.props'
 import { ProfitLossHeader } from './chart-header/chart-header'
 import { ToggleConstants, usePokerShotSummaryFilter } from '../pokershot-home/cash-section/use-poker-shot-summary-filter'
-import { Api } from '@poker-shots/services'
+import { Api, AppConfig } from '@poker-shots/services'
 import { useInfiniteQuery, useQuery } from '@tanstack/react-query'
 import { CashgameSessionsData, GetTopHandsResponse } from './game-sessions.props'
 import { SessionData } from '../EVChartsScreen'
@@ -121,9 +121,9 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
 
   const fetchCashgameSessions = async ({ pageParam }): Promise<CashgameSessionsData> => {
     const result = await Api.getCashgameSessions({
-      start_date: '2024-7-1',
-      end_date: '2024-07-31',
-      user_id: 4045271,
+      start_date: filters.startDate ?? preFillFilters.startDate,
+      end_date: filters.endDate ?? preFillFilters.endDate,
+      user_id: AppConfig.userId,
       offset: pageParam,
       limit: 10,
       minigames_type_id: ['all'],
@@ -134,9 +134,9 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
 
   const fetchTournamentSessions = async ({ pageParam }): Promise<APIResult> => {
     const result = await Api.getTournamentSessions({
-      start_date: '2024-10-30',
-      end_date: '2024-11-29',
-      user_id: 4045271,
+      start_date: filters.startDate ?? preFillFilters.startDate,
+      end_date: filters.endDate ?? preFillFilters.endDate,
+      user_id: AppConfig.userId,
       from: 0,
       size: 100,
       buy_in_range: ['all'],
@@ -189,7 +189,7 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
       period: '180',
       size: 100,
       sortKey: 'win',
-      user_id: 4045271
+      user_id: AppConfig.userId
     })
     return result?.msg?.[0] as GetTopHandsResponse
   }
@@ -315,8 +315,8 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
         <FilterButtonsNew filters={adjustedFilters} filterDetails={filterDetails} showViewAll={false} applyFilter={applyFilter} />
       </View>
       {HomeDetailComponent}
-      <ProfitLossHeader isTournament={isTournament} />
-      {ChartComponent}
+      {/* <ProfitLossHeader isTournament={isTournament} /> */}
+      {/* {ChartComponent} */}
       <MyCustomHeader
         sessionCount={totalSessionsCount}
         filterCount={filterSortingDetails?.numberOfFilters?.()}

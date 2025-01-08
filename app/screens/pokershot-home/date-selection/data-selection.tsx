@@ -3,7 +3,7 @@ import { MaterialCommunityIcons as Icon } from '@expo/vector-icons'
 import { styles } from './data-selection.styles'
 import { View, Text, TouchableOpacity, StyleSheet, ViewStyle, TextStyle, Button } from 'react-native'
 import { palette } from '@poker-shots/theme'
-import EntypoIcon from 'react-native-vector-icons/Entypo'
+import EntypoIcon from '@expo/vector-icons/Entypo'
 import { ToggleConstants } from '../cash-section/use-poker-shot-summary-filter'
 
 type DateSelectionProps = {

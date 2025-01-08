@@ -12,7 +12,7 @@ import {
   TopScoresCash
 } from '@poker-shots/components'
 import { CAREER_TAB_ITEMS, SHOTS_GAME_STATS_GAME_TYPE } from '@poker-shots/utils'
-import { Api } from '@poker-shots/services'
+import { Api, AppConfig } from '@poker-shots/services'
 import { useQuery } from '@tanstack/react-query'
 import { colors } from '@poker-shots/theme'
 import { GameStats } from '../../components/game-stats/game-stats'
@@ -124,16 +124,16 @@ export const GameCareer = ({ route }: GameCareerProps): JSX.Element => {
       case CAREER_TAB_ITEMS.Cash:
         return (
           <>
-            <GameStats shotsGameType={SHOTS_GAME_STATS_GAME_TYPE.CASH} userId={1280327} />
+            <GameStats shotsGameType={SHOTS_GAME_STATS_GAME_TYPE.CASH} userId={AppConfig.userId} />
             <TopScoresCash data={data[0] || {}} />
           </>
         )
       case CAREER_TAB_ITEMS.Tour:
-        return <GameStats shotsGameType={SHOTS_GAME_STATS_GAME_TYPE.TOURNAMENT} userId={1280327} />
+        return <GameStats shotsGameType={SHOTS_GAME_STATS_GAME_TYPE.TOURNAMENT} userId={AppConfig.userId} />
       case CAREER_TAB_ITEMS.Aof:
-        return <GameStats shotsGameType={SHOTS_GAME_STATS_GAME_TYPE.All_IN_OR_FOLD} userId={1280327} />
+        return <GameStats shotsGameType={SHOTS_GAME_STATS_GAME_TYPE.All_IN_OR_FOLD} userId={AppConfig.userId} />
       case CAREER_TAB_ITEMS.OFP:
-        return <GameStats shotsGameType={SHOTS_GAME_STATS_GAME_TYPE.OFP} userId={1280327} />
+        return <GameStats shotsGameType={SHOTS_GAME_STATS_GAME_TYPE.OFP} userId={AppConfig.userId} />
       case CAREER_TAB_ITEMS.TourCareer:
         return <CareerLayout data={data} />
     }

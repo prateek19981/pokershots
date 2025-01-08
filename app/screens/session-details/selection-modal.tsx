@@ -6,6 +6,7 @@ import { Text } from 'react-native'
 import { StyleSheet, View, ViewStyle } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { CustomTouchableOpacity } from '../../components/custom-touchable-opacity'
+import { Icon } from '@baazi-games/rn-icomoon'
 
 interface IUseModalProps {
   options: { label: string; value: string }[]
@@ -48,8 +49,8 @@ export const useSelectionModal = ({ options, title }: IUseModalProps) => {
                 <Text style={styles.LabelText}>{option.label}</Text>
                 <CheckBox
                   checked={selectedValue === option.value}
-                  checkedIcon="dot-circle-o"
-                  uncheckedIcon="circle-o"
+                  checkedIcon={<Icon name={'radio-checked'} size={20} color={colors.palette.blue04} />}
+                  uncheckedIcon={<Icon name={'radio-unchecked'} size={20} color={colors.palette.blue04} />}
                   checkedColor={colors.palette.blue04}
                 />
               </View>

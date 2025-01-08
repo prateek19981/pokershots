@@ -74,21 +74,23 @@ const DetailRow = (props): JSX.Element => {
 const DetailItem = (props): JSX.Element => {
   const { big_blind, usersAction, tableCards, type, handData } = props
   const { splashAmount, megaSplashDropped, isBombPot, bombAnte, doubleBoardCards } = handData
-  const filteredTableCards = tableCards?.filter((card) => card !== 'folded')
+  const newTableCards = Array.isArray(tableCards) ? tableCards : typeof tableCards === 'string' ? [tableCards] : []
+
+  const filteredTableCards = newTableCards?.filter((card) => card !== 'folded')
 
   const HeaderComponent = (): JSX.Element => (
     <View style={styles.ItemHeaderContainer}>
       <Text style={styles.ItemHeaderText}>{type}</Text>
       {tableCards?.length && type !== 'Pre-Flop' ? (
         <OverlapCardHolder
-          cards={[transformCardMapping(filteredTableCards), doubleBoardCards.slice(0, filteredTableCards.length)]}
+          cards={[transformCardMapping(filteredTableCards), doubleBoardCards?.slice(0, filteredTableCards?.length)]}
           style={styles.OverLapCardContainer}
           cardHeight={30}
           cardWidth={20}
           cardOverlapLeftMargin={18}
           isBoardCard={true}
           noCardVisible={false}
-          isDoubleBoard={doubleBoardCards.length}
+          isDoubleBoard={doubleBoardCards?.length}
         />
       ) : splashAmount || isBombPot ? (
         <View style={styles.PreflopHeaderContainer}>
@@ -227,60 +229,6 @@ export const HandInfoDetails = (props: DetailProps) => {
     tableCards: handInfoDetails.details.turn.board_cards,
     usersAction: handInfoDetails.details.turn.actions
   }
-  // const ante = {
-  //   tableCards: [],
-  //   usersAction: []
-  // }
-  //   const summaryData = store.GamingHistoryStore.handsData[handId]?.summaryList || []
-  // const summaryData = [
-  //   {
-  //     amountWon: null,
-  //     equityPercentage: 0,
-  //     evProfitLoss: 0,
-  //     evRoundName: null,
-  //     evUsed: false,
-  //     fees: null,
-  //     isMuckEnabled: false,
-  //     megaSplashDropped: false,
-  //     playerCards: ['6D', 'AH'],
-  //     position: 'BTN',
-  //     potAmount: 0,
-  //     round: 1,
-  //     seatId: 1,
-  //     splashAmount: 0,
-  //     splashDropped: false,
-  //     splashPotAmount: -0.5,
-  //     startingChips: 14,
-  //     userId: 4330577,
-  //     username: 'exaltedStrength',
-  //     winLoss: '-0.5',
-  //     winType: null
-  //   },
-  //   {
-  //     amountWon: null,
-  //     equityPercentage: 0,
-  //     evProfitLoss: 0,
-  //     evRoundName: null,
-  //     evUsed: false,
-  //     fees: null,
-  //     isMuckEnabled: false,
-  //     megaSplashDropped: false,
-  //     playerCards: ['folded', 'folded'],
-  //     position: 'BB',
-  //     potAmount: 0,
-  //     round: 1,
-  //     seatId: 6,
-  //     splashAmount: 0,
-  //     splashDropped: false,
-  //     splashPotAmount: -0.08,
-  //     startingChips: 10,
-  //     userId: 4043637,
-  //     username: 'Abhi2khicuxu',
-  //     winLoss: '-0.08',
-  //     winType: null
-  //   }
-  // ]
-  // const { evRoundName = null } = summaryData.length > 0 && summaryData[0]
 
   const flatListRef = useRef(null)
   const [activeFilter, setActiveFilter] = useState('')

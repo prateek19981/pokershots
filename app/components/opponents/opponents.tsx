@@ -1,4 +1,4 @@
-import { Api } from '@poker-shots/services'
+import { Api, AppConfig } from '@poker-shots/services'
 import { colors } from '@poker-shots/theme'
 import React, { useCallback, useState } from 'react'
 import { View, ActivityIndicator, Text } from 'react-native'
@@ -13,14 +13,14 @@ export const Opponents = () => {
   const [toggleValue, setToggleValue] = useState(true)
 
   const fetchOpponentStats = async () => {
-    const result = await Api.getOpponentStats({ user_id: '4045271', opponent: toggleValue ? 'winner' : 'looser' })
+    const result = await Api.getOpponentStats({ user_id: AppConfig.userId, opponent: toggleValue ? 'winner' : 'looser' })
     return result
   }
 
   const fetchOpponentOverallStats = async () => {
     const result = await Api.getOpponentOverallStats({
       opponent_user_id: [3002715, 3422414, 3184369, 992540, 666440, 1593096, 3231828, 3190664, 4354755, 3292953],
-      user_id: 4045271
+      user_id: AppConfig.userId
     })
     return result
   }

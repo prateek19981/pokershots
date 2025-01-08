@@ -96,6 +96,12 @@ export const ScreensMap = {
     route: '/game-career',
     component: Screens.GameCareer
   },
+  AskBaaziScreen: {
+    name: 'AskBaaziScreen',
+    label: 'Ask Baazi Screen',
+    route: '/ask-baazi-screen',
+    component: Screens.AskBaaziScreen
+  },
   HandInfoScreen: {
     name: 'HandInfoScreen',
     label: 'Hand Info',
@@ -127,6 +133,7 @@ const createWebRoutes = () => ({
     [ScreensMap.EditDeleteTags.name]: ScreensMap.EditDeleteTags.route,
     [ScreensMap.SessionDetails.name]: ScreensMap.SessionDetails.route,
     [ScreensMap.GameCareer.name]: ScreensMap.GameCareer.route,
+    [ScreensMap.AskBaaziScreen.name]: ScreensMap.AskBaaziScreen.route,
     [ScreensMap.HandInfoScreen.name]: ScreensMap.HandInfoScreen.route
   }
 })
@@ -136,6 +143,7 @@ export type RootStackParamList = {
     sessionData: string
   }
   GameSessions: {}
+  HandInfoScreen: {}
 }
 
 export const WebRoutesConfig = createWebRoutes()

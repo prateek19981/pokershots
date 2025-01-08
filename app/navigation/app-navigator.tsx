@@ -10,10 +10,12 @@ import { styles } from './app-navigator.styles'
 import { fontSources, palette } from '../theme'
 import { useFonts } from 'expo-font'
 import { initIcons } from '@baazi-games/rn-icomoon'
-import { AppInitialization } from '@poker-shots/services'
+import { AppConfig } from '@poker-shots/services'
 import { GestureHandlerRootView } from 'react-native-gesture-handler'
 import { DateRangeSelector, MoreInfoModal, useFilterStore } from '../components'
 import { StackParamList } from './app-navigator.props'
+import { RobotIcon } from '../assets/svgs/robot'
+import { SafeAreaProvider, useSafeAreaInsets } from 'react-native-safe-area-context'
 
 // Bottom Tab Navigator
 const Tab = createBottomTabNavigator()
@@ -44,10 +46,14 @@ const tabBarButton = (props) => (
 
 const FloatingHelpButton = () => {
   const navigation = useNavigation()
+  const insets = useSafeAreaInsets()
+  const marginBottom = {
+    bottom: insets.bottom
+  }
 
   return (
-    <TouchableOpacity style={styles.helpButton} onPress={() => navigation.navigate('ChatBotHelper')}>
-      <Ionicons name="help-circle" size={30} color="white" />
+    <TouchableOpacity style={[styles.helpButton, marginBottom]} onPress={() => navigation.navigate(ScreensMap.AskBaaziScreen.name)}>
+      <RobotIcon />
     </TouchableOpacity>
   )
 }
@@ -57,44 +63,50 @@ const EmptyComponent = () => null
 const TabNavigator = () => {
   const { showMoreFilterModal, setShowMoreFilterModal } = useFilterStore()
 
+  const insets = useSafeAreaInsets()
+  const marginBottom = {
+    bottom: insets.bottom
+  }
   return (
-    <Tab.Navigator
-      screenOptions={() => ({
-        tabBarLabel,
-        tabBarActiveTintColor: palette.blue04,
-        tabBarInactiveTintColor: palette.white,
-        tabBarLabelStyle: styles.tabBarLabelStyle,
-        tabBarStyle: styles.tabBarStyle,
-        tabBarIconStyle: styles.tabBarIcon,
-        tabBarButton,
-        headerShown: false
-      })}
-    >
-      <Tab.Screen name={ScreensMap.PokerShotHome.name} component={ScreensMap.PokerShotHome.component} />
-      <Tab.Screen name={ScreensMap.InsightsScreen.name} component={ScreensMap.InsightsScreen.component} />
+    <>
+      <Tab.Navigator
+        screenOptions={() => ({
+          tabBarLabel,
+          tabBarActiveTintColor: palette.blue04,
+          tabBarInactiveTintColor: palette.white,
+          tabBarLabelStyle: styles.tabBarLabelStyle,
+          tabBarStyle: { ...styles.tabBarStyle, ...marginBottom },
+          tabBarIconStyle: styles.tabBarIcon,
+          tabBarButton,
+          headerShown: false
+        })}
+      >
+        <Tab.Screen name={ScreensMap.PokerShotHome.name} component={ScreensMap.PokerShotHome.component} />
+        <Tab.Screen name={ScreensMap.InsightsScreen.name} component={ScreensMap.InsightsScreen.component} />
 
-      <Tab.Screen
-        name="More"
-        component={EmptyComponent}
-        options={{
-          tabBarButton: (props) => (
-            <>
-              <TouchableOpacity
-                {...props}
-                style={[styles.tabBarItemStyle, props.accessibilityState?.selected ? styles.activeTab : styles.inactiveTab]}
-                onPress={() => setShowMoreFilterModal(!showMoreFilterModal)}
-              >
-                <View style={styles.separator} />
-                <Text style={[styles.tabBarLabelStyle, { color: props.accessibilityState?.selected ? palette.blue04 : palette.white }]}>
-                  MORE
-                </Text>
-                <Ionicons name="chevron-up-outline" size={22} color={props.accessibilityState?.selected ? palette.blue04 : palette.white} />
-              </TouchableOpacity>
-            </>
-          )
-        }}
-      />
-    </Tab.Navigator>
+        <Tab.Screen
+          name="More"
+          component={EmptyComponent}
+          options={{
+            tabBarButton: (props) => (
+              <>
+                <TouchableOpacity
+                  {...props}
+                  style={[styles.tabBarItemStyle, props.accessibilityState?.selected ? styles.activeTab : styles.inactiveTab]}
+                  onPress={() => setShowMoreFilterModal(!showMoreFilterModal)}
+                >
+                  <View style={styles.separator} />
+                  <Text style={[styles.tabBarLabelStyle, { color: props.accessibilityState?.selected ? palette.blue04 : palette.white }]}>
+                    MORE
+                  </Text>
+                  <Ionicons name="chevron-up-outline" size={22} color={props.accessibilityState?.selected ? palette.blue04 : palette.white} />
+                </TouchableOpacity>
+              </>
+            )
+          }}
+        />
+      </Tab.Navigator>
+      <FloatingHelpButton /></>
   )
 }
 
@@ -107,23 +119,26 @@ const queryClient = new QueryClient({
   }
 })
 
-export const getPokerShotStack = (PokerStack): JSX.Element => (
-  <>
-    <PokerStack.Screen name={ScreensMap.EvChartsScreen.name} component={ScreensMap.EvChartsScreen.component} />
-    <PokerStack.Screen name={ScreensMap.ChartsScreen.name} component={ScreensMap.ChartsScreen.component} />
-    <PokerStack.Screen name={ScreensMap.GameSessions.name} component={ScreensMap.GameSessions.component} />
-    <PokerStack.Screen name={ScreensMap.FAQScreen.name} component={ScreensMap.FAQScreen.component} />
-    <PokerStack.Screen name={ScreensMap.PreflopRange.name} component={ScreensMap.PreflopRange.component} options={{ headerShown: false }} />
-    <PokerStack.Screen name={ScreensMap.SearchAndCompare.name} component={ScreensMap.SearchAndCompare.component} />
-    <PokerStack.Screen name={ScreensMap.GameCareer.name} component={ScreensMap.GameCareer.component} />
-    <PokerStack.Screen name={ScreensMap.HandListingScreen.name} component={ScreensMap.HandListingScreen.component} />
-    <PokerStack.Screen name={ScreensMap.EditDeleteTags.name} component={ScreensMap.EditDeleteTags.component} />
-    <PokerStack.Screen name={ScreensMap.InsightsScreen.name} component={ScreensMap.InsightsScreen.component} />
-    <PokerStack.Screen name={ScreensMap.SessionDetails.name} component={ScreensMap.SessionDetails.component} />
-    <PokerStack.Screen name={ScreensMap.HandInfoScreen.name} component={ScreensMap.HandInfoScreen.component} />
-    <PokerStack.Screen name={ScreensMap.AnalyseTaggedHandsScreen.name} component={ScreensMap.AnalyseTaggedHandsScreen.component} />
-  </>
-)
+export const getPokerShotStack = (PokerStack): JSX.Element => (<>
+  <PokerStack.Screen name={ScreensMap.EvChartsScreen.name} component={ScreensMap.EvChartsScreen.component} />
+  <PokerStack.Screen name={ScreensMap.ChartsScreen.name} component={ScreensMap.ChartsScreen.component} />
+  <PokerStack.Screen name={ScreensMap.GameSessions.name} component={ScreensMap.GameSessions.component} />
+  <PokerStack.Screen name={ScreensMap.FAQScreen.name} component={ScreensMap.FAQScreen.component} />
+  <PokerStack.Screen
+    name={ScreensMap.PreflopRange.name}
+    component={ScreensMap.PreflopRange.component}
+    options={{ headerShown: false }}
+  />
+  <PokerStack.Screen name={ScreensMap.SearchAndCompare.name} component={ScreensMap.SearchAndCompare.component} />
+  <PokerStack.Screen name={ScreensMap.GameCareer.name} component={ScreensMap.GameCareer.component} />
+  <PokerStack.Screen name={ScreensMap.HandListingScreen.name} component={ScreensMap.HandListingScreen.component} />
+  <PokerStack.Screen name={ScreensMap.EditDeleteTags.name} component={ScreensMap.EditDeleteTags.component} />
+  <PokerStack.Screen name={ScreensMap.InsightsScreen.name} component={ScreensMap.InsightsScreen.component} />
+  <PokerStack.Screen name={ScreensMap.SessionDetails.name} component={ScreensMap.SessionDetails.component} />
+  <PokerStack.Screen name={ScreensMap.HandInfoScreen.name} component={ScreensMap.HandInfoScreen.component} />
+  <PokerStack.Screen name={ScreensMap.AnalyseTaggedHandsScreen.name} component={ScreensMap.AnalyseTaggedHandsScreen.component} />
+  <PokerStack.Screen name={ScreensMap.AskBaaziScreen.name} component={ScreensMap.AskBaaziScreen.component} />
+</>)
 
 // Navigator used by parent app
 export const AppNavigator = ({ initPokerStack }: { initPokerStack: boolean }) => (
@@ -145,7 +160,7 @@ export const RootRoutes = () => {
   useEffect(() => {
     const initialise = async () => {
       await initIcons()
-      await AppInitialization.init({
+      await AppConfig.init({
       })
       setAppLoaded(true)
     }

@@ -5,20 +5,22 @@ import { CustomImage, LoaderView, ScreenHeader, TagsDetailsItem } from '@poker-s
 import { HandInfoNavigator } from '../../navigation/hand-info-navigator'
 import { Icon } from '@baazi-games/rn-icomoon'
 import { colors } from '@poker-shots/theme'
-import { Api } from '@poker-shots/services'
+import { Api, AppConfig } from '@poker-shots/services'
 import { useQuery } from '@tanstack/react-query'
 import { HandInfoDetailsResponse } from '../../types/hand-info-details.type'
 
 import { getImage } from '@poker-shots/assets'
 import { useNavigation } from '@react-navigation/native'
 import { ScreensMap } from '../../constants/routes.constants'
+import { CHAT_TYPE } from '../ask-baazi/constants'
 
-interface IHandInfoProps {
-  hand_id: string
-  big_blind: number
-  user_id: number
+interface IHandInfo {
+  route: {
+    params: {
+      handData?: any
+    }
+  }
 }
-
 const tagsDetails: Array<TagsDetailsItem> = [
   { key: 'tagTopHand', title: 'Top Hand', order: 1, isTagImage: true },
   { key: 'tagSupremeHand', title: 'Supreme Hand', order: 2, isTagImage: true },
@@ -27,21 +29,21 @@ const tagsDetails: Array<TagsDetailsItem> = [
   { key: 'tagBadBeatGiven', title: 'Bad Beat Given', order: 5, isTagImage: false }
 ]
 
-export const HandInfo: React.FC<IHandInfoProps> = (props) => {
-  const { big_blind = 1, hand_id = '13101100045', user_id = 4045271 } = props
+export const HandInfo: React.FC<IHandInfo> = ({ route }) => {
+  const { handData } = route?.params || {}
   const showHandPlayButton: boolean = true
 
   const fetchHandInfoDetails = async (): Promise<HandInfoDetailsResponse> => {
     const result = await Api.getHandInfoDetails({
-      hand_id,
-      user_id,
-      big_blind
+      hand_id: handData.handId,
+      user_id: AppConfig.userId,
+      big_blind: handData.bigBlind
     })
     return result?.msg as HandInfoDetailsResponse
   }
 
   const { data, isLoading, isError } = useQuery<HandInfoDetailsResponse>({
-    queryKey: ['hand-info-details'],
+    queryKey: [`hand-info-details-${handData.handId}`],
     queryFn: fetchHandInfoDetails
   })
 
@@ -59,12 +61,25 @@ export const HandInfo: React.FC<IHandInfoProps> = (props) => {
 
   const handleHandReplay = () => {}
 
+  const onAskBaaziBtnPress = () => {
+    navigation.navigate(ScreensMap.AskBaaziScreen.name, {
+      query: {
+        data: 'analyse hand',
+        intent: 'analyze_hand',
+        intentParams: {
+          hand_id: hand_id
+        },
+        type: CHAT_TYPE.TEXT
+      }
+    })
+  }
+
   return (
     <View style={styles.Container}>
       <ScreenHeader title={'Hand Info'} rightComponent={<ScreenHeaderRightComponent />} />
       <HandInfoNavigator tagsDetails={tagsDetails} handInfoDetails={data?.[0]} />
       <View style={styles.HandInfoFooter}>
-        <TouchableOpacity style={styles.Button}>
+        <TouchableOpacity style={styles.Button} onPress={onAskBaaziBtnPress}>
           <Text style={styles.AskBaaziTitle}>Ask Baazi</Text>
         </TouchableOpacity>
         <TouchableOpacity style={[styles.Button, styles.ReplayHandButtonContainer]}>
