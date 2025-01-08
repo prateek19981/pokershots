@@ -10,7 +10,7 @@ import { styles } from './app-navigator.styles'
 import { fontSources, palette } from '../theme'
 import { useFonts } from 'expo-font'
 import { initIcons } from '@baazi-games/rn-icomoon'
-import { AppInitialization } from '@poker-shots/services'
+import { AppConfig } from '@poker-shots/services'
 import { GestureHandlerRootView } from 'react-native-gesture-handler'
 import { DateRangeSelector, MoreInfoModal, useFilterStore } from '../components'
 import { StackParamList } from './app-navigator.props'
@@ -145,7 +145,7 @@ export const RootRoutes = () => {
   useEffect(() => {
     const initialise = async () => {
       await initIcons()
-      await AppInitialization.init({
+      await AppConfig.init({
       })
       setAppLoaded(true)
     }

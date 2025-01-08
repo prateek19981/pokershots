@@ -1,4 +1,4 @@
-import { AppInitialization } from '@poker-shots/services'
+import { AppConfig } from '@poker-shots/services'
 import React, { forwardRef, memo } from 'react'
 import { ImageStyle, StyleProp, ViewProps, Image } from 'react-native'
 // import { Image } from 'expo-image'
@@ -54,8 +54,8 @@ const CustomImageComponent = forwardRef((props: CustomImageProps, ref: React.Ref
   if (!source) return null
 
   // Using parent's custom image component with fast-image
-  if (AppInitialization.components?.CustomImage) {
-    const CustomImage = AppInitialization.components?.CustomImage
+  if (AppConfig.components?.CustomImage) {
+    const CustomImage = AppConfig.components?.CustomImage
     return <CustomImage
       {...rest}
       // ref={ref}

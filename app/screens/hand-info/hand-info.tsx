@@ -5,7 +5,7 @@ import { CustomImage, LoaderView, ScreenHeader, TagsDetailsItem } from '@poker-s
 import { HandInfoNavigator } from '../../navigation/hand-info-navigator'
 import { Icon } from '@baazi-games/rn-icomoon'
 import { colors } from '@poker-shots/theme'
-import { Api } from '@poker-shots/services'
+import { Api, AppConfig } from '@poker-shots/services'
 import { useQuery } from '@tanstack/react-query'
 import { HandInfoDetailsResponse } from '../../types/hand-info-details.type'
 
@@ -28,7 +28,7 @@ const tagsDetails: Array<TagsDetailsItem> = [
 ]
 
 export const HandInfo: React.FC<IHandInfoProps> = (props) => {
-  const { big_blind = 1, hand_id = '13101100045', user_id = 4045271 } = props
+  const { big_blind = 1, hand_id = '13101100045', user_id = AppConfig.userId } = props
   const showHandPlayButton: boolean = true
 
   const fetchHandInfoDetails = async (): Promise<HandInfoDetailsResponse> => {
@@ -57,7 +57,7 @@ export const HandInfo: React.FC<IHandInfoProps> = (props) => {
     </TouchableOpacity>
   )
 
-  const handleHandReplay = () => {}
+  const handleHandReplay = () => { }
 
   return (
     <View style={styles.Container}>

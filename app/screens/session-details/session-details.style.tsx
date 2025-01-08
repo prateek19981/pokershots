@@ -85,6 +85,10 @@ export const styles = StyleSheet.create({
     height: 87,
     width: Device.screenWidth - 48,
     borderRadius: 8
+  },
+
+  HandListItem: {
+    paddingHorizontal: 16
   }
 
 })

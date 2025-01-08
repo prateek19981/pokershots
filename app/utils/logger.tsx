@@ -1,4 +1,4 @@
-import { AppInitialization } from '@poker-shots/services'
+import { AppConfig } from '@poker-shots/services'
 
 interface User {
   [key: string]: any
@@ -49,29 +49,29 @@ export interface LoggerType {
 
 export const Logger: LoggerType = {
   log: function (...messages: any[]): void {
-    AppInitialization.Logger?.log(...messages)
+    AppConfig.Logger?.log(...messages)
   },
   error: function (errorMessage: string, error: Error | unknown): void {
-    AppInitialization.Logger?.error(errorMessage, error)
+    AppConfig.Logger?.error(errorMessage, error)
   },
   setEnableLogs: function (enable: boolean): void {
-    AppInitialization.Logger?.setEnableLogs(enable)
+    AppConfig.Logger?.setEnableLogs(enable)
   },
   printLogs: function (logLevel: LogLevel, message: string[]): void {
-    AppInitialization.Logger?.printLogs(logLevel, message)
+    AppConfig.Logger?.printLogs(logLevel, message)
   },
   info: function (...messages: any[]): void {
-    AppInitialization.Logger?.info(...messages)
+    AppConfig.Logger?.info(...messages)
   },
   warn: function (...messages: any[]): void {
-    AppInitialization.Logger?.warn(...messages)
+    AppConfig.Logger?.warn(...messages)
   },
   deleteFiles: function (): void {
-    AppInitialization.Logger?.deleteFiles()
+    AppConfig.Logger?.deleteFiles()
   },
   getLogFiles: function (): void {
-    AppInitialization.Logger?.getLogFiles()
+    AppConfig.Logger?.getLogFiles()
   },
-  logsEnabled: AppInitialization.Logger?.logsEnabled,
-  isRelease: AppInitialization.Logger?.isRelease
+  logsEnabled: AppConfig.Logger?.logsEnabled,
+  isRelease: AppConfig.Logger?.isRelease
 }

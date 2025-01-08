@@ -5,7 +5,7 @@ import { CustomImage } from '../../custom-image'
 import { Text, TouchableOpacity, View, Modal, TextInput } from 'react-native'
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
 import { Tag, TagsResponse } from '../hand-listing.props'
-import { Api } from '@poker-shots/services'
+import { Api, AppConfig } from '@poker-shots/services'
 import { SaveTagResponse } from './hand-tagging-modal.props'
 
 interface IHandTaggingModalProps {
@@ -26,7 +26,7 @@ export const HandTaggingModal: React.FC<IHandTaggingModalProps> = (props: IHandT
     setTagState((prev) => ({ ...prev, ...updates }))
   }
   const fetchUserTags = async (): Promise<TagsResponse> => {
-    const result = await Api.getUserTags({ user_id: 4045271 })
+    const result = await Api.getUserTags({ user_id: AppConfig.userId })
     return result?.msg as TagsResponse
   }
 
@@ -42,7 +42,7 @@ export const HandTaggingModal: React.FC<IHandTaggingModalProps> = (props: IHandT
 
   const saveHandTags = async (): Promise<SaveTagResponse> => {
     const payload = {
-      user_id: 4045271,
+      user_id: AppConfig.userId,
       hand_id: handId,
       added_tag_ids: tagState.selectedTags.map((tag) => tag.tag_id),
       ...(tagState.newTagName && { created_tag: tagState.newTagName })

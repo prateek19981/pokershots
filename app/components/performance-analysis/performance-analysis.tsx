@@ -2,7 +2,7 @@ import React, { useCallback, useEffect, useState } from 'react'
 import { ActivityIndicator, View } from 'react-native'
 import { styles } from './performance-analysis.styles'
 import { useQueries } from '@tanstack/react-query'
-import { Api } from '@poker-shots/services'
+import { Api, AppConfig } from '@poker-shots/services'
 import { ChartSection, useChartsFilterStore } from './chart-section'
 import {
   DEVICE_COMPARISON,
@@ -39,13 +39,13 @@ export const PerformanceAnalysis = () => {
   )
 
   const getPerformanceBySession = async () => {
-    const result = await Api.getPerformanceBySession({ user_id: 4045271, period: getTimeDuration('sessionLength') })
+    const result = await Api.getPerformanceBySession({ user_id: AppConfig.userId, period: getTimeDuration('sessionLength') })
     return result
   }
 
   const getPerformanceByDevice = async () => {
     const result = await Api.getPerformanceByDevice({
-      user_id: 4045271,
+      user_id: AppConfig.userId,
       filter: 'winning_hands',
       period: getTimeDuration('deviceComparison')
     })
@@ -53,12 +53,12 @@ export const PerformanceAnalysis = () => {
   }
 
   const getPerformanceByTime = async () => {
-    const result = await Api.getPerformanceByTime({ user_id: 4045271, period: getTimeDuration('timeOfDay') })
+    const result = await Api.getPerformanceByTime({ user_id: AppConfig.userId, period: getTimeDuration('timeOfDay') })
     return result
   }
 
   const getPerformanceByNumOfOpponents = async () => {
-    const result = await Api.getPerformanceByNumOfOpponents({ user_id: 4045271, period: getTimeDuration('numOfOpponents') })
+    const result = await Api.getPerformanceByNumOfOpponents({ user_id: AppConfig.userId, period: getTimeDuration('numOfOpponents') })
     return result
   }
 

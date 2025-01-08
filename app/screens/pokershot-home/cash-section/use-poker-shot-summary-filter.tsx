@@ -3,7 +3,7 @@ import moment from 'moment'
 import { useEffect, useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { useDateRangeStore } from '@poker-shots/components'
-import { Api } from '@poker-shots/services'
+import { Api, AppConfig } from '@poker-shots/services'
 
 type FilterState = {
   filterType: keyof typeof ToggleConstants
@@ -128,7 +128,7 @@ export const usePokerShotSummaryFilter = ({
     const result = await Api.getPokerShotSummary({
       startDate,
       endDate,
-      userId: 14666 // TODO: Remove this
+      userId: AppConfig.userId
     })
     return result?.msg as PokerShotSummaryResponse
   }

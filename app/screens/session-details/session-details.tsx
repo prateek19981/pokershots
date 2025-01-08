@@ -2,11 +2,11 @@ import React, { ReactElement, useCallback, useMemo } from 'react'
 import { View, Text, TouchableOpacity } from 'react-native'
 import { styles } from './session-details.style'
 import { ScreenHeader, CustomLineChart, SessionListingCard, CustomFlashList, HandListingCard } from '@poker-shots/components'
-import { Api } from '@poker-shots/services'
+import { Api, AppConfig } from '@poker-shots/services'
 import { useInfiniteQuery, useQuery } from '@tanstack/react-query'
 import { HandDetailsResponse, HandRecord } from './session-details.prop'
 import { ProfitLossHeader } from '../game-sessions/chart-header/chart-header'
-import { useRoute } from '@react-navigation/native'
+import { useNavigation, useRoute } from '@react-navigation/native'
 import { GetTopHandsResponse } from '../game-sessions/game-sessions.props'
 import { transformCardMapping } from '@poker-shots/utils'
 import { useSelectionModal } from './selection-modal'
@@ -41,10 +41,35 @@ const FILTER_MODAL_OPTIONS = [
   { label: 'Winnings: Min to Max', value: 'WINNING_MAX_TO_MIN' }
 ]
 
-const getSortingParams = (selectedValue) => ({
-  sortKey: 'hand_start_time',
-  order: 'asc'
-})
+const getSortingParams = (selectedValue) => {
+  switch (selectedValue) {
+    case 'LATEST_TO_OLDEST':
+      return {
+        sortKey: 'hand_start_time',
+        order: 'desc'
+      }
+    case 'OLDEST_TO_LATEST':
+      return {
+        sortKey: 'hand_start_time',
+        order: 'asc'
+      }
+    case 'WINNING_MIN_TO_MAX':
+      return {
+        sortKey: 'winnings',
+        order: 'asc'
+      }
+    case 'WINNING_MAX_TO_MIN':
+      return {
+        sortKey: 'winnings',
+        order: 'desc'
+      }
+    default:
+      return {
+        sortKey: 'hand_start_time',
+        order: 'desc'
+      }
+  }
+}
 
 const HANDS_PAGE_SIZE = 10
 
@@ -52,6 +77,7 @@ export const SessionDetails: React.FC = () => {
   const { selectedValue, ModalComponent, openModal } = useSelectionModal({ options: FILTER_MODAL_OPTIONS, title: 'Select to Sort' })
   const route = useRoute() as SessionDetailsParams
   const { isTournament, sessionData: stringifiedSessionData } = route.params || {}
+  const navigation = useNavigation()
 
   const sessionData = JSON.parse(stringifiedSessionData) || {}
 
@@ -63,7 +89,7 @@ export const SessionDetails: React.FC = () => {
       period: '180',
       size: 100,
       sortKey: 'win',
-      user_id: 4045271
+      user_id: AppConfig.userId
     })
     return result?.msg?.[0] as GetTopHandsResponse
   }
@@ -77,8 +103,8 @@ export const SessionDetails: React.FC = () => {
   const fetchHandsList = async ({ pageParam }): Promise<HandDetailsResponse> => {
     const sortingParams = getSortingParams(selectedValue)
     const result = await Api.getHandsList({
-      user_id: 4045271,
-      session_id: '40452711721279436769572',
+      user_id: AppConfig.userId,
+      session_id: sessionData?.session_id,
       from: pageParam,
       size: HANDS_PAGE_SIZE,
       ...sortingParams
@@ -108,7 +134,7 @@ export const SessionDetails: React.FC = () => {
   const fetchTournamentHandsList = async ({ pageParam }): Promise<HandDetailsResponse> => {
     const sortingParams = getSortingParams(selectedValue)
     const result = await Api.getTournamentHandDetails({
-      user_id: 4045271,
+      user_id: AppConfig.userId,
       tournament_id: 1911153,
       from: pageParam,
       size: HANDS_PAGE_SIZE,
@@ -174,15 +200,16 @@ export const SessionDetails: React.FC = () => {
   const onHandItemPressed = useCallback(() => {
     // Navigate to hand info screen
   }, [])
-  const onHandPlayPressed = useCallback(() => {
+  const onHandPlayPressed = useCallback(({ index, hands, tableId, gameName, miniGamesTypeId }) => {
     // Navigate to hand player screen
+    navigation.navigate('PokerTableReplayer', { index, handHistoryList: hands, isAPIHandHistory: true, tableId, gameName, miniGamesTypeId })
   }, [])
 
   const renderHandItem = useCallback(({ item }: { item: HandRecord }): React.ReactElement => {
     if (!item) return <></>
 
     const handData = transformHandData(item)
-    return <HandListingCard data={handData} showHandPlayIcon={true} onItemPress={onHandItemPressed} onHandPlayPress={onHandPlayPressed} />
+    return <View style={styles.HandListItem}><HandListingCard data={handData} showHandPlayIcon={true} onItemPress={onHandItemPressed} onHandPlayPress={() => onHandPlayPressed({ index: item._index, hands: handsListData })} /></View>
   }, [])
 
   const ListHeader = ({ count }): ReactElement => (
@@ -220,19 +247,21 @@ export const SessionDetails: React.FC = () => {
     if (!isHandsListLoading && hasNextPage) return <ListShimmerCardLoader />
   }, [hasNextPage, isHandsListLoading])
 
-  const ChartComponent = isTopHandsLoading ? (
-    <ShimmerCardLoader />
-  ) : (
-    <CustomLineChart datasets={graphDataSet.datasets} labels={graphDataSet.labels} withShadow={true} />
-  )
+  const ChartComponent = isTopHandsLoading
+    ? (
+      <ShimmerCardLoader />
+    )
+    : (
+      <CustomLineChart datasets={graphDataSet.datasets} labels={graphDataSet.labels} withShadow={true} />
+    )
 
   const renderListHeaderComponents = () => (
     <>
       <View style={styles.SessionContainer}>
         {!!sessionData && <SessionListingCard data={isTournament ? sessionData?._source : sessionData} isTournament={isTournament} />}
       </View>
-      <ProfitLossHeader isTournament={isTournament} />
-      {ChartComponent}
+      {/* <ProfitLossHeader isTournament={isTournament} /> */}
+      {/* {ChartComponent} */}
       <ListHeader count={totalHandsCount} />
     </>
   )

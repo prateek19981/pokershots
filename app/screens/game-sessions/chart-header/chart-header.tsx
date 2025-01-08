@@ -45,36 +45,38 @@ export const ProfitLossHeader = (props: IProfitLossHeader) => {
 
       {/* Toggle Buttons and EV Chart Option */}
       <View style={styles.bottomSection}>
-        {!isTournament ? (
-          <View style={styles.buttonGroupContainer}>
-            <Button
-              title="Sessions"
-              type="clear"
-              disabled={selectedButton == ButtonTypes.sessions}
-              style={[styles.toggleButton, selectedButton == ButtonTypes.sessions && styles.activeButton]}
-              titleStyle={styles.buttonText}
-              disabledStyle={styles.disabledButton}
-              disabledTitleStyle={styles.disabledButtonText}
-              onPress={(value) => setSelectedButton(ButtonTypes.sessions)}
-            />
-            <Button
-              title="Hands"
-              type="clear"
-              disabled={selectedButton == ButtonTypes.hands}
-              style={[styles.toggleButton, selectedButton == ButtonTypes.hands && styles.activeButton]}
-              titleStyle={styles.buttonText}
-              disabledStyle={styles.disabledButton}
-              disabledTitleStyle={styles.disabledButtonText}
-              onPress={(value) => setSelectedButton(ButtonTypes.hands)}
-            />
-          </View>
-        ) : null}
-        {!isTournament ? (
+        {!isTournament
+          ? (
+            <View style={styles.buttonGroupContainer}>
+              <Button
+                title="Sessions"
+                type="clear"
+                disabled={selectedButton == ButtonTypes.sessions}
+                style={[styles.toggleButton, selectedButton == ButtonTypes.sessions && styles.activeButton]}
+                titleStyle={styles.buttonText}
+                disabledStyle={styles.disabledButton}
+                disabledTitleStyle={styles.disabledButtonText}
+                onPress={(value) => setSelectedButton(ButtonTypes.sessions)}
+              />
+              <Button
+                title="Hands"
+                type="clear"
+                disabled={selectedButton == ButtonTypes.hands}
+                style={[styles.toggleButton, selectedButton == ButtonTypes.hands && styles.activeButton]}
+                titleStyle={styles.buttonText}
+                disabledStyle={styles.disabledButton}
+                disabledTitleStyle={styles.disabledButtonText}
+                onPress={(value) => setSelectedButton(ButtonTypes.hands)}
+              />
+            </View>
+          )
+          : null}
+        {/* {!isTournament ? (
           <View style={styles.evChartToggleContainer}>
             <Text style={styles.evChartText}>EV Chart</Text>
             <CheckBox checked={isEVChartEnabled} onPress={enableEVChart} containerStyle={styles.evChartCheckbox} />
           </View>
-        ) : null}
+        ) : null} */}
       </View>
     </View>
   )

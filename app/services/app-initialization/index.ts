@@ -9,28 +9,34 @@ export interface AppConfigType {
   ErrorHandler: ErrorHandlerType | null
   Logger: LoggerType | null
   Device: any
+  userId: number
   init: (params: {
     initApi?: boolean
     Logger?: LoggerType
     ErrorHandler?: ErrorHandlerType
     CustomImage?: React.ReactElement
+    userId?: number
   }) => Promise<any>
   components: {
     CustomImage?: React.ReactElement
   }
 }
 
-export const AppInitialization: AppConfigType = {
+export const AppConfig: AppConfigType = {
   Device: null,
   Logger: null,
   ErrorHandler: null,
   components: {},
-  async init({ initApi = true, Logger, ErrorHandler, CustomImage }) {
+  userId: 14666,
+  async init({ initApi = true, Logger, ErrorHandler, CustomImage, userId }) {
     if (initApi) {
       ApiService.getInstance(API_TOKEN).init({
         // For API calls pass the token in getInstance method
         commonRequestParams: {}
       })
+    }
+    if (userId) {
+      this.userId = userId
     }
     if (Logger) {
       this.Logger = Logger

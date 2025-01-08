@@ -5,6 +5,7 @@ import { Api } from '../../services/api/api'
 import { useQueries } from '@tanstack/react-query'
 import { useNavigation } from '@react-navigation/native'
 import { styles } from './hand-listing.styles'
+import { AppConfig } from '@poker-shots/services'
 
 const HAND_SESSION_ITEM_HEIGHT = 178
 interface HandData {
@@ -278,7 +279,7 @@ export const HandListingScreen = (): JSX.Element => {
 
   const fetchHandHistory = async () => {
     const result = await Api.getHandHistory({
-      user_id: 4045271,
+      user_id: AppConfig.userId,
       session_id: '40452711721279436769572',
       sortKey: 'hand_start_time',
       order: 'asc',

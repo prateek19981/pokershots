@@ -227,60 +227,6 @@ export const HandInfoDetails = (props: DetailProps) => {
     tableCards: handInfoDetails.details.turn.board_cards,
     usersAction: handInfoDetails.details.turn.actions
   }
-  // const ante = {
-  //   tableCards: [],
-  //   usersAction: []
-  // }
-  //   const summaryData = store.GamingHistoryStore.handsData[handId]?.summaryList || []
-  // const summaryData = [
-  //   {
-  //     amountWon: null,
-  //     equityPercentage: 0,
-  //     evProfitLoss: 0,
-  //     evRoundName: null,
-  //     evUsed: false,
-  //     fees: null,
-  //     isMuckEnabled: false,
-  //     megaSplashDropped: false,
-  //     playerCards: ['6D', 'AH'],
-  //     position: 'BTN',
-  //     potAmount: 0,
-  //     round: 1,
-  //     seatId: 1,
-  //     splashAmount: 0,
-  //     splashDropped: false,
-  //     splashPotAmount: -0.5,
-  //     startingChips: 14,
-  //     userId: 4330577,
-  //     username: 'exaltedStrength',
-  //     winLoss: '-0.5',
-  //     winType: null
-  //   },
-  //   {
-  //     amountWon: null,
-  //     equityPercentage: 0,
-  //     evProfitLoss: 0,
-  //     evRoundName: null,
-  //     evUsed: false,
-  //     fees: null,
-  //     isMuckEnabled: false,
-  //     megaSplashDropped: false,
-  //     playerCards: ['folded', 'folded'],
-  //     position: 'BB',
-  //     potAmount: 0,
-  //     round: 1,
-  //     seatId: 6,
-  //     splashAmount: 0,
-  //     splashDropped: false,
-  //     splashPotAmount: -0.08,
-  //     startingChips: 10,
-  //     userId: 4043637,
-  //     username: 'Abhi2khicuxu',
-  //     winLoss: '-0.08',
-  //     winType: null
-  //   }
-  // ]
-  // const { evRoundName = null } = summaryData.length > 0 && summaryData[0]
 
   const flatListRef = useRef(null)
   const [activeFilter, setActiveFilter] = useState('')
