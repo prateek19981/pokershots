@@ -22,7 +22,7 @@ export interface FilterStore {
 export const defaultFilterDetails = {
   today: false,
   yesterday: false,
-  weekly: true,
+  weekly: false,
   last_week: false,
   custom: false
 }

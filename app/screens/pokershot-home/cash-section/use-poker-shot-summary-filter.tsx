@@ -34,6 +34,8 @@ export const ToggleConstants = {
 
 export interface FilterProps {
   defaultSelection?: keyof typeof ToggleConstants
+  defaultStartDate?: string
+  defaultEndDate?: string
 }
 
 function getDateRange(filters) {
@@ -84,11 +86,15 @@ function getDateRange(filters) {
   return { startDate, endDate }
 }
 
-export const usePokerShotSummaryFilter = ({ defaultSelection = ToggleConstants.weekly }: FilterProps = {}): UseFilterResult => {
+export const usePokerShotSummaryFilter = ({
+  defaultSelection = ToggleConstants.weekly,
+  defaultStartDate = '',
+  defaultEndDate = ''
+}: FilterProps = {}): UseFilterResult => {
   const [filters, setFilters] = useState<FilterState>({
     filterType: defaultSelection,
-    startDate: '',
-    endDate: ''
+    startDate: defaultStartDate,
+    endDate: defaultEndDate
   })
 
   const { startDate: datePickerStartDate, endDate: datePickerEndDate, openDateSelector, isOpen, resetDate } = useDateRangeStore()
