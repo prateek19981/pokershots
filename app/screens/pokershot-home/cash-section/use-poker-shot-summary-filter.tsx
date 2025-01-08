@@ -97,7 +97,6 @@ export const usePokerShotSummaryFilter = ({
     endDate: defaultEndDate
   })
 
-  console.log({ filters })
   const { startDate: datePickerStartDate, endDate: datePickerEndDate, openDateSelector, isOpen, resetDate } = useDateRangeStore()
 
   const toggleDateSelector = () => {
