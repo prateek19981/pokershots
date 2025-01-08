@@ -55,12 +55,12 @@ const getSortingParams = (selectedValue) => {
       }
     case 'WINNING_MIN_TO_MAX':
       return {
-        sortKey: 'winnings',
+        sortKey: 'profit_loss',
         order: 'asc'
       }
     case 'WINNING_MAX_TO_MIN':
       return {
-        sortKey: 'winnings',
+        sortKey: 'profit_loss',
         order: 'desc'
       }
     default:

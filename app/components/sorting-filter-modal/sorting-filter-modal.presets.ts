@@ -14,8 +14,8 @@ export const gameTypeFilterValues = [
 ]
 
 export const sortByValues = [
-  { label: 'Lastest to oldest', value: SortByEnum.TIME_ASCENDING },
-  { label: 'Oldest to latest', value: SortByEnum.TIME_DESCENDING },
+  { label: 'Lastest to oldest', value: SortByEnum.TIME_DESCENDING },
+  { label: 'Oldest to latest', value: SortByEnum.TIME_ASCENDING },
   { label: 'Winnings: Max to Min', value: SortByEnum.PRIZE_HIGH_TO_LOW },
   { label: 'Winnings Min to Max', value: SortByEnum.PRIZE_LOW_TO_HIGH }
 ]
