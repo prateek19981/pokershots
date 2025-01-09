@@ -28,6 +28,7 @@ import { Entypo, SimpleLineIcons } from '@expo/vector-icons'
 import { ListShimmerCardLoader, ShimmerCardLoader } from '@poker-shots/components'
 import { getTournamentInfoBoxData, getCashInfoBoxData } from '../pokershot-home'
 import { APIResult } from '@poker-shots/types'
+import moment from 'moment'
 
 const INFO_BOX_HEIGHT = 78
 const INFO_BOX_WIDTH = 170
@@ -212,7 +213,9 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
       filter.key === 'custom'
         ? {
             ...filter,
-            title: `${preFillFilters.startDate} - ${preFillFilters.endDate}`
+            title: `${moment(preFillFilters.startDate)?.format("DD MMM' YY")} - ${
+              moment(preFillFilters.endDate).isSame(moment(), 'day') ? 'Today' : moment(preFillFilters.endDate)?.format("DD MMM' YY")
+            }`
           }
         : filter
     )
