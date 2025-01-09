@@ -20,7 +20,8 @@ export const styles = StyleSheet.create({
   Row: {
     flexDirection: 'row',
     alignItems: 'center',
-    paddingHorizontal: 20
+    paddingHorizontal: 16,
+    paddingTop: 6
   },
   ChartTitle: {
     fontSize: 11,
@@ -74,5 +75,8 @@ export const styles = StyleSheet.create({
     fontSize: 12,
     textAlign: 'center',
     color: colors.palette.grey104
+  },
+  ContentContainer: {
+    marginBottom: 5
   }
 })

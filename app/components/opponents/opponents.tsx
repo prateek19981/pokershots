@@ -53,14 +53,14 @@ export const Opponents = () => {
   const renderToggleComponent = useCallback(
     () => (
       <View style={styles.ToggleContainer}>
-        <Text style={styles.ToggleDescText}>Compare top 10 {toggleValue ? 'winners' : 'opponents'} vs me</Text>
+        <Text style={styles.ToggleDescText}>Compare top 10 {toggleValue ? 'winners' : 'losers'} vs me</Text>
         <Switch
           value={toggleValue}
           activeTrackColor={colors.palette.blue235}
           inActiveTrackColor={colors.palette.blue235}
           onValueChange={setToggleValue}
           style={styles.ToggleStyle}
-          toggleTextValue={toggleValue ? 'Winners' : 'Opponents'}
+          toggleTextValue={toggleValue ? 'Winners' : 'Losers'}
           toggleTextStyle={toggleValue ? styles.ToggleTextONStyle : styles.ToggleTextOFFStyle}
         />
       </View>
@@ -85,23 +85,19 @@ export const Opponents = () => {
     </View>
   )
 
-  const listHeaderComponent = () => (
-    <OpponentsOverview info={opponentOverallStatsData} listTitle={toggleValue ? 'Winners (10)' : 'Your Opponents (10)'} />
-  )
+  const listHeaderComponent = () => <OpponentsOverview info={opponentOverallStatsData} listTitle={'Opponents (10)'} />
 
   return (
     <>
       {renderToggleComponent()}
-      {opponentStatsData?.length
-        ? (
-          <CustomFlashList
-            data={opponentStatsData}
-            renderItem={renderComponent}
-            ListHeaderComponent={listHeaderComponent}
-            keyExtractor={(item, index) => `${item.opponentUserName}${index}`}
-          />
-        )
-        : null}
+      {opponentStatsData?.length ? (
+        <CustomFlashList
+          data={opponentStatsData}
+          renderItem={renderComponent}
+          ListHeaderComponent={listHeaderComponent}
+          keyExtractor={(item, index) => `${item.opponentUserName}${index}`}
+        />
+      ) : null}
     </>
   )
 }
