@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react'
-import { View } from 'react-native'
+import { StyleSheet, View } from 'react-native'
 import { getImage } from '../../assets/images'
 import { CustomImage } from '../../components/custom-image'
 import { ScreenHeader } from '../../components/screen-header'
@@ -14,7 +14,6 @@ import { APIResult } from '@poker-shots/types'
 import { Api } from '@poker-shots/services'
 import Animated, { useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated'
 import { useTutorialStore } from '../../store/tutorial-store'
-import { StyleSheet } from 'react-native'
 
 const PERIMETER_POINTS_COUNT = 100
 const NUMBER_OF_SEATS = 6
@@ -151,14 +150,20 @@ export const OddsCalculator = () => {
 
       setPlayerCards(updatedCards)
 
+      const isOneCardSelected =
+        Object.keys(updatedCards).length === 1 && Object.values(updatedCards).every((cards) => cards.length === 1) && tutorialStep
+      if (isOneCardSelected) {
+        setTutorialStep(1.5)
+        bottomCardZIndex.value = withTiming(1, { duration: 1000 })
+        bottomZIndex.value = withTiming(1, { duration: 1000 })
+      }
+
       const endTutorial =
         Object.keys(updatedCards).length === 1 && Object.values(updatedCards).every((cards) => cards.length === 2) && tutorialStep
 
       if (endTutorial) {
         setShowTutorialStat(true)
         setTutorialStep(2)
-        bottomCardZIndex.value = withTiming(1, { duration: 1000 })
-        bottomZIndex.value = withTiming(1, { duration: 1000 })
         setTimeout(() => {
           setTutorialStep(3)
           setTutorialVisible(false)
@@ -262,7 +267,6 @@ export const OddsCalculator = () => {
     retry: 3,
     retryDelay: 1000
   })
-
   useEffect(() => {
     const filledCardsCount = communityCards.filter(Boolean).length
     if (filledCardsCount >= 3 && filledCardsCount <= 5) {
