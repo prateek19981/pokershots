@@ -1,4 +1,5 @@
 import { StyleSheet } from 'react-native'
+import { Device } from '../../../utils/device'
 
 export const styles = StyleSheet.create({
   Container: {
@@ -13,8 +14,8 @@ export const styles = StyleSheet.create({
     marginBottom: 5
   },
 
-  CardStyle: {
-    marginHorizontal: 4
+  customInfoBoxContainerStyle: {
+    width: (Device.screenWidth - 60) / 2
   },
 
   LoaderContainer: {

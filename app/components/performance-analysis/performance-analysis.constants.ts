@@ -2,7 +2,7 @@ import { colors } from '../../theme'
 
 export const OPPONENTS_CHART_SECTION = {
   title: 'No of Opponents',
-  subText: 'Sub Text',
+  subText: '',
   customChartConfig: {
     barColor: colors.palette.orange671,
     strokeDasharray: true
@@ -23,7 +23,7 @@ export const OPPONENTS_CHART_SECTION = {
 
 export const TIME_OF_DAY = {
   title: 'Time of the Day',
-  subText: 'Sub Text',
+  subText: '',
   chartDescBackground: colors.palette.grey724,
   customChartConfig: {
     barColor: colors.palette.orange671,
@@ -45,7 +45,7 @@ export const TIME_OF_DAY = {
 
 export const DEVICE_COMPARISON = {
   title: 'Mobile Vs Desktop',
-  subText: 'Sub Text',
+  subText: '',
   chartDescBackground: colors.palette.grey724,
   yAxisSuffix: '',
   customChartConfig: {
@@ -69,7 +69,7 @@ export const DEVICE_COMPARISON = {
 
 export const SESSION_LENGTH = {
   title: 'Session Length',
-  subText: 'Sub Text',
+  subText: '',
   chartDescBackground: colors.palette.grey724,
   customChartConfig: {
     barColor: colors.palette.green149,

@@ -25,10 +25,9 @@ export class GetOpponentStats implements BaseApiHandler {
         const updatedResponse = response.map((data) => ({
           numberOfHands: data.number_of_hands || 0,
           handsWon:
-              (data.hands_won / data.number_of_hands).toFixed(1) === '0.0'
-                ? '0%'
-                : `${(data.hands_won / data.number_of_hands).toFixed(1)}%`,
+            (data.hands_won / data.number_of_hands).toFixed(1) === '0.0' ? '0%' : `${(data.hands_won / data.number_of_hands).toFixed(1)}%`,
           opponentUserName: data.opponent_user_name || 'Opponent',
+          opponentUserId: data?.opponent_user_id,
           opponentUserAvatar: data.opponent_user_avatar || 1,
           winRate: data.win_rate || '0%',
           isAggresive: data.is_aggresive || false,

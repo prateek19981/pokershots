@@ -1,8 +1,8 @@
 import { Insets, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { fonts, colors } from '../../theme'
 import { Device } from '../../utils'
-// TODO: [Chirayu] Recheck this
-export const HEADER_HEIGHT = (Device.isIOS ? 90 : 50) + Device.statusBarHeight
+
+export const HEADER_HEIGHT = Device.isIOS ? 44 + Device.insetTop : 50 + Device.statusBarHeight
 
 export const styles = StyleSheet.create({
   Container: {
@@ -59,5 +59,4 @@ export const styles = StyleSheet.create({
     color: colors.palette.white,
     textAlign: 'center'
   } as TextStyle
-
 })

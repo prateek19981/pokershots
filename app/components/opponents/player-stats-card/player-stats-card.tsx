@@ -1,7 +1,9 @@
+import { useNavigation } from '@react-navigation/native'
 import React from 'react'
 import { View, Text } from 'react-native'
 import { getAvatarIcon, getAvatarImage } from '../../../assets/images'
 import { CustomImage } from '../../custom-image'
+import { CustomTouchableOpacity } from '../../custom-touchable-opacity'
 import { styles } from './player-stats-card.styles'
 
 export interface PlayerStatsCardProps {
@@ -10,6 +12,8 @@ export interface PlayerStatsCardProps {
 
 const PlayerStatsCard = (props: PlayerStatsCardProps) => {
   const { cardInfo } = props
+  const navigation = useNavigation()
+
   const {
     handsWon = '0',
     isAggresive = false,
@@ -17,22 +21,29 @@ const PlayerStatsCard = (props: PlayerStatsCardProps) => {
     opponentUserAvatar,
     opponentUserName = 'Opponent',
     stats = {},
-    winRate = '0%'
+    winRate = '0%',
+    opponentUserId
   } = cardInfo || {}
 
   return (
-    <View style={styles.CardContainer}>
+    <CustomTouchableOpacity
+      activeOpacity={0.8}
+      onPress={() => {
+        navigation.navigate('GameCareer', {
+          userData: { user_id: opponentUserId }
+        })
+      }}
+      style={styles.CardContainer}
+    >
       {/* Top Section: Avatar, Username, and Tag */}
       <View style={styles.Header}>
         <CustomImage source={getAvatarImage(getAvatarIcon(opponentUserAvatar))} style={styles.UserAvatar} />
         <Text style={styles.Username}>{opponentUserName}</Text>
-        {isAggresive
-          ? (
-            <View style={styles.TagContainer}>
-              <Text style={styles.Tag}>{'Aggresive'}</Text>
-            </View>
-          )
-          : null}
+        {isAggresive ? (
+          <View style={styles.TagContainer}>
+            <Text style={styles.Tag}>{'Aggresive'}</Text>
+          </View>
+        ) : null}
       </View>
 
       <View style={styles.HorizontalDivider} />
@@ -84,7 +95,7 @@ const PlayerStatsCard = (props: PlayerStatsCardProps) => {
           <Text style={styles.StatLabel}>WSD</Text>
         </View>
       </View>
-    </View>
+    </CustomTouchableOpacity>
   )
 }
 
