@@ -135,7 +135,10 @@ export const usePokerShotSummaryFilter = ({
 
   const { data, isLoading, isError, refetch } = useQuery<PokerShotSummaryResponse>({
     queryKey: [`poker-shot-summary-${filters.startDate}-${filters.endDate}-${filters.filterType}`],
-    queryFn: fetchPokerShotSummary
+    queryFn: fetchPokerShotSummary,
+    enabled:
+      (!!(filters.startDate && filters.endDate) && filters.filterType !== ToggleConstants.custom) ||
+      (filters.filterType === ToggleConstants.custom && !!filters.startDate && !!filters.endDate)
   })
 
   useEffect(() => {

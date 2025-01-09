@@ -143,6 +143,7 @@ export type RootStackParamList = {
     sessionData: string
   }
   GameSessions: {}
+  HandInfoScreen: {}
 }
 
 export const WebRoutesConfig = createWebRoutes()

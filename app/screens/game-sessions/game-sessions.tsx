@@ -28,6 +28,7 @@ import { Entypo, SimpleLineIcons } from '@expo/vector-icons'
 import { ListShimmerCardLoader, ShimmerCardLoader } from '@poker-shots/components'
 import { getTournamentInfoBoxData, getCashInfoBoxData } from '../pokershot-home'
 import { APIResult } from '@poker-shots/types'
+import moment from 'moment'
 
 const INFO_BOX_HEIGHT = 78
 const INFO_BOX_WIDTH = 170
@@ -121,8 +122,8 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
 
   const fetchCashgameSessions = async ({ pageParam }): Promise<CashgameSessionsData> => {
     const result = await Api.getCashgameSessions({
-      start_date: filters.startDate,
-      end_date: filters.endDate,
+      start_date: filters.startDate ?? preFillFilters.startDate,
+      end_date: filters.endDate ?? preFillFilters.endDate,
       user_id: AppConfig.userId,
       offset: pageParam,
       limit: 10,
@@ -134,8 +135,8 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
 
   const fetchTournamentSessions = async ({ pageParam }): Promise<APIResult> => {
     const result = await Api.getTournamentSessions({
-      start_date: filters.startDate,
-      end_date: filters.endDate,
+      start_date: filters.startDate ?? preFillFilters.startDate,
+      end_date: filters.endDate ?? preFillFilters.endDate,
       user_id: AppConfig.userId,
       from: 0,
       size: 100,
@@ -212,7 +213,9 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
       filter.key === 'custom'
         ? {
             ...filter,
-            title: `${preFillFilters.startDate} - ${preFillFilters.endDate}`
+            title: `${moment(preFillFilters.startDate)?.format("DD MMM' YY")} - ${
+              moment(preFillFilters.endDate).isSame(moment(), 'day') ? 'Today' : moment(preFillFilters.endDate)?.format("DD MMM' YY")
+            }`
           }
         : filter
     )
@@ -297,21 +300,17 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
     return gameSessionsList?.pages?.[0]?.sessionCount || 0
   }, [isTournament, tournamentSessionsList, gameSessionsList])
 
-  const HomeDetailComponent = isLoading
-    ? (
-      <ShimmerCardLoader />
-    )
-    : (
-      <HomeDetailCard showTimePlayed={false} infoBoxes={sessionsInfoBoxData} showHomeDetailsContainer={false} />
-    )
+  const HomeDetailComponent = isLoading ? (
+    <ShimmerCardLoader />
+  ) : (
+    <HomeDetailCard showTimePlayed={false} infoBoxes={sessionsInfoBoxData} showHomeDetailsContainer={false} />
+  )
 
-  const ChartComponent = isTopHandsLoading
-    ? (
-      <ShimmerCardLoader />
-    )
-    : (
-      <CustomLineChart datasets={graphDataSet.datasets} labels={graphDataSet.labels} withShadow={true} />
-    )
+  const ChartComponent = isTopHandsLoading ? (
+    <ShimmerCardLoader />
+  ) : (
+    <CustomLineChart datasets={graphDataSet.datasets} labels={graphDataSet.labels} withShadow={true} />
+  )
 
   const renderListHeaderComponents = () => (
     <>

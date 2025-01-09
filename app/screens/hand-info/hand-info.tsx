@@ -14,12 +14,13 @@ import { useNavigation } from '@react-navigation/native'
 import { ScreensMap } from '../../constants/routes.constants'
 import { CHAT_TYPE } from '../ask-baazi/constants'
 
-interface IHandInfoProps {
-  hand_id: string
-  big_blind: number
-  user_id: number
+interface IHandInfo {
+  route: {
+    params: {
+      handData?: any
+    }
+  }
 }
-
 const tagsDetails: Array<TagsDetailsItem> = [
   { key: 'tagTopHand', title: 'Top Hand', order: 1, isTagImage: true },
   { key: 'tagSupremeHand', title: 'Supreme Hand', order: 2, isTagImage: true },
@@ -28,21 +29,21 @@ const tagsDetails: Array<TagsDetailsItem> = [
   { key: 'tagBadBeatGiven', title: 'Bad Beat Given', order: 5, isTagImage: false }
 ]
 
-export const HandInfo: React.FC<IHandInfoProps> = (props) => {
-  const { big_blind = 1, hand_id = '13101100045', user_id = AppConfig.userId } = props
+export const HandInfo: React.FC<IHandInfo> = ({ route }) => {
+  const { handData } = route?.params || {}
   const showHandPlayButton: boolean = true
 
   const fetchHandInfoDetails = async (): Promise<HandInfoDetailsResponse> => {
     const result = await Api.getHandInfoDetails({
-      hand_id,
-      user_id,
-      big_blind
+      hand_id: handData.handId,
+      user_id: AppConfig.userId,
+      big_blind: handData.bigBlind
     })
     return result?.msg as HandInfoDetailsResponse
   }
 
   const { data, isLoading, isError } = useQuery<HandInfoDetailsResponse>({
-    queryKey: ['hand-info-details'],
+    queryKey: [`hand-info-details-${handData.handId}`],
     queryFn: fetchHandInfoDetails
   })
 
@@ -58,7 +59,7 @@ export const HandInfo: React.FC<IHandInfoProps> = (props) => {
     </TouchableOpacity>
   )
 
-  const handleHandReplay = () => { }
+  const handleHandReplay = () => {}
 
   const onAskBaaziBtnPress = () => {
     navigation.navigate(ScreensMap.AskBaaziScreen.name, {

@@ -74,21 +74,23 @@ const DetailRow = (props): JSX.Element => {
 const DetailItem = (props): JSX.Element => {
   const { big_blind, usersAction, tableCards, type, handData } = props
   const { splashAmount, megaSplashDropped, isBombPot, bombAnte, doubleBoardCards } = handData
-  const filteredTableCards = tableCards?.filter((card) => card !== 'folded')
+  const newTableCards = Array.isArray(tableCards) ? tableCards : typeof tableCards === 'string' ? [tableCards] : []
+
+  const filteredTableCards = newTableCards?.filter((card) => card !== 'folded')
 
   const HeaderComponent = (): JSX.Element => (
     <View style={styles.ItemHeaderContainer}>
       <Text style={styles.ItemHeaderText}>{type}</Text>
       {tableCards?.length && type !== 'Pre-Flop' ? (
         <OverlapCardHolder
-          cards={[transformCardMapping(filteredTableCards), doubleBoardCards.slice(0, filteredTableCards.length)]}
+          cards={[transformCardMapping(filteredTableCards), doubleBoardCards?.slice(0, filteredTableCards?.length)]}
           style={styles.OverLapCardContainer}
           cardHeight={30}
           cardWidth={20}
           cardOverlapLeftMargin={18}
           isBoardCard={true}
           noCardVisible={false}
-          isDoubleBoard={doubleBoardCards.length}
+          isDoubleBoard={doubleBoardCards?.length}
         />
       ) : splashAmount || isBombPot ? (
         <View style={styles.PreflopHeaderContainer}>
