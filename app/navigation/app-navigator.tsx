@@ -104,7 +104,7 @@ const TabNavigator = () => {
           }}
         />
       </Tab.Navigator>
-      <FloatingHelpButton marginBottom={marginBottom} />
+      {/* <FloatingHelpButton marginBottom={marginBottom} /> */}
     </>
   )
 }
