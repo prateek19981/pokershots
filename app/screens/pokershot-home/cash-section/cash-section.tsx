@@ -8,17 +8,9 @@ import { styles } from './cash-section.style'
 import moment from 'moment'
 import { ToggleConstants, usePokerShotSummaryFilter } from './use-poker-shot-summary-filter'
 import { getImage } from '@poker-shots/assets'
-import {
-  CashComponentSectionProps,
-  CURRENT_CARD_BANNER,
-  TOURNAMENT_BANNER,
-  LAST_CARD_BANNER,
-  TournamentOverviewResponse
-} from './cash-section-props'
+import { CashComponentSectionProps, CURRENT_CARD_BANNER, TOURNAMENT_BANNER, LAST_CARD_BANNER } from './cash-section-props'
 import { NativeStackNavigationProp } from '@react-navigation/native-stack'
 import { ShimmerCardLoader } from '../../../components/shimmer-cards'
-import { Api, AppConfig } from '@poker-shots/services'
-import { useQuery } from '@tanstack/react-query'
 import { Section, getTournamentInfoBoxData, getCashInfoBoxData } from '../pokershot-home.utils'
 
 const getLastWeekSelection = (filterType) => {
@@ -42,18 +34,6 @@ export const CashComponentSection: React.FC<CashComponentSectionProps> = ({ sect
     isLoading: isLastLoading
   } = usePokerShotSummaryFilter({ defaultSelection: getLastWeekSelection(filters.filterType) })
   const navigation = useNavigation<NavigationType>()
-
-  // const fetchPokerShotsTournamentSummary = async () => {
-  //   //TODO: [Chirayu] change the payload
-  //   const payload = { minigames_type_id: '1', period: '180', user_id: AppConfig.userId }
-  //   const result = await Api.getTournamentOverview(payload)
-  //   return result?.msg[0]
-  // }
-
-  // const { data: tournamentSummaryData } = useQuery<TournamentOverviewResponse>({
-  //   queryKey: ['poker-shot-tournament-summary'],
-  //   queryFn: fetchPokerShotsTournamentSummary
-  // })
 
   const getTimePlayer = useCallback((data) => `${data?.timePlayed}`, [])
 
