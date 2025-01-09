@@ -16,6 +16,16 @@ interface IDateRangeDetails {
   resetDate: () => void
 }
 
+export const getMaxMin30Days = () => {
+  const currentDate = new Date() // Get the current date
+  const daysBefore = 30
+
+  // Subtract 30 days
+  const pastDate = new Date()
+  pastDate.setDate(currentDate.getDate() - daysBefore)
+  return { currentDate, pastDate }
+}
+
 export const useDateRangeStore = create<IDateRangeDetails>()(
   immer((set) => ({
     startDate: null,
@@ -71,6 +81,8 @@ export const DateRangeSelector = () => {
         displayedDate={displayedDate}
         range={true}
         open={isOpen}
+        maxDate={getMaxMin30Days().currentDate}
+        minDate={getMaxMin30Days().pastDate}
         onBackdropPress={closeDateSelector}
       />
     </View>

@@ -87,8 +87,8 @@ const getFilterParams = (filterSortingDetails: IFilterStoreType) => {
   return {
     sortKey: sortKey,
     order: order,
-    filter: { name: 'stakes', value: stakes }
-    // minigames_type_id: gameType
+    filter: { name: 'stakes', value: stakes },
+    minigames_type_id: gameType
   }
 }
 

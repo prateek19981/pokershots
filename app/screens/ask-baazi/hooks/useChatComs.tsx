@@ -31,7 +31,7 @@ export const useChatComs = () => {
         intent: data.intent,
         data: data.intentParams
       })
-      const message = response?.response?.message ?? ''
+      const message = response?.msg ?? ''
 
       setMessages((prev) => {
         const temp = prev.slice(0, -1)
