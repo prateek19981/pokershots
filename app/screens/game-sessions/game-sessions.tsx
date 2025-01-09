@@ -17,13 +17,11 @@ import {
   FilterStore,
   IFilterDetails,
   TournamentSessionsData,
-  CashgameSessionsData,
-  GetTopHandsResponse
+  CashgameSessionsData
 } from './game-sessions.props'
-import { ProfitLossHeader } from './chart-header/chart-header'
-import { ToggleConstants, usePokerShotSummaryFilter } from '../pokershot-home/cash-section/use-poker-shot-summary-filter'
+import { usePokerShotSummaryFilter } from '../pokershot-home/cash-section/use-poker-shot-summary-filter'
 import { Api, AppConfig } from '@poker-shots/services'
-import { useInfiniteQuery, useQuery } from '@tanstack/react-query'
+import { useInfiniteQuery } from '@tanstack/react-query'
 import { SessionData } from '../EVChartsScreen'
 import { RootStackParamList, ScreensMap } from '@poker-shots/constants'
 import { useNavigation } from '@react-navigation/native'
@@ -33,7 +31,6 @@ import { IFilterStoreType, useFilterSortingStore } from '../../store/filter-sort
 import { Entypo, SimpleLineIcons } from '@expo/vector-icons'
 import { ListShimmerCardLoader, ShimmerCardLoader } from '@poker-shots/components'
 import { getTournamentInfoBoxData, getCashInfoBoxData } from '../pokershot-home'
-import { APIResult } from '@poker-shots/types'
 import { ProfitLossChart } from './profit-loss-charts'
 import moment from 'moment'
 
@@ -278,11 +275,11 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
     <HomeDetailCard showTimePlayed={false} infoBoxes={sessionsInfoBoxData} showHomeDetailsContainer={false} />
   )
 
-  const ChartComponent = isTopHandsLoading ? (
-    <ShimmerCardLoader />
-  ) : (
-    <CustomLineChart datasets={graphDataSet.datasets} labels={graphDataSet.labels} withShadow={true} />
-  )
+  // const ChartComponent = isTopHandsLoading ? (
+  //   <ShimmerCardLoader />
+  // ) : (
+  //   <CustomLineChart datasets={graphDataSet.datasets} labels={graphDataSet.labels} withShadow={true} />
+  // )
 
   const renderEmptyComponent = useCallback(() => {
     if (!isSessionsLoading || !isTournamentSessionsLoading) {
