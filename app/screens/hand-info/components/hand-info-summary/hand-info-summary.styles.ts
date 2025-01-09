@@ -8,9 +8,12 @@ export const styles = StyleSheet.create({
   FullFlex: {
     flexGrow: 1,
     backgroundColor: colors.screenBackgroundColorHigh,
-    paddingHorizontal: 16,
     paddingTop: 16,
     paddingBottom: HAND_HISTORY_LIST_PADDING_BOTTOM
+  } as ViewStyle,
+
+  SpaceStyle: {
+    paddingHorizontal: 16
   } as ViewStyle,
 
   Container: {
@@ -317,7 +320,6 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.grayF9,
     paddingVertical: 8,
     paddingHorizontal: 16
-
   } as ViewStyle,
 
   TagsConatainer: {

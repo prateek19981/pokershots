@@ -41,6 +41,9 @@ export const LAST_CARD_BANNER = {
 }
 
 export interface TournamentOverviewResponse {
+  data: TournamentData[]
+}
+export interface TournamentData {
   noOfTournaments: number
   bestTournament: Record<string, any>
   tournamentWon: number | null

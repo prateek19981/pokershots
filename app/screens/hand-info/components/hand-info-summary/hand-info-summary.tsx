@@ -281,7 +281,7 @@ export const HandInfoSummary: React.FC<SummaryProps> = (props: SummaryProps) => 
           <Tags tagsDetails={tagsDetails} containerStyle={styles.TagsConatainer} />
         </View>
       ) : null}
-      <ScrollView contentContainerStyle={[styles.FullFlex, containerStyle]} style={styles.Container}>
+      <ScrollView contentContainerStyle={[styles.FullFlex, containerStyle, displayTags && styles.SpaceStyle]} style={styles.Container}>
         {doubleDeckerCardComponent}
       </ScrollView>
     </>

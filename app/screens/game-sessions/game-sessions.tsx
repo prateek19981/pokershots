@@ -12,12 +12,20 @@ import {
 } from '@poker-shots/components'
 import { create } from 'zustand'
 import { immer } from 'zustand/middleware/immer'
-import { FILTERS, defaultFilterDetails, FilterStore, IFilterDetails } from './game-sessions.props'
+import {
+  FILTERS,
+  defaultFilterDetails,
+  FilterStore,
+  IFilterDetails,
+  TournamentSessionsData,
+  CashgameSessionsData,
+  GetTopHandsResponse
+} from './game-sessions.props'
 import { ProfitLossHeader } from './chart-header/chart-header'
 import { ToggleConstants, usePokerShotSummaryFilter } from '../pokershot-home/cash-section/use-poker-shot-summary-filter'
 import { Api, AppConfig } from '@poker-shots/services'
 import { useInfiniteQuery, useQuery } from '@tanstack/react-query'
-import { CashgameSessionsData, GetTopHandsResponse } from './game-sessions.props'
+import {} from './game-sessions.props'
 import { SessionData } from '../EVChartsScreen'
 import { RootStackParamList, ScreensMap } from '@poker-shots/constants'
 import { useNavigation } from '@react-navigation/native'
@@ -130,14 +138,14 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
       minigames_type_id: ['all'],
       ...filterParams
     })
-    return result?.msg[0] || []
+    return result?.msg[0] as CashgameSessionsData
   }
 
-  const fetchTournamentSessions = async ({ pageParam }): Promise<APIResult> => {
+  const fetchTournamentSessions = async ({ pageParam }): Promise<TournamentSessionsData> => {
     const result = await Api.getTournamentSessions({
       start_date: filters.startDate ?? preFillFilters.startDate,
       end_date: filters.endDate ?? preFillFilters.endDate,
-      user_id: AppConfig.userId,
+      user_id: 4045271,
       from: 0,
       size: 100,
       buy_in_range: ['all'],
@@ -146,7 +154,7 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
       // limit: 10,
       // ...filterParams
     })
-    return result?.msg[0] || []
+    return result?.msg[0] as TournamentSessionsData
   }
 
   const {
@@ -248,7 +256,9 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
   )
 
   const onEndReachedHandListing = () => {
-    if (hasNextPage && !isSessionsLoading) {
+    if (isTournament && hasNextTournamentPage && !isTournamentSessionsLoading) {
+      fetchNextTournamentPage()
+    } else if (hasNextPage && !isSessionsLoading) {
       fetchNextPage()
     }
   }
@@ -312,6 +322,12 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
     <CustomLineChart datasets={graphDataSet.datasets} labels={graphDataSet.labels} withShadow={true} />
   )
 
+  const renderEmptyComponent = useCallback(() => {
+    if (!isSessionsLoading || !isTournamentSessionsLoading) {
+      return <View />
+    }
+  }, [])
+
   const renderListHeaderComponents = () => (
     <>
       <View style={styles.FilterContainer}>
@@ -329,11 +345,11 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
   )
 
   const renderFooterComponent = useCallback(() => {
-    if (isSessionsLoading) {
+    if (isSessionsLoading || isTournamentSessionsLoading) {
       return <ListShimmerCardLoader />
     }
-    if (!isSessionsLoading && hasNextPage) return <ListShimmerCardLoader />
-  }, [hasNextPage, isSessionsLoading])
+    if ((!isSessionsLoading && hasNextPage) || (!isTournamentSessionsLoading && hasNextTournamentPage)) return <ListShimmerCardLoader />
+  }, [hasNextPage, hasNextTournamentPage, isSessionsLoading, isTournamentSessionsLoading])
 
   const HandListingComponent = (
     <CustomFlashList
@@ -347,6 +363,7 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
       onEndReachedThreshold={0.5}
       nestedScrollEnabled={true}
       ListHeaderComponent={renderListHeaderComponents}
+      ListEmptyComponent={renderEmptyComponent}
       ListFooterComponent={renderFooterComponent}
     />
   )
