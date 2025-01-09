@@ -34,7 +34,8 @@ const getLastWeekSelection = (filterType) => {
 type NavigationType = NativeStackNavigationProp<RootStackParamList, 'GameSessions'>
 
 export const CashComponentSection: React.FC<CashComponentSectionProps> = ({ sections, isTournament = false }) => {
-  const { filters, setFilterType, toggleDateSelector, playerData, isLoading, isError, refetch } = usePokerShotSummaryFilter()
+  const { filters, setFilterType, toggleDateSelector, playerData, tournamentSummaryData, isLoading, isError, refetch } =
+    usePokerShotSummaryFilter()
   const {
     filters: lastSectionFilter,
     playerData: lastWeekPlayerData,
@@ -42,17 +43,17 @@ export const CashComponentSection: React.FC<CashComponentSectionProps> = ({ sect
   } = usePokerShotSummaryFilter({ defaultSelection: getLastWeekSelection(filters.filterType) })
   const navigation = useNavigation<NavigationType>()
 
-  const fetchPokerShotsTournamentSummary = async () => {
-    //TODO: [Chirayu] change the payload
-    const payload = { minigames_type_id: '1', period: '180', user_id: AppConfig.userId }
-    const result = await Api.getTournamentOverview(payload)
-    return result?.msg[0]
-  }
+  // const fetchPokerShotsTournamentSummary = async () => {
+  //   //TODO: [Chirayu] change the payload
+  //   const payload = { minigames_type_id: '1', period: '180', user_id: AppConfig.userId }
+  //   const result = await Api.getTournamentOverview(payload)
+  //   return result?.msg[0]
+  // }
 
-  const { data: tournamentSummaryData } = useQuery<TournamentOverviewResponse>({
-    queryKey: ['poker-shot-tournament-summary'],
-    queryFn: fetchPokerShotsTournamentSummary
-  })
+  // const { data: tournamentSummaryData } = useQuery<TournamentOverviewResponse>({
+  //   queryKey: ['poker-shot-tournament-summary'],
+  //   queryFn: fetchPokerShotsTournamentSummary
+  // })
 
   const getTimePlayer = useCallback((data) => `${data?.timePlayed}`, [])
 
