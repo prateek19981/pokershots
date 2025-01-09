@@ -5,7 +5,6 @@ import {
   ScreenHeader,
   FilterButtonsNew,
   HomeDetailCard,
-  CustomLineChart,
   SessionListingCard,
   CustomFlashList,
   CustomTouchableOpacity
@@ -13,11 +12,10 @@ import {
 import { create } from 'zustand'
 import { immer } from 'zustand/middleware/immer'
 import { FILTERS, defaultFilterDetails, FilterStore, IFilterDetails } from './game-sessions.props'
-import { ProfitLossHeader } from './chart-header/chart-header'
-import { ToggleConstants, usePokerShotSummaryFilter } from '../pokershot-home/cash-section/use-poker-shot-summary-filter'
+import { usePokerShotSummaryFilter } from '../pokershot-home/cash-section/use-poker-shot-summary-filter'
 import { Api, AppConfig } from '@poker-shots/services'
-import { useInfiniteQuery, useQuery } from '@tanstack/react-query'
-import { CashgameSessionsData, GetTopHandsResponse } from './game-sessions.props'
+import { useInfiniteQuery } from '@tanstack/react-query'
+import { CashgameSessionsData } from './game-sessions.props'
 import { SessionData } from '../EVChartsScreen'
 import { RootStackParamList, ScreensMap } from '@poker-shots/constants'
 import { useNavigation } from '@react-navigation/native'
@@ -28,6 +26,7 @@ import { Entypo, SimpleLineIcons } from '@expo/vector-icons'
 import { ListShimmerCardLoader, ShimmerCardLoader } from '@poker-shots/components'
 import { getTournamentInfoBoxData, getCashInfoBoxData } from '../pokershot-home'
 import { APIResult } from '@poker-shots/types'
+import { ProfitLossChart } from './profit-loss-charts'
 import moment from 'moment'
 
 const INFO_BOX_HEIGHT = 78
@@ -127,7 +126,6 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
       user_id: AppConfig.userId,
       offset: pageParam,
       limit: 10,
-      minigames_type_id: ['all'],
       ...filterParams
     })
     return result?.msg[0] || []
@@ -183,23 +181,6 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
     enabled: isTournament
   })
 
-  const fetchTopHands = async (): Promise<GetTopHandsResponse> => {
-    const result = await Api.getTopHands({
-      minigame_type_id: 1,
-      order: 'desc',
-      period: '180',
-      size: 100,
-      sortKey: 'win',
-      user_id: AppConfig.userId
-    })
-    return result?.msg?.[0] as GetTopHandsResponse
-  }
-
-  const { data: topHandsData, isLoading: isTopHandsLoading } = useQuery<GetTopHandsResponse>({
-    queryKey: ['cashgame-top-hands'],
-    queryFn: fetchTopHands
-  })
-
   const adjustedFilters = useMemo(() => {
     const baseFilters = FILTERS
 
@@ -212,11 +193,9 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
     return baseFilters.map((filter) =>
       filter.key === 'custom'
         ? {
-            ...filter,
-            title: `${moment(preFillFilters.startDate)?.format("DD MMM' YY")} - ${
-              moment(preFillFilters.endDate).isSame(moment(), 'day') ? 'Today' : moment(preFillFilters.endDate)?.format("DD MMM' YY")
-            }`
-          }
+          ...filter,
+          title: `${moment(preFillFilters.startDate)?.format('DD MMM\' YY')} - ${moment(preFillFilters.endDate).isSame(moment(), 'day') ? 'Today' : moment(preFillFilters.endDate)?.format('DD MMM\' YY')}`
+        }
         : filter
     )
   }, [preFillFilters])
@@ -267,25 +246,6 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
 
   const renderItemSeperator = (): React.ReactElement => <View style={styles.ItemSeperator} />
 
-  const graphDataSet = useMemo(
-    () => ({
-      datasets: [
-        {
-          data: topHandsData?.topHands?.map((tophand) => parseInt(tophand.win)) ?? [],
-          color: (opacity = 1) => `rgba(0, 0, 255, ${opacity})`, // Blue Line
-          strokeWidth: 1
-        },
-        {
-          data: topHandsData?.topHands?.map((tophand) => tophand.profit_loss) ?? [],
-          color: (opacity = 1) => `rgba(255, 0, 0, ${opacity})`, // Red Line
-          strokeWidth: 1
-        }
-      ],
-      labels: topHandsData?.topHands?.map((_, index) => `${index}`) ?? []
-    }),
-    [topHandsData]
-  )
-
   const gameSessionData = useMemo(() => {
     if (isTournament) {
       return tournamentSessionsList?.pages.flatMap((page) => page?.record) || []
@@ -300,17 +260,13 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
     return gameSessionsList?.pages?.[0]?.sessionCount || 0
   }, [isTournament, tournamentSessionsList, gameSessionsList])
 
-  const HomeDetailComponent = isLoading ? (
-    <ShimmerCardLoader />
-  ) : (
-    <HomeDetailCard showTimePlayed={false} infoBoxes={sessionsInfoBoxData} showHomeDetailsContainer={false} />
-  )
-
-  const ChartComponent = isTopHandsLoading ? (
-    <ShimmerCardLoader />
-  ) : (
-    <CustomLineChart datasets={graphDataSet.datasets} labels={graphDataSet.labels} withShadow={true} />
-  )
+  const HomeDetailComponent = isLoading
+    ? (
+      <ShimmerCardLoader />
+    )
+    : (
+      <HomeDetailCard showTimePlayed={false} infoBoxes={sessionsInfoBoxData} showHomeDetailsContainer={false} />
+    )
 
   const renderListHeaderComponents = () => (
     <>
@@ -318,8 +274,7 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
         <FilterButtonsNew filters={adjustedFilters} filterDetails={filterDetails} showViewAll={false} applyFilter={applyFilter} />
       </View>
       {HomeDetailComponent}
-      {/* <ProfitLossHeader isTournament={isTournament} /> */}
-      {/* {ChartComponent} */}
+      <ProfitLossChart startDate={filters.startDate} endDate={filters.endDate} isTournament={isTournament} />
       <MyCustomHeader
         sessionCount={totalSessionsCount}
         filterCount={filterSortingDetails?.numberOfFilters?.()}

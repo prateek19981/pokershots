@@ -49,7 +49,7 @@ export const styles = StyleSheet.create({
   },
   toggleButton: {
     borderWidth: 1,
-    borderColor: colors.palette.blueC67,
+    borderColor: colors.palette.grayF1,
     borderRadius: 8
   },
   activeButton: {
@@ -57,14 +57,17 @@ export const styles = StyleSheet.create({
     borderColor: colors.palette.blueC67
   },
   disabledButton: {
-    borderColor: colors.palette.gre7A7
+    borderColor: colors.palette.blueF8
+  },
+  buttonText: {
+    color: colors.palette.gre7A7
   },
   activeButtonText: {
     fontSize: 14,
     color: colors.palette.blueC67
   },
   disabledButtonText: {
-    color: colors.palette.gre7A7
+    color: colors.palette.blue04
   },
   evChartToggleContainer: {
     flexDirection: 'row',

@@ -44,12 +44,8 @@ const tabBarButton = (props) => (
   />
 )
 
-const FloatingHelpButton = () => {
+const FloatingHelpButton = ({ marginBottom }) => {
   const navigation = useNavigation()
-  const insets = useSafeAreaInsets()
-  const marginBottom = {
-    bottom: insets.bottom
-  }
 
   return (
     <TouchableOpacity style={[styles.helpButton, marginBottom]} onPress={() => navigation.navigate(ScreensMap.AskBaaziScreen.name)}>
@@ -65,7 +61,7 @@ const TabNavigator = () => {
 
   const insets = useSafeAreaInsets()
   const marginBottom = {
-    bottom: insets.bottom
+    bottom: insets.bottom + 16
   }
   return (
     <>
@@ -106,7 +102,8 @@ const TabNavigator = () => {
           }}
         />
       </Tab.Navigator>
-      <FloatingHelpButton /></>
+      <FloatingHelpButton marginBottom={marginBottom} />
+    </>
   )
 }
 

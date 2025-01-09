@@ -16,6 +16,7 @@ export const API_PATH = {
   GET_OPPONENT_OVERALL_STATS: '/myperformance/v1/byopponentsaggstats',
   GET_HAND_INFO_DETAILS: '/cashgame/v1/handdetails',
   GET_TOP_HANDS: '/cashgame/v1/top-hands',
+  GET_PROFIT_LOSS: '/v1/profit-loss/graph',
   GET_HANDS_HISTORY: '/cashgame/v2/handhistory',
   TOURNAMENT_DATA: '/v2/tournament/winner-details',
   SEARCH_AND_COMPARE: '/v2/leaderboard/skill-score/search',

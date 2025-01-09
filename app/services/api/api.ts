@@ -28,6 +28,7 @@ import { GetOFPStats } from '../api-invokes/get-ofp-stats'
 import { GetTournamentOverview } from '../api-invokes/get-tournament-overview'
 import { GetTournamentSessions } from '../api-invokes/get-tournament-sessions'
 import { GetTournamentHandDetails } from '../api-invokes/get-tournament-hand-details'
+import { GetProfitLoss } from '../api-invokes/get-profit-loss'
 
 /**
  * Manages all requests to the API.
@@ -70,6 +71,10 @@ export class Api {
 
   static getTopHands(payload): Promise<APIResult> {
     return new GetTopHands().invoke(payload)
+  }
+
+  static getProfitLoss(payload): Promise<APIResult> {
+    return new GetProfitLoss().invoke(payload)
   }
 
   static getHandsList(payload): Promise<APIResult> {

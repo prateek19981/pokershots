@@ -73,8 +73,9 @@ export const HandListingCard = (props: HandListingCardProps): JSX.Element => {
     if (isWinningAmountZero) {
       return (
         <View style={styles.FlexContainerBetween}>
-          <CustomImage source={getImage('session_listing_profit')} resizeMode="contain" style={styles.AmountSectionIcon} />
-          <CustomImage source={getImage('session_listing_loss')} resizeMode="contain" style={styles.AmountSectionIcon} />
+          {isWinning
+            ? <CustomImage source={getImage('session_listing_profit')} resizeMode="contain" style={styles.AmountSectionIcon} /> :
+            <CustomImage source={getImage('session_listing_loss')} resizeMode="contain" style={styles.AmountSectionIcon} />}
         </View>
       )
     }

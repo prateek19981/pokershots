@@ -35,6 +35,7 @@ export interface CashgameSessionsData {
   sessionCount: number
   records: Records[]
 }
+
 export interface Records {
   minigames_type_id: string
   session_start_time: string
@@ -71,3 +72,8 @@ export interface TopHandInfo {
 export interface GetTopHandsResponse {
   topHands: TopHandInfo[]
 }
+
+export type ProfitLossResponse = {
+  labels: string[] // Array of string values representing labels
+  graphData: number[] // Array of number values representing graph data
+};
