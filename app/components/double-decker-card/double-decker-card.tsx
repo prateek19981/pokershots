@@ -13,8 +13,20 @@ interface DoubleDeckerCardProps {
 
 //TODO : Add Custom Pressable
 
-export const DoubleDeckerCard: React.FC<DoubleDeckerCardProps> = ({ mainInfoComponent, topContainerComponent, customStyles, onPress, testId, mainInfoStyles}) => (
-  <TouchableOpacity testID={ testId || undefined } activeOpacity={0.7} style={[styles.CardViewContainer, !!customStyles && customStyles]} disabled={!onPress} onPress={onPress}>
+export const DoubleDeckerCard: React.FC<DoubleDeckerCardProps> = ({
+  mainInfoComponent,
+  topContainerComponent,
+  customStyles,
+  onPress,
+  testId,
+  mainInfoStyles
+}) => (
+  <TouchableOpacity
+    activeOpacity={0.7}
+    style={[styles.CardViewContainer, !!customStyles && customStyles]}
+    disabled={!onPress}
+    onPress={onPress}
+  >
     {!!topContainerComponent && topContainerComponent}
     <View style={[styles.MainInfoContainer, mainInfoStyles ? mainInfoStyles : {}]}>{mainInfoComponent}</View>
   </TouchableOpacity>

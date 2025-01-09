@@ -173,7 +173,16 @@ export const SessionDetails: React.FC = () => {
     if (!item) return <></>
 
     const handData = transformHandData(item)
-    return <View style={styles.HandListItem}><HandListingCard data={handData} showHandPlayIcon={true} onItemPress={onHandItemPressed} onHandPlayPress={() => onHandPlayPressed({ index: item._index, hands: handsListData })} /></View>
+    return (
+      <View style={styles.HandListItem}>
+        <HandListingCard
+          data={handData}
+          showHandPlayIcon={true}
+          onItemPress={onHandItemPressed}
+          onHandPlayPress={() => onHandPlayPressed({ index: item._index, hands: handsListData })}
+        />
+      </View>
+    )
   }, [])
 
   const ListHeader = ({ count }): ReactElement => (

@@ -111,9 +111,7 @@ const DetailItem = (props): JSX.Element => {
             </View>
           ) : null}
         </View>
-      ) : (
-        <></>
-      )}
+      ) : null}
     </View>
   )
 

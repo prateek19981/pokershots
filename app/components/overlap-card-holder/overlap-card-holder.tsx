@@ -33,15 +33,13 @@ const renderBackCards = (
       <IconCard
         key={`back-card-${i}`}
         cardType={'CB'}
-        deckType={ backCardType}
+        deckType={backCardType}
         contentFit={'stretch'}
         style={[
           styles.BackCardIcon,
           styles.AbsolutePosition,
           { width: cardWidth, height: cardHeight },
-          cardDeckAlignment === 'left'
-            ? { left: i * cardOverlapLeftMargin }
-            : { right: i * cardOverlapLeftMargin }
+          cardDeckAlignment === 'left' ? { left: i * cardOverlapLeftMargin } : { right: i * cardOverlapLeftMargin }
         ]}
       />
     )
@@ -69,9 +67,7 @@ export const OverlapCardHolder = (props: OverlapCardHolderProps): JSX.Element =>
 
     for (let row = 0; row < cards.length; row++) {
       if (row >= 1) {
-        updatedCards[row] = updatedCards[row]?.filter(
-          (card, i) => card !== updatedCards[0][i] && card !== 'folded'
-        )
+        updatedCards[row] = updatedCards[row]?.filter((card, i) => card !== updatedCards[0][i] && card !== 'folded')
       }
 
       if (isBoardCard && updatedCards[row]?.length > 0 && (cards[0]?.length < 5 || isDoubleBoard)) {
@@ -109,9 +105,7 @@ export const OverlapCardHolder = (props: OverlapCardHolderProps): JSX.Element =>
               styles.AbsolutePosition,
               { width: cardWidth, height: cardHeight },
               { top: row * cardOverlapTopMargin },
-              cardDeckAlignment === 'left'
-                ? { left: i * cardOverlapLeftMargin }
-                : { right: i * cardOverlapLeftMargin }
+              cardDeckAlignment === 'left' ? { left: i * cardOverlapLeftMargin } : { right: i * cardOverlapLeftMargin }
             ]}
           />
         )
@@ -119,16 +113,7 @@ export const OverlapCardHolder = (props: OverlapCardHolderProps): JSX.Element =>
     }
 
     return { cardsIcon, cardComponentHeight }
-  }, [
-    processedCards,
-    cardHeight,
-    cardWidth,
-    cardOverlapLeftMargin,
-    cardOverlapTopMargin,
-    backCardType,
-    frontCardType,
-    cardDeckAlignment
-  ])
+  }, [processedCards, cardHeight, cardWidth, cardOverlapLeftMargin, cardOverlapTopMargin, backCardType, frontCardType, cardDeckAlignment])
 
   const dimensions = useMemo(() => {
     let maxRowCard = 0
@@ -136,7 +121,8 @@ export const OverlapCardHolder = (props: OverlapCardHolderProps): JSX.Element =>
 
     processedCards.forEach((rowCards, row) => {
       maxRowCard = isBoardCard ? 5 : Math.max(maxRowCard, rowCards?.length || 0)
-      if (row === 1) {
+      // [TODO]: Check for crash
+      if (rowCards && row === 1) {
         secondRowWidth = (rowCards?.length - 1) * cardOverlapLeftMargin + cardWidth
       }
     })
@@ -155,24 +141,8 @@ export const OverlapCardHolder = (props: OverlapCardHolderProps): JSX.Element =>
 
   if (cards[0]?.length <= 0) {
     if (noCardVisible) {
-      const backCards = renderBackCards(
-        cardWidth,
-        cardHeight,
-        cardOverlapLeftMargin,
-        backCardType,
-        cardDeckAlignment
-      )
-      return (
-        <View
-          style={[
-            styles.CardsContainer,
-            { height: cardComponentHeight, width: totalCardWidth },
-            style
-          ]}
-        >
-          {backCards}
-        </View>
-      )
+      const backCards = renderBackCards(cardWidth, cardHeight, cardOverlapLeftMargin, backCardType, cardDeckAlignment)
+      return <View style={[styles.CardsContainer, { height: cardComponentHeight, width: totalCardWidth }, style]}>{backCards}</View>
     } else {
       return (
         <View style={[styles.OverlapCardHolderContainer, { height: cardHeight }]}>
@@ -187,9 +157,7 @@ export const OverlapCardHolder = (props: OverlapCardHolderProps): JSX.Element =>
       style={[
         styles.CardsContainer,
         {
-          height: cardsIcon[1]?.length
-            ? 1.5 * cardComponentHeight
-            : cardComponentHeight,
+          height: cardsIcon[1]?.length ? 1.5 * cardComponentHeight : cardComponentHeight,
           marginBottom: cardsIcon[1]?.length && -cardComponentHeight * 0.7,
           width: totalCardWidth
         },
@@ -197,12 +165,8 @@ export const OverlapCardHolder = (props: OverlapCardHolderProps): JSX.Element =>
       ]}
     >
       {cardsIcon?.[0]}
-      <View style={[{ width: secondRowWidth }, styles.secondRowCard]}>
-        {cardsIcon?.[1]}
-      </View>
-      <View style={[{ width: secondRowWidth }, styles.secondRowCard]}>
-        {cardsIcon?.[2]}
-      </View>
+      <View style={[{ width: secondRowWidth }, styles.secondRowCard]}>{cardsIcon?.[1]}</View>
+      <View style={[{ width: secondRowWidth }, styles.secondRowCard]}>{cardsIcon?.[2]}</View>
     </View>
   )
 }
