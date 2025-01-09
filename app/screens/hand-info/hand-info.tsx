@@ -67,7 +67,7 @@ export const HandInfo: React.FC<IHandInfo> = ({ route }) => {
         data: 'analyse hand',
         intent: 'analyze_hand',
         intentParams: {
-          hand_id: hand_id
+          hand_id: handData.handId
         },
         type: CHAT_TYPE.TEXT
       }

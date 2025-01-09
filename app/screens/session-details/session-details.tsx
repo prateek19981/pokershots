@@ -11,7 +11,8 @@ import { GetTopHandsResponse } from '../game-sessions/game-sessions.props'
 import { transformCardMapping } from '@poker-shots/utils'
 import { useSelectionModal } from './selection-modal'
 import { AntDesign } from '@expo/vector-icons'
-import { ListShimmerCardLoader, ShimmerCardLoader } from '@poker-shots/components'
+import { ListShimmerCardLoader } from '@poker-shots/components'
+import { ProfitLossChart } from '../game-sessions/profit-loss-charts'
 
 const HAND_SESSION_ITEM_HEIGHT = 178
 
@@ -37,8 +38,8 @@ interface SessionDetailsParams {
 const FILTER_MODAL_OPTIONS = [
   { label: 'Latest to oldest', value: 'LATEST_TO_OLDEST' },
   { label: 'Oldest to latest', value: 'OLDEST_TO_LATEST' },
-  { label: 'Winnings: Min to Max', value: 'WINNING_MIN_TO_MAX' },
-  { label: 'Winnings: Min to Max', value: 'WINNING_MAX_TO_MIN' }
+  { label: 'Winnings: Max to Min', value: 'WINNING_MAX_TO_MIN' },
+  { label: 'Winnings: Min to Max', value: 'WINNING_MIN_TO_MAX' }
 ]
 
 const getSortingParams = (selectedValue) => {
@@ -80,24 +81,6 @@ export const SessionDetails: React.FC = () => {
   const navigation = useNavigation()
 
   const sessionData = JSON.parse(stringifiedSessionData) || {}
-
-  // Graph API call
-  const fetchTopHands = async (): Promise<GetTopHandsResponse> => {
-    const result = await Api.getTopHands({
-      minigame_type_id: 1,
-      order: 'desc',
-      period: '180',
-      size: 100,
-      sortKey: 'win',
-      user_id: AppConfig.userId
-    })
-    return result?.msg?.[0] as GetTopHandsResponse
-  }
-
-  const { data: topHandsData, isLoading: isTopHandsLoading } = useQuery<GetTopHandsResponse>({
-    queryKey: ['cashgame-top-hands'],
-    queryFn: fetchTopHands
-  })
 
   // Hand List API call
   const fetchHandsList = async ({ pageParam }): Promise<HandDetailsResponse> => {
@@ -158,7 +141,7 @@ export const SessionDetails: React.FC = () => {
       return nextOffset < totalCount ? nextOffset : undefined
     },
     initialPageParam: 0,
-    enabled: isTournament
+    enabled: !!isTournament
   })
 
   // const handsListData = useMemo(() => handsListPages?.pages.flatMap((page) => page?.record) || [], [handsListPages])
@@ -178,25 +161,6 @@ export const SessionDetails: React.FC = () => {
     return handsListPages?.pages?.[0]?.rec_count || ''
   }, [isTournament, tournamentHandsListPages, handsListPages])
 
-  const graphDataSet = useMemo(
-    () => ({
-      datasets: [
-        {
-          data: topHandsData?.topHands?.map((tophand) => parseInt(tophand.win)) ?? [],
-          color: (opacity = 1) => `rgba(0, 0, 255, ${opacity})`, // Blue Line
-          strokeWidth: 1
-        },
-        {
-          data: topHandsData?.topHands?.map((tophand) => tophand.profit_loss) ?? [],
-          color: (opacity = 1) => `rgba(255, 0, 0, ${opacity})`, // Red Line
-          strokeWidth: 1
-        }
-      ],
-      labels: topHandsData?.topHands?.map((_, index) => index?.toString()) ?? []
-    }),
-    [topHandsData]
-  )
-
   const onHandItemPressed = useCallback(() => {
     // Navigate to hand info screen
   }, [])
@@ -209,7 +173,16 @@ export const SessionDetails: React.FC = () => {
     if (!item) return <></>
 
     const handData = transformHandData(item)
-    return <View style={styles.HandListItem}><HandListingCard data={handData} showHandPlayIcon={true} onItemPress={onHandItemPressed} onHandPlayPress={() => onHandPlayPressed({ index: item._index, hands: handsListData })} /></View>
+    return (
+      <View style={styles.HandListItem}>
+        <HandListingCard
+          data={handData}
+          showHandPlayIcon={true}
+          onItemPress={onHandItemPressed}
+          onHandPlayPress={() => onHandPlayPressed({ index: item._index, hands: handsListData })}
+        />
+      </View>
+    )
   }, [])
 
   const ListHeader = ({ count }): ReactElement => (
@@ -247,21 +220,12 @@ export const SessionDetails: React.FC = () => {
     if (!isHandsListLoading && hasNextPage) return <ListShimmerCardLoader />
   }, [hasNextPage, isHandsListLoading])
 
-  const ChartComponent = isTopHandsLoading
-    ? (
-      <ShimmerCardLoader />
-    )
-    : (
-      <CustomLineChart datasets={graphDataSet.datasets} labels={graphDataSet.labels} withShadow={true} />
-    )
-
   const renderListHeaderComponents = () => (
     <>
       <View style={styles.SessionContainer}>
         {!!sessionData && <SessionListingCard data={isTournament ? sessionData?._source : sessionData} isTournament={isTournament} />}
       </View>
-      {/* <ProfitLossHeader isTournament={isTournament} /> */}
-      {/* {ChartComponent} */}
+      <ProfitLossChart sessionId={sessionData?.session_id} isTournament={isTournament} />
       <ListHeader count={totalHandsCount} />
     </>
   )

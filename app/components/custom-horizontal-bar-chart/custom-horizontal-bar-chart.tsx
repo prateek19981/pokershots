@@ -46,7 +46,7 @@ export const CustomHorizontalBarChart = (props: CustomBarChartProps) => {
   } = props
 
   // Extract dataset keys and values
-  const datasetKeys = Object.keys(datasets) // ['mobile', 'desktop']
+  const datasetKeys = Object.keys(datasets || {}) // ['mobile', 'desktop']
   const numberOfBars = datasets[datasetKeys?.[0]]?.length || 0 // Assuming all datasets have same length
 
   // Calculate the max value for scaling the bars proportionally
@@ -55,6 +55,13 @@ export const CustomHorizontalBarChart = (props: CustomBarChartProps) => {
 
   const ContainerStyles = useMemo<ViewStyle>(() => ({ height: chartHeight + 70, width: '100%' }), [chartHeight])
 
+  const getHorizontalGridLinesStyle = useCallback(
+    (barIndex) => ({
+      marginTop: barIndex > 0 ? MIN_BAR_SPACING : 0, // Space between bars
+      borderBottomStyle: customChartConfig?.strokeDasharray ? 'dashed' : 'solid'
+    }),
+    [customChartConfig]
+  )
   if (isLoadingChart)
     return (
       // Extra (70) height added for bottom chart message area
@@ -70,14 +77,6 @@ export const CustomHorizontalBarChart = (props: CustomBarChartProps) => {
         <Text style={styles.NoDataText}>No Data Available for this filter</Text>
       </View>
     )
-
-  const getHorizontalGridLinesStyle = useCallback(
-    (barIndex) => ({
-      marginTop: barIndex > 0 ? MIN_BAR_SPACING : 0, // Space between bars
-      borderBottomStyle: customChartConfig?.strokeDasharray ? 'dashed' : 'solid'
-    }),
-    [customChartConfig]
-  )
 
   return (
     <View style={[styles.ContentContainerStyle, customStyle]}>
@@ -105,24 +104,20 @@ export const CustomHorizontalBarChart = (props: CustomBarChartProps) => {
       </View>
 
       {/* Legends */}
-      {showLegends && legendConfig?.length
-        ? (
-          <View style={styles.LegendContainer}>
-            {legendConfig.map((legend) => (
-              <View key={legend.title} style={[styles.Row, styles.Margin]}>
-                {legend.dottedLine
-                  ? (
-                    <View style={styles.DottedLine} />
-                  )
-                  : (
-                    <View style={[styles.LegendColor, { backgroundColor: legend?.backgroundColor || colors.palette.blue176 }]} />
-                  )}
-                <Text style={styles.LegendTitle}>{legend.title}</Text>
-              </View>
-            ))}
-          </View>
-        )
-        : null}
+      {showLegends && legendConfig?.length ? (
+        <View style={styles.LegendContainer}>
+          {legendConfig.map((legend) => (
+            <View key={legend.title} style={[styles.Row, styles.Margin]}>
+              {legend.dottedLine ? (
+                <View style={styles.DottedLine} />
+              ) : (
+                <View style={[styles.LegendColor, { backgroundColor: legend?.backgroundColor || colors.palette.blue176 }]} />
+              )}
+              <Text style={styles.LegendTitle}>{legend.title}</Text>
+            </View>
+          ))}
+        </View>
+      ) : null}
     </View>
   )
 }

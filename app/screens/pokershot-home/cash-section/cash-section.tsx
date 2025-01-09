@@ -8,7 +8,6 @@ import { styles } from './cash-section.style'
 import moment from 'moment'
 import { ToggleConstants, usePokerShotSummaryFilter } from './use-poker-shot-summary-filter'
 import { getImage } from '@poker-shots/assets'
-import { getCommaSeparatedAmount } from '@poker-shots/utils'
 import {
   CashComponentSectionProps,
   CURRENT_CARD_BANNER,
@@ -55,7 +54,7 @@ export const CashComponentSection: React.FC<CashComponentSectionProps> = ({ sect
     queryFn: fetchPokerShotsTournamentSummary
   })
 
-  const getTimePlayer = useCallback((data) => `${getCommaSeparatedAmount(data?.timePlayed)} Minutes`, [])
+  const getTimePlayer = useCallback((data) => `${data?.timePlayed}`, [])
 
   const navigateToSessionDetails = (isTournament: boolean, isLast?: boolean) =>
     navigation.navigate(ScreensMap.GameSessions.name, {

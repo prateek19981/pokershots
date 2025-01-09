@@ -4,6 +4,7 @@ import { palette } from '../theme'
 export const styles = StyleSheet.create({
   rootContainer: { flex: 1 },
   tabBarStyle: {
+    position: 'absolute',
     justifyContent: 'center',
     left: 16,
     elevation: 10,

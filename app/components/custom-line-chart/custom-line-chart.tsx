@@ -1,5 +1,7 @@
+import { colors } from '@poker-shots/theme'
 import { Device } from '@poker-shots/utils'
 import React from 'react'
+import { ScrollView } from 'react-native'
 import { LineChart } from 'react-native-chart-kit'
 
 const screenWidth = Device.screenWidth
@@ -23,23 +25,25 @@ interface CustomLineChartProps {
 }
 
 const defaultChartConfig = {
-  backgroundColor: '#f5f5f5',
-  backgroundGradientFrom: '#ffffff',
-  backgroundGradientTo: '#ffffff',
+  backgroundColor: colors.palette.whiteF5F,
+  backgroundGradientFrom: colors.palette.white,
+  backgroundGradientTo: colors.palette.white,
   decimalPlaces: 0,
   color: (opacity = 1) => `rgba(0, 0, 0, ${opacity})`,
   labelColor: (opacity = 1) => `rgba(0, 0, 0, ${opacity})`,
   propsForBackgroundLines: {
-    stroke: '#e0e0e0', // Color for grid lines
+    stroke: colors.palette.greyE0, // Color for grid lines
     strokeWidth: 1, // Line thickness
     strokeDasharray: '' // Solid horizontal lines (use '4 4' for dashed)
   },
   propsForDots: {
-    r: '2.5' // Adjust this to make dots smaller (e.g., '4' for larger dots)
+    r: '2.5', // Adjust this to make dots smaller (e.g., '4' for larger dots)
+    stroke: colors.palette.white,
+    strokeWidth: 1
   },
   fillShadowGradientOpacity: 0.05, // Opacity for the shaded area
-  fillShadowGradientFrom: '#82caff', // Start color of the shaded area
-  fillShadowGradientTo: '#82caff80'
+  fillShadowGradientFrom: colors.palette.blue04, // Start color of the shaded area
+  fillShadowGradientTo: colors.palette.white00
 }
 
 export const CustomLineChart = (props: CustomLineChartProps) => {
@@ -55,20 +59,23 @@ export const CustomLineChart = (props: CustomLineChartProps) => {
     customChartConfig = defaultChartConfig
   } = props
   return (
-    <LineChart
-      data={{
-        labels: labels,
-        datasets: datasets
-      }}
-      width={chartWidth}
-      height={chartHeight}
-      yAxisLabel={yAxisLabel}
-      yAxisSuffix={yAxisSuffix}
-      yAxisInterval={1}
-      chartConfig={customChartConfig}
-      withShadow={withShadow}
-      withVerticalLines={false}
-      style={customChartStyle}
-    />
+    <ScrollView horizontal>
+      <LineChart
+        data={{
+          labels: labels,
+          datasets: datasets
+        }}
+        width={chartWidth}
+        height={chartHeight}
+        yAxisLabel={yAxisLabel}
+        yAxisSuffix={yAxisSuffix}
+        yAxisInterval={1}
+        chartConfig={customChartConfig}
+        withShadow={withShadow}
+        withVerticalLines={false}
+        style={customChartStyle}
+        getDotColor={() => colors.palette.blue04}
+      />
+    </ScrollView>
   )
 }

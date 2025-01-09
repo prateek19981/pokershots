@@ -1,6 +1,6 @@
-import React, { useState } from 'react'
+import React from 'react'
 import { View } from 'react-native'
-import { Text, Switch, CheckBox, Button } from '@rneui/base'
+import { Text, Switch, Button } from '@rneui/base'
 import { styles } from './chart-header.style'
 import { MaterialCommunityIcons as Icon } from '@expo/vector-icons'
 import { colors } from '@poker-shots/theme'
@@ -12,19 +12,16 @@ export const ButtonTypes = {
 
 interface IProfitLossHeader {
   isTournament: boolean
+  isShowTypeButton: boolean
+  toggleRupee: () => void
+  isRupee: boolean
+  type: keyof typeof ButtonTypes
+  switchType: (value: keyof typeof ButtonTypes) => void
+  dateRange: string
 }
 
 export const ProfitLossHeader = (props: IProfitLossHeader) => {
-  const { isTournament } = props
-  const [isRupeeEnabled, setIsRupeeEnabled] = useState(false)
-  const [isEVChartEnabled, setEVChartEnabled] = useState(false)
-  const [selectedButton, setSelectedButton] = useState<keyof typeof ButtonTypes>(ButtonTypes.sessions)
-
-  const buttons = ['Sessions', 'Hands']
-
-  const enableEVChart = () => {
-    setEVChartEnabled((v) => !v)
-  }
+  const { isTournament, toggleRupee, isRupee, type, switchType, isShowTypeButton, dateRange } = props || {}
 
   return (
     <View style={styles.container}>
@@ -35,38 +32,38 @@ export const ProfitLossHeader = (props: IProfitLossHeader) => {
             <Text style={styles.title}>Profit/Loss (Session wise)</Text>
             <Icon name="information-outline" size={20} color={colors.palette.grey909} />
           </View>
-          <Text style={styles.subtitle}>1 Sep - Today</Text>
+          <Text style={styles.subtitle}>{dateRange}</Text>
         </View>
         <View style={styles.switchContainer}>
-          <Switch value={isRupeeEnabled} onValueChange={() => setIsRupeeEnabled(!isRupeeEnabled)} color={colors.palette.blue06} />
-          <Icon name="currency-inr" size={18} color={colors.palette.blueC67} style={styles.icon} />
+          <Switch value={isRupee} onValueChange={toggleRupee} color={colors.palette.blue06} />
+          {isRupee ? <Icon name="currency-inr" size={18} color={colors.palette.blueC67} style={styles.icon} /> : <Text style={styles.icon}>BB</Text>}
         </View>
       </View>
 
       {/* Toggle Buttons and EV Chart Option */}
       <View style={styles.bottomSection}>
-        {!isTournament
+        {!isTournament && isShowTypeButton
           ? (
             <View style={styles.buttonGroupContainer}>
               <Button
                 title="Sessions"
                 type="clear"
-                disabled={selectedButton == ButtonTypes.sessions}
-                style={[styles.toggleButton, selectedButton == ButtonTypes.sessions && styles.activeButton]}
+                disabled={type == ButtonTypes.sessions}
+                style={[styles.toggleButton, type == ButtonTypes.sessions && styles.activeButton]}
                 titleStyle={styles.buttonText}
                 disabledStyle={styles.disabledButton}
                 disabledTitleStyle={styles.disabledButtonText}
-                onPress={(value) => setSelectedButton(ButtonTypes.sessions)}
+                onPress={(value) => switchType(ButtonTypes.sessions)}
               />
               <Button
                 title="Hands"
                 type="clear"
-                disabled={selectedButton == ButtonTypes.hands}
-                style={[styles.toggleButton, selectedButton == ButtonTypes.hands && styles.activeButton]}
+                disabled={type == ButtonTypes.hands}
+                style={[styles.toggleButton, type == ButtonTypes.hands && styles.activeButton]}
                 titleStyle={styles.buttonText}
                 disabledStyle={styles.disabledButton}
                 disabledTitleStyle={styles.disabledButtonText}
-                onPress={(value) => setSelectedButton(ButtonTypes.hands)}
+                onPress={(value) => switchType(ButtonTypes.hands)}
               />
             </View>
           )
