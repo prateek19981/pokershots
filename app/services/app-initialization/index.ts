@@ -16,10 +16,14 @@ export interface AppConfigType {
     ErrorHandler?: ErrorHandlerType
     CustomImage?: React.ReactElement
     userId?: number
+    partnerName?: string
+    extraConfig?: Record<string, any>
   }) => Promise<any>
   components: {
     CustomImage?: React.ReactElement
   }
+  partnerName?: string
+  extraConfig?: Record<string, any>
 }
 
 export const AppConfig: AppConfigType = {
@@ -28,7 +32,9 @@ export const AppConfig: AppConfigType = {
   ErrorHandler: null,
   components: {},
   userId: 14666,
-  async init({ initApi = true, Logger, ErrorHandler, CustomImage, userId }) {
+  partnerName: '',
+  extraConfig: {},
+  async init({ initApi = true, Logger, ErrorHandler, CustomImage, userId, partnerName, extraConfig }) {
     if (initApi) {
       ApiService.getInstance(API_TOKEN).init({
         // For API calls pass the token in getInstance method
@@ -46,6 +52,12 @@ export const AppConfig: AppConfigType = {
     }
     if (CustomImage) {
       this.components.CustomImage = CustomImage
+    }
+    if (partnerName) {
+      this.partnerName = partnerName
+    }
+    if (extraConfig) {
+      this.extraConfig = extraConfig
     }
     return await Font.loadAsync({
       ...Ionicons.font,

@@ -2,8 +2,8 @@ import React from 'react'
 import { Text } from 'react-native'
 import { styles } from './opponents-overview.styles'
 import { HomeDetailCard } from '../..'
-import { Device } from '@poker-shots/utils'
 import { colors } from '@poker-shots/theme'
+import { kConverter } from '../../../screens/pokershot-home/cash-section'
 
 interface OpponentsOverviewProps {
   info: any
@@ -18,25 +18,29 @@ export const OpponentsOverview = (props: OpponentsOverviewProps) => {
       title: 'Number Of Hands',
       value: info?.numberOfHands,
       backgroundColor: colors.palette.purpleAFF,
-      customInfoBoxContainerStyle: styles.customInfoBoxContainerStyle
+      customInfoBoxContainerStyle: styles.CustomInfoBoxContainerStyle,
+      customInfoBoxValueStyle: styles.CustomInfoBoxValueStyle
     },
     {
       title: 'Winning Amount',
-      value: info?.winningAmount,
+      value: `${info?.winningAmount > 0 ? '' : '-'}${kConverter(Math.abs(parseInt(info?.winningAmount)))}`,
       backgroundColor: colors.palette.green9B0,
-      customInfoBoxContainerStyle: styles.customInfoBoxContainerStyle
+      customInfoBoxContainerStyle: styles.CustomInfoBoxContainerStyle,
+      customInfoBoxValueStyle: styles.CustomInfoBoxValueStyle
     },
     {
       title: 'Winning | Losing Hands',
       value: info?.winningAndLosingHands,
       backgroundColor: colors.palette.yellowFAF,
-      customInfoBoxContainerStyle: styles.customInfoBoxContainerStyle
+      customInfoBoxContainerStyle: styles.CustomInfoBoxContainerStyle,
+      customInfoBoxValueStyle: styles.CustomInfoBoxValueStyle
     },
     {
       title: 'Win Rate',
-      value: info?.winRate,
+      value: `${info?.winRate}%`,
       backgroundColor: colors.palette.redFFC,
-      customInfoBoxContainerStyle: styles.customInfoBoxContainerStyle
+      customInfoBoxContainerStyle: styles.CustomInfoBoxContainerStyle,
+      customInfoBoxValueStyle: styles.CustomInfoBoxValueStyle
     }
   ]
 

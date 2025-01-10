@@ -77,11 +77,11 @@ const AnimatedNumberComponent: FC<AnimatedNumberProps> = (props) => {
 
   const onNumberUpdated = onAnimationFinished
     ? (): void => {
-      if (!animationEventSent.current) {
-        animationEventSent.current = true
-        onAnimationFinished?.()
+        if (!animationEventSent.current) {
+          animationEventSent.current = true
+          onAnimationFinished?.()
+        }
       }
-    }
     : null
 
   useEffect(() => {

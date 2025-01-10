@@ -1,15 +1,16 @@
-import { SearchListingProps } from '@poker-shots/utils'
+import { Device, SearchListingProps } from '@poker-shots/utils'
 import React, { memo, JSX, useCallback } from 'react'
 import { styles } from './search-listing-cards.styles'
-import { Text, TouchableOpacity, View } from 'react-native'
+import { Image, Text, TouchableOpacity, View } from 'react-native'
 import { CustomImage } from '@poker-shots/components'
-import { getAvatarIcon, getAvatarImage } from '@poker-shots/assets'
+import { getAvatarIcon, getAvatarImage, getImage } from '@poker-shots/assets'
 import { LinearGradient } from 'expo-linear-gradient'
 import { colors } from '@poker-shots/theme'
 import { useNavigation } from '@react-navigation/native'
 import { ScreensMap } from '@poker-shots/constants'
 import { StackNavigationProps } from '../../navigation/app-navigator.props'
 import { rankImageMap } from '../tournament-score'
+import { AppConfig } from '../../services/app-initialization'
 
 const AVATAR_GRADIENT_COLORS = [colors.palette.black1616, colors.palette.white, colors.palette.black1616]
 const defaultImage = getAvatarImage(getAvatarIcon(290))
@@ -26,14 +27,14 @@ const ListingCard = ({ data }: { data: SearchListingProps }): JSX.Element => {
 
   const imageUrl = getAvatarImage(getAvatarIcon(Number(avatarImg)))
 
-  const navigation = useNavigation<StackNavigationProps<typeof ScreensMap.GameCareer.name>['navigation']>()
+  const navigation = useNavigation<StackNavigationProps<typeof ScreensMap.GameCareerMobile.name>['navigation']>()
 
   const renderRank = useCallback((rank: number) => {
     const rankImage = rankImageMap.find((item) => item.rank === rank)
     if (rankImage) {
       return (
         <View style={styles.TopRanks}>
-          <CustomImage source={rankImage.imageUrl} resizeMode="center" />
+          <Image source={rankImage.imageUrl} resizeMode="contain" style={styles.RankImage} />
         </View>
       )
     }
@@ -46,10 +47,14 @@ const ListingCard = ({ data }: { data: SearchListingProps }): JSX.Element => {
     )
   }, [])
 
-  const navigateToCareers = (): void => {
-    navigation.navigate('GameCareer', {
-      userData: data
-    })
+  const navigateToGameCareer = () => {
+    if (!AppConfig.partnerName) {
+      navigation.navigate(ScreensMap.GameCareerMobile.name, {
+        userData: data
+      })
+    } else {
+      navigation.navigate(AppConfig.extraConfig?.careerScreenName, { userId: user_id, userName: username })
+    }
   }
 
   const renderProfile = useCallback(
@@ -68,7 +73,7 @@ const ListingCard = ({ data }: { data: SearchListingProps }): JSX.Element => {
   )
 
   return (
-    <TouchableOpacity style={styles.Container} key={user_id} onPress={navigateToCareers}>
+    <TouchableOpacity style={styles.Container} key={user_id} onPress={navigateToGameCareer}>
       <View style={styles.LeftSection}>
         <View style={styles.RankSection}>{renderRank(skillScoreRank)}</View>
         {renderProfile()}

@@ -1,9 +1,9 @@
 [
   {
-    "time": "2025-01-06T11:39:04.149Z",
-    "version": "1.0.1",
+    "time": "2025-01-10T14:44:25.596Z",
+    "version": "1.0.3",
     "changes": [
-      "Pokershot CICD"
+      "Performance improvements & bug fixes"
     ]
   }
 ]

@@ -35,7 +35,8 @@ export const API_PATH = {
   GET_OFP_STATS: '/v1/stats/open-face-poker',
   GET_TOURNAMENT_OVERVIEW: '/mycareer/tournament/v2/overview',
   GET_TOURNAMENT_SESSIONS: '/tournament/v2/tournamentdetails',
-  GET_TOURNAMENT_HAND_DETAIL: '/tournament/v1/tournamenthanddetails'
+  GET_TOURNAMENT_HAND_DETAIL: '/tournament/v1/tournamenthanddetails',
+  GET_ODDS: '/tools/v1/poker-odds'
 }
 
 // Axios config

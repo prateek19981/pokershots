@@ -8,11 +8,11 @@ import { CustomImage } from '@poker-shots/components'
 
 export interface InfoBoxItemInterface {
   title: string
-  value: string
+  value: string | number | null
   backgroundColor: string
   height?: number
   width?: number
-  chipContent?: string
+  chipContent?: string | number | null
   isTopHand?: boolean
   customInfoBoxContainerStyle?: StyleProp<ViewStyle>
   customInfoBoxTitleStyle?: StyleProp<TextStyle>

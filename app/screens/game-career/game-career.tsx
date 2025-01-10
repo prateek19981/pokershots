@@ -42,7 +42,7 @@ type GameCareerProps = {
   route: RouteProp<{ params: GameCareerRouteParams }, 'params'>
 }
 
-export const GameCareer = ({ route }: GameCareerProps): JSX.Element => {
+export const GameCareerMobile = ({ route }: GameCareerProps): JSX.Element => {
   const { params } = route
   const { userData } = params
 

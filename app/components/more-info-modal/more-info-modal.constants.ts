@@ -1,3 +1,4 @@
+// TODO: Get screen names from ScreenMap
 export const MORE_INFO_MODAL_CONFIG = [
   {
     section: 'Home',
@@ -41,7 +42,7 @@ export const MORE_INFO_MODAL_CONFIG = [
         navigationParams: { screen: 'PreflopRange' }
       },
       { title: 'Analyse Tagged Hands', iconName: 'bar-chart', navigationParams: { screen: 'AnalyseTaggedHandsScreen' } },
-      { title: 'Odds Calculator', iconName: 'calculator', navigationParams: null }
+      { title: 'Odds Calculator', iconName: 'calculator', navigationParams: { screen: 'OddsCalculator' } }
     ]
   },
   {

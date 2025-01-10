@@ -87,6 +87,10 @@ export enum CASH_INFO_BOX {
   WIN_RATE = 'Win Rate'
 }
 
+function addPlusSign(value: number, profitLoss: number) {
+  return profitLoss > 0 ? `+${value}` : profitLoss
+}
+
 export const getCashInfoBoxData = (
   data,
   height?: number,
@@ -106,7 +110,7 @@ export const getCashInfoBoxData = (
   {
     title: CASH_INFO_BOX.TOP_HAND,
     value: data?.topHand?.player_cards,
-    chipContent: kConverter(data?.topHand?.profit_loss),
+    chipContent: addPlusSign(kConverter(data?.topHand?.profit_loss), data?.topHand?.profit_loss),
     isTopHand: true,
     backgroundColor: colors.palette.green9B0,
     height,

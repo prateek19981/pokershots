@@ -1,12 +1,15 @@
 import { StyleSheet } from 'react-native'
 import { palette } from '../theme'
+import { Device } from '@poker-shots/utils'
 
 export const styles = StyleSheet.create({
   rootContainer: { flex: 1 },
   tabBarStyle: {
     position: 'absolute',
     justifyContent: 'center',
-    left: 16,
+    alignItems: 'center',
+    alignContent: 'center',
+    alignSelf: 'center',
     elevation: 10,
     backgroundColor: palette.blue04,
     borderRadius: 30,
@@ -16,7 +19,8 @@ export const styles = StyleSheet.create({
     shadowOpacity: 0.2,
     shadowRadius: 5,
     shadowOffset: { width: 0, height: 5 },
-    overflow: 'hidden'
+    overflow: 'hidden',
+    left: '12.5%'
   },
   tabBarIcon: {
     display: 'none'

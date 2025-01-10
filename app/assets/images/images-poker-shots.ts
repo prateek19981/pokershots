@@ -1,8 +1,10 @@
 import { getRemoteSource } from '@baazi-games/rn-utils-images'
 import { CustomImageSource } from '@poker-shots/components'
 import { config } from '@poker-shots/config'
+import { getSource } from '../../utils/device'
 
 export const AllImages = [
+  'image_desk',
   'splash_icon',
   'profile_bg',
   'supreme_hand',
@@ -40,11 +42,16 @@ export const AllImages = [
   'tournamentEntryIcon',
   'tournamentPrizeIcon',
   'tournamentTicketIcon',
-  'rank_one',
-  'rank_two',
-  'rank_three',
+  'rankOne',
+  'rankTwo',
+  'rankThree',
   'tournament_rank_icon',
-  'tournament_trophy'
+  'tournament_trophy',
+  'bookmark_icon',
+  'info_box_decorator',
+  'card_container',
+  'avatar_1',
+  'card_selected'
 ] as const
 
 export type ImageType = (typeof AllImages)[number]
@@ -90,24 +97,28 @@ export const remoteImageMap: Record<ImageType, { uri: string } | null> = {
   tournamentTicketIcon: getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/career-header/tournament-ticket-icon.web`),
 
   // rank images
-  rank_one: getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/rank/rank-1.webp`),
-  rank_two: getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/rank/rank-2.webp`),
-  rank_three: getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/rank/rank-3.webp`),
+  rankOne: getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/ranks/rank-1.webp`),
+  rankTwo: getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/ranks/rank-2.webp`),
+  rankThree: getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/ranks/rank-3.webp`),
 
   tournament_rank_icon: getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/tournament/rank-icon.webp`),
   tournament_trophy: getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/tournament/tournament-trophy.webp`),
   bomb_pot_bomb_icon: getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/hand-info/bomb-pot-bomb-icon.webp`),
   tags_bookmark: getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/hand-info/tags-bookmark.webp`),
   edit: getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/tagged-hands/edit.webp`),
-  tags_icon: getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/tagged-hands/tag.webp`)
+  tags_icon: getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/tagged-hands/tag.webp`),
 
+  avatar_1: getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/components/icon-avatar/avatar-17.webp`),
+  card_container: getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/icon-card/shadow/card-container.webp`),
+  image_desk: getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/odds-calculator/game-table.webp`),
+  card_selected: getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/icon-card/shadow/card-selected.webp`)
 }
 
 export type RemoteImageType = keyof typeof remoteImageMap
 
 const ImageMap = {}
 
-export const getImage = (key: ImageType | RemoteImageType): CustomImageSource => {
+export const getImage = (key: ImageType | RemoteImageType | string): CustomImageSource => {
   if (remoteImageMap[key] && !ImageMap[key]) {
     ImageMap[key] = remoteImageMap[key]
   }

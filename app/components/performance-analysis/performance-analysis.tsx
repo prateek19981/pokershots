@@ -144,7 +144,11 @@ export const PerformanceAnalysis = () => {
       errorInNumOfOpponentStats,
       errorInDurationStats,
       errorInSessionData,
-      errorInDeviceData
+      errorInDeviceData,
+      loadingNumOfOpponentStats,
+      loadingDurationStats,
+      loadingSessionData,
+      loadingDeviceData
     ]
   )
 
@@ -152,7 +156,16 @@ export const PerformanceAnalysis = () => {
     if (!(loadingDeviceData && loadingSessionData && loadingDurationStats && loadingNumOfOpponentStats)) {
       setData(getChartsData())
     }
-  }, [loadingDeviceData, loadingSessionData, loadingDurationStats, loadingNumOfOpponentStats])
+  }, [
+    loadingDeviceData,
+    loadingSessionData,
+    loadingDurationStats,
+    loadingNumOfOpponentStats,
+    numOfOpponentStats,
+    durationStats,
+    sessionData,
+    deviceData
+  ])
 
   if (loadingDeviceData && loadingSessionData && loadingDurationStats && loadingNumOfOpponentStats) {
     return (
@@ -170,13 +183,14 @@ export const PerformanceAnalysis = () => {
         chartName={item.chartName || item.key}
         horizontalChart={item.horizontalChart || false}
       />
-      <CustomTouchableOpacity
+      {/* Drag functionality commented as of now */}
+      {/* <CustomTouchableOpacity
         onPressIn={drag} // Trigger drag when button is pressed
         disabled={isActive}
         style={styles.DragButton}
       >
         <CustomFastText style={styles.ButtonText}>Drag</CustomFastText>
-      </CustomTouchableOpacity>
+      </CustomTouchableOpacity> */}
     </>
   )
 

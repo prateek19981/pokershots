@@ -29,6 +29,7 @@ import { GetTournamentOverview } from '../api-invokes/get-tournament-overview'
 import { GetTournamentSessions } from '../api-invokes/get-tournament-sessions'
 import { GetTournamentHandDetails } from '../api-invokes/get-tournament-hand-details'
 import { GetProfitLoss } from '../api-invokes/get-profit-loss'
+import { GetOddsPercentage } from '../api-invokes/get-odds-percentage'
 
 /**
  * Manages all requests to the API.
@@ -149,5 +150,8 @@ export class Api {
 
   static getTournamentHandDetails(payload): Promise<APIResult> {
     return new GetTournamentHandDetails().invoke(payload)
+  }
+  static getOddsPercentage(payload): Promise<APIResult> {
+    return new GetOddsPercentage().invoke(payload)
   }
 }

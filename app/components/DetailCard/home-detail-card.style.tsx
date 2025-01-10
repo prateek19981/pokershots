@@ -28,6 +28,11 @@ export const styles = StyleSheet.create({
     justifyContent: 'space-between'
   },
 
+  TimePlayedContainer: {
+    flexDirection: 'row',
+    alignItems: 'flex-end'
+  },
+
   containerWithoutStyles: {
     width: Device.screenWidth,
     marginBottom: 0,
@@ -35,10 +40,16 @@ export const styles = StyleSheet.create({
     borderRadius: 0
   } as ViewStyle,
 
-  heading: {
+  TimePlayed: {
     fontSize: 26,
     fontWeight: '800'
   } as ViewStyle,
+
+  TimePlayedSufix: {
+    fontSize: 16,
+    fontWeight: '500',
+    paddingBottom: 3
+  },
 
   ChildBox: {
     marginTop: 8

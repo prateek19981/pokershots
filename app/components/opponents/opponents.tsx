@@ -2,7 +2,7 @@ import { Api, AppConfig } from '@poker-shots/services'
 import { colors } from '@poker-shots/theme'
 import React, { useCallback, useState } from 'react'
 import { View, ActivityIndicator, Text } from 'react-native'
-import { useQueries } from '@tanstack/react-query'
+import { useQuery } from '@tanstack/react-query'
 import { styles } from './opponents.styles'
 import { OpponentsOverview } from './opponents-overview/opponents-overview'
 import PlayerStatsCard from './player-stats-card/player-stats-card'
@@ -14,40 +14,38 @@ export const Opponents = () => {
 
   const fetchOpponentStats = async () => {
     const result = await Api.getOpponentStats({ user_id: AppConfig.userId, opponent: toggleValue ? 'winner' : 'looser' })
-    return result
+    return result.msg
   }
+
+  const {
+    data: opponentStats,
+    isLoading: loadingOpponentStats,
+    error: errorInOpponentStats
+  } = useQuery({
+    queryKey: [toggleValue ? 'winner' : 'looser'],
+    queryFn: fetchOpponentStats
+  })
+
+  const { opponentUserIds, chartData } = opponentStats || {}
 
   const fetchOpponentOverallStats = async () => {
     const result = await Api.getOpponentOverallStats({
-      opponent_user_id: [3002715, 3422414, 3184369, 992540, 666440, 1593096, 3231828, 3190664, 4354755, 3292953],
+      opponent_user_id: opponentUserIds,
       user_id: AppConfig.userId
     })
     return result
   }
 
-  const results = useQueries({
-    queries: [
-      {
-        queryKey: [toggleValue ? 'winner' : 'looser'],
-        queryFn: fetchOpponentStats
-      },
-      {
-        queryKey: ['overallStats'],
-        queryFn: fetchOpponentOverallStats
-      }
-    ]
-  })
-
-  const [opponentStatsResult, opponentOverallStatsResult] = results || []
-
-  const { data: opponentStats, isLoading: loadingOpponentStats, error: errorInOpponentStats } = opponentStatsResult || {}
   const {
     data: opponentOverallStats,
     isLoading: loadingOpponentOverallStats,
     error: errorInOpponentOverallStats
-  } = opponentOverallStatsResult || {}
+  } = useQuery({
+    queryKey: [opponentUserIds?.join(',')],
+    queryFn: fetchOpponentOverallStats,
+    enabled: !!opponentUserIds?.length
+  })
 
-  const { msg: opponentStatsData } = opponentStats || []
   const { msg: opponentOverallStatsData } = opponentOverallStats || {}
 
   const renderToggleComponent = useCallback(
@@ -67,6 +65,14 @@ export const Opponents = () => {
     ),
     [toggleValue]
   )
+
+  if (errorInOpponentStats) {
+    return (
+      <View style={styles.LoaderContainer}>
+        <Text style={styles.NoDataText}>No Data Available for this filter</Text>
+      </View>
+    )
+  }
 
   if (loadingOpponentStats || loadingOpponentOverallStats) {
     return (
@@ -90,9 +96,9 @@ export const Opponents = () => {
   return (
     <>
       {renderToggleComponent()}
-      {opponentStatsData?.length ? (
+      {chartData?.length ? (
         <CustomFlashList
-          data={opponentStatsData}
+          data={chartData}
           renderItem={renderComponent}
           ListHeaderComponent={listHeaderComponent}
           keyExtractor={(item, index) => `${item.opponentUserName}${index}`}

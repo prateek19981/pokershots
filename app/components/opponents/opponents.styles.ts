@@ -15,9 +15,14 @@ export const styles = StyleSheet.create({
   },
 
   LoaderContainer: {
-    flex: 1,
+    flex: 0.9,
     justifyContent: 'center',
     alignItems: 'center'
+  },
+
+  NoDataText: {
+    color: colors.palette.grey909,
+    fontSize: 12
   },
 
   ToggleContainer: {
