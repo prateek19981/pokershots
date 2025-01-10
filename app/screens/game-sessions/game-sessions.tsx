@@ -142,7 +142,7 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
       end_date: filters.endDate ?? preFillFilters.endDate,
       user_id: AppConfig.userId,
       from: 0,
-      size: 100,
+      size: 10,
       buy_in_range: ['all'],
       minigames_type_id: ['all']
       // offset: pageParam,
