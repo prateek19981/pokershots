@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { ReactElement, useMemo } from 'react'
 import { Text, TouchableWithoutFeedback, View, StyleProp, TextStyle, ImageStyle } from 'react-native'
 import { styles } from './home-detail-card.style'
 import { DetailCardBanner } from '../DetailCardBanner'
@@ -9,7 +9,11 @@ import { CustomInfoBox, InfoBoxItemInterface } from '../CustomInfoBox'
 
 interface IHomeDetailCardProps {
   period?: string
-  timePlayed?: string
+  timePlayed?: {
+    days: number
+    hours: number
+    minutes: number
+  }
   infoBoxes: InfoBoxItemInterface[]
   onPress?: () => void
   showTimePlayed?: boolean
@@ -27,7 +31,11 @@ interface IHomeDetailCardProps {
 }
 
 export const HomeDetailCard: React.FC<IHomeDetailCardProps> = ({
-  timePlayed = '2232 Minutes',
+  timePlayed = {
+    hours: 0,
+    minutes: 0,
+    days: 0
+  },
   infoBoxes,
   onPress,
   showTimePlayed = true,
@@ -41,6 +49,28 @@ export const HomeDetailCard: React.FC<IHomeDetailCardProps> = ({
   customBannerSubTitleStyle,
   customBannerImageStyle
 }) => {
+  const TimePlayedComponent = useMemo(() => {
+    const components: ReactElement[] = []
+    if (timePlayed.days) {
+      components.push(< Text style={styles.TimePlayed} > {timePlayed.days}</Text>)
+      components.push(< Text style={styles.TimePlayedSufix} >d</Text>)
+    }
+    if (timePlayed.hours) {
+      components.push(< Text style={styles.TimePlayed} > {timePlayed.hours}</Text>)
+      components.push(< Text style={styles.TimePlayedSufix} >h</Text>)
+    }
+    if (timePlayed.minutes) {
+      components.push(< Text style={styles.TimePlayed} > {timePlayed.minutes}</Text>)
+      components.push(< Text style={styles.TimePlayedSufix} >m</Text>)
+    }
+    return <View style={styles.TimePlayedContainer}>
+      {components.map((component, index) => (
+        <View key={index}>
+          {component}
+        </View>
+      ))}
+    </View>
+  }, [timePlayed])
   return (
     <TouchableWithoutFeedback onPress={onPress}>
       <View style={[styles.detailsContainer, !showHomeDetailsContainer && styles.containerWithoutStyles]}>
@@ -50,9 +80,7 @@ export const HomeDetailCard: React.FC<IHomeDetailCardProps> = ({
               <Text>Time Played</Text>
               <Icon name={'chevron-right'} size={20} color={colors.palette.black} />
             </View>
-            <View>
-              <Text style={styles.heading}>{timePlayed}</Text>
-            </View>
+            {TimePlayedComponent}
           </>
         )}
         <CustomInfoBox infoBoxes={infoBoxes} customInfoBoxesContainerStyle={styles.ChildBox} />

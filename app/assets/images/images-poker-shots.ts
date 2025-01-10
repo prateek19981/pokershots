@@ -107,7 +107,7 @@ export type RemoteImageType = keyof typeof remoteImageMap
 
 const ImageMap = {}
 
-export const getImage = (key: ImageType | RemoteImageType): CustomImageSource => {
+export const getImage = (key: ImageType | RemoteImageType | string): CustomImageSource => {
   if (remoteImageMap[key] && !ImageMap[key]) {
     ImageMap[key] = remoteImageMap[key]
   }

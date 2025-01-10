@@ -56,7 +56,6 @@ export const ProfileHeader: React.FC<ProfileCardProps> = ({ userDetails }) => {
     profilePicture,
     username,
     skillScore,
-    rank,
     backgroundImage
   } = userDetails || {}
 
@@ -64,7 +63,7 @@ export const ProfileHeader: React.FC<ProfileCardProps> = ({ userDetails }) => {
     <ImageBackground source={backgroundImage} style={styles.background}>
       <SafeAreaView>
         <View style={styles.container}>
-          <SVGS.CircleGradientIcon imageSource={profilePicture} imageStyle={styles.profilePicture}/>
+          <SVGS.CircleGradientIcon imageSource={profilePicture} imageStyle={styles.profilePicture} />
           <View style={styles.profileContainer}>
             <Text style={styles.username}>{username}</Text>
             <View style={styles.infoContainer}>
@@ -74,13 +73,6 @@ export const ProfileHeader: React.FC<ProfileCardProps> = ({ userDetails }) => {
                 </Text>
                 <Text style={styles.value}>{skillScore}</Text>
                 <TriangleView size={15} color={palette.green65} direction={TriangleDirection.UP} />
-              </View>
-              <View style={styles.pill}>
-                <Text style={styles.label}>
-                  Rank:
-                </Text>
-                <Text style={styles.value}>{rank}</Text>
-                <TriangleView size={15} color={palette.redD5} direction={TriangleDirection.DOWN} />
               </View>
             </View>
           </View>

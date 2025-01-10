@@ -250,7 +250,7 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
     if (isTournament) {
       return tournamentSessionsList?.pages.flatMap((page) => page?.record) || []
     }
-    return gameSessionsList?.pages.flatMap((page) => page?.records) || []
+    return gameSessionsList?.pages?.flatMap((page) => page?.records) || []
   }, [isTournament, tournamentSessionsList, gameSessionsList])
 
   const totalSessionsCount = useMemo(() => {
@@ -290,26 +290,22 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
     if (!isSessionsLoading && hasNextPage) return <ListShimmerCardLoader />
   }, [hasNextPage, isSessionsLoading])
 
-  const HandListingComponent = (
-    <CustomFlashList
-      data={gameSessionData}
-      renderItem={renderItem}
-      estimatedItemSize={150}
-      keyExtractor={(_, index) => index.toString()}
-      ItemSeparatorComponent={renderItemSeperator}
-      onEndReached={onEndReachedHandListing}
-      contentContainerStyle={styles.FlatListContainer}
-      onEndReachedThreshold={0.5}
-      nestedScrollEnabled={true}
-      ListHeaderComponent={renderListHeaderComponents}
-      ListFooterComponent={renderFooterComponent}
-    />
-  )
-
   return (
     <View style={styles.mainContainer}>
       <ScreenHeader title={isTournament ? 'Tournament Sessions' : 'Cash Game Sessions'} />
-      {HandListingComponent}
+      <CustomFlashList
+        data={gameSessionData}
+        renderItem={renderItem}
+        estimatedItemSize={150}
+        keyExtractor={(_, index) => index.toString()}
+        ItemSeparatorComponent={renderItemSeperator}
+        onEndReached={onEndReachedHandListing}
+        contentContainerStyle={styles.FlatListContainer}
+        onEndReachedThreshold={0.5}
+        nestedScrollEnabled={true}
+        ListHeaderComponent={renderListHeaderComponents}
+        ListFooterComponent={renderFooterComponent}
+      />
       <SortingFilterModal
         isVisible={filterSortingDetails.isVisible}
         filterDetails={filterSortingDetails}

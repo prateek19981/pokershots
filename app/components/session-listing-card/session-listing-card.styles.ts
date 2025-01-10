@@ -38,12 +38,12 @@ export const styles = StyleSheet.create({
     paddingHorizontal: Device.horizontalScale(15)
   } as ViewStyle,
 
-  TopContainerGoldRank : {
+  TopContainerGoldRank: {
     backgroundColor: colors.palette.yellowFBA9,
     borderColor: colors.palette.yellowFBA9
   } as ViewStyle,
 
-  TopContainerSilverRank : {
+  TopContainerSilverRank: {
     backgroundColor: colors.palette.greyE9E,
     borderColor: colors.palette.greyE9E
   } as ViewStyle,
@@ -86,7 +86,6 @@ export const styles = StyleSheet.create({
   GameDetailsContainer: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 26,
     justifyContent: 'space-between'
   } as ViewStyle,
 

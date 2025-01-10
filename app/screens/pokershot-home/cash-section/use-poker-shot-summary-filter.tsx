@@ -114,7 +114,7 @@ export const usePokerShotSummaryFilter = ({
   }
 
   const setFilterType = (filterType: keyof typeof ToggleConstants) => {
-    const { startDate, endDate } = getDateRange({ filterType })
+    const { startDate, endDate } = getDateRange({ filterType, startDate: defaultStartDate, endDate: defaultEndDate })
     setFilters((filters) => ({ ...filters, filterType, startDate, endDate }))
   }
 
@@ -152,12 +152,14 @@ export const usePokerShotSummaryFilter = ({
   }, [datePickerStartDate, datePickerEndDate, isOpen])
 
   useEffect(() => {
-    const { startDate, endDate } = getDateRange({ filterType: defaultSelection })
-    setFilters({
-      filterType: defaultSelection,
-      startDate,
-      endDate
-    })
+    const { startDate, endDate } = getDateRange({ filterType: defaultSelection, startDate: defaultStartDate, endDate: defaultEndDate })
+    if (startDate && endDate) {
+      setFilters({
+        filterType: defaultSelection,
+        startDate,
+        endDate
+      })
+    }
   }, [defaultSelection])
 
   return {

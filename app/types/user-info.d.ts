@@ -24,6 +24,11 @@ export interface UserData {
   rank: UserRank
 }
 
+type Range<N extends number, A extends unknown[] = []> =
+  A['length'] extends N
+    ? A['length']
+    : A['length'] | Range<N, [unknown, ...A]>;
+
 // User rank object
 export interface UserRank {
   user_id: number
@@ -32,6 +37,6 @@ export interface UserRank {
   rank_difference: number
   record_date: string // Date in ISO format
   username: string
-  avatar_img: string
+  avatar_img: Exclude<Range<28>, 0>
   redirect: string
 }

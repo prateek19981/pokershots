@@ -43,11 +43,13 @@ const PlayerStatsCard = (props: PlayerStatsCardProps) => {
       <View style={styles.Header}>
         <CustomImage source={getAvatarImage(getAvatarIcon(opponentUserAvatar))} style={styles.UserAvatar} />
         <Text style={styles.Username}>{opponentUserName}</Text>
-        {isAggresive ? (
-          <View style={styles.TagContainer}>
-            <Text style={styles.Tag}>{'Aggresive'}</Text>
-          </View>
-        ) : null}
+        {isAggresive
+          ? (
+            <View style={styles.TagContainer}>
+              <Text style={styles.Tag}>{'Aggresive'}</Text>
+            </View>
+          )
+          : null}
       </View>
 
       <View style={styles.HorizontalDivider} />

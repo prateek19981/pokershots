@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react'
+import React, { FC, useMemo } from 'react'
 import { View } from 'react-native'
 import { ProfileHeader, LoaderView, NetworkError } from '@poker-shots/components'
 import { getAvatarImage, getImage } from '@poker-shots/assets'
@@ -11,9 +11,9 @@ import { PokerShotsHomeNavigator } from '../../navigation/pokershots-home-naviga
 import { Section } from './pokershot-home.utils'
 
 // Screens
-export const PokerShotHome = () => {
+export const PokerShotHome: FC<null> = () => {
   const fetchUserData = async () => {
-    const result = await Api.getUserInfo({ user_id: AppConfig.userId })
+    const result = await Api.getUserInfo({})
     const userData = result?.response?.data?.[0]
     if (userData && userData.rank && userData.rank.user_id) {
       AppConfig.userId = userData.rank.user_id
@@ -28,9 +28,9 @@ export const PokerShotHome = () => {
 
   const userDetails = useMemo(
     () => ({
-      profilePicture: getAvatarImage(`image_avatar_${data?.rank?.avatar_img}`),
+      profilePicture: getAvatarImage(data?.rank?.avatar_img ? `image_avatar_${data?.rank?.avatar_img}` : 'none'),
       username: data?.username,
-      skillScore: Math.floor(data?.rank?.cumulative_score),
+      skillScore: Math.floor(data?.rank?.cumulative_score ?? 0),
       rank: data?.rank?.rank,
       backgroundImage: getImage('profile_bg')
     }),

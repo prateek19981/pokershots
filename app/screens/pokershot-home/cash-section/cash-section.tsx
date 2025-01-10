@@ -54,7 +54,7 @@ export const CashComponentSection: React.FC<CashComponentSectionProps> = ({ sect
     queryFn: fetchPokerShotsTournamentSummary
   })
 
-  const getTimePlayer = useCallback((data) => `${data?.timePlayed}`, [])
+  const getTimePlayer = useCallback((data) => data?.formattedTimePlayed, [])
 
   const navigateToSessionDetails = (isTournament: boolean, isLast?: boolean) =>
     navigation.navigate(ScreensMap.GameSessions.name, {
@@ -85,7 +85,7 @@ export const CashComponentSection: React.FC<CashComponentSectionProps> = ({ sect
           />
           {isTournament
             ? (
-              <HomeDetailCard
+              !!tournamentSummaryData && <HomeDetailCard
                 showTimePlayed={false}
                 showBanner={true}
                 onPress={() => navigateToSessionDetails(true)}
