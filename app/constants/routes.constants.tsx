@@ -113,6 +113,12 @@ export const ScreensMap = {
     label: 'Analyse Tagged Hands',
     route: '/analyse-tagged-hands',
     component: Screens.AnalyseTaggedHands
+  },
+  OddsCalculator: {
+    name: 'OddsCalculator',
+    label: 'Odds Calculator',
+    route: '/odds-calculator',
+    component: Screens.OddsCalculator
   }
 } as const
 
@@ -134,7 +140,8 @@ const createWebRoutes = () => ({
     [ScreensMap.SessionDetails.name]: ScreensMap.SessionDetails.route,
     [ScreensMap.GameCareerMobile.name]: ScreensMap.GameCareerMobile.route,
     [ScreensMap.AskBaaziScreen.name]: ScreensMap.AskBaaziScreen.route,
-    [ScreensMap.HandInfoScreen.name]: ScreensMap.HandInfoScreen.route
+    [ScreensMap.HandInfoScreen.name]: ScreensMap.HandInfoScreen.route,
+    [ScreensMap.OddsCalculator.name]: ScreensMap.OddsCalculator.route
   }
 })
 

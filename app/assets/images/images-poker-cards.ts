@@ -1,4 +1,4 @@
-import { getRemoteSource } from '@poker-shots/utils'
+import { getRemoteSource, getSource } from '@poker-shots/utils'
 import { STATIC_IMAGE_CONFIG_BASE_URL } from './images-poker-shots'
 
 export const AllDecks = ['classic', 'bigFoot', 'fourColor', 'fullColor', 'tabIcons'] as const
@@ -63,6 +63,10 @@ export const AllCards = [
   'JS',
   'KS',
   'QS',
+  'OC',
+  'OD',
+  'OS',
+  'OH',
   ''
 ] as const
 export type CardType = (typeof AllCards)[number]
@@ -77,6 +81,8 @@ const getClassicCardImageResource = (cardType: CardType) => {
       return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/icon-card/back/back-1.webp`)
     case 'CBH':
       return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/icon-card/back/back-hand-history.webp`)
+    case 'OC':
+      return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/icon-card/open/OC.webp`)
     case '2C':
       return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/icon-card/line/deck-1/2C.webp`)
     case '3C':
@@ -105,6 +111,8 @@ const getClassicCardImageResource = (cardType: CardType) => {
     case 'QC':
       return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/icon-card/line/deck-1/QC.webp`)
 
+    case 'OD':
+      return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/icon-card/open/OD.webp`)
     case '2D':
       return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/icon-card/line/deck-1/2D.webp`)
     case '3D':
@@ -133,6 +141,8 @@ const getClassicCardImageResource = (cardType: CardType) => {
     case 'QD':
       return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/icon-card/line/deck-1/QD.webp`)
 
+    case 'OH':
+      return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/icon-card/open/OH.webp`)
     case '2H':
       return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/icon-card/line/deck-1/2H.webp`)
     case '3H':
@@ -161,6 +171,8 @@ const getClassicCardImageResource = (cardType: CardType) => {
     case 'QH':
       return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/icon-card/line/deck-1/QH.webp`)
 
+    case 'OS':
+      return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/icon-card/open/OS.webp`)
     case '2S':
       return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/icon-card/line/deck-1/2S.webp`)
     case '3S':

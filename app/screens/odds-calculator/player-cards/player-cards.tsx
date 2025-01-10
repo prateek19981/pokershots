@@ -1,0 +1,122 @@
+import React from 'react'
+import { Text, View } from 'react-native'
+import Animated, { interpolate, useAnimatedStyle } from 'react-native-reanimated'
+import { getImage } from '../../../assets/images'
+import { CustomImage } from '../../../components/custom-image'
+import { CustomTouchableOpacity } from '../../../components/custom-touchable-opacity'
+import { Device } from '../../../utils/device'
+import { getPointCoordinates, PlayerPoints } from '../layout'
+import { NUMBER_OF_DEAL_CARDS, styles } from './player-cards.styles'
+import { CARD_ASPECT_RATIO, CARD_HEIGHT, CARD_WIDTH } from '../odds-calculator.styles'
+import { IconCard } from '../../../components/icon-card'
+import { APIResult } from '@poker-shots/types'
+
+export interface Probabilities {
+  player_id: number
+  tiePer: number
+  winPer: number
+  winChance: number
+}
+
+interface PlayerCardInterface {
+  points: PlayerPoints
+  playerCards: { [key: number]: string[] }
+  percentages: APIResult | {}
+  selectedCardPosition: { playerIndex: number; cardIndex: number } | null
+  onEmptyCardSelect: (playerIndex: number, cardIndex: number) => void
+  showStats: boolean
+}
+
+export const PlayerCards = (props: PlayerCardInterface) => {
+  const { points, playerCards, selectedCardPosition, onEmptyCardSelect, percentages = [], showStats = false } = props
+
+  const handleEmptyCardTap = (playerIndex: number, cardIndex: number) => {
+    onEmptyCardSelect(playerIndex, cardIndex)
+  }
+
+  const getAnimatedStyle = (playerIndex: number, cardIndex: number) =>
+    useAnimatedStyle(() => {
+      const isSelected = selectedCardPosition?.playerIndex === playerIndex && selectedCardPosition?.cardIndex === cardIndex
+      const width = interpolate(isSelected ? 1 : 0, [0, 1], [CARD_WIDTH, CARD_WIDTH + 5])
+      const height = interpolate(isSelected ? 1 : 0, [0, 1], [CARD_HEIGHT, (CARD_WIDTH + 5) / CARD_ASPECT_RATIO])
+      const translateY = interpolate(isSelected ? 1 : 0, [0, 1], [0, -6]) // Adjust this value for upward movement
+
+      return {
+        width,
+        height,
+        transform: [{ translateY }]
+      }
+    })
+
+  const animateHighlightCard = (playerIndex: number, cardIndex: number) =>
+    useAnimatedStyle(() => {
+      const isSelected = selectedCardPosition?.playerIndex === playerIndex && selectedCardPosition?.cardIndex === cardIndex
+      return {
+        opacity: interpolate(isSelected ? 1 : 0, [0, 1], [0, 1])
+      }
+    })
+
+  return (
+    <>
+      {points.seats?.map((point, playerIndex) => {
+        const params = point.params
+        const seatShiftTimeline = point.seatShiftTimeline
+
+        const containerStyle = useAnimatedStyle(() => {
+          const coords = getPointCoordinates(params.value, seatShiftTimeline)
+
+          return {
+            transform: [
+              { translateX: coords.translateX },
+              { translateY: coords.translateY + (Device.isAndroid && -32 * Device.tableScale) }
+            ]
+          }
+        })
+
+        return (
+          <Animated.View key={playerIndex} style={[styles.CardsContainer, containerStyle]}>
+            <View style={styles.Center}>
+              <View style={styles.Flex}>
+                {Array.from({ length: NUMBER_OF_DEAL_CARDS }, (_, cardIndex) => {
+                  const card = playerCards[playerIndex]?.[cardIndex] // Get the card if assigned
+                  return (
+                    <CustomTouchableOpacity
+                      key={`${playerIndex}-${cardIndex}`}
+                      onPress={() => handleEmptyCardTap(playerIndex, cardIndex)} // Only select empty cards
+                    >
+                      <Animated.View style={[styles.CardContainer, getAnimatedStyle(playerIndex, cardIndex)]}>
+                        {card ? (
+                          <IconCard cardType={card as any} style={styles.Card} />
+                        ) : (
+                          <CustomImage source={getImage('card_container')} style={styles.Card} contentFit="fill" />
+                        )}
+                        <Animated.View style={[styles.HighlightCard, animateHighlightCard(playerIndex, cardIndex)]}>
+                          <CustomImage source={getImage('card_selected')} style={styles.Card} contentFit="fill" />
+                        </Animated.View>
+                      </Animated.View>
+                    </CustomTouchableOpacity>
+                  )
+                })}
+              </View>
+            </View>
+            <View style={styles.PlayerText}>
+              <Text style={styles.PlayerTextInner}>Player {playerIndex + 1}</Text>
+              {Array.isArray(percentages?.data) && percentages?.data?.[0]?.hands[playerIndex]?.player_id && showStats ? (
+                <View style={styles.PercentageContainer}>
+                  <View style={styles.StatContainer}>
+                    <Text style={styles.Percentage}>Win</Text>
+                    <Text style={styles.Percentage}>{`${percentages?.data[0]?.hands[playerIndex]?.winPer}%`}</Text>
+                  </View>
+                  <View style={styles.StatContainer}>
+                    <Text style={styles.Percentage}>Tie</Text>
+                    <Text style={styles.Percentage}>{`${percentages?.data[0]?.hands[playerIndex]?.tiePer}%`}</Text>
+                  </View>
+                </View>
+              ) : null}
+            </View>
+          </Animated.View>
+        )
+      })}
+    </>
+  )
+}

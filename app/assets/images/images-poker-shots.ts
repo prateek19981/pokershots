@@ -1,8 +1,10 @@
 import { getRemoteSource } from '@baazi-games/rn-utils-images'
 import { CustomImageSource } from '@poker-shots/components'
 import { config } from '@poker-shots/config'
+import { getSource } from '../../utils/device'
 
 export const AllImages = [
+  'image_desk',
   'splash_icon',
   'profile_bg',
   'supreme_hand',
@@ -43,9 +45,13 @@ export const AllImages = [
   'rankOne',
   'rankTwo',
   'rankThree',
-  'lb_rank_1',
   'tournament_rank_icon',
-  'tournament_trophy'
+  'tournament_trophy',
+  'bookmark_icon',
+  'info_box_decorator',
+  'card_container',
+  'avatar_1',
+  'card_selected'
 ] as const
 
 export type ImageType = (typeof AllImages)[number]
@@ -100,7 +106,12 @@ export const remoteImageMap: Record<ImageType, { uri: string } | null> = {
   bomb_pot_bomb_icon: getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/hand-info/bomb-pot-bomb-icon.webp`),
   tags_bookmark: getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/hand-info/tags-bookmark.webp`),
   edit: getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/tagged-hands/edit.webp`),
-  tags_icon: getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/tagged-hands/tag.webp`)
+  tags_icon: getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/tagged-hands/tag.webp`),
+
+  avatar_1: getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/components/icon-avatar/avatar-17.webp`),
+  card_container: getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/icon-card/shadow/card-container.webp`),
+  image_desk: getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/odds-calculator/game-table.webp`),
+  card_selected: getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/icon-card/shadow/card-selected.webp`)
 }
 
 export type RemoteImageType = keyof typeof remoteImageMap

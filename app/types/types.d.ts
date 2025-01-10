@@ -15,7 +15,9 @@ export interface User {
 export type TransformResponseType = (...args) => ObjectInterface
 
 export interface BaseApiHandler {
-  invoke: ((payload?: any, transformResponse?: TransformResponseType) => Promise<any>) | ((transformResponse?: TransformResponseType) => Promise<any> )
+  invoke:
+    | ((payload?: any, transformResponse?: TransformResponseType) => Promise<any>)
+    | ((transformResponse?: TransformResponseType) => Promise<any>)
   formatRequest?: (request: any) => any
   formatResponse?: (response: any) => any
 }
@@ -35,6 +37,7 @@ export interface Response<K> {
 export type APIResult = {
   kind: API_TYPE_OK
   msg: ObjectInterface
+  data?: any
 }
 
 export type GetUserResult = {
@@ -108,16 +111,22 @@ export enum AuthType {
 
 export type configType = 'qa' | 'prod' | 'staging'
 
-export type commonRequestParamsType = {
-  app_instance_id: string
-  app_type: number
-} | {
-  ga_client_id: string
-} | {}
+export type commonRequestParamsType =
+  | {
+      app_instance_id: string
+      app_type: number
+    }
+  | {
+      ga_client_id: string
+    }
+  | {}
 
 export type getNewIdTokenFunctionType = () => Promise<string>
 
-export type getDecodedTokenFunctionType = () => Promise<{
-  issuedAtTime: string
-  expirationTime: string
-} | ObjectType>
+export type getDecodedTokenFunctionType = () => Promise<
+  | {
+      issuedAtTime: string
+      expirationTime: string
+    }
+  | ObjectType
+>

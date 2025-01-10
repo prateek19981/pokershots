@@ -18,7 +18,7 @@ export const SearchAndCompare = (): JSX.Element => {
   const fetchSearchData = async ({ pageParam = 0 }: { pageParam: number }): Promise<APIResult | APIError> => {
     const payload = {
       query: searchValue,
-      offset: pageParam,
+      offset: pageParam / 30,
       limit: 30
     }
     const result = await Api.getSearchResult(payload)
