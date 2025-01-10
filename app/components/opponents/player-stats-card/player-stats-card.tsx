@@ -18,7 +18,7 @@ const PlayerStatsCard = (props: PlayerStatsCardProps) => {
 
   const {
     handsWon = '0',
-    isAggresive = false,
+    isAggressive = false,
     numberOfHands = '0',
     opponentUserAvatar,
     opponentUserName = 'Opponent',
@@ -43,13 +43,11 @@ const PlayerStatsCard = (props: PlayerStatsCardProps) => {
       <View style={styles.Header}>
         <CustomImage source={getAvatarImage(getAvatarIcon(opponentUserAvatar))} style={styles.UserAvatar} />
         <Text style={styles.Username}>{opponentUserName}</Text>
-        {isAggresive
-          ? (
-            <View style={styles.TagContainer}>
-              <Text style={styles.Tag}>{'Aggresive'}</Text>
-            </View>
-          )
-          : null}
+        {isAggressive ? (
+          <View style={styles.TagContainer}>
+            <Text style={styles.Tag}>{'Aggressive'}</Text>
+          </View>
+        ) : null}
       </View>
 
       <View style={styles.HorizontalDivider} />
