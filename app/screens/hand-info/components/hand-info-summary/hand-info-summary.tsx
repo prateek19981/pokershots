@@ -7,7 +7,7 @@ import { convertNumberToCommasKLC } from '@baazi-games/js-common-utils'
 import { groupBy, transformCardMapping } from '@poker-shots/utils'
 import { getFormattedGameBalance } from '@poker-shots/utils'
 
-import { styles } from './hand-info-summary.styles'
+import { makeStyles } from './hand-info-summary.styles'
 import { CardType, getImage } from '@poker-shots/assets'
 import { ThemeColor } from '../hand-info-details/hand-info-details.props'
 import { HandInfoDetailsResponse } from '../../../../types/hand-info-details.type'
@@ -39,6 +39,8 @@ const HandRecord = ({
   const isWinning = player_won_amount > 0
   const isFolded = Array.isArray(player_cards) ? player_cards.includes('folded') : false
   const playerCards = transformCardMapping(player_cards)
+
+  const styles = makeStyles(rit)
 
   // const currentTheme = store.PokerTables.pokerTableSettings.currentTheme
   const currentTheme = { backCardType: 'classic', backgroundType: 'classic', frontCardType: 'classic' }
@@ -149,22 +151,6 @@ export const HandInfoSummary: React.FC<SummaryProps> = (props: SummaryProps) => 
   const isSummaryScreen = true
   const { tagsDetails, handInfoDetails, displayTags = true } = props
 
-  const handData = {
-    blinds: '0.50/1.00',
-    big_blind: 1.0,
-    small_blind: '0.50',
-    ante: '0',
-    hand_id: '168707643',
-    rit_game: false,
-    community_cards: [],
-    community_cards_rit: [],
-    evUsed: false,
-    splashDropped: false,
-    megaSplashDropped: false,
-    splashAmount: 0,
-    isBombPot: false,
-    bombAnte: 0
-  }
   const containerStyle = {}
 
   const { big_blind, hand_id, community_cards, community_cards_rit, rit_game, total_pot, summary } = handInfoDetails
@@ -172,65 +158,14 @@ export const HandInfoSummary: React.FC<SummaryProps> = (props: SummaryProps) => 
   const communityCards = transformCardMapping(community_cards)
   const CommunityCardsRit = transformCardMapping(community_cards_rit)
 
-  //   const summaryData = store.GamingHistoryStore.handsData[hand_id]?.summaryList || []
-  const summaryData = [
-    {
-      player_user_id: 4330577,
-      player_username: 'exaltedStrength',
-      player_position: 'BTN',
-      player_win_type: null,
-      player_cards: ['6D', 'AH'],
-      seatId: 1,
-      player_won_amount: null,
-      megaSplashDropped: false,
-      splashDropped: false,
-      splashAmount: 0,
-      splashPotAmount: -0.5
-    },
-    {
-      player_user_id: 4330577,
-      player_username: 'exaltedStrength',
-      player_position: 'BTN',
-      player_win_type: null,
-      player_cards: ['6D', 'AH'],
-      seatId: 1,
-      player_won_amount: null,
-      megaSplashDropped: false,
-      splashDropped: false,
-      splashAmount: 0,
-      splashPotAmount: -0.5
-    }
-  ]
+  const styles = makeStyles(rit_game === 1)
 
-  //   const currentTheme = store.PokerTables.pokerTableSettings.currentTheme
   const currentTheme = { backCardType: 'classic', backgroundType: 'classic', frontCardType: 'classic' }
 
   const { frontCardType, backCardType } = currentTheme
 
-  // const userHands: any = groupBy(summaryData, 'username')
-  // const ritUsers: Array<ObjectType> = []
-
-  // if (tableRitCards.length > 0) {
-  //   Object.keys(userHands).forEach((userHand) => {
-  //     const winLossRoundOne = parseFloat(userHands[userHand][0]?.winLoss) || 0
-  //     const winLossRoundTwo = parseFloat(userHands[userHand][1]?.winLoss) || 0
-
-  //     const pushed: ObjectType = {
-  //       ...userHands[userHand][0],
-  //       winType: userHands[userHand][0]?.winType
-  //         ? `${userHands[userHand][0]?.winType || ''}, ${userHands[userHand][1]?.winType || ''}`
-  //         : '',
-  //       winLoss: (winLossRoundOne + winLossRoundTwo).toString()
-  //     }
-  //     ritUsers.push(pushed)
-  //   })
-  // }
-
-  // const summaryDataToRender = tableRitCards.length > 0 ? ritUsers : summaryData
-
   const renderItem = useRef(({ item, index }) => {
-    // const lastItemIndex = summaryDataToRender.length - 1 === index
-    const lastItemIndex = summaryData.length - 1 === index
+    const lastItemIndex = summary.length - 1 === index
     return <HandRecord key={index} {...item} big_blind={big_blind} lastItem={lastItemIndex} rit={rit_game} />
   }).current
 

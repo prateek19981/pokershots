@@ -34,7 +34,7 @@ import { getTournamentInfoBoxData, getCashInfoBoxData } from '../pokershot-home'
 import { ProfitLossChart } from './profit-loss-charts'
 import moment from 'moment'
 
-const INFO_BOX_HEIGHT = 78
+const INFO_BOX_HEIGHT = 100
 const INFO_BOX_WIDTH = 170
 
 const useFilterStore = create<FilterStore>()(
