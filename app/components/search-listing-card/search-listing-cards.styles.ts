@@ -42,6 +42,11 @@ export const styles = StyleSheet.create({
     alignItems: 'center'
   } as ViewStyle,
 
+  RankImage: {
+    width: 28,
+    height: 28
+  } as ImageStyle,
+
   AvatarSection: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -86,5 +91,4 @@ export const styles = StyleSheet.create({
     color: colors.palette.blue04,
     fontSize: 12
   } as TextStyle
-
 })

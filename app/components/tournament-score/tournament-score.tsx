@@ -11,18 +11,20 @@ interface ImageMapProps {
   imageUrl: CustomImageSource | string
 }
 
-export const rankImageMap: ImageMapProps[] = [{
-  rank: 1,
-  imageUrl: getImage('rank_one')
-},
-{
-  rank: 2,
-  imageUrl: getImage('rank_two')
-},
-{
-  rank: 3,
-  imageUrl: getImage('rank_three')
-}]
+export const rankImageMap: ImageMapProps[] = [
+  {
+    rank: 1,
+    imageUrl: getImage('rankOne')
+  },
+  {
+    rank: 2,
+    imageUrl: getImage('rankTwo')
+  },
+  {
+    rank: 3,
+    imageUrl: getImage('rankThree')
+  }
+]
 
 interface TournamentScoreProps {
   rank: number
@@ -68,27 +70,25 @@ const TournamentScoreComponent = (props: TournamentScoreProps): JSX.Element => {
       </View>
       <View style={styles.NameContainer}>
         <View style={styles.NameDateContainer}>
-          <CustomFastText
-            style={styles.TournamentName}
-            numberOfLines={1}
-            ellipsizeMode='tail'> {tournamentName}</CustomFastText>
-          <CustomFastText style={styles.Date}>
-            {moment(date).format('DD,MMM,YYYY')}
+          <CustomFastText style={styles.TournamentName} numberOfLines={1} ellipsizeMode="tail">
+            {' '}
+            {tournamentName}
           </CustomFastText>
+          <CustomFastText style={styles.Date}>{moment(date).format('DD,MMM,YYYY')}</CustomFastText>
         </View>
         <View style={styles.Divider} />
-        {
-          prizeCoinTypeId === 8
-            ? <TicketPrize />
-            : (
-              <View style={styles.PrizeContainer}>
-                <CustomImage source={getImage('tournamentTicketIcon')} style={styles.PrizeImage} />
-                <CustomFastText style={styles.Prize}>
-                  {'\u20B9'}{convertNumberToCommasKLC(prize, false, true)}{ }
-                </CustomFastText>
-              </View>
-            )
-        }
+        {prizeCoinTypeId === 8 ? (
+          <TicketPrize />
+        ) : (
+          <View style={styles.PrizeContainer}>
+            <CustomImage source={getImage('tournamentTicketIcon')} style={styles.PrizeImage} />
+            <CustomFastText style={styles.Prize}>
+              {'\u20B9'}
+              {convertNumberToCommasKLC(prize, false, true)}
+              {}
+            </CustomFastText>
+          </View>
+        )}
       </View>
     </CustomShadowedView>
   )

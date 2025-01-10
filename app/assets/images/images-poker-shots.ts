@@ -40,9 +40,10 @@ export const AllImages = [
   'tournamentEntryIcon',
   'tournamentPrizeIcon',
   'tournamentTicketIcon',
-  'rank_one',
-  'rank_two',
-  'rank_three',
+  'rankOne',
+  'rankTwo',
+  'rankThree',
+  'lb_rank_1',
   'tournament_rank_icon',
   'tournament_trophy'
 ] as const
@@ -90,9 +91,9 @@ export const remoteImageMap: Record<ImageType, { uri: string } | null> = {
   tournamentTicketIcon: getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/career-header/tournament-ticket-icon.web`),
 
   // rank images
-  rank_one: getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/rank/rank-1.webp`),
-  rank_two: getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/rank/rank-2.webp`),
-  rank_three: getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/rank/rank-3.webp`),
+  rankOne: getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/ranks/rank-1.webp`),
+  rankTwo: getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/ranks/rank-2.webp`),
+  rankThree: getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/ranks/rank-3.webp`),
 
   tournament_rank_icon: getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/tournament/rank-icon.webp`),
   tournament_trophy: getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/tournament/tournament-trophy.webp`),
@@ -100,7 +101,6 @@ export const remoteImageMap: Record<ImageType, { uri: string } | null> = {
   tags_bookmark: getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/hand-info/tags-bookmark.webp`),
   edit: getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/tagged-hands/edit.webp`),
   tags_icon: getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/tagged-hands/tag.webp`)
-
 }
 
 export type RemoteImageType = keyof typeof remoteImageMap

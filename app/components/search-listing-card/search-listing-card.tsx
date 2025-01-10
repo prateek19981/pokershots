@@ -1,9 +1,9 @@
 import { Device, SearchListingProps } from '@poker-shots/utils'
 import React, { memo, JSX, useCallback } from 'react'
 import { styles } from './search-listing-cards.styles'
-import { Text, TouchableOpacity, View } from 'react-native'
+import { Image, Text, TouchableOpacity, View } from 'react-native'
 import { CustomImage } from '@poker-shots/components'
-import { getAvatarIcon, getAvatarImage } from '@poker-shots/assets'
+import { getAvatarIcon, getAvatarImage, getImage } from '@poker-shots/assets'
 import { LinearGradient } from 'expo-linear-gradient'
 import { colors } from '@poker-shots/theme'
 import { useNavigation } from '@react-navigation/native'
@@ -34,7 +34,7 @@ const ListingCard = ({ data }: { data: SearchListingProps }): JSX.Element => {
     if (rankImage) {
       return (
         <View style={styles.TopRanks}>
-          <CustomImage source={rankImage.imageUrl} resizeMode="center" />
+          <Image source={rankImage.imageUrl} resizeMode="contain" style={styles.RankImage} />
         </View>
       )
     }
