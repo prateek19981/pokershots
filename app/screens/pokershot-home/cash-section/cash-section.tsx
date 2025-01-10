@@ -41,7 +41,9 @@ export const CashComponentSection: React.FC<CashComponentSectionProps> = ({ sect
     navigation.navigate(ScreensMap.GameSessions.name, {
       isTournament,
       tournamentSummaryData,
-      preFillFilters: isLast ? { ...filters, filterType: 'last_week' } : filters
+      preFillFilters: isLast
+        ? { ...filters, filterType: filters.filterType === ToggleConstants.weekly ? 'last_week' : 'last_month' }
+        : filters
     })
 
   const getDateRangeLabel = useCallback((data) => {
@@ -86,7 +88,7 @@ export const CashComponentSection: React.FC<CashComponentSectionProps> = ({ sect
               showBanner={true}
               onPress={() => navigateToSessionDetails(false)}
               timePlayed={getTimePlayer(playerData)}
-              infoBoxes={getCashInfoBoxData(lastWeekPlayerData)}
+              infoBoxes={getCashInfoBoxData(playerData)}
               bannerTitle={CURRENT_CARD_BANNER.title}
               bannerSubTitle={CURRENT_CARD_BANNER.subTitle}
               bannerImage={getImage(CURRENT_CARD_BANNER.image)}
@@ -108,7 +110,7 @@ export const CashComponentSection: React.FC<CashComponentSectionProps> = ({ sect
             <HomeDetailCard
               showTimePlayed={false}
               showBanner={true}
-              onPress={() => navigateToSessionDetails(true)}
+              onPress={() => navigateToSessionDetails(true, true)}
               timePlayed={getTimePlayer(lastWeekPlayerData)}
               infoBoxes={getTournamentInfoBoxData(tournamentSummaryData)}
               bannerTitle={TOURNAMENT_BANNER.title}

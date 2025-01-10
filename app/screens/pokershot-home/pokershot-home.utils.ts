@@ -106,7 +106,7 @@ export const getCashInfoBoxData = (
   {
     title: CASH_INFO_BOX.TOP_HAND,
     value: data?.topHand?.player_cards,
-    chipContent: kConverter(data?.topHand),
+    chipContent: kConverter(data?.topHand?.profit_loss),
     isTopHand: true,
     backgroundColor: colors.palette.green9B0,
     height,

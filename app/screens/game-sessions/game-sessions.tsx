@@ -188,8 +188,7 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
 
   const adjustedFilters = useMemo(() => {
     const baseFilters = FILTERS
-
-    if (preFillFilters.filterType !== 'custom') {
+    if (preFillFilters.filterType !== 'custom' && preFillFilters.filterType !== 'monthly' && preFillFilters.filterType !== 'last_month') {
       // Filter out the 'Custom' item if filterType is not 'custom'
       return baseFilters.filter((filter) => filter.key !== 'custom')
     }
@@ -211,8 +210,8 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
 
   useEffect(() => {
     // Change the filter details when the component loads
-    if (preFillFilters.filterType === 'monthly' || preFillFilters.filterType === 'last_month') {
-      applyFilter({ weekly: true })
+    if (~preFillFilters.filterType.indexOf('month')) {
+      applyFilter({ custom: true })
     } else {
       applyFilter({ [preFillFilters.filterType]: true })
     }
