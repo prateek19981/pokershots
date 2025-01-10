@@ -51,7 +51,7 @@ export const CustomBarChart = (props: CustomBarChartProps) => {
   // Calculate dynamic spacing
   const dynamicSpacing = Math.min(MAX_BAR_SPACING, Math.max(MIN_BAR_SPACING, availableWidth / (barCount - 1)))
 
-  const maxValue = Math.max(...datasets?.[0]?.data || [], 0) || 1
+  const maxValue = Math.max(...(datasets?.[0]?.data || []), 0) || 1
   const usableHeightPercentage = ((chartHeight - CHART_BOTTOM_MARGIN) / chartHeight) * 100
 
   // 70 height is added extra for chart description message at the bottom

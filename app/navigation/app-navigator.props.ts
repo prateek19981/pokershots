@@ -13,7 +13,7 @@ export type StackParamList = {
   PokerShotMain: NavigatorScreenParams<TabParamList>
   EvChartsScreen: undefined
   ChartsScreen: undefined
-  GameCareer: { userData: SearchListingProps }
+  GameCareerMobile: { userData: SearchListingProps }
   GameSessions: undefined
   FAQScreen: undefined
   PreflopRange: undefined

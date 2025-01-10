@@ -22,22 +22,25 @@ export class GetOpponentStats implements BaseApiHandler {
     try {
       if (res.status === API_SUCCESS && res?.response?.data) {
         const response = res.response.data
-        const updatedResponse = response.map((data) => ({
-          numberOfHands: data.number_of_hands || 0,
-          handsWon:
-            (data.hands_won / data.number_of_hands).toFixed(1) === '0.0' ? '0%' : `${(data.hands_won / data.number_of_hands).toFixed(1)}%`,
-          opponentUserName: data.opponent_user_name || 'Opponent',
-          opponentUserId: data?.opponent_user_id,
-          opponentUserAvatar: data.opponent_user_avatar || 1,
-          winRate: data.win_rate || '0%',
-          isAggresive: data.is_aggresive || false,
-          stats: {
-            vpip: data.opponent_lifetime_stat?.vpip || 0,
-            pfr: data.opponent_lifetime_stat?.pfr || 0,
-            wsd: data.opponent_lifetime_stat?.wsd || 0
+        const opponentUserIds: number[] = []
+        const updatedResponse = response.map((data) => {
+          opponentUserIds.push(data?.opponent_user_id)
+          return {
+            numberOfHands: data.number_of_hands || 0,
+            handsWon: data.total_hands_win_percent || 0,
+            opponentUserName: data.opponent_user_name || 'Opponent',
+            opponentUserId: data?.opponent_user_id,
+            opponentUserAvatar: data.opponent_user_avatar || 1,
+            winRate: data.win_rate || '0',
+            isAggresive: data.is_aggresive || false,
+            stats: {
+              vpip: data.opponent_lifetime_stat?.vpip || 0,
+              pfr: data.opponent_lifetime_stat?.pfr || 0,
+              wsd: data.opponent_lifetime_stat?.wsd || 0
+            }
           }
-        }))
-        return { kind: 'ok', data: updatedResponse }
+        })
+        return { kind: 'ok', data: { chartData: updatedResponse, opponentUserIds } }
       }
     } catch (e) {
       ApiService.getInstance().logInfo(`GET Opponent stats API error: ${e}`)

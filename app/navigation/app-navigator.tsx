@@ -126,7 +126,7 @@ export const getPokerShotStack = (PokerStack): JSX.Element => (
     <PokerStack.Screen name={ScreensMap.FAQScreen.name} component={ScreensMap.FAQScreen.component} />
     <PokerStack.Screen name={ScreensMap.PreflopRange.name} component={ScreensMap.PreflopRange.component} options={{ headerShown: false }} />
     <PokerStack.Screen name={ScreensMap.SearchAndCompare.name} component={ScreensMap.SearchAndCompare.component} />
-    <PokerStack.Screen name={ScreensMap.GameCareer.name} component={ScreensMap.GameCareer.component} />
+    <PokerStack.Screen name={ScreensMap.GameCareerMobile.name} component={ScreensMap.GameCareerMobile.component} />
     <PokerStack.Screen name={ScreensMap.HandListingScreen.name} component={ScreensMap.HandListingScreen.component} />
     <PokerStack.Screen name={ScreensMap.EditDeleteTags.name} component={ScreensMap.EditDeleteTags.component} />
     <PokerStack.Screen name={ScreensMap.InsightsScreen.name} component={ScreensMap.InsightsScreen.component} />

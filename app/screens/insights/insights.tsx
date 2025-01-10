@@ -1,4 +1,4 @@
-import React, { useRef } from 'react'
+import React, { useEffect } from 'react'
 import { View, Dimensions, Text } from 'react-native'
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
 import { colors } from '../../theme'
@@ -7,6 +7,7 @@ import { INSIGHTS_TABS } from '../../constants'
 import { styles } from './insights.styles'
 import { ScreenHeader } from '../../components/screen-header'
 import { Opponents, PerformanceAnalysis } from '../../components'
+import { useNavigation } from '@react-navigation/native'
 
 const screenWidth = Dimensions.get('screen').width
 const Tab = createMaterialTopTabNavigator()
@@ -38,6 +39,7 @@ const TabBarLabel = ({ focused, tabLabel }) => (
 export const InsightScreen = (props: InsightScreenProps) => {
   const topTabBarScreenOptions = tabOptions(colors, false)
   const { tabName } = props.route?.params || {}
+  const navigation = useNavigation()
 
   const TABS = [
     {
@@ -54,12 +56,19 @@ export const InsightScreen = (props: InsightScreenProps) => {
     }
   ]
 
+  useEffect(() => {
+    if (tabName) {
+      navigation.setParams({ tabName: null }) // Reset tabName to avoid loops
+      navigation.navigate(tabName)
+    }
+  }, [tabName, navigation])
+
   return (
     <>
       <ScreenHeader title={'Insights'} />
       <Tab.Navigator
         screenOptions={topTabBarScreenOptions}
-        initialLayout={{ width: screenWidth, height: 100 }}
+        initialLayout={styles.InitialLayout}
         sceneContainerStyle={{
           backgroundColor: colors.screenBackgroundColorHigh
         }}

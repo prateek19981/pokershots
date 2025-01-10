@@ -2,6 +2,8 @@ import { useNavigation } from '@react-navigation/native'
 import React from 'react'
 import { View, Text } from 'react-native'
 import { getAvatarIcon, getAvatarImage } from '../../../assets/images'
+import { ScreensMap } from '../../../constants/routes.constants'
+import { AppConfig } from '../../../services/app-initialization'
 import { CustomImage } from '../../custom-image'
 import { CustomTouchableOpacity } from '../../custom-touchable-opacity'
 import { styles } from './player-stats-card.styles'
@@ -21,20 +23,22 @@ const PlayerStatsCard = (props: PlayerStatsCardProps) => {
     opponentUserAvatar,
     opponentUserName = 'Opponent',
     stats = {},
-    winRate = '0%',
+    winRate = '0',
     opponentUserId
   } = cardInfo || {}
 
+  const navigateToGameCareer = () => {
+    if (!AppConfig.partnerName) {
+      navigation.navigate(ScreensMap.GameCareerMobile.name, {
+        userData: { user_id: opponentUserId }
+      })
+    } else {
+      navigation.navigate(AppConfig.extraConfig?.careerScreenName, { userId: opponentUserId, userName: opponentUserName })
+    }
+  }
+
   return (
-    <CustomTouchableOpacity
-      activeOpacity={0.8}
-      onPress={() => {
-        navigation.navigate('GameCareer', {
-          userData: { user_id: opponentUserId }
-        })
-      }}
-      style={styles.CardContainer}
-    >
+    <CustomTouchableOpacity activeOpacity={0.8} onPress={navigateToGameCareer} style={styles.CardContainer}>
       {/* Top Section: Avatar, Username, and Tag */}
       <View style={styles.Header}>
         <CustomImage source={getAvatarImage(getAvatarIcon(opponentUserAvatar))} style={styles.UserAvatar} />
@@ -58,14 +62,14 @@ const PlayerStatsCard = (props: PlayerStatsCardProps) => {
         <View style={styles.VerticalDivider} />
 
         <View style={styles.StatItem}>
-          <Text style={styles.StatValue}>{handsWon}</Text>
+          <Text style={styles.StatValue}>{handsWon}%</Text>
           <Text style={styles.StatLabel}>Total Win</Text>
         </View>
 
         <View style={styles.VerticalDivider} />
 
         <View style={styles.StatItem}>
-          <Text style={styles.StatValue}>{winRate}</Text>
+          <Text style={styles.StatValue}>{winRate}%</Text>
           <Text style={styles.StatLabel}>Win Rate</Text>
         </View>
       </View>

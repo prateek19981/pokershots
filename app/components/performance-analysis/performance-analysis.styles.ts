@@ -10,7 +10,7 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.white
   },
   LoaderContainer: {
-    flex: 1,
+    flex: 0.9,
     justifyContent: 'center',
     alignItems: 'center'
   },

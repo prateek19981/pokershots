@@ -24,5 +24,10 @@ export const styles = StyleSheet.create({
     lineHeight: 16,
     fontWeight: '800',
     color: colors.palette.blue04
-  } as TextStyle
+  } as TextStyle,
+
+  InitialLayout: {
+    width: screenWidth,
+    height: 100
+  }
 })

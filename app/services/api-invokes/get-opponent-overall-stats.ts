@@ -23,10 +23,10 @@ export class GetOpponentOverallStats implements BaseApiHandler {
       if (res.status === API_SUCCESS && res?.response?.data) {
         const response = res.response.data[0]
         const updatedResponse = {
-          numberOfHands: response.number_of_hands || '-',
+          numberOfHands: response.hands_played || '-',
           winningAmount: response.total_won.toFixed(2) || '-',
           winningAndLosingHands: `${response.winning_hands_percent || 0}% | ${response.losing_hands_percent || 0}%`,
-          winRate: response.win_rate || '0%'
+          winRate: response.win_rate || '0'
         }
         return { kind: 'ok', data: updatedResponse }
       }
