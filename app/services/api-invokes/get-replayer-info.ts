@@ -8,7 +8,6 @@ export class GetReplayerInfo implements BaseApiHandler {
    * Function to invoke GET API to fetch hand replayer data
    */
   async invoke(payload): Promise<APIResult> {
-
     const response = await ApiService.getInstance().post(API_PATH.HAND_REPLAYER, payload, {
       baseURL: config.API_BASE_URL,
       transformResponse: this.transformResponse
@@ -21,11 +20,8 @@ export class GetReplayerInfo implements BaseApiHandler {
 
   transformResponse = (res) => {
     try {
-      if (
-        res.status === API_SUCCESS &&
-        res?.response?.data
-      ) {
-        const response = res.response.data
+      if (res.status === API_SUCCESS && res?.response?.data) {
+        const response = res.response.data?.[0]
         return { kind: 'ok', data: response }
       }
     } catch (e) {

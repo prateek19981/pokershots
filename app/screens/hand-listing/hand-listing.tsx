@@ -6,6 +6,7 @@ import { useQueries } from '@tanstack/react-query'
 import { useNavigation } from '@react-navigation/native'
 import { styles } from './hand-listing.styles'
 import { AppConfig } from '@poker-shots/services'
+import { handsData } from '../analyse-tagged-hands/analyse-tagged-hands.props'
 
 const HAND_SESSION_ITEM_HEIGHT = 178
 interface HandData {
@@ -31,156 +32,6 @@ interface HandData {
 }
 
 const keyExtractor = (item: { handId: string }): string => item.handId
-
-const handsData: HandData[] = [
-  {
-    blinds: '50.00/100.00',
-    bigBlind: '100.00',
-    smallBlind: '50.00',
-    ante: '0',
-    handId: '16594960',
-    startDateTime: '2024-11-26 16:26:19',
-    tableRit: false,
-    winLoss: '-50',
-    playerCards: ['KS', '6H'],
-    tableCards: [],
-    tableRitCards: [],
-    evUsed: false,
-    splashDropped: false,
-    megaSplashDropped: false,
-    splashAmount: 0,
-    isDoubleBoard: false,
-    isBombPot: false,
-    doubleBoardCards: [],
-    bombAnte: 0
-  },
-  {
-    blinds: '50.00/100.00',
-    bigBlind: '100.00',
-    smallBlind: '50.00',
-    ante: '0',
-    handId: '16594959',
-    startDateTime: '2024-11-26 16:23:16',
-    tableRit: false,
-    winLoss: '-100',
-    playerCards: ['10S', 'JD'],
-    tableCards: ['6H', 'JH', '2H', 'QS', '8H'],
-    tableRitCards: [],
-    evUsed: false,
-    splashDropped: true,
-    megaSplashDropped: true,
-    splashAmount: 10000,
-    isDoubleBoard: false,
-    isBombPot: false,
-    doubleBoardCards: [],
-    bombAnte: 0
-  },
-  {
-    blinds: '50.00/100.00',
-    bigBlind: '100.00',
-    smallBlind: '50.00',
-    ante: '0',
-    handId: '16594958',
-    startDateTime: '2024-11-26 16:22:27',
-    tableRit: true,
-    winLoss: '-197',
-    playerCards: ['AS', '8D'],
-    tableCards: ['JD', 'QC', '6C', '3H', '5C'],
-    tableRitCards: ['10S', '7S', 'QD', 'JC', '9S'],
-    evUsed: false,
-    splashDropped: true,
-    megaSplashDropped: true,
-    splashAmount: 10000,
-    isDoubleBoard: false,
-    isBombPot: false,
-    doubleBoardCards: [],
-    bombAnte: 0
-  },
-  {
-    blinds: '50.00/100.00',
-    bigBlind: '100.00',
-    smallBlind: '50.00',
-    ante: '0',
-    handId: '16594935',
-    startDateTime: '2024-11-26 15:28:25',
-    tableRit: true,
-    winLoss: '15436',
-    playerCards: ['4H', 'KS'],
-    tableCards: ['AS', 'KC', '8S', 'QH', '4D'],
-    tableRitCards: ['8D', '6H', '5C', '2C', 'KH'],
-    evUsed: false,
-    splashDropped: false,
-    megaSplashDropped: false,
-    splashAmount: 0,
-    isDoubleBoard: false,
-    isBombPot: false,
-    doubleBoardCards: [],
-    bombAnte: 0
-  },
-  {
-    blinds: '50.00/100.00',
-    bigBlind: '100.00',
-    smallBlind: '50.00',
-    ante: '0',
-    handId: '16594934',
-    startDateTime: '2024-11-26 15:28:02',
-    tableRit: false,
-    winLoss: '35',
-    playerCards: ['10D', '5C'],
-    tableCards: [],
-    tableRitCards: [],
-    evUsed: false,
-    splashDropped: false,
-    megaSplashDropped: false,
-    splashAmount: 0,
-    isDoubleBoard: false,
-    isBombPot: false,
-    doubleBoardCards: [],
-    bombAnte: 0
-  },
-  {
-    blinds: '50.00/100.00',
-    bigBlind: '100.00',
-    smallBlind: '50.00',
-    ante: '0',
-    handId: '16594933',
-    startDateTime: '2024-11-26 15:27:19',
-    tableRit: false,
-    winLoss: '170',
-    playerCards: ['QD', '8D'],
-    tableCards: ['QS', '4H', '7C', '3S', '5D'],
-    tableRitCards: [],
-    evUsed: false,
-    splashDropped: true,
-    megaSplashDropped: true,
-    splashAmount: 40000,
-    isDoubleBoard: false,
-    isBombPot: false,
-    doubleBoardCards: [],
-    bombAnte: 0
-  },
-  {
-    blinds: '50.00/100.00',
-    bigBlind: '100.00',
-    smallBlind: '50.00',
-    ante: '0',
-    handId: '16594932',
-    startDateTime: '2024-11-26 15:26:30',
-    tableRit: false,
-    winLoss: '-100',
-    playerCards: ['AC', '9S'],
-    tableCards: ['JS', '6S', 'KH', '5C', '7S'],
-    tableRitCards: [],
-    evUsed: false,
-    splashDropped: true,
-    megaSplashDropped: true,
-    splashAmount: 10000,
-    isDoubleBoard: false,
-    isBombPot: false,
-    doubleBoardCards: [],
-    bombAnte: 0
-  }
-]
 
 const SAMPLE_HAND_REPLAYER_DATA = {
   isPokerShotsHandHistory: true,
@@ -275,6 +126,7 @@ const SAMPLE_HAND_REPLAYER_DATA = {
 
 export const HandListingScreen = (): JSX.Element => {
   const [replayerData, setReplayerData] = useState(null)
+  const [fetchReplayerData, setFetchReplayerData] = useState(false)
   const navigation = useNavigation()
 
   const fetchHandHistory = async () => {
@@ -290,15 +142,21 @@ export const HandListingScreen = (): JSX.Element => {
   }
 
   const fetchHandReplayerData = async () => {
-    if (replayerData?.handId && replayerData?.sessionId) {
-      const result = await Api.getReplayerInfo({
-        hand_id: replayerData?.handId,
-        game_type: 'zoompoker',
-        session_id: replayerData?.sessionId
-      })
-      return result
-    }
-    return null
+    // if (replayerData?.handId && replayerData?.sessionId) {
+    // const result = await Api.getReplayerInfo({
+    //   hand_id: replayerData?.handId,
+    //   game_type: 'zoompoker',
+    //   session_id: replayerData?.sessionId
+    // })
+    const result = await Api.getReplayerInfo({
+      hand_id: '20762720300',
+      game_type: 'zoompoker',
+      session_id: '40452711736166622129295'
+    })
+    setReplayerData(result?.msg)
+    return result
+    // }
+    // return null
   }
 
   const results = useQueries({
@@ -311,7 +169,7 @@ export const HandListingScreen = (): JSX.Element => {
       {
         queryKey: ['replayer'],
         queryFn: fetchHandReplayerData,
-        enabled: !!replayerData
+        enabled: fetchReplayerData
       }
     ]
   })
@@ -319,23 +177,22 @@ export const HandListingScreen = (): JSX.Element => {
   const [handHistoryInfo, handReplayerInfo] = results || {}
   // data to be used when api is working
   const { data: handHistory, isLoading: loadingHandHistory, error: errorInHandHistory } = handHistoryInfo || {}
-  const { data: replayerInfo, isLoading: loadingReplayerInfo, error: errorInReplayerInfos } = handReplayerInfo || {}
 
   const onHandItemPress = useCallback((item: any, index: number): void => {
     console.log(item, index)
   }, [])
 
   const onHandPlayPress = useCallback((index: number): void => {
-    console.log(index)
+    setFetchReplayerData(true)
     // handHistory[index] when api will work
     // setReplayerData(SAMPLE_HAND_REPLAYER_DATA)
-    navigation.navigate('PokerTableReplayer', SAMPLE_HAND_REPLAYER_DATA)
+    // navigation.navigate('PokerTableReplayer', SAMPLE_HAND_REPLAYER_DATA)
   }, [])
 
   useEffect(() => {
     if (replayerData) {
       // pass replayerInfo into hand replayer
-      // navigation.navigate('PokerTableReplayer', SAMPLE_HAND_REPLAYER_DATA)
+      navigation.navigate('PokerTableReplayer', SAMPLE_HAND_REPLAYER_DATA)
     }
   }, [replayerData])
 
