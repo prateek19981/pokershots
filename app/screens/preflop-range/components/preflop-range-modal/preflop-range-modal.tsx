@@ -1,4 +1,4 @@
-import React, { JSX, useRef, forwardRef, useImperativeHandle, Ref, useState } from 'react'
+import React, { JSX, useRef, forwardRef, useImperativeHandle, Ref, useState, useEffect } from 'react'
 import { View, Text } from 'react-native'
 import { SwipeModal, SwipeModalRef } from '@baazi-games/rn-components-swipe-modal'
 import { styles } from './preflop-range-modal.styles'
@@ -11,9 +11,38 @@ import {
   PreflopRangeData,
   PreflopActionSubText,
   PREFLOP_RANGE_MODAL_FILTERS,
-  UserCardsType,
-  PreflopAction
+  PreflopAction,
+  PreFlopFilterStore,
+  IPreFlopFilterDetails,
+  defaultPreFlopFilterDetails
 } from './preflop-range-modal.props'
+import { immer } from 'zustand/middleware/immer'
+import { create } from 'zustand'
+
+const useFilterStore = create<PreFlopFilterStore>()(
+  immer((set) => ({
+    filterDetails: defaultPreFlopFilterDetails,
+    applyFilter: (filter: Partial<IPreFlopFilterDetails>) =>
+      set((state) => {
+        state.filterDetails = {
+          ALL: false,
+          BB: false,
+          BTN: false,
+          SB: false,
+          UTG: false,
+          CO: false,
+          UTG1: false,
+          ...filter
+        }
+      })
+  }))
+)
+
+const getDefaultPosition = () =>
+  Object.entries(defaultPreFlopFilterDetails)
+    .filter(([key, value]) => value)
+    .map(([key, value]) => key)
+    .join(', ')
 
 const PreflopActionsComponent = (props: PreflopActionsComponentProps): JSX.Element => {
   const { headingText, preflopActionData } = props
@@ -44,8 +73,9 @@ const PreflopActionsComponent = (props: PreflopActionsComponentProps): JSX.Eleme
         <Text style={styles.PreflopActionSubText}>{`${PreflopActionSubText?.subText1 || 'You were dealt'}`}</Text>
         <Text style={[styles.PreflopActionSubText, styles.PreflopActionSubTextBold]}>{`${preflopActionData?.cardCount || 0} `}</Text>
         <Text style={styles.PreflopActionSubText}>{`${PreflopActionSubText?.subText2 || 'times and won '}`}</Text>
-        <Text style={[styles.PreflopActionSubText, styles.PreflopActionSubTextBold]}>{`${preflopActionData?.wonCount || 0}(${preflopActionData?.timesWonPerc || 0
-          }%) `}</Text>
+        <Text style={[styles.PreflopActionSubText, styles.PreflopActionSubTextBold]}>{`${preflopActionData?.wonCount || 0}(${
+          preflopActionData?.timesWonPerc || 0
+        }%) `}</Text>
         <Text style={styles.PreflopActionSubText}>{`${PreflopActionSubText?.subText3 || 'time'}`}</Text>
       </View>
     </View>
@@ -55,14 +85,22 @@ const PreflopActionsComponent = (props: PreflopActionsComponentProps): JSX.Eleme
 export const PreflopRangeModal = forwardRef((_, ref: Ref<PreflopModalRef>) => {
   const [preflopRangeData, setPreflopRangeData] = useState<PreflopRangeData>(null)
   const modalRef = useRef<SwipeModalRef>(null)
+  const { filterDetails, applyFilter } = useFilterStore()
 
-  const fetchPreflopModalData = async (firstCard: string, secondCard: string, cardType: string) => {
+  useEffect(() => {
+    const selectedFilter: any = Object.entries(filterDetails).filter(([key, value]) => value === true) // Filter key-value pairs where value is true
+    !!preflopRangeData && show(preflopRangeData.firstCard, preflopRangeData.secondCard, preflopRangeData.cardType, selectedFilter[0][0])
+  }, [filterDetails])
+
+  const fetchPreflopModalData = async (firstCard: string, secondCard: string, cardType: string, position: string) => {
     const payload = {
       user_id: AppConfig.userId,
       first_card: firstCard,
       second_card: secondCard,
-      card_type: cardType
+      card_type: cardType,
+      position: position ?? getDefaultPosition()
     }
+
     const res = await Api.getPreflopModalData(payload)
     return res
   }
@@ -71,10 +109,10 @@ export const PreflopRangeModal = forwardRef((_, ref: Ref<PreflopModalRef>) => {
     modalRef.current?.hide()
   }
 
-  const show = async (firstCard: string, secondCard: string, cardType: string): Promise<void> => {
+  const show = async (firstCard: string, secondCard: string, cardType: string, position: string): Promise<void> => {
     try {
-      setPreflopRangeData((prevState) => ({ ...prevState, firstCard, secondCard, cardType }))
-      const data = await fetchPreflopModalData(firstCard, secondCard, cardType)
+      setPreflopRangeData((prevState) => ({ ...prevState, firstCard, secondCard, cardType, position }))
+      const data = await fetchPreflopModalData(firstCard, secondCard, cardType, position)
       const { userCards, top10PlayersCards } = data?.msg ?? {}
       setPreflopRangeData((prevState) => ({ ...prevState, userCards, top10PlayersCards }))
     } catch (e) {
@@ -100,7 +138,7 @@ export const PreflopRangeModal = forwardRef((_, ref: Ref<PreflopModalRef>) => {
       </View>
       <View style={styles.Container}>
         <View style={styles.FilterContainer}>
-          <FilterButtonsNew filters={PREFLOP_RANGE_MODAL_FILTERS} filterDetails={[]} applyFilter={() => { }} />
+          <FilterButtonsNew filters={PREFLOP_RANGE_MODAL_FILTERS} filterDetails={filterDetails} applyFilter={applyFilter} />
         </View>
         <PreflopActionsComponent headingText={'My preflop actions:'} preflopActionData={preflopRangeData?.userCards} />
         <View style={styles.LineBreak} />

@@ -31,8 +31,9 @@ export const CashComponentSection: React.FC<CashComponentSectionProps> = ({ sect
   const {
     filters: lastSectionFilter,
     playerData: lastWeekPlayerData,
+    tournamentSummaryData: lastWeekTournamentSummaryData,
     isLoading: isLastLoading
-  } = usePokerShotSummaryFilter({ defaultSelection: getLastWeekSelection(filters.filterType) })
+  } = usePokerShotSummaryFilter({ defaultSelection: getLastWeekSelection(filters.filterType), isTournament: isTournament })
   const navigation = useNavigation<NavigationType>()
 
   const getTimePlayer = useCallback((data) => `${data?.timePlayed}`, [])
@@ -112,7 +113,7 @@ export const CashComponentSection: React.FC<CashComponentSectionProps> = ({ sect
               showBanner={true}
               onPress={() => navigateToSessionDetails(true, true)}
               timePlayed={getTimePlayer(lastWeekPlayerData)}
-              infoBoxes={getTournamentInfoBoxData(tournamentSummaryData)}
+              infoBoxes={getTournamentInfoBoxData(lastWeekTournamentSummaryData)}
               bannerTitle={TOURNAMENT_BANNER.title}
               bannerSubTitle={TOURNAMENT_BANNER.subTitle}
               bannerImage={getImage(TOURNAMENT_BANNER.image)}

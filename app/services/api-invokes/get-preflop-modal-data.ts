@@ -8,6 +8,7 @@ interface GetPreflopModalDataPayload {
   first_card: string
   second_card: string
   card_type: string
+  position: string
 }
 
 interface PreflopModalDataResponse {

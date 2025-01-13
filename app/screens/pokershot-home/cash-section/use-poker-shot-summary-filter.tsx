@@ -136,27 +136,22 @@ export const usePokerShotSummaryFilter = ({
 
   const fetchPokerShotsTournamentSummary = async (): Promise<TournamentOverviewResponse> => {
     //TODO: [Chirayu] change the payload
-    const { startDate, endDate } = getDateRange(filters)
-    // console.log('>> ', moment(endDate).diff(moment(startDate), 'days'))
+    // const { startDate, endDate } = getDateRange(filters)
     const payload = { minigames_type_id: '1', period: '30', user_id: AppConfig.userId }
     const result = await Api.getTournamentOverview(payload)
     return result?.msg as TournamentOverviewResponse
   }
 
-  const { data: tournamentSummaryData } = useQuery<TournamentOverviewResponse>({
+  const { data: tournamentSummaryData, refetch } = useQuery<TournamentOverviewResponse>({
     queryKey: [`poker-shot-tournament-summary-${filters.startDate}-${filters.endDate}-${filters.filterType}`],
     queryFn: fetchPokerShotsTournamentSummary,
-    enabled:
-      (!!(filters.startDate && filters.endDate) && filters.filterType !== ToggleConstants.custom) ||
-      (filters.filterType === ToggleConstants.custom && !!filters.startDate && !!filters.endDate)
+    enabled: !!(filters.startDate && filters.endDate)
   })
 
-  const { data, isLoading, isError, refetch } = useQuery<PokerShotSummaryResponse>({
+  const { data, isLoading, isError } = useQuery<PokerShotSummaryResponse>({
     queryKey: [`poker-shot-summary-${filters.startDate}-${filters.endDate}-${filters.filterType}`],
     queryFn: fetchPokerShotSummary,
-    enabled:
-      (!!(filters.startDate && filters.endDate) && filters.filterType !== ToggleConstants.custom) ||
-      (filters.filterType === ToggleConstants.custom && !!filters.startDate && !!filters.endDate)
+    enabled: !!(filters.startDate && filters.endDate)
   })
 
   useEffect(() => {
