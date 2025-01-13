@@ -17,6 +17,7 @@ import { ProfitLossChart } from '../game-sessions/profit-loss-charts'
 const HAND_SESSION_ITEM_HEIGHT = 178
 
 const transformHandData = (item: HandRecord) => ({
+  sessionId: item._source.session_id,
   handId: String(item._source?.hand_id),
   startDateTime: item._source?.hand_start_time,
   playerCards: transformCardMapping(item._source?.player_cards?.split(',')),
@@ -78,7 +79,6 @@ export const SessionDetails: React.FC = () => {
   const { selectedValue, ModalComponent, openModal } = useSelectionModal({ options: FILTER_MODAL_OPTIONS, title: 'Select to Sort' })
   const route = useRoute() as SessionDetailsParams
   const { isTournament, sessionData: stringifiedSessionData } = route.params || {}
-  const navigation = useNavigation()
 
   const sessionData = JSON.parse(stringifiedSessionData) || {}
 
@@ -164,10 +164,6 @@ export const SessionDetails: React.FC = () => {
   const onHandItemPressed = useCallback(() => {
     // Navigate to hand info screen
   }, [])
-  const onHandPlayPressed = useCallback(({ index, hands, tableId, gameName, miniGamesTypeId }) => {
-    // Navigate to hand player screen
-    navigation.navigate('PokerTableReplayer', { index, handHistoryList: hands, isAPIHandHistory: true, tableId, gameName, miniGamesTypeId })
-  }, [])
 
   const renderHandItem = useCallback(({ item }: { item: HandRecord }): React.ReactElement => {
     if (!item) return <></>
@@ -175,12 +171,7 @@ export const SessionDetails: React.FC = () => {
     const handData = transformHandData(item)
     return (
       <View style={styles.HandListItem}>
-        <HandListingCard
-          data={handData}
-          showHandPlayIcon={true}
-          onItemPress={onHandItemPressed}
-          onHandPlayPress={() => onHandPlayPressed({ index: item._index, hands: handsListData })}
-        />
+        <HandListingCard data={handData} showHandPlayIcon={true} onItemPress={onHandItemPressed} />
       </View>
     )
   }, [])

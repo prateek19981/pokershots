@@ -1,5 +1,5 @@
-import React from 'react'
-import { View, TouchableOpacity, Text } from 'react-native'
+import React, { useEffect, useState } from 'react'
+import { View, TouchableOpacity, Text, ActivityIndicator } from 'react-native'
 import { styles } from './hand-info.styles'
 import { CustomImage, LoaderView, ScreenHeader, TagsDetailsItem } from '@poker-shots/components'
 import { HandInfoNavigator } from '../../navigation/hand-info-navigator'
@@ -31,7 +31,8 @@ const tagsDetails: Array<TagsDetailsItem> = [
 
 export const HandInfo: React.FC<IHandInfo> = ({ route }) => {
   const { handData } = route?.params || {}
-  const showHandPlayButton: boolean = true
+  const [replayerData, setReplayerData] = useState({})
+  const [fetchingReplayerData, setFetchingReplayerData] = useState(false)
 
   const fetchHandInfoDetails = async (): Promise<HandInfoDetailsResponse> => {
     const result = await Api.getHandInfoDetails({
@@ -42,10 +43,51 @@ export const HandInfo: React.FC<IHandInfo> = ({ route }) => {
     return result?.msg as HandInfoDetailsResponse
   }
 
+  const fetchHandReplayerData = async () => {
+    // const result = await Api.getReplayerInfo({
+    //   hand_id: replayerData?.handId,
+    //   game_type: 'zoompoker',
+    //   session_id: replayerData?.sessionId
+    // })
+    if (handData?.handId && handData?.sessionId) {
+      const result = await Api.getReplayerInfo({
+        hand_id: handData.handId || '20762720300',
+        game_type: 'zoompoker',
+        session_id: handData.sessionId || '40452711736166622129295'
+      })
+
+      setReplayerData(result?.msg)
+      return result
+    }
+    // return null
+  }
+
   const { data, isLoading, isError } = useQuery<HandInfoDetailsResponse>({
     queryKey: [`hand-info-details-${handData.handId}`],
     queryFn: fetchHandInfoDetails
   })
+
+  const { data: handReplayerData, error: errorInHandReplayerData } = useQuery({
+    queryKey: [`replayer`],
+    queryFn: fetchHandReplayerData,
+    enabled: fetchingReplayerData
+  })
+
+  useEffect(() => {
+    if (errorInHandReplayerData) {
+      setFetchingReplayerData(false)
+      setReplayerData({})
+    }
+  }, [errorInHandReplayerData])
+
+  useEffect(() => {
+    if (Object.keys(replayerData || {}).length) {
+      // pass replayerInfo into hand replayer
+      navigation.navigate('PokerTableReplayer', { handData: replayerData, isPokerShotsHandHistory: true, gameName: 'ring' })
+      setFetchingReplayerData(false)
+      setReplayerData({})
+    }
+  }, [replayerData])
 
   if (isLoading) {
     return <LoaderView />
@@ -59,7 +101,9 @@ export const HandInfo: React.FC<IHandInfo> = ({ route }) => {
     </TouchableOpacity>
   )
 
-  const handleHandReplay = () => {}
+  const handleHandReplay = () => {
+    setFetchingReplayerData(true)
+  }
 
   const onAskBaaziBtnPress = () => {
     navigation.navigate(ScreensMap.AskBaaziScreen.name, {
@@ -82,8 +126,12 @@ export const HandInfo: React.FC<IHandInfo> = ({ route }) => {
         <TouchableOpacity style={styles.Button} onPress={onAskBaaziBtnPress}>
           <Text style={styles.AskBaaziTitle}>Ask Baazi</Text>
         </TouchableOpacity>
-        <TouchableOpacity style={[styles.Button, styles.ReplayHandButtonContainer]}>
-          <Icon name={'play-circle'} size={20} color={colors.palette.white} />
+        <TouchableOpacity style={[styles.Button, styles.ReplayHandButtonContainer]} onPress={handleHandReplay}>
+          {fetchingReplayerData ? (
+            <ActivityIndicator size={'small'} />
+          ) : (
+            <Icon name={'play-circle'} size={20} color={colors.palette.white} />
+          )}
           <Text style={styles.ReplayHandTitle}>Replay Hand</Text>
         </TouchableOpacity>
       </View>

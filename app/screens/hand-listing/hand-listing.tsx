@@ -125,76 +125,25 @@ const SAMPLE_HAND_REPLAYER_DATA = {
 }
 
 export const HandListingScreen = (): JSX.Element => {
-  const [replayerData, setReplayerData] = useState(null)
-  const [fetchReplayerData, setFetchReplayerData] = useState(false)
-  const navigation = useNavigation()
-
-  const fetchHandHistory = async () => {
-    const result = await Api.getHandHistory({
-      user_id: AppConfig.userId,
-      session_id: '40452711721279436769572',
-      sortKey: 'hand_start_time',
-      order: 'asc',
-      from: 0,
-      size: 100
-    })
-    return result
-  }
-
-  const fetchHandReplayerData = async () => {
-    // if (replayerData?.handId && replayerData?.sessionId) {
-    // const result = await Api.getReplayerInfo({
-    //   hand_id: replayerData?.handId,
-    //   game_type: 'zoompoker',
-    //   session_id: replayerData?.sessionId
-    // })
-    const result = await Api.getReplayerInfo({
-      hand_id: '20762720300',
-      game_type: 'zoompoker',
-      session_id: '40452711736166622129295'
-    })
-    setReplayerData(result?.msg)
-    return result
-    // }
-    // return null
-  }
-
-  const results = useQueries({
-    queries: [
-      {
-        queryKey: ['handHistory'],
-        queryFn: fetchHandHistory,
-        enabled: false
-      },
-      {
-        queryKey: ['replayer'],
-        queryFn: fetchHandReplayerData,
-        enabled: fetchReplayerData
-      }
-    ]
-  })
-
-  const [handHistoryInfo, handReplayerInfo] = results || {}
-  // data to be used when api is working
-  const { data: handHistory, isLoading: loadingHandHistory, error: errorInHandHistory } = handHistoryInfo || {}
-
   const onHandItemPress = useCallback((item: any, index: number): void => {
     console.log(item, index)
   }, [])
 
   const onHandPlayPress = useCallback((index: number): void => {
-    setFetchReplayerData(true)
+    console.log("here???????")
     // handHistory[index] when api will work
     // setReplayerData(SAMPLE_HAND_REPLAYER_DATA)
     // navigation.navigate('PokerTableReplayer', SAMPLE_HAND_REPLAYER_DATA)
   }, [])
 
-  useEffect(() => {
-    if (replayerData) {
-      // pass replayerInfo into hand replayer
-      navigation.navigate('PokerTableReplayer', SAMPLE_HAND_REPLAYER_DATA)
-    }
-  }, [replayerData])
+  // useEffect(() => {
+  //   if (replayerData) {
+  //     // pass replayerInfo into hand replayer
+  //     navigation.navigate('PokerTableReplayer', SAMPLE_HAND_REPLAYER_DATA)
+  //     setFetchReplayerData(false)
+  //     setReplayerData(null)
+  //   }
+  // }, [replayerData])
 
   const renderItem = useCallback(
     ({ item, index }): JSX.Element => (
