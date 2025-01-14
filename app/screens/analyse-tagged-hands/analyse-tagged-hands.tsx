@@ -21,7 +21,6 @@ import {
 import { colors } from '@poker-shots/theme'
 import { getImage } from '@poker-shots/assets'
 import { SortingModal } from '../../components/sorting-modal-button/components'
-import { useNavigation } from '@react-navigation/native'
 
 const PBLogoComponent = () => <CustomImage source={getImage('pb_logo')} style={styles.FilterItemImage} />
 
@@ -93,7 +92,6 @@ const INFO_BOXES: InfoBoxItemInterface[] = [
 ]
 
 export const AnalyseTaggedHands = () => {
-  const navigation = useNavigation()
   const [selectedSortCategory, setSelectedSortCategory] = useState<SORT_CATEGORIES>(SORT_CATEGORIES.LATEST_TO_OLDEST)
   const sortingModalRef = useRef(null)
 
@@ -101,19 +99,8 @@ export const AnalyseTaggedHands = () => {
     console.log(item, index)
   }, [])
 
-  const onHandPlayPress = useCallback((index: number): void => {
-    console.log(index)
-  }, [])
-
   const renderItem = useCallback(
-    ({ item, index }) => (
-      <HandListingCard
-        data={item}
-        showHandPlayIcon={true}
-        onItemPress={() => onHandItemPress(item, index)}
-        onHandPlayPress={() => onHandPlayPress(index)}
-      />
-    ),
+    ({ item, index }) => <HandListingCard data={item} showHandPlayIcon={true} onItemPress={() => onHandItemPress(item, index)} />,
     []
   )
 

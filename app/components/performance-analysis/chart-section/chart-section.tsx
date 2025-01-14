@@ -195,7 +195,7 @@ export const ChartSection = memo((props: ChartSectionProps) => {
           {horizontalChart ? (
             <CustomHorizontalBarChart
               datasets={datasets}
-              labels={[]}
+              labels={labels}
               customChartConfig={customChartConfig}
               showLegends
               legendConfig={legendConfig}

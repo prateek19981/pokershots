@@ -128,7 +128,7 @@ export const PerformanceAnalysis = () => {
         data: {
           ...DEVICE_COMPARISON,
           datasets: deviceData?.msg?.datasets || {},
-          labels: ['10', '20', '30', '40'],
+          labels: deviceData?.msg?.labels || [],
           chartDesc: deviceData?.msg?.chartMessage
         },
         horizontalChart: true,

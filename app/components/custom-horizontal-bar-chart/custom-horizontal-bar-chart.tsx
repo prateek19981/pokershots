@@ -53,6 +53,10 @@ export const CustomHorizontalBarChart = (props: CustomBarChartProps) => {
   const allData = datasetKeys.flatMap((key) => datasets[key])
   const maxValue = Math.max(...allData, 0) || 1
 
+  const numericLabels = labels.map((label) => parseFloat(label))
+  const minLabel = Math.min(...numericLabels)
+  const maxLabel = Math.max(...numericLabels)
+
   const ContainerStyles = useMemo<ViewStyle>(() => ({ height: chartHeight + 70, width: '100%' }), [chartHeight])
 
   const getHorizontalGridLinesStyle = useCallback(
@@ -84,7 +88,10 @@ export const CustomHorizontalBarChart = (props: CustomBarChartProps) => {
         {/* Render horizontal bars */}
         {Array.from({ length: numberOfBars }).map((_, barIndex) => (
           <View key={`bar-group-${barIndex}`} style={styles.BarContainer}>
+            {/* Horizontal grid lines */}
             <View style={[styles.HorizontalGridLines, getHorizontalGridLinesStyle(barIndex)]} />
+
+            {/* Render each dataset as a bar */}
             {datasetKeys.map((key, index) => (
               <View
                 key={`bar-${key}-${barIndex}`}
@@ -92,7 +99,7 @@ export const CustomHorizontalBarChart = (props: CustomBarChartProps) => {
                   styles.BarStyle,
                   // eslint-disable-next-line react-native/no-inline-styles
                   {
-                    width: `${(datasets[key][barIndex] / maxValue) * 100}%`,
+                    width: `${((datasets[key][barIndex] - minLabel) / (maxLabel - minLabel)) * 100}%`, // Calculate width based on labels
                     backgroundColor: customChartConfig?.barColors?.[key] || colors.palette.blue176,
                     marginTop: index > 0 ? MIN_BAR_SPACING : 0 // Space between bars
                   }
@@ -101,6 +108,14 @@ export const CustomHorizontalBarChart = (props: CustomBarChartProps) => {
             ))}
           </View>
         ))}
+        {/* Render X-axis labels */}
+        <View style={styles.XAxisContainer}>
+          {labels.map((label) => (
+            <View key={`label-${label}`} style={styles.LabelContainer}>
+              <Text style={styles.LabelText}>{label}</Text>
+            </View>
+          ))}
+        </View>
       </View>
 
       {/* Legends */}

@@ -22,12 +22,15 @@ export interface UserData {
   user_state: string
   playing_since: string
   rank: UserRank
+  user_skill_score: {
+    skill_score: number
+  }
 }
 
 type Range<N extends number, A extends unknown[] = []> =
   A['length'] extends N
-    ? A['length']
-    : A['length'] | Range<N, [unknown, ...A]>;
+  ? A['length']
+  : A['length'] | Range<N, [unknown, ...A]>;
 
 // User rank object
 export interface UserRank {

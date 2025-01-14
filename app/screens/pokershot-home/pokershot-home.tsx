@@ -30,7 +30,7 @@ export const PokerShotHome: FC<null> = () => {
     () => ({
       profilePicture: getAvatarImage(data?.rank?.avatar_img ? `image_avatar_${data?.rank?.avatar_img}` : 'none'),
       username: data?.username,
-      skillScore: Math.floor(data?.rank?.cumulative_score ?? 0),
+      skillScore: Math.floor(data?.user_skill_score?.skill_score ?? 0),
       rank: data?.rank?.rank,
       backgroundImage: getImage('profile_bg')
     }),

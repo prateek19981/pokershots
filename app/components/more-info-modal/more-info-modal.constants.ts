@@ -30,11 +30,6 @@ export const MORE_INFO_MODAL_CONFIG = [
   {
     section: 'Study Zone',
     items: [
-      {
-        title: 'Hand Listing',
-        iconName: 'bar-chart',
-        navigationParams: { screen: 'HandListingScreen' }
-      },
       { title: 'EV Chart', iconName: 'bar-chart', navigationParams: null },
       {
         title: 'Pre-Flop Ranges',
