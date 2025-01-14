@@ -15,6 +15,7 @@ import { GestureHandlerRootView } from 'react-native-gesture-handler'
 import { DateRangeSelector, MoreInfoModal, useFilterStore } from '../components'
 import { StackParamList } from './app-navigator.props'
 import { RobotIcon } from '../assets/svgs/robot'
+import { Device } from '@poker-shots/utils'
 
 // Bottom Tab Navigator
 const Tab = createBottomTabNavigator()
@@ -59,7 +60,7 @@ const TabNavigator = () => {
   const { showMoreFilterModal, setShowMoreFilterModal } = useFilterStore()
 
   const marginBottom = {
-    bottom: 20
+    bottom: Device.isAndroid ? 24 : 20
   }
   return (
     <>

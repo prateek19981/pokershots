@@ -10,11 +10,8 @@ import { MoreInfoStore } from '@poker-shots/screens'
 import BottomSheet, { BottomSheetBackdrop, BottomSheetView } from '@gorhom/bottom-sheet'
 import { CustomFlashList } from '../custom-flash-list'
 import { MORE_INFO_MODAL_CONFIG } from './more-info-modal.constants'
+import { throttle } from 'lodash'
 
-interface NavigationParams {
-  screen: string
-  params?: any
-}
 interface MenuItem {
   title: string
   iconName: string
@@ -45,7 +42,9 @@ export const useFilterStore = create<MoreInfoStore>()(
 export const MoreInfoModal = forwardRef(() => {
   const navigation = useNavigation()
   const { showMoreFilterModal, setShowMoreFilterModal } = useFilterStore()
-  const bottomSheetRef = useRef()
+  const bottomSheetRef = useRef<any>()
+  const prevOffset = useRef(0) // Keep track of the previous scroll position
+  const currentState = useRef('collapsed') // Keep track of the current state of the bottom sheet
 
   const navigateTo = (screenName: string, params?: {}) => {
     if (screenName) {
@@ -100,6 +99,24 @@ export const MoreInfoModal = forwardRef(() => {
     </View>
   )
 
+  const moveSheet = throttle((direction) => {
+    if (direction === 'down' && currentState.current === 'expanded') {
+      bottomSheetRef.current?.collapse()
+      currentState.current = 'collapsed'
+    }
+    if (direction === 'up' && currentState.current === 'collapsed') {
+      bottomSheetRef.current?.expand()
+      currentState.current = 'expanded'
+    }
+  }, 100)
+
+  const handleScroll = (event) => {
+    const currentOffset = event.nativeEvent?.contentOffset?.y
+    const direction = currentOffset > prevOffset.current ? 'down' : 'up'
+    moveSheet(direction)
+    prevOffset.current = currentOffset // Update previous offset
+  }
+
   return (
     <BottomSheet
       index={-1}
@@ -115,6 +132,8 @@ export const MoreInfoModal = forwardRef(() => {
           keyExtractor={(item, index) => `${item.section}-${index}`}
           renderItem={renderItem}
           contentContainerStyle={styles.Container}
+          onScroll={handleScroll} // Attach the scroll handler
+          scrollEventThrottle={20} // Improve responsiveness
         />
       </BottomSheetView>
     </BottomSheet>
