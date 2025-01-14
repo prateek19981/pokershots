@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { useDateRangeStore } from '@poker-shots/components'
 import { Api, AppConfig } from '@poker-shots/services'
+import { TournamentData, TournamentOverviewResponse } from './cash-section-props'
 
 type FilterState = {
   filterType: keyof typeof ToggleConstants
@@ -17,6 +18,7 @@ type UseFilterResult = {
   toggleDateSelector: () => void
   updateFilters: (newFilters: Partial<FilterState>) => void
   playerData: PlayerData | undefined
+  tournamentSummaryData: TournamentData | undefined
   isLoading: boolean
   isError: boolean
   refetch: () => void
@@ -124,7 +126,6 @@ export const usePokerShotSummaryFilter = ({
 
   const fetchPokerShotSummary = async (): Promise<PokerShotSummaryResponse> => {
     const { startDate, endDate } = getDateRange(filters)
-
     const result = await Api.getPokerShotSummary({
       startDate,
       endDate,
@@ -133,12 +134,24 @@ export const usePokerShotSummaryFilter = ({
     return result?.msg as PokerShotSummaryResponse
   }
 
-  const { data, isLoading, isError, refetch } = useQuery<PokerShotSummaryResponse>({
+  const fetchPokerShotsTournamentSummary = async (): Promise<TournamentOverviewResponse> => {
+    //TODO: [Chirayu] change the payload
+    // const { startDate, endDate } = getDateRange(filters)
+    const payload = { minigames_type_id: '1', period: '30', user_id: AppConfig.userId }
+    const result = await Api.getTournamentOverview(payload)
+    return result?.msg as TournamentOverviewResponse
+  }
+
+  const { data: tournamentSummaryData, refetch } = useQuery<TournamentOverviewResponse>({
+    queryKey: [`poker-shot-tournament-summary-${filters.startDate}-${filters.endDate}-${filters.filterType}`],
+    queryFn: fetchPokerShotsTournamentSummary,
+    enabled: !!(filters.startDate && filters.endDate)
+  })
+
+  const { data, isLoading, isError } = useQuery<PokerShotSummaryResponse>({
     queryKey: [`poker-shot-summary-${filters.startDate}-${filters.endDate}-${filters.filterType}`],
     queryFn: fetchPokerShotSummary,
-    enabled:
-      (!!(filters.startDate && filters.endDate) && filters.filterType !== ToggleConstants.custom) ||
-      (filters.filterType === ToggleConstants.custom && !!filters.startDate && !!filters.endDate)
+    enabled: !!(filters.startDate && filters.endDate)
   })
 
   useEffect(() => {
@@ -168,6 +181,7 @@ export const usePokerShotSummaryFilter = ({
     toggleDateSelector,
     updateFilters,
     playerData: data?.[0],
+    tournamentSummaryData: tournamentSummaryData?.[0],
     isLoading,
     isError,
     refetch

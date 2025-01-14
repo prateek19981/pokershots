@@ -11,11 +11,17 @@ import {
 } from '@poker-shots/components'
 import { create } from 'zustand'
 import { immer } from 'zustand/middleware/immer'
-import { FILTERS, defaultFilterDetails, FilterStore, IFilterDetails } from './game-sessions.props'
+import {
+  FILTERS,
+  defaultFilterDetails,
+  FilterStore,
+  IFilterDetails,
+  TournamentSessionsData,
+  CashgameSessionsData
+} from './game-sessions.props'
 import { usePokerShotSummaryFilter } from '../pokershot-home/cash-section/use-poker-shot-summary-filter'
 import { Api, AppConfig } from '@poker-shots/services'
 import { useInfiniteQuery } from '@tanstack/react-query'
-import { CashgameSessionsData } from './game-sessions.props'
 import { SessionData } from '../EVChartsScreen'
 import { RootStackParamList, ScreensMap } from '@poker-shots/constants'
 import { useNavigation } from '@react-navigation/native'
@@ -25,11 +31,10 @@ import { IFilterStoreType, useFilterSortingStore } from '../../store/filter-sort
 import { Entypo, SimpleLineIcons } from '@expo/vector-icons'
 import { ListShimmerCardLoader, ShimmerCardLoader } from '@poker-shots/components'
 import { getTournamentInfoBoxData, getCashInfoBoxData } from '../pokershot-home'
-import { APIResult } from '@poker-shots/types'
 import { ProfitLossChart } from './profit-loss-charts'
 import moment from 'moment'
 
-const INFO_BOX_HEIGHT = 78
+const INFO_BOX_HEIGHT = 100
 const INFO_BOX_WIDTH = 170
 
 const useFilterStore = create<FilterStore>()(
@@ -128,23 +133,23 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
       limit: 10,
       ...filterParams
     })
-    return result?.msg[0] || []
+    return result?.msg[0] as CashgameSessionsData
   }
 
-  const fetchTournamentSessions = async ({ pageParam }): Promise<APIResult> => {
+  const fetchTournamentSessions = async ({ pageParam }): Promise<TournamentSessionsData> => {
     const result = await Api.getTournamentSessions({
       start_date: filters.startDate ?? preFillFilters.startDate,
       end_date: filters.endDate ?? preFillFilters.endDate,
       user_id: AppConfig.userId,
       from: 0,
-      size: 100,
+      size: 10,
       buy_in_range: ['all'],
       minigames_type_id: ['all']
       // offset: pageParam,
       // limit: 10,
       // ...filterParams
     })
-    return result?.msg[0] || []
+    return result?.msg[0] as TournamentSessionsData
   }
 
   const {
@@ -183,8 +188,7 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
 
   const adjustedFilters = useMemo(() => {
     const baseFilters = FILTERS
-
-    if (preFillFilters.filterType !== 'custom') {
+    if (preFillFilters.filterType !== 'custom' && preFillFilters.filterType !== 'monthly' && preFillFilters.filterType !== 'last_month') {
       // Filter out the 'Custom' item if filterType is not 'custom'
       return baseFilters.filter((filter) => filter.key !== 'custom')
     }
@@ -193,9 +197,11 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
     return baseFilters.map((filter) =>
       filter.key === 'custom'
         ? {
-          ...filter,
-          title: `${moment(preFillFilters.startDate)?.format('DD MMM\' YY')} - ${moment(preFillFilters.endDate).isSame(moment(), 'day') ? 'Today' : moment(preFillFilters.endDate)?.format('DD MMM\' YY')}`
-        }
+            ...filter,
+            title: `${moment(preFillFilters.startDate)?.format("DD MMM' YY")} - ${
+              moment(preFillFilters.endDate).isSame(moment(), 'day') ? 'Today' : moment(preFillFilters.endDate)?.format("DD MMM' YY")
+            }`
+          }
         : filter
     )
   }, [preFillFilters])
@@ -204,8 +210,8 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
 
   useEffect(() => {
     // Change the filter details when the component loads
-    if (preFillFilters.filterType === 'monthly' || preFillFilters.filterType === 'last_month') {
-      applyFilter({ weekly: true })
+    if (!preFillFilters.filterType.indexOf('month')) {
+      applyFilter({ custom: true })
     } else {
       applyFilter({ [preFillFilters.filterType]: true })
     }
@@ -227,7 +233,9 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
   )
 
   const onEndReachedHandListing = () => {
-    if (hasNextPage && !isSessionsLoading) {
+    if (isTournament && hasNextTournamentPage && !isTournamentSessionsLoading) {
+      fetchNextTournamentPage()
+    } else if (hasNextPage && !isSessionsLoading) {
       fetchNextPage()
     }
   }
@@ -260,13 +268,11 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
     return gameSessionsList?.pages?.[0]?.sessionCount || 0
   }, [isTournament, tournamentSessionsList, gameSessionsList])
 
-  const HomeDetailComponent = isLoading
-    ? (
-      <ShimmerCardLoader />
-    )
-    : (
-      <HomeDetailCard showTimePlayed={false} infoBoxes={sessionsInfoBoxData} showHomeDetailsContainer={false} />
-    )
+  const HomeDetailComponent = isLoading ? (
+    <ShimmerCardLoader />
+  ) : (
+    <HomeDetailCard showTimePlayed={false} infoBoxes={sessionsInfoBoxData} showHomeDetailsContainer={false} />
+  )
 
   const renderListHeaderComponents = () => (
     <>
@@ -284,11 +290,11 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
   )
 
   const renderFooterComponent = useCallback(() => {
-    if (isSessionsLoading) {
+    if (isSessionsLoading || isTournamentSessionsLoading) {
       return <ListShimmerCardLoader />
     }
-    if (!isSessionsLoading && hasNextPage) return <ListShimmerCardLoader />
-  }, [hasNextPage, isSessionsLoading])
+    if ((!isSessionsLoading && hasNextPage) || (!isTournamentSessionsLoading && hasNextTournamentPage)) return <ListShimmerCardLoader />
+  }, [hasNextPage, hasNextTournamentPage, isSessionsLoading, isTournamentSessionsLoading])
 
   return (
     <View style={styles.mainContainer}>

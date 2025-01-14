@@ -73,7 +73,30 @@ export interface GetTopHandsResponse {
   topHands: TopHandInfo[]
 }
 
+export interface TournamentSessionsResponse {
+  data: TournamentSessionsData
+}
+export interface TournamentSessionsData {
+  rec_count: number
+  record: TournamentRecord[]
+}
+
+export interface TournamentRecord {
+  _index: string
+  _source: RecordDetails
+}
+
+export interface RecordDetails {
+  minigames_type_id: number
+  profit_loss: string
+  rank: number
+  total_buyin: string
+  tournament_id: number
+  tournament_name: string
+  tournament_start_time: string
+  user_id: number
+}
 export type ProfitLossResponse = {
   labels: string[] // Array of string values representing labels
   graphData: number[] // Array of number values representing graph data
-};
+}

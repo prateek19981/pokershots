@@ -37,11 +37,11 @@ const PreflopChartCell = memo((props: PreflopChartCellProps) => {
   const cellColor = getCellColor(cell.filterType)
   const opacityStyle = getOpacityStyle(cell.filterType)
 
-  const [firstCard, secondCard, cardType] = cell?.label ?? []
+  const [firstCard, secondCard, cardType, position] = cell?.label ?? []
   return (
     <TouchableOpacity
       style={[styles.CellContainer, { backgroundColor: cellColor }, opacityStyle]}
-      onPress={() => onItemPress(firstCard, secondCard, cardType)}
+      onPress={() => onItemPress(firstCard, secondCard, cardType, position)}
     >
       {!!cell?.label && <Text style={styles.CellText}>{cell?.label}</Text>}
     </TouchableOpacity>

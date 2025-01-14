@@ -26,8 +26,8 @@ const useFilterStore = create<FilterStore>()(
 export const PreflopRange = () => {
   const preflopModal = useRef<PreflopModalRef>(null)
   const { filterDetails, applyFilter } = useFilterStore()
-  const onItemPress = useCallback((firstCard: string, secondCard: string, cardType: string) => {
-    preflopModal.current?.show(firstCard, secondCard, cardType)
+  const onItemPress = useCallback((firstCard: string, secondCard: string, cardType: string, position: string) => {
+    preflopModal.current?.show(firstCard, secondCard, cardType, position)
   }, [])
 
   return (
