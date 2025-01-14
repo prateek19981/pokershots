@@ -26,12 +26,12 @@ export const addCommasToNumber = (value: number): string => {
 }
 
 /**
-   *
-   *
-   * @param value
-   * @param forceFloor
-   * @returns
-   */
+ *
+ *
+ * @param value
+ * @param forceFloor
+ * @returns
+ */
 export const addKLCToNumber = (value: number, forceFloor = false): string => {
   let res
   const len = value.toString().length
@@ -57,30 +57,28 @@ export const addKLCToNumber = (value: number, forceFloor = false): string => {
 }
 
 /**
-   *
-   *
-   * @param balance
-   * @param bigBlind
-   * @param convertToBB
-   * @param forceRound
-   * @param convertToKLC
-   * @returns
-   */
+ *
+ *
+ * @param balance
+ * @param bigBlind
+ * @param convertToBB
+ * @param forceRound
+ * @param convertToKLC
+ * @returns
+ */
 export const getFormattedGameBalance = (
   balance: number,
   bigBlind: number,
   convertToBB = true,
   forceRound = false,
-  convertToKLC = true
+  convertToKLC = false
 ): string | number => {
   bigBlind = bigBlind || 1
 
   if (convertToBB) {
     if (balance && bigBlind) {
       if (convertToKLC) {
-        return (
-          addKLCToNumber(balance / bigBlind || 0, forceRound) + 'BB'
-        )
+        return addKLCToNumber(balance / bigBlind || 0, forceRound) + 'BB'
       } else {
         return addCommasToNumber(Math.floor(balance / bigBlind || 0)) + 'BB'
       }
