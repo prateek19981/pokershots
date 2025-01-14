@@ -19,6 +19,12 @@ export const styles = StyleSheet.create({
     opacity: 0.3,
     top: BAR_HEIGHT / 2
   },
+  BarWithLabelContainer: {
+    flexDirection: 'row',
+    alignItems: 'center', // Align bars and labels vertically
+    justifyContent: 'space-between', // Ensure even spacing
+    position: 'relative' // Allows precise label placement
+  },
   BarStyle: {
     height: BAR_HEIGHT,
     borderRadius: 5
@@ -76,22 +82,18 @@ export const styles = StyleSheet.create({
     paddingHorizontal: 10, // Add some horizontal padding
     marginVertical: 10 // Vertical margin for spacing
   },
-  XAxis: {
+  XAxisContainer: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     marginTop: 10,
-    position: 'absolute',
-    bottom: 0,
-    left: 0,
-    right: 0
+    paddingHorizontal: 5 // Adjust to match bar width alignment
   },
-  XAxisLabel: {
+  LabelContainer: {
+    flex: 1, // Ensures even spacing for labels
+    alignItems: 'center' // Center-align labels
+  },
+  LabelText: {
     fontSize: 12,
     color: colors.palette.gray
-  },
-  LegendItem: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    marginRight: 15
   }
 })

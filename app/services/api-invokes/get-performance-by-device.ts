@@ -21,15 +21,14 @@ export class GetPerformanceByDevice implements BaseApiHandler {
   transformResponse = (res) => {
     try {
       if (res.status === API_SUCCESS && res?.response?.data) {
-        const response = res.response.data
+        const response = res.response.data?.[0] || {}
 
         const datasets = {
-          mobile: [response[0].mobile, 0],
-          desktop: [0, response[0].desktop]
+          mobile: [response.mobile, 0],
+          desktop: [0, response.desktop]
         }
-        const chartMessage = response[0].text_display
 
-        return { kind: 'ok', data: { datasets, chartMessage, labels: [''] } }
+        return { kind: 'ok', data: { datasets, chartMessage: response.text_display, labels: response.graph_labels } }
       }
     } catch (e) {
       ApiService.getInstance().logInfo(`Error in fetching performance stats by device: ${e}`)
