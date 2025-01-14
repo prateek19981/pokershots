@@ -44,16 +44,11 @@ export const HandInfo: React.FC<IHandInfo> = ({ route }) => {
   }
 
   const fetchHandReplayerData = async () => {
-    // const result = await Api.getReplayerInfo({
-    //   hand_id: replayerData?.handId,
-    //   game_type: 'zoompoker',
-    //   session_id: replayerData?.sessionId
-    // })
     if (handData?.handId && handData?.sessionId) {
       const result = await Api.getReplayerInfo({
-        hand_id: handData.handId || '20762720300',
+        hand_id: handData.handId,
         game_type: 'zoompoker',
-        session_id: handData.sessionId || '40452711736166622129295'
+        session_id: handData.sessionId
       })
 
       setReplayerData(result?.msg)
@@ -68,7 +63,7 @@ export const HandInfo: React.FC<IHandInfo> = ({ route }) => {
   })
 
   const { data: handReplayerData, error: errorInHandReplayerData } = useQuery({
-    queryKey: [`replayer`],
+    queryKey: [`replayer-${handData.handId}-${handData.sessionId}`],
     queryFn: fetchHandReplayerData,
     enabled: fetchingReplayerData
   })

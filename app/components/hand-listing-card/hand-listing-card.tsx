@@ -74,12 +74,6 @@ export const HandListingCard = (props: HandListingCardProps): JSX.Element => {
   const isWinningAmountZero = +winLoss === 0
 
   const fetchHandReplayerData = async () => {
-    // const result = await Api.getReplayerInfo({
-    //   hand_id: data.handId || '20762720300',
-    //   game_type: 'zoompoker',
-    //   session_id: data.sessionId || '40452711736166622129295'
-    // })
-
     const result = await Api.getReplayerInfo({
       hand_id: data.handId,
       game_type: 'zoompoker',
@@ -109,7 +103,7 @@ export const HandListingCard = (props: HandListingCardProps): JSX.Element => {
   }, [replayerData])
 
   const { data: handReplayerData, error: errorInHandReplayerData } = useQuery({
-    queryKey: ['replayer'],
+    queryKey: [`replayer-${data.handId}-${data.sessionId}`],
     queryFn: fetchHandReplayerData,
     enabled: fetchingReplayerData
   })
