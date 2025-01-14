@@ -1,16 +1,12 @@
 import React, { JSX, useRef } from 'react'
-import { ScrollView, StyleProp, ViewStyle, View, Text, TouchableOpacity } from 'react-native'
-import { CustomImage, DoubleDeckerCard, OverlapCardHolder, Tags, TagsDetailsItem } from '@poker-shots/components'
-import { Icon } from '@baazi-games/rn-icomoon'
+import { ScrollView, View, Text, TouchableOpacity } from 'react-native'
+import { DoubleDeckerCard, OverlapCardHolder, Tags, TagsDetailsItem } from '@poker-shots/components'
 import { colors } from '@poker-shots/theme'
 import { convertNumberToCommasKLC } from '@baazi-games/js-common-utils'
-import { groupBy, transformCardMapping } from '@poker-shots/utils'
-import { getFormattedGameBalance } from '@poker-shots/utils'
+import { getFormattedGameBalance, transformCardMapping } from '@poker-shots/utils'
 
 import { makeStyles } from './hand-info-summary.styles'
-import { CardType, getImage } from '@poker-shots/assets'
 import { ThemeColor } from '../hand-info-details/hand-info-details.props'
-import { HandInfoDetailsResponse } from '../../../../types/hand-info-details.type'
 
 const actionThemeColor = (action: string): ThemeColor => {
   switch (action) {
@@ -61,14 +57,6 @@ const HandRecord = ({
   const action = getWinType()
   const { backgroundColor, color, width } = actionThemeColor(action)
 
-  const handlePlayerInfo = (): void => {
-    // if (Device.isFull) {
-    //   navigation.navigate('DrawerMyCareer', { userId, userName: username, from: 'DrawerHandHistoryItemModalSummary' })
-    // } else {
-    //   store.AppBannersStore.showBanner(true)
-    // }
-  }
-
   return (
     <View style={[lastItem ? styles.CardContainerLastItem : styles.CardContainer, rit && { ...styles.RITCard }]}>
       <View style={styles.HeaderContainer}>
@@ -77,15 +65,8 @@ const HandRecord = ({
             <View style={styles.ActionTextContainer}>
               <Text style={styles.ActionText}>{player_position}</Text>
             </View>
-            {/* {splashAmount ? (
-              <View style={styles.SplashTextHeaderContainer}>
-                <Text ellipsizeMode={'tail'} style={styles.SplashTextHeader}>{`${megaSplashDropped ? 'MEGA ' : ''}SPLASH`}</Text>
-              </View>
-            ) : (
-              <></>
-            )} */}
           </View>
-          <TouchableOpacity disabled={!(player_user_id && player_username)} onPress={handlePlayerInfo}>
+          <TouchableOpacity disabled={!(player_user_id && player_username)}>
             <Text style={styles.HeaderText}>{player_username}</Text>
           </TouchableOpacity>
         </View>
@@ -114,28 +95,6 @@ const HandRecord = ({
           frontCardType={frontCardType}
           backCardType={backCardType}
         />
-        {/* {splashAmount ? (
-          <View style={styles.UserSplashContainer}>
-            <View style={styles.UserSplashAmountContainer}>
-              <Text ellipsizeMode={'tail'} style={styles.SplashAmountValue}>
-                {convertNumberToCommasKLC(splashAmount, true, false)}
-              </Text>
-              <Text ellipsizeMode={'tail'} style={styles.SplashAmountLabel}>{`${megaSplashDropped ? 'Mega ' : ''}Splash`}</Text>
-            </View>
-            <View style={styles.AddIcon}>
-              <Icon color={colors.palette.gre7A7} name={'addition'} size={12} />
-            </View>
-
-            <View style={styles.UserSplashAmountContainer}>
-              <Text ellipsizeMode={'tail'} style={styles.SplashAmountValue}>
-                {convertNumberToCommasKLC(splashPotAmount, true, false)}
-              </Text>
-              <Text ellipsizeMode={'tail'} style={styles.SplashAmountLabel}>
-                Pot
-              </Text>
-            </View>
-          </View>
-        ) : null} */}
       </View>
     </View>
   )
@@ -153,7 +112,7 @@ export const HandInfoSummary: React.FC<SummaryProps> = (props: SummaryProps) => 
 
   const containerStyle = {}
 
-  const { big_blind, hand_id, community_cards, community_cards_rit, rit_game, total_pot, summary } = handInfoDetails
+  const { big_blind, community_cards, community_cards_rit, rit_game, total_pot, summary } = handInfoDetails
 
   const communityCards = transformCardMapping(community_cards)
   const CommunityCardsRit = transformCardMapping(community_cards_rit)

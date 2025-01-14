@@ -210,7 +210,7 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
 
   useEffect(() => {
     // Change the filter details when the component loads
-    if (~preFillFilters.filterType.indexOf('month')) {
+    if (!preFillFilters.filterType.indexOf('month')) {
       applyFilter({ custom: true })
     } else {
       applyFilter({ [preFillFilters.filterType]: true })
@@ -273,18 +273,6 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
   ) : (
     <HomeDetailCard showTimePlayed={false} infoBoxes={sessionsInfoBoxData} showHomeDetailsContainer={false} />
   )
-
-  // const ChartComponent = isTopHandsLoading ? (
-  //   <ShimmerCardLoader />
-  // ) : (
-  //   <CustomLineChart datasets={graphDataSet.datasets} labels={graphDataSet.labels} withShadow={true} />
-  // )
-
-  const renderEmptyComponent = useCallback(() => {
-    if (!isSessionsLoading || !isTournamentSessionsLoading) {
-      return <View />
-    }
-  }, [])
 
   const renderListHeaderComponents = () => (
     <>

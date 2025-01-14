@@ -38,7 +38,7 @@ export const CashComponentSection: React.FC<CashComponentSectionProps> = ({ sect
 
   const getTimePlayer = useCallback((data) => `${data?.timePlayed}`, [])
 
-  const navigateToSessionDetails = (isTournament: boolean, isLast?: boolean) =>
+  const navigateToSessionDetails = ({ isTournament, isLast }: { isTournament: boolean; isLast?: boolean }) =>
     navigation.navigate(ScreensMap.GameSessions.name, {
       isTournament,
       tournamentSummaryData,
@@ -73,7 +73,11 @@ export const CashComponentSection: React.FC<CashComponentSectionProps> = ({ sect
             <HomeDetailCard
               showTimePlayed={false}
               showBanner={true}
-              onPress={() => navigateToSessionDetails(true)}
+              onPress={() =>
+                navigateToSessionDetails({
+                  isTournament: true
+                })
+              }
               timePlayed={getTimePlayer(playerData)}
               infoBoxes={getTournamentInfoBoxData(tournamentSummaryData)}
               bannerTitle={TOURNAMENT_BANNER.title}
@@ -87,7 +91,11 @@ export const CashComponentSection: React.FC<CashComponentSectionProps> = ({ sect
             <HomeDetailCard
               showTimePlayed={true}
               showBanner={true}
-              onPress={() => navigateToSessionDetails(false)}
+              onPress={() =>
+                navigateToSessionDetails({
+                  isTournament: false
+                })
+              }
               timePlayed={getTimePlayer(playerData)}
               infoBoxes={getCashInfoBoxData(playerData)}
               bannerTitle={CURRENT_CARD_BANNER.title}
@@ -111,7 +119,12 @@ export const CashComponentSection: React.FC<CashComponentSectionProps> = ({ sect
             <HomeDetailCard
               showTimePlayed={false}
               showBanner={true}
-              onPress={() => navigateToSessionDetails(true, true)}
+              onPress={() =>
+                navigateToSessionDetails({
+                  isTournament: true,
+                  isLast: true
+                })
+              }
               timePlayed={getTimePlayer(lastWeekPlayerData)}
               infoBoxes={getTournamentInfoBoxData(lastWeekTournamentSummaryData)}
               bannerTitle={TOURNAMENT_BANNER.title}
@@ -125,7 +138,12 @@ export const CashComponentSection: React.FC<CashComponentSectionProps> = ({ sect
             <HomeDetailCard
               showTimePlayed={true}
               showBanner={true}
-              onPress={() => navigateToSessionDetails(false, true)}
+              onPress={() =>
+                navigateToSessionDetails({
+                  isTournament: false,
+                  isLast: true
+                })
+              }
               timePlayed={getTimePlayer(lastWeekPlayerData)}
               infoBoxes={getCashInfoBoxData(lastWeekPlayerData)}
               bannerTitle={LAST_CARD_BANNER.title}
