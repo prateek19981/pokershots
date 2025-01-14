@@ -25,10 +25,19 @@ interface PlayerCardInterface {
   selectedCardPosition: { playerIndex: number; cardIndex: number } | null
   onEmptyCardSelect: (playerIndex: number, cardIndex: number) => void
   showStats: boolean
+  showTutorialStat: boolean
 }
 
 export const PlayerCards = (props: PlayerCardInterface) => {
-  const { points, playerCards, selectedCardPosition, onEmptyCardSelect, percentages = [], showStats = false } = props
+  const {
+    points,
+    playerCards,
+    selectedCardPosition,
+    onEmptyCardSelect,
+    percentages = [],
+    showStats = false,
+    showTutorialStat = false
+  } = props
 
   const handleEmptyCardTap = (playerIndex: number, cardIndex: number) => {
     onEmptyCardSelect(playerIndex, cardIndex)
@@ -79,6 +88,7 @@ export const PlayerCards = (props: PlayerCardInterface) => {
               <View style={styles.Flex}>
                 {Array.from({ length: NUMBER_OF_DEAL_CARDS }, (_, cardIndex) => {
                   const card = playerCards[playerIndex]?.[cardIndex] // Get the card if assigned
+
                   return (
                     <CustomTouchableOpacity
                       key={`${playerIndex}-${cardIndex}`}
@@ -101,15 +111,28 @@ export const PlayerCards = (props: PlayerCardInterface) => {
             </View>
             <View style={styles.PlayerText}>
               <Text style={styles.PlayerTextInner}>Player {playerIndex + 1}</Text>
+
+              {showTutorialStat && parseInt(Object.keys(playerCards).toString()) === playerIndex ? (
+                <View style={styles.PercentageContainer}>
+                  <View style={styles.StatContainer}>
+                    <Text style={styles.Percentage}>Win</Text>
+                    <Text style={styles.Percentage}>99%</Text>
+                  </View>
+                  <View style={styles.StatContainer}>
+                    <Text style={styles.Percentage}>Tie</Text>
+                    <Text style={styles.Percentage}>1%</Text>
+                  </View>
+                </View>
+              ) : null}
               {Array.isArray(percentages?.data) && percentages?.data?.[0]?.hands[playerIndex]?.player_id && showStats ? (
                 <View style={styles.PercentageContainer}>
                   <View style={styles.StatContainer}>
                     <Text style={styles.Percentage}>Win</Text>
-                    <Text style={styles.Percentage}>{`${percentages?.data[0]?.hands[playerIndex]?.winPer}%`}</Text>
+                    <Text style={styles.Percentage}>{`${percentages?.data?.[0]?.hands[playerIndex]?.winPer}%`}</Text>
                   </View>
                   <View style={styles.StatContainer}>
                     <Text style={styles.Percentage}>Tie</Text>
-                    <Text style={styles.Percentage}>{`${percentages?.data[0]?.hands[playerIndex]?.tiePer}%`}</Text>
+                    <Text style={styles.Percentage}>{`${percentages?.data?.[0]?.hands[playerIndex]?.tiePer}%`}</Text>
                   </View>
                 </View>
               ) : null}

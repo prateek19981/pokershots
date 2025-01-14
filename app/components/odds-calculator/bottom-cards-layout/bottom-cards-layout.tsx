@@ -16,9 +16,9 @@ interface BottomCardsLayoutProps {
 }
 
 export const cardSuitMap = Object.fromEntries(Object.entries(SUITS).map(([key, suit]) => [key, CARD_RANKS.map((rank) => `${rank}${suit}`)]))
+const cardsMap: Array<CardType> = ['OS', 'OC', 'OD', 'OH']
 
 export const BottomCardsLayout = forwardRef(({ onCardSelect, playerCards, communityCards }: BottomCardsLayoutProps, ref): JSX.Element => {
-  const cardsMap: Array<CardType> = ['OS', 'OC', 'OD', 'OH']
   const [selectedSuit, setSelectedSuit] = useState<CardType>('OS')
   const [selectedCard, setSelectedCard] = useState<string | null>(null)
 
