@@ -15,8 +15,8 @@ export const PokerShotHome: FC<null> = () => {
   const fetchUserData = async () => {
     const result = await Api.getUserInfo({})
     const userData = result?.response?.data?.[0]
-    if (userData && userData.rank && userData.rank.user_id) {
-      AppConfig.userId = userData.rank.user_id
+    if (userData && userData.user_id) {
+      AppConfig.userId = userData.user_id
     }
     return userData
   }

@@ -25,6 +25,7 @@ export interface UserData {
   user_skill_score: {
     skill_score: number
   }
+  user_id: number
 }
 
 type Range<N extends number, A extends unknown[] = []> =
