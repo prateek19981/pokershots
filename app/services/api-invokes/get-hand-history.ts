@@ -9,7 +9,6 @@ export class GetHandHistory implements BaseApiHandler {
    * Function to invoke GET API to fetch hand history
    */
   async invoke(payload): Promise<APIResult> {
-
     const response = await ApiService.getInstance().post(API_PATH.HAND_HISTORY, payload, {
       baseURL: config.API_BASE_URL,
       transformResponse: this.transformResponse

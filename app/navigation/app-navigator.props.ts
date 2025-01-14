@@ -17,7 +17,6 @@ export type StackParamList = {
   GameSessions: undefined
   FAQScreen: undefined
   PreflopRange: undefined
-  HandListingScreen: undefined
   EditDeleteTags: undefined
   HandInfoScreen: undefined
   InsightsScreen: undefined

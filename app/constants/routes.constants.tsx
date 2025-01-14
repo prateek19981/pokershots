@@ -9,7 +9,6 @@ export type ScreensMapParamList = {
   GameSessions: undefined
   EvChartsScreen: undefined
   PreflopRange: undefined
-  HandListingScreen: undefined
   SearchAndCompare: undefined
   FAQScreen: undefined
   EditDeleteTags: undefined
@@ -53,12 +52,6 @@ export const ScreensMap = {
     label: 'Preflop',
     route: 'pre-flop-range',
     component: Screens.PreflopRange
-  },
-  HandListingScreen: {
-    name: 'HandListingScreen',
-    label: 'HandListing',
-    route: '/hand-listing',
-    component: Screens.HandListingScreen
   },
   SearchAndCompare: {
     name: 'SearchAndCompare',
@@ -135,7 +128,6 @@ const createWebRoutes = () => ({
     [ScreensMap.FAQScreen.name]: ScreensMap.FAQScreen.route,
     [ScreensMap.PreflopRange.name]: ScreensMap.PreflopRange.route,
     [ScreensMap.EvChartsScreen.name]: ScreensMap.EvChartsScreen.route,
-    [ScreensMap.HandListingScreen.name]: ScreensMap.HandListingScreen.route,
     [ScreensMap.EditDeleteTags.name]: ScreensMap.EditDeleteTags.route,
     [ScreensMap.SessionDetails.name]: ScreensMap.SessionDetails.route,
     [ScreensMap.GameCareerMobile.name]: ScreensMap.GameCareerMobile.route,

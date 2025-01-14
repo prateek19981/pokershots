@@ -5,7 +5,7 @@ import { BaseApiHandler, APIResult } from '@poker-shots/types'
 
 export class GetHandInfoDetails implements BaseApiHandler {
   /**
-   * Function to invoke GET API to fetch faq and glossary information
+   * Function to invoke GET API to fetch hand info details
    */
   async invoke(payload): Promise<APIResult> {
     const response = await ApiService.getInstance().post(API_PATH.GET_HAND_INFO_DETAILS, payload, {
@@ -25,7 +25,7 @@ export class GetHandInfoDetails implements BaseApiHandler {
         return { kind: 'ok', data: response }
       }
     } catch (e) {
-      ApiService.getInstance().logInfo(`GET FAQ and glossary API error: ${e}`)
+      ApiService.getInstance().logInfo(`GET fetch hand info details API error: ${e}`)
     }
     return null
   }
