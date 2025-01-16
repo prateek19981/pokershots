@@ -10,9 +10,18 @@ export const styles = StyleSheet.create({
     width: '100%',
     flexDirection: 'column',
     justifyContent: 'flex-start',
-    paddingVertical: Device.verticalScale(10),
     zIndex: 20
   } as ViewStyle,
+
+  CardsContainer: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    alignSelf: 'center',
+    justifyContent: 'center', // Align items horizontally
+    width: CARD_WIDTH * 8 + Device.horizontalScale(5) * 10,
+    height: CARD_HEIGHT * 2 + Device.horizontalScale(2) * 20,
+    marginBottom: 12 * Device.tableScale
+  },
 
   StaticCardContainer: {
     flexDirection: 'row',
@@ -59,10 +68,8 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   RowStaticCardsContainer: {
-    width: Device.horizontalScale(20),
-    height: Device.verticalScale(30),
-    marginTop: -Device.verticalScale(2),
-    marginHorizontal: Device.horizontalScale(8),
+    marginTop: Device.verticalScale(10),
+    marginHorizontal: Device.horizontalScale(5),
     justifyContent: 'center',
     alignItems: 'center'
   } as ViewStyle,

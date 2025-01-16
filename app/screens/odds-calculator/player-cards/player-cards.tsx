@@ -1,7 +1,7 @@
-import React from 'react'
-import { Text, View } from 'react-native'
-import Animated, { interpolate, useAnimatedStyle } from 'react-native-reanimated'
-import { getImage } from '../../../assets/images'
+import React, { useEffect } from 'react'
+import { StyleProp, Text, View, ViewStyle } from 'react-native'
+import Animated, { interpolate, useAnimatedStyle, useSharedValue, withDelay, withTiming } from 'react-native-reanimated'
+import { CardType, getImage } from '../../../assets/images'
 import { CustomImage } from '../../../components/custom-image'
 import { CustomTouchableOpacity } from '../../../components/custom-touchable-opacity'
 import { Device } from '../../../utils/device'
@@ -23,24 +23,31 @@ interface PlayerCardInterface {
   playerCards: { [key: number]: string[] }
   percentages: APIResult | {}
   selectedCardPosition: { playerIndex: number; cardIndex: number } | null
-  onEmptyCardSelect: (playerIndex: number, cardIndex: number) => void
+  onEmptyCardSelect: (playerIndex: number, cardIndex: number, translateX: number, translateY: number) => void
   showStats: boolean
-  showTutorialStat: boolean
+  containerRef: any
+}
+
+export const DelayedCardView = ({ card, style }: { card: CardType; style?: StyleProp<ViewStyle> }) => {
+  const opacity = useSharedValue(0)
+  const animatedStyles = useAnimatedStyle(() => ({
+    opacity: opacity.value
+  }))
+
+  useEffect(() => {
+    opacity.value = withDelay(500, withTiming(1, { duration: 100 }))
+  }, [])
+
+  return <Animated.View style={animatedStyles}>
+    <IconCard cardType={card as any} style={[styles.Card, style]} />
+  </Animated.View>
 }
 
 export const PlayerCards = (props: PlayerCardInterface) => {
-  const {
-    points,
-    playerCards,
-    selectedCardPosition,
-    onEmptyCardSelect,
-    percentages = [],
-    showStats = false,
-    showTutorialStat = false
-  } = props
+  const { points, playerCards, selectedCardPosition, onEmptyCardSelect, percentages = {}, showStats = false, showTutorialStat = false } = props
 
-  const handleEmptyCardTap = (playerIndex: number, cardIndex: number) => {
-    onEmptyCardSelect(playerIndex, cardIndex)
+  const handleEmptyCardTap = (playerIndex: number, cardIndex: number, translateX, translateY) => {
+    onEmptyCardSelect(playerIndex, cardIndex, translateX, translateY)
   }
 
   const getAnimatedStyle = (playerIndex: number, cardIndex: number) =>
@@ -71,16 +78,13 @@ export const PlayerCards = (props: PlayerCardInterface) => {
         const params = point.params
         const seatShiftTimeline = point.seatShiftTimeline
 
-        const containerStyle = useAnimatedStyle(() => {
-          const coords = getPointCoordinates(params.value, seatShiftTimeline)
-
-          return {
-            transform: [
-              { translateX: coords.translateX },
-              { translateY: coords.translateY + (Device.isAndroid && -32 * Device.tableScale) }
-            ]
-          }
-        })
+        const coords = getPointCoordinates(params.value, seatShiftTimeline)
+        const containerStyle = useAnimatedStyle(() => ({
+          transform: [
+            { translateX: coords.translateX },
+            { translateY: coords.translateY + (Device.isAndroid && -32 * Device.tableScale) }
+          ]
+        }))
 
         return (
           <Animated.View key={playerIndex} style={[styles.CardsContainer, containerStyle]}>
@@ -92,14 +96,23 @@ export const PlayerCards = (props: PlayerCardInterface) => {
                   return (
                     <CustomTouchableOpacity
                       key={`${playerIndex}-${cardIndex}`}
-                      onPress={() => handleEmptyCardTap(playerIndex, cardIndex)} // Only select empty cards
+                      onPress={() =>
+                        handleEmptyCardTap(
+                          playerIndex,
+                          cardIndex,
+                          coords.translateX,
+                          coords.translateY + (Device.isAndroid && -32 * Device.tableScale)
+                        )
+                      } // Only select empty cards
                     >
                       <Animated.View style={[styles.CardContainer, getAnimatedStyle(playerIndex, cardIndex)]}>
-                        {card ? (
-                          <IconCard cardType={card as any} style={styles.Card} />
-                        ) : (
-                          <CustomImage source={getImage('card_container')} style={styles.Card} contentFit="fill" />
-                        )}
+                        {card
+                          ? (
+                            <DelayedCardView card={card} />
+                          )
+                          : (
+                            <CustomImage source={getImage('card_container')} style={styles.Card} contentFit="fill" />
+                          )}
                         <Animated.View style={[styles.HighlightCard, animateHighlightCard(playerIndex, cardIndex)]}>
                           <CustomImage source={getImage('card_selected')} style={styles.Card} contentFit="fill" />
                         </Animated.View>
@@ -112,32 +125,36 @@ export const PlayerCards = (props: PlayerCardInterface) => {
             <View style={styles.PlayerText}>
               <Text style={styles.PlayerTextInner}>Player {playerIndex + 1}</Text>
 
-              {showTutorialStat && parseInt(Object.keys(playerCards).toString()) === playerIndex ? (
-                <View style={styles.PercentageContainer}>
-                  <View style={styles.StatContainer}>
-                    <Text style={styles.Percentage}>Win</Text>
-                    <Text style={styles.Percentage}>99%</Text>
+              {showTutorialStat && parseInt(Object.keys(playerCards).toString()) === playerIndex
+                ? (
+                  <View style={styles.PercentageContainer}>
+                    <View style={styles.StatContainer}>
+                      <Text style={styles.Percentage}>Win</Text>
+                      <Text style={styles.Percentage}>99%</Text>
+                    </View>
+                    <View style={styles.StatContainer}>
+                      <Text style={styles.Percentage}>Tie</Text>
+                      <Text style={styles.Percentage}>1%</Text>
+                    </View>
                   </View>
-                  <View style={styles.StatContainer}>
-                    <Text style={styles.Percentage}>Tie</Text>
-                    <Text style={styles.Percentage}>1%</Text>
+                )
+                : null}
+              {Array.isArray(percentages?.data) && percentages?.data?.[0]?.hands[playerIndex]?.player_id && showStats
+                ? (
+                  <View style={styles.PercentageContainer}>
+                    <View style={styles.StatContainer}>
+                      <Text style={styles.Percentage}>Win</Text>
+                      <Text style={styles.Percentage}>{`${percentages?.data?.[0]?.hands[playerIndex]?.winPer}%`}</Text>
+                    </View>
+                    <View style={styles.StatContainer}>
+                      <Text style={styles.Percentage}>Tie</Text>
+                      <Text style={styles.Percentage}>{`${percentages?.data?.[0]?.hands[playerIndex]?.tiePer}%`}</Text>
+                    </View>
                   </View>
-                </View>
-              ) : null}
-              {Array.isArray(percentages?.data) && percentages?.data?.[0]?.hands[playerIndex]?.player_id && showStats ? (
-                <View style={styles.PercentageContainer}>
-                  <View style={styles.StatContainer}>
-                    <Text style={styles.Percentage}>Win</Text>
-                    <Text style={styles.Percentage}>{`${percentages?.data?.[0]?.hands[playerIndex]?.winPer}%`}</Text>
-                  </View>
-                  <View style={styles.StatContainer}>
-                    <Text style={styles.Percentage}>Tie</Text>
-                    <Text style={styles.Percentage}>{`${percentages?.data?.[0]?.hands[playerIndex]?.tiePer}%`}</Text>
-                  </View>
-                </View>
-              ) : null}
-            </View>
-          </Animated.View>
+                )
+                : null}
+            </View >
+          </Animated.View >
         )
       })}
     </>

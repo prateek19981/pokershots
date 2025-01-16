@@ -1,9 +1,8 @@
-import React, { useEffect, useState } from 'react'
-import { ActivityIndicator, StyleSheet, View } from 'react-native'
+import React, { useEffect, useRef, useState } from 'react'
+import { View } from 'react-native'
 import { getImage } from '../../assets/images'
 import { CustomImage } from '../../components/custom-image'
 import { ScreenHeader } from '../../components/screen-header'
-import { colors } from '../../theme/colors'
 import { CommunityCards } from './community-cards'
 import { useGamePoints } from './layout'
 import { styles } from './odds-calculator.styles'
@@ -15,10 +14,11 @@ import { APIResult } from '@poker-shots/types'
 import { Api } from '@poker-shots/services'
 import Animated, { useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated'
 import { useTutorialStore } from '../../store/tutorial-store'
+import { StyleSheet } from 'react-native'
 
 const PERIMETER_POINTS_COUNT = 100
 const NUMBER_OF_SEATS = 6
-const DEFAULT_SELECTED_CARD = { playerIndex: 0, cardIndex: 0 }
+const DEFAULT_SELECTED_CARD = { playerIndex: 0, cardIndex: 0, translateX: 0, translateY: 0 }
 
 export const OddsCalculator = () => {
   const points = useGamePoints('odds-calculator', NUMBER_OF_SEATS, 1, PERIMETER_POINTS_COUNT)
@@ -33,9 +33,11 @@ export const OddsCalculator = () => {
   // State to track the currently selected community card position
   const [selectedCommunityCardPosition, setSelectedCommunityCardPosition] = useState<number | null>(null)
 
+  const popupMessageRef = useRef(null)
+  const containerRef = useRef()
+  const communityCardsRefs = useRef(Object.fromEntries([...Array(7).keys()].map(i => [i, {}])))
   const [tutorialStep, setTutorialStep] = useState<number>(0)
   const [tutorialVisible, setTutorialVisible] = useState<boolean>(true)
-  const popupMessageRef = React.useRef(null)
   const { showTutorial, setShowTutorial } = useTutorialStore()
   const opacity = useSharedValue(0) // Dark overlay opacity
   const cardHighlightScale = useSharedValue(1) // Scale for player card highlighting
@@ -44,7 +46,6 @@ export const OddsCalculator = () => {
   const bottomCardZIndex = useSharedValue(1)
 
   useEffect(() => {
-    setShowTutorial(true)
     if (tutorialVisible && tutorialStep === 0) {
       // Animate overlay darkening
       opacity.value = withTiming(0.8, { duration: 500 })
@@ -88,7 +89,7 @@ export const OddsCalculator = () => {
   }
 
   // Handle selection of an empty player card slot
-  const handleEmptyPlayerCardSelect = (playerIndex: number, cardIndex: number) => {
+  const handleEmptyPlayerCardSelect = (playerIndex: number, cardIndex: number, translateX, translateY) => {
     if (tutorialStep === 0) {
       setTutorialStep(1)
       bottomCardsOpacity.value = withTiming(1, { duration: 500 })
@@ -106,7 +107,7 @@ export const OddsCalculator = () => {
     } else {
       // Otherwise, set or clear the selected slot
       setSelectedCardPosition((prev) =>
-        prev?.playerIndex === playerIndex && prev.cardIndex === cardIndex ? null : { playerIndex, cardIndex }
+        prev?.playerIndex === playerIndex && prev.cardIndex === cardIndex ? null : { playerIndex, cardIndex, translateX, translateY }
       )
       setSelectedCommunityCardPosition(null) // Reset community card selection
     }
@@ -256,8 +257,6 @@ export const OddsCalculator = () => {
 
   const {
     data: oddsData,
-    isLoading,
-    isError,
     refetch
   } = useQuery<APIResult>({
     queryKey: ['get-odds'],
@@ -285,23 +284,30 @@ export const OddsCalculator = () => {
         onEmptyCardSelect={handleEmptyPlayerCardSelect}
         percentages={oddsData ?? {}}
         showStats={showStats}
+        containerRef={containerRef}
         showTutorialStat={showTutorialStat}
       />
-      {tutorialStep < 3 && tutorialVisible && showTutorial ? (
-        <>
-          <Animated.View style={[tutorialStyles.Overlay, overlayStyle]} pointerEvents="none" />
-          {tutorialStep < 1 ? (
-            <Animated.View style={[styles.Highlight, highlightStyle]}>
-              <CustomImage source={getImage('tap_to_place')} resizeMode="contain" style={styles.TapImage} />
-            </Animated.View>
-          ) : null}
-        </>
-      ) : null}
-      {tutorialStep === 1 && showTutorial ? (
-        <Animated.View style={[styles.TapCardContainer, bottomCardsStyle]}>
-          <CustomImage source={getImage('tap_cards')} resizeMode="contain" style={styles.TapCardImage} />
-        </Animated.View>
-      ) : null}
+      {tutorialStep < 3 && tutorialVisible && showTutorial
+        ? (
+          <>
+            <Animated.View style={[tutorialStyles.Overlay, overlayStyle]} pointerEvents="none" />
+            {tutorialStep < 1
+              ? (
+                <Animated.View style={[styles.Highlight, highlightStyle]}>
+                  <CustomImage source={getImage('tap_to_place')} resizeMode="contain" style={styles.TapImage} />
+                </Animated.View>
+              )
+              : null}
+          </>
+        )
+        : null}
+      {tutorialStep === 1 && showTutorial
+        ? (
+          <Animated.View style={[styles.TapCardContainer, bottomCardsStyle]}>
+            <CustomImage source={getImage('tap_cards')} resizeMode="contain" style={styles.TapCardImage} />
+          </Animated.View>
+        )
+        : null}
 
       <CustomImage source={getImage('image_desk')} style={styles.TableContainer} resizeMode="contain" pointerEvents="none" />
       <CustomTouchableOpacity activeOpacity={0.6} style={styles.ResetButtonContainer} onPress={resetTable}>
@@ -311,13 +317,15 @@ export const OddsCalculator = () => {
         communityCards={communityCards}
         selectedCommunityCardPosition={selectedCommunityCardPosition}
         onEmptyCardSelect={handleEmptyCommunityCardSelect}
+        communityCardsRefs={communityCardsRefs}
       />
       <Animated.View style={[showTutorial ? bottomCardsStyle : {}, styles.BottomCardsContainer]}>
-        <BottomCardsLayout onCardSelect={handleCardSelect} playerCards={playerCards} communityCards={communityCards} />
+        <BottomCardsLayout onCardSelect={handleCardSelect} playerCards={playerCards} communityCards={communityCards}
+          communityCardsRefs={communityCardsRefs} points={points} />
       </Animated.View>
 
       <PopupMessage ref={popupMessageRef} containerStyle={styles.PopupMessageStyle} />
-    </View>
+    </View >
   )
 }
 
