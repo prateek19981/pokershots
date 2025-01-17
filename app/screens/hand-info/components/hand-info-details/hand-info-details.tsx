@@ -131,23 +131,23 @@ export const HandInfoDetails = (props: DetailProps) => {
   const { big_blind } = handInfoDetails
 
   const flop = {
-    tableCards: handInfoDetails.details.flop.board_cards,
-    usersAction: handInfoDetails.details.flop.actions
+    tableCards: handInfoDetails?.details?.flop.board_cards,
+    usersAction: handInfoDetails?.details?.flop.actions
   }
 
   const preFlop = {
-    tableCards: handInfoDetails.details.preflop.board_cards,
-    usersAction: handInfoDetails.details.preflop.actions
+    tableCards: handInfoDetails?.details?.preflop.board_cards,
+    usersAction: handInfoDetails?.details?.preflop.actions
   }
 
   const river = {
-    tableCards: handInfoDetails.details.river.board_cards,
-    usersAction: handInfoDetails.details.river.actions
+    tableCards: handInfoDetails?.details?.river.board_cards,
+    usersAction: handInfoDetails?.details?.river.actions
   }
 
   const turn = {
-    tableCards: handInfoDetails.details.turn.board_cards,
-    usersAction: handInfoDetails.details.turn.actions
+    tableCards: handInfoDetails?.details?.turn.board_cards,
+    usersAction: handInfoDetails?.details?.turn.actions
   }
 
   const flatListRef = useRef(null)

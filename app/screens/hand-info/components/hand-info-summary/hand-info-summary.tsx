@@ -154,7 +154,7 @@ export const HandInfoSummary: React.FC<SummaryProps> = (props: SummaryProps) => 
           </Text>
         </View>
       </View>
-      {summary.map((item: ObjectType, index: number) => renderItem({ item, index }))}
+      {summary?.map((item: ObjectType, index: number) => renderItem({ item, index }))}
     </View>
   )
 
