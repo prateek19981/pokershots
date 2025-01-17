@@ -1,14 +1,14 @@
-import React, { JSX, forwardRef, useImperativeHandle, useMemo, useState, useCallback, useRef, useEffect } from 'react'
+import React, { JSX, forwardRef, useImperativeHandle, useState, useCallback, useRef, useEffect } from 'react'
 import { View } from 'react-native'
 import { styles } from './bottom-cards-layout.styles'
 import { IconCard } from '../../icon-card'
 import { CustomTouchableOpacity } from '../../custom-touchable-opacity'
-import Animated, { useSharedValue, useAnimatedStyle, withTiming, withDelay, useAnimatedReaction, withSequence } from 'react-native-reanimated'
+import Animated, { useSharedValue, useAnimatedStyle, withTiming, withDelay, withSequence, withRepeat } from 'react-native-reanimated'
 import { getPointCoordinates, PlayerPoints } from '../../../screens/odds-calculator/layout'
-
 import { findNodeHandle, UIManager } from 'react-native'
 import { Device } from '@poker-shots/utils'
 import { CARD_HEIGHT, CARD_WIDTH } from '@poker-shots/screens'
+const hand = require('../../../assets/images/odds-calculator/hand.webp')
 
 /**
  * Utility function to measure a React Native component
@@ -54,6 +54,7 @@ interface BottomCardsLayoutProps {
   points: PlayerPoints
   communityCards: string[]
   communityCardsRefs: any
+  showHand: boolean
 }
 
 export const cardSuitMap = Object.fromEntries(Object.entries(SUITS).map(([key, suit]) => [key, CARD_RANKS.map((rank) => `${rank}${suit}`)]))
@@ -104,13 +105,13 @@ const CardItem = ({ playerCards, communityCards, card, handleCardPress, getCardA
     const prevData = prevPlayerCardsRef.current
     const changes = detectChanges(prevData, playerCards)
     if (prevData) {
-      points.seats.map(async point => {
+      points.seats.map(async (point) => {
         const params = point.params
         const seatShiftTimeline = point.seatShiftTimeline
         const coords = getPointCoordinates(params.value, seatShiftTimeline)
-        if (changes[(String(params.value.seatId))] && changes[(String(params.value.seatId))]?.newValue == card) {
-          const isSecondCard = changes[(String(params.value.seatId))].isSecond
-          const layout = await measureComponent(selfRef) || {}
+        if (changes[String(params.value.seatId)] && changes[String(params.value.seatId)]?.newValue == card) {
+          const isSecondCard = changes[String(params.value.seatId)].isSecond
+          const layout = (await measureComponent(selfRef)) || {}
           const left = Device.tableWidth / 2.36
           const top = Device.tableHeight / 2 + Device.tableShift / 2.6
           const moveX = coords.translateX - layout.pageX + left + (isSecondCard ? CARD_WIDTH : 0)
@@ -128,7 +129,7 @@ const CardItem = ({ playerCards, communityCards, card, handleCardPress, getCardA
     if (communityCardsChanges.newValue == card && communityCardsChanges.newValueIndex != -1) {
       const destinationCardRef = communityCardsRefs.current[communityCardsChanges.newValueIndex]
       communityCardsChanges.newValue.forEach(async () => {
-        const layout = await measureComponent(selfRef) || {}
+        const layout = (await measureComponent(selfRef)) || {}
         const moveX = destinationCardRef?.layout?.pageX - layout.pageX - CARD_WIDTH / 10
         const moveY = destinationCardRef?.layout?.pageY - layout.pageY - CARD_HEIGHT / 3
         animateCard(moveX, moveY)
@@ -143,8 +144,16 @@ const CardItem = ({ playerCards, communityCards, card, handleCardPress, getCardA
     return useAnimatedStyle(() => ({
       transform: [
         { scale: isCardSelected ? withDelay(500, withTiming(0.9, { duration: 100 })) : withTiming(1) },
-        { translateX: isCardSelected ? withSequence(withTiming(animatedCardPositionX.value, { duration: 500 }), withTiming(0, { duration: 0 })) : 0 },
-        { translateY: isCardSelected ? withSequence(withTiming(animatedCardPositionY.value, { duration: 500 }), withTiming(0, { duration: 0 })) : 0 }
+        {
+          translateX: isCardSelected
+            ? withSequence(withTiming(animatedCardPositionX.value, { duration: 500 }), withTiming(0, { duration: 0 }))
+            : 0
+        },
+        {
+          translateY: isCardSelected
+            ? withSequence(withTiming(animatedCardPositionY.value, { duration: 500 }), withTiming(0, { duration: 0 }))
+            : 0
+        }
       ],
       opacity: isCardSelected ? withDelay(600, withTiming(0.4, { duration: 0 })) : withTiming(1) // Adjust opacity if the card is selected
     }))
@@ -152,11 +161,7 @@ const CardItem = ({ playerCards, communityCards, card, handleCardPress, getCardA
   const animatedStyle = getAnimatedStyle(card)
 
   return (
-    <Animated.View
-      ref={selfRef}
-      key={card}
-      style={animatedStyle}
-    >
+    <Animated.View ref={selfRef} key={card} style={animatedStyle}>
       <CustomTouchableOpacity onPress={() => handleCardPress(card)} style={styles.RowStaticCardsContainer}>
         <IconCard cardType={card as any} style={styles.RowStaticCards} />
       </CustomTouchableOpacity>
@@ -165,20 +170,44 @@ const CardItem = ({ playerCards, communityCards, card, handleCardPress, getCardA
 }
 
 export const BottomCardsLayout = forwardRef(
-  ({ onCardSelect, playerCards, communityCards, points, communityCardsRefs }: BottomCardsLayoutProps, ref): JSX.Element => {
+  (
+    { onCardSelect, playerCards, communityCards, points, communityCardsRefs, showHand = false }: BottomCardsLayoutProps,
+    ref
+  ): JSX.Element => {
     const [selectedSuit, setSelectedSuit] = useState<CardType>('OS')
     const [selectedCard, setSelectedCard] = useState<string | null>(null)
 
     const animatedCard = useSharedValue<string | null>(null)
+
+    const animatedHandX = useSharedValue(0)
+    const animatedHandY = useSharedValue(0)
+    const animatedHandOpacity = useSharedValue(1)
+
+    const handStyle = useAnimatedStyle(() => ({
+      transform: [{ translateX: animatedHandX.value }, { translateY: animatedHandY.value }],
+      opacity: animatedHandOpacity.value
+    }))
+
+    useEffect(() => {
+      if (showHand) {
+        const handAnimation = withRepeat(withSequence(withTiming(-10, { duration: 500 }), withTiming(10, { duration: 500 })), -1, true)
+        animatedHandX.value = handAnimation
+        animatedHandY.value = handAnimation
+      }
+    }, [animatedHandX, animatedHandY, showHand])
+
+    useEffect(() => {
+      if (selectedCard) {
+        animatedHandOpacity.value = withTiming(0, { duration: 300 })
+      }
+    }, [selectedCard])
 
     const changeSuite = (card: CardType) => {
       setSelectedSuit(card)
     }
 
     const getCardAlreadySelected = useCallback(
-      (card) =>
-        Object.values(playerCards).flat().includes(card) || communityCards.includes(card) // Check if card is selected by any player
-      ,
+      (card) => Object.values(playerCards).flat().includes(card) || communityCards.includes(card), // Check if card is selected by any player
       [playerCards, communityCards]
     )
 
@@ -195,13 +224,16 @@ export const BottomCardsLayout = forwardRef(
       getSelectedCard: () => selectedCard
     }))
 
-    const getCardStyles = (suitKey) => useAnimatedStyle(() => ({
-      opacity: selectedSuit === suitKey ? 1 : 0,
-      transform: [{
-        scale: selectedSuit === suitKey ? 1 : 0
-      }],
-      position: 'absolute'
-    }))
+    const getCardStyles = (suitKey) =>
+      useAnimatedStyle(() => ({
+        opacity: selectedSuit === suitKey ? 1 : 0,
+        transform: [
+          {
+            scale: selectedSuit === suitKey ? 1 : 0
+          }
+        ],
+        position: 'absolute'
+      }))
 
     return (
       <View style={styles.Container}>
@@ -218,10 +250,24 @@ export const BottomCardsLayout = forwardRef(
         </View>
 
         <View style={styles.CardsContainer}>
-          {Object.entries(cardSuitMap)?.map(([suitKey, suitCards]) => <Animated.View style={[styles.CardsContainer, getCardStyles(suitKey)]}>
-            {suitCards.map((card, index) => <CardItem playerCards={playerCards} communityCards={communityCards} card={card} handleCardPress={handleCardPress} getCardAlreadySelected={getCardAlreadySelected} points={points} communityCardsRefs={communityCardsRefs} />)}
-          </Animated.View>)}
+          {Object.entries(cardSuitMap)?.map(([suitKey, suitCards]) => (
+            <Animated.View style={[styles.CardsContainer, getCardStyles(suitKey)]}>
+              {suitCards.map((card, index) => (
+                <CardItem
+                  key={index}
+                  playerCards={playerCards}
+                  communityCards={communityCards}
+                  card={card}
+                  handleCardPress={handleCardPress}
+                  getCardAlreadySelected={getCardAlreadySelected}
+                  points={points}
+                  communityCardsRefs={communityCardsRefs}
+                />
+              ))}
+            </Animated.View>
+          ))}
         </View>
+        {showHand ? <Animated.Image source={hand} style={[styles.HandImage, handStyle]} /> : null}
       </View>
     )
   }

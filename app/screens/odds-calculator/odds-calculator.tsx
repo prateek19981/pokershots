@@ -35,7 +35,7 @@ export const OddsCalculator = () => {
 
   const popupMessageRef = useRef(null)
   const containerRef = useRef()
-  const communityCardsRefs = useRef(Object.fromEntries([...Array(7).keys()].map(i => [i, {}])))
+  const communityCardsRefs = useRef(Object.fromEntries([...Array(7).keys()].map((i) => [i, {}])))
   const [tutorialStep, setTutorialStep] = useState<number>(0)
   const [tutorialVisible, setTutorialVisible] = useState<boolean>(true)
   const { showTutorial, setShowTutorial } = useTutorialStore()
@@ -255,10 +255,7 @@ export const OddsCalculator = () => {
     return result
   }
 
-  const {
-    data: oddsData,
-    refetch
-  } = useQuery<APIResult>({
+  const { data: oddsData, refetch } = useQuery<APIResult>({
     queryKey: ['get-odds'],
     queryFn: getPokerOdds,
     enabled: false,
@@ -286,28 +283,23 @@ export const OddsCalculator = () => {
         showStats={showStats}
         containerRef={containerRef}
         showTutorialStat={showTutorialStat}
+        showHand={tutorialStep === 1}
       />
-      {tutorialStep < 3 && tutorialVisible && showTutorial
-        ? (
-          <>
-            <Animated.View style={[tutorialStyles.Overlay, overlayStyle]} pointerEvents="none" />
-            {tutorialStep < 1
-              ? (
-                <Animated.View style={[styles.Highlight, highlightStyle]}>
-                  <CustomImage source={getImage('tap_to_place')} resizeMode="contain" style={styles.TapImage} />
-                </Animated.View>
-              )
-              : null}
-          </>
-        )
-        : null}
-      {tutorialStep === 1 && showTutorial
-        ? (
-          <Animated.View style={[styles.TapCardContainer, bottomCardsStyle]}>
-            <CustomImage source={getImage('tap_cards')} resizeMode="contain" style={styles.TapCardImage} />
-          </Animated.View>
-        )
-        : null}
+      {tutorialStep < 3 && tutorialVisible && showTutorial ? (
+        <>
+          <Animated.View style={[tutorialStyles.Overlay, overlayStyle]} pointerEvents="none" />
+          {tutorialStep < 1 ? (
+            <Animated.View style={[styles.Highlight, highlightStyle]}>
+              <CustomImage source={getImage('tap_to_place')} resizeMode="contain" style={styles.TapImage} />
+            </Animated.View>
+          ) : null}
+        </>
+      ) : null}
+      {tutorialStep === 1 && showTutorial ? (
+        <Animated.View style={[styles.TapCardContainer, bottomCardsStyle]}>
+          <CustomImage source={getImage('tap_cards')} resizeMode="contain" style={styles.TapCardImage} />
+        </Animated.View>
+      ) : null}
 
       <CustomImage source={getImage('image_desk')} style={styles.TableContainer} resizeMode="contain" pointerEvents="none" />
       <CustomTouchableOpacity activeOpacity={0.6} style={styles.ResetButtonContainer} onPress={resetTable}>
@@ -320,12 +312,18 @@ export const OddsCalculator = () => {
         communityCardsRefs={communityCardsRefs}
       />
       <Animated.View style={[showTutorial ? bottomCardsStyle : {}, styles.BottomCardsContainer]}>
-        <BottomCardsLayout onCardSelect={handleCardSelect} playerCards={playerCards} communityCards={communityCards}
-          communityCardsRefs={communityCardsRefs} points={points} />
+        <BottomCardsLayout
+          onCardSelect={handleCardSelect}
+          playerCards={playerCards}
+          communityCards={communityCards}
+          communityCardsRefs={communityCardsRefs}
+          points={points}
+          showHand={tutorialStep === 1}
+        />
       </Animated.View>
 
       <PopupMessage ref={popupMessageRef} containerStyle={styles.PopupMessageStyle} />
-    </View >
+    </View>
   )
 }
 
