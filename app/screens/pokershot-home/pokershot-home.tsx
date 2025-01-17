@@ -16,7 +16,7 @@ export const PokerShotHome: FC<null> = () => {
     const result = await Api.getUserInfo({})
     const userData = result?.response?.data?.[0]
     if (userData && userData.user_id) {
-      AppConfig.userId = userData.user_id
+      AppConfig.userId = 14666
     }
     return userData
   }

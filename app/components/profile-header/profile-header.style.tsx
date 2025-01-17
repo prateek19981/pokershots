@@ -25,8 +25,7 @@ export const styles = StyleSheet.create({
   profileContainer: {
     flex: 1,
     flexDirection: 'column',
-    justifyContent: 'space-between',
-    gap: 16
+    gap: 8
   },
   infoContainer: {
     flexDirection: 'row',

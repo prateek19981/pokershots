@@ -7,10 +7,10 @@ const CARD_HEIGHT = (86 / 58) * CARD_WIDTH
 export const styles = StyleSheet.create({
   InfoBoxesContainer: {
     flexDirection: 'row',
-    justifyContent: 'space-between',
+    justifyContent: 'center',
     alignContent: 'center',
-    flexWrap: 'wrap',
-    gap: 16
+    gap: 16,
+    marginTop: 8
   } as ViewStyle,
 
   InfoBox: {

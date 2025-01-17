@@ -1,9 +1,8 @@
-
 import React, { useCallback, useEffect } from 'react'
-import { FlatList, Text, TouchableOpacity, View } from 'react-native'
+import { FlatList, Text, View } from 'react-native'
 import { useChatAdapter } from './hooks/useChatAdapter.tsx'
 import { useChatComs } from './hooks/useChatComs.tsx'
-import { ScreenHeader } from '@poker-shots/components'
+import { CustomTouchableOpacity, ScreenHeader } from '@poker-shots/components'
 import { AntDesign } from '@expo/vector-icons'
 import { useNavigation } from '@react-navigation/native'
 import { ScreensMap } from '@poker-shots/constants'
@@ -32,16 +31,18 @@ export const AskBaaziScreen: React.FC<Props> = ({ route }) => {
     navigation.navigate(ScreensMap.FAQScreen.name)
   }, [])
 
-  const headerRightComponent = <TouchableOpacity onPress={openFaqScreen}>
-    <View style={styles.FaqBackground}>
-      <AntDesign name="questioncircleo" style={styles.FaqIcon} size={16} />
-      <Text style={styles.FaqText}>FAQs</Text>
-    </View>
-  </TouchableOpacity>
+  const headerRightComponent = (
+    <CustomTouchableOpacity onPress={openFaqScreen}>
+      <View style={styles.FaqBackground}>
+        <AntDesign name="questioncircleo" style={styles.FaqIcon} size={16} />
+        <Text style={styles.FaqText}>FAQs</Text>
+      </View>
+    </CustomTouchableOpacity>
+  )
 
   return (
     <View style={styles.Container}>
-      <ScreenHeader title='Ask Baazi' rightComponent={headerRightComponent} />
+      <ScreenHeader title="Ask Baazi" rightComponent={headerRightComponent} />
       {/* Chat history */}
 
       <FlatList
@@ -56,13 +57,9 @@ export const AskBaaziScreen: React.FC<Props> = ({ route }) => {
       <View style={[styles.InputContainer, { paddingBottom: bottom }]}>
         <View style={styles.BackButtonContainer}>
           <BackIcon />
-          <Text style={styles.BackButtonText}>
-            {TRANSLATIONS.ASK_BAAZI.back_to_menu}
-          </Text>
+          <Text style={styles.BackButtonText}>{TRANSLATIONS.ASK_BAAZI.back_to_menu}</Text>
         </View>
-        <Text style={styles.InfoText}>
-          {TRANSLATIONS.ASK_BAAZI.ask_bazzi_warning}
-        </Text>
+        <Text style={styles.InfoText}>{TRANSLATIONS.ASK_BAAZI.ask_bazzi_warning}</Text>
       </View>
     </View>
   )

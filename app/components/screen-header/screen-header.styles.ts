@@ -8,11 +8,13 @@ export const styles = StyleSheet.create({
   Container: {
     borderBottomWidth: 0,
     paddingHorizontal: 21,
-    borderBottomColor: colors.palette.white,
+    borderBottomColor: Device.isSchool ? colors.palette.grey4E4 : colors.palette.white,
     backgroundColor: colors.headerColor,
     // paddingTop: Device.statusBarHeight,
     height: HEADER_HEIGHT,
-    paddingBottom: 5
+    paddingBottom: 5,
+    alignItems: 'center',
+    justifyContent: 'center'
   } as ViewStyle,
 
   IosModalContainer: {

@@ -13,6 +13,7 @@ export interface UserCardsType {
 export interface PreflopModalRef {
   show: (firstCard: string, secondCard: string, cardType: string, position: string) => Promise<void>
   hide: () => void
+  isVisible: boolean
 }
 
 export interface PreflopRangeData {

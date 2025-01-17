@@ -1,6 +1,6 @@
 import React, { memo, useState } from 'react'
-import { Modal, TouchableWithoutFeedback, View, TouchableOpacity, StyleSheet, Dimensions } from 'react-native'
-import { CustomFastText } from '@poker-shots/components'
+import { Modal, TouchableWithoutFeedback, View } from 'react-native'
+import { CustomFastText, CustomTouchableOpacity } from '@poker-shots/components'
 import { colors } from '@poker-shots/theme'
 import { IconHeader } from '../icon-header'
 import { styles } from './filter-context-menu.styles'
@@ -26,23 +26,23 @@ export const FilterContextMenu = memo((props: StatsFiltersProps) => {
   const closeMenu = (): void => setIsVisible(false)
   return (
     <>
-      <TouchableOpacity onPress={openMenu} style={[styles.FilterContainer, { width }]}>
+      <CustomTouchableOpacity onPress={openMenu} style={[styles.FilterContainer, { width }]}>
         <CustomFastText style={styles.FilterText}>{selectedTitle}</CustomFastText>
         <IconHeader icon="header-back" size={16} color={colors.palette.blue04} style={styles.ArrowStyle} />
-      </TouchableOpacity>
+      </CustomTouchableOpacity>
 
       <Modal transparent visible={isVisible} animationType="fade" onRequestClose={closeMenu}>
         <TouchableWithoutFeedback onPress={closeMenu}>
           <View style={styles.ModalOverlay}>
             <View style={styles.MenuContainer}>
               {ContextMenuActionsFilters.map((action, index) => (
-                <TouchableOpacity
+                <CustomTouchableOpacity
                   key={index}
                   onPress={() => handleOptionPress(action.actionKey)}
                   style={index === 0 ? styles.TopMenuOption : styles.MenuOption}
                 >
                   <CustomFastText style={styles.MenuText}>{action.title}</CustomFastText>
-                </TouchableOpacity>
+                </CustomTouchableOpacity>
               ))}
             </View>
           </View>

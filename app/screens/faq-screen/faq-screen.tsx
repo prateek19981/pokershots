@@ -54,7 +54,7 @@ export const FAQScreen = (props: FAQScreenProps) => {
   const { tabName } = props.route?.params || {}
 
   return (
-    <>
+    <View style={styles.MainContainer}>
       <ScreenHeader title={'FAQs'} />
       <Tab.Navigator
         screenOptions={topTabBarScreenOptions}
@@ -76,6 +76,6 @@ export const FAQScreen = (props: FAQScreenProps) => {
           </Tab.Screen>
         ))}
       </Tab.Navigator>
-    </>
+    </View>
   )
 }

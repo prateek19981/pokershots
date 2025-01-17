@@ -1,7 +1,8 @@
 import React, { useCallback, useState } from 'react'
-import { View, Text, TouchableOpacity, StyleProp, TextStyle, ViewStyle } from 'react-native'
+import { View, Text, StyleProp, TextStyle, ViewStyle } from 'react-native'
 import { MaterialCommunityIcons as Icon } from '@expo/vector-icons'
 import { styles } from './tab-menu.style'
+import { CustomTouchableOpacity } from '../custom-touchable-opacity'
 
 interface Tab {
   label: string
@@ -31,38 +32,25 @@ export const TabMenu: React.FC<TabMenuProps> = ({
 }) => {
   const [activeTab, setActiveTab] = useState(0)
 
-  const handleTabPress = useCallback((index: number) => () => {
-    setActiveTab(index)
-    onTabPress?.(index)
-  }, [])
+  const handleTabPress = useCallback(
+    (index: number) => () => {
+      setActiveTab(index)
+      onTabPress?.(index)
+    },
+    []
+  )
 
   return (
     <View>
       <View style={[styles.container, containerStyle]}>
         {tabs?.map((tab, index) => (
-          <TouchableOpacity
-            key={index}
-            style={[styles.tab, tabStyle]}
-            onPress={handleTabPress(index)}
-          >
-            <Icon
-              name={tab.icon}
-              size={24}
-              color={index === activeTab ? styles.activeTabText.color : styles.tabText.color}
-            />
-            <Text
-              style={[
-                styles.tabText,
-                tabTextStyle,
-                index === activeTab && [styles.activeTabText, activeTabTextStyle]
-              ]}
-            >
+          <CustomTouchableOpacity key={index} style={[styles.tab, tabStyle]} onPress={handleTabPress(index)}>
+            <Icon name={tab.icon} size={24} color={index === activeTab ? styles.activeTabText.color : styles.tabText.color} />
+            <Text style={[styles.tabText, tabTextStyle, index === activeTab && [styles.activeTabText, activeTabTextStyle]]}>
               {tab.label}
             </Text>
-            {index === activeTab && (
-              <View style={[styles.activeIndicator, activeIndicatorStyle]} />
-            )}
-          </TouchableOpacity>
+            {index === activeTab && <View style={[styles.activeIndicator, activeIndicatorStyle]} />}
+          </CustomTouchableOpacity>
         ))}
       </View>
       <View>{renderTab?.(tabs[activeTab])}</View>

@@ -1,15 +1,14 @@
 import React, { JSX, useCallback, useMemo, useRef, useState } from 'react'
-import { TouchableOpacity, Text, View, FlatList } from 'react-native'
+import { Text, View, FlatList } from 'react-native'
 import { DoubleDeckerCard, FilterComponent, FilterOptions, OverlapCardHolder, Tags, TagsDetailsItem } from '@poker-shots/components'
 import { colors } from '@poker-shots/theme'
 import { convertNumberToCommasKLC } from '@baazi-games/js-common-utils'
 
-import { getFormattedGameBalance, transformCardMapping } from '@poker-shots/utils'
+import { transformCardMapping } from '@poker-shots/utils'
 import { HandInfoSummary } from '../hand-info-summary'
 
 import { styles } from './hand-info-details.styles'
 import { ThemeColor, HAND_INFO_FILTER_OPTIONS } from './hand-info-details.props'
-import { CardType } from '@poker-shots/assets'
 
 const actionThemeColor = (action: string): ThemeColor => {
   switch (action) {
@@ -35,19 +34,11 @@ const actionThemeColor = (action: string): ThemeColor => {
 }
 
 const DetailRow = (props): JSX.Element => {
-  const { action, bet, position, username, userId, amount, amount_bb, isLastItem } = props
+  const { action, position, username, amount_bb, isLastItem } = props
 
   const actionText = action?.length < 3 ? action : action?.charAt(0)?.toUpperCase() + action?.slice(1)?.toLowerCase()
 
   const { backgroundColor, color } = actionThemeColor(action)
-
-  const handlePress = (): void => {
-    // if (Device.isFull) {
-    //   navigation.navigate('DrawerMyCareer', { userId, userName: username, from: 'DrawerHandHistoryItemModalDetail' })
-    // } else {
-    //   store.AppBannersStore.showBanner(true)
-    // }
-  }
 
   return (
     <View style={[styles.DetailRowContainer, isLastItem && styles.DetailRowLastItem]}>
@@ -55,11 +46,9 @@ const DetailRow = (props): JSX.Element => {
         <View style={styles.ActionTextContainer}>
           <Text style={styles.ActionText}>{position}</Text>
         </View>
-        <TouchableOpacity disabled={!(userId && username)} onPress={handlePress}>
-          <Text style={styles.UsernameText} numberOfLines={1}>
-            {username}
-          </Text>
-        </TouchableOpacity>
+        <Text style={styles.UsernameText} numberOfLines={1}>
+          {username}
+        </Text>
       </View>
       <View style={styles.UserActionBetContainer}>
         <View style={[styles.UserActionTextContainer, { backgroundColor }]}>
@@ -138,76 +127,9 @@ interface DetailProps {
 }
 
 export const HandInfoDetails = (props: DetailProps) => {
-  //   const { handData, sessionData, miniGamesTypeId, tableId } = props
   const { tagsDetails, handInfoDetails } = props
-  // const handData = {
-  //   blinds: '0.50/1.00',
-  //   bigBlind: 1.0,
-  //   smallBlind: '0.50',
-  //   ante: '0',
-  //   handId: '168707643',
-  //   startDateTime: '2024-11-27 13:23:41',
-  //   tableRit: false,
-  //   winLoss: '-1',
-  //   playerCards: ['6D', 'AH'],
-  //   tableCards: [],
-  //   tableRitCards: [],
-  //   evUsed: false,
-  //   splashDropped: false,
-  //   megaSplashDropped: false,
-  //   splashAmount: 0,
-  //   isDoubleBoard: false,
-  //   isBombPot: false,
-  //   doubleBoardCards: [],
-  //   bombAnte: 0
-  // }
-  // const sessionData = {
-  //   totalRecords: 1,
-  //   blinds: '0.50/1.00',
-  //   buyIn: '14.00',
-  //   gameType: "Texas Hold'em",
-  //   miniGamesTypeId: 1,
-  //   startDateTime: '2024-11-27 13:24:10',
-  //   winLoss: '-0.50',
-  //   hands: [
-  //     {
-  //       blinds: '0.50/1.00',
-  //       bigBlind: 1.0,
-  //       smallBlind: '0.50',
-  //       ante: '0',
-  //       handId: '168707643',
-  //       startDateTime: '2024-11-27 13:23:41',
-  //       tableRit: false,
-  //       winLoss: '-1',
-  //       playerCards: ['6D', 'AH'],
-  //       tableCards: [],
-  //       tableRitCards: [],
-  //       evUsed: false,
-  //       splashDropped: false,
-  //       megaSplashDropped: false,
-  //       splashAmount: 0,
-  //       isDoubleBoard: false,
-  //       isBombPot: false,
-  //       doubleBoardCards: [],
-  //       bombAnte: 0
-  //     }
-  //   ],
-  //   tourTypeId: 6,
-  //   gameName: 'ring',
-  //   tableId: 1888219,
-  //   bigBlind: 1.0,
-  //   smallBlind: '0.50',
-  //   tableRit: false,
-  //   gameVariant: 'ring',
-  //   tournamentId: null
-  // }
+  const { big_blind } = handInfoDetails
 
-  // const miniGamesTypeId = 1
-
-  // const tableId = 1888219
-  const { big_blind, hand_id } = handInfoDetails
-
-  //   const { flop, preFlop, river, turn, ante } = store.GamingHistoryStore.handsData[handId]?.detailList || {}
   const flop = {
     tableCards: handInfoDetails.details.flop.board_cards,
     usersAction: handInfoDetails.details.flop.actions
@@ -252,7 +174,7 @@ export const HandInfoDetails = (props: DetailProps) => {
       filtersArr?.push(HAND_INFO_FILTER_OPTIONS.river)
     }
 
-    sectionsArr.push({ key: 'overview', data: handInfoDetails, type: 'Community Cards' })
+    sectionsArr.push({ key: 'overview', data: handInfoDetails, type: 'Overview' })
     filtersArr.push(HAND_INFO_FILTER_OPTIONS.overview)
     return [sectionsArr, filtersArr]
   }, [flop, preFlop, river, turn])
@@ -287,7 +209,7 @@ export const HandInfoDetails = (props: DetailProps) => {
         />
       )
     } else {
-      return item?.data?.usersAction?.length || item?.key === 'preFlop' ? (
+      return item?.data?.usersAction?.length ? (
         <DetailItem handData={handInfoDetails} type={item.type} {...item.data} bigBlind={big_blind} />
       ) : null
     }
@@ -295,6 +217,7 @@ export const HandInfoDetails = (props: DetailProps) => {
 
   const onViewableItemsChanged = useCallback(({ viewableItems }) => {
     if (viewableItems.length > 0 && !isScrollTriggeredByFilterClick.current) {
+      console.log({ viewableItems })
       const activeItem = viewableItems[0].item
       setActiveFilter(activeItem.key)
     }
@@ -308,11 +231,6 @@ export const HandInfoDetails = (props: DetailProps) => {
 
   return (
     <View style={styles.SceneContainer}>
-      {tagsDetails && tagsDetails.length > 0 ? (
-        <View style={styles.TagsParentContainer}>
-          <Tags tagsDetails={tagsDetails} containerStyle={styles.TagsContainer} />
-        </View>
-      ) : null}
       <FilterComponent filterItems={filters} onSelect={onPressFilter} activeFilter={activeFilter} />
       <FlatList
         ref={flatListRef}

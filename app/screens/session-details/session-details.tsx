@@ -1,7 +1,7 @@
 import React, { ReactElement, useCallback, useMemo } from 'react'
-import { View, Text, TouchableOpacity } from 'react-native'
+import { View, Text } from 'react-native'
 import { styles } from './session-details.style'
-import { ScreenHeader, CustomLineChart, SessionListingCard, CustomFlashList, HandListingCard } from '@poker-shots/components'
+import { ScreenHeader, SessionListingCard, CustomFlashList, HandListingCard, CustomTouchableOpacity } from '@poker-shots/components'
 import { Api, AppConfig } from '@poker-shots/services'
 import { useInfiniteQuery, useQuery } from '@tanstack/react-query'
 import { HandDetailsResponse, HandRecord } from './session-details.prop'
@@ -179,12 +179,12 @@ export const SessionDetails: React.FC = () => {
   const ListHeader = ({ count }): ReactElement => (
     <View style={styles.HeaderContainer}>
       <Text style={styles.HeaderTitle}>{`Hands ${count ? `( ${count} )` : ''}`}</Text>
-      <TouchableOpacity onPress={openModal}>
+      <CustomTouchableOpacity onPress={openModal}>
         <View style={styles.FilterButton}>
           <Text style={styles.FilterTitle}>{FILTER_MODAL_OPTIONS.find((el) => el.value === selectedValue)?.label}</Text>
           <AntDesign size={16} name="down" />
         </View>
-      </TouchableOpacity>
+      </CustomTouchableOpacity>
     </View>
   )
 

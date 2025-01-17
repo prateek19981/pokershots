@@ -33,9 +33,9 @@ import { ListShimmerCardLoader, ShimmerCardLoader } from '@poker-shots/component
 import { getTournamentInfoBoxData, getCashInfoBoxData } from '../pokershot-home'
 import { ProfitLossChart } from './profit-loss-charts'
 import moment from 'moment'
+import { Device } from '@poker-shots/utils'
 
-const INFO_BOX_HEIGHT = 100
-const INFO_BOX_WIDTH = 170
+const INFO_BOX_WIDTH = (Device.screenWidth - 48) / 2
 
 const useFilterStore = create<FilterStore>()(
   immer((set) => ({
@@ -120,8 +120,8 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
   })
 
   const sessionsInfoBoxData = isTournament
-    ? getTournamentInfoBoxData(tournamentSummaryData, INFO_BOX_HEIGHT, INFO_BOX_WIDTH, styles.InfoBoxTitle, styles.InfoBoxValue)
-    : getCashInfoBoxData(playerData, INFO_BOX_HEIGHT, INFO_BOX_WIDTH, styles.InfoBoxTitle, styles.InfoBoxValue)
+    ? getTournamentInfoBoxData(tournamentSummaryData, INFO_BOX_WIDTH, styles.InfoBoxTitle, styles.InfoBoxValue)
+    : getCashInfoBoxData(playerData, INFO_BOX_WIDTH, styles.InfoBoxTitle, styles.InfoBoxValue)
   const filterParams = useMemo(() => getFilterParams(filterSortingDetails), [filterSortingDetails])
 
   const fetchCashgameSessions = async ({ pageParam }): Promise<CashgameSessionsData> => {

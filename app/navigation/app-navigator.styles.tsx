@@ -1,6 +1,5 @@
 import { StyleSheet } from 'react-native'
 import { palette } from '../theme'
-import { Device } from '@poker-shots/utils'
 
 export const styles = StyleSheet.create({
   rootContainer: { flex: 1 },
@@ -44,9 +43,10 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
     borderRadius: 32,
     height: 42,
-    paddingHorizontal: 15,
+    // paddingHorizontal: 15,
     marginVertical: 4,
-    marginHorizontal: 8
+    marginHorizontal: 8,
+    flex: 1
   },
   activeTab: {
     backgroundColor: palette.white

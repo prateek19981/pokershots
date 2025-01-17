@@ -2,11 +2,12 @@ import React, { useState, JSX } from 'react'
 import { styles } from '../hand-listing-card.styles'
 import { getImage } from '@poker-shots/assets'
 import { CustomImage } from '../../custom-image'
-import { Text, TouchableOpacity, View, Modal, TextInput } from 'react-native'
+import { Text, View, Modal, TextInput } from 'react-native'
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
 import { Tag, TagsResponse } from '../hand-listing.props'
 import { Api, AppConfig } from '@poker-shots/services'
 import { SaveTagResponse } from './hand-tagging-modal.props'
+import { CustomTouchableOpacity } from '../../custom-touchable-opacity'
 
 interface IHandTaggingModalProps {
   editingTag: boolean
@@ -83,26 +84,22 @@ export const HandTaggingModal: React.FC<IHandTaggingModalProps> = (props: IHandT
             <Text style={styles.ModalTitle}>Add Hand to existing tags</Text>
           </View>
           <View style={styles.TagsContainer}>
-            {isLoading
-              ? (
-                <Text>Loading...</Text>
-              )
-              : (
-                tagsData?.map((tag: Tag, id: number) => (
-                  <TouchableOpacity onPress={() => onTagSelect(tag)} key={id}>
-                    {selectedTags.includes(tag)
-                      ? (
-                        <View style={styles.TagHolderSelected}>
-                          <Text>{tag.tag}</Text>
-                          <Text>X</Text>
-                        </View>
-                      )
-                      : (
-                        <Text style={styles.TagHolder}>{tag.tag}</Text>
-                      )}
-                  </TouchableOpacity>
-                ))
-              )}
+            {isLoading ? (
+              <Text>Loading...</Text>
+            ) : (
+              tagsData?.map((tag: Tag, id: number) => (
+                <CustomTouchableOpacity onPress={() => onTagSelect(tag)} key={id}>
+                  {selectedTags.includes(tag) ? (
+                    <View style={styles.TagHolderSelected}>
+                      <Text>{tag.tag}</Text>
+                      <Text>X</Text>
+                    </View>
+                  ) : (
+                    <Text style={styles.TagHolder}>{tag.tag}</Text>
+                  )}
+                </CustomTouchableOpacity>
+              ))
+            )}
           </View>
           <View style={styles.NewTagContainer}>
             <Text style={styles.NewTagHeading}>Create New Tag</Text>
@@ -115,12 +112,12 @@ export const HandTaggingModal: React.FC<IHandTaggingModalProps> = (props: IHandT
             />
           </View>
           <View style={styles.ModalButtonContainer}>
-            <TouchableOpacity style={styles.EditModal} onPress={handleCancelEdit}>
+            <CustomTouchableOpacity style={styles.EditModal} onPress={handleCancelEdit}>
               <Text style={styles.BtnCancel}>Cancel</Text>
-            </TouchableOpacity>
-            <TouchableOpacity style={styles.ModalButton} onPress={handleSaveTag}>
+            </CustomTouchableOpacity>
+            <CustomTouchableOpacity style={styles.ModalButton} onPress={handleSaveTag}>
               <Text style={styles.ModalButtonText}>Save</Text>
-            </TouchableOpacity>
+            </CustomTouchableOpacity>
           </View>
         </View>
       </View>

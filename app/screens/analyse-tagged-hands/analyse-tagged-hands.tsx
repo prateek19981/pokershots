@@ -1,5 +1,5 @@
 import React, { useState, useRef, useCallback } from 'react'
-import { View, Text, ScrollView, TouchableOpacity } from 'react-native'
+import { View, Text, ScrollView } from 'react-native'
 import {
   ScreenHeader,
   HandListingCard,
@@ -8,7 +8,8 @@ import {
   CustomImage,
   CustomInfoBox,
   InfoBoxItemInterface,
-  SortingModalButton
+  SortingModalButton,
+  CustomTouchableOpacity
 } from '@poker-shots/components'
 import { styles, HAND_SESSION_ITEM_HEIGHT, INFO_BOX_HEIGHT, INFO_BOX_WIDTH } from './analyse-tagged-hands.styles'
 import {
@@ -57,7 +58,6 @@ const INFO_BOXES: InfoBoxItemInterface[] = [
     value: '10',
     title: 'Number of hands',
     backgroundColor: colors.palette.purpleAFF,
-    height: INFO_BOX_HEIGHT,
     width: INFO_BOX_WIDTH,
     customInfoBoxTitleStyle,
     customInfoBoxValueStyle
@@ -66,7 +66,6 @@ const INFO_BOXES: InfoBoxItemInterface[] = [
     value: '₹1089',
     title: 'Winning Amount',
     backgroundColor: colors.palette.green9B0,
-    height: INFO_BOX_HEIGHT,
     width: INFO_BOX_WIDTH,
     customInfoBoxTitleStyle,
     customInfoBoxValueStyle
@@ -75,7 +74,6 @@ const INFO_BOXES: InfoBoxItemInterface[] = [
     value: '74% & 26%',
     title: 'Winning & Losing Hands',
     backgroundColor: colors.palette.yellowFAF,
-    height: INFO_BOX_HEIGHT,
     width: INFO_BOX_WIDTH,
     customInfoBoxTitleStyle,
     customInfoBoxValueStyle
@@ -84,7 +82,6 @@ const INFO_BOXES: InfoBoxItemInterface[] = [
     value: '-38.5BB',
     title: 'Win Rate',
     backgroundColor: colors.palette.redFFC,
-    height: INFO_BOX_HEIGHT,
     width: INFO_BOX_WIDTH,
     customInfoBoxTitleStyle,
     customInfoBoxValueStyle
@@ -116,15 +113,15 @@ export const AnalyseTaggedHands = () => {
 
   //TODO: [Chirayu] Icons have bg behind
   const ScreenHeaderRightComponent = () => (
-    <TouchableOpacity>
+    <CustomTouchableOpacity>
       {/* <CustomImage source={getImage('edit')}  style={{ height: 16, width: 16 }}/>
       <Text>Edit</Text> */}
-    </TouchableOpacity>
+    </CustomTouchableOpacity>
   )
 
   return (
     <>
-      <View>
+      <View style={styles.Container}>
         <ScreenHeader title={AnalyseTaggedHandsStatic.screenHeaderTitle} rightComponent={<ScreenHeaderRightComponent />} />
         <View style={styles.FilterContainer}>
           <FilterComponent filterItems={ANALYSE_TAGGED_HANDS_FILTERS} onSelect={() => {}} />
