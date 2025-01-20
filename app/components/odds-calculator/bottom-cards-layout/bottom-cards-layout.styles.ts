@@ -1,6 +1,6 @@
 import { colors, palette } from '@poker-shots/theme'
 import { Device } from '@poker-shots/utils'
-import { StyleSheet, ViewStyle } from 'react-native'
+import { ImageStyle, StyleSheet, ViewStyle } from 'react-native'
 import { CARD_HEIGHT, CARD_WIDTH } from '../../../screens/odds-calculator'
 
 export const styles = StyleSheet.create({
@@ -91,5 +91,13 @@ export const styles = StyleSheet.create({
     marginTop: Device.verticalScale(10),
     flexDirection: 'row',
     alignItems: 'center'
-  } as ViewStyle
+  } as ViewStyle,
+
+  HandImage: {
+    width: Device.verticalScale(70),
+    height: Device.verticalScale(70),
+    position: 'absolute',
+    bottom: 60,
+    left: 130
+  } as ImageStyle
 })
