@@ -81,13 +81,17 @@ const InfoBoxItem = (props: InfoBoxItemInterface) => {
 
 export const CustomInfoBox: FC<CustomInfoBoxProps> = (props) => {
   const { infoBoxes } = props
-  const infoBoxesRows = useMemo(() => {
-    const result: Array<InfoBoxItemInterface[]> = []
-    for (let i = 0; i < infoBoxes.length; i += 2) {
-      result.push(infoBoxes.slice(i, i + 2))
-    }
-    return result
-  }, [infoBoxes])
+  const infoBoxesRows = useMemo(
+    () =>
+      infoBoxes.reduce((result: Array<InfoBoxItemInterface[]>, item, index) => {
+        if (index % 2 === 0) {
+          // Add a new row for every pair of items
+          result.push(infoBoxes.slice(index, index + 2))
+        }
+        return result
+      }, []),
+    [infoBoxes]
+  )
 
   return (
     <View>
