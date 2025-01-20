@@ -1,15 +1,7 @@
 import { colors } from '@poker-shots/theme'
 import React from 'react'
-import {
-  View,
-  Text,
-  Image,
-  TouchableOpacity,
-  StyleSheet,
-  ViewStyle,
-  TextStyle,
-  ImageStyle
-} from 'react-native'
+import { View, Text, Image, StyleSheet, ViewStyle, TextStyle, ImageStyle } from 'react-native'
+import { CustomTouchableOpacity } from '../custom-touchable-opacity'
 
 type BannerCardProps = {
   title?: string
@@ -23,11 +15,11 @@ type BannerCardProps = {
   buttonStyle?: ViewStyle
   buttonTextStyle?: TextStyle
   imageStyle?: ImageStyle
-};
+}
 
 export const BannerCard: React.FC<BannerCardProps> = ({
   title = 'Won Mega Splash',
-  subtitle = 'That\'s a MEGA Win!',
+  subtitle = "That's a MEGA Win!",
   buttonText = 'Checkout',
   onButtonPress,
   imageUri = 'https://path-to-treasure-chest-image',
@@ -42,16 +34,12 @@ export const BannerCard: React.FC<BannerCardProps> = ({
     <View style={styles.textContainer}>
       <Text style={[styles.title, titleStyle]}>{title}</Text>
       <Text style={[styles.subtitle, subtitleStyle]}>{subtitle}</Text>
-      <TouchableOpacity style={[styles.button, buttonStyle]} onPress={onButtonPress}>
+      <CustomTouchableOpacity style={[styles.button, buttonStyle]} onPress={onButtonPress}>
         <Text style={[styles.buttonText, buttonTextStyle]}>{buttonText}</Text>
         <Text style={styles.arrow}>&gt;</Text>
-      </TouchableOpacity>
+      </CustomTouchableOpacity>
     </View>
-    <Image
-      source={{ uri: imageUri }}
-      style={[styles.image, imageStyle]}
-      resizeMode="contain"
-    />
+    <Image source={{ uri: imageUri }} style={[styles.image, imageStyle]} resizeMode="contain" />
   </View>
 )
 

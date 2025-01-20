@@ -1,8 +1,8 @@
 import { Device, SearchListingProps } from '@poker-shots/utils'
 import React, { memo, JSX, useCallback } from 'react'
 import { styles } from './search-listing-cards.styles'
-import { Image, Text, TouchableOpacity, View } from 'react-native'
-import { CustomImage } from '@poker-shots/components'
+import { Image, Text, View } from 'react-native'
+import { CustomImage, CustomTouchableOpacity } from '@poker-shots/components'
 import { getAvatarIcon, getAvatarImage, getImage } from '@poker-shots/assets'
 import { LinearGradient } from 'expo-linear-gradient'
 import { colors } from '@poker-shots/theme'
@@ -73,14 +73,14 @@ const ListingCard = ({ data }: { data: SearchListingProps }): JSX.Element => {
   )
 
   return (
-    <TouchableOpacity style={styles.Container} key={user_id} onPress={navigateToGameCareer}>
+    <CustomTouchableOpacity style={styles.Container} key={user_id} onPress={navigateToGameCareer}>
       <View style={styles.LeftSection}>
         <View style={styles.RankSection}>{renderRank(skillScoreRank)}</View>
         {renderProfile()}
       </View>
 
       <Text style={styles.SkillScore}>{skillScore}</Text>
-    </TouchableOpacity>
+    </CustomTouchableOpacity>
   )
 }
 

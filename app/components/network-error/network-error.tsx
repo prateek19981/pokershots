@@ -1,17 +1,18 @@
 import React, { FC, useRef, memo } from 'react'
-import { Text, TouchableOpacity, View } from 'react-native'
+import { Text, View } from 'react-native'
 
 import { useNavigation } from '@react-navigation/core'
 
 import { styles } from './network-error.styles.tsx'
 import { Icon } from '@baazi-games/rn-icomoon'
 import { colors } from '@poker-shots/theme'
+import { CustomTouchableOpacity } from '../custom-touchable-opacity/custom-touchable-opacity.tsx'
 
 export interface NetworkErrorProps {
   onRetry: () => void
 }
 
-export const NetworkError: FC<NetworkErrorProps> = memo(({onRetry}) => {
+export const NetworkError: FC<NetworkErrorProps> = memo(({ onRetry }) => {
   const navigation = useNavigation()
 
   return (
@@ -21,9 +22,9 @@ export const NetworkError: FC<NetworkErrorProps> = memo(({onRetry}) => {
       </View>
       <Text style={styles.ConnectionTitle}>No Internet Connection</Text>
       <Text style={styles.ConnectionDescription}>Please try again in some time.</Text>
-      <TouchableOpacity onPress={onRetry} style={styles.Button}>
+      <CustomTouchableOpacity onPress={onRetry} style={styles.Button}>
         <Text style={styles.ButtonText}>Retry</Text>
-      </TouchableOpacity>
+      </CustomTouchableOpacity>
     </View>
   )
 })

@@ -46,7 +46,13 @@ export const OpponentsOverview = (props: OpponentsOverviewProps) => {
 
   return (
     <>
-      <HomeDetailCard showBanner={false} infoBoxes={OPPONENTS_OVERVIEW} showHomeDetailsContainer={false} showTimePlayed={false} />
+      <HomeDetailCard
+        showBanner={false}
+        shadow={false}
+        infoBoxes={OPPONENTS_OVERVIEW}
+        showHomeDetailsContainer={false}
+        showTimePlayed={false}
+      />
       {listTitle ? <Text style={styles.Title}>{listTitle}</Text> : null}
     </>
   )

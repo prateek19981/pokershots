@@ -64,7 +64,7 @@ export const InsightScreen = (props: InsightScreenProps) => {
   }, [tabName, navigation])
 
   return (
-    <>
+    <View style={styles.MainContainer}>
       <ScreenHeader title={'Insights'} />
       <Tab.Navigator
         screenOptions={topTabBarScreenOptions}
@@ -86,6 +86,6 @@ export const InsightScreen = (props: InsightScreenProps) => {
           </Tab.Screen>
         ))}
       </Tab.Navigator>
-    </>
+    </View>
   )
 }

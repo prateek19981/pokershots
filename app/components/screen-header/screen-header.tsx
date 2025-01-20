@@ -1,5 +1,5 @@
 import React, { memo, ReactNode } from 'react'
-import { ColorValue, StatusBarProps, StyleProp, TextStyle, View, ViewStyle, Text, TouchableOpacity } from 'react-native'
+import { ColorValue, StatusBarProps, StyleProp, TextStyle, View, ViewStyle, Text } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 
 import { colors } from '../../theme'
@@ -10,6 +10,7 @@ import { IconHeader } from '../icon-header/icon-header'
 import { LinearGradient } from 'expo-linear-gradient'
 
 import { styles } from './screen-header.styles'
+import { CustomTouchableOpacity } from '../custom-touchable-opacity'
 
 export interface ScreenHeaderProps extends HeaderProps {
   title?: string
@@ -61,20 +62,20 @@ const HeaderLeftComponent = (props: any) => {
 
 const HeaderRightComponent = ({ rightComponent }) => <View style={styles.ContainerRight}>{rightComponent as ReactNode}</View>
 
-const HeaderCenterComponent = ({ styles, title, titleStyle }) => (
-  <TouchableOpacity style={styles.CenterContainer}>
-    <Text style={[styles.HeaderTitle, titleStyle]}>{title}</Text>
-  </TouchableOpacity>
+const HeaderCenterComponent = ({ customStyles, title, titleStyle }) => (
+  <CustomTouchableOpacity style={customStyles.CenterContainer}>
+    <Text style={[customStyles.HeaderTitle, titleStyle]}>{title}</Text>
+  </CustomTouchableOpacity>
 )
 
 const getTitleComponent = (
   titleColor: ColorValue,
   title?: string,
-  styles?: { [key: string]: ViewStyle },
+  customStyles?: { [key: string]: ViewStyle },
   titleStyle?: StyleProp<TextStyle>
 ) => ({
   text: title,
-  style: [styles?.HeaderTitle, styles?.HeaderTitleWidth, { color: titleColor }, titleStyle]
+  style: [customStyles?.HeaderTitle, customStyles?.HeaderTitleWidth, { color: titleColor }, titleStyle]
 })
 
 const ScreenHeaderComponent: React.FunctionComponent<ScreenHeaderProps> = (props) => {
@@ -108,7 +109,7 @@ const ScreenHeaderComponent: React.FunctionComponent<ScreenHeaderProps> = (props
       leftContainerStyle={[styles.LeftContainer]}
       centerComponent={
         centerComponent ||
-        ((showTitleDropDown || titleIcon) && <HeaderCenterComponent styles={styles} title={title} titleStyle={titleStyle} />) ||
+        ((showTitleDropDown || titleIcon) && <HeaderCenterComponent customStyles={styles} title={title} titleStyle={titleStyle} />) ||
         getTitleComponent(titleColor, title, styles, titleStyle)
       }
     />

@@ -1,11 +1,12 @@
 import React, { forwardRef, memo, Ref, useCallback, useEffect, useImperativeHandle, useRef, useState } from 'react'
-import { View, ImageStyle, Text, TouchableOpacity } from 'react-native'
+import { View, ImageStyle, Text } from 'react-native'
 
 import { delay } from '../../utils'
 import { CustomImage } from '../custom-image'
 import { Icon } from '@baazi-games/rn-icomoon'
 // import LobbyFilterIcon from './assets/lobby-filter-icon.svg'
 import { styles } from './filter-buttons-new.styles'
+import { CustomTouchableOpacity } from '../custom-touchable-opacity'
 
 interface IFilterButtonProps {
   onPress: any
@@ -53,7 +54,7 @@ const FilterButtonComponent = forwardRef((props: IFilterButtonProps, ref: Ref<IF
 
   if (iconPosition === 'left') {
     return (
-      <TouchableOpacity
+      <CustomTouchableOpacity
         key={filterKey}
         onPress={() => !!onPress && onPress(filterKey, animatedValueRef.current)}
         style={styles.ButtonContainer}
@@ -74,12 +75,12 @@ const FilterButtonComponent = forwardRef((props: IFilterButtonProps, ref: Ref<IF
           <Icon name={'loss'} size={14} style={styles.DownArrowIcon} />
         </View>
         <View style={styles.Triangle} />
-      </TouchableOpacity>
+      </CustomTouchableOpacity>
     )
   }
 
   return (
-    <TouchableOpacity
+    <CustomTouchableOpacity
       testID={filterKey}
       key={filterKey}
       style={[styles.ButtonBorder, styles.ButtonBorderNormal, isSelected ? styles.ButtonBorderSelected : styles.ButtonBorderNotSelected]}
@@ -94,7 +95,7 @@ const FilterButtonComponent = forwardRef((props: IFilterButtonProps, ref: Ref<IF
           <Icon name={'header-cross'} style={styles.TableRoundButton} color={colors.filterCrossColor} size={16} />
         </View>
       ) : null} */}
-    </TouchableOpacity>
+    </CustomTouchableOpacity>
   )
 })
 

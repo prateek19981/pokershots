@@ -1,5 +1,5 @@
 import React, { forwardRef, useEffect, useRef } from 'react'
-import { View, Text, TouchableOpacity } from 'react-native'
+import { View, Text } from 'react-native'
 import { Ionicons } from '@expo/vector-icons'
 import { styles } from './more-info-modal.styles'
 import { colors } from '@poker-shots/theme'
@@ -11,6 +11,7 @@ import BottomSheet, { BottomSheetBackdrop, BottomSheetView } from '@gorhom/botto
 import { CustomFlashList } from '../custom-flash-list'
 import { MORE_INFO_MODAL_CONFIG } from './more-info-modal.constants'
 import { throttle } from 'lodash'
+import { CustomTouchableOpacity } from '../custom-touchable-opacity'
 
 interface MenuItem {
   title: string
@@ -22,10 +23,10 @@ interface MenuItem {
 const MenuItem = (props: MenuItem) => {
   const { title, iconName, onPress } = props
   return (
-    <TouchableOpacity style={styles.MenuItem} onPress={onPress}>
+    <CustomTouchableOpacity style={styles.MenuItem} onPress={onPress}>
       <Ionicons name={iconName} size={18} color={colors.palette.blue105} />
       <Text style={styles.MenuText}>{title}</Text>
-    </TouchableOpacity>
+    </CustomTouchableOpacity>
   )
 }
 

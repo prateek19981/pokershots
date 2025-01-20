@@ -1,10 +1,11 @@
 import React from 'react'
-import { View, Text, Image, TouchableOpacity, StyleProp, TextStyle, ImageStyle } from 'react-native'
+import { View, Text, Image, StyleProp, TextStyle, ImageStyle } from 'react-native'
 import { styles } from './detail-card-banner.style'
 import Icon from '@expo/vector-icons/EvilIcons'
 import { CustomImage, CustomImageSource } from '../custom-image'
 import { colors } from '@poker-shots/theme'
 import { getImage } from '@poker-shots/assets'
+import { CustomTouchableOpacity } from '../custom-touchable-opacity'
 
 interface IDetailCardBannerProps {
   bannerTitle?: string
@@ -35,12 +36,12 @@ export const DetailCardBanner: React.FC<IDetailCardBannerProps> = (props) => {
             <Text style={[styles.BannerSubTitle, customBannerSubTitleStyle]}>{bannerSubTitle}</Text>
           </View>
           {showCheckoutButtonInBanner && (
-            <TouchableOpacity style={styles.bannerButton}>
+            <CustomTouchableOpacity style={styles.bannerButton}>
               <Text>Checkout</Text>
               <View style={styles.navigate}>
                 <Icon name={'chevron-right'} size={20} color={colors.palette.black} />
               </View>
-            </TouchableOpacity>
+            </CustomTouchableOpacity>
           )}
         </View>
         <View>

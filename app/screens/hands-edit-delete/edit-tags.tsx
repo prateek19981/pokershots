@@ -1,6 +1,6 @@
-import { CustomImage, ListShimmerCardLoader, ScreenHeader } from '@poker-shots/components'
+import { CustomImage, CustomTouchableOpacity, ListShimmerCardLoader, ScreenHeader } from '@poker-shots/components'
 import React, { useCallback, useState } from 'react'
-import { View, Text, TextInput, TouchableOpacity, Modal } from 'react-native'
+import { View, Text, TextInput, Modal } from 'react-native'
 import { EditTagResponse, Tag, UserTagsResponse } from './edit-tags.props'
 import { Api, AppConfig } from '@poker-shots/services'
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
@@ -178,12 +178,12 @@ export const EditTagsScreen: React.FC = () => {
               <Text style={styles.TagText}>{tag.tag}</Text>
             </View>
             <View style={styles.ActionContainer}>
-              <TouchableOpacity style={styles.ActionButton} onPress={() => handleTagUpdates(tag, 'edit')}>
+              <CustomTouchableOpacity style={styles.ActionButton} onPress={() => handleTagUpdates(tag, 'edit')}>
                 <CustomImage source={getImage('edit_icon')} resizeMode="contain" style={styles.TagIcon} />
-              </TouchableOpacity>
-              <TouchableOpacity style={styles.ActionButton} onPress={() => handleTagUpdates(tag, 'delete')}>
+              </CustomTouchableOpacity>
+              <CustomTouchableOpacity style={styles.ActionButton} onPress={() => handleTagUpdates(tag, 'delete')}>
                 <CustomImage source={getImage('delete_icon')} resizeMode="contain" style={styles.TagIcon} />
-              </TouchableOpacity>
+              </CustomTouchableOpacity>
             </View>
           </View>
         ))}
@@ -201,12 +201,12 @@ export const EditTagsScreen: React.FC = () => {
                 placeholder="Tag name"
               />
               <View style={styles.ModalButtonContainer}>
-                <TouchableOpacity style={styles.EditModal} onPress={() => handleTagUpdates(null, 'cancel')}>
+                <CustomTouchableOpacity style={styles.EditModal} onPress={() => handleTagUpdates(null, 'cancel')}>
                   <Text style={styles.BtnCancel}>Cancel</Text>
-                </TouchableOpacity>
-                <TouchableOpacity style={styles.ModalButton} onPress={() => handleTagUpdates(editingTag, 'save')}>
+                </CustomTouchableOpacity>
+                <CustomTouchableOpacity style={styles.ModalButton} onPress={() => handleTagUpdates(editingTag, 'save')}>
                   <Text style={styles.ModalButtonText}>{isEditingTagLoading ? 'Saving tag...' : 'Save'}</Text>
-                </TouchableOpacity>
+                </CustomTouchableOpacity>
               </View>
             </View>
           </View>
@@ -223,12 +223,12 @@ export const EditTagsScreen: React.FC = () => {
               <Text style={styles.ModalBody}>Are you sure you want to delete the tag?</Text>
               <Text style={styles.ModalBody}>{deletingTag.tag}</Text>
               <View style={styles.ModalButtonContainer}>
-                <TouchableOpacity style={styles.EditModal} onPress={() => handleTagUpdates(null, 'cancel')}>
+                <CustomTouchableOpacity style={styles.EditModal} onPress={() => handleTagUpdates(null, 'cancel')}>
                   <Text style={styles.ModalCancelBtn}>Cancel</Text>
-                </TouchableOpacity>
-                <TouchableOpacity style={styles.ModalButton} onPress={() => handleTagUpdates(deletingTag, 'confirm')}>
+                </CustomTouchableOpacity>
+                <CustomTouchableOpacity style={styles.ModalButton} onPress={() => handleTagUpdates(deletingTag, 'confirm')}>
                   <Text style={styles.BtnDelete}>{isDeletingTagLoading ? 'Deleting tag...' : 'Delete'}</Text>
-                </TouchableOpacity>
+                </CustomTouchableOpacity>
               </View>
             </View>
           </View>

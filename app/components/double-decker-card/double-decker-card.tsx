@@ -1,6 +1,7 @@
 import React from 'react'
 import { styles } from './double-decker-card.styles'
-import { TouchableOpacity, View, ViewStyle } from 'react-native'
+import { View, ViewStyle } from 'react-native'
+import { CustomTouchableOpacity } from '../custom-touchable-opacity'
 
 interface DoubleDeckerCardProps {
   mainInfoComponent: React.ReactElement
@@ -21,7 +22,7 @@ export const DoubleDeckerCard: React.FC<DoubleDeckerCardProps> = ({
   testId,
   mainInfoStyles
 }) => (
-  <TouchableOpacity
+  <CustomTouchableOpacity
     activeOpacity={0.7}
     style={[styles.CardViewContainer, !!customStyles && customStyles]}
     disabled={!onPress}
@@ -29,5 +30,5 @@ export const DoubleDeckerCard: React.FC<DoubleDeckerCardProps> = ({
   >
     {!!topContainerComponent && topContainerComponent}
     <View style={[styles.MainInfoContainer, mainInfoStyles ? mainInfoStyles : {}]}>{mainInfoComponent}</View>
-  </TouchableOpacity>
+  </CustomTouchableOpacity>
 )

@@ -4,7 +4,7 @@ import { createBottomTabNavigator } from '@react-navigation/bottom-tabs'
 import { createNativeStackNavigator } from '@react-navigation/native-stack'
 import { ScreensMap, WebRoutesConfig } from '../constants/routes.constants'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
-import { View, Text, TouchableOpacity } from 'react-native'
+import { View, Text } from 'react-native'
 import { Ionicons } from '@expo/vector-icons'
 import { styles } from './app-navigator.styles'
 import { fontSources, palette } from '../theme'
@@ -12,7 +12,7 @@ import { useFonts } from 'expo-font'
 import { initIcons } from '@baazi-games/rn-icomoon'
 import { AppConfig } from '@poker-shots/services'
 import { GestureHandlerRootView } from 'react-native-gesture-handler'
-import { DateRangeSelector, MoreInfoModal, useFilterStore } from '../components'
+import { CustomTouchableOpacity, DateRangeSelector, MoreInfoModal, useFilterStore } from '../components'
 import { StackParamList } from './app-navigator.props'
 import { RobotIcon } from '../assets/svgs/robot'
 import { Device } from '@poker-shots/utils'
@@ -38,7 +38,7 @@ const tabBarLabel = ({ children, color }) => {
 }
 
 const tabBarButton = (props) => (
-  <TouchableOpacity
+  <CustomTouchableOpacity
     {...props}
     style={[styles.tabBarItemStyle, props.accessibilityState?.selected ? styles.activeTab : styles.inactiveTab]}
   />
@@ -48,9 +48,9 @@ const FloatingHelpButton = ({ marginBottom }) => {
   const navigation = useNavigation()
 
   return (
-    <TouchableOpacity style={[styles.helpButton, marginBottom]} onPress={() => navigation.navigate(ScreensMap.AskBaaziScreen.name)}>
+    <CustomTouchableOpacity style={[styles.helpButton, marginBottom]} onPress={() => navigation.navigate(ScreensMap.AskBaaziScreen.name)}>
       <RobotIcon />
-    </TouchableOpacity>
+    </CustomTouchableOpacity>
   )
 }
 
@@ -85,7 +85,7 @@ const TabNavigator = () => {
           options={{
             tabBarButton: (props) => (
               <>
-                <TouchableOpacity
+                <CustomTouchableOpacity
                   {...props}
                   style={[styles.tabBarItemStyle, props.accessibilityState?.selected ? styles.activeTab : styles.inactiveTab]}
                   onPress={() => setShowMoreFilterModal(!showMoreFilterModal)}
@@ -99,7 +99,7 @@ const TabNavigator = () => {
                     size={22}
                     color={props.accessibilityState?.selected ? palette.blue04 : palette.white}
                   />
-                </TouchableOpacity>
+                </CustomTouchableOpacity>
               </>
             )
           }}

@@ -1,4 +1,4 @@
-import React, { useRef, useCallback } from 'react'
+import React, { useRef, useCallback, useState, useEffect } from 'react'
 import { Text, View, ScrollView } from 'react-native'
 import { FilterButtonsNew, ScreenHeader } from '../../components'
 import { styles } from './preflop-range.styles'
@@ -24,10 +24,17 @@ const useFilterStore = create<FilterStore>()(
 )
 
 export const PreflopRange = () => {
+  const [isModalVisible, setIsModalVisible] = React.useState(false)
   const preflopModal = useRef<PreflopModalRef>(null)
   const { filterDetails, applyFilter } = useFilterStore()
+
   const onItemPress = useCallback((firstCard: string, secondCard: string, cardType: string, position: string) => {
     preflopModal.current?.show(firstCard, secondCard, cardType, position)
+    setIsModalVisible(true)
+  }, [])
+
+  const onModalHide = useCallback(() => {
+    setIsModalVisible(false) // Update state when modal is hidden
   }, [])
 
   return (
@@ -40,9 +47,9 @@ export const PreflopRange = () => {
         <Text style={styles.TagText}>{'Preflop Ranges for Cash Games'}</Text>
       </View>
       <ScrollView horizontal={true} showsHorizontalScrollIndicator={false} style={styles.PreflopGridContainer} overScrollMode={'always'}>
-        <PreflopRangeChart filterDetails={filterDetails} onItemPress={onItemPress} />
+        <PreflopRangeChart isModalVisible={isModalVisible} filterDetails={filterDetails} onItemPress={onItemPress} />
       </ScrollView>
-      <PreflopRangeModal ref={preflopModal} />
+      <PreflopRangeModal ref={preflopModal} onHide={onModalHide} />
     </View>
   )
 }

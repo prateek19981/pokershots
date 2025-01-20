@@ -1,6 +1,6 @@
 import React, { JSX, useRef } from 'react'
-import { ScrollView, View, Text, TouchableOpacity } from 'react-native'
-import { DoubleDeckerCard, OverlapCardHolder, Tags, TagsDetailsItem } from '@poker-shots/components'
+import { ScrollView, View, Text } from 'react-native'
+import { CustomTouchableOpacity, DoubleDeckerCard, OverlapCardHolder, Tags, TagsDetailsItem } from '@poker-shots/components'
 import { colors } from '@poker-shots/theme'
 import { convertNumberToCommasKLC } from '@baazi-games/js-common-utils'
 import { getFormattedGameBalance, transformCardMapping } from '@poker-shots/utils'
@@ -66,9 +66,9 @@ const HandRecord = ({
               <Text style={styles.ActionText}>{player_position}</Text>
             </View>
           </View>
-          <TouchableOpacity disabled={!(player_user_id && player_username)}>
+          <CustomTouchableOpacity disabled={!(player_user_id && player_username)}>
             <Text style={styles.HeaderText}>{player_username}</Text>
-          </TouchableOpacity>
+          </CustomTouchableOpacity>
         </View>
         <View style={styles.AmountWinContainer}>
           <View style={[styles.PositionTextContainer, { width, backgroundColor }]}>
@@ -130,7 +130,7 @@ export const HandInfoSummary: React.FC<SummaryProps> = (props: SummaryProps) => 
 
   const TopContainer = (): JSX.Element => (
     <View style={styles.SummaryCardHeader}>
-      <Text style={styles.SummaryCardTitle}>{isSummaryScreen ? 'Community Cards' : 'Overview'}</Text>
+      <Text style={styles.SummaryCardTitle}>{displayTags ? 'Community Cards' : 'Overview'}</Text>
       <OverlapCardHolder
         cards={[communityCards, CommunityCardsRit]}
         style={styles.OverviewHeaderCard}
@@ -154,7 +154,7 @@ export const HandInfoSummary: React.FC<SummaryProps> = (props: SummaryProps) => 
           </Text>
         </View>
       </View>
-      {summary.map((item: ObjectType, index: number) => renderItem({ item, index }))}
+      {summary?.map((item: ObjectType, index: number) => renderItem({ item, index }))}
     </View>
   )
 

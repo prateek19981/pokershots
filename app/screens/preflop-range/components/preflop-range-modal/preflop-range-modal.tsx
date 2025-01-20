@@ -82,7 +82,8 @@ const PreflopActionsComponent = (props: PreflopActionsComponentProps): JSX.Eleme
   )
 }
 
-export const PreflopRangeModal = forwardRef((_, ref: Ref<PreflopModalRef>) => {
+export const PreflopRangeModal = forwardRef(({ onHide }: { onHide?: () => void }, ref: Ref<PreflopModalRef>) => {
+  const [isVisible, setIsVisible] = useState(false)
   const [preflopRangeData, setPreflopRangeData] = useState<PreflopRangeData>(null)
   const modalRef = useRef<SwipeModalRef>(null)
   const { filterDetails, applyFilter } = useFilterStore()
@@ -107,6 +108,8 @@ export const PreflopRangeModal = forwardRef((_, ref: Ref<PreflopModalRef>) => {
 
   const hide = (): void => {
     modalRef.current?.hide()
+    setIsVisible(false) // Update visibility state
+    onHide?.()
   }
 
   const show = async (firstCard: string, secondCard: string, cardType: string, position: string): Promise<void> => {
@@ -115,26 +118,29 @@ export const PreflopRangeModal = forwardRef((_, ref: Ref<PreflopModalRef>) => {
       const data = await fetchPreflopModalData(firstCard, secondCard, cardType, position)
       const { userCards, top10PlayersCards } = data?.msg ?? {}
       setPreflopRangeData((prevState) => ({ ...prevState, userCards, top10PlayersCards }))
+      setIsVisible(true)
     } catch (e) {
       console.log('preflopRangeModal show: e', e)
     }
     modalRef.current?.show()
   }
 
-  useImperativeHandle(ref, () => ({ show, hide }))
+  useImperativeHandle(ref, () => ({ show, hide, isVisible }))
 
   return (
     <SwipeModal
       tag={'PreflopRangeModal'}
       ref={modalRef}
-      isVisible={false}
+      isVisible={isVisible}
       showHeader={false}
       slideDirection={'bottom'}
       onBackdropPress={hide}
       containerStyle={styles.ModalContainer}
     >
       <View style={styles.HeaderContainer}>
-        <Text style={styles.HeaderText}>{`${preflopRangeData?.firstCard}-${preflopRangeData?.secondCard}`}</Text>
+        <Text style={styles.HeaderText}>{`${preflopRangeData?.firstCard}-${preflopRangeData?.secondCard}${
+          preflopRangeData?.cardType ? `-${preflopRangeData.cardType}` : ''
+        }`}</Text>
       </View>
       <View style={styles.Container}>
         <View style={styles.FilterContainer}>

@@ -1,9 +1,10 @@
 import { StyleSheet, ViewStyle, TextStyle, ImageStyle } from 'react-native'
 import { colors, fonts } from '@poker-shots/theme'
+import { Device } from '@poker-shots/utils'
 
 export const HAND_SESSION_ITEM_HEIGHT = 178
 export const INFO_BOX_HEIGHT = 70
-export const INFO_BOX_WIDTH = 170
+export const INFO_BOX_WIDTH = (Device.screenWidth - 48) / 2
 
 export const styles = StyleSheet.create({
   FilterContainer: {
@@ -19,6 +20,10 @@ export const styles = StyleSheet.create({
     fontSize: 16,
     fontFamily: fonts.bold
   } as TextStyle,
+
+  MainContainer: {
+    flex: 1
+  },
 
   Container: {
     height: '100%',

@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react'
-import { View, TouchableOpacity, Text, ActivityIndicator } from 'react-native'
+import { View, Text, ActivityIndicator } from 'react-native'
 import { styles } from './hand-info.styles'
-import { CustomImage, LoaderView, ScreenHeader, TagsDetailsItem } from '@poker-shots/components'
+import { CustomImage, CustomTouchableOpacity, LoaderView, ScreenHeader, TagsDetailsItem } from '@poker-shots/components'
 import { HandInfoNavigator } from '../../navigation/hand-info-navigator'
 import { Icon } from '@baazi-games/rn-icomoon'
 import { colors } from '@poker-shots/theme'
@@ -91,9 +91,9 @@ export const HandInfo: React.FC<IHandInfo> = ({ route }) => {
   const navigation = useNavigation()
   const ScreenHeaderRightComponent = () => (
     // TODO: [Chirayu] tags_bookmark issue with designers
-    <TouchableOpacity onPress={() => navigation.navigate(ScreensMap.EditDeleteTags.name)}>
+    <CustomTouchableOpacity onPress={() => navigation.navigate(ScreensMap.EditDeleteTags.name)}>
       <CustomImage source={getImage('tags_bookmark')} style={styles.BookmarkTag} />
-    </TouchableOpacity>
+    </CustomTouchableOpacity>
   )
 
   const handleHandReplay = () => {
@@ -118,17 +118,17 @@ export const HandInfo: React.FC<IHandInfo> = ({ route }) => {
       <ScreenHeader title={'Hand Info'} rightComponent={<ScreenHeaderRightComponent />} />
       <HandInfoNavigator tagsDetails={tagsDetails} handInfoDetails={data?.[0]} />
       <View style={styles.HandInfoFooter}>
-        <TouchableOpacity style={styles.Button} onPress={onAskBaaziBtnPress}>
+        <CustomTouchableOpacity style={styles.Button} onPress={onAskBaaziBtnPress}>
           <Text style={styles.AskBaaziTitle}>Ask Baazi</Text>
-        </TouchableOpacity>
-        <TouchableOpacity style={[styles.Button, styles.ReplayHandButtonContainer]} onPress={handleHandReplay}>
+        </CustomTouchableOpacity>
+        <CustomTouchableOpacity style={[styles.Button, styles.ReplayHandButtonContainer]} onPress={handleHandReplay}>
           {fetchingReplayerData ? (
             <ActivityIndicator size={'small'} />
           ) : (
             <Icon name={'play-circle'} size={20} color={colors.palette.white} />
           )}
           <Text style={styles.ReplayHandTitle}>Replay Hand</Text>
-        </TouchableOpacity>
+        </CustomTouchableOpacity>
       </View>
     </View>
   )

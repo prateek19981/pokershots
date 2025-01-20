@@ -4,6 +4,7 @@ import { fonts } from '../../theme/fonts'
 
 export const styles = StyleSheet.create({
   Container: {
+    flex: 1,
     height: '100%',
     backgroundColor: colors.palette.white
   } as ViewStyle,

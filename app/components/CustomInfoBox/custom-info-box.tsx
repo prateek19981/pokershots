@@ -23,7 +23,7 @@ export interface InfoBoxItemInterface {
 
 interface CustomInfoBoxProps {
   infoBoxes: Array<InfoBoxItemInterface>
-  customInfoBoxesContainerStyle: StyleProp<ViewStyle>
+  customInfoBoxesContainerStyle?: StyleProp<ViewStyle>
 }
 
 const InfoBoxItem = (props: InfoBoxItemInterface) => {
@@ -47,7 +47,7 @@ const InfoBoxItem = (props: InfoBoxItemInterface) => {
 
   const renderDeck = () => {
     if (!Array.isArray(value)) {
-      return <></>
+      return <Text style={[styles.Value, valueStyling, customInfoBoxValueStyle]}>{'-'}</Text>
     }
     const renderCards: any = transformCardMapping(value)
     const marginRight = overlap ? 0 : 3
@@ -80,24 +80,39 @@ const InfoBoxItem = (props: InfoBoxItemInterface) => {
 }
 
 export const CustomInfoBox: FC<CustomInfoBoxProps> = (props) => {
-  const { infoBoxes, customInfoBoxesContainerStyle } = props
+  const { infoBoxes } = props
+  const infoBoxesRows = useMemo(
+    () =>
+      infoBoxes.reduce((result: Array<InfoBoxItemInterface[]>, item, index) => {
+        if (index % 2 === 0) {
+          // Add a new row for every pair of items
+          result.push(infoBoxes.slice(index, index + 2))
+        }
+        return result
+      }, []),
+    [infoBoxes]
+  )
 
   return (
-    <View style={[styles.InfoBoxesContainer, customInfoBoxesContainerStyle]}>
-      {infoBoxes?.map((infoBox: InfoBoxItemInterface, index: number) => (
-        <InfoBoxItem
-          key={index}
-          title={infoBox?.title}
-          value={infoBox?.value}
-          chipContent={infoBox?.chipContent}
-          isTopHand={infoBox?.isTopHand}
-          height={infoBox?.height}
-          width={infoBox?.width}
-          backgroundColor={infoBox?.backgroundColor}
-          customInfoBoxContainerStyle={infoBox?.customInfoBoxContainerStyle}
-          customInfoBoxTitleStyle={infoBox?.customInfoBoxTitleStyle}
-          customInfoBoxValueStyle={infoBox?.customInfoBoxValueStyle}
-        />
+    <View>
+      {infoBoxesRows.map((row, rowIndex) => (
+        <View key={`row-${rowIndex}`} style={styles.InfoBoxesContainer}>
+          {row.map((infoBox, index) => (
+            <InfoBoxItem
+              key={`infoBox-${rowIndex}-${index}`}
+              title={infoBox?.title}
+              value={infoBox?.value}
+              chipContent={infoBox?.chipContent}
+              isTopHand={infoBox?.isTopHand}
+              height={infoBox?.height}
+              width={infoBox?.width}
+              backgroundColor={infoBox?.backgroundColor}
+              customInfoBoxContainerStyle={infoBox?.customInfoBoxContainerStyle}
+              customInfoBoxTitleStyle={infoBox?.customInfoBoxTitleStyle}
+              customInfoBoxValueStyle={infoBox?.customInfoBoxValueStyle}
+            />
+          ))}
+        </View>
       ))}
     </View>
   )

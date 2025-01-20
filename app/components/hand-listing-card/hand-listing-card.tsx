@@ -10,12 +10,13 @@ import { VerticalItemInfo } from '../vertical-item-info'
 import { CustomImage } from '../custom-image'
 import { useNavigation } from '@react-navigation/native'
 import { RootStackParamList, ScreensMap } from '@poker-shots/constants'
-import { ActivityIndicator, Text, TouchableOpacity, View } from 'react-native'
+import { ActivityIndicator, Text, View } from 'react-native'
 import { DoubleDeckerCard } from '../double-decker-card'
 import { HandTaggingModal } from './hand-tagging-modal/hand-tagging-modal'
 import { NativeStackNavigationProp } from '@react-navigation/native-stack'
 import { Api } from '../../services/api/api'
 import { useQuery } from '@tanstack/react-query'
+import { CustomTouchableOpacity } from '../custom-touchable-opacity'
 
 const CARD_DIMENSIONS = {
   cardHeight: 30,
@@ -145,105 +146,103 @@ export const HandListingCard = (props: HandListingCardProps): JSX.Element => {
     navigation.navigate(ScreensMap.HandInfoScreen.name, { handData: data })
   }
 
-  const MainInfoComponent = (): JSX.Element => {
-    return (
-      <TouchableOpacity onPress={navigateToHandInfo}>
-        <View style={styles.FlexContainerBetween}>
-          <Text style={styles.HandId}>
-            Hand Id: {handId}
-            {/* TODO: Add Icon from icomoon */}
-          </Text>
-          <View style={styles.DateContainer}>
-            <Text style={styles.Date}>{startDateTime}</Text>
-            <TouchableOpacity onPress={onBookmarkClick}>
-              <CustomImage source={getImage('bookmark_icon')} style={styles.BookmarkIcon} />
-            </TouchableOpacity>
+  const MainInfoComponent = (): JSX.Element => (
+    <CustomTouchableOpacity onPress={navigateToHandInfo}>
+      <View style={styles.FlexContainerBetween}>
+        <Text style={styles.HandId}>
+          Hand Id: {handId}
+          {/* TODO: Add Icon from icomoon */}
+        </Text>
+        <View style={styles.DateContainer}>
+          <Text style={styles.Date}>{startDateTime}</Text>
+          <CustomTouchableOpacity onPress={onBookmarkClick}>
+            <CustomImage source={getImage('bookmark_icon')} style={styles.BookmarkIcon} />
+          </CustomTouchableOpacity>
+        </View>
+      </View>
+
+      <View style={styles.DividerContainer}>
+        <View style={styles.DashedDivider} />
+      </View>
+
+      <View style={styles.FlexCardsContainer}>
+        {/* My Cards Section */}
+        <View style={styles.CardsView}>
+          <View style={{ height: CARD_DIMENSIONS.cardHeight, width: playerCards.length * CARD_DIMENSIONS.cardWidth }}>
+            <OverlapCardHolder
+              cards={[playerCards]}
+              cardHeight={CARD_DIMENSIONS.cardHeight}
+              cardWidth={CARD_DIMENSIONS.cardWidth}
+              frontCardType="classic"
+              backCardType="classic"
+            />
           </View>
+          <Text style={styles.Label}>My Cards</Text>
         </View>
 
-        <View style={styles.DividerContainer}>
-          <View style={styles.DashedDivider} />
-        </View>
+        {/* Divider Line */}
+        <LinearGradient colors={[colors.palette.grey06, colors.palette.grey524, colors.palette.grey06]} style={styles.GradientLine} />
 
-        <View style={styles.FlexCardsContainer}>
-          {/* My Cards Section */}
-          <View style={styles.CardsView}>
-            <View style={{ height: CARD_DIMENSIONS.cardHeight, width: playerCards.length * CARD_DIMENSIONS.cardWidth }}>
-              <OverlapCardHolder
-                cards={[playerCards]}
-                cardHeight={CARD_DIMENSIONS.cardHeight}
-                cardWidth={CARD_DIMENSIONS.cardWidth}
-                frontCardType="classic"
-                backCardType="classic"
-              />
-            </View>
-            <Text style={styles.Label}>My Cards</Text>
+        {/* Board Cards Section */}
+        <View
+          style={[
+            styles.CardsView,
+            tripleBoardCards.length
+              ? styles.TripleCardsView
+              : doubleBoardCards.length || tableRitCards.length
+              ? styles.DoubleCardsView
+              : null
+          ]}
+        >
+          <View style={{ width: tableCards.length ? tableCards.length * CARD_DIMENSIONS.cardWidth : 5 * CARD_DIMENSIONS.cardWidth }}>
+            <OverlapCardHolder
+              cards={[
+                tableCards,
+                doubleBoardCards.length ? doubleBoardCards : tableRitCards,
+                tripleBoardCards.length ? tripleBoardCards : []
+              ]}
+              cardHeight={CARD_DIMENSIONS.cardHeight}
+              cardWidth={CARD_DIMENSIONS.cardWidth}
+              isBoardCard
+              isDoubleBoard={doubleBoardCards.length > 0}
+              frontCardType="classic"
+              backCardType="classic"
+            />
           </View>
-
-          {/* Divider Line */}
-          <LinearGradient colors={[colors.palette.grey06, colors.palette.grey524, colors.palette.grey06]} style={styles.GradientLine} />
-
-          {/* Board Cards Section */}
-          <View
-            style={[
-              styles.CardsView,
-              tripleBoardCards.length
-                ? styles.TripleCardsView
-                : doubleBoardCards.length || tableRitCards.length
-                ? styles.DoubleCardsView
-                : null
-            ]}
-          >
-            <View style={{ width: tableCards.length ? tableCards.length * CARD_DIMENSIONS.cardWidth : 5 * CARD_DIMENSIONS.cardWidth }}>
-              <OverlapCardHolder
-                cards={[
-                  tableCards,
-                  doubleBoardCards.length ? doubleBoardCards : tableRitCards,
-                  tripleBoardCards.length ? tripleBoardCards : []
-                ]}
-                cardHeight={CARD_DIMENSIONS.cardHeight}
-                cardWidth={CARD_DIMENSIONS.cardWidth}
-                isBoardCard
-                isDoubleBoard={doubleBoardCards.length > 0}
-                frontCardType="classic"
-                backCardType="classic"
-              />
-            </View>
-            <Text style={styles.Label}>Board Cards</Text>
-          </View>
+          <Text style={styles.Label}>Board Cards</Text>
         </View>
+      </View>
 
-        <View style={styles.DividerContainer}>
-          <View style={styles.DashedDivider} />
-        </View>
+      <View style={styles.DividerContainer}>
+        <View style={styles.DashedDivider} />
+      </View>
 
-        <View style={styles.FlexContainerBetween}>
-          {/* Profit/Loss Section */}
-          <VerticalItemInfo
-            icon={<IconComponent isWinningAmountZero={isWinningAmountZero} isWinning={isWinning} />}
-            information={`${convertNumberToCommasKLC(winLoss, true)}`}
-            subInformation={`(${getFormattedGameBalance(winLoss, bigBlind, true)})`}
-            label="Profit/Loss"
-            primaryColor={isWinningAmountZero ? colors.palette.black212 : isWinning ? colors.palette.green0F : colors.palette.redA80}
-            secondaryColor={isWinningAmountZero ? colors.palette.gold32 : isWinning ? colors.palette.green16 : colors.palette.red1606}
-          />
+      <View style={styles.FlexContainerBetween}>
+        {/* Profit/Loss Section */}
+        <VerticalItemInfo
+          icon={<IconComponent isWinningAmountZero={isWinningAmountZero} isWinning={isWinning} />}
+          information={`${convertNumberToCommasKLC(winLoss, true)}`}
+          subInformation={`(${getFormattedGameBalance(winLoss, bigBlind, true)})`}
+          label="Profit/Loss"
+          primaryColor={isWinningAmountZero ? colors.palette.black212 : isWinning ? colors.palette.green0F : colors.palette.redA80}
+          secondaryColor={isWinningAmountZero ? colors.palette.gold32 : isWinning ? colors.palette.green16 : colors.palette.red1606}
+        />
 
-          {/* Replay Hand Section */}
-          {showHandPlayIcon ? (
-            <TouchableOpacity hitSlop={HAND_HISTORY_HIT_SLOP} style={styles.HandPlayButton} onPress={onHandPlayPressed}>
-              {fetchingReplayerData ? (
-                <ActivityIndicator size={'small'} />
-              ) : (
-                <CustomImage source={getImage('session_listing_play_icon')} resizeMode="contain" style={styles.AmountSectionIcon} />
-              )}
-              <Text style={styles.ReplayText}>Replay Hand</Text>
-            </TouchableOpacity>
-          ) : null}
-        </View>
-        <HandTaggingModal editingTag={editingTag} setEditingTag={setEditingTag} handId={handId} />
-      </TouchableOpacity>
-    )
-  }
+        {/* Replay Hand Section */}
+        {showHandPlayIcon ? (
+          <CustomTouchableOpacity hitSlop={HAND_HISTORY_HIT_SLOP} style={styles.HandPlayButton} onPress={onHandPlayPressed}>
+            {fetchingReplayerData ? (
+              <ActivityIndicator size={'small'} />
+            ) : (
+              <CustomImage source={getImage('session_listing_play_icon')} resizeMode="contain" style={styles.AmountSectionIcon} />
+            )}
+            <Text style={styles.ReplayText}>Replay Hand</Text>
+          </CustomTouchableOpacity>
+        ) : null}
+      </View>
+      <HandTaggingModal editingTag={editingTag} setEditingTag={setEditingTag} handId={handId} />
+    </CustomTouchableOpacity>
+  )
   const HeaderComponent = (): JSX.Element | null => {
     if (splashAmount || isBombPot) {
       return (

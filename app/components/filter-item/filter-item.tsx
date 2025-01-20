@@ -1,6 +1,7 @@
 import React from 'react'
-import { ViewStyle, Text, TouchableOpacity } from 'react-native'
+import { ViewStyle, Text } from 'react-native'
 import { styles } from './filter-item.styles'
+import { CustomTouchableOpacity } from '../custom-touchable-opacity'
 
 type FilterItemProps = {
   name: string
@@ -13,22 +14,14 @@ type FilterItemProps = {
 }
 
 export const FilterItem: React.FC<FilterItemProps> = (props) => {
-  const {
-    name,
-    label,
-    isSelected,
-    onPress,
-    rightComponent,
-    leftComponent,
-    filterItemStyle
-  } = props
+  const { name, label, isSelected, onPress, rightComponent, leftComponent, filterItemStyle } = props
   return (
-    <TouchableOpacity style={[styles.FilterItem, isSelected && styles.ActiveFilter, filterItemStyle]} onPress={() => onPress(name)}>
+    <CustomTouchableOpacity style={[styles.FilterItem, isSelected && styles.ActiveFilter, filterItemStyle]} onPress={() => onPress(name)}>
       {!!leftComponent && leftComponent}
       <Text ellipsizeMode="tail" style={[styles.FilterText, isSelected && styles.ActiveFilterText]}>
         {label}
       </Text>
       {!!rightComponent && rightComponent}
-    </TouchableOpacity>
+    </CustomTouchableOpacity>
   )
 }

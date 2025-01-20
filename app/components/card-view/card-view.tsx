@@ -1,7 +1,8 @@
 import React, { memo, useRef } from 'react'
-import { Animated, View, TouchableOpacity } from 'react-native'
+import { Animated, View } from 'react-native'
 import { CardViewProps } from './card-view.props'
 import { shadow, styles } from './card-view.styles'
+import { CustomTouchableOpacity } from '../custom-touchable-opacity'
 
 const DEFAULT_SPEED = 75
 const SHADOW_RATIO = 1
@@ -43,7 +44,7 @@ const AnimatedCardView: React.FunctionComponent<CardViewProps> = memo((props) =>
         !disableTranslation && { transform: [{ translateY }] }
       ]}
     >
-      <TouchableOpacity activeOpacity={1} disabled={disabled} onPressIn={shadowInActive} onPressOut={shadowActive} {...rest} />
+      <CustomTouchableOpacity activeOpacity={1} disabled={disabled} onPressIn={shadowInActive} onPressOut={shadowActive} {...rest} />
     </Animated.View>
   )
 })
@@ -51,7 +52,7 @@ const AnimatedCardView: React.FunctionComponent<CardViewProps> = memo((props) =>
 const TouchableCardView = (props: CardViewProps) => {
   const { style, ...rest } = props
 
-  return <TouchableOpacity style={[styles.ContainerWithShadow, style]} {...rest} />
+  return <CustomTouchableOpacity style={[styles.ContainerWithShadow, style]} {...rest} />
 }
 
 const DefaultCardView = (props: CardViewProps) => {

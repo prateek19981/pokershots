@@ -1,6 +1,6 @@
 import React, { ReactElement, useMemo } from 'react'
 import { Text, TouchableWithoutFeedback, View, StyleProp, TextStyle, ImageStyle } from 'react-native'
-import { styles } from './home-detail-card.style'
+import { makeStyles } from './home-detail-card.style'
 import { DetailCardBanner } from '../DetailCardBanner'
 import { CustomImageSource } from '../custom-image'
 import { colors } from '@poker-shots/theme'
@@ -17,6 +17,7 @@ interface IHomeDetailCardProps {
   infoBoxes: InfoBoxItemInterface[]
   onPress?: () => void
   showTimePlayed?: boolean
+  shadow?: boolean
   showBanner?: boolean
   bannerTitle?: string
   bannerSubTitle?: string
@@ -39,6 +40,7 @@ export const HomeDetailCard: React.FC<IHomeDetailCardProps> = ({
   infoBoxes,
   onPress,
   showTimePlayed = true,
+  shadow = true,
   showBanner = false,
   bannerTitle = '',
   bannerSubTitle = '',
@@ -49,27 +51,28 @@ export const HomeDetailCard: React.FC<IHomeDetailCardProps> = ({
   customBannerSubTitleStyle,
   customBannerImageStyle
 }) => {
+  const styles = makeStyles(shadow)
   const TimePlayedComponent = useMemo(() => {
     const components: ReactElement[] = []
     if (timePlayed.days) {
-      components.push(< Text style={styles.TimePlayed} > {timePlayed.days}</Text>)
-      components.push(< Text style={styles.TimePlayedSufix} >d</Text>)
+      components.push(<Text style={styles.TimePlayed}> {timePlayed.days}</Text>)
+      components.push(<Text style={styles.TimePlayedSufix}>d</Text>)
     }
     if (timePlayed.hours) {
-      components.push(< Text style={styles.TimePlayed} > {timePlayed.hours}</Text>)
-      components.push(< Text style={styles.TimePlayedSufix} >h</Text>)
+      components.push(<Text style={styles.TimePlayed}> {timePlayed.hours}</Text>)
+      components.push(<Text style={styles.TimePlayedSufix}>h</Text>)
     }
     if (timePlayed.minutes) {
-      components.push(< Text style={styles.TimePlayed} > {timePlayed.minutes}</Text>)
-      components.push(< Text style={styles.TimePlayedSufix} >m</Text>)
+      components.push(<Text style={styles.TimePlayed}> {timePlayed.minutes}</Text>)
+      components.push(<Text style={styles.TimePlayedSufix}>m</Text>)
     }
-    return <View style={styles.TimePlayedContainer}>
-      {components.map((component, index) => (
-        <View key={index}>
-          {component}
-        </View>
-      ))}
-    </View>
+    return (
+      <View style={styles.TimePlayedContainer}>
+        {components.map((component, index) => (
+          <View key={index}>{component}</View>
+        ))}
+      </View>
+    )
   }, [timePlayed])
   return (
     <TouchableWithoutFeedback onPress={onPress}>
@@ -83,7 +86,7 @@ export const HomeDetailCard: React.FC<IHomeDetailCardProps> = ({
             {TimePlayedComponent}
           </>
         )}
-        <CustomInfoBox infoBoxes={infoBoxes} customInfoBoxesContainerStyle={styles.ChildBox} />
+        <CustomInfoBox infoBoxes={infoBoxes} />
         {!!showBanner && (
           <DetailCardBanner
             bannerTitle={bannerTitle}

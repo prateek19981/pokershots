@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react'
-import { ImageStyle, Text, TouchableOpacity, View } from 'react-native'
+import { ImageStyle, Text, View } from 'react-native'
 import { cloneDeep } from 'lodash'
 import { styles } from './dropdown-button.styles'
 import { Tooltip } from '../tooltip'
@@ -7,6 +7,7 @@ import { CustomImage } from '../custom-image'
 import Icon from '@expo/vector-icons/EvilIcons'
 import { colors } from '../../theme'
 import { uuid } from 'expo-modules-core'
+import { CustomTouchableOpacity } from '../custom-touchable-opacity'
 
 interface DropdownData {
   key: string
@@ -32,7 +33,15 @@ const customProps = {
 
 export const DropdownButton = (props: AnimatedDropdownButtonProps) => {
   const tooltipRef = useRef(null)
-  const { index = uuid.v4(), displayTitle = 'Dropdown', dropDownData = [], icon = '', iconStyle, filterDetails = {}, applyFilter = null } = props
+  const {
+    index = uuid.v4(),
+    displayTitle = 'Dropdown',
+    dropDownData = [],
+    icon = '',
+    iconStyle,
+    filterDetails = {},
+    applyFilter = null
+  } = props
   const [form, setForm] = useState<any>(cloneDeep(filterDetails))
   const [isSelected, setIsSelected] = useState(false)
 
@@ -52,9 +61,13 @@ export const DropdownButton = (props: AnimatedDropdownButtonProps) => {
       {dropDownData.map(({ key, title, label }, index) => {
         const isSelected = form[key]
         return (
-          <TouchableOpacity key={`key-${index}`} style={styles.DropDownItem} onPress={() => onPressApplyFilter(true, isSelected, key)}>
+          <CustomTouchableOpacity
+            key={`key-${index}`}
+            style={styles.DropDownItem}
+            onPress={() => onPressApplyFilter(true, isSelected, key)}
+          >
             <Text style={styles.SelectionTitle}>{title}</Text>
-          </TouchableOpacity>
+          </CustomTouchableOpacity>
         )
       })}
     </View>
@@ -77,7 +90,7 @@ export const DropdownButton = (props: AnimatedDropdownButtonProps) => {
       <View key={'button-' + index} style={[styles.ButtonBorder, styles.ButtonBorderNormal, styles.ButtonBorderSelected]}>
         {icon ? <CustomImage source={icon} style={[styles.FilterIconStyle, iconStyle]} /> : null}
         <Text style={styles.TableButtonTitleSelected}>{displayTitle}</Text>
-        <Icon name={isSelected ? 'chevron-up' : 'chevron-down'} size={25} color={colors.palette.gre7A7} style={styles.Margin}/>
+        <Icon name={isSelected ? 'chevron-up' : 'chevron-down'} size={25} color={colors.palette.gre7A7} style={styles.Margin} />
       </View>
     </Tooltip>
   )
