@@ -49,7 +49,7 @@ export const CustomBarChart = (props: CustomBarChartProps) => {
 
   const availableWidth = CHART_WIDTH - barCount * BAR_WIDTH
   // Calculate dynamic spacing
-  const dynamicSpacing = Math.min(MAX_BAR_SPACING, Math.max(MIN_BAR_SPACING, availableWidth / (barCount - 1)))
+  const dynamicSpacing = Math.min(MAX_BAR_SPACING, Math.max(MIN_BAR_SPACING, availableWidth / (barCount)))
 
   const maxValue = Math.max(...(datasets?.[0]?.data || []), 0) || 1
   const usableHeightPercentage = ((chartHeight - CHART_BOTTOM_MARGIN) / chartHeight) * 100
@@ -78,8 +78,8 @@ export const CustomBarChart = (props: CustomBarChartProps) => {
         <YAxisLabels {...props} />
 
         {/* Scrollable Chart */}
-        <ScrollView horizontal style={customStyle} contentContainerStyle={{ minWidth: CHART_WIDTH }} showsHorizontalScrollIndicator={false}>
-          <View style={[styles.OverlayContainer, { width: CHART_WIDTH }, customChartStyle]}>
+        <ScrollView horizontal style={customStyle} contentContainerStyle={{ minWidth: CHART_WIDTH }} showsHorizontalScrollIndicator={true}>
+          <View style={[styles.OverlayContainer, { width: CHART_WIDTH, position: 'relative'}, customChartStyle]}>
             {/* Vertical Grid Line */}
             <View style={styles.VerticalGridLine} />
 
