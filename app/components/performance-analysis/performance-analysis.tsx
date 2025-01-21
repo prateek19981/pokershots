@@ -9,11 +9,10 @@ import {
   DURATION_FILTER_VALUES,
   OPPONENTS_CHART_SECTION,
   SESSION_LENGTH,
-  TIME_OF_DAY
+  TIME_OF_DAY,
+  FILTERS_VS_KEYS
 } from './performance-analysis.constants'
 import DraggableFlatList from 'react-native-draggable-flatlist'
-import { CustomFastText } from '../custom-fast-text'
-import { CustomTouchableOpacity } from '../custom-touchable-opacity'
 import { colors } from '../../theme/colors'
 import { GestureHandlerRootView } from 'react-native-gesture-handler'
 
@@ -44,9 +43,12 @@ export const PerformanceAnalysis = () => {
   }
 
   const getPerformanceByDevice = async () => {
+    const keyValuePairs = Object.keys(filterDetails.deviceComparison).filter(key => {
+      if (filterDetails.deviceComparison[key]) return key
+    })
     const result = await Api.getPerformanceByDevice({
       user_id: AppConfig.userId,
-      filter: 'winning_hands',
+      filter: FILTERS_VS_KEYS[keyValuePairs[0]],
       period: getTimeDuration('deviceComparison')
     })
     return result

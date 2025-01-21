@@ -114,3 +114,9 @@ export const DURATION_DROPDOWN_OPTIONS = [
   { title: '6 Months', key: 'six_months', label: '6 Month', enabled: true, order: 3 },
   { title: '1 Year', key: 'year', label: '1 Year', enabled: true, order: 4 }
 ]
+
+export const FILTERS_VS_KEYS = {
+  hand_winning_percentage: 'winning_hands',
+  session_winning_percentage: 'winning_sessions',
+  winrate: 'win_rate'
+}
