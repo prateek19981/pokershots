@@ -33,7 +33,7 @@ export const PokerShotHome: FC<null> = () => {
       skillScore: Math.floor(data?.user_skill_score?.skill_score ?? 0),
       rank: data?.rank?.rank,
       backgroundImage: getImage('profile_bg'),
-      score_diff: data?.user_skill_score?.score_diff || 0
+      scoreDiff: data?.user_skill_score?.score_diff || 0
     }),
     [data]
   )

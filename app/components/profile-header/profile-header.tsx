@@ -13,7 +13,7 @@ interface ProfileCardProps {
     skillScore: number
     rank: string
     backgroundImage: CustomImageSource
-    score_diff: number
+    scoreDiff: number
   }>
 }
 
@@ -58,11 +58,11 @@ export const ProfileHeader: React.FC<ProfileCardProps> = ({ userDetails }) => {
     username,
     skillScore,
     backgroundImage,
-    score_diff
+    scoreDiff
   } = userDetails || {}
 
-  const arrowDirection = score_diff >= 0 ? TriangleDirection.UP : TriangleDirection.DOWN
-  const arrowColour = score_diff >= 0 ? palette.green65 : palette.red4C
+  const arrowDirection = scoreDiff >= 0 ? TriangleDirection.UP : TriangleDirection.DOWN
+  const arrowColour = scoreDiff >= 0 ? palette.green65 : palette.red4C
 
   return (
     <ImageBackground source={backgroundImage} style={styles.background}>
@@ -77,7 +77,7 @@ export const ProfileHeader: React.FC<ProfileCardProps> = ({ userDetails }) => {
                   Skill Score:
                 </Text>
                 <Text style={styles.value}>{skillScore}</Text>
-                {score_diff !== 0
+                {scoreDiff !== 0
                   && <TriangleView size={15} color={arrowColour} direction={arrowDirection} />
                 }
               </View>
