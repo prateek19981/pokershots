@@ -48,8 +48,10 @@ export const SearchAndCompare = (): JSX.Element => {
   }, [refetch])
 
   const debouncedSearch = debounce((text: string) => {
-    setSearchValue(text)
-    refetch()
+    if (text.length >= 3 || text.length === 0){
+      setSearchValue(text)
+      refetch()
+    }
   }, 300)
 
   const handleEndReached = (): void => {
