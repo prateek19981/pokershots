@@ -105,7 +105,7 @@ const getAvatarResource = (key: AvatarImageType): CustomImageSourceType | null =
 
 const AvatarsImageMap = {}
 
-export const getAvatarImage = (key:any) => {
+export const getAvatarImage = (key: AvatarImageType) => {
   if (!AvatarsImageMap[key]) {
     AvatarsImageMap[key] = getAvatarResource(key)
   }
