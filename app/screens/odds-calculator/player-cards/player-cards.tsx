@@ -91,6 +91,7 @@ export const PlayerCards = (props: PlayerCardInterface) => {
       {points.seats?.map((point, playerIndex) => {
         const params = point.params
         const seatShiftTimeline = point.seatShiftTimeline
+        const isPlayerMatching = parseInt(Object.keys(playerCards)[0]) === playerIndex
 
         const coords = getPointCoordinates(params.value, seatShiftTimeline)
         const containerStyle = useAnimatedStyle(() => ({
@@ -103,11 +104,9 @@ export const PlayerCards = (props: PlayerCardInterface) => {
               <View style={styles.Flex}>
                 {Array.from({ length: NUMBER_OF_DEAL_CARDS }, (_, cardIndex) => {
                   const card = playerCards[playerIndex]?.[cardIndex] // Get the card if assigned
-                  const isPlayerMatching = parseInt(Object.keys(playerCards).toString()) === playerIndex
                   return (
                     <CustomTouchableOpacity
                       key={`${playerIndex}-${cardIndex}`}
-                      style={{ zIndex: showTutorialStat && isPlayerMatching ? 25 : 6 }}
                       onPress={() =>
                         handleEmptyCardTap(
                           playerIndex,

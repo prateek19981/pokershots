@@ -94,10 +94,10 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   HandImage: {
-    width: Device.verticalScale(70),
-    height: Device.verticalScale(70),
+    width: Device.verticalScale(60),
+    height: Device.verticalScale(60),
     position: 'absolute',
-    bottom: 60,
-    left: 130
+    bottom: 20,
+    left: 160
   } as ImageStyle
 })

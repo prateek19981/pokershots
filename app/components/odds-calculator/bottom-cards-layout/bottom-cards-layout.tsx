@@ -8,7 +8,7 @@ import { getPointCoordinates, PlayerPoints } from '../../../screens/odds-calcula
 import { findNodeHandle, UIManager } from 'react-native'
 import { Device } from '@poker-shots/utils'
 import { CARD_HEIGHT, CARD_WIDTH } from '@poker-shots/screens'
-const hand = require('../../../assets/images/odds-calculator/hand.webp')
+import { getImage } from '../../../assets/images'
 
 /**
  * Utility function to measure a React Native component
@@ -267,7 +267,7 @@ export const BottomCardsLayout = forwardRef(
             </Animated.View>
           ))}
         </View>
-        {showHand ? <Animated.Image source={hand} style={[styles.HandImage, handStyle]} /> : null}
+        {showHand ? <Animated.Image source={getImage('hand_pointer')} style={[styles.HandImage, handStyle]} /> : null}
       </View>
     )
   }
