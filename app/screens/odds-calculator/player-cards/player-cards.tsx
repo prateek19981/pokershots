@@ -91,7 +91,7 @@ export const PlayerCards = (props: PlayerCardInterface) => {
       {points.seats?.map((point, playerIndex) => {
         const params = point.params
         const seatShiftTimeline = point.seatShiftTimeline
-        const isPlayerMatching = parseInt(Object.keys(playerCards).toString()) === playerIndex
+        const isPlayerMatching = parseInt(Object.keys(playerCards)[0]) === playerIndex
 
         const coords = getPointCoordinates(params.value, seatShiftTimeline)
         const containerStyle = useAnimatedStyle(() => ({
