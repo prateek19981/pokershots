@@ -2,7 +2,7 @@ import { Insets, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { fonts, colors } from '../../theme'
 import { Device } from '../../utils'
 
-export const HEADER_HEIGHT = Device.isIOS ? 44 + Device.insetTop : 50 + Device.statusBarHeight
+export const HEADER_HEIGHT = Device.isIOS ? 39 + Device.insetTop : 50 + Device.statusBarHeight
 
 export const styles = StyleSheet.create({
   Container: {
@@ -10,11 +10,9 @@ export const styles = StyleSheet.create({
     paddingHorizontal: 21,
     borderBottomColor: Device.isSchool ? colors.palette.grey4E4 : colors.palette.white,
     backgroundColor: colors.headerColor,
-    // paddingTop: Device.statusBarHeight,
+    paddingTop: Device.isIOS ? Device.statusBarHeight + 39 : 0,
     height: HEADER_HEIGHT,
-    paddingBottom: 5,
-    alignItems: 'center',
-    justifyContent: 'center'
+    paddingBottom: 5
   } as ViewStyle,
 
   IosModalContainer: {

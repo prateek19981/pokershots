@@ -6,15 +6,17 @@ export const styles = StyleSheet.create({
   background: {
     width: '100%',
     resizeMode: 'contain',
-    borderBottomRightRadius: 12,
-    borderBottomLeftRadius: 12
+    aspectRatio: 2.3529411765
   },
   container: {
-    paddingLeft: 16,
+    paddingHorizontal: 24,
     paddingVertical: Device.isAndroid ? 24 : 0,
     flexDirection: 'row',
     alignItems: 'center',
-    minHeight: Device.isWeb ? 165 : Device.verticalScale(40)
+    minHeight: Device.isWeb ? 165 : Device.verticalScale(40),
+    width: '100%',
+    position: 'absolute',
+    bottom: 24
   },
   profilePicture: {
     width: 70,
