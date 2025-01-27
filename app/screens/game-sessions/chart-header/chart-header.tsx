@@ -4,6 +4,7 @@ import { Text, Switch, Button } from '@rneui/base'
 import { styles } from './chart-header.style'
 import { MaterialCommunityIcons as Icon } from '@expo/vector-icons'
 import { colors } from '@poker-shots/theme'
+import {Tooltip} from '../../../components/tooltip'
 
 export const ButtonTypes = {
   sessions: 'sessions',
@@ -30,7 +31,19 @@ export const ProfitLossHeader = (props: IProfitLossHeader) => {
         <View>
           <View style={styles.row}>
             <Text style={styles.title}>Profit/Loss (Session wise)</Text>
-            <Icon name="information-outline" size={20} color={colors.palette.grey909} />
+            <Tooltip
+              skipAndroidStatusBar={true}
+              pointerColor={colors.palette.white}
+              containerStyle={styles.InfoView}
+              backgroundColor={colors.palette.white}
+              closeOnlyOnBackdropPress={true}
+              overlayColor={colors.palette.transparent}
+              popover={<Text
+                style={styles.InfoText}
+              >Jorem ipsum dolor sit amet, consectetur adipiscing elit.</Text>}
+            >
+              <Icon name="information-outline" size={20} color={colors.palette.grey909} />
+            </Tooltip>
           </View>
           <Text style={styles.subtitle}>{dateRange}</Text>
         </View>

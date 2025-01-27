@@ -1,4 +1,4 @@
-import { colors } from '@poker-shots/theme'
+import { colors, fonts } from '@poker-shots/theme'
 import { StyleSheet } from 'react-native'
 
 export const styles = StyleSheet.create({
@@ -80,5 +80,16 @@ export const styles = StyleSheet.create({
   },
   evChartCheckbox: {
     padding: 0
+  },
+  InfoText: {
+    fontFamily: fonts.medium,
+    fontWeight: '500',
+    fontSize: 12,
+    color: colors.palette.black212,
+    padding: 0
+  },
+  InfoView: {
+    width: 225,
+    height: 'auto'
   }
 })
