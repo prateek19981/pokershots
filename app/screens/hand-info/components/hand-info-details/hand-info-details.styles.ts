@@ -53,7 +53,7 @@ export const styles = StyleSheet.create({
     justifyContent: 'center',
     borderRadius: 4,
     backgroundColor: colors.palette.black3F4,
-    width: 34,
+    paddingHorizontal: 8,
     height: 16
   } as ViewStyle,
 
@@ -288,9 +288,14 @@ export const styles = StyleSheet.create({
     color: colors.palette.brown763
   } as TextStyle,
 
-  TagsParentContainer: {
-    paddingHorizontal: 16,
+  TagsConatainer: {
     backgroundColor: colors.palette.grayF9
+  } as ViewStyle,
+
+  TagsParentContainer: {
+    backgroundColor: colors.palette.grayF9,
+    paddingVertical: 8,
+    paddingHorizontal: 16
   } as ViewStyle,
 
   TagsContainer: {

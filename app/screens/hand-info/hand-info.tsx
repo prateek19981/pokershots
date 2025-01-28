@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import { View, Text, ActivityIndicator } from 'react-native'
 import { styles } from './hand-info.styles'
-import { CustomImage, CustomTouchableOpacity, LoaderView, ScreenHeader, TagsDetailsItem } from '@poker-shots/components'
+import { CustomTouchableOpacity, LoaderView, ScreenHeader, TagsDetailsItem } from '@poker-shots/components'
 import { HandInfoNavigator } from '../../navigation/hand-info-navigator'
 import { Icon } from '@baazi-games/rn-icomoon'
 import { colors } from '@poker-shots/theme'
@@ -9,7 +9,7 @@ import { Api, AppConfig } from '@poker-shots/services'
 import { useQuery } from '@tanstack/react-query'
 import { HandInfoDetailsResponse } from '../../types/hand-info-details.type'
 
-import { getImage } from '@poker-shots/assets'
+import { SVGS } from '@poker-shots/assets'
 import { useNavigation } from '@react-navigation/native'
 import { ScreensMap } from '../../constants/routes.constants'
 import { CHAT_TYPE } from '../ask-baazi/constants'
@@ -91,8 +91,8 @@ export const HandInfo: React.FC<IHandInfo> = ({ route }) => {
   const navigation = useNavigation()
   const ScreenHeaderRightComponent = () => (
     // TODO: [Chirayu] tags_bookmark issue with designers
-    <CustomTouchableOpacity onPress={() => navigation.navigate(ScreensMap.EditDeleteTags.name)}>
-      <CustomImage source={getImage('tags_bookmark')} style={styles.BookmarkTag} />
+    <CustomTouchableOpacity style={styles.BookMarkTagContainer} onPress={() => navigation.navigate(ScreensMap.EditDeleteTags.name)}>
+      <SVGS.BookMarkIcon/>
     </CustomTouchableOpacity>
   )
 
@@ -117,16 +117,21 @@ export const HandInfo: React.FC<IHandInfo> = ({ route }) => {
     <View style={styles.Container}>
       <ScreenHeader title={'Hand Info'} rightComponent={<ScreenHeaderRightComponent />} />
       <HandInfoNavigator tagsDetails={tagsDetails} handInfoDetails={data?.[0]} />
+
+      {/** Footer */}
       <View style={styles.HandInfoFooter}>
         <CustomTouchableOpacity style={styles.Button} onPress={onAskBaaziBtnPress}>
+          <SVGS.RobotIcon fill={colors.palette.lightblue} height={24} width={24}/>
           <Text style={styles.AskBaaziTitle}>Ask Baazi</Text>
         </CustomTouchableOpacity>
         <CustomTouchableOpacity style={[styles.Button, styles.ReplayHandButtonContainer]} onPress={handleHandReplay}>
-          {fetchingReplayerData ? (
-            <ActivityIndicator size={'small'} />
-          ) : (
-            <Icon name={'play-circle'} size={20} color={colors.palette.white} />
-          )}
+          {fetchingReplayerData
+            ? (
+              <ActivityIndicator size={'small'} />
+            )
+            : (
+              <Icon name={'play-circle'} size={20} color={colors.palette.white} />
+            )}
           <Text style={styles.ReplayHandTitle}>Replay Hand</Text>
         </CustomTouchableOpacity>
       </View>

@@ -15,6 +15,7 @@ import PerfAnalysisIcon from './perf-analysis-icon.svg.tsx'
 import PreflopIcon from './pre-flop-icon.svg.tsx'
 import SearchOpponentsIcon from './search-opponents-icon.svg.tsx'
 import TournamentIcon from './tournament-icon.svg.tsx'
+import BookMarkIcon from './bookmark-icon.svg.tsx'
 
 export const SVGS = {
   HeaderBackIcon,
@@ -33,5 +34,6 @@ export const SVGS = {
   SearchOpponentsIcon,
   TournamentIcon,
   CashGames,
-  HandsPlayed
+  HandsPlayed,
+  BookMarkIcon
 }
