@@ -31,7 +31,7 @@ export const styles = StyleSheet.create({
     fontSize: 14,
     lineHeight: 14,
     fontWeight: '600'
-  }as TextStyle,
+  } as TextStyle,
 
   SubInformation: {
     fontSize: 11,
@@ -43,7 +43,8 @@ export const styles = StyleSheet.create({
   Label: {
     fontSize: 9,
     lineHeight: 9,
+    fontWeight: '400',
     color: colors.palette.greyA6A,
-    marginTop: 3
+    marginTop: 2
   } as TextStyle
 })

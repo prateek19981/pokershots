@@ -2,8 +2,8 @@ import { StyleSheet, ViewStyle, TextStyle, ImageStyle } from 'react-native'
 import { colors, fonts } from '@poker-shots/theme'
 import { Device } from '@poker-shots/utils'
 
-export const HAND_SESSION_ITEM_HEIGHT = 178
-export const INFO_BOX_HEIGHT = 70
+export const HAND_SESSION_ITEM_HEGHT = 50
+export const INFO_BOX_HEIGHT = 68
 export const INFO_BOX_WIDTH = (Device.screenWidth - 48) / 2
 
 export const styles = StyleSheet.create({
@@ -13,12 +13,15 @@ export const styles = StyleSheet.create({
 
   InfoBoxTitle: {
     fontSize: 10,
-    fontFamily: fonts.regular
+    fontFamily: fonts.regular,
+    fontWeight: '400'
   } as TextStyle,
 
   InfoBoxValue: {
     fontSize: 16,
-    fontFamily: fonts.bold
+    fontFamily: fonts.bold,
+    fontWeight: '700',
+    lineHeight: 20
   } as TextStyle,
 
   MainContainer: {
@@ -31,7 +34,9 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   HandsAndSortButtonContainer: {
-    padding: 16,
+    paddingTop: 24,
+    paddingHorizontal: 16,
+    paddingBottom: 16,
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center'
@@ -40,7 +45,8 @@ export const styles = StyleSheet.create({
   HandsText: {
     color: colors.palette.black212,
     fontSize: 16,
-    fontFamily: fonts.bold
+    fontFamily: fonts.bold,
+    fontWeight: '700'
   } as TextStyle,
 
   Switch: {
@@ -54,7 +60,6 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   FlatListContainer: {
-    paddingTop: 10,
     paddingBottom: 100,
     paddingHorizontal: 16
   } as ViewStyle,

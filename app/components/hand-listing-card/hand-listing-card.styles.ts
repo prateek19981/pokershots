@@ -45,7 +45,7 @@ export const styles = StyleSheet.create({
 
   CardsView: {
     alignItems: 'center',
-    gap: 8
+    gap: 16
   } as ViewStyle,
 
   DoubleCardsView: {
@@ -61,6 +61,11 @@ export const styles = StyleSheet.create({
     height: 24
   } as ImageStyle,
 
+  ReplayButtonIcon: {
+    width: 20,
+    height: 20
+  } as ImageStyle,
+
   CustomStyles: {
     marginBottom: 16
   } as ViewStyle,
@@ -72,12 +77,14 @@ export const styles = StyleSheet.create({
   HandId: {
     fontSize: 11,
     lineHeight: 13,
+    fontWeight: '500',
     color: colors.palette.black212
   } as TextStyle,
 
   Date: {
     fontSize: 10,
     lineHeight: 13,
+   fontWeight: '400',
     color: colors.palette.grey909
   } as TextStyle,
 
@@ -115,6 +122,7 @@ export const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     paddingHorizontal: 16,
+    paddingVertical: 4,
     flexDirection: 'row'
   } as ViewStyle,
 
@@ -143,7 +151,9 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
     gap: 8,
     paddingHorizontal: 16,
-    paddingVertical: 8
+    paddingVertical: 8,
+    borderRadius: 16,
+    backgroundColor: colors.palette.greyF2
   } as ViewStyle,
 
   SplashContainer: {
@@ -159,6 +169,7 @@ export const styles = StyleSheet.create({
 
   SplashAmount: {
     fontSize: 10,
+    fontWeight: '700',
     color: colors.palette.brown763
   } as TextStyle,
 

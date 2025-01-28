@@ -10,7 +10,7 @@ export const styles = StyleSheet.create({
     justifyContent: 'center',
     alignContent: 'center',
     gap: 16,
-    marginTop: 8
+    marginTop: 16
   } as ViewStyle,
 
   InfoBox: {

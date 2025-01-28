@@ -59,14 +59,16 @@ const INFO_BOXES: InfoBoxItemInterface[] = [
     title: 'Number of hands',
     backgroundColor: colors.palette.purpleAFF,
     width: INFO_BOX_WIDTH,
+    height: INFO_BOX_HEIGHT,
     customInfoBoxTitleStyle,
     customInfoBoxValueStyle
   },
   {
-    value: '₹1089',
+    value: '₹ 1089',
     title: 'Winning Amount',
     backgroundColor: colors.palette.green9B0,
     width: INFO_BOX_WIDTH,
+    height: INFO_BOX_HEIGHT,
     customInfoBoxTitleStyle,
     customInfoBoxValueStyle
   },
@@ -75,6 +77,7 @@ const INFO_BOXES: InfoBoxItemInterface[] = [
     title: 'Winning & Losing Hands',
     backgroundColor: colors.palette.yellowFAF,
     width: INFO_BOX_WIDTH,
+    height: INFO_BOX_HEIGHT,
     customInfoBoxTitleStyle,
     customInfoBoxValueStyle
   },
@@ -83,6 +86,7 @@ const INFO_BOXES: InfoBoxItemInterface[] = [
     title: 'Win Rate',
     backgroundColor: colors.palette.redFFC,
     width: INFO_BOX_WIDTH,
+    height: INFO_BOX_HEIGHT,
     customInfoBoxTitleStyle,
     customInfoBoxValueStyle
   }
