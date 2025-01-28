@@ -34,6 +34,7 @@ import { getTournamentInfoBoxData, getCashInfoBoxData } from '../pokershot-home'
 import { ProfitLossChart } from './profit-loss-charts'
 import moment from 'moment'
 import { Device } from '@poker-shots/utils'
+import { Shadow } from 'react-native-shadow-2'
 
 const INFO_BOX_WIDTH = (Device.screenWidth - 48) / 2
 
@@ -71,7 +72,7 @@ const MyCustomHeader = ({
         <View style={[styles.FilterButton, isFilterActive && styles.ActiveFilterButton]}>
           <SimpleLineIcons
             name="equalizer"
-            size={16}
+            size={15}
             style={[styles.FilterEqualizerButton, isFilterActive && styles.ActiveFilterEqualizerButton]}
           />
           {isFilterActive && (
@@ -197,11 +198,11 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
     return baseFilters.map((filter) =>
       filter.key === 'custom'
         ? {
-            ...filter,
-            title: `${moment(preFillFilters.startDate)?.format("DD MMM' YY")} - ${
-              moment(preFillFilters.endDate).isSame(moment(), 'day') ? 'Today' : moment(preFillFilters.endDate)?.format("DD MMM' YY")
-            }`
-          }
+          ...filter,
+          title: `${moment(preFillFilters.startDate)?.format('DD MMM\' YY')} - ${
+            moment(preFillFilters.endDate).isSame(moment(), 'day') ? 'Today' : moment(preFillFilters.endDate)?.format('DD MMM\' YY')
+          }`
+        }
         : filter
     )
   }, [preFillFilters])
@@ -268,17 +269,32 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
     return gameSessionsList?.pages?.[0]?.sessionCount || 0
   }, [isTournament, tournamentSessionsList, gameSessionsList])
 
-  const HomeDetailComponent = isLoading ? (
-    <ShimmerCardLoader />
-  ) : (
-    <HomeDetailCard showTimePlayed={false} infoBoxes={sessionsInfoBoxData} showHomeDetailsContainer={false} />
-  )
+  const HomeDetailComponent = isLoading
+    ? (
+      <ShimmerCardLoader />
+    )
+    : (
+      <HomeDetailCard showTimePlayed={false} infoBoxes={sessionsInfoBoxData} showHomeDetailsContainer={false} />
+    )
 
   const renderListHeaderComponents = () => (
     <>
-      <View style={styles.FilterContainer}>
-        <FilterButtonsNew filters={adjustedFilters} filterDetails={filterDetails} showViewAll={false} applyFilter={applyFilter} />
+      <View style={{zIndex: 1}}>
+        <Shadow
+          distance={26} // Controls shadow intensity
+          startColor="rgba(0, 0, 0, 0.08)" // Shadow color with opacity
+          finalColor="rgba(255, 255, 255, 0)" // Fades to transparent
+          offset={[20, -15]} // X and Y offsets
+          radius={8}
+
+        >
+          <View style={styles.FilterContainer}>
+            <FilterButtonsNew filters={adjustedFilters} filterDetails={filterDetails} showViewAll={false} applyFilter={applyFilter} />
+          </View>
+        </Shadow>
+
       </View>
+
       {HomeDetailComponent}
       <ProfitLossChart startDate={filters.startDate} endDate={filters.endDate} isTournament={isTournament} />
       <MyCustomHeader

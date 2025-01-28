@@ -30,7 +30,10 @@ const defaultChartConfig = {
   backgroundGradientTo: colors.palette.white,
   decimalPlaces: 0,
   color: (opacity = 1) => `rgba(0, 0, 0, ${opacity})`,
-  labelColor: (opacity = 1) => `rgba(0, 0, 0, ${opacity})`,
+  labelColor: () => 'rgba(0, 0, 0,0.4)',
+  propsForLabels: {
+    fontSize: 8
+  },
   propsForBackgroundLines: {
     stroke: colors.palette.greyE0, // Color for grid lines
     strokeWidth: 1, // Line thickness

@@ -12,7 +12,7 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.headerColor,
     // paddingTop: Device.statusBarHeight,
     height: HEADER_HEIGHT,
-    paddingBottom: 5,
+    paddingBottom: 12,
     alignItems: 'center',
     justifyContent: 'center'
   } as ViewStyle,
@@ -37,6 +37,7 @@ export const styles = StyleSheet.create({
   LeftContainer: {
     flexDirection: 'row',
     alignItems: 'center'
+
   } as ViewStyle,
 
   IconBack: {
