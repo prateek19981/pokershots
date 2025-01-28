@@ -30,7 +30,7 @@ const defaultChartConfig = {
   backgroundGradientTo: colors.palette.white,
   decimalPlaces: 0,
   color: (opacity = 1) => `rgba(0, 0, 0, ${opacity})`,
-  labelColor: () => 'rgba(0, 0, 0,0.4)',
+  labelColor: (opacity = 0.4) => `rgba(0, 0, 0, ${opacity})`,
   propsForLabels: {
     fontSize: 8
   },
