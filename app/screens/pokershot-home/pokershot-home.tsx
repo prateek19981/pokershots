@@ -10,8 +10,14 @@ import { UserData } from '@poker-shots/types'
 import { PokerShotsHomeNavigator } from '../../navigation/pokershots-home-navigator/pokershots-home-navigator'
 import { Section } from './pokershot-home.utils'
 
+interface PokerShotsHomeProps {
+  route: any
+}
+
 // Screens
-export const PokerShotHome: FC<null> = () => {
+export const PokerShotHome: FC<PokerShotsHomeProps> = (props) => {
+  const { tabName } = props.route?.params || {}
+
   const fetchUserData = async () => {
     const result = await Api.getUserInfo({})
     const userData = result?.response?.data?.[0]
@@ -78,7 +84,7 @@ export const PokerShotHome: FC<null> = () => {
     <>
       <View style={styles.container}>
         <ProfileHeader userDetails={userDetails} />
-        <PokerShotsHomeNavigator tabs={tabs} />
+        <PokerShotsHomeNavigator tabs={tabs} tabName={tabName} />
       </View>
     </>
   )

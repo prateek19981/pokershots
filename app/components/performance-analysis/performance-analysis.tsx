@@ -43,7 +43,7 @@ export const PerformanceAnalysis = () => {
   }
 
   const getPerformanceByDevice = async () => {
-    const keyValuePairs = Object.keys(filterDetails.deviceComparison).filter(key => {
+    const keyValuePairs = Object.keys(filterDetails.deviceComparison).filter((key) => {
       if (filterDetails.deviceComparison[key]) return key
     })
     const result = await Api.getPerformanceByDevice({

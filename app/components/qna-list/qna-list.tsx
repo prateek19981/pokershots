@@ -37,8 +37,9 @@ export const QnAList = (props: QnAListProps) => {
   const { msg: sections } = data || {}
 
   const renderHeader = useCallback((section: ObjectType, index: number, isActive: boolean) => {
+    const checkLastFaq = index === sections?.length - 1
     const transformStyle = {
-      transform: [{ rotate: `${isActive ? 180 : 0}deg` }]
+      transform: [{ rotate: `${isActive ? 180 : 0}deg` }, { translateY: -2 }]
     }
 
     return section?._source?.question ? (
@@ -46,12 +47,12 @@ export const QnAList = (props: QnAListProps) => {
         style={[
           styles.QuestionContainer,
           // eslint-disable-next-line react-native/no-inline-styles
-          { borderBottomWidth: isActive ? 0 : 1 }
+          { borderBottomWidth: isActive || checkLastFaq ? 0 : 1 }
         ]}
       >
         <Text style={styles.QuestionText}>{section?._source?.question}</Text>
 
-        <Icon name={'chevron-down'} style={[styles.ExpandIcon, transformStyle]} size={28} color={palette.grey9901} />
+        <Icon name={'chevron-down'} style={[styles.ExpandIcon, transformStyle]} size={34} color={palette.grey9901} />
       </View>
     ) : null
   }, [])

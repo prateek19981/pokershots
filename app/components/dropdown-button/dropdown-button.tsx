@@ -90,7 +90,7 @@ export const DropdownButton = (props: AnimatedDropdownButtonProps) => {
       <View key={'button-' + index} style={[styles.ButtonBorder, styles.ButtonBorderNormal, styles.ButtonBorderSelected]}>
         {icon ? <CustomImage source={icon} style={[styles.FilterIconStyle, iconStyle]} /> : null}
         <Text style={styles.TableButtonTitleSelected}>{displayTitle}</Text>
-        <Icon name={isSelected ? 'chevron-up' : 'chevron-down'} size={25} color={colors.palette.gre7A7} style={styles.Margin} />
+        <Icon name={isSelected ? 'chevron-up' : 'chevron-down'} size={30} color={colors.palette.gre7A7} style={styles.Margin} />
       </View>
     </Tooltip>
   )

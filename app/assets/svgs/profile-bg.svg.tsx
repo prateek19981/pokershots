@@ -12,13 +12,7 @@ interface CircleGradientIconProps {
   imageStyle?: ViewStyle // Style for the profile image
 }
 
-const CircleGradientIcon: React.FC<CircleGradientIconProps> = ({
-  width = 74,
-  height = 74,
-  style,
-  imageSource,
-  imageStyle
-}) => (
+const CircleGradientIcon: React.FC<CircleGradientIconProps> = ({ width = 74, height = 74, style, imageSource, imageStyle }) => (
   <View style={[{ width, height, position: 'relative', alignItems: 'center', justifyContent: 'center' }, style]}>
     {/* Gradient Circle */}
     <Svg width={width} height={height} viewBox="0 0 74 74" fill="none" style={{ position: 'absolute', left: -8 }}>
@@ -28,14 +22,7 @@ const CircleGradientIcon: React.FC<CircleGradientIconProps> = ({
         strokeWidth="1.6"
       />
       <Defs>
-        <LinearGradient
-          id="paint0_linear"
-          x1="8.3125"
-          y1="11.6875"
-          x2="66.304"
-          y2="59.752"
-          gradientUnits="userSpaceOnUse"
-        >
+        <LinearGradient id="paint0_linear" x1="8.3125" y1="11.6875" x2="66.304" y2="59.752" gradientUnits="userSpaceOnUse">
           <Stop stopColor="#161616" />
           <Stop offset="0.510417" stopColor="white" />
           <Stop offset="1" stopColor="#161616" />

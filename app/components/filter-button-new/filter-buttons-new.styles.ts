@@ -105,8 +105,8 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     paddingHorizontal: 12,
-    justifyContent: 'center',
-    paddingVertical: 10
+    paddingVertical: 8,
+    justifyContent: 'center'
   } as ViewStyle,
 
   ButtonBorderNormal: {

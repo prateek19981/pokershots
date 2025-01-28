@@ -7,7 +7,7 @@ import { AntDesign } from '@expo/vector-icons'
 import { useNavigation } from '@react-navigation/native'
 import { ScreensMap } from '@poker-shots/constants'
 import { styles } from './ask-baazi.style.tsx'
-import BackIcon from '../../assets/svgs/back-icon.tsx'
+import BackIcon from '../../assets/svgs/back-icon.svg.tsx'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { TRANSLATIONS } from '../../constants/Translations.ts'
 

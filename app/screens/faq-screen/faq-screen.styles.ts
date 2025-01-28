@@ -1,5 +1,6 @@
 import { colors } from '@poker-shots/theme'
 import { Dimensions, StyleSheet, TextStyle, ViewStyle } from 'react-native'
+import { Device } from '../../utils/device'
 
 const screenWidth = Dimensions.get('screen').width
 
@@ -24,5 +25,10 @@ export const styles = StyleSheet.create({
     lineHeight: 16,
     fontWeight: '800',
     color: colors.palette.blue04
-  } as TextStyle
+  } as TextStyle,
+
+  InitialLayout: {
+    width: Device.screenWidth,
+    height: 100
+  }
 })

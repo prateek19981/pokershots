@@ -14,8 +14,8 @@ import { AppConfig } from '@poker-shots/services'
 import { GestureHandlerRootView } from 'react-native-gesture-handler'
 import { CustomTouchableOpacity, DateRangeSelector, MoreInfoModal, useFilterStore } from '../components'
 import { StackParamList } from './app-navigator.props'
-import { RobotIcon } from '../assets/svgs/robot'
 import { Device } from '@poker-shots/utils'
+import { SVGS } from '../assets/svgs'
 
 // Bottom Tab Navigator
 const Tab = createBottomTabNavigator()
@@ -49,7 +49,7 @@ const FloatingHelpButton = ({ marginBottom }) => {
 
   return (
     <CustomTouchableOpacity style={[styles.helpButton, marginBottom]} onPress={() => navigation.navigate(ScreensMap.AskBaaziScreen.name)}>
-      <RobotIcon />
+      <SVGS.RobotIcon />
     </CustomTouchableOpacity>
   )
 }

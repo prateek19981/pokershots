@@ -18,8 +18,12 @@ export const styles = StyleSheet.create({
     width: (Device.screenWidth - 60) / 2
   },
 
+  CustomInfoBoxTitleStyle: {
+    fontSize: 10
+  },
+
   CustomInfoBoxValueStyle: {
-    fontSize: 20
+    fontSize: 16
   },
 
   LoaderContainer: {

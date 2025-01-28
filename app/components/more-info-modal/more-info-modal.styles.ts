@@ -29,14 +29,14 @@ export const styles = StyleSheet.create({
     flexWrap: 'wrap'
   },
   MenuItem: {
-    flexBasis: '45%',
-    flexGrow: 1,
+    flexBasis: '48%',
+    flexGrow: 0,
     flexDirection: 'row',
     alignItems: 'center',
     backgroundColor: colors.palette.white,
     borderRadius: 12,
-    padding: 16 * Device.tableScale,
-    margin: 5 * Device.tableScale,
+    padding: 10 * Device.tableScale,
+    marginVertical: 5 * Device.tableScale,
     shadowColor: colors.palette.black00,
     shadowOpacity: 0.1,
     shadowRadius: 5,
@@ -45,6 +45,16 @@ export const styles = StyleSheet.create({
   MenuText: {
     marginLeft: 10,
     fontSize: 14,
-    fontWeight: '500'
+    fontWeight: '500',
+    flex: 1,
+    flexWrap: 'wrap'
+  },
+  IconContainer: {
+    backgroundColor: colors.palette.grey9ff,
+    width: 30,
+    height: 30,
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderRadius: 8
   }
 })

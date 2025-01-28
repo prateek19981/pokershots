@@ -19,28 +19,36 @@ export const OpponentsOverview = (props: OpponentsOverviewProps) => {
       value: info?.numberOfHands,
       backgroundColor: colors.palette.purpleAFF,
       customInfoBoxContainerStyle: styles.CustomInfoBoxContainerStyle,
-      customInfoBoxValueStyle: styles.CustomInfoBoxValueStyle
+      customInfoBoxTitleStyle: styles.CustomInfoBoxTitleStyle,
+      customInfoBoxValueStyle: styles.CustomInfoBoxValueStyle,
+      height: 68
     },
     {
       title: 'Winning Amount',
       value: `${info?.winningAmount > 0 ? '' : '-'}${kConverter(Math.abs(parseInt(info?.winningAmount)))}`,
       backgroundColor: colors.palette.green9B0,
       customInfoBoxContainerStyle: styles.CustomInfoBoxContainerStyle,
-      customInfoBoxValueStyle: styles.CustomInfoBoxValueStyle
+      customInfoBoxTitleStyle: styles.CustomInfoBoxTitleStyle,
+      customInfoBoxValueStyle: styles.CustomInfoBoxValueStyle,
+      height: 68
     },
     {
-      title: 'Winning | Losing Hands',
+      title: 'Winning & Losing Hands',
       value: info?.winningAndLosingHands,
       backgroundColor: colors.palette.yellowFAF,
       customInfoBoxContainerStyle: styles.CustomInfoBoxContainerStyle,
-      customInfoBoxValueStyle: styles.CustomInfoBoxValueStyle
+      customInfoBoxTitleStyle: styles.CustomInfoBoxTitleStyle,
+      customInfoBoxValueStyle: styles.CustomInfoBoxValueStyle,
+      height: 68
     },
     {
       title: 'Win Rate',
       value: `${info?.winRate}%`,
       backgroundColor: colors.palette.redFFC,
       customInfoBoxContainerStyle: styles.CustomInfoBoxContainerStyle,
-      customInfoBoxValueStyle: styles.CustomInfoBoxValueStyle
+      customInfoBoxTitleStyle: styles.CustomInfoBoxTitleStyle,
+      customInfoBoxValueStyle: styles.CustomInfoBoxValueStyle,
+      height: 68
     }
   ]
 

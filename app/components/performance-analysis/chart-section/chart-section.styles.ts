@@ -21,7 +21,8 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     paddingHorizontal: 16,
-    paddingTop: 6
+    paddingTop: 6,
+    marginBottom: 8
   },
   ChartTitle: {
     fontSize: 11,
@@ -51,12 +52,6 @@ export const styles = StyleSheet.create({
   InfoText: {
     color: colors.inverseWhiteBlackColor,
     fontSize: 10
-  },
-  SubText: {
-    fontSize: 12,
-    color: colors.palette.grey169,
-    marginBottom: 10,
-    paddingHorizontal: 20
   },
   ChartContainer: {
     backgroundColor: colors.palette.black249,

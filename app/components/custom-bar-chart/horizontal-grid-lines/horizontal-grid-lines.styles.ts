@@ -13,8 +13,8 @@ export const styles = StyleSheet.create({
   HorizontalGridLine: {
     position: 'absolute',
     left: 0,
-    borderBottomWidth: 1,
-    borderBottomColor: colors.palette.grey909,
-    opacity: 0.4
+    borderWidth: 0.8,
+    borderColor: colors.palette.grey909,
+    opacity: 0.2
   }
 })

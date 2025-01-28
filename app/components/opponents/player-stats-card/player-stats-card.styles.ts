@@ -1,24 +1,19 @@
 import { colors } from '@poker-shots/theme'
 import { StyleSheet } from 'react-native'
+import { getShadowStyle } from '../../custom-shadowed-view/custom-shadowed-view.styles'
 
 export const styles = StyleSheet.create({
   UserAvatar: {
-    width: 30,
-    height: 30
+    width: 24,
+    height: 24
   },
   CardContainer: {
     flex: 1,
     backgroundColor: colors.palette.white,
-    borderRadius: 12,
-    paddingVertical: 16,
+    borderRadius: 16,
+    paddingBottom: 4,
     marginVertical: 8,
-    shadowColor: colors.palette.black00,
-    shadowOffset: {
-      width: 0,
-      height: 2
-    },
-    shadowOpacity: 0.1,
-    shadowRadius: 6,
+    ...getShadowStyle(4),
     elevation: 3
   },
 
@@ -26,7 +21,7 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    marginBottom: 14,
+    marginVertical: 12,
     paddingHorizontal: 16
   },
 
@@ -37,7 +32,7 @@ export const styles = StyleSheet.create({
   },
 
   Username: {
-    fontSize: 13,
+    fontSize: 12,
     fontWeight: 'bold',
     flex: 1,
     marginLeft: 8
@@ -68,12 +63,12 @@ export const styles = StyleSheet.create({
   },
 
   StatValue: {
-    fontSize: 15,
+    fontSize: 14,
     color: colors.palette.black391
   },
 
   StatLabel: {
-    fontSize: 11,
+    fontSize: 10,
     color: colors.palette.grey154,
     marginTop: 4
   },
