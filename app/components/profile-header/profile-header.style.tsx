@@ -9,10 +9,11 @@ export const styles = StyleSheet.create({
     aspectRatio: 2.3529411765
   },
   container: {
-    paddingHorizontal: 24,
+    paddingHorizontal: 36,
     paddingVertical: Device.isAndroid ? 24 : 0,
     flexDirection: 'row',
     alignItems: 'center',
+    gap: 8,
     minHeight: Device.isWeb ? 165 : Device.verticalScale(40),
     width: '100%',
     position: 'absolute',
@@ -34,7 +35,7 @@ export const styles = StyleSheet.create({
     gap: 10
   },
   username: {
-    fontSize: 22,
+    fontSize: 16,
     fontWeight: 'bold',
     color: colors.palette.white
   },
@@ -49,11 +50,12 @@ export const styles = StyleSheet.create({
     gap: 5
   },
   label: {
-    fontSize: 14,
+    fontSize: 10,
     color: colors.palette.whiteD3
   },
   value: {
-    fontSize: 14,
+    fontSize: 10,
+    fontWeight: 'bold',
     color: colors.palette.greyF2
   },
   triangle: {

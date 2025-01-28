@@ -17,7 +17,7 @@ export const makeStyles = (shadow) =>
         ios: shadow
           ? {
               shadowColor: colors.palette.grey3E3,
-              shadowOffset: { width: 0, height: 10 },
+              shadowOffset: { width: 0, height: 0 },
               shadowOpacity: 1,
               shadowRadius: 6
             }

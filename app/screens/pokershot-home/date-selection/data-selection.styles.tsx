@@ -58,7 +58,8 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.greyB0B
   },
   activeOutlineButton: {
-    borderColor: colors.palette.blue04
+    borderColor: colors.palette.blue04,
+    backgroundColor: colors.palette.blueF4
   },
   optionText: {
     fontSize: 14,
@@ -79,6 +80,7 @@ export const styles = StyleSheet.create({
     marginLeft: 4
   },
   activeOutlineText: {
-    color: colors.palette.blue04
+    color: colors.palette.blue04,
+    marginRight: 2
   }
 })
