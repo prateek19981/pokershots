@@ -105,7 +105,7 @@ export const SortingFilterModal = (props: HomeTourneyFilterModalProps) => {
               onPress={() => updateValue('gameType', !isSelected, key)}
               containerStyle={styles.CheckBoxContainerStyle}
               title={title}
-              textStyle={StyleSheet.flatten([styles.SelectionTitle, !isSelected && styles.RadioButtonTitleSelected])}
+              textStyle={styles.SelectionTitle}
             />
           </CustomTouchableOpacity>
         )
@@ -131,7 +131,7 @@ export const SortingFilterModal = (props: HomeTourneyFilterModalProps) => {
               onPress={() => updateValue('stake', !isSelected, key)}
               containerStyle={styles.CheckBoxContainerStyle}
               title={title}
-              textStyle={StyleSheet.flatten([styles.SelectionTitle, !isSelected && styles.RadioButtonTitleSelected])}
+              textStyle={styles.SelectionTitle}
             />
           </CustomTouchableOpacity>
         )
@@ -176,7 +176,7 @@ export const SortingFilterModal = (props: HomeTourneyFilterModalProps) => {
     >
       <View style={styles.ModalContainer}>
         <View style={styles.HeaderContainer} >
-          <Text >Filters/Sorting</Text>
+          <Text style={styles.HeaderText} >Filters/Sorting</Text>
         </View>
         <View style={styles.FilterCategory}>
           <Animated.View style={styles.FilterOptions}>
@@ -197,8 +197,6 @@ export const SortingFilterModal = (props: HomeTourneyFilterModalProps) => {
             />
             {filterOptions.map((title, index) => {
               const isCurrentSection = currentSection === index
-              const { options } = sections[index]
-              const numSelectedFilters = getNumSelectedFilters(options)
 
               return (
                 <CustomTouchableOpacity
@@ -225,12 +223,6 @@ export const SortingFilterModal = (props: HomeTourneyFilterModalProps) => {
                     ]}
                   >
                     {title}
-                  </Text>
-
-                  <Text style={styles.SelectedFilterValue}
-                  >
-                    {index === 0 && form.sortBy}
-                    {numSelectedFilters ? `${numSelectedFilters} Selected` : ''}
                   </Text>
                 </CustomTouchableOpacity>
               )
