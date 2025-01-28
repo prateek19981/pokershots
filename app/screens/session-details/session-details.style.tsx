@@ -37,7 +37,8 @@ export const styles = StyleSheet.create({
   HeaderTitle: {
     fontSize: 16,
     fontWeight: '700',
-    color: colors.palette.black212
+    color: colors.palette.black212,
+    lineHeight: 19
   } as TextStyle,
 
   FilterButton: {

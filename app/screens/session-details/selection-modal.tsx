@@ -41,8 +41,8 @@ export const useSelectionModal = ({ options, title }: IUseModalProps) => {
       containerStyle={styles.ModalContainer}
     >
       <View style={styles.SelectionContainer}>
+        <Text style={styles.SelectionTitle}>{title}</Text>
         <SafeAreaView edges={['bottom']}>
-          <Text style={styles.SelectionTitle}>{title}</Text>
           {options.map((option) => (
             <CustomTouchableOpacity onPress={() => onItemPress(option)}>
               <View style={styles.LabelContainer}>
@@ -74,10 +74,12 @@ const styles = StyleSheet.create({
     borderTopLeftRadius: 16,
     borderTopRightRadius: 16
   },
-
   SelectionTitle: {
     paddingVertical: 16,
-    paddingLeft: 16
+    paddingLeft: 16,
+    fontSize: 16,
+    lineHeight: 21,
+    fontWeight: '500'
   },
 
   LabelContainer: {
@@ -94,6 +96,7 @@ const styles = StyleSheet.create({
   LabelText: {
     color: colors.palette.black212,
     fontSize: 14,
-    fontWeight: '400'
+    fontWeight: '400',
+    lineHeight: 16
   }
 })

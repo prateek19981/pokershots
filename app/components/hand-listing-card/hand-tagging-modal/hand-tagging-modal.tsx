@@ -13,10 +13,11 @@ interface IHandTaggingModalProps {
   editingTag: boolean
   setEditingTag: React.Dispatch<React.SetStateAction<boolean>>
   handId: string
+  onSaveBookmark: any
 }
 export const HandTaggingModal: React.FC<IHandTaggingModalProps> = (props: IHandTaggingModalProps) => {
   const queryClient = useQueryClient()
-  const { editingTag, setEditingTag, handId } = props
+  const { editingTag, setEditingTag, handId, onSaveBookmark } = props
 
   const [tagState, setTagState] = useState({
     selectedTags: [] as Tag[],
@@ -50,6 +51,7 @@ export const HandTaggingModal: React.FC<IHandTaggingModalProps> = (props: IHandT
     }
     const result = await Api.createUpdateUserTag(payload)
     setEditingTag(false)
+    onSaveBookmark(true)
     return result?.msg as SaveTagResponse
   }
 
