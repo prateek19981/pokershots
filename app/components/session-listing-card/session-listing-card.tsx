@@ -55,43 +55,47 @@ export const SessionListingCard: FC<SessionListPropType> = (props): JSX.Element 
     <CustomTouchableOpacity onPress={onItemPresss}>
       <View style={[styles.Container, isTournament && rankColorGradingContainer]}>
         <View style={styles.TopContainer}>
-          {isTournament ? (
-            <View>
-              <Text style={styles.TournamentHeaderText}>{data?.tournament_name || ''}</Text>
-            </View>
-          ) : (
-            <View
-              style={[
-                styles.GameFormatContainer,
-                { backgroundColor: GameVariantColorPresets[data?.minigames_type_id || '1'].backgroundColor }
-              ]}
-            >
-              <Text style={styles.GameFormatText}>{GameVariants[data?.minigames_type_id || '1']}</Text>
-            </View>
-          )}
+          {isTournament
+            ? (
+              <View>
+                <Text style={styles.TournamentHeaderText}>{data?.tournament_name || ''}</Text>
+              </View>
+            )
+            : (
+              <View
+                style={[
+                  styles.GameFormatContainer,
+                  { backgroundColor: GameVariantColorPresets[data?.minigames_type_id || '1'].backgroundColor }
+                ]}
+              >
+                <Text style={styles.GameFormatText}>{GameVariants[data?.minigames_type_id || '1']}</Text>
+              </View>
+            )}
         </View>
         <View style={[styles.BottomContainer, isTournament && rankColorGradingBottomContainer]}>
           <View style={styles.GameDetailsContainer}>
-            {isTournament ? (
-              <View style={styles.CardItem}>
-                <CustomImage source={getImage('tournament_rank_icon')} resizeMode="contain" style={styles.Icon} />
-                <Text style={styles.Value}>{data?.rank || '-'}</Text>
-                <Text style={styles.DisplayText}>Rank</Text>
-              </View>
-            ) : (
-              <>
+            {isTournament
+              ? (
                 <View style={styles.CardItem}>
-                  <CustomImage source={getImage('session_listing_games_chip')} resizeMode="contain" style={styles.Icon} />
-                  <Text style={styles.Value}>{`(${data?.small_blind || '-'}/${data?.big_blind || '-'})`}</Text>
-                  <Text style={styles.DisplayText}>Blinds</Text>
+                  <CustomImage source={getImage('tournament_rank_icon')} resizeMode="contain" style={styles.Icon} />
+                  <Text style={styles.Value}>{data?.rank || '-'}</Text>
+                  <Text style={styles.DisplayText}>Rank</Text>
                 </View>
-                <View style={styles.CardItem}>
-                  <CustomImage source={getImage('session_listing_card_deck')} resizeMode="contain" style={styles.Icon} />
-                  <Text style={styles.Value}>{data?.number_of_hands || '-'}</Text>
-                  <Text style={styles.DisplayText}>Hands</Text>
-                </View>
-              </>
-            )}
+              )
+              : (
+                <>
+                  <View style={styles.CardItem}>
+                    <CustomImage source={getImage('session_listing_games_chip')} resizeMode="contain" style={styles.Icon} />
+                    <Text style={styles.Value}>{`${data?.small_blind || '-'}/${data?.big_blind || '-'}`}</Text>
+                    <Text style={styles.DisplayText}>Blinds</Text>
+                  </View>
+                  <View style={styles.CardItem}>
+                    <CustomImage source={getImage('session_listing_card_deck')} resizeMode="contain" style={styles.Icon} />
+                    <Text style={styles.Value}>{data?.number_of_hands || '-'}</Text>
+                    <Text style={styles.DisplayText}>Hands</Text>
+                  </View>
+                </>
+              )}
             <Text style={styles.SessionDate}>{isTournament ? data?.tournament_start_time || '-' : data?.session_start_time || '-'}</Text>
           </View>
           <DashedLine />
@@ -101,26 +105,30 @@ export const SessionListingCard: FC<SessionListPropType> = (props): JSX.Element 
               <View style={styles.AmountDetailsSection}>
                 <View style={styles.AmountDetailTop}>
                   <Text style={styles.AmountText}>{data?.total_buyin || '-'}</Text>
-                  {!isTournament ? <Text style={styles.BbText}>{`(${data?.big_blind || '-'} BB)`}</Text> : null}
+                  {!isTournament ? <Text style={styles.BbText}>{`(${data?.big_blind || '-'}BB)`}</Text> : null}
                 </View>
-                <Text style={styles.AmountTitleText}>Buy In</Text>
+                <Text style={styles.AmountTitleText}>Buy-In</Text>
               </View>
             </View>
             <View style={styles.AmountBlockContainer}>
-              {isPnl ? (
-                <CustomImage source={getImage('session_listing_profit')} resizeMode="contain" style={styles.AmountSectionIcon} />
-              ) : (
-                <CustomImage source={getImage('session_listing_loss')} resizeMode="contain" style={styles.AmountSectionIcon} />
-              )}
+              {isPnl
+                ? (
+                  <CustomImage source={getImage('session_listing_profit')} resizeMode="contain" style={styles.AmountSectionIcon} />
+                )
+                : (
+                  <CustomImage source={getImage('session_listing_loss')} resizeMode="contain" style={styles.AmountSectionIcon} />
+                )}
 
               <View style={styles.AmountDetailsSection}>
                 <View style={styles.AmountDetailTop}>
                   <Text style={[styles.AmountText, isPnl ? styles.GreenText : styles.RedText]}>
                     {isTournament ? data?.profit_loss || '-' : data?.win_amount || '-'}
                   </Text>
-                  {!isTournament ? (
-                    <Text style={[styles.BbText, isPnl ? styles.GreenText : styles.RedText]}>{`(${data?.profit_loss_bb || '-'} BB)`}</Text>
-                  ) : null}
+                  {!isTournament
+                    ? (
+                      <Text style={[styles.BbText, isPnl ? styles.GreenText : styles.RedText]}>{`(${data?.profit_loss_bb || '-'}BB)`}</Text>
+                    )
+                    : null}
                 </View>
                 <Text style={styles.AmountTitleText}>{isTournament ? 'Winnings' : 'Profit/Loss'}</Text>
               </View>

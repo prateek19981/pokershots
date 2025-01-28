@@ -178,7 +178,7 @@ export const SessionDetails: React.FC = () => {
 
   const ListHeader = ({ count }): ReactElement => (
     <View style={styles.HeaderContainer}>
-      <Text style={styles.HeaderTitle}>{`Hands ${count ? `( ${count} )` : ''}`}</Text>
+      <Text style={styles.HeaderTitle}>{`Hands ${count ? `(${count})` : ''}`}</Text>
       <CustomTouchableOpacity onPress={openModal}>
         <View style={styles.FilterButton}>
           <Text style={styles.FilterTitle}>{FILTER_MODAL_OPTIONS.find((el) => el.value === selectedValue)?.label}</Text>

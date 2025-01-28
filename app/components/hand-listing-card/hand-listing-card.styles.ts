@@ -14,6 +14,13 @@ export const styles = StyleSheet.create({
     justifyContent: 'space-evenly'
   } as ViewStyle,
 
+  IconContainer: {
+    flexDirection: 'row',
+    justifyContent: 'center',
+    alignItems: 'center',
+    gap: 4
+  },
+
   DateContainer: {
     flexDirection: 'row',
     justifyContent: 'center',
@@ -24,6 +31,16 @@ export const styles = StyleSheet.create({
   BookmarkIcon: {
     height: 20,
     width: 20
+  },
+
+  BookmarkedIcon: {
+    height: 20,
+    width: 20
+  },
+
+  copyIcon: {
+    width: 12,
+    height: 20
   },
 
   CardsView: {
@@ -77,10 +94,11 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   Label: {
-    fontSize: 11,
-    lineHeight: 13,
+    fontWeight: '600',
+    fontSize: 12,
+    lineHeight: 14,
     color: colors.palette.grey373
-  } as TextStyle,
+  },
 
   GradientLine: {
     width: 0.5,
