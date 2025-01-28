@@ -12,8 +12,7 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    marginBottom: 16
-  },
+    marginBottom: 16  },
   row: {
     flexDirection: 'row'
   },
@@ -24,8 +23,10 @@ export const styles = StyleSheet.create({
     marginRight: 8
   },
   subtitle: {
-    fontSize: 14,
-    color: colors.palette.gray5e
+    fontSize: 10,
+    color: colors.palette.gre7A7,
+    fontWeight: '400',
+    marginTop: 4
   },
   switchContainer: {
     flexDirection: 'row',
@@ -60,14 +61,18 @@ export const styles = StyleSheet.create({
     borderColor: colors.palette.blueF8
   },
   buttonText: {
-    color: colors.palette.gre7A7
+    color: colors.palette.gre7A7,
+    fontSize: 10,
+    fontWeight: '400'
   },
   activeButtonText: {
     fontSize: 14,
-    color: colors.palette.blueC67
+    color: colors.palette.blueC67,
+    fontWeight: '500'
   },
   disabledButtonText: {
-    color: colors.palette.blue04
+    color: colors.palette.blue04,
+    fontWeight: '500'
   },
   evChartToggleContainer: {
     flexDirection: 'row',

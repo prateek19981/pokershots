@@ -104,9 +104,9 @@ export const styles = StyleSheet.create({
     borderColor: colors.filterInactiveBorderColor,
     flexDirection: 'row',
     alignItems: 'center',
-    paddingHorizontal: 10,
-    height: 36,
-    justifyContent: 'center'
+    paddingHorizontal: 12,
+    justifyContent: 'center',
+    paddingVertical: 10
   } as ViewStyle,
 
   ButtonBorderNormal: {

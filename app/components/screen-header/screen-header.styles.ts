@@ -35,6 +35,7 @@ export const styles = StyleSheet.create({
   LeftContainer: {
     flexDirection: 'row',
     alignItems: 'center'
+
   } as ViewStyle,
 
   IconBack: {

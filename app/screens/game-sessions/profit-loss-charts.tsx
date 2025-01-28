@@ -7,6 +7,8 @@ import { CustomLineChart, EmptyMessage, ShimmerCardLoader } from '@poker-shots/c
 import React from 'react'
 import { Device } from '@poker-shots/utils'
 import moment from 'moment'
+import { styles } from './game-sessions.style'
+
 
 export const ProfitLossChart = ({ startDate, endDate, isTournament, sessionId }: { startDate?: string; endDate?: string; isTournament: boolean; sessionId?: string }) => {
   const [isRupee, toggleRupee] = useState(false)
@@ -29,7 +31,7 @@ export const ProfitLossChart = ({ startDate, endDate, isTournament, sessionId }:
 
   const dateRange = useMemo(() => {
     if (startDate && endDate) {
-      return `${moment(startDate)?.format('DD MMM\' YY')} - ${moment(endDate).isSame(moment(), 'day') ? 'Today' : moment(endDate)?.format('DD MMM\' YY')}`
+      return `${moment(startDate)?.format('DD MMM')} - ${moment(endDate).isSame(moment(), 'day') ? 'Today' : moment(endDate)?.format('DD MMM\' YY')}`
     }
     return ''
   }, [startDate, endDate])
@@ -64,7 +66,7 @@ export const ProfitLossChart = ({ startDate, endDate, isTournament, sessionId }:
         <ProfitLossHeader isShowTypeButton={isShowTypeButton} isTournament={isTournament} toggleRupee={() => toggleRupee(v => !v)} isRupee={isRupee} type={type} switchType={switchType} dateRange={dateRange} />
         {isEmptyData
           ? <EmptyMessage />
-          : <CustomLineChart chartWidth={Device.screenWidth * (Math.ceil(graphDataSet.labels.length / 10))} datasets={graphDataSet.datasets} labels={graphDataSet.labels} withShadow={true} yAxisSuffix={isRupee ? '₹' : 'BB'} />
+          : <CustomLineChart chartWidth={Device.screenWidth * (Math.ceil(graphDataSet.labels.length / 10))} datasets={graphDataSet.datasets} labels={graphDataSet.labels} withShadow={true} yAxisSuffix={isRupee ? '₹' : 'BB'} customChartStyle={styles.chartContainer}/>
         }
       </React.Fragment>
     ), [isLoading, graphDataSet, isTournament, isRupee, type, isEmptyData])

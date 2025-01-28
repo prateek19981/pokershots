@@ -123,7 +123,7 @@ export const colors = {
   filtersButtonBackgroundColor: palette.transparent,
   filtersButtonActiveBackgroundColor: palette.blue2SK, //palette.greyEDF,
   filtersButtonInactiveBackgroundColor: palette.white,
-  filterInactiveTextColor: palette.black2A3,
+  filterInactiveTextColor: palette.gre7A7,
   filterActiveTextColor: palette.blue04, //palette.black2A3,
   filterCrossColor: palette.black2A3,
   filterIconColor: palette.grey70,
