@@ -80,10 +80,10 @@ export const HomeDetailCard: React.FC<IHomeDetailCardProps> = ({
         {showTimePlayed && (
           <>
             <View style={styles.detailCardHeader}>
-              <Text>Time Played</Text>
+              <Text style={styles.detailCardHeaderTitle}>Time Played</Text>
               <Icon name={'chevron-right'} size={20} color={colors.palette.black} />
             </View>
-            {TimePlayedComponent}
+            <View style={styles.detailCardHeader}>{TimePlayedComponent}</View>
           </>
         )}
         <CustomInfoBox infoBoxes={infoBoxes} />

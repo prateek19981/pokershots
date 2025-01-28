@@ -13,7 +13,7 @@ export const styles = StyleSheet.create({
     backgroundColor: palette.blue04,
     borderRadius: 30,
     width: '75%',
-    height: 50,
+    height: 49,
     shadowColor: palette.shadowColor,
     shadowOpacity: 0.2,
     shadowRadius: 5,
@@ -41,11 +41,11 @@ export const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     flexDirection: 'row',
-    borderRadius: 32,
-    height: 42,
+    borderRadius: 30,
+    height: 40,
     // paddingHorizontal: 15,
     marginVertical: 4,
-    marginHorizontal: 8,
+    marginHorizontal: 6,
     flex: 1
   },
   activeTab: {

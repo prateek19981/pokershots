@@ -1,5 +1,6 @@
 import { StyleSheet, ViewStyle, TextStyle } from 'react-native'
 import { colors } from '@poker-shots/theme'
+import { Device } from '@poker-shots/utils'
 
 export const styles = StyleSheet.create({
   Container: {
@@ -18,11 +19,17 @@ export const styles = StyleSheet.create({
     paddingTop: 10
   } as ViewStyle,
 
+  TabRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center' // Center horizontally if needed
+  } as ViewStyle,
+
   TabText: {
     fontSize: 14,
+    marginLeft: 4,
     fontWeight: 'bold',
-    color: colors.palette.greyB0B,
-    marginTop: 4
+    color: colors.palette.greyB0B
   } as TextStyle,
 
   ActiveTabText: {
@@ -32,8 +39,6 @@ export const styles = StyleSheet.create({
   ActiveIndicator: {
     height: 2,
     backgroundColor: colors.palette.blue04,
-    width: '60%',
-    marginTop: 6,
     borderRadius: 1
   } as ViewStyle
 })

@@ -21,7 +21,7 @@ export const styles = StyleSheet.create({
 
   InfoBoxValue: {
     fontSize: 20,
-    fontFamily: fonts.bold
+    fontWeight: '800'
   } as TextStyle,
 
   HomeDetailsContainer: { flex: 1 },

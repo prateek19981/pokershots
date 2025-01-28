@@ -1,4 +1,6 @@
 import BackIcon from './back-icon.svg.tsx'
+import CashGames from './cash-multiple.svg.tsx'
+import HandsPlayed from './hands-played.svg.tsx'
 import HeaderBackIcon from './header-back.svg.tsx'
 import CircleGradientIcon from './profile-bg.svg.tsx'
 import RobotIcon from './robot.svg.tsx'
@@ -29,5 +31,7 @@ export const SVGS = {
   PerfAnalysisIcon,
   PreflopIcon,
   SearchOpponentsIcon,
-  TournamentIcon
+  TournamentIcon,
+  CashGames,
+  HandsPlayed
 }

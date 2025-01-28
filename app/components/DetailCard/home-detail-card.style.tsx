@@ -13,14 +13,6 @@ export const makeStyles = (shadow) =>
       marginHorizontal: 16,
       marginBottom: 16,
       padding: 16,
-      paddingBottom: 24,
-      // shadowColor: colors.palette.grey3E3,
-      // shadowOffset: {
-      //   width: 0,
-      //   height: 10
-      // },
-      // shadowOpacity: 1,
-      // shadowRadius: 6,
       ...Platform.select({
         ios: shadow
           ? {
@@ -41,6 +33,12 @@ export const makeStyles = (shadow) =>
     detailCardHeader: {
       flexDirection: 'row',
       justifyContent: 'space-between'
+    },
+
+    detailCardHeaderTitle: {
+      color: colors.palette.gre7A7,
+      fontWeight: '400',
+      fontSize: 12
     },
 
     TimePlayedContainer: {

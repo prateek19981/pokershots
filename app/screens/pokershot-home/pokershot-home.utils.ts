@@ -20,6 +20,7 @@ export enum TOURNAMENT_INFO_BOX {
 export const getTournamentInfoBoxData = (
   data: TournamentOverviewResponse,
   width?: number,
+  height?: number,
   customInfoBoxTitleStyle?: StyleProp<TextStyle>,
   customInfoBoxValueStyle?: StyleProp<TextStyle>
 ) => [
@@ -28,6 +29,7 @@ export const getTournamentInfoBoxData = (
     value: data?.noOfTournaments,
     backgroundColor: colors.palette.purpleAFF,
     width,
+    height,
     customInfoBoxTitleStyle,
     customInfoBoxValueStyle
   },
@@ -36,6 +38,7 @@ export const getTournamentInfoBoxData = (
     value: data?.tournamentWon,
     backgroundColor: colors.palette.green9B0,
     width,
+    height,
     customInfoBoxTitleStyle,
     customInfoBoxValueStyle
   },
@@ -44,6 +47,7 @@ export const getTournamentInfoBoxData = (
     value: getCommaSeparatedAmount(data?.totalCashes),
     backgroundColor: colors.palette.yellowFAF,
     width,
+    height,
     customInfoBoxTitleStyle,
     customInfoBoxValueStyle
   },
@@ -52,6 +56,7 @@ export const getTournamentInfoBoxData = (
     value: data?.itmPercentage,
     backgroundColor: colors.palette.redFFC,
     width,
+    height,
     customInfoBoxTitleStyle,
     customInfoBoxValueStyle
   },
@@ -60,6 +65,7 @@ export const getTournamentInfoBoxData = (
     value: data?.tournamentRoi,
     backgroundColor: colors.palette.pink4F5,
     width,
+    height,
     customInfoBoxTitleStyle,
     customInfoBoxValueStyle
   },
@@ -68,6 +74,7 @@ export const getTournamentInfoBoxData = (
     value: data?.tournamentRoi,
     backgroundColor: colors.palette.purple6FF,
     width,
+    height,
     customInfoBoxTitleStyle,
     customInfoBoxValueStyle
   }
@@ -87,6 +94,7 @@ function addPlusSign(value: number, profitLoss: number) {
 export const getCashInfoBoxData = (
   data,
   width?: number,
+  height?: number,
   customInfoBoxTitleStyle?: StyleProp<TextStyle>,
   customInfoBoxValueStyle?: StyleProp<TextStyle>
 ) => [
@@ -94,6 +102,7 @@ export const getCashInfoBoxData = (
     title: CASH_INFO_BOX.SESSIONS_PLAYED,
     value: data?.sessionCount,
     width,
+    height,
     backgroundColor: colors.palette.purpleAFF,
     customInfoBoxTitleStyle,
     customInfoBoxValueStyle
@@ -102,6 +111,7 @@ export const getCashInfoBoxData = (
     title: CASH_INFO_BOX.TOP_HAND,
     value: data?.topHand?.player_cards,
     width,
+    height,
     chipContent: addPlusSign(kConverter(data?.topHand?.profit_loss), data?.topHand?.profit_loss),
     isTopHand: true,
     backgroundColor: colors.palette.green9B0,
@@ -112,6 +122,8 @@ export const getCashInfoBoxData = (
     title: CASH_INFO_BOX.HANDS_PLAYED,
     value: data?.totalHands === '0' ? '-' : `${data?.totalHands}+`,
     width,
+    height,
+    isDecorator: true,
     backgroundColor: colors.palette.yellowFAF,
     customInfoBoxTitleStyle,
     customInfoBoxValueStyle
@@ -120,6 +132,7 @@ export const getCashInfoBoxData = (
     title: CASH_INFO_BOX.WIN_RATE,
     value: typeof data?.winRate === 'number' && data?.winRate !== 0 ? `${Math.round(data?.winRate)} BB` : '-',
     width,
+    height,
     backgroundColor: colors.palette.redFFC,
     customInfoBoxTitleStyle,
     customInfoBoxValueStyle
