@@ -235,7 +235,7 @@ export const HandListingCard = (props: HandListingCardProps): JSX.Element => {
           information={`${convertNumberToCommasKLC(winLoss, true)}`}
           subInformation={`(${getFormattedGameBalance(winLoss, bigBlind, true)})`}
           label="Profit/Loss"
-          primaryColor={isWinningAmountZero ? colors.palette.black212 : isWinning ? colors.palette.green0F : colors.palette.redA80}
+          primaryColor={isWinningAmountZero ? colors.palette.black212 : isWinning ? colors.palette.green0F : colors.palette.redD5}
           secondaryColor={isWinningAmountZero ? colors.palette.gold32 : isWinning ? colors.palette.green16 : colors.palette.red1606}
         />
 
@@ -248,7 +248,7 @@ export const HandListingCard = (props: HandListingCardProps): JSX.Element => {
                   <ActivityIndicator size={'small'} />
                 )
                 : (
-                  <CustomImage source={getImage('session_listing_play_icon')} resizeMode="contain" style={styles.AmountSectionIcon} />
+                  <CustomImage source={getImage('session_listing_play_icon')} resizeMode="contain" style={styles.ReplayButtonIcon} />
                 )}
               <Text style={styles.ReplayText}>Replay Hand</Text>
             </CustomTouchableOpacity>
