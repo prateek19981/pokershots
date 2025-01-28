@@ -2,6 +2,7 @@ import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 
 import { fonts } from '@poker-shots/theme'
 import { getShadowStyle } from '../custom-shadowed-view/custom-shadowed-view.styles'
+import { Device } from '@poker-shots/utils'
 
 export const MENU_ITEM_HEIGHT = 48
 
@@ -51,6 +52,12 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     ...getShadowStyle()
   } as ViewStyle,
 
+  HeaderText: {
+    fontWeight: '500',
+    fontSize: 16,
+    lineHeight: 21
+  },
+
   IconBack: {
     height: 32,
     width: 32
@@ -90,7 +97,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   ModalContainer: {
-    height: 500,
+    height: Device.horizontalScale(424),
     backgroundColor: colors.screenBackgroundColorHigh,
     borderTopLeftRadius: 32,
     borderTopRightRadius: 32,
@@ -117,8 +124,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   CheckboxFilterContainer: {
-    flex: 1,
-    marginTop: 10
+    flex: 1
   } as ViewStyle,
 
   BuyInFilterContainer: {
@@ -167,7 +173,9 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   FilterTitle: {
-    fontSize: 12,
+    fontSize: 14,
+    fontWeight: '500',
+    lineHeight: 16,
     fontFamily: fonts.regular,
     color: isDark ? colors.palette.whiteEA : colors.palette.grey70,
     marginHorizontal: 5
@@ -248,16 +256,19 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   SelectionTitle: {
-    fontSize: 12,
+    fontSize: 14,
     fontFamily: fonts.regular,
-    color: isDark ? colors.palette.whiteEA : colors.palette.grey70
+    color: isDark ? colors.palette.whiteEA : colors.palette.black212,
+    fontWeight: '400'
   } as TextStyle,
 
   SelectionContainer: {
     flexDirection: 'row',
     paddingLeft: 16,
     alignItems: 'center',
-    height: 40
+    height: 49,
+    borderBottomWidth: 0.5,
+    borderBottomColor: colors.palette.grey9E
   } as ViewStyle,
 
   UncheckedIcon: {
