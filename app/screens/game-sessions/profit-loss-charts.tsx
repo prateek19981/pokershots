@@ -8,9 +8,9 @@ import React from 'react'
 import { Device } from '@poker-shots/utils'
 import moment from 'moment'
 import { styles } from './game-sessions.style'
+import { View } from 'react-native'
 
-
-export const ProfitLossChart = ({ startDate, endDate, isTournament, sessionId, sessionCount }: { startDate?: string; endDate?: string; isTournament: boolean; sessionId?: string, sessionCount?: number }) => {
+export const ProfitLossChart = ({ startDate, endDate, isTournament, sessionId, sessionCount = 0, handsCount, isHands }: { startDate?: string; endDate?: string; isTournament: boolean; sessionId?: string; sessionCount?: number; handsCount?: number; isHands?: boolean}) => {
   const [isRupee, toggleRupee] = useState(false)
   const [type, switchType] = useState<keyof typeof ButtonTypes>(ButtonTypes.sessions)
 
@@ -29,8 +29,13 @@ export const ProfitLossChart = ({ startDate, endDate, isTournament, sessionId, s
     return result?.msg as ProfitLossResponse
   }
   const getXTitle = (type) => {
-    if (type == 'sessions'){
-      return `Sessions (${sessionCount ? `${sessionCount}` : ''})`
+    if (type == 'sessions' && !isHands){
+      return sessionCount ? `Sessions (${sessionCount})` : ''
+    }
+    else if (isHands)
+    {
+      return handsCount ? `Hands (${handsCount})` : ''
+
     }
     else {
       return 'Hands'
@@ -70,13 +75,13 @@ export const ProfitLossChart = ({ startDate, endDate, isTournament, sessionId, s
       <ShimmerCardLoader />
     )
     : (
-      <React.Fragment>
+      <View style={{justifyContent: 'flex-start'}}>
         <ProfitLossHeader isShowTypeButton={isShowTypeButton} isTournament={isTournament} toggleRupee={() => toggleRupee(v => !v)} isRupee={isRupee} type={type} switchType={switchType} dateRange={dateRange} />
         {isEmptyData
           ? <EmptyMessage />
-          : <CustomLineChart chartWidth={Device.screenWidth * (Math.ceil(graphDataSet.labels.length / 10))} datasets={graphDataSet.datasets} labels={graphDataSet.labels} withShadow={true} yAxisSuffix={isRupee ? '₹' : 'BB'} customChartStyle={styles.chartContainer} xTitle={getXTitle(type)} yTitle='y title'/>
+          : <CustomLineChart chartWidth={Device.screenWidth * (Math.ceil(graphDataSet.labels.length / 10))} datasets={graphDataSet.datasets} labels={graphDataSet.labels} withShadow={true} yAxisSuffix={isRupee ? '₹' : 'BB'} customChartStyle={styles.chartContainer} xTitle={getXTitle(type)} yTitle='y title' sessionCount={sessionCount} isLoading={isLoading}/>
         }
-      </React.Fragment>
+      </View>
     ), [isLoading, graphDataSet, isTournament, isRupee, type, isEmptyData])
 
   return <>

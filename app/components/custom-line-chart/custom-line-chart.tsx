@@ -4,6 +4,7 @@ import React from 'react'
 import { ScrollView, Text, View } from 'react-native'
 import { LineChart } from 'react-native-chart-kit'
 import { styles } from './custom-line-chart.styles'
+import { ActivityIndicator } from 'react-native'
 
 const screenWidth = Device.screenWidth
 
@@ -25,6 +26,8 @@ interface CustomLineChartProps {
   yAxisLabel?: string
   xTitle?: string
   yTitle?: string
+  sessionCount?: number
+  isLoading?: boolean
 }
 
 const defaultChartConfig = {
@@ -49,7 +52,7 @@ const defaultChartConfig = {
   },
   fillShadowGradientOpacity: 0.05, // Opacity for the shaded area
   fillShadowGradientFrom: colors.palette.blue04, // Start color of the shaded area
-  fillShadowGradientTo: colors.palette.white00,
+  fillShadowGradientTo: colors.palette.white00
 }
 
 export const CustomLineChart = (props: CustomLineChartProps) => {
@@ -63,8 +66,7 @@ export const CustomLineChart = (props: CustomLineChartProps) => {
     yAxisLabel = '',
     customChartStyle = {},
     customChartConfig = defaultChartConfig,
-    xTitle = '',
-    yTitle = ''
+    xTitle = ''
   } = props
   return (
     <View style={styles.contentContainerStyle}>
@@ -84,12 +86,9 @@ export const CustomLineChart = (props: CustomLineChartProps) => {
           withVerticalLines={false}
           style={customChartStyle}
           getDotColor={() => colors.palette.blue04}
-          xLabelsOffset={-2}
         />
       </ScrollView>
-      <Text style={[styles.textStyle, styles.containerStyles]}>{xTitle}</Text>
+      <Text style={[styles.textStyle, styles.containerStyles]}>{xTitle ? xTitle : <ActivityIndicator />}</Text>
     </View>
   )
 }
-
-

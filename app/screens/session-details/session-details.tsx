@@ -216,7 +216,7 @@ export const SessionDetails: React.FC = () => {
       <View style={styles.SessionContainer}>
         {!!sessionData && <SessionListingCard data={isTournament ? sessionData?._source : sessionData} isTournament={isTournament} />}
       </View>
-      <ProfitLossChart sessionId={sessionData?.session_id} isTournament={isTournament} />
+      <ProfitLossChart sessionId={sessionData?.session_id} isTournament={isTournament} handsCount={totalHandsCount || 0} isHands={true}/>
       <ListHeader count={totalHandsCount} />
     </>
   )
