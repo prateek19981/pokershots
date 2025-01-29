@@ -9,7 +9,8 @@ export const styles = StyleSheet.create({
   TagsContentContainer: {
     gap: 8,
     justifyContent: 'center',
-    alignItems: 'center'
+    alignItems: 'center',
+    paddingHorizontal: 16
   } as ViewStyle,
 
   TagItemContainer: {
@@ -22,7 +23,7 @@ export const styles = StyleSheet.create({
     paddingRight: 8,
     borderWidth: 0.5,
     borderColor: colors.palette.greyE9E,
-    paddingLeft: 4
+    paddingLeft: 8
   } as ViewStyle,
 
   TagItemText: {

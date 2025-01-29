@@ -320,8 +320,7 @@ export const makeStyles = (isRit: boolean) =>
 
     TagsParentContainer: {
       backgroundColor: colors.palette.grayF9,
-      paddingVertical: 8,
-      paddingHorizontal: 16
+      paddingVertical: 8
     } as ViewStyle,
 
     TagsConatainer: {

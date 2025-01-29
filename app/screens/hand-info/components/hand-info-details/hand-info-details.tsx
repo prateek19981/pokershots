@@ -250,7 +250,7 @@ export const HandInfoDetails = (props: DetailProps) => {
           </View>
         )
         : null}
-      <FilterComponent filterItems={filters} onSelect={onPressFilter} activeFilter={activeFilter} />
+      <FilterComponent filterItems={filters} onSelect={onPressFilter} activeFilter={activeFilter} containerStyle={styles.FilterContainerBox} />
       <FlatList
         ref={flatListRef}
         data={sections}

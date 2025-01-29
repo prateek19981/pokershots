@@ -7,7 +7,14 @@ export const styles = StyleSheet.create({
   FullFlex: {
     backgroundColor: colors.palette.white,
     paddingBottom: HAND_HISTORY_LIST_PADDING_BOTTOM,
-    paddingHorizontal: 16
+    paddingHorizontal: 16,
+    paddingTop: 8
+  } as ViewStyle,
+
+  FilterContainerBox: {
+    paddingVertical: 0,
+    paddingTop: 16,
+    paddingBottom: 8
   } as ViewStyle,
 
   SceneContainer: {
@@ -294,8 +301,7 @@ export const styles = StyleSheet.create({
 
   TagsParentContainer: {
     backgroundColor: colors.palette.grayF9,
-    paddingVertical: 8,
-    paddingHorizontal: 16
+    paddingVertical: 8
   } as ViewStyle,
 
   TagsContainer: {
