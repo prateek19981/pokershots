@@ -18,8 +18,8 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     backgroundColor: colors.palette.blue18,
-    paddingHorizontal: Device.horizontalScale(10),
-    paddingVertical: Device.verticalScale(6),
+    paddingHorizontal: 12,
+    paddingVertical: 8,
     borderRadius: 8,
     gap: 15
   } as ViewStyle,

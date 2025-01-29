@@ -18,6 +18,7 @@ type FilterComponentProps = {
   fixedComponent?: React.ReactElement
   isMultipleSelect?: boolean
   activeFilter?: string
+  containerStyle?: ViewStyle
 }
 
 // Supports both single and multiple support in multiple support array is traversed while
@@ -25,7 +26,7 @@ type FilterComponentProps = {
 // This component also support keeping a filter fixed for the first item just pass it as a fixedComponent
 
 export const FilterComponent: React.FC<FilterComponentProps> = (props) => {
-  const { filterItems, onSelect, fixedComponent, isMultipleSelect = false, activeFilter } = props
+  const { filterItems, onSelect, fixedComponent, isMultipleSelect = false, activeFilter, containerStyle } = props
   const [selectedFilters, setSelectedFilters] = useState<string[]>([])
 
   const isSelected = (filter: { name: string; label: string }) => {
@@ -56,7 +57,7 @@ export const FilterComponent: React.FC<FilterComponentProps> = (props) => {
   )
 
   return (
-    <CardView style={styles.Container}>
+    <CardView style={[styles.Container, containerStyle]}>
       {!!fixedComponent && fixedComponent}
       <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.ScrollContainer}>
         {filterItems?.map((filter: FilterOptions) => (
