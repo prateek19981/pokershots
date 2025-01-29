@@ -6,7 +6,7 @@ export const TAB_BAR_DEFAULT_HEIGHT = 46
 
 export const styles = StyleSheet.create({
   TabBarLabelFocused: {
-    fontFamily: fonts.medium,
+    fontFamily: fonts.semibold,
     fontWeight: '600',
     color: colors.palette.blue04,
     fontSize: 14
@@ -33,7 +33,7 @@ export const styles = StyleSheet.create({
 })
 
 export const getTopTabBarScreenOptions = (isDark: boolean, tabs, fonts) => {
-  const baseWidthPerCharacter = 65 / 7
+  const baseWidthPerCharacter = 16
   const padding = 15
 
   const calculateIndicatorWidth = (routeName, baseWidthPerCharacter, padding) => routeName.length * baseWidthPerCharacter + padding

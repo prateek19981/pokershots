@@ -14,13 +14,21 @@ export const styles = StyleSheet.create({
 
   HandInfoFooter: {
     backgroundColor: colors.palette.white,
-    padding: 16,
+    paddingHorizontal: 8,
+    paddingTop: 16,
+    paddingBottom: 16 + (Device.insetBottom / 2),
     flexDirection: 'row',
-    gap: 16,
     justifyContent: 'center',
     alignItems: 'center',
-    paddingBottom: Device.insetBottom,
-    shadowOpacity: 0.08
+
+    shadowColor: colors.palette.grey43,
+    shadowOffset: { width: 2, height: 2 },
+    shadowOpacity: 0.4,
+    shadowRadius: 4,
+
+    borderTopWidth: 1,
+    borderColor: colors.palette.greyE9E,
+    elevation: 8
   } as ViewStyle,
 
   ReplayHandButtonContainer: {
@@ -28,8 +36,10 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   Button: {
-    height: 40,
-    width: 156,
+    flex: 1,
+    paddingVertical: 10,
+    paddingHorizontal: 16,
+    marginHorizontal: 8,
     borderWidth: 1,
     borderRadius: 8,
     borderColor: colors.palette.lightblue,
@@ -51,8 +61,14 @@ export const styles = StyleSheet.create({
     fontSize: 14
   } as TextStyle,
 
+  BookMarkTagContainer: {
+    padding: 6,
+    backgroundColor: colors.palette.blue1D3,
+    borderRadius: 20
+  } as ViewStyle,
+
   BookmarkTag: {
     height: 20,
     width: 20
-  }
+  } as ViewStyle
 })

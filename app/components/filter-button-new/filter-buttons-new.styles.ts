@@ -104,8 +104,8 @@ export const styles = StyleSheet.create({
     borderColor: colors.filterInactiveBorderColor,
     flexDirection: 'row',
     alignItems: 'center',
-    paddingHorizontal: 10,
-    height: 36,
+    paddingHorizontal: 12,
+    paddingVertical: 8,
     justifyContent: 'center'
   } as ViewStyle,
 

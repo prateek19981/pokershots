@@ -10,7 +10,7 @@ export const styles = StyleSheet.create({
   FAQContainer: {
     borderColor: colors.palette.blueD0,
     backgroundColor: colors.palette.white,
-    marginHorizontal: 16,
+    marginHorizontal: 14,
     marginTop: 16
   } as ViewStyle,
 
@@ -35,7 +35,7 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   QuestionText: {
-    marginLeft: 10,
+    marginLeft: 1,
     color: colors.palette.black1,
     fontSize: 14,
     fontWeight: '600',
@@ -43,18 +43,16 @@ export const styles = StyleSheet.create({
     width: screenWidth - 32 - 62
   } as TextStyle,
 
-  ExpandIcon: {
-    marginRight: 16
-  },
+  ExpandIcon: {},
 
   AnswerContainer: {
-    paddingBottom: 10,
+    paddingBottom: 15,
     borderBottomWidth: 0,
     borderColor: colors.palette.greyE2
   } as ViewStyle,
 
   AnswerText: {
-    marginLeft: 10,
+    marginLeft: 1,
     color: colors.palette.grey021,
     fontSize: 13,
     lineHeight: 18

@@ -15,16 +15,18 @@ import { CustomTouchableOpacity } from '../custom-touchable-opacity'
 
 interface MenuItem {
   title: string
-  iconName: string
+  IconComponent: React.FC
   onPress?: () => void
 }
 
 // MenuItem Component
 const MenuItem = (props: MenuItem) => {
-  const { title, iconName, onPress } = props
+  const { title, onPress, IconComponent } = props
   return (
     <CustomTouchableOpacity style={styles.MenuItem} onPress={onPress}>
-      <Ionicons name={iconName} size={18} color={colors.palette.blue105} />
+      <View style={styles.IconContainer}>
+        <IconComponent />
+      </View>
       <Text style={styles.MenuText}>{title}</Text>
     </CustomTouchableOpacity>
   )
@@ -92,7 +94,7 @@ export const MoreInfoModal = forwardRef(() => {
           <MenuItem
             key={index}
             title={menuItem.title}
-            iconName={menuItem.iconName}
+            IconComponent={menuItem.IconComponent}
             onPress={() => menuItem.navigationParams && navigateTo(menuItem.navigationParams?.screen, menuItem.navigationParams?.params)}
           />
         ))}

@@ -52,7 +52,7 @@ const InfoBoxItem = (props: InfoBoxItemInterface) => {
     const renderCards: any = transformCardMapping(value)
     const marginRight = overlap ? 0 : 3
     for (let i = 0; i < renderCards.length; i++) {
-      const left = overlap ? -2 * i * 3 : 0
+      const left = overlap ? -2 * i : 0
       cards.push(
         <IconCard deckType={'classic'} key={`key${i}`} cardType={renderCards[i]} style={[styles.CardIcon, { marginRight, left }]} />
       )
@@ -94,7 +94,7 @@ export const CustomInfoBox: FC<CustomInfoBoxProps> = (props) => {
   )
 
   return (
-    <View>
+    <View style={styles.InfoBoxes}>
       {infoBoxesRows.map((row, rowIndex) => (
         <View key={`row-${rowIndex}`} style={styles.InfoBoxesContainer}>
           {row.map((infoBox, index) => (
@@ -104,6 +104,7 @@ export const CustomInfoBox: FC<CustomInfoBoxProps> = (props) => {
               value={infoBox?.value}
               chipContent={infoBox?.chipContent}
               isTopHand={infoBox?.isTopHand}
+              isDecorator={infoBox?.isDecorator}
               height={infoBox?.height}
               width={infoBox?.width}
               backgroundColor={infoBox?.backgroundColor}

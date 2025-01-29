@@ -171,8 +171,7 @@ export const ChartSection = memo((props: ChartSectionProps) => {
             <Feather name="info" size={14} color={colors.palette.grey147} style={styles.InfoIcon} />
           </Tooltip>
         </View>
-        <Text style={styles.SubText}>{subText || ''}</Text>
-        <ScrollView horizontal showsHorizontalScrollIndicator={true} contentContainerStyle={styles.ContentContainer}>
+        <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.ContentContainer}>
           <View style={styles.FilterContainer}>
             <DropdownButton
               index={1}

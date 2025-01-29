@@ -2,8 +2,13 @@
 import React from 'react'
 import Svg, { G, Path } from 'react-native-svg'
 
-const CustomIcon = ({ width = 24, height = 24, fill = '#000' }) => (
-  <Svg xmlns="http://www.w3.org/2000/svg" width={width} height={height} viewBox="0 0 24 24">
+interface IconProps {
+  width?: number
+  height?: number
+  fill?: string
+}
+const CustomIcon: React.FC<IconProps> = ({ width = 24, height = 24, fill = '#000' }) => (
+  <Svg width={width} height={height} viewBox="0 0 24 24">
     <G transform="scale(0.6) translate(0 -45)">
       <Path
         d="M14.7,16.191,22.265,8.63a1.429,1.429,0,1,0-2.024-2.018l-8.574,8.568a1.426,1.426,0,0,0-.042,1.971l8.609,8.627a1.429,1.429,0,0,0,2.024-2.018Z"

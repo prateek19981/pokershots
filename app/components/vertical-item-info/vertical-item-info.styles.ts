@@ -29,19 +29,22 @@ export const styles = StyleSheet.create({
 
   Information: {
     fontSize: 14,
-    lineHeight: 17
+    lineHeight: 14,
+    fontWeight: '600'
   } as TextStyle,
 
   SubInformation: {
     fontSize: 11,
-    lineHeight: 14,
-    color: colors.palette.black212
+    lineHeight: 12,
+    color: colors.palette.black212,
+    fontWeight: '400'
   } as TextStyle,
 
   Label: {
     fontSize: 9,
     lineHeight: 9,
+    fontWeight: '400',
     color: colors.palette.greyA6A,
-    marginTop: 3
+    marginTop: 2
   } as TextStyle
 })

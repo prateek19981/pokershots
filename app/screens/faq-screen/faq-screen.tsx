@@ -6,8 +6,8 @@ import { QnAList, ScreenHeader } from '@poker-shots/components'
 import { makeTopTabBarScreenOptions } from '../../navigation/navigator-styles'
 import { FAQ_TABS } from '../../constants'
 import { styles } from './faq-screen.styles'
+import { Device } from '../../utils/device'
 
-const screenWidth = Dimensions.get('screen').width
 const Tab = createMaterialTopTabNavigator()
 
 const TAB_BAR_DEFAULT_HEIGHT = 46
@@ -19,8 +19,8 @@ const tabOptions = (colors, isDark) =>
       height: 2,
       borderTopStartRadius: 6,
       borderTopEndRadius: 6,
-      width: screenWidth / 3,
-      marginLeft: (screenWidth / 2 - screenWidth / 3) / 2
+      width: Device.screenWidth / 4,
+      marginLeft: (Device.screenWidth / 2 - Device.screenWidth / 4) / 2
     }
   })
 
@@ -58,7 +58,7 @@ export const FAQScreen = (props: FAQScreenProps) => {
       <ScreenHeader title={'FAQs'} />
       <Tab.Navigator
         screenOptions={topTabBarScreenOptions}
-        initialLayout={{ width: screenWidth, height: 100 }}
+        initialLayout={styles.InitialLayout}
         sceneContainerStyle={{
           backgroundColor: colors.screenBackgroundColorHigh
         }}

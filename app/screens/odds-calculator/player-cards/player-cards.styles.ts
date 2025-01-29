@@ -1,14 +1,14 @@
-import { colors } from '@poker-shots/theme'
+import { colors, fonts } from '@poker-shots/theme'
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { Device } from '../../../utils/device'
 import { CARD_HEIGHT, CARD_WIDTH } from '../odds-calculator.styles'
 
 export const NUMBER_OF_DEAL_CARDS = 2
-
+export const PLAYER_WIN_PERCENT_GRADIENT = [colors.palette.grey33, colors.palette.black00]
 export const styles = StyleSheet.create({
   CardsContainer: {
     position: 'absolute',
-    top: Device.tableHeight / 2 + Device.tableShift / 2.6,
+    top: Device.tableHeight / 2 + Device.tableShift / 3,
     left: Device.tableWidth / 2.36,
     alignItems: 'center',
     zIndex: 20
@@ -39,24 +39,26 @@ export const styles = StyleSheet.create({
   Center: {
     alignItems: 'center'
   },
-  PlayerText: {
+  PlayerTextContainer: {
     position: 'absolute',
     top: CARD_HEIGHT,
     backgroundColor: colors.palette.grey33,
     fontSize: 11,
-    color: colors.palette.greyF2,
+    color: colors.palette.grey4B4B,
     width: CARD_WIDTH * 2,
     flexDirection: 'column',
     justifyContent: 'center',
     alignItems: 'center',
     paddingVertical: 1,
-    borderRadius: 3,
-    marginTop: 4
+    marginTop: 4,
+    borderWidth: 1,
+    borderColor: colors.palette.grey4B4B
   },
 
   PlayerTextInner: {
     fontSize: 10,
-    color: colors.palette.white
+    color: colors.palette.white,
+    paddingBottom: 1
   } as TextStyle,
 
   Percentage: {
@@ -64,8 +66,17 @@ export const styles = StyleSheet.create({
     color: colors.palette.white
   } as TextStyle,
 
+  PercentageBold: {
+    fontWeight: fonts.bold,
+    fontSize: 8,
+    color: colors.palette.white
+  } as TextStyle,
+
   PercentageContainer: {
-    marginTop: Device.verticalScale(4)
+    paddingTop: Device.verticalScale(2),
+    paddingHorizontal: 2 * Device.tableScale,
+    borderTopWidth: 1,
+    borderColor: colors.palette.grey4B4B
   } as ViewStyle,
 
   StatContainer: {

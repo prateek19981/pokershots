@@ -1,10 +1,20 @@
+import { SVGS } from '../../assets/svgs'
+
 // TODO: Get screen names from ScreenMap
 export const MORE_INFO_MODAL_CONFIG = [
   {
     section: 'Home',
     items: [
-      { title: 'Cash Games', iconName: 'cash', navigationParams: null },
-      { title: 'Tournaments', iconName: 'trophy', navigationParams: null }
+      {
+        title: 'Cash Games',
+        IconComponent: SVGS.CashGameIcon,
+        navigationParams: { screen: 'PokerShotHome', params: { tabName: 'CASH_GAME' } }
+      },
+      {
+        title: 'Tournaments',
+        IconComponent: SVGS.TournamentIcon,
+        navigationParams: { screen: 'PokerShotHome', params: { tabName: 'TOURNAMENTS' } }
+      }
     ]
   },
   {
@@ -12,17 +22,17 @@ export const MORE_INFO_MODAL_CONFIG = [
     items: [
       {
         title: 'Opponents',
-        iconName: 'people',
+        IconComponent: SVGS.OpponentsIcon,
         navigationParams: { screen: 'InsightsScreen', params: { tabName: 'opponents' } }
       },
       {
         title: 'Performance Analysis',
-        iconName: 'analytics',
+        IconComponent: SVGS.PerfAnalysisIcon,
         navigationParams: { screen: 'InsightsScreen', params: { tabName: 'performanceAnalysis' } }
       },
       {
         title: 'Search Opponents',
-        iconName: 'search',
+        IconComponent: SVGS.SearchOpponentsIcon,
         navigationParams: { screen: 'SearchAndCompare' }
       }
     ]
@@ -30,14 +40,22 @@ export const MORE_INFO_MODAL_CONFIG = [
   {
     section: 'Study Zone',
     items: [
-      { title: 'EV Chart', iconName: 'bar-chart', navigationParams: null },
+      { title: 'EV Chart', iconName: 'bar-chart', navigationParams: null, IconComponent: SVGS.EvChartIcon },
       {
         title: 'Pre-Flop Ranges',
-        iconName: 'git-branch',
+        IconComponent: SVGS.PreflopIcon,
         navigationParams: { screen: 'PreflopRange' }
       },
-      { title: 'Analyse Tagged Hands', iconName: 'bar-chart', navigationParams: { screen: 'AnalyseTaggedHandsScreen' } },
-      { title: 'Odds Calculator', iconName: 'calculator', navigationParams: { screen: 'OddsCalculator' } }
+      {
+        title: 'Analyse Tagged Hands',
+        IconComponent: SVGS.AnalyseTaggedHandIcon,
+        navigationParams: { screen: 'AnalyseTaggedHandsScreen' }
+      },
+      {
+        title: 'Odds Calculator',
+        IconComponent: SVGS.OddsCalculatorIcon,
+        navigationParams: { screen: 'OddsCalculator' }
+      }
     ]
   },
   {
@@ -45,12 +63,12 @@ export const MORE_INFO_MODAL_CONFIG = [
     items: [
       {
         title: 'FAQS',
-        iconName: 'help-circle',
+        IconComponent: SVGS.FaqIcon,
         navigationParams: { screen: 'FAQScreen', params: { tabName: 'faq' } }
       },
       {
         title: 'Glossary of Terms',
-        iconName: 'book',
+        IconComponent: SVGS.GlossaryIcon,
         navigationParams: { screen: 'FAQScreen', params: { tabName: 'glossary' } }
       }
     ]

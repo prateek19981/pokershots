@@ -1,11 +1,39 @@
-import BackIcon from './back-icon.tsx'
+import BackIcon from './back-icon.svg.tsx'
+import CashGames from './cash-multiple.svg.tsx'
+import HandsPlayed from './hands-played.svg.tsx'
 import HeaderBackIcon from './header-back.svg.tsx'
 import CircleGradientIcon from './profile-bg.svg.tsx'
-import { RobotIcon } from './robot.tsx'
+import RobotIcon from './robot.svg.tsx'
+import AnalyseTaggedHandIcon from './analyse-tagged-hand-icon.svg.tsx'
+import CashGameIcon from './cash-game-icon.svg.tsx'
+import EvChartIcon from './ev-chart-icon.svg.tsx'
+import FaqIcon from './faq-icon.svg.tsx'
+import GlossaryIcon from './glossary-icon.svg.tsx'
+import OddsCalculatorIcon from './odds-calculator-icon.svg.tsx'
+import OpponentsIcon from './opponents-icon.svg.tsx'
+import PerfAnalysisIcon from './perf-analysis-icon.svg.tsx'
+import PreflopIcon from './pre-flop-icon.svg.tsx'
+import SearchOpponentsIcon from './search-opponents-icon.svg.tsx'
+import TournamentIcon from './tournament-icon.svg.tsx'
+import BookMarkIcon from './bookmark-icon.svg.tsx'
 
 export const SVGS = {
   HeaderBackIcon,
   CircleGradientIcon,
   RobotIcon,
-  BackIcon
+  BackIcon,
+  AnalyseTaggedHandIcon,
+  CashGameIcon,
+  EvChartIcon,
+  FaqIcon,
+  GlossaryIcon,
+  OddsCalculatorIcon,
+  OpponentsIcon,
+  PerfAnalysisIcon,
+  PreflopIcon,
+  SearchOpponentsIcon,
+  TournamentIcon,
+  CashGames,
+  HandsPlayed,
+  BookMarkIcon
 }

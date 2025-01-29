@@ -5,6 +5,14 @@ import { Device } from '../../utils/device'
 export const CARD_ASPECT_RATIO = 34 / 48
 export const CARD_WIDTH = 30 * Device.tableScale
 export const CARD_HEIGHT = CARD_WIDTH / CARD_ASPECT_RATIO
+const BOTTOM_CARDS_LAYOUT_HEIGHT =
+  //    Cards layout height
+  CARD_HEIGHT * 2 +
+  Device.horizontalScale(2) * 20 +
+  // padding between cards
+  36 * Device.tableScale +
+  // suit card select height
+  CARD_HEIGHT
 
 export const styles = StyleSheet.create({
   Container: {
@@ -41,7 +49,7 @@ export const styles = StyleSheet.create({
   },
   ResetButtonContainer: {
     position: 'absolute',
-    top: Device.tableHeight + (Device.isAndroid ? 0 : 20) * Device.tableScale,
+    bottom: BOTTOM_CARDS_LAYOUT_HEIGHT + 16 * Device.tableScale,
     left: 20
   },
 
@@ -75,10 +83,10 @@ export const styles = StyleSheet.create({
   ResetText: {
     color: colors.palette.white,
     fontSize: 12,
-    paddingVertical: 6,
-    paddingHorizontal: 15,
+    paddingVertical: 8,
+    paddingHorizontal: 12,
     borderWidth: 1,
     borderColor: colors.palette.white,
-    borderRadius: 12
+    borderRadius: 16
   }
 })

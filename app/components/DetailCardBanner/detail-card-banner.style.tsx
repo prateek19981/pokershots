@@ -11,7 +11,6 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   BannerContentContainer: {
-    height: 100,
     borderRadius: 16,
     flexDirection: 'row',
     justifyContent: 'space-between'
@@ -26,7 +25,6 @@ export const styles = StyleSheet.create({
   } as ImageStyle,
 
   BannerContent: {
-    marginTop: 8,
     padding: 16,
     flexDirection: 'column',
     justifyContent: 'space-between'
@@ -36,7 +34,9 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
     gap: 8,
     backgroundColor: colors.palette.black000,
-    alignSelf: 'flex-start',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    width: 100,
     paddingHorizontal: 8,
     paddingVertical: 4,
     borderRadius: 16,
@@ -45,22 +45,24 @@ export const styles = StyleSheet.create({
 
   navigate: {
     backgroundColor: colors.palette.white,
+    borderRadius: 32,
     height: 16,
-    width: 16,
-    borderRadius: 8,
-    flex: 1,
+    width: 16
+  },
+
+  CheckoutIcon: {
     justifyContent: 'center',
     alignItems: 'center'
   },
 
   BannerTitle: {
-    color: colors.palette.black,
+    color: colors.palette.black212,
     fontSize: 16,
-    fontWeight: 'bold'
+    fontWeight: '700'
   } as TextStyle,
 
   BannerSubTitle: {
-    color: colors.palette.black,
+    color: colors.palette.grey909,
     fontSize: 10,
     fontWeight: '500'
   } as TextStyle,

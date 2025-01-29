@@ -1,8 +1,8 @@
 import { StyleSheet, TextStyle, ViewStyle, ImageStyle } from 'react-native'
 import { colors, fonts } from '@poker-shots/theme'
 
-const CARD_WIDTH = 26
-const CARD_HEIGHT = (86 / 58) * CARD_WIDTH
+const CARD_WIDTH = 20
+const CARD_HEIGHT = 30
 
 export const styles = StyleSheet.create({
   InfoBoxesContainer: {
@@ -10,8 +10,13 @@ export const styles = StyleSheet.create({
     justifyContent: 'center',
     alignContent: 'center',
     gap: 16,
-    marginTop: 8
+    marginTop: 16
   } as ViewStyle,
+
+  InfoBoxes: {
+    flexDirection: 'column',
+    gap: 8
+  },
 
   InfoBox: {
     flexDirection: 'column',
@@ -26,7 +31,7 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   InfoBoxTitle: {
-    fontSize: 14
+    fontSize: 12
   } as TextStyle,
 
   Content: {
@@ -46,10 +51,10 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   Chip: {
-    height: 16,
+    paddingHorizontal: 5,
+    paddingVertical: 2,
     justifyContent: 'center',
     alignItems: 'center',
-    width: 30,
     borderRadius: 25,
     backgroundColor: colors.palette.white,
     color: colors.palette.black

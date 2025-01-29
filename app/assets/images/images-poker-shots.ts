@@ -54,7 +54,9 @@ export const AllImages = [
   'card_selected',
   'tap_to_place',
   'tap_cards',
-  'hand_pointer'
+  'hand_pointer',
+  'copy_icon',
+  'bookmarked_icon'
 ] as const
 
 export type ImageType = (typeof AllImages)[number]
@@ -117,7 +119,9 @@ export const remoteImageMap: Record<ImageType, { uri: string } | null> = {
   card_selected: getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/icon-card/shadow/card-selected.webp`),
   tap_to_place: getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/odds-calculator/tap.webp`),
   tap_cards: getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/odds-calculator/tap-to-place.webp`),
-  hand_pointer: getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/odds-calculator/hand-pointer.webp`)
+  hand_pointer: getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/odds-calculator/hand-pointer.webp`),
+  copy_icon: getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/session-listing-card/copy-icon.webp`),
+  bookmarked_icon: getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/session-listing-card/bookmarked.webp`)
 }
 
 export type RemoteImageType = keyof typeof remoteImageMap

@@ -39,7 +39,7 @@ export const DetailCardBanner: React.FC<IDetailCardBannerProps> = (props) => {
             <CustomTouchableOpacity style={styles.bannerButton}>
               <Text>Checkout</Text>
               <View style={styles.navigate}>
-                <Icon name={'chevron-right'} size={20} color={colors.palette.black} />
+                <Icon name={'chevron-right'} size={20} style={styles.CheckoutIcon} color={colors.palette.black} />
               </View>
             </CustomTouchableOpacity>
           )}

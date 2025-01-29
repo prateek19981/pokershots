@@ -1,4 +1,5 @@
-import { colors } from '@poker-shots/theme'
+import { colors, fonts } from '@poker-shots/theme'
+import { Device } from '@poker-shots/utils'
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 
 export const styles = StyleSheet.create({
@@ -14,6 +15,13 @@ export const styles = StyleSheet.create({
     justifyContent: 'space-evenly'
   } as ViewStyle,
 
+  IconContainer: {
+    flexDirection: 'row',
+    justifyContent: 'center',
+    alignItems: 'center',
+    gap: 4
+  },
+
   DateContainer: {
     flexDirection: 'row',
     justifyContent: 'center',
@@ -26,9 +34,19 @@ export const styles = StyleSheet.create({
     width: 20
   },
 
+  BookmarkedIcon: {
+    height: 20,
+    width: 20
+  },
+
+  copyIcon: {
+    width: 12,
+    height: 20
+  },
+
   CardsView: {
     alignItems: 'center',
-    gap: 8
+    gap: 16
   } as ViewStyle,
 
   DoubleCardsView: {
@@ -44,6 +62,11 @@ export const styles = StyleSheet.create({
     height: 24
   } as ImageStyle,
 
+  ReplayButtonIcon: {
+    width: 20,
+    height: 20
+  } as ImageStyle,
+
   CustomStyles: {
     marginBottom: 16
   } as ViewStyle,
@@ -55,12 +78,14 @@ export const styles = StyleSheet.create({
   HandId: {
     fontSize: 11,
     lineHeight: 13,
+    fontWeight: '500',
     color: colors.palette.black212
   } as TextStyle,
 
   Date: {
     fontSize: 10,
     lineHeight: 13,
+    fontWeight: '400',
     color: colors.palette.grey909
   } as TextStyle,
 
@@ -77,10 +102,11 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   Label: {
-    fontSize: 11,
-    lineHeight: 13,
+    fontWeight: '600',
+    fontSize: 12,
+    lineHeight: 14,
     color: colors.palette.grey373
-  } as TextStyle,
+  },
 
   GradientLine: {
     width: 0.5,
@@ -97,6 +123,7 @@ export const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     paddingHorizontal: 16,
+    paddingVertical: 4,
     flexDirection: 'row'
   } as ViewStyle,
 
@@ -125,7 +152,9 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
     gap: 8,
     paddingHorizontal: 16,
-    paddingVertical: 8
+    paddingVertical: 8,
+    borderRadius: 16,
+    backgroundColor: colors.palette.greyF2
   } as ViewStyle,
 
   SplashContainer: {
@@ -141,6 +170,7 @@ export const styles = StyleSheet.create({
 
   SplashAmount: {
     fontSize: 10,
+    fontWeight: '700',
     color: colors.palette.brown763
   } as TextStyle,
 
@@ -190,7 +220,8 @@ export const styles = StyleSheet.create({
   },
 
   TagHolder: {
-    height: 32,
+    justifyContent: 'center',
+    alignItems: 'center',
     borderRadius: 8,
     padding: 8,
     borderWidth: 1,
@@ -199,15 +230,27 @@ export const styles = StyleSheet.create({
     borderColor: colors.palette.greyE9E
   },
 
+  TagText: {
+    fontSize: 12,
+    color: colors.palette.grey909
+  },
+
+  CrossIcon: {
+    color: colors.palette.blue04,
+    fontFamily: fonts.regular
+  },
+
   TagHolderSelected: {
     flexDirection: 'row',
+    justifyContent: 'center',
+    alignItems: 'center',
     gap: 4,
     backgroundColor: colors.palette.blueF4,
     borderColor: colors.palette.blue04,
     borderWidth: 1,
     height: 32,
     borderRadius: 8,
-    padding: 8
+    paddingHorizontal: Device.horizontalScale(8)
   },
 
   NewTagContainer: {
@@ -224,11 +267,12 @@ export const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: colors.palette.greyCC,
     padding: 12,
-    marginBottom: 16,
+    marginBottom: 8,
     borderRadius: 8
   },
 
   ModalButtonContainer: {
+    marginTop: 8,
     flexDirection: 'row',
     justifyContent: 'space-between'
   },

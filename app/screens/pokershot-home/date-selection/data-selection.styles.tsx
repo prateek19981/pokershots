@@ -19,12 +19,12 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.white
   },
   title: {
-    fontSize: 16,
+    fontSize: 14,
     fontWeight: '900',
     color: colors.palette.black
   },
   subtitle: {
-    fontSize: 14,
+    fontSize: 11,
     color: colors.palette.greyA6A,
     marginTop: 4,
     fontWeight: '400'
@@ -48,7 +48,7 @@ export const styles = StyleSheet.create({
     paddingVertical: 3,
     paddingHorizontal: 6,
     borderWidth: 1,
-    borderColor: colors.palette.greyA6A,
+    borderColor: colors.palette.blue04,
     borderRadius: 10
   },
   activeButton: {
@@ -64,7 +64,7 @@ export const styles = StyleSheet.create({
     fontSize: 14,
     color: colors.palette.white,
     fontWeight: '400',
-    paddingHorizontal: 3
+    paddingHorizontal: 8
   },
   activeText: {
     color: colors.palette.white
@@ -74,8 +74,8 @@ export const styles = StyleSheet.create({
   },
   optionTextOutline: {
     fontSize: 14,
-    color: colors.palette.greyB0B,
-    fontWeight: 'bold',
+    color: colors.palette.blue04,
+    fontWeight: '500',
     marginLeft: 4
   },
   activeOutlineText: {

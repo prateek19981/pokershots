@@ -82,7 +82,7 @@ export const DateSelection: React.FC<DateSelectionProps> = ({
             style={[styles.optionButtonOutline, selectedOption === ToggleConstants.custom && styles.activeOutlineButton]}
             onPress={openDateSelector}
           >
-            <Icon name="calendar-outline" size={20} color={selectedOption === ToggleConstants.custom ? palette.blue04 : palette.greyB0B} />
+            <Icon name="calendar-outline" size={20} color={palette.blue04} />
             <Text style={[styles.optionTextOutline, selectedOption === ToggleConstants.custom && styles.activeOutlineText]}>
               {selectedOption == ToggleConstants.custom ? dateRangeLabel : 'Custom'}
             </Text>

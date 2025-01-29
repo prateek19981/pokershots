@@ -1,4 +1,4 @@
-import { colors, fonts } from '@poker-shots/theme'
+import { colors, fonts, palette } from '@poker-shots/theme'
 import { Device } from '@poker-shots/utils'
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 
@@ -7,7 +7,9 @@ export const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: colors.palette.white
   },
-
+  chartContainer: {
+    backgroundColor: colors.palette.backgroundBlue
+  },
   FlatListContainer: {
     paddingBottom: 150
   },
@@ -19,14 +21,14 @@ export const styles = StyleSheet.create({
 
   InfoBoxValue: {
     fontSize: 20,
-    fontFamily: fonts.bold
+    fontWeight: '800'
   } as TextStyle,
 
   HomeDetailsContainer: { flex: 1 },
 
   FilterContainer: {
     backgroundColor: colors.screenBackgroundColorHigh,
-    paddingVertical: 5,
+    paddingVertical: 16,
     paddingHorizontal: 16
   } as ViewStyle,
 
@@ -48,10 +50,12 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   HeaderContainer: {
-    padding: Device.verticalScale(10),
+    padding: Device.verticalScale(8),
     flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'space-between'
+    justifyContent: 'space-between',
+    borderTopWidth: 1,
+    borderTopColor: colors.palette.greyE9E
   } as ViewStyle,
 
   HeaderTitle: {
@@ -63,8 +67,8 @@ export const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: colors.palette.grayBE,
     backgroundColor: colors.palette.white,
-    paddingHorizontal: 10,
-    paddingVertical: 10,
+    paddingHorizontal: 8,
+    paddingVertical: 7,
     borderRadius: 8,
     flexDirection: 'row'
   },
@@ -82,7 +86,7 @@ export const styles = StyleSheet.create({
   FilterEqualizerButton: {
     transform: [{ rotateZ: '90deg' }],
     marginRight: 10,
-    color: colors.palette.grayBE
+    color: colors.palette.gre7A7
   },
 
   ActiveFilterEqualizerButton: {
@@ -116,8 +120,8 @@ export const styles = StyleSheet.create({
   },
 
   FilterLabel: {
-    color: colors.palette.grayBE,
-    fontSize: 16,
-    fontWeight: '700'
+    fontSize: 12,
+    fontWeight: '400',
+    color: colors.palette.gre7A7
   }
 })

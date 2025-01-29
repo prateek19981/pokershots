@@ -55,7 +55,7 @@ export const makeStyles = (isRit: boolean) =>
       height: 16,
       borderRadius: 4,
       backgroundColor: colors.palette.black3F4,
-      width: 34
+      paddingHorizontal: 8
     } as ViewStyle,
 
     RITTextContainer: {
@@ -197,7 +197,8 @@ export const makeStyles = (isRit: boolean) =>
         width: 0,
         height: 1
       },
-      shadowOpacity: 0.1
+      shadowOpacity: 0.1,
+      elevation: 3
     } as ViewStyle,
 
     TotalPotContainer: {

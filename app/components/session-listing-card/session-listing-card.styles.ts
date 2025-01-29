@@ -101,13 +101,16 @@ export const styles = StyleSheet.create({
   } as ImageStyle,
 
   Value: {
-    fontSize: 12,
-    fontWeight: '500'
+    fontSize: 11,
+    fontWeight: '500',
+    lineHeight: 16
   } as TextStyle,
 
   DisplayText: {
-    fontSize: 12,
-    color: colors.palette.gre7A7
+    fontSize: 10,
+    color: colors.palette.gre7A7,
+    fontWeight: '500',
+    lineHeight: 16
   } as TextStyle,
 
   SessionDate: {
@@ -118,7 +121,8 @@ export const styles = StyleSheet.create({
   PnlContainer: {
     justifyContent: 'space-between',
     alignItems: 'center',
-    flexDirection: 'row'
+    flexDirection: 'row',
+    marginTop: 8
   } as ViewStyle,
 
   AmountBlockContainer: {
@@ -143,13 +147,15 @@ export const styles = StyleSheet.create({
   AmountText: {
     fontSize: 14,
     fontWeight: '600',
-    color: colors.palette.black212
+    color: colors.palette.black212,
+    lineHeight: 14
   } as TextStyle,
 
   BbText: {
-    fontSize: 10,
+    fontSize: 11,
     fontWeight: '500',
-    color: colors.palette.black80
+    color: colors.palette.black80,
+    lineHeight: 11
   } as TextStyle,
 
   GreenText: {
@@ -161,9 +167,10 @@ export const styles = StyleSheet.create({
   } as TextStyle,
 
   AmountTitleText: {
-    fontSize: 8,
+    fontSize: 9,
     fontWeight: '400',
-    color: colors.palette.greyA6A
+    color: colors.palette.greyA6A,
+    lineHeight: 9
   } as TextStyle,
 
   TournamentHeaderText: {

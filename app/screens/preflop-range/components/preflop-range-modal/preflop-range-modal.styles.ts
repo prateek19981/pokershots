@@ -1,4 +1,4 @@
-import { colors, fonts} from '@poker-shots/theme'
+import { colors, fonts } from '@poker-shots/theme'
 import { Device } from '@poker-shots/utils'
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 
@@ -30,7 +30,8 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   FilterContainer: {
-    marginTop: 12
+    marginTop: 12,
+    marginHorizontal: 12
   } as ViewStyle,
 
   PreflopActionsContainer: {

@@ -67,6 +67,7 @@ export const HandListingCard = (props: HandListingCardProps): JSX.Element => {
 
   const navigation = useNavigation<NavigationType>()
   const [editingTag, setEditingTag] = useState(false)
+  const [isTagBookmarked, setIsTagBookmarked] = useState(false)
   const [replayerData, setReplayerData] = useState({})
   const [fetchingReplayerData, setFetchingReplayerData] = useState(false)
 
@@ -120,11 +121,13 @@ export const HandListingCard = (props: HandListingCardProps): JSX.Element => {
     if (isWinningAmountZero) {
       return (
         <View style={styles.FlexContainerBetween}>
-          {isWinning ? (
-            <CustomImage source={getImage('session_listing_profit')} resizeMode="contain" style={styles.AmountSectionIcon} />
-          ) : (
-            <CustomImage source={getImage('session_listing_loss')} resizeMode="contain" style={styles.AmountSectionIcon} />
-          )}
+          {isWinning
+            ? (
+              <CustomImage source={getImage('session_listing_profit')} resizeMode="contain" style={styles.AmountSectionIcon} />
+            )
+            : (
+              <CustomImage source={getImage('session_listing_loss')} resizeMode="contain" style={styles.AmountSectionIcon} />
+            )}
         </View>
       )
     }
@@ -142,6 +145,10 @@ export const HandListingCard = (props: HandListingCardProps): JSX.Element => {
     setEditingTag(true)
   }
 
+  const handleSaveBookmark = (isBookMarked = false) => {
+    setIsTagBookmarked(isBookMarked)
+  }
+
   const navigateToHandInfo = () => {
     navigation.navigate(ScreensMap.HandInfoScreen.name, { handData: data })
   }
@@ -149,14 +156,18 @@ export const HandListingCard = (props: HandListingCardProps): JSX.Element => {
   const MainInfoComponent = (): JSX.Element => (
     <CustomTouchableOpacity onPress={navigateToHandInfo}>
       <View style={styles.FlexContainerBetween}>
-        <Text style={styles.HandId}>
-          Hand Id: {handId}
-          {/* TODO: Add Icon from icomoon */}
-        </Text>
+        <View style={styles.IconContainer}>
+          <Text style={styles.HandId}>
+            Hand Id: {handId}
+          </Text>
+          <CustomImage source={getImage('copy_icon')} style={styles.copyIcon}/>
+          {/* need to add copy icon functionality */}
+        </View>
         <View style={styles.DateContainer}>
           <Text style={styles.Date}>{startDateTime}</Text>
           <CustomTouchableOpacity onPress={onBookmarkClick}>
-            <CustomImage source={getImage('bookmark_icon')} style={styles.BookmarkIcon} />
+            {isTagBookmarked ? <CustomImage source={ getImage('bookmarked_icon')} style={styles.BookmarkedIcon} /> : <CustomImage source={ getImage('bookmark_icon')} style={styles.BookmarkIcon} />}
+            {/* need to add unbookmark functionality */}
           </CustomTouchableOpacity>
         </View>
       </View>
@@ -190,8 +201,8 @@ export const HandListingCard = (props: HandListingCardProps): JSX.Element => {
             tripleBoardCards.length
               ? styles.TripleCardsView
               : doubleBoardCards.length || tableRitCards.length
-              ? styles.DoubleCardsView
-              : null
+                ? styles.DoubleCardsView
+                : null
           ]}
         >
           <View style={{ width: tableCards.length ? tableCards.length * CARD_DIMENSIONS.cardWidth : 5 * CARD_DIMENSIONS.cardWidth }}>
@@ -224,23 +235,27 @@ export const HandListingCard = (props: HandListingCardProps): JSX.Element => {
           information={`${convertNumberToCommasKLC(winLoss, true)}`}
           subInformation={`(${getFormattedGameBalance(winLoss, bigBlind, true)})`}
           label="Profit/Loss"
-          primaryColor={isWinningAmountZero ? colors.palette.black212 : isWinning ? colors.palette.green0F : colors.palette.redA80}
+          primaryColor={isWinningAmountZero ? colors.palette.black212 : isWinning ? colors.palette.green0F : colors.palette.redD5}
           secondaryColor={isWinningAmountZero ? colors.palette.gold32 : isWinning ? colors.palette.green16 : colors.palette.red1606}
         />
 
         {/* Replay Hand Section */}
-        {showHandPlayIcon ? (
-          <CustomTouchableOpacity hitSlop={HAND_HISTORY_HIT_SLOP} style={styles.HandPlayButton} onPress={onHandPlayPressed}>
-            {fetchingReplayerData ? (
-              <ActivityIndicator size={'small'} />
-            ) : (
-              <CustomImage source={getImage('session_listing_play_icon')} resizeMode="contain" style={styles.AmountSectionIcon} />
-            )}
-            <Text style={styles.ReplayText}>Replay Hand</Text>
-          </CustomTouchableOpacity>
-        ) : null}
+        {showHandPlayIcon
+          ? (
+            <CustomTouchableOpacity hitSlop={HAND_HISTORY_HIT_SLOP} style={styles.HandPlayButton} onPress={onHandPlayPressed}>
+              {fetchingReplayerData
+                ? (
+                  <ActivityIndicator size={'small'} />
+                )
+                : (
+                  <CustomImage source={getImage('session_listing_play_icon')} resizeMode="contain" style={styles.ReplayButtonIcon} />
+                )}
+              <Text style={styles.ReplayText}>Replay Hand</Text>
+            </CustomTouchableOpacity>
+          )
+          : null}
       </View>
-      <HandTaggingModal editingTag={editingTag} setEditingTag={setEditingTag} handId={handId} />
+      <HandTaggingModal editingTag={editingTag} setEditingTag={setEditingTag} handId={handId} onSaveBookmark={handleSaveBookmark} />
     </CustomTouchableOpacity>
   )
   const HeaderComponent = (): JSX.Element | null => {

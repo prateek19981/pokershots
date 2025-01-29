@@ -2,7 +2,6 @@ import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors } from '../../theme'
 
 export const styles = StyleSheet.create({
-
   Container: {
     zIndex: 1,
     flexDirection: 'row',
@@ -27,7 +26,8 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   Margin: {
-    marginTop: -2
+    marginLeft: -2,
+    marginRight: -6
   },
 
   OverlayFilterButtonContainer: {
@@ -57,9 +57,7 @@ export const styles = StyleSheet.create({
     borderCurve: 'continuous'
   } as ViewStyle,
 
-  FilterOverlayIconContainer: {
-
-  } as ViewStyle,
+  FilterOverlayIconContainer: {} as ViewStyle,
 
   NumberOfFiltersText: {
     color: colors.numberOfFiltersTextColor,
@@ -97,8 +95,8 @@ export const styles = StyleSheet.create({
     borderColor: colors.filterInactiveBorderColor,
     flexDirection: 'row',
     alignItems: 'center',
-    paddingHorizontal: 10,
-    height: 36,
+    paddingHorizontal: 12,
+    paddingVertical: 6,
     justifyContent: 'center'
   } as ViewStyle,
 
@@ -156,9 +154,7 @@ export const styles = StyleSheet.create({
     alignItems: 'center'
   },
 
-  DropDownContainer: {
-
-  } as ViewStyle,
+  DropDownContainer: {} as ViewStyle,
 
   DropDownContentContainer: {
     // justifyContent: 'flex-start',
@@ -226,5 +222,4 @@ export const styles = StyleSheet.create({
   ExpandIcon: {
     marginRight: 16
   }
-
 })
