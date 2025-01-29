@@ -30,6 +30,7 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   FilterContainer: {
+    flexGrow: 0,
     marginTop: 12,
     marginHorizontal: 12
   } as ViewStyle,
