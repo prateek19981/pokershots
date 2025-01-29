@@ -10,7 +10,7 @@ import moment from 'moment'
 import { styles } from './game-sessions.style'
 
 
-export const ProfitLossChart = ({ startDate, endDate, isTournament, sessionId }: { startDate?: string; endDate?: string; isTournament: boolean; sessionId?: string }) => {
+export const ProfitLossChart = ({ startDate, endDate, isTournament, sessionId, sessionCount }: { startDate?: string; endDate?: string; isTournament: boolean; sessionId?: string, sessionCount?: number }) => {
   const [isRupee, toggleRupee] = useState(false)
   const [type, switchType] = useState<keyof typeof ButtonTypes>(ButtonTypes.sessions)
 
@@ -27,6 +27,14 @@ export const ProfitLossChart = ({ startDate, endDate, isTournament, sessionId }:
     }
     const result = await Api.getProfitLoss(payload)
     return result?.msg as ProfitLossResponse
+  }
+  const getXTitle = (type) => {
+    if (type == 'sessions'){
+      return `Sessions (${sessionCount ? `${sessionCount}` : ''})`
+    }
+    else {
+      return 'Hands'
+    }
   }
 
   const dateRange = useMemo(() => {
@@ -66,7 +74,7 @@ export const ProfitLossChart = ({ startDate, endDate, isTournament, sessionId }:
         <ProfitLossHeader isShowTypeButton={isShowTypeButton} isTournament={isTournament} toggleRupee={() => toggleRupee(v => !v)} isRupee={isRupee} type={type} switchType={switchType} dateRange={dateRange} />
         {isEmptyData
           ? <EmptyMessage />
-          : <CustomLineChart chartWidth={Device.screenWidth * (Math.ceil(graphDataSet.labels.length / 10))} datasets={graphDataSet.datasets} labels={graphDataSet.labels} withShadow={true} yAxisSuffix={isRupee ? '₹' : 'BB'} customChartStyle={styles.chartContainer}/>
+          : <CustomLineChart chartWidth={Device.screenWidth * (Math.ceil(graphDataSet.labels.length / 10))} datasets={graphDataSet.datasets} labels={graphDataSet.labels} withShadow={true} yAxisSuffix={isRupee ? '₹' : 'BB'} customChartStyle={styles.chartContainer} xTitle={getXTitle(type)} yTitle='y title'/>
         }
       </React.Fragment>
     ), [isLoading, graphDataSet, isTournament, isRupee, type, isEmptyData])

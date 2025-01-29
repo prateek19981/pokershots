@@ -297,7 +297,7 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
       </View>
 
       {HomeDetailComponent}
-      <ProfitLossChart startDate={filters.startDate} endDate={filters.endDate} isTournament={isTournament} />
+      <ProfitLossChart startDate={filters.startDate} endDate={filters.endDate} isTournament={isTournament} sessionCount={totalSessionsCount}/>
       <MyCustomHeader
         sessionCount={totalSessionsCount}
         filterCount={filterSortingDetails?.numberOfFilters?.()}

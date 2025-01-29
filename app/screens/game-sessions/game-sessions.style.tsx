@@ -29,7 +29,7 @@ export const styles = StyleSheet.create({
   FilterContainer: {
     backgroundColor: colors.screenBackgroundColorHigh,
     paddingVertical: 16,
-    paddingHorizontal: 26
+    paddingHorizontal: 16
   } as ViewStyle,
 
   SummaryContainer: {
