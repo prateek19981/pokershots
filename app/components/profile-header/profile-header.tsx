@@ -1,6 +1,6 @@
 import React, { useMemo } from 'react'
 import { SVGS } from '@poker-shots/assets'
-import { CustomImageSource } from '@poker-shots/components'
+import { CustomImageSource, ScreenHeader } from '@poker-shots/components'
 import { palette } from '@poker-shots/theme'
 import { View, Text, ImageBackground } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
@@ -65,7 +65,8 @@ export const ProfileHeader: React.FC<ProfileCardProps> = ({ userDetails }) => {
   const arrowColour = scoreDiff >= 0 ? palette.green65 : palette.red4C
 
   return (
-    <ImageBackground source={backgroundImage} style={styles.background}>
+    <ImageBackground source={backgroundImage} style={styles.background} resizeMode='stretch'>
+      <ScreenHeader title='' containerStyle={styles.headerContainerStyle} />
       <View style={styles.container}>
         <SVGS.CircleGradientIcon imageSource={profilePicture} imageStyle={styles.profilePicture} />
         <View style={styles.profileContainer}>

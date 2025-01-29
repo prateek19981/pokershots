@@ -6,7 +6,7 @@ export const styles = StyleSheet.create({
   background: {
     width: '100%',
     resizeMode: 'contain',
-    aspectRatio: 2.3529411765
+    height: Device.verticalScale(110) + Device.insetTop
   },
   container: {
     paddingHorizontal: 36,
@@ -65,5 +65,23 @@ export const styles = StyleSheet.create({
     borderStyle: 'solid',
     borderLeftColor: colors.palette.transparent,
     borderRightColor: colors.palette.transparent
+  },
+  IconBack: {
+    height: 32,
+    width: 32,
+    position: 'absolute',
+    top: Device.statusBarHeight,
+    left: 16
+  },
+
+  IconBackHitSlop: {
+    top: 44,
+    bottom: 44,
+    left: 44,
+    right: 44
+  },
+
+  headerContainerStyle: {
+    backgroundColor: colors.palette.transparent
   }
 })
