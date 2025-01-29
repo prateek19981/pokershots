@@ -1,9 +1,9 @@
 [
   {
-    "time": "2025-01-28T13:53:57.406Z",
-    "version": "1.0.6",
+    "time": "2025-01-29T07:06:06.853Z",
+    "version": "1.0.7",
     "changes": [
-      "Performance improvements & bug fixes"
+      "Pokershots all pages UI fixes"
     ]
   }
 ]
