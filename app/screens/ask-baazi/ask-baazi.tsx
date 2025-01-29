@@ -8,7 +8,6 @@ import { useNavigation } from '@react-navigation/native'
 import { ScreensMap } from '@poker-shots/constants'
 import { styles } from './ask-baazi.style.tsx'
 import BackIcon from '../../assets/svgs/back-icon.svg.tsx'
-import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { TRANSLATIONS } from '../../constants/Translations.ts'
 
 interface Props {
@@ -19,7 +18,6 @@ export const AskBaaziScreen: React.FC<Props> = ({ route }) => {
   const navigation = useNavigation()
   const { messages, handleSend } = useChatComs()
   const { renderChat, processUserResponse } = useChatAdapter()
-  const { bottom } = useSafeAreaInsets()
   const { query } = route.params ?? {}
 
   // Load chat history on component mount
@@ -54,7 +52,7 @@ export const AskBaaziScreen: React.FC<Props> = ({ route }) => {
         style={styles.MessageListContainer}
       />
       {/* Chat Input */}
-      <View style={[styles.InputContainer, { paddingBottom: bottom }]}>
+      <View style={styles.InputContainer}>
         <View style={styles.BackButtonContainer}>
           <BackIcon />
           <Text style={styles.BackButtonText}>{TRANSLATIONS.ASK_BAAZI.back_to_menu}</Text>
