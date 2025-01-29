@@ -154,6 +154,7 @@ export const CashComponentSection: React.FC<CashComponentSectionProps> = ({ sect
               customBannerImageStyle={styles.TournamentBannerImage}
             />
           )}
+          <View style={styles.EmptyView} />
         </View>
       )
     }
