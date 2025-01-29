@@ -1,6 +1,5 @@
 import { colors } from '@poker-shots/theme'
 import { StyleSheet } from 'react-native'
-import { getShadowStyle } from '../../custom-shadowed-view/custom-shadowed-view.styles'
 
 export const styles = StyleSheet.create({
   UserAvatar: {
@@ -12,9 +11,7 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.white,
     borderRadius: 16,
     paddingBottom: 4,
-    marginVertical: 8,
-    ...getShadowStyle(4),
-    elevation: 3
+    marginVertical: 8
   },
 
   Header: {

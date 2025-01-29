@@ -11,7 +11,7 @@ export const styles = StyleSheet.create({
 
   ListItemContainer: {
     marginHorizontal: 16,
-    marginVertical: 3
+    marginVertical: 10
   },
 
   LoaderContainer: {
