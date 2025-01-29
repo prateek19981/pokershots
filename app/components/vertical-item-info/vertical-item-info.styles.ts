@@ -27,6 +27,11 @@ export const styles = StyleSheet.create({
     justifyContent: 'center'
   } as ViewStyle,
 
+  InformationWrapper: {
+    alignContent: 'center',
+    flexDirection: 'row'
+  } as ViewStyle,
+
   Information: {
     fontSize: 14,
     lineHeight: 14,
@@ -37,7 +42,8 @@ export const styles = StyleSheet.create({
     fontSize: 11,
     lineHeight: 12,
     color: colors.palette.black212,
-    fontWeight: '400'
+    fontWeight: '400',
+    marginLeft: 2
   } as TextStyle,
 
   Label: {

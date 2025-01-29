@@ -27,15 +27,17 @@ export const VerticalItemInfo: React.FC<VerticalItemInfoProps> = ({
       {image ? <CustomImage source={image} style={styles.Icon} /> : icon}
     </View>
     <View style={styles.InformationContainer}>
-      <Text style={[styles.Information, { color: primaryColor }]}>
-        {information}
+      <View style={styles.InformationWrapper}>
+        <Text style={[styles.Information, { color: primaryColor }]}>
+          {information}
+        </Text>
         {subInformation && (
           <Text style={[styles.SubInformation, { color: primaryColor }]}>
             {' '}
             {subInformation}
           </Text>
         )}
-      </Text>
+      </View>
       {label && <Text style={styles.Label}>{label}</Text>}
     </View>
   </View>
