@@ -29,7 +29,6 @@ export const styles = StyleSheet.create({
 
   InformationWrapper: {
     alignContent: 'center',
-    display: 'flex',
     flexDirection: 'row'
   } as ViewStyle,
 
