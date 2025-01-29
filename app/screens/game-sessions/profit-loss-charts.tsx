@@ -9,6 +9,7 @@ import { Device } from '@poker-shots/utils'
 import moment from 'moment'
 import { styles } from './game-sessions.style'
 
+
 export const ProfitLossChart = ({ startDate, endDate, isTournament, sessionId, sessionCount }: { startDate?: string; endDate?: string; isTournament: boolean; sessionId?: string, sessionCount?: number }) => {
   const [isRupee, toggleRupee] = useState(false)
   const [type, switchType] = useState<keyof typeof ButtonTypes>(ButtonTypes.sessions)
