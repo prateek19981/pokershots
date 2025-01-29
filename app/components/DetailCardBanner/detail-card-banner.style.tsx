@@ -27,7 +27,7 @@ export const styles = StyleSheet.create({
   BannerContent: {
     padding: 16,
     flexDirection: 'column',
-    justifyContent: 'space-between'
+    gap: 8
   } as ViewStyle,
 
   bannerButton: {
