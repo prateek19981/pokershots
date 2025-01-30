@@ -266,10 +266,16 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     flexDirection: 'row',
     paddingLeft: 16,
     alignItems: 'center',
-    height: 49,
-    borderBottomWidth: 0.2,
-    borderBottomColor: colors.palette.grey9E
+    height: 49
   } as ViewStyle,
+
+  SelectionBorder: {
+    backgroundColor: colors.palette.grey9E,
+    width: '100%',
+    height: 1,
+    opacity: .2,
+    marginLeft: 24
+  },
 
   UncheckedIcon: {
     height: 16,

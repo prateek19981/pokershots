@@ -1,4 +1,4 @@
-import React, { JSX, useCallback, useEffect, useRef, useState } from 'react'
+import React, { Fragment, JSX, useCallback, useEffect, useRef, useState } from 'react'
 import { Animated, Easing, StyleSheet, View, Text } from 'react-native'
 import cloneDeep from 'lodash/cloneDeep'
 import { CustomTouchableOpacity, IconHeader } from '@poker-shots/components'
@@ -69,19 +69,22 @@ export const SortingFilterModal = (props: HomeTourneyFilterModalProps) => {
   const renderFirstFilterSection = (): JSX.Element => (
     <View style={styles.CheckboxFilterContainer}>
       {sortByValues.map((el, i) => (
-        <View key={i} style={styles.SelectionContainer}>
-          <CheckBox
-            title={el.label}
-            textStyle={styles.SelectionTitle}
-            checkedIcon={<Icon name={'radio-checked'} size={20} color={isDark ? colors.palette.whiteEA : colors.palette.blue04} />}
-            uncheckedIcon={<Icon name={'radio-unchecked'} size={20} color={isDark ? colors.palette.whiteEA : colors.palette.blue04} />}
-            checkedColor={isDark ? colors.palette.whiteEA : colors.palette.blue04}
-            uncheckedColor={isDark ? colors.palette.whiteEA : colors.palette.blue04}
-            checked={el.value === form.sortBy}
-            containerStyle={styles.CheckBoxContainerStyle}
-            onPress={() => updateValue('sortBy', el.value, 'sortBy')}
-          />
-        </View>
+        <Fragment key={i}>
+          <View style={styles.SelectionContainer}>
+            <CheckBox
+              title={el.label}
+              textStyle={styles.SelectionTitle}
+              checkedIcon={<Icon name={'radio-checked'} size={20} color={isDark ? colors.palette.whiteEA : colors.palette.blue04} />}
+              uncheckedIcon={<Icon name={'radio-unchecked'} size={20} color={isDark ? colors.palette.whiteEA : colors.palette.blue04} />}
+              checkedColor={isDark ? colors.palette.whiteEA : colors.palette.blue04}
+              uncheckedColor={isDark ? colors.palette.whiteEA : colors.palette.blue04}
+              checked={el.value === form.sortBy}
+              containerStyle={styles.CheckBoxContainerStyle}
+              onPress={() => updateValue('sortBy', el.value, 'sortBy')}
+            />
+          </View>
+          <View style={styles.SelectionBorder} />
+        </Fragment>
       ))}
     </View>
   )
@@ -92,22 +95,24 @@ export const SortingFilterModal = (props: HomeTourneyFilterModalProps) => {
         const isSelected = form[key]
 
         return (
-          <CustomTouchableOpacity
-            key={index}
-            activeOpacity={1}
-            style={styles.SelectionContainer}
-            onPress={() => updateValue('gameType', !isSelected, key)}
-          >
-            <CheckBox
-              checkedIcon={<Icon name={'checkbox-checked'} size={20} color={isDark ? colors.palette.whiteEA : colors.palette.blue04} />}
-              uncheckedIcon={<Icon name={'checkbox-unchecked'} size={20} color={isDark ? colors.palette.whiteEA : colors.palette.blue04} />}
-              checked={isSelected}
+          <Fragment key={index}>
+            <CustomTouchableOpacity
+              activeOpacity={1}
+              style={styles.SelectionContainer}
               onPress={() => updateValue('gameType', !isSelected, key)}
-              containerStyle={styles.CheckBoxContainerStyle}
-              title={title}
-              textStyle={styles.SelectionTitle}
-            />
-          </CustomTouchableOpacity>
+            >
+              <CheckBox
+                checkedIcon={<Icon name={'checkbox-checked'} size={20} color={isDark ? colors.palette.whiteEA : colors.palette.blue04} />}
+                uncheckedIcon={<Icon name={'checkbox-unchecked'} size={20} color={isDark ? colors.palette.whiteEA : colors.palette.blue04} />}
+                checked={isSelected}
+                onPress={() => updateValue('gameType', !isSelected, key)}
+                containerStyle={styles.CheckBoxContainerStyle}
+                title={title}
+                textStyle={styles.SelectionTitle}
+              />
+            </CustomTouchableOpacity>
+            <View style={styles.SelectionBorder} />
+          </Fragment>
         )
       })}
     </View>
@@ -118,22 +123,24 @@ export const SortingFilterModal = (props: HomeTourneyFilterModalProps) => {
       {buyInFilterValues.map(({ title, key }, index) => {
         const isSelected = form[key]
         return (
-          <CustomTouchableOpacity
-            key={index}
-            activeOpacity={1}
-            style={styles.SelectionContainer}
-            onPress={() => updateValue('stake', !isSelected, key)}
-          >
-            <CheckBox
-              checkedIcon={<Icon name={'checkbox-checked'} size={20} color={isDark ? colors.palette.whiteEA : colors.palette.blue04} />}
-              uncheckedIcon={<Icon name={'checkbox-unchecked'} size={20} color={isDark ? colors.palette.whiteEA : colors.palette.blue04} />}
-              checked={isSelected}
+          <Fragment key={index}>
+            <CustomTouchableOpacity
+              activeOpacity={1}
+              style={styles.SelectionContainer}
               onPress={() => updateValue('stake', !isSelected, key)}
-              containerStyle={styles.CheckBoxContainerStyle}
-              title={title}
-              textStyle={styles.SelectionTitle}
-            />
-          </CustomTouchableOpacity>
+            >
+              <CheckBox
+                checkedIcon={<Icon name={'checkbox-checked'} size={20} color={isDark ? colors.palette.whiteEA : colors.palette.blue04} />}
+                uncheckedIcon={<Icon name={'checkbox-unchecked'} size={20} color={isDark ? colors.palette.whiteEA : colors.palette.blue04} />}
+                checked={isSelected}
+                onPress={() => updateValue('stake', !isSelected, key)}
+                containerStyle={styles.CheckBoxContainerStyle}
+                title={title}
+                textStyle={styles.SelectionTitle}
+              />
+            </CustomTouchableOpacity>
+            <View style={styles.SelectionBorder} />
+          </Fragment>
         )
       })}
     </View>
