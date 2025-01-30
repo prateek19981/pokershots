@@ -7,6 +7,7 @@ import { AppConfig } from '../../../services/app-initialization'
 import { CustomImage } from '../../custom-image'
 import { CustomTouchableOpacity } from '../../custom-touchable-opacity'
 import { styles } from './player-stats-card.styles'
+import { Shadow } from 'react-native-shadow-2'
 
 export interface PlayerStatsCardProps {
   cardInfo: any
@@ -38,68 +39,74 @@ const PlayerStatsCard = (props: PlayerStatsCardProps) => {
   }
 
   return (
-    <CustomTouchableOpacity activeOpacity={0.8} onPress={navigateToGameCareer} style={styles.CardContainer}>
-      {/* Top Section: Avatar, Username, and Tag */}
-      <View style={styles.Header}>
-        <CustomImage source={getAvatarImage(getAvatarIcon(opponentUserAvatar))} style={styles.UserAvatar} />
-        <Text style={styles.Username}>{opponentUserName}</Text>
-        {isAggressive ? (
-          <View style={styles.TagContainer}>
-            <Text style={styles.Tag}>{'Aggressive'}</Text>
-          </View>
-        ) : null}
-      </View>
-
-      <View style={styles.HorizontalDivider} />
-
-      {/* Stats Section */}
-      <View style={styles.StatsContainer}>
-        <View style={styles.StatItem}>
-          <Text style={styles.StatValue}>{numberOfHands}</Text>
-          <Text style={styles.StatLabel}>Hands</Text>
+    <Shadow
+      style={{ width: '100%' }}
+      distance={6} // Controls shadow intensity
+      startColor="rgba(0, 0, 0, 0.055)" // Shadow color with opacity
+    >
+      <CustomTouchableOpacity activeOpacity={0.8} onPress={navigateToGameCareer} style={styles.CardContainer}>
+        {/* Top Section: Avatar, Username, and Tag */}
+        <View style={styles.Header}>
+          <CustomImage source={getAvatarImage(getAvatarIcon(opponentUserAvatar))} style={styles.UserAvatar} />
+          <Text style={styles.Username}>{opponentUserName}</Text>
+          {isAggressive ? (
+            <View style={styles.TagContainer}>
+              <Text style={styles.Tag}>{'Aggressive'}</Text>
+            </View>
+          ) : null}
         </View>
 
-        <View style={styles.VerticalDivider} />
-
-        <View style={styles.StatItem}>
-          <Text style={styles.StatValue}>{handsWon}%</Text>
-          <Text style={styles.StatLabel}>Total Win</Text>
-        </View>
-
-        <View style={styles.VerticalDivider} />
-
-        <View style={styles.StatItem}>
-          <Text style={styles.StatValue}>{winRate}%</Text>
-          <Text style={styles.StatLabel}>Win Rate</Text>
-        </View>
-      </View>
-
-      <View style={styles.MarginVertical}>
         <View style={styles.HorizontalDivider} />
-      </View>
 
-      {/* Bottom Row */}
-      <View style={styles.StatsContainer}>
-        <View style={styles.StatItem}>
-          <Text style={styles.StatValue}>{stats.vpip || '0%'}</Text>
-          <Text style={styles.StatLabel}>VPIP</Text>
+        {/* Stats Section */}
+        <View style={styles.StatsContainer}>
+          <View style={styles.StatItem}>
+            <Text style={styles.StatValue}>{numberOfHands}</Text>
+            <Text style={styles.StatLabel}>Hands</Text>
+          </View>
+
+          <View style={styles.VerticalDivider} />
+
+          <View style={styles.StatItem}>
+            <Text style={styles.StatValue}>{handsWon}%</Text>
+            <Text style={styles.StatLabel}>Total Win</Text>
+          </View>
+
+          <View style={styles.VerticalDivider} />
+
+          <View style={styles.StatItem}>
+            <Text style={styles.StatValue}>{winRate}%</Text>
+            <Text style={styles.StatLabel}>Win Rate</Text>
+          </View>
         </View>
 
-        <View style={styles.VerticalDivider} />
-
-        <View style={styles.StatItem}>
-          <Text style={styles.StatValue}>{stats.pfr || '0%'}</Text>
-          <Text style={styles.StatLabel}>PFR</Text>
+        <View style={styles.MarginVertical}>
+          <View style={styles.HorizontalDivider} />
         </View>
 
-        <View style={styles.VerticalDivider} />
+        {/* Bottom Row */}
+        <View style={styles.StatsContainer}>
+          <View style={styles.StatItem}>
+            <Text style={styles.StatValue}>{stats.vpip || '0%'}</Text>
+            <Text style={styles.StatLabel}>VPIP</Text>
+          </View>
 
-        <View style={styles.StatItem}>
-          <Text style={styles.StatValue}>{stats.wsd || '0%'}</Text>
-          <Text style={styles.StatLabel}>WSD</Text>
+          <View style={styles.VerticalDivider} />
+
+          <View style={styles.StatItem}>
+            <Text style={styles.StatValue}>{stats.pfr || '0%'}</Text>
+            <Text style={styles.StatLabel}>PFR</Text>
+          </View>
+
+          <View style={styles.VerticalDivider} />
+
+          <View style={styles.StatItem}>
+            <Text style={styles.StatValue}>{stats.wsd || '0%'}</Text>
+            <Text style={styles.StatLabel}>WSD</Text>
+          </View>
         </View>
-      </View>
-    </CustomTouchableOpacity>
+      </CustomTouchableOpacity>
+    </Shadow>
   )
 }
 

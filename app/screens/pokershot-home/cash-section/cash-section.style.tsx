@@ -1,14 +1,15 @@
 import { StyleSheet, ViewStyle, ImageStyle, TextStyle } from 'react-native'
 import { colors, fonts } from '@poker-shots/theme'
+import { Device } from '@poker-shots/utils'
 
 export const styles = StyleSheet.create({
   SummaryContainer: {
     backgroundColor: colors.palette.white,
     width: '100%'
-  } as ViewStyle, 
+  } as ViewStyle,
 
   TournamentBannerImage: {
-    margin: 10,
+    margin: 10
   } as ImageStyle,
 
   TournamentBannerTitle: {
@@ -21,4 +22,9 @@ export const styles = StyleSheet.create({
     fontFamily: fonts.bold,
     marginTop: 11
   } as TextStyle,
+
+  EmptyView: {
+    height: Device.verticalScale(40),
+    backgroundColor: colors.palette.transparent
+  } as ViewStyle
 })

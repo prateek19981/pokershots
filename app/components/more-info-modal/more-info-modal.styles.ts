@@ -11,6 +11,7 @@ export const styles = StyleSheet.create({
   Container: {
     backgroundColor: colors.palette.white,
     paddingHorizontal: 16,
+    paddingBottom: 20,
     maxHeight: Device.screenHeight * 0.9,
     borderTopLeftRadius: 20,
     borderTopRightRadius: 20,

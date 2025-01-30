@@ -9,6 +9,7 @@ import { Device } from '@poker-shots/utils'
 import moment from 'moment'
 import { styles } from './game-sessions.style'
 import { View } from 'react-native'
+import { View } from 'react-native'
 
 export const ProfitLossChart = ({ startDate, endDate, isTournament, sessionId, sessionCount = 0, handsCount, isHands }: { startDate?: string; endDate?: string; isTournament: boolean; sessionId?: string; sessionCount?: number; handsCount?: number; isHands?: boolean}) => {
   const [isRupee, toggleRupee] = useState(false)

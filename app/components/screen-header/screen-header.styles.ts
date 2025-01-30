@@ -1,8 +1,8 @@
 import { Insets, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { fonts, colors } from '../../theme'
-import { Device } from '../../utils'
+import { Device } from '@baazi-games/rn-utils-device'
 
-export const HEADER_HEIGHT = Device.isIOS ? 39 + Device.insetTop : 50 + Device.statusBarHeight
+export const HEADER_HEIGHT = (Device.isIOS ? 44 : 50) + Device.statusBarHeight
 
 export const styles = StyleSheet.create({
   Container: {
@@ -10,9 +10,9 @@ export const styles = StyleSheet.create({
     paddingHorizontal: 21,
     borderBottomColor: Device.isSchool ? colors.palette.grey4E4 : colors.palette.white,
     backgroundColor: colors.headerColor,
-    paddingTop: Device.isIOS ? Device.statusBarHeight + 39 : 0,
+    paddingTop: Device.statusBarHeight,
     height: HEADER_HEIGHT,
-    paddingBottom: 5
+    paddingBottom: 0
   } as ViewStyle,
 
   IosModalContainer: {

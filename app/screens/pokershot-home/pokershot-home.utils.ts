@@ -123,7 +123,7 @@ export const getCashInfoBoxData = (
     value: data?.totalHands === '0' ? '-' : `${data?.totalHands}+`,
     width,
     height,
-    isDecorator: true,
+    isDecorator: data?.totalHands === '0' ? false : true,
     backgroundColor: colors.palette.yellowFAF,
     customInfoBoxTitleStyle,
     customInfoBoxValueStyle

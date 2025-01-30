@@ -1,4 +1,5 @@
 import { colors } from '@poker-shots/theme'
+import { Device } from '@poker-shots/utils'
 import { StyleSheet } from 'react-native'
 
 // Stylesheet
@@ -34,12 +35,13 @@ export const styles = StyleSheet.create({
   InputContainer: {
     flexDirection: 'row',
     alignItems: 'center',
-    paddingVertical: 16,
-    width: '100%',
+    paddingTop: 16,
+    paddingBottom: 16 + Device.insetBottom / 2,
     paddingHorizontal: 16,
     justifyContent: 'space-between',
-    borderTopColor: colors.palette.greyB38,
-    backgroundColor: colors.palette.white
+    backgroundColor: colors.palette.white,
+    borderTopWidth: 0.5,
+    borderColor: colors.palette.greyF2
   },
 
   BackButtonContainer: {
@@ -55,7 +57,8 @@ export const styles = StyleSheet.create({
 
   BackButtonText: {
     color: colors.palette.blue04,
-    marginLeft: 8
+    marginLeft: 8,
+    fontSize: 12
   },
 
   textInput: {
@@ -76,8 +79,9 @@ export const styles = StyleSheet.create({
 
   InfoText: {
     color: colors.palette.greyBDB,
-    width: 240,
-    marginLeft: 20
+    marginLeft: 20,
+    fontSize: 10,
+    flexShrink: 1
   },
 
   MessageList: {
