@@ -18,7 +18,7 @@ import {
 } from './preflop-range-modal.props'
 import { immer } from 'zustand/middleware/immer'
 import { create } from 'zustand'
-import { ScrollView } from 'react-native'
+import { ScrollView } from 'react-native-gesture-handler'
 
 const useFilterStore = create<PreFlopFilterStore>()(
   immer((set) => ({
