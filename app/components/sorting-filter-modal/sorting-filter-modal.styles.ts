@@ -267,7 +267,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     paddingLeft: 16,
     alignItems: 'center',
     height: 49,
-    borderBottomWidth: 0.5,
+    borderBottomWidth: 0.2,
     borderBottomColor: colors.palette.grey9E
   } as ViewStyle,
 
