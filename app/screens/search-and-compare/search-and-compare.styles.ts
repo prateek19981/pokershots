@@ -19,7 +19,7 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     backgroundColor: colors.palette.blue18,
     paddingHorizontal: 12,
-    paddingVertical: 8,
+    height: Device.verticalScale(25),
     borderRadius: 8,
     gap: 15
   } as ViewStyle,

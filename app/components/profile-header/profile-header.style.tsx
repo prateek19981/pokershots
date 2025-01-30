@@ -1,22 +1,24 @@
 import { colors } from '@poker-shots/theme'
 import { Device } from '@poker-shots/utils'
 import { StyleSheet } from 'react-native'
+import { HEADER_HEIGHT } from '../screen-header/screen-header.styles'
+
+const CONTAINER_HEIGHT = HEADER_HEIGHT + (Device.isWeb ? 165 : Device.verticalScale(40)) + 36 + 16
 
 export const styles = StyleSheet.create({
   background: {
     width: '100%',
     resizeMode: 'contain',
-    height: Device.verticalScale(110) + Device.insetTop
+    height: CONTAINER_HEIGHT
   },
   container: {
     paddingHorizontal: 36,
-    paddingVertical: Device.isAndroid ? 24 : 0,
+    paddingVertical: 36,
     flexDirection: 'row',
     alignItems: 'center',
     gap: 8,
     minHeight: Device.isWeb ? 165 : Device.verticalScale(40),
     width: '100%',
-    position: 'absolute',
     bottom: 24
   },
   profilePicture: {
