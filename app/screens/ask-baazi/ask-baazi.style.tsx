@@ -36,7 +36,7 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     paddingTop: 16,
-    paddingBottom: 16 + (Device.insetBottom / 2),
+    paddingBottom: 16 + Device.insetBottom / 2,
     paddingHorizontal: 16,
     justifyContent: 'space-between',
     backgroundColor: colors.palette.white,
