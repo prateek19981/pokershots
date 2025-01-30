@@ -11,7 +11,7 @@ export const styles = StyleSheet.create({
   header: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-    alignItems: 'center',
+    alignItems: 'flex-start',
     marginBottom: 16  },
   row: {
     flexDirection: 'row'
@@ -51,7 +51,10 @@ export const styles = StyleSheet.create({
   toggleButton: {
     borderWidth: 1,
     borderColor: colors.palette.grayF1,
-    borderRadius: 8
+    justifyContent: 'center',
+    borderRadius: 8,
+    paddingHorizontal: 12,
+    paddingVertical: 8
   },
   activeButton: {
     backgroundColor: colors.palette.blue2SK,
@@ -66,7 +69,7 @@ export const styles = StyleSheet.create({
     fontWeight: '400'
   },
   activeButtonText: {
-    fontSize: 14,
+    fontSize: 10,
     color: colors.palette.blueC67,
     fontWeight: '500'
   },

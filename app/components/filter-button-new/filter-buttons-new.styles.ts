@@ -125,7 +125,7 @@ export const styles = StyleSheet.create({
 
   TableButtonTitle: {
     color: colors.filterInactiveTextColor,
-    fontSize: 13,
+    fontSize: 12,
     fontFamily: fonts.medium
   } as TextStyle,
 

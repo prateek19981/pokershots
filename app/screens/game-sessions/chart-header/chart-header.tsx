@@ -5,6 +5,7 @@ import { styles } from './chart-header.style'
 import { MaterialCommunityIcons as Icon } from '@expo/vector-icons'
 import { colors } from '@poker-shots/theme'
 import {Tooltip} from '../../../components/tooltip'
+import { CustomTouchableOpacity } from '@poker-shots/components'
 
 export const ButtonTypes = {
   sessions: 'sessions',
@@ -48,7 +49,7 @@ export const ProfitLossHeader = (props: IProfitLossHeader) => {
           <Text style={styles.subtitle}>{dateRange}</Text>
         </View>
         <View style={styles.switchContainer}>
-          <Switch value={isRupee} onValueChange={toggleRupee} color={colors.palette.blue06} />
+          <Switch value={isRupee} onValueChange={toggleRupee} color={colors.palette.blue06} style={{height:24}}/>
           {isRupee ? <Icon name="currency-inr" size={18} color={colors.palette.blueC67} style={styles.icon} /> : <Text style={styles.icon}>BB</Text>}
         </View>
       </View>
@@ -58,26 +59,12 @@ export const ProfitLossHeader = (props: IProfitLossHeader) => {
         {!isTournament && isShowTypeButton
           ? (
             <View style={styles.buttonGroupContainer}>
-              <Button
-                title="Sessions"
-                type="clear"
-                disabled={type == ButtonTypes.sessions}
-                style={[styles.toggleButton, type == ButtonTypes.sessions && styles.activeButton]}
-                titleStyle={styles.buttonText}
-                disabledStyle={styles.disabledButton}
-                disabledTitleStyle={styles.disabledButtonText}
-                onPress={(value) => switchType(ButtonTypes.sessions)}
-              />
-              <Button
-                title="Hands"
-                type="clear"
-                disabled={type == ButtonTypes.hands}
-                style={[styles.toggleButton, type == ButtonTypes.hands && styles.activeButton]}
-                titleStyle={styles.buttonText}
-                disabledStyle={styles.disabledButton}
-                disabledTitleStyle={styles.disabledButtonText}
-                onPress={(value) => switchType(ButtonTypes.hands)}
-              />
+              <CustomTouchableOpacity label='Sessions' disabled={type == ButtonTypes.sessions} style={[styles.toggleButton, type == ButtonTypes.sessions && styles.activeButton]} onPress={() => switchType(ButtonTypes.sessions)}>
+                <Text style={[styles.buttonText, type == ButtonTypes.sessions && styles.activeButtonText]}>Sessions</Text>
+              </CustomTouchableOpacity>
+              <CustomTouchableOpacity label='Hands' disabled={type == ButtonTypes.hands} style={[styles.toggleButton, type == ButtonTypes.hands && styles.activeButton]} onPress={() => switchType(ButtonTypes.hands)}>
+                <Text style={[styles.buttonText, type == ButtonTypes.hands && styles.activeButtonText]}>Hands</Text>
+              </CustomTouchableOpacity>
             </View>
           )
           : null}

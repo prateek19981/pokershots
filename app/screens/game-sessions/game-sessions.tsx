@@ -293,6 +293,7 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
           finalColor="rgba(255, 255, 255, 0)" // Fades to transparent
           offset={[20, -15]} // X and Y offsets
           radius={8}
+          style={{width:"100%"}}
 
         >
           <View style={styles.FilterContainer}>
