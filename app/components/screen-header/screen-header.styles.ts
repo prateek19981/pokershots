@@ -1,6 +1,6 @@
 import { Insets, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { fonts, colors } from '../../theme'
-import { Device } from '../../utils'
+import { Device } from '@baazi-games/rn-utils-device'
 
 export const HEADER_HEIGHT = (Device.isIOS ? 44 : 50) + Device.statusBarHeight
 
