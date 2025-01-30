@@ -187,6 +187,12 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
     initialPageParam: 0,
     enabled: isTournament
   })
+  const totalHandsCount = useMemo(() => {
+    if (isTournament) {
+      return tournamentSessionsList?.pages?.[0]?.rec_count || ''
+    }
+    return 0
+  }, [isTournament, tournamentSessionsList])
 
   const adjustedFilters = useMemo(() => {
     const baseFilters = FILTERS
@@ -297,7 +303,7 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
       </View>
 
       {HomeDetailComponent}
-      <ProfitLossChart startDate={filters.startDate} endDate={filters.endDate} isTournament={isTournament} sessionCount={totalSessionsCount}/>
+      <ProfitLossChart startDate={filters.startDate} endDate={filters.endDate} isTournament={isTournament} handsCount={totalHandsCount || 0} sessionCount={totalSessionsCount}/>
       <MyCustomHeader
         sessionCount={totalSessionsCount}
         filterCount={filterSortingDetails?.numberOfFilters?.()}

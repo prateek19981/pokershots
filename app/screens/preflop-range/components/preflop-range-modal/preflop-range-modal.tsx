@@ -18,6 +18,7 @@ import {
 } from './preflop-range-modal.props'
 import { immer } from 'zustand/middleware/immer'
 import { create } from 'zustand'
+import { ScrollView } from 'react-native'
 
 const useFilterStore = create<PreFlopFilterStore>()(
   immer((set) => ({
@@ -143,9 +144,9 @@ export const PreflopRangeModal = forwardRef(({ onHide }: { onHide?: () => void }
         }`}</Text>
       </View>
       <View style={styles.Container}>
-        <View style={styles.FilterContainer}>
+        <ScrollView style={styles.FilterContainer} horizontal showsHorizontalScrollIndicator={false}>
           <FilterButtonsNew filters={PREFLOP_RANGE_MODAL_FILTERS} filterDetails={filterDetails} applyFilter={applyFilter} />
-        </View>
+        </ScrollView>
         <PreflopActionsComponent headingText={'My preflop actions:'} preflopActionData={preflopRangeData?.userCards} />
         <View style={styles.LineBreak} />
         <PreflopActionsComponent
