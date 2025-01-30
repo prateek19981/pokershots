@@ -29,6 +29,10 @@ export const AskBaaziScreen: React.FC<Props> = ({ route }) => {
     navigation.navigate(ScreensMap.FAQScreen.name)
   }, [])
 
+  const goBack = useCallback(() => {
+    navigation.goBack()
+  }, [])
+
   const headerRightComponent = (
     <CustomTouchableOpacity onPress={openFaqScreen}>
       <View style={styles.FaqBackground}>
@@ -53,10 +57,10 @@ export const AskBaaziScreen: React.FC<Props> = ({ route }) => {
       />
       {/* Chat Input */}
       <View style={styles.InputContainer}>
-        <View style={styles.BackButtonContainer}>
+        <CustomTouchableOpacity activeOpacity={0.5} style={styles.BackButtonContainer} onPress={goBack}>
           <BackIcon />
           <Text style={styles.BackButtonText}>{TRANSLATIONS.ASK_BAAZI.back_to_menu}</Text>
-        </View>
+        </CustomTouchableOpacity>
         <Text style={styles.InfoText}>{TRANSLATIONS.ASK_BAAZI.ask_bazzi_warning}</Text>
       </View>
     </View>

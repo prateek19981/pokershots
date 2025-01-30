@@ -1,16 +1,12 @@
 import React, { forwardRef, useEffect, useRef } from 'react'
 import { View, Text } from 'react-native'
-import { Ionicons } from '@expo/vector-icons'
 import { styles } from './more-info-modal.styles'
-import { colors } from '@poker-shots/theme'
 import { useNavigation } from '@react-navigation/native'
 import { immer } from 'zustand/middleware/immer'
 import { create } from 'zustand'
 import { MoreInfoStore } from '@poker-shots/screens'
-import BottomSheet, { BottomSheetBackdrop, BottomSheetView } from '@gorhom/bottom-sheet'
-import { CustomFlashList } from '../custom-flash-list'
+import BottomSheet, { BottomSheetBackdrop, BottomSheetView, BottomSheetFlatList } from '@gorhom/bottom-sheet'
 import { MORE_INFO_MODAL_CONFIG } from './more-info-modal.constants'
-import { throttle } from 'lodash'
 import { CustomTouchableOpacity } from '../custom-touchable-opacity'
 
 interface MenuItem {
@@ -46,8 +42,6 @@ export const MoreInfoModal = forwardRef(() => {
   const navigation = useNavigation()
   const { showMoreFilterModal, setShowMoreFilterModal } = useFilterStore()
   const bottomSheetRef = useRef<any>()
-  const prevOffset = useRef(0) // Keep track of the previous scroll position
-  const currentState = useRef('collapsed') // Keep track of the current state of the bottom sheet
 
   const navigateTo = (screenName: string, params?: {}) => {
     if (screenName) {
@@ -102,24 +96,6 @@ export const MoreInfoModal = forwardRef(() => {
     </View>
   )
 
-  const moveSheet = throttle((direction) => {
-    if (direction === 'down' && currentState.current === 'expanded') {
-      bottomSheetRef.current?.collapse()
-      currentState.current = 'collapsed'
-    }
-    if (direction === 'up' && currentState.current === 'collapsed') {
-      bottomSheetRef.current?.expand()
-      currentState.current = 'expanded'
-    }
-  }, 100)
-
-  const handleScroll = (event) => {
-    const currentOffset = event.nativeEvent?.contentOffset?.y
-    const direction = currentOffset > prevOffset.current ? 'down' : 'up'
-    moveSheet(direction)
-    prevOffset.current = currentOffset // Update previous offset
-  }
-
   return (
     <BottomSheet
       index={-1}
@@ -130,13 +106,12 @@ export const MoreInfoModal = forwardRef(() => {
       backdropComponent={renderBackdrop}
     >
       <BottomSheetView>
-        <CustomFlashList
+        <BottomSheetFlatList
           data={MORE_INFO_MODAL_CONFIG}
           keyExtractor={(item, index) => `${item.section}-${index}`}
           renderItem={renderItem}
           contentContainerStyle={styles.Container}
-          onScroll={handleScroll} // Attach the scroll handler
-          scrollEventThrottle={20} // Improve responsiveness
+          nestedScrollEnabled={true}
         />
       </BottomSheetView>
     </BottomSheet>
