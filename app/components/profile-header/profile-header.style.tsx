@@ -9,7 +9,8 @@ export const styles = StyleSheet.create({
   background: {
     width: '100%',
     resizeMode: 'contain',
-    height: CONTAINER_HEIGHT
+    height: CONTAINER_HEIGHT,
+    backgroundColor: colors.palette.white
   },
   container: {
     paddingHorizontal: 36,
