@@ -9,9 +9,24 @@ import { Device } from '@poker-shots/utils'
 import moment from 'moment'
 import { styles } from './game-sessions.style'
 import { View } from 'react-native'
-import { View } from 'react-native'
 
-export const ProfitLossChart = ({ startDate, endDate, isTournament, sessionId, sessionCount = 0, handsCount, isHands }: { startDate?: string; endDate?: string; isTournament: boolean; sessionId?: string; sessionCount?: number; handsCount?: number; isHands?: boolean}) => {
+export const ProfitLossChart = ({
+  startDate,
+  endDate,
+  isTournament,
+  sessionId,
+  sessionCount = 0,
+  handsCount,
+  isHands
+}: {
+  startDate?: string
+  endDate?: string
+  isTournament: boolean
+  sessionId?: string
+  sessionCount?: number
+  handsCount?: number
+  isHands?: boolean
+}) => {
   const [isRupee, toggleRupee] = useState(false)
   const [type, switchType] = useState<keyof typeof ButtonTypes>(ButtonTypes.sessions)
 
@@ -19,33 +34,31 @@ export const ProfitLossChart = ({ startDate, endDate, isTournament, sessionId, s
 
   const fetchProfitLossData = async (): Promise<ProfitLossResponse> => {
     const payload = {
-      'user_id': AppConfig.userId,
-      'session_id': sessionId,
-      'start_date': startDate,
-      'end_date': endDate,
-      'graph_type': isShowTypeButton ? type : ButtonTypes.hands,
-      'group_by': isRupee ? 'amount' : 'bb'
+      user_id: AppConfig.userId,
+      session_id: sessionId,
+      start_date: startDate,
+      end_date: endDate,
+      graph_type: isShowTypeButton ? type : ButtonTypes.hands,
+      group_by: isRupee ? 'amount' : 'bb'
     }
     const result = await Api.getProfitLoss(payload)
     return result?.msg as ProfitLossResponse
   }
   const getXTitle = (type) => {
-    if (type == 'sessions' && !isHands){
+    if (type == 'sessions' && !isHands) {
       return sessionCount ? `Sessions (${sessionCount})` : ''
-    }
-    else if (isHands)
-    {
+    } else if (isHands) {
       return handsCount ? `Hands (${handsCount})` : ''
-
-    }
-    else {
+    } else {
       return 'Hands'
     }
   }
 
   const dateRange = useMemo(() => {
     if (startDate && endDate) {
-      return `${moment(startDate)?.format('DD MMM')} - ${moment(endDate).isSame(moment(), 'day') ? 'Today' : moment(endDate)?.format('DD MMM\' YY')}`
+      return `${moment(startDate)?.format('DD MMM')} - ${
+        moment(endDate).isSame(moment(), 'day') ? 'Today' : moment(endDate)?.format("DD MMM' YY")
+      }`
     }
     return ''
   }, [startDate, endDate])
@@ -55,7 +68,7 @@ export const ProfitLossChart = ({ startDate, endDate, isTournament, sessionId, s
     queryFn: fetchProfitLossData
   })
 
-  const isEmptyData = useMemo(() => (profitLossData?.labels?.length === 0), [profitLossData])
+  const isEmptyData = useMemo(() => profitLossData?.labels?.length === 0, [profitLossData])
 
   const graphDataSet = useMemo(
     () => ({
@@ -71,21 +84,41 @@ export const ProfitLossChart = ({ startDate, endDate, isTournament, sessionId, s
     [profitLossData]
   )
 
-  const ChartComponent = useMemo(() => isLoading
-    ? (
-      <ShimmerCardLoader />
-    )
-    : (
-      <View style={{justifyContent: 'flex-start'}}>
-        <ProfitLossHeader isShowTypeButton={isShowTypeButton} isTournament={isTournament} toggleRupee={() => toggleRupee(v => !v)} isRupee={isRupee} type={type} switchType={switchType} dateRange={dateRange} />
-        {isEmptyData
-          ? <EmptyMessage />
-          : <CustomLineChart chartWidth={Device.screenWidth * (Math.ceil(graphDataSet.labels.length / 10))} datasets={graphDataSet.datasets} labels={graphDataSet.labels} withShadow={true} yAxisSuffix={isRupee ? '₹' : 'BB'} customChartStyle={styles.chartContainer} xTitle={getXTitle(type)} yTitle='y title' sessionCount={sessionCount} isLoading={isLoading}/>
-        }
-      </View>
-    ), [isLoading, graphDataSet, isTournament, isRupee, type, isEmptyData])
+  const ChartComponent = useMemo(
+    () =>
+      isLoading ? (
+        <ShimmerCardLoader />
+      ) : (
+        <View style={{ justifyContent: 'flex-start' }}>
+          <ProfitLossHeader
+            isShowTypeButton={isShowTypeButton}
+            isTournament={isTournament}
+            toggleRupee={() => toggleRupee((v) => !v)}
+            isRupee={isRupee}
+            type={type}
+            switchType={switchType}
+            dateRange={dateRange}
+          />
+          {isEmptyData ? (
+            <EmptyMessage />
+          ) : (
+            <CustomLineChart
+              chartWidth={Device.screenWidth * Math.ceil(graphDataSet.labels.length / 10)}
+              datasets={graphDataSet.datasets}
+              labels={graphDataSet.labels}
+              withShadow={true}
+              yAxisSuffix={isRupee ? '₹' : 'BB'}
+              customChartStyle={styles.chartContainer}
+              xTitle={getXTitle(type)}
+              yTitle="y title"
+              sessionCount={sessionCount}
+              isLoading={isLoading}
+            />
+          )}
+        </View>
+      ),
+    [isLoading, graphDataSet, isTournament, isRupee, type, isEmptyData]
+  )
 
-  return <>
-    {ChartComponent}
-  </>
+  return <>{ChartComponent}</>
 }
