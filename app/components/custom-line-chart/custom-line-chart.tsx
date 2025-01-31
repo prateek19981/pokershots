@@ -28,6 +28,7 @@ interface CustomLineChartProps {
   yTitle?: string
   sessionCount?: number
   isLoading?: boolean
+  customHeader?: () => React.JSX.Element
 }
 
 const defaultChartConfig = {
@@ -66,10 +67,12 @@ export const CustomLineChart = (props: CustomLineChartProps) => {
     yAxisLabel = '',
     customChartStyle = {},
     customChartConfig = defaultChartConfig,
-    xTitle = ''
+    xTitle = '',
+    customHeader = null
   } = props
   return (
     <View style={styles.contentContainerStyle}>
+      {customHeader?.()}
       <ScrollView horizontal>
         <LineChart
           data={{

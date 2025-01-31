@@ -3,9 +3,8 @@ import { Text, TouchableWithoutFeedback, View, StyleProp, TextStyle, ImageStyle,
 import { makeStyles } from './home-detail-card.style'
 import { DetailCardBanner } from '../DetailCardBanner'
 import { CustomImageSource } from '../custom-image'
-import { colors } from '@poker-shots/theme'
-import Icon from '@expo/vector-icons/EvilIcons'
 import { CustomInfoBox, InfoBoxItemInterface } from '../CustomInfoBox'
+import { SVGS } from '@poker-shots/assets'
 
 interface IHomeDetailCardProps {
   period?: string
@@ -83,7 +82,7 @@ export const HomeDetailCard: React.FC<IHomeDetailCardProps> = ({
           <>
             <View style={styles.detailCardHeader}>
               <Text style={styles.detailCardHeaderTitle}>Time Played</Text>
-              <Icon name={'chevron-right'} size={20} color={colors.palette.black} />
+              <SVGS.HeaderBackIcon height={20}  width={20} style={styles.backIcon}/>
             </View>
             <View style={styles.detailCardHeader}>{TimePlayedComponent}</View>
           </>

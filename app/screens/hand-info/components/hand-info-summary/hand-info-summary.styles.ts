@@ -2,7 +2,7 @@ import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@poker-shots/theme'
 import { Device } from '@poker-shots/utils'
 
-const HAND_HISTORY_LIST_PADDING_BOTTOM = 100
+const HAND_HISTORY_LIST_PADDING_BOTTOM = 16
 
 export const makeStyles = (isRit: boolean) =>
   StyleSheet.create({

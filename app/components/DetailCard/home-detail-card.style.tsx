@@ -16,16 +16,16 @@ export const makeStyles = (shadow) =>
       ...Platform.select({
         ios: shadow
           ? {
-              shadowColor: colors.palette.grey3E3,
-              shadowOffset: { width: 0, height: 0 },
-              shadowOpacity: 1,
-              shadowRadius: 6
-            }
+            shadowColor: colors.palette.grey3E3,
+            shadowOffset: { width: 0, height: 0 },
+            shadowOpacity: 1,
+            shadowRadius: 6
+          }
           : {},
         android: shadow
           ? {
-              elevation: 10 // Fine-tune the elevation for desired shadow depth
-            }
+            elevation: 10 // Fine-tune the elevation for desired shadow depth
+          }
           : {}
       })
     } as ViewStyle,
@@ -41,6 +41,10 @@ export const makeStyles = (shadow) =>
       fontSize: 12
     },
 
+    backIcon: {
+      transform: [{ rotate: '180deg'}]
+    },
+
     TimePlayedContainer: {
       flexDirection: 'row',
       alignItems: 'flex-end'
@@ -54,13 +58,13 @@ export const makeStyles = (shadow) =>
     } as ViewStyle,
 
     TimePlayed: {
-      fontSize: 26,
+      fontSize: 24,
       fontWeight: '800'
     } as ViewStyle,
 
     TimePlayedSufix: {
       fontSize: 16,
-      fontWeight: '500',
+      fontWeight: '600',
       paddingBottom: 3
     },
 

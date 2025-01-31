@@ -95,7 +95,7 @@ export const HandTaggingModal: React.FC<IHandTaggingModalProps> = (props: IHandT
     <Modal visible={!!editingTag} animationType="slide" transparent>
       <KeyboardAvoidingView style={styles.ModalContainer} behavior={Platform.OS === 'ios' ? 'padding' : 'height'}>
         <TouchableWithoutFeedback onPress={Keyboard.dismiss} >
-          <View style={{backgroundColor: colors.palette.white,width: '100%'}}>
+          <View style={{backgroundColor: colors.palette.white, width: '100%'}}>
             <View style={styles.ModalContent}>
               <View style={styles.ModalHeader}>
                 <HandTaggingModalTagIcon width={24} height={24}/>
@@ -113,7 +113,7 @@ export const HandTaggingModal: React.FC<IHandTaggingModalProps> = (props: IHandT
                         {selectedTags.includes(tag)
                           ? (
                             <View style={styles.TagHolderSelected}>
-                              <Text style={styles.TagText}>{tag.tag}</Text>
+                              <Text style={styles.SelectedTagText}>{tag.tag}</Text>
                               <Entypo name="cross" size={20} style={styles.CrossIcon} />
                             </View>
                           )

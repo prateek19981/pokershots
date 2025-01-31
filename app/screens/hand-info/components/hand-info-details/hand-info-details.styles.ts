@@ -1,7 +1,7 @@
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { fonts, colors } from '@poker-shots/theme'
 
-const HAND_HISTORY_LIST_PADDING_BOTTOM = 100
+const HAND_HISTORY_LIST_PADDING_BOTTOM = 16
 
 export const styles = StyleSheet.create({
   FullFlex: {

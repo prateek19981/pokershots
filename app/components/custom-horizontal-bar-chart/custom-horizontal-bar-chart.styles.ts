@@ -75,7 +75,7 @@ export const styles = StyleSheet.create({
     marginTop: 10
   },
   ContentContainerStyle: {
-    paddingBottom: 50,
+    paddingBottom: 16,
     paddingTop: 50
   },
   ChartContainer: {

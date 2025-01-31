@@ -46,7 +46,7 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   ListComponent: {
-    paddingHorizontal: Device.horizontalScale(10)
+    paddingHorizontal: 16
   } as ViewStyle,
 
   HeaderContainer: {
@@ -123,5 +123,17 @@ export const styles = StyleSheet.create({
     fontSize: 12,
     fontWeight: '400',
     color: colors.palette.gre7A7
+  },
+  chartHeaderText: {
+    alignSelf: 'flex-start',
+    paddingLeft: 16,
+    fontSize: 10,
+    fontWeight: '600',
+    color: colors.palette.grey4D5
+  },
+  chartHeaderSubText: {
+    fontSize: 12,
+    fontWeight: '600',
+    color: colors.palette.green0F
   }
 })

@@ -65,7 +65,8 @@ export const styles = StyleSheet.create({
   },
 
   TagText: {
-    fontSize: 14
+    fontSize: 14,
+    marginLeft: 8
   },
   ActionContainer: {
     flexDirection: 'row'
