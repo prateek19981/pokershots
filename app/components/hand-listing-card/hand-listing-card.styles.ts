@@ -57,7 +57,11 @@ export const styles = StyleSheet.create({
     width: 12,
     height: 20
   },
-
+  touchableContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 4
+  },
   CardsView: {
     alignItems: 'center',
     gap: 16

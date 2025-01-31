@@ -1,6 +1,6 @@
 import { Api, AppConfig } from '@poker-shots/services'
 import { colors } from '@poker-shots/theme'
-import React, { useCallback, useState } from 'react'
+import React, { useCallback, useMemo, useState } from 'react'
 import { View, ActivityIndicator, Text } from 'react-native'
 import { useQuery } from '@tanstack/react-query'
 import { styles } from './opponents.styles'
@@ -38,6 +38,8 @@ export const Opponents = () => {
     return result
   }
 
+  const opponentCount = useMemo(() => opponentUserIds?.length, [opponentUserIds])
+
   const {
     data: opponentOverallStats,
     isLoading: loadingOpponentOverallStats,
@@ -73,7 +75,7 @@ export const Opponents = () => {
   if (errorInOpponentStats) {
     return (
       <View style={styles.LoaderContainer}>
-        <Text style={styles.NoDataText}>No Data Available for this filter</Text>
+        <Text style={styles.NoDataText}>No Data Available</Text>
       </View>
     )
   }
@@ -95,19 +97,23 @@ export const Opponents = () => {
     </View>
   )
 
-  const listHeaderComponent = () => <OpponentsOverview info={opponentOverallStatsData} listTitle={'Opponents (10)'} />
+  const listHeaderComponent = () => <OpponentsOverview info={opponentOverallStatsData} listTitle={`Opponents (${(opponentCount)})`} opponentCount={opponentCount} />
 
   return (
     <View style={styles.Container}>
       {renderToggleComponent()}
-      {chartData?.length ? (
-        <CustomFlashList
-          data={chartData}
-          renderItem={renderComponent}
-          ListHeaderComponent={listHeaderComponent}
-          keyExtractor={(item, index) => `${item.opponentUserName}${index}`}
-        />
-      ) : null}
+      {opponentCount > 0 && chartData?.length
+        ? (
+          <CustomFlashList
+            data={chartData}
+            renderItem={renderComponent}
+            ListHeaderComponent={listHeaderComponent}
+            keyExtractor={(item, index) => `${item.opponentUserName}${index}`}
+          />
+        )
+        :  <View style={styles.LoaderContainer}>
+          <Text style={styles.NoDataText}>No Data Available</Text>
+        </View>}
     </View>
   )
 }

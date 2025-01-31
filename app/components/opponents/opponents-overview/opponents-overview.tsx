@@ -8,10 +8,11 @@ import { kConverter } from '../../../screens/pokershot-home/cash-section'
 interface OpponentsOverviewProps {
   info: any
   listTitle: string
+  opponentCount: number
 }
 
 export const OpponentsOverview = (props: OpponentsOverviewProps) => {
-  const { info = {}, listTitle = 'Your Opponents (10)' } = props
+  const { info = {}, listTitle = 'Your Opponents (10)', opponentCount = 0 } = props
 
   const OPPONENTS_OVERVIEW = [
     {
@@ -62,7 +63,7 @@ export const OpponentsOverview = (props: OpponentsOverviewProps) => {
         showTimePlayed={false}
         customHomeDetailCardStyle={styles.Padding}
       />
-      {listTitle ? <Text style={styles.Title}>{listTitle}</Text> : null}
+      {opponentCount ? <Text style={styles.Title}>{listTitle}</Text> : 0}
     </>
   )
 }

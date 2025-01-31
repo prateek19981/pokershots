@@ -92,7 +92,7 @@ export const HandTaggingModal: React.FC<IHandTaggingModalProps> = (props: IHandT
   const { selectedTags, newTagName } = tagState
 
   return (
-    <Modal visible={!!editingTag} animationType="slide" transparent>
+    <Modal visible={!!editingTag} animationType="slide" transparent onRequestClose={handleCancelEdit}>
       <KeyboardAvoidingView style={styles.ModalContainer} behavior={Platform.OS === 'ios' ? 'padding' : 'height'}>
         <TouchableWithoutFeedback onPress={Keyboard.dismiss} >
           <View style={{backgroundColor: colors.palette.white, width: '100%'}}>
@@ -128,8 +128,8 @@ export const HandTaggingModal: React.FC<IHandTaggingModalProps> = (props: IHandT
               </View>
               <View style={styles.NewTagContainer}>
                 <View style={styles.NewTagContainerHeader}>
-                  <Text style={styles.NewTagHeading}>Create New Tag</Text>
-                  <CustomTouchableOpacity onPress={handleOpenInput}>
+                  <CustomTouchableOpacity onPress={handleOpenInput} style={styles.touchableContainer}>
+                    <Text style={styles.NewTagHeading}>Create New Tag</Text>
                     {!openInput && <AddHandTagIcon height={24} width={24}/>}
                   </CustomTouchableOpacity>
                 </View>
