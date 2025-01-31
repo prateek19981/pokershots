@@ -1,4 +1,5 @@
-import { colors } from '@poker-shots/theme'
+import { colors, fonts } from '@poker-shots/theme'
+import { Device } from '@poker-shots/utils'
 import { StyleSheet } from 'react-native'
 
 export const styles = StyleSheet.create({
@@ -19,22 +20,34 @@ export const styles = StyleSheet.create({
     paddingTop: 50
   },
 
+  EmptyContainer: {
+    flex: 1,
+    justifyContent: 'center'
+  },
+
   TagContainer: {
-    marginTop: 16
+    flexGrow: 1,
+    marginTop: 16,
+    paddingHorizontal: 16
   },
 
   TagItem: {
     alignItems: 'center',
-    borderBottomColor: colors.palette.greyE5,
-    borderColor: colors.palette.greyE9E,
-    borderRadius: 16,
-    borderWidth: 1,
-    flexDirection: 'row',
-    height: 64,
     justifyContent: 'space-between',
-    margin: 10,
-    marginBottom: 6,
-    paddingVertical: 8
+    backgroundColor: colors.palette.white,
+    paddingHorizontal: 16,
+    paddingVertical: 16,
+    marginBottom: 16,
+    borderRadius: 16,
+    borderWidth: 0.5,
+    borderColor: colors.palette.greyE9E,
+    flexDirection: 'row',
+    shadowColor: colors.palette.greyE6B,
+    shadowOffset: { width: 0, height: 1 },
+    shadowOpacity: 0.2,
+    shadowRadius: 5,
+    elevation: 6,
+    marginHorizontal: 1
   },
 
   TagNameContainer: {
@@ -44,8 +57,7 @@ export const styles = StyleSheet.create({
   },
   TagIcon: {
     height: 32,
-    width: 32,
-    marginRight: 8
+    width: 32
   },
   ConfirmDelete: {
     height: 72,
@@ -53,11 +65,10 @@ export const styles = StyleSheet.create({
   },
 
   TagText: {
-    fontSize: 16
+    fontSize: 14
   },
   ActionContainer: {
-    flexDirection: 'row',
-    marginRight: 6
+    flexDirection: 'row'
   },
   ActionButton: {
     marginLeft: 16

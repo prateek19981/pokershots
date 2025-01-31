@@ -1,6 +1,6 @@
-import { CustomImage, CustomTouchableOpacity, ListShimmerCardLoader, ScreenHeader } from '@poker-shots/components'
+import { CustomImage, CustomTouchableOpacity, EmptyMessage, ListShimmerCardLoader, ScreenHeader } from '@poker-shots/components'
 import React, { useCallback, useState } from 'react'
-import { View, Text, TextInput, Modal } from 'react-native'
+import { View, Text, TextInput, Modal, FlatList } from 'react-native'
 import { EditTagResponse, Tag, UserTagsResponse } from './edit-tags.props'
 import { Api, AppConfig } from '@poker-shots/services'
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
@@ -163,31 +163,44 @@ export const EditTagsScreen: React.FC = () => {
 
   const { editingTag, deletingTag, newTagName, isEditingTagLoading, isDeletingTagLoading } = tagState
 
-  if (isLoading) {
-    return <ListShimmerCardLoader />
-  }
+  const renderItem = useCallback(({ item, index}) => <View key={index} style={styles.TagItem}>
+    <View style={styles.TagNameContainer}>
+      <CustomImage source={getImage('tag_icon')} resizeMode="contain" style={styles.TagIcon} />
+      <Text style={styles.TagText}>{item.tag}</Text>
+    </View>
+    <View style={styles.ActionContainer}>
+      <CustomTouchableOpacity style={styles.ActionButton} onPress={() => handleTagUpdates(item, 'edit')}>
+        <CustomImage source={getImage('edit_icon')} resizeMode="contain" style={styles.TagIcon} />
+      </CustomTouchableOpacity>
+      <CustomTouchableOpacity style={styles.ActionButton} onPress={() => handleTagUpdates(item, 'delete')}>
+        <CustomImage source={getImage('delete_icon')} resizeMode="contain" style={styles.TagIcon} />
+      </CustomTouchableOpacity>
+    </View>
+  </View>, [])
+
+  const EmptyView = () => <View style={styles.EmptyContainer}>
+    <EmptyMessage/>
+  </View>
 
   return (
     <View style={styles.Container}>
       <ScreenHeader title={'Edit Tags'} />
-      <View style={styles.TagContainer}>
-        {data?.map((tag, index) => (
-          <View key={index} style={styles.TagItem}>
-            <View style={styles.TagNameContainer}>
-              <CustomImage source={getImage('tag_icon')} resizeMode="contain" style={styles.TagIcon} />
-              <Text style={styles.TagText}>{tag.tag}</Text>
-            </View>
-            <View style={styles.ActionContainer}>
-              <CustomTouchableOpacity style={styles.ActionButton} onPress={() => handleTagUpdates(tag, 'edit')}>
-                <CustomImage source={getImage('edit_icon')} resizeMode="contain" style={styles.TagIcon} />
-              </CustomTouchableOpacity>
-              <CustomTouchableOpacity style={styles.ActionButton} onPress={() => handleTagUpdates(tag, 'delete')}>
-                <CustomImage source={getImage('delete_icon')} resizeMode="contain" style={styles.TagIcon} />
-              </CustomTouchableOpacity>
-            </View>
-          </View>
-        ))}
-      </View>
+      {isLoading
+        ? <>
+          <ListShimmerCardLoader />
+          <ListShimmerCardLoader />
+          <ListShimmerCardLoader />
+        </>
+        :
+        <FlatList
+          data={data || []}
+          renderItem={renderItem}
+          keyExtractor={(item, index) => `${index}_${item.id}`}
+          contentContainerStyle={styles.TagContainer}
+          showsVerticalScrollIndicator={false}
+          ListEmptyComponent={EmptyView}
+        />
+      }
 
       {editingTag && (
         <Modal visible={!!editingTag} animationType="slide" transparent>
