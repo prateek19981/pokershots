@@ -1,5 +1,6 @@
 import { StyleSheet } from 'react-native'
 import { colors } from '../../../theme'
+import { getShadowStyle } from '../../custom-shadowed-view/custom-shadowed-view.styles'
 
 export const styles = StyleSheet.create({
   Container: {
@@ -44,13 +45,13 @@ export const styles = StyleSheet.create({
     color: colors.palette.black391
   },
   InfoView: {
-    backgroundColor: colors.palette.blue04,
     padding: 10,
     width: 225,
-    height: 'auto'
+    height: 'auto',
+    elevation: 3,
+    ...getShadowStyle(4)
   },
   InfoText: {
-    color: colors.inverseWhiteBlackColor,
     fontSize: 10
   },
   ChartContainer: {

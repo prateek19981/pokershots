@@ -1,5 +1,9 @@
 import { colors, fonts } from '@poker-shots/theme'
 import { StyleSheet } from 'react-native'
+import { getShadowStyle } from '../../../components/custom-shadowed-view/custom-shadowed-view.styles'
+import { Device } from '../../../utils/device'
+
+const TOGGLE_WIDTH = 60
 
 export const styles = StyleSheet.create({
   container: {
@@ -12,9 +16,11 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'flex-start',
-    marginBottom: 16  },
+    marginBottom: 16
+  },
   row: {
-    flexDirection: 'row'
+    flexDirection: 'row',
+    alignItems: 'center'
   },
   title: {
     fontSize: 16,
@@ -98,6 +104,22 @@ export const styles = StyleSheet.create({
   },
   InfoView: {
     width: 225,
-    height: 'auto'
+    height: 'auto',
+    elevation: 3,
+    ...getShadowStyle(4)
+  },
+  ToggleStyle: {
+    width: TOGGLE_WIDTH
+  },
+  ToggleTextONStyle: {
+    left: (TOGGLE_WIDTH / 5) * Device.tableScale,
+    color: colors.palette.white,
+    fontSize: 11
+  },
+
+  ToggleTextOFFStyle: {
+    left: (TOGGLE_WIDTH / 1.6) * Device.tableScale,
+    color: colors.palette.white,
+    fontSize: 11
   }
 })

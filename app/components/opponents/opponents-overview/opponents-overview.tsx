@@ -60,6 +60,7 @@ export const OpponentsOverview = (props: OpponentsOverviewProps) => {
         infoBoxes={OPPONENTS_OVERVIEW}
         showHomeDetailsContainer={false}
         showTimePlayed={false}
+        customHomeDetailCardStyle={styles.Padding}
       />
       {listTitle ? <Text style={styles.Title}>{listTitle}</Text> : null}
     </>

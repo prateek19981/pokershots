@@ -61,8 +61,7 @@ export const DEVICE_COMPARISON = {
     },
     {
       title: 'Mobile',
-      backgroundColor: colors.palette.blue100,
-      dottedLine: true
+      backgroundColor: colors.palette.blue100
     }
   ]
 }

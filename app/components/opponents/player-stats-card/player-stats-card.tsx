@@ -8,6 +8,7 @@ import { CustomImage } from '../../custom-image'
 import { CustomTouchableOpacity } from '../../custom-touchable-opacity'
 import { styles } from './player-stats-card.styles'
 import { Shadow } from 'react-native-shadow-2'
+import { colors } from '../../../theme/colors'
 
 export interface PlayerStatsCardProps {
   cardInfo: any
@@ -40,9 +41,9 @@ const PlayerStatsCard = (props: PlayerStatsCardProps) => {
 
   return (
     <Shadow
-      style={{ width: '100%' }}
+      style={styles.ShadowContainer}
       distance={6} // Controls shadow intensity
-      startColor="rgba(0, 0, 0, 0.055)" // Shadow color with opacity
+      startColor={colors.palette.white55} // Shadow color with opacity
     >
       <CustomTouchableOpacity activeOpacity={0.8} onPress={navigateToGameCareer} style={styles.CardContainer}>
         {/* Top Section: Avatar, Username, and Tag */}

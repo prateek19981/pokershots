@@ -205,7 +205,6 @@ export const makeStyles = (isRit: boolean) =>
       height: 44,
       flexDirection: 'row',
       justifyContent: 'space-between',
-      borderBottomWidth: 0.5,
       borderBottomColor: colors.palette.greyD3D,
       alignItems: 'center',
       paddingHorizontal: 16

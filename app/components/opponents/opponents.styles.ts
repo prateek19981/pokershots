@@ -2,11 +2,11 @@ import { colors } from '@poker-shots/theme'
 import { StyleSheet } from 'react-native'
 import { Device } from '../../utils/device'
 
-const TOGGLE_WIDTH = 90
+const TOGGLE_WIDTH = 85
 
 export const styles = StyleSheet.create({
   Container: {
-    flex: 1
+    marginBottom: Device.getSafeAreaInsets().bottom + 80 * Device.tableScale
   },
 
   ListItemContainer: {
@@ -36,7 +36,7 @@ export const styles = StyleSheet.create({
 
   ToggleDescText: {
     color: colors.palette.grey147,
-    fontSize: 13
+    fontSize: 12
   },
 
   ToggleStyle: {
@@ -44,7 +44,7 @@ export const styles = StyleSheet.create({
   },
 
   ToggleTextONStyle: {
-    left: (TOGGLE_WIDTH / 4.5) * Device.tableScale,
+    left: (TOGGLE_WIDTH / 6) * Device.tableScale,
     color: colors.palette.white
   },
 

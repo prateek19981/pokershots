@@ -165,6 +165,7 @@ export const ChartSection = memo((props: ChartSectionProps) => {
             containerStyle={styles.InfoView}
             backgroundColor={colors.palette.white}
             closeOnlyOnBackdropPress={true}
+            withPointer
             overlayColor={colors.palette.transparent}
             popover={<Text style={styles.InfoText}>Play at least 5 games to get your skill score</Text>}
           >

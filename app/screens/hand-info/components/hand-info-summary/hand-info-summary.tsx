@@ -124,7 +124,7 @@ export const HandInfoSummary: React.FC<SummaryProps> = (props: SummaryProps) => 
   const { frontCardType, backCardType } = currentTheme
 
   const renderItem = useRef(({ item, index }) => {
-    const lastItemIndex = summary.length - 1 === index
+    const lastItemIndex = summary?.length - 1 === index
     return <HandRecord key={index} {...item} big_blind={big_blind} lastItem={lastItemIndex} rit={rit_game} />
   }).current
 
@@ -145,7 +145,7 @@ export const HandInfoSummary: React.FC<SummaryProps> = (props: SummaryProps) => 
 
   const MainContainer = (): JSX.Element => (
     <View>
-      <View style={styles.TotalPotContainer}>
+      <View style={[styles.TotalPotContainer, { borderBottomWidth: summary?.length ? 0.5 : 0 }]}>
         <Text style={styles.TotalPotText}>Total Pot</Text>
         <View style={styles.TotalPotValueContainer}>
           {/* {isBombPot ? <CustomImage source={getImage('bomb_pot_bomb_icon')} contentFit={'contain'} style={styles.BombPotIcon} /> : null} */}

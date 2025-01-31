@@ -39,7 +39,7 @@ export const PokerShotsHomeNavigator = (props) => {
   return (
     <Tab.Navigator
       screenOptions={topTabBarScreenOptions}
-      initialLayout={{ width: Device.screenWidth, height: 100 }}
+      initialLayout={styles.InitialLayout}
       initialRouteName={tabName || tabs?.[0].key} // Use tabName or default to the first tab
     >
       {tabs?.map(({ key, type, icon, label, component: Screen, ...tabProps }) => (

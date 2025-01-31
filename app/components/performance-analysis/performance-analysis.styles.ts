@@ -15,7 +15,8 @@ export const styles = StyleSheet.create({
     alignItems: 'center'
   },
   ContentContainer: {
-    paddingTop: 15
+    paddingTop: 15,
+    paddingBottom: 50
   },
   DragButton: {
     position: 'absolute',

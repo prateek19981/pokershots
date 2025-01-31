@@ -15,7 +15,7 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   FilterButtonsScroll: {
-    paddingRight: 16,
+    paddingRight: 8,
     paddingLeft: 16
   } as ViewStyle,
 

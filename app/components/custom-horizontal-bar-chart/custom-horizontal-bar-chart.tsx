@@ -123,11 +123,7 @@ export const CustomHorizontalBarChart = (props: CustomBarChartProps) => {
         <View style={styles.LegendContainer}>
           {legendConfig.map((legend) => (
             <View key={legend.title} style={[styles.Row, styles.Margin]}>
-              {legend.dottedLine ? (
-                <View style={styles.DottedLine} />
-              ) : (
-                <View style={[styles.LegendColor, { backgroundColor: legend?.backgroundColor || colors.palette.blue176 }]} />
-              )}
+              <View style={[styles.LegendColor, { backgroundColor: legend?.backgroundColor || colors.palette.blue176 }]} />
               <Text style={styles.LegendTitle}>{legend.title}</Text>
             </View>
           ))}

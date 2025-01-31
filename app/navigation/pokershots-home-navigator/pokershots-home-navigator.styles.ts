@@ -12,6 +12,11 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.white
   } as ViewStyle,
 
+  InitialLayout: {
+    width: Device.screenWidth,
+    height: 100
+  },
+
   Tab: {
     alignItems: 'center',
     justifyContent: 'center',

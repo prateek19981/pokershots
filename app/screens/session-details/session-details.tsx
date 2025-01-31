@@ -3,11 +3,9 @@ import { View, Text } from 'react-native'
 import { styles } from './session-details.style'
 import { ScreenHeader, SessionListingCard, CustomFlashList, HandListingCard, CustomTouchableOpacity } from '@poker-shots/components'
 import { Api, AppConfig } from '@poker-shots/services'
-import { useInfiniteQuery, useQuery } from '@tanstack/react-query'
+import { useInfiniteQuery } from '@tanstack/react-query'
 import { HandDetailsResponse, HandRecord } from './session-details.prop'
-import { ProfitLossHeader } from '../game-sessions/chart-header/chart-header'
-import { useNavigation, useRoute } from '@react-navigation/native'
-import { GetTopHandsResponse } from '../game-sessions/game-sessions.props'
+import { useRoute } from '@react-navigation/native'
 import { transformCardMapping } from '@poker-shots/utils'
 import { useSelectionModal } from './selection-modal'
 import { AntDesign } from '@expo/vector-icons'
@@ -216,7 +214,7 @@ export const SessionDetails: React.FC = () => {
       <View style={styles.SessionContainer}>
         {!!sessionData && <SessionListingCard data={isTournament ? sessionData?._source : sessionData} isTournament={isTournament} />}
       </View>
-      <ProfitLossChart sessionId={sessionData?.session_id} isTournament={isTournament} handsCount={totalHandsCount || 0} isHands={true}/>
+      <ProfitLossChart sessionId={sessionData?.session_id} isTournament={isTournament} handsCount={totalHandsCount || 0} isHands={true} />
       <ListHeader count={totalHandsCount} />
     </>
   )

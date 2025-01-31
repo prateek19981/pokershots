@@ -27,7 +27,7 @@ export const ProfitLossChart = ({
   handsCount?: number
   isHands?: boolean
 }) => {
-  const [isRupee, toggleRupee] = useState(false)
+  const [isBB, toggleBB] = useState(false)
   const [type, switchType] = useState<keyof typeof ButtonTypes>(ButtonTypes.sessions)
 
   const isShowTypeButton = !sessionId
@@ -39,7 +39,7 @@ export const ProfitLossChart = ({
       start_date: startDate,
       end_date: endDate,
       graph_type: isShowTypeButton ? type : ButtonTypes.hands,
-      group_by: isRupee ? 'amount' : 'bb'
+      group_by: isBB ? 'bb' : 'amount'
     }
     const result = await Api.getProfitLoss(payload)
     return result?.msg as ProfitLossResponse
@@ -64,7 +64,7 @@ export const ProfitLossChart = ({
   }, [startDate, endDate])
 
   const { data: profitLossData, isLoading } = useQuery<ProfitLossResponse>({
-    queryKey: [`cashgame-profit-loss-${startDate}-${endDate}-${type}-${isRupee}-${sessionId}`],
+    queryKey: [`cashgame-profit-loss-${startDate}-${endDate}-${type}-${isBB}-${sessionId}`],
     queryFn: fetchProfitLossData
   })
 
@@ -93,8 +93,8 @@ export const ProfitLossChart = ({
           <ProfitLossHeader
             isShowTypeButton={isShowTypeButton}
             isTournament={isTournament}
-            toggleRupee={() => toggleRupee((v) => !v)}
-            isRupee={isRupee}
+            toggleBB={() => toggleBB((v) => !v)}
+            isBB={isBB}
             type={type}
             switchType={switchType}
             dateRange={dateRange}
@@ -107,7 +107,7 @@ export const ProfitLossChart = ({
               datasets={graphDataSet.datasets}
               labels={graphDataSet.labels}
               withShadow={true}
-              yAxisSuffix={isRupee ? '₹' : 'BB'}
+              yAxisSuffix={isBB ? 'BB' : '₹'}
               customChartStyle={styles.chartContainer}
               xTitle={getXTitle(type)}
               yTitle="y title"
@@ -117,7 +117,7 @@ export const ProfitLossChart = ({
           )}
         </View>
       ),
-    [isLoading, graphDataSet, isTournament, isRupee, type, isEmptyData]
+    [isLoading, graphDataSet, isTournament, isBB, type, isEmptyData]
   )
 
   return <>{ChartComponent}</>

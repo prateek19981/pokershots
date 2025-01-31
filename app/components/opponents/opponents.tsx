@@ -8,12 +8,14 @@ import { OpponentsOverview } from './opponents-overview/opponents-overview'
 import PlayerStatsCard from './player-stats-card/player-stats-card'
 import { Switch } from '../switch'
 import { CustomFlashList } from '../custom-flash-list/custom-flash-list'
+import { Device } from '@baazi-games/rn-utils-device'
 
 export const Opponents = () => {
   const [toggleValue, setToggleValue] = useState(true)
+  const isWinner = toggleValue ? 'looser' : 'winner'
 
   const fetchOpponentStats = async () => {
-    const result = await Api.getOpponentStats({ user_id: AppConfig.userId, opponent: toggleValue ? 'winner' : 'looser' })
+    const result = await Api.getOpponentStats({ user_id: AppConfig.userId, opponent: isWinner })
     return result.msg
   }
 
@@ -22,7 +24,7 @@ export const Opponents = () => {
     isLoading: loadingOpponentStats,
     error: errorInOpponentStats
   } = useQuery({
-    queryKey: [toggleValue ? 'winner' : 'looser'],
+    queryKey: [isWinner],
     queryFn: fetchOpponentStats
   })
 
@@ -51,16 +53,18 @@ export const Opponents = () => {
   const renderToggleComponent = useCallback(
     () => (
       <View style={styles.ToggleContainer}>
-        <Text style={styles.ToggleDescText}>Compare top 10 {toggleValue ? 'winners' : 'losers'} vs me</Text>
-        <Switch
-          value={toggleValue}
-          activeTrackColor={colors.palette.blue235}
-          inActiveTrackColor={colors.palette.blue235}
-          onValueChange={setToggleValue}
-          style={styles.ToggleStyle}
-          toggleTextValue={toggleValue ? 'Winners' : 'Losers'}
-          toggleTextStyle={toggleValue ? styles.ToggleTextONStyle : styles.ToggleTextOFFStyle}
-        />
+        <Text style={styles.ToggleDescText}>Compare top 10 {isWinner}s vs me</Text>
+        {!Device.isWeb && (
+          <Switch
+            value={toggleValue}
+            activeTrackColor={colors.palette.blue235}
+            inActiveTrackColor={colors.palette.blue235}
+            onValueChange={setToggleValue}
+            style={styles.ToggleStyle}
+            toggleTextValue={toggleValue ? 'Loosers' : 'Winners'}
+            toggleTextStyle={toggleValue ? styles.ToggleTextONStyle : styles.ToggleTextOFFStyle}
+          />
+        )}
       </View>
     ),
     [toggleValue]
@@ -94,7 +98,7 @@ export const Opponents = () => {
   const listHeaderComponent = () => <OpponentsOverview info={opponentOverallStatsData} listTitle={'Opponents (10)'} />
 
   return (
-    <>
+    <View style={styles.Container}>
       {renderToggleComponent()}
       {chartData?.length ? (
         <CustomFlashList
@@ -104,6 +108,6 @@ export const Opponents = () => {
           keyExtractor={(item, index) => `${item.opponentUserName}${index}`}
         />
       ) : null}
-    </>
+    </View>
   )
 }

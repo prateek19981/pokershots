@@ -22,10 +22,14 @@ export class GetPerformanceByDevice implements BaseApiHandler {
     try {
       if (res.status === API_SUCCESS && res?.response?.data) {
         const response = res.response.data?.[0] || {}
+        let datasets: any = {
+          mobile: [],
+          desktop: []
+        }
 
-        const datasets = {
-          mobile: [response.mobile, 0],
-          desktop: [0, response.desktop]
+        if (response.mobile !== undefined && response.desktop !== undefined) {
+          datasets.mobile = [response.mobile, 0]
+          datasets.desktop = [0, response.desktop]
         }
 
         return { kind: 'ok', data: { datasets, chartMessage: response.text_display, labels: response.graph_labels } }

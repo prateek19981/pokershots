@@ -1,5 +1,6 @@
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors } from '../../theme'
+import { Device } from '../../utils/device'
 
 export const styles = StyleSheet.create({
   Container: {
@@ -27,7 +28,8 @@ export const styles = StyleSheet.create({
 
   Margin: {
     marginLeft: -2,
-    marginRight: -6
+    marginRight: -6,
+    marginTop: Device.isAndroid ? -4 : 0
   },
 
   OverlayFilterButtonContainer: {

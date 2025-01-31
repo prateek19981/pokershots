@@ -4,12 +4,13 @@ export const styles = StyleSheet.create({
   Container: {
     flexDirection: 'row',
     alignItems: 'center',
-    paddingLeft: 16,
     paddingVertical: 16
   } as ViewStyle,
 
   ScrollContainer: {
     flexDirection: 'row',
-    alignItems: 'center'
+    alignItems: 'center',
+    paddingLeft: 16,
+    paddingRight: 8
   } as ViewStyle
 })

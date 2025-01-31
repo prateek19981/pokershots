@@ -1,11 +1,11 @@
 import React from 'react'
 import { View } from 'react-native'
-import { Text, Switch, Button } from '@rneui/base'
+import { Text } from '@rneui/base'
 import { styles } from './chart-header.style'
 import { MaterialCommunityIcons as Icon } from '@expo/vector-icons'
 import { colors } from '@poker-shots/theme'
-import {Tooltip} from '../../../components/tooltip'
-import { CustomTouchableOpacity } from '@poker-shots/components'
+import { Tooltip } from '../../../components/tooltip'
+import { CustomTouchableOpacity, Switch } from '@poker-shots/components'
 
 export const ButtonTypes = {
   sessions: 'sessions',
@@ -15,15 +15,15 @@ export const ButtonTypes = {
 interface IProfitLossHeader {
   isTournament: boolean
   isShowTypeButton: boolean
-  toggleRupee: () => void
-  isRupee: boolean
+  toggleBB: () => void
+  isBB: boolean
   type: keyof typeof ButtonTypes
   switchType: (value: keyof typeof ButtonTypes) => void
   dateRange: string
 }
 
 export const ProfitLossHeader = (props: IProfitLossHeader) => {
-  const { isTournament, toggleRupee, isRupee, type, switchType, isShowTypeButton, dateRange } = props || {}
+  const { isTournament, toggleBB, isBB, type, switchType, isShowTypeButton, dateRange } = props || {}
 
   return (
     <View style={styles.container}>
@@ -38,36 +38,50 @@ export const ProfitLossHeader = (props: IProfitLossHeader) => {
               containerStyle={styles.InfoView}
               backgroundColor={colors.palette.white}
               closeOnlyOnBackdropPress={true}
+              withPointer
               overlayColor={colors.palette.transparent}
-              popover={<Text
-                style={styles.InfoText}
-              >Jorem ipsum dolor sit amet, consectetur adipiscing elit.</Text>}
+              popover={<Text style={styles.InfoText}>Play at least 5 games to get your skill score</Text>}
             >
-              <Icon name="information-outline" size={20} color={colors.palette.grey909} />
+              <Icon name="information-outline" size={16} color={colors.palette.grey909} />
             </Tooltip>
           </View>
           <Text style={styles.subtitle}>{dateRange}</Text>
         </View>
         <View style={styles.switchContainer}>
-          <Switch value={isRupee} onValueChange={toggleRupee} color={colors.palette.blue06} style={{height:24}}/>
-          {isRupee ? <Icon name="currency-inr" size={18} color={colors.palette.blueC67} style={styles.icon} /> : <Text style={styles.icon}>BB</Text>}
+          <Switch
+            value={isBB}
+            activeTrackColor={colors.palette.blue235}
+            inActiveTrackColor={colors.palette.blue235}
+            onValueChange={toggleBB}
+            style={styles.ToggleStyle}
+            toggleTextValue={isBB ? 'BB' : '₹'}
+            toggleTextStyle={isBB ? styles.ToggleTextONStyle : styles.ToggleTextOFFStyle}
+          />
         </View>
       </View>
 
       {/* Toggle Buttons and EV Chart Option */}
       <View style={styles.bottomSection}>
-        {!isTournament && isShowTypeButton
-          ? (
-            <View style={styles.buttonGroupContainer}>
-              <CustomTouchableOpacity label='Sessions' disabled={type == ButtonTypes.sessions} style={[styles.toggleButton, type == ButtonTypes.sessions && styles.activeButton]} onPress={() => switchType(ButtonTypes.sessions)}>
-                <Text style={[styles.buttonText, type == ButtonTypes.sessions && styles.activeButtonText]}>Sessions</Text>
-              </CustomTouchableOpacity>
-              <CustomTouchableOpacity label='Hands' disabled={type == ButtonTypes.hands} style={[styles.toggleButton, type == ButtonTypes.hands && styles.activeButton]} onPress={() => switchType(ButtonTypes.hands)}>
-                <Text style={[styles.buttonText, type == ButtonTypes.hands && styles.activeButtonText]}>Hands</Text>
-              </CustomTouchableOpacity>
-            </View>
-          )
-          : null}
+        {!isTournament && isShowTypeButton ? (
+          <View style={styles.buttonGroupContainer}>
+            <CustomTouchableOpacity
+              label="Sessions"
+              disabled={type == ButtonTypes.sessions}
+              style={[styles.toggleButton, type == ButtonTypes.sessions && styles.activeButton]}
+              onPress={() => switchType(ButtonTypes.sessions)}
+            >
+              <Text style={[styles.buttonText, type == ButtonTypes.sessions && styles.activeButtonText]}>Sessions</Text>
+            </CustomTouchableOpacity>
+            <CustomTouchableOpacity
+              label="Hands"
+              disabled={type == ButtonTypes.hands}
+              style={[styles.toggleButton, type == ButtonTypes.hands && styles.activeButton]}
+              onPress={() => switchType(ButtonTypes.hands)}
+            >
+              <Text style={[styles.buttonText, type == ButtonTypes.hands && styles.activeButtonText]}>Hands</Text>
+            </CustomTouchableOpacity>
+          </View>
+        ) : null}
         {/* {!isTournament ? (
           <View style={styles.evChartToggleContainer}>
             <Text style={styles.evChartText}>EV Chart</Text>

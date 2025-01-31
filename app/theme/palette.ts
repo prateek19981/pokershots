@@ -1481,8 +1481,10 @@ export const palette = {
   grey4B4B: '#4B4B4B',
 
   yellowF3F: '#F3E461',
+  yellowFBA9: 'rgba(251, 169, 40, 0.16)',
 
   redFA: '#FA5353',
+  redAE34: 'rgba(174, 52, 15, 0.12)',
 
   orange232: 'rgba(249, 240, 232, 1)',
   orange678: 'rgba(242, 148, 67, 0.08)',
@@ -1502,9 +1504,9 @@ export const palette = {
 
   green149: 'rgba(44, 149, 149, 1)',
 
-  white250: 'rgba(250, 250, 250, 0.70)',
-  yellowFBA9: 'rgba(251, 169, 40, 0.16)',
-  redAE34: 'rgba(174, 52, 15, 0.12)',
   purple6FF: '#EBD6FF',
-  pink4F5: '#FFD4F5'
+  pink4F5: '#FFD4F5',
+
+  white250: 'rgba(250, 250, 250, 0.70)',
+  white55: 'rgba(0, 0, 0, 0.055)'
 }

@@ -1,5 +1,5 @@
 import React, { ReactElement, useMemo } from 'react'
-import { Text, TouchableWithoutFeedback, View, StyleProp, TextStyle, ImageStyle } from 'react-native'
+import { Text, TouchableWithoutFeedback, View, StyleProp, TextStyle, ImageStyle, ViewStyle } from 'react-native'
 import { makeStyles } from './home-detail-card.style'
 import { DetailCardBanner } from '../DetailCardBanner'
 import { CustomImageSource } from '../custom-image'
@@ -29,6 +29,7 @@ interface IHomeDetailCardProps {
   customBannerTitleStyle?: StyleProp<TextStyle>
   customBannerSubTitleStyle?: StyleProp<TextStyle>
   customBannerImageStyle?: StyleProp<ImageStyle>
+  customHomeDetailCardStyle?: StyleProp<ViewStyle>
 }
 
 export const HomeDetailCard: React.FC<IHomeDetailCardProps> = ({
@@ -49,7 +50,8 @@ export const HomeDetailCard: React.FC<IHomeDetailCardProps> = ({
   showCheckoutButtonInBanner = false,
   customBannerTitleStyle,
   customBannerSubTitleStyle,
-  customBannerImageStyle
+  customBannerImageStyle,
+  customHomeDetailCardStyle
 }) => {
   const styles = makeStyles(shadow)
   const TimePlayedComponent = useMemo(() => {
@@ -76,7 +78,7 @@ export const HomeDetailCard: React.FC<IHomeDetailCardProps> = ({
   }, [timePlayed])
   return (
     <TouchableWithoutFeedback onPress={onPress}>
-      <View style={[styles.detailsContainer, !showHomeDetailsContainer && styles.containerWithoutStyles]}>
+      <View style={[styles.detailsContainer, !showHomeDetailsContainer && styles.containerWithoutStyles, customHomeDetailCardStyle]}>
         {showTimePlayed && (
           <>
             <View style={styles.detailCardHeader}>

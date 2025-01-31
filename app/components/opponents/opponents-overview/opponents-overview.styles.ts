@@ -6,16 +6,20 @@ export const styles = StyleSheet.create({
     flex: 1
   },
 
+  Padding: {
+    padding: 0
+  },
+
   Title: {
     fontSize: 16,
     fontWeight: '600',
     marginHorizontal: 16,
-    marginTop: 20,
-    marginBottom: 5
+    marginTop: 24,
+    marginBottom: 8
   },
 
   CustomInfoBoxContainerStyle: {
-    width: (Device.screenWidth - 60) / 2
+    width: (Device.screenWidth - 48) / 2
   },
 
   CustomInfoBoxTitleStyle: {

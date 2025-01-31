@@ -1,17 +1,20 @@
-import { colors } from '@poker-shots/theme'
+import { colors, fonts } from '@poker-shots/theme'
 import { StyleSheet } from 'react-native'
+import { Device } from '../../../utils/device'
 
 export const styles = StyleSheet.create({
   UserAvatar: {
     width: 24,
     height: 24
   },
+  ShadowContainer: {
+    width: '100%'
+  },
   CardContainer: {
     flex: 1,
     backgroundColor: colors.palette.white,
     borderRadius: 16,
-    paddingBottom: 4,
-    marginVertical: 8
+    paddingBottom: 4
   },
 
   Header: {
@@ -38,13 +41,14 @@ export const styles = StyleSheet.create({
   TagContainer: {
     backgroundColor: colors.palette.orange232,
     paddingHorizontal: 12,
-    paddingVertical: 4,
+    paddingVertical: 6 * Device.tableScale,
     borderRadius: 16
   },
 
   Tag: {
     color: colors.palette.orange671,
-    fontSize: 10
+    fontSize: 10,
+    fontWeight: '500'
   },
 
   StatsContainer: {
@@ -61,13 +65,15 @@ export const styles = StyleSheet.create({
 
   StatValue: {
     fontSize: 14,
+    fontWeight: '500',
     color: colors.palette.black391
   },
 
   StatLabel: {
     fontSize: 10,
     color: colors.palette.grey154,
-    marginTop: 4
+    marginTop: 4,
+    fontWeight: '500'
   },
 
   HorizontalDivider: {

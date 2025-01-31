@@ -20,17 +20,23 @@ import { SVGS } from '../assets/svgs'
 // Bottom Tab Navigator
 const Tab = createBottomTabNavigator()
 
-const EmptyScreen = () => <></>
-
-const tabBarLabel = ({ children, color }) => {
+const tabBarLabel = ({ children, color, focused }) => {
   switch (children) {
     case ScreensMap.PokerShotHome.name:
-      return <Text style={{ color }}>{ScreensMap.PokerShotHome.label}</Text>
+      return (
+        <Text style={[focused ? styles.TabBarLabelActiveStyle : styles.TabBarLabelInactiveStyle, { color }]}>
+          {ScreensMap.PokerShotHome.label}
+        </Text>
+      )
     case ScreensMap.InsightsScreen.name:
-      return <Text style={{ color }}>{ScreensMap.InsightsScreen.label}</Text>
+      return (
+        <Text style={[focused ? styles.TabBarLabelActiveStyle : styles.TabBarLabelInactiveStyle, { color }]}>
+          {ScreensMap.InsightsScreen.label}
+        </Text>
+      )
     default:
       if (typeof children == 'string') {
-        return <Text style={{ color }}>{children}</Text>
+        return <Text style={[focused ? styles.TabBarLabelActiveStyle : styles.TabBarLabelInactiveStyle, { color }]}>{children}</Text>
       } else {
         return <></>
       }
@@ -49,7 +55,7 @@ const FloatingHelpButton = ({ marginBottom }) => {
 
   return (
     <CustomTouchableOpacity style={[styles.helpButton, marginBottom]} onPress={() => navigation.navigate(ScreensMap.AskBaaziScreen.name)}>
-      <SVGS.RobotIcon />
+      <SVGS.RobotIcon width={24} height={24} />
     </CustomTouchableOpacity>
   )
 }
@@ -96,7 +102,7 @@ const TabNavigator = () => {
                   </Text>
                   <Ionicons
                     name="chevron-up-outline"
-                    size={22}
+                    size={16}
                     color={props.accessibilityState?.selected ? palette.blue04 : palette.white}
                   />
                 </CustomTouchableOpacity>
@@ -105,7 +111,7 @@ const TabNavigator = () => {
           }}
         />
       </Tab.Navigator>
-      {/* <FloatingHelpButton marginBottom={marginBottom} /> */}
+      <FloatingHelpButton marginBottom={marginBottom} />
     </>
   )
 }

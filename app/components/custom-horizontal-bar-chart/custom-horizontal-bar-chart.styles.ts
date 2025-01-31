@@ -49,14 +49,15 @@ export const styles = StyleSheet.create({
   },
   DottedLine: {
     borderStyle: 'dotted',
-    borderBottomWidth: 1, // Thickness of the line
+    borderWidth: 1, // Thickness of the line
+    opacity: 0.5,
     borderColor: colors.palette.grey021,
     width: 18
   },
   LegendColor: {
-    height: 3,
-    width: 18,
-    borderRadius: 2
+    height: 8,
+    width: 8,
+    borderRadius: 4
   },
   LegendTitle: {
     fontSize: 11,

@@ -113,19 +113,17 @@ export const FilterButtonsNew: FunctionComponent<FilterButtonsProps> = (props) =
 
   return (
     <View style={[styles.Container, !showViewAll && styles.ContainerNoViewAll]}>
-      {showViewAll
-        ? (
-          <FilterButton
-            ref={mainButtonRef}
-            key={'button-filter'}
-            title={mainFilterTitle}
-            filterKey={'view-all'}
-            onPress={onViewAllFiltersPress}
-            totalFilterCount={totalFilterCount}
-            iconPosition={'left'}
-          />
-        )
-        : null}
+      {showViewAll ? (
+        <FilterButton
+          ref={mainButtonRef}
+          key={'button-filter'}
+          title={mainFilterTitle}
+          filterKey={'view-all'}
+          onPress={onViewAllFiltersPress}
+          totalFilterCount={totalFilterCount}
+          iconPosition={'left'}
+        />
+      ) : null}
       {FilterButtons}
     </View>
   )
