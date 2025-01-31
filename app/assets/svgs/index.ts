@@ -20,6 +20,7 @@ import AddHandTagIcon from './add-hand-tag-icon.svg.tsx'
 import HandTaggingModalTagIcon from './hand-tagged-modal-tag-icon.svg.tsx'
 import CalenderIcon from './calender-icon.svg.tsx'
 import TournamenHomeIcon from './tournament-icon-home.svg.tsx'
+import SearchIcon from './search-icon.svg.tsx'
 
 export const SVGS = {
   HeaderBackIcon,
@@ -43,5 +44,6 @@ export const SVGS = {
   AddHandTagIcon,
   HandTaggingModalTagIcon,
   CalenderIcon,
-  TournamenHomeIcon
+  TournamenHomeIcon,
+  SearchIcon
 }

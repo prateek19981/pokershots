@@ -10,6 +10,7 @@ import { useInfiniteQuery } from '@tanstack/react-query'
 import { Device } from '@poker-shots/utils'
 import { APIError } from '@baazi-games/js-api-services/src/network/api-problem'
 import { APIResult } from '@poker-shots/types'
+import { SVGS } from '../../assets/svgs'
 
 export const SearchAndCompare = (): JSX.Element => {
   const [searchValue, setSearchValue] = useState<string>('')
@@ -62,7 +63,7 @@ export const SearchAndCompare = (): JSX.Element => {
   const renderSearchComponent = (): JSX.Element => (
     <View style={styles.SearchContainer}>
       <View style={styles.SearchBox}>
-        <Icon name="search" color={colors.palette.white} size={22} style={styles.IconStyle} />
+        <SVGS.SearchIcon />
         <TextInput
           style={styles.SearchInput}
           placeholder="Search by username..."
