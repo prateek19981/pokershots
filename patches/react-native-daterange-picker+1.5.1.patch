@@ -1,5 +1,18 @@
+diff --git a/node_modules/react-native-daterange-picker/src/components/Button/index.js b/node_modules/react-native-daterange-picker/src/components/Button/index.js
+index 83a63a3..7a4bd74 100644
+--- a/node_modules/react-native-daterange-picker/src/components/Button/index.js
++++ b/node_modules/react-native-daterange-picker/src/components/Button/index.js
+@@ -13,7 +13,7 @@ const Button = ({ children, onPress, buttonStyle, buttonTextStyle }) => {
+     },
+   };
+   return (
+-    <TouchableOpacity onPress={onPress} style={mergedStyles.button}>
++    <TouchableOpacity activeOpacity={0.6} onPress={onPress} style={mergedStyles.button}>
+       <Text style={mergedStyles.buttonText}>{children}</Text>
+     </TouchableOpacity>
+   );
 diff --git a/node_modules/react-native-daterange-picker/src/index.js b/node_modules/react-native-daterange-picker/src/index.js
-index 38517d4..69dae52 100644
+index 38517d4..204bf3d 100644
 --- a/node_modules/react-native-daterange-picker/src/index.js
 +++ b/node_modules/react-native-daterange-picker/src/index.js
 @@ -46,6 +46,7 @@ const DateRangePicker = ({
@@ -38,7 +51,7 @@ index 38517d4..69dae52 100644
 +                  buttonTextStyle={buttonTextStyle}
 +                  onPress={onBackdropPress}
 +                >
-+                  Close
++                  Confirm
 +                </Button>
 +            </View>}
              {presetButtons && (

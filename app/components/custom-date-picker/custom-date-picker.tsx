@@ -4,6 +4,7 @@ import { StyleSheet, View } from 'react-native'
 import DateRangePicker from 'react-native-daterange-picker'
 import { create } from 'zustand'
 import { immer } from 'zustand/middleware/immer'
+import { colors } from '../../theme/colors'
 
 interface IDateRangeDetails {
   startDate: Moment | null
@@ -73,7 +74,7 @@ export const DateRangeSelector = () => {
   }
 
   return (
-    <View style={styles.datePickerContainer}>
+    <View style={styles.DatePickerContainer}>
       <DateRangePicker
         onChange={onDateChange}
         endDate={endDate}
@@ -84,11 +85,33 @@ export const DateRangeSelector = () => {
         maxDate={getMaxMin30Days().currentDate}
         minDate={getMaxMin30Days().pastDate}
         onBackdropPress={closeDateSelector}
+        buttonStyle={styles.ButtonStyle}
+        buttonTextStyle={styles.ButtonTextStyle}
       />
     </View>
   )
 }
 
 const styles = StyleSheet.create({
-  datePickerContainer: { flex: 1, justifyContent: 'center', alignItems: 'center', position: 'absolute', zIndex: 999999 }
+  DatePickerContainer: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+    position: 'absolute',
+    zIndex: 999999
+  },
+
+  ButtonStyle: {
+    backgroundColor: colors.palette.blue04,
+    width: '88%',
+    borderRadius: 8,
+    borderWidth: 0,
+    marginLeft: 0,
+    height: 48
+  },
+
+  ButtonTextStyle: {
+    color: colors.palette.white,
+    fontSize: 16
+  }
 })
