@@ -49,7 +49,7 @@ export const styles = StyleSheet.create({
   },
   ResetButtonContainer: {
     position: 'absolute',
-    bottom: BOTTOM_CARDS_LAYOUT_HEIGHT + 16 * Device.tableScale,
+    bottom: BOTTOM_CARDS_LAYOUT_HEIGHT,
     left: 20
   },
 
@@ -72,7 +72,12 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   BottomCardsContainer: {
-    marginTop: Device.verticalScale(150)
+    position: 'absolute',
+    bottom: 0,
+    width: '100%',
+    flexDirection: 'column',
+    justifyContent: 'flex-start',
+    zIndex: 20
   } as ViewStyle,
 
   TapCardImage: {

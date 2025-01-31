@@ -99,10 +99,7 @@ export const PlayerCards = (props: PlayerCardInterface) => {
 
         const coords = getPointCoordinates(params.value, seatShiftTimeline)
         const containerStyle = useAnimatedStyle(() => ({
-          transform: [
-            { translateX: coords.translateX },
-            { translateY: coords.translateY + (Device.isAndroid ? -30 : -6) * Device.tableScale }
-          ]
+          transform: [{ translateX: coords.translateX }, { translateY: coords.translateY }]
         }))
 
         return (
@@ -114,14 +111,7 @@ export const PlayerCards = (props: PlayerCardInterface) => {
                   return (
                     <CustomTouchableOpacity
                       key={`${playerIndex}-${cardIndex}`}
-                      onPress={() =>
-                        handleEmptyCardTap(
-                          playerIndex,
-                          cardIndex,
-                          coords.translateX,
-                          coords.translateY + (Device.isAndroid && -32 * Device.tableScale)
-                        )
-                      } // Only select empty cards
+                      onPress={() => handleEmptyCardTap(playerIndex, cardIndex, coords.translateX, coords.translateY)} // Only select empty cards
                     >
                       <Animated.View style={[styles.CardContainer, getAnimatedStyle(playerIndex, cardIndex)]}>
                         <CustomImage

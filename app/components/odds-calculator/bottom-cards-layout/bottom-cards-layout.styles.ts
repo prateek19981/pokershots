@@ -4,14 +4,7 @@ import { ImageStyle, StyleSheet, ViewStyle } from 'react-native'
 import { CARD_HEIGHT, CARD_WIDTH } from '../../../screens/odds-calculator'
 
 export const styles = StyleSheet.create({
-  Container: {
-    position: 'absolute',
-    bottom: 0,
-    width: '100%',
-    flexDirection: 'column',
-    justifyContent: 'flex-start',
-    zIndex: 20
-  } as ViewStyle,
+  Container: {} as ViewStyle,
 
   CardsContainer: {
     flexDirection: 'row',

@@ -1,5 +1,6 @@
 import { colors, fonts } from '@poker-shots/theme'
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
+import { HEADER_HEIGHT } from '../../../components/screen-header/screen-header.styles'
 import { Device } from '../../../utils/device'
 import { CARD_HEIGHT, CARD_WIDTH } from '../odds-calculator.styles'
 
@@ -8,7 +9,7 @@ export const PLAYER_WIN_PERCENT_GRADIENT = [colors.palette.grey33, colors.palett
 export const styles = StyleSheet.create({
   CardsContainer: {
     position: 'absolute',
-    top: Device.tableHeight / 2 + Device.tableShift / 3,
+    top: Device.tableHeight / 2.4 + HEADER_HEIGHT,
     left: Device.tableWidth / 2.36,
     alignItems: 'center',
     zIndex: 20
