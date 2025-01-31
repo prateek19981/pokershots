@@ -31,5 +31,7 @@ export const styles = StyleSheet.create({
   PreflopGridContainer: {
     paddingLeft: 16,
     paddingTop: 16
-  } as ViewStyle
+  } as ViewStyle,
+
+  PaddingRight: { paddingRight: 30 }
 })

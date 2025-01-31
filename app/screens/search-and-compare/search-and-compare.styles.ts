@@ -11,7 +11,8 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.headerColor,
     paddingHorizontal: Device.horizontalScale(16),
     paddingTop: Device.horizontalScale(6),
-    paddingBottom: Device.horizontalScale(16)
+    paddingBottom: Device.horizontalScale(16),
+    justifyContent: 'center'
   } as ViewStyle,
 
   SearchBox: {
@@ -44,22 +45,28 @@ export const styles = StyleSheet.create({
     height: '100%',
     justifyContent: 'center',
     alignItems: 'center'
-    // marginLeft: -Device.horizontalScale(35)
   } as ViewStyle,
 
   ListContainer: {
     flexGrow: 1,
-    backgroundColor: colors.palette.white,
-    paddingBottom: Device.verticalScale(120)
+    backgroundColor: colors.palette.white
   } as ViewStyle,
 
   InnerList: {
     justifyContent: 'center',
-    paddingHorizontal: Device.horizontalScale(12),
-    marginTop: Device.verticalScale(10)
+    paddingHorizontal: Device.horizontalScale(12)
   } as ViewStyle,
+
+  ContentContainerStyle: {
+    paddingTop: 10,
+    paddingBottom: Device.getSafeAreaInsets().bottom + 80
+  },
 
   Seperator: {
     height: Device.verticalScale(10)
-  } as ViewStyle
+  } as ViewStyle,
+
+  IconStyle: {
+    marginTop: Device.isAndroid ? -4 : 0
+  }
 })

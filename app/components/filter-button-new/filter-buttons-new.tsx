@@ -1,10 +1,11 @@
 import React, { FunctionComponent, useCallback, useMemo, useRef } from 'react'
-import { ImageStyle, ScrollView, View } from 'react-native'
+import { ImageStyle, ScrollView, View, ViewStyle } from 'react-native'
 import { useFocusEffect, useIsFocused } from '@react-navigation/native'
 
 import { FilterButton, IFilterButtonRef } from './filter-button.nonanimated'
 
 import { styles } from './filter-buttons-new.styles'
+import { TextStyle } from 'react-native'
 
 interface FilterType {
   key?: string
@@ -24,6 +25,7 @@ export interface FilterButtonsProps {
   mainFilterTitle?: string
   showViewAll?: boolean
   multiSelectAllowed?: boolean
+  customTitleStyle?: TextStyle
 }
 
 export const FilterButtonsNew: FunctionComponent<FilterButtonsProps> = (props) => {
@@ -34,7 +36,8 @@ export const FilterButtonsNew: FunctionComponent<FilterButtonsProps> = (props) =
     filters,
     mainFilterTitle = 'Filter',
     applyFilter,
-    multiSelectAllowed = false
+    multiSelectAllowed = false,
+    customTitleStyle = {}
   } = props
 
   const totalFilterCount = filterDetails.numberOfFilters
@@ -101,6 +104,7 @@ export const FilterButtonsNew: FunctionComponent<FilterButtonsProps> = (props) =
                 icon={filter.icon}
                 iconStyle={filter.iconStyle}
                 label={filter.label}
+                customTitleStyle={customTitleStyle}
               />
             )
           }
@@ -122,6 +126,7 @@ export const FilterButtonsNew: FunctionComponent<FilterButtonsProps> = (props) =
           onPress={onViewAllFiltersPress}
           totalFilterCount={totalFilterCount}
           iconPosition={'left'}
+          customTitleStyle={customTitleStyle}
         />
       ) : null}
       {FilterButtons}

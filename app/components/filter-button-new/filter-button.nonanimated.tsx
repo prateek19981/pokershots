@@ -1,5 +1,5 @@
 import React, { forwardRef, memo, Ref, useCallback, useEffect, useImperativeHandle, useRef, useState } from 'react'
-import { View, ImageStyle, Text } from 'react-native'
+import { View, ImageStyle, Text, ViewStyle } from 'react-native'
 
 import { delay } from '../../utils'
 import { CustomImage } from '../custom-image'
@@ -20,6 +20,7 @@ interface IFilterButtonProps {
   isInitialSelected?: boolean
   rightIconName?: string
   label?: string
+  customTitleStyle?: ViewStyle
 }
 
 export interface IFilterButtonRef {
@@ -27,7 +28,7 @@ export interface IFilterButtonRef {
 }
 
 const FilterButtonComponent = forwardRef((props: IFilterButtonProps, ref: Ref<IFilterButtonRef>) => {
-  const { onPress, title, iconPosition, totalFilterCount, filterKey = '', icon, iconStyle, label = '' } = props
+  const { onPress, title, iconPosition, totalFilterCount, filterKey = '', icon, iconStyle, label = '', customTitleStyle } = props
 
   const [isSelected, setIsSelected] = useState(false)
   const animatedValueRef = useRef(0)
@@ -87,7 +88,13 @@ const FilterButtonComponent = forwardRef((props: IFilterButtonProps, ref: Ref<IF
       onPress={() => !!onPress && onPress(filterKey, animatedValueRef.current, label)}
     >
       {icon ? <CustomImage source={icon} style={[styles.FilterIconStyle, iconStyle]} /> : null}
-      <Text style={[styles.TableButtonTitle, isSelected ? styles.TableButtonTitleSelected : styles.TableButtonTitleNotSelected]}>
+      <Text
+        style={[
+          styles.TableButtonTitle,
+          isSelected ? styles.TableButtonTitleSelected : styles.TableButtonTitleNotSelected,
+          customTitleStyle
+        ]}
+      >
         {title}
       </Text>
       {/* {isSelected ? (

@@ -123,6 +123,8 @@ export const AnalyseTaggedHands = () => {
     </CustomTouchableOpacity>
   )
 
+  const ListFooterComponent = () => <View style={styles.EmptyComponent} />
+
   return (
     <>
       <View style={styles.Container}>
@@ -130,21 +132,20 @@ export const AnalyseTaggedHands = () => {
         <View style={styles.FilterContainer}>
           <FilterComponent filterItems={ANALYSE_TAGGED_HANDS_FILTERS} onSelect={() => {}} />
         </View>
-        <ScrollView style={styles.Container}>
+        <ScrollView>
           <CustomInfoBox infoBoxes={INFO_BOXES} customInfoBoxesContainerStyle={styles.InfoBoxContinerStyle} />
           <View style={styles.HandsAndSortButtonContainer}>
             <Text style={styles.HandsText}>{AnalyseTaggedHandsStatic.HandsText}</Text>
             <SortingModalButton selectedSortCategory={selectedSortCategory} onSortingModalShow={onSortingModalShow} />
           </View>
-          <View>
-            <CustomFlashList
-              estimatedItemSize={HAND_SESSION_ITEM_HEIGHT}
-              data={handsData}
-              renderItem={renderItem}
-              keyExtractor={keyExtractor}
-              contentContainerStyle={styles.FlatListContainer}
-            />
-          </View>
+          <CustomFlashList
+            estimatedItemSize={HAND_SESSION_ITEM_HEIGHT}
+            data={handsData}
+            renderItem={renderItem}
+            keyExtractor={keyExtractor}
+            contentContainerStyle={styles.FlatListContainer}
+            ListFooterComponent={ListFooterComponent}
+          />
         </ScrollView>
       </View>
       <SortingModal

@@ -80,7 +80,7 @@ const styles = StyleSheet.create({
     borderRadius: 8
   },
   buttonText: {
-    fontSize: 16,
+    fontSize: 12,
     fontWeight: 'bold',
     color: colors.palette.blueAFF
   },

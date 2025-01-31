@@ -69,9 +69,14 @@ export const HomeDetailCard: React.FC<IHomeDetailCardProps> = ({
     }
     return (
       <View style={styles.TimePlayedContainer}>
-        {components.map((component, index) => (
-          <View key={index}>{component}</View>
-        ))}
+        {components.length ? (
+          components.map((component, index) => <View key={index}>{component}</View>)
+        ) : (
+          <>
+            <Text style={styles.TimePlayed}>0</Text>
+            <Text style={styles.TimePlayedSufix}>m</Text>
+          </>
+        )}
       </View>
     )
   }, [timePlayed])
@@ -82,7 +87,7 @@ export const HomeDetailCard: React.FC<IHomeDetailCardProps> = ({
           <>
             <View style={styles.detailCardHeader}>
               <Text style={styles.detailCardHeaderTitle}>Time Played</Text>
-              <SVGS.HeaderBackIcon height={20}  width={20} style={styles.backIcon}/>
+              <SVGS.HeaderBackIcon height={20} width={20} style={styles.backIcon} />
             </View>
             <View style={styles.detailCardHeader}>{TimePlayedComponent}</View>
           </>

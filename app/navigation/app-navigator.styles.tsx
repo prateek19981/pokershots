@@ -1,5 +1,6 @@
 import { StyleSheet } from 'react-native'
 import { palette } from '../theme'
+import { Device } from '../utils/device'
 
 export const styles = StyleSheet.create({
   rootContainer: { flex: 1 },
@@ -13,7 +14,7 @@ export const styles = StyleSheet.create({
     backgroundColor: palette.blue04,
     borderRadius: 30,
     width: '70%',
-    height: 40,
+    height: 40 * Device.tableScale,
     shadowColor: palette.shadowColor,
     shadowOpacity: 0.2,
     shadowRadius: 5,
@@ -43,9 +44,9 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     flexDirection: 'row',
     borderRadius: 16,
-    height: 32,
-    marginVertical: 4,
-    marginHorizontal: 6,
+    height: 32 * Device.tableScale,
+    marginVertical: 4 * Device.tableScale,
+    marginHorizontal: 6 * Device.tableScale,
     flex: 1
   },
   activeTab: {
@@ -58,8 +59,8 @@ export const styles = StyleSheet.create({
     position: 'absolute',
     bottom: 0, // Position above the tab bar
     right: '8%', // Position on the right
-    width: 40,
-    height: 40,
+    width: 40 * Device.tableScale,
+    height: 40 * Device.tableScale,
     backgroundColor: palette.blueAFF,
     borderRadius: 30,
     justifyContent: 'center',

@@ -36,17 +36,15 @@ export const DetailCardBanner: React.FC<IDetailCardBannerProps> = (props) => {
             <Text style={[styles.BannerSubTitle, customBannerSubTitleStyle]}>{bannerSubTitle}</Text>
           </View>
           {showCheckoutButtonInBanner && (
-            <CustomTouchableOpacity style={styles.bannerButton}>
-              <Text>Checkout</Text>
-              <View style={styles.navigate}>
-                <Icon name={'chevron-right'} size={20} style={styles.CheckoutIcon} color={colors.palette.black} />
+            <CustomTouchableOpacity style={styles.BannerButton}>
+              <Text style={styles.ButtonText}>Checkout</Text>
+              <View style={styles.Navigate}>
+                <Icon name={'chevron-right'} size={20} style={styles.CheckoutIcon} color={colors.palette.blue04} />
               </View>
             </CustomTouchableOpacity>
           )}
         </View>
-        <View>
-          <CustomImage source={bannerImage} style={[styles.BannerImage, customBannerImageStyle]} />
-        </View>
+        <CustomImage source={bannerImage} style={[styles.BannerImage, customBannerImageStyle]} />
       </View>
     </View>
   )

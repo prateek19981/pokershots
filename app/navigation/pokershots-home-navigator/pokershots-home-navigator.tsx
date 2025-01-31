@@ -1,12 +1,10 @@
 import React, { useEffect } from 'react'
 import { Text, View } from 'react-native'
-import { MaterialCommunityIcons as Icon } from '@expo/vector-icons'
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
 import { styles } from './pokershots-home-navigator.styles'
 import { Device } from '@poker-shots/utils'
 import { colors } from '@poker-shots/theme'
 import { useNavigation } from '@react-navigation/native'
-import { SVGS } from '../../assets/svgs'
 import { makeTopTabBarScreenOptions } from '../navigator-styles'
 
 const Tab = createMaterialTopTabNavigator()
@@ -42,7 +40,7 @@ export const PokerShotsHomeNavigator = (props) => {
       initialLayout={styles.InitialLayout}
       initialRouteName={tabName || tabs?.[0].key} // Use tabName or default to the first tab
     >
-      {tabs?.map(({ key, type, icon, label, component: Screen, ...tabProps }) => (
+      {tabs?.map(({ key, type, IconComponent, label, component: Screen, ...tabProps }) => (
         <Tab.Screen
           key={key}
           name={type || ''}
@@ -53,11 +51,7 @@ export const PokerShotsHomeNavigator = (props) => {
           options={{
             tabBarLabel: ({ focused }) => (
               <View style={styles.TabRow}>
-                {key === 'CASH_GAME' ? (
-                  <SVGS.CashGames color={focused ? colors.palette.blue04 : colors.palette.grey909} />
-                ) : (
-                  <Icon name={icon} size={20} color={focused ? colors.palette.blue04 : colors.palette.greyB0B} />
-                )}
+                {IconComponent && <IconComponent fill={focused ? colors.palette.blue04 : colors.palette.grey909} />}
                 <Text style={[styles.TabText, focused && styles.ActiveTabText]}>{label || ''}</Text>
               </View>
             )

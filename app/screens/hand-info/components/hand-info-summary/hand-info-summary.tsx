@@ -112,7 +112,7 @@ export const HandInfoSummary: React.FC<SummaryProps> = (props: SummaryProps) => 
 
   const containerStyle = {}
 
-  const { big_blind, community_cards, community_cards_rit, rit_game, total_pot, summary } = handInfoDetails
+  const { big_blind, community_cards, community_cards_rit, rit_game, total_pot, summary } = handInfoDetails || {}
 
   const communityCards = transformCardMapping(community_cards)
   const CommunityCardsRit = transformCardMapping(community_cards_rit)

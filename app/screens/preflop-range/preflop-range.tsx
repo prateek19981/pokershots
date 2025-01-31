@@ -46,7 +46,13 @@ export const PreflopRange = () => {
       <View style={styles.TagTextContainer}>
         <Text style={styles.TagText}>{'Preflop Ranges for Cash Games'}</Text>
       </View>
-      <ScrollView horizontal={true} showsHorizontalScrollIndicator={false} style={styles.PreflopGridContainer} overScrollMode={'always'}>
+      <ScrollView
+        horizontal={true}
+        showsHorizontalScrollIndicator={false}
+        style={styles.PreflopGridContainer}
+        contentContainerStyle={styles.PaddingRight}
+        overScrollMode={'always'}
+      >
         <PreflopRangeChart isModalVisible={isModalVisible} filterDetails={filterDetails} onItemPress={onItemPress} />
       </ScrollView>
       <PreflopRangeModal ref={preflopModal} onHide={onModalHide} />

@@ -48,7 +48,7 @@ export const SearchAndCompare = (): JSX.Element => {
   }, [refetch])
 
   const debouncedSearch = debounce((text: string) => {
-    if (text.length >= 3 || text.length === 0){
+    if (text.length >= 3 || text.length === 0) {
       setSearchValue(text)
       refetch()
     }
@@ -62,7 +62,7 @@ export const SearchAndCompare = (): JSX.Element => {
   const renderSearchComponent = (): JSX.Element => (
     <View style={styles.SearchContainer}>
       <View style={styles.SearchBox}>
-        <Icon name="search" color={colors.palette.white} size={22} />
+        <Icon name="search" color={colors.palette.white} size={22} style={styles.IconStyle} />
         <TextInput
           style={styles.SearchInput}
           placeholder="Search by username..."
@@ -106,6 +106,7 @@ export const SearchAndCompare = (): JSX.Element => {
           keyExtractor={(_, index) => index.toString()}
           estimatedItemSize={Device.verticalScale(50)}
           containerStyle={styles.InnerList}
+          contentContainerStyle={styles.ContentContainerStyle}
           onEndReached={handleEndReached}
           onEndReachedThreshold={0.5}
           ListEmptyComponent={renderEmptyComponent}

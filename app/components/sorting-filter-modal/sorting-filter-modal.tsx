@@ -18,7 +18,6 @@ type HomeTourneyFilterModalProps = {
 }
 
 export const SortingFilterModal = (props: HomeTourneyFilterModalProps) => {
-
   const { isVisible, onModalClose, filterDetails } = props
   const styles = makeStyles(colors, false)
 
@@ -51,7 +50,7 @@ export const SortingFilterModal = (props: HomeTourneyFilterModalProps) => {
   }, [isVisible])
 
   const updateValue = useCallback((filterName: string, value: boolean | string, key: string) => {
-    setForm(prevForm => {
+    setForm((prevForm) => {
       let newForm: SortingFilterType
       switch (filterName) {
         case 'sortBy':
@@ -66,10 +65,14 @@ export const SortingFilterModal = (props: HomeTourneyFilterModalProps) => {
     })
   }, [])
 
+  const renderDivider = (filterLength: number, index: number) => {
+    return filterLength !== index ? <View style={styles.SelectionBorder} /> : null
+  }
+
   const renderFirstFilterSection = (): JSX.Element => (
     <View style={styles.CheckboxFilterContainer}>
-      {sortByValues.map((el, i) => (
-        <Fragment key={i}>
+      {sortByValues.map((el, index) => (
+        <Fragment key={index}>
           <View style={styles.SelectionContainer}>
             <CheckBox
               title={el.label}
@@ -83,7 +86,7 @@ export const SortingFilterModal = (props: HomeTourneyFilterModalProps) => {
               onPress={() => updateValue('sortBy', el.value, 'sortBy')}
             />
           </View>
-          <View style={styles.SelectionBorder} />
+          {renderDivider(sortByValues.length, index + 1)}
         </Fragment>
       ))}
     </View>
@@ -103,7 +106,9 @@ export const SortingFilterModal = (props: HomeTourneyFilterModalProps) => {
             >
               <CheckBox
                 checkedIcon={<Icon name={'checkbox-checked'} size={20} color={isDark ? colors.palette.whiteEA : colors.palette.blue04} />}
-                uncheckedIcon={<Icon name={'checkbox-unchecked'} size={20} color={isDark ? colors.palette.whiteEA : colors.palette.blue04} />}
+                uncheckedIcon={
+                  <Icon name={'checkbox-unchecked'} size={20} color={isDark ? colors.palette.whiteEA : colors.palette.blue04} />
+                }
                 checked={isSelected}
                 onPress={() => updateValue('gameType', !isSelected, key)}
                 containerStyle={styles.CheckBoxContainerStyle}
@@ -111,7 +116,7 @@ export const SortingFilterModal = (props: HomeTourneyFilterModalProps) => {
                 textStyle={styles.SelectionTitle}
               />
             </CustomTouchableOpacity>
-            <View style={styles.SelectionBorder} />
+            {renderDivider(gameTypeFilterValues.length, index + 1)}
           </Fragment>
         )
       })}
@@ -131,7 +136,9 @@ export const SortingFilterModal = (props: HomeTourneyFilterModalProps) => {
             >
               <CheckBox
                 checkedIcon={<Icon name={'checkbox-checked'} size={20} color={isDark ? colors.palette.whiteEA : colors.palette.blue04} />}
-                uncheckedIcon={<Icon name={'checkbox-unchecked'} size={20} color={isDark ? colors.palette.whiteEA : colors.palette.blue04} />}
+                uncheckedIcon={
+                  <Icon name={'checkbox-unchecked'} size={20} color={isDark ? colors.palette.whiteEA : colors.palette.blue04} />
+                }
                 checked={isSelected}
                 onPress={() => updateValue('stake', !isSelected, key)}
                 containerStyle={styles.CheckBoxContainerStyle}
@@ -139,7 +146,7 @@ export const SortingFilterModal = (props: HomeTourneyFilterModalProps) => {
                 textStyle={styles.SelectionTitle}
               />
             </CustomTouchableOpacity>
-            <View style={styles.SelectionBorder} />
+            {renderDivider(buyInFilterValues.length, index + 1)}
           </Fragment>
         )
       })}
@@ -182,8 +189,8 @@ export const SortingFilterModal = (props: HomeTourneyFilterModalProps) => {
       containerStyle={styles.Container}
     >
       <View style={styles.ModalContainer}>
-        <View style={styles.HeaderContainer} >
-          <Text style={styles.HeaderText} >Filters/Sorting</Text>
+        <View style={styles.HeaderContainer}>
+          <Text style={styles.HeaderText}>Filters/Sorting</Text>
         </View>
         <View style={styles.FilterCategory}>
           <Animated.View style={styles.FilterOptions}>
@@ -225,7 +232,7 @@ export const SortingFilterModal = (props: HomeTourneyFilterModalProps) => {
                     style={[
                       styles.FilterTitle,
                       {
-                        color: isCurrentSection ? (colors.inverseBlackWhiteColor) : (isDark ? colors.palette.greyA2 : colors.palette.grey70)
+                        color: isCurrentSection ? colors.inverseBlackWhiteColor : isDark ? colors.palette.greyA2 : colors.palette.grey70
                       }
                     ]}
                   >

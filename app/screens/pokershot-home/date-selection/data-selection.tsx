@@ -1,11 +1,11 @@
 import React from 'react'
-import { MaterialCommunityIcons as Icon } from '@expo/vector-icons'
 import { styles } from './data-selection.styles'
-import { View, Text, StyleSheet, ViewStyle, TextStyle, Button } from 'react-native'
+import { View, Text, ViewStyle, TextStyle } from 'react-native'
 import { palette } from '@poker-shots/theme'
 import EntypoIcon from '@expo/vector-icons/Entypo'
 import { ToggleConstants } from '../cash-section/use-poker-shot-summary-filter'
 import { CustomTouchableOpacity } from '@poker-shots/components'
+import { SVGS } from '../../../assets/svgs'
 
 type DateSelectionProps = {
   isLast?: boolean
@@ -82,7 +82,7 @@ export const DateSelection: React.FC<DateSelectionProps> = ({
             style={[styles.optionButtonOutline, selectedOption === ToggleConstants.custom && styles.activeOutlineButton]}
             onPress={openDateSelector}
           >
-            <Icon name="calendar-outline" size={20} color={palette.blue04} />
+            <SVGS.CalenderIcon />
             <Text style={[styles.optionTextOutline, selectedOption === ToggleConstants.custom && styles.activeOutlineText]}>
               {selectedOption == ToggleConstants.custom ? dateRangeLabel : 'Custom'}
             </Text>

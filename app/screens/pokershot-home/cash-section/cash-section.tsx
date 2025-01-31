@@ -102,7 +102,6 @@ export const CashComponentSection: React.FC<CashComponentSectionProps> = ({ sect
               bannerSubTitle={CURRENT_CARD_BANNER.subTitle}
               bannerImage={getImage(CURRENT_CARD_BANNER.image)}
               showCheckoutButtonInBanner={true}
-              customBannerImageStyle={styles.TournamentBannerImage}
             />
           )}
         </View>
@@ -151,7 +150,6 @@ export const CashComponentSection: React.FC<CashComponentSectionProps> = ({ sect
               bannerSubTitle={LAST_CARD_BANNER.subTitle}
               bannerImage={getImage('mega_splash')}
               showCheckoutButtonInBanner={true}
-              customBannerImageStyle={styles.TournamentBannerImage}
             />
           )}
           <View style={styles.EmptyView} />

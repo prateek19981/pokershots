@@ -9,7 +9,10 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   TournamentBannerImage: {
-    margin: 10
+    width: 90,
+    height: 90,
+    marginTop: 10,
+    marginRight: 4
   } as ImageStyle,
 
   TournamentBannerTitle: {

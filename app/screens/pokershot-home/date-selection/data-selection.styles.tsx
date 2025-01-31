@@ -13,8 +13,8 @@ export const styles = StyleSheet.create({
     flex: 1
   },
   toggle: {
-    height: 24,
-    width: 24,
+    height: 23,
+    width: 23,
     borderRadius: 12,
     backgroundColor: colors.palette.white
   },
@@ -45,11 +45,11 @@ export const styles = StyleSheet.create({
   optionButtonOutline: {
     flexDirection: 'row',
     alignItems: 'center',
-    paddingVertical: 3,
-    paddingHorizontal: 6,
+    paddingVertical: 4,
+    paddingHorizontal: 8,
     borderWidth: 1,
     borderColor: colors.palette.blue04,
-    borderRadius: 10
+    borderRadius: 6
   },
   activeButton: {
     backgroundColor: colors.palette.blue06
@@ -62,7 +62,7 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.blueF4
   },
   optionText: {
-    fontSize: 14,
+    fontSize: 11,
     color: colors.palette.white,
     fontWeight: '400',
     paddingHorizontal: 8
@@ -74,7 +74,7 @@ export const styles = StyleSheet.create({
     color: colors.palette.white
   },
   optionTextOutline: {
-    fontSize: 14,
+    fontSize: 10,
     color: colors.palette.blue04,
     fontWeight: '500',
     marginLeft: 4

@@ -1,7 +1,7 @@
 import React, { FC, useMemo } from 'react'
 import { View } from 'react-native'
 import { ProfileHeader, LoaderView, NetworkError } from '@poker-shots/components'
-import { getAvatarImage, getImage } from '@poker-shots/assets'
+import { getAvatarImage, getImage, SVGS } from '@poker-shots/assets'
 import { styles } from './pokershot-home.style'
 import { CashComponentSection } from './cash-section/cash-section'
 import { useQuery } from '@tanstack/react-query'
@@ -67,14 +67,14 @@ export const PokerShotHome: FC<PokerShotsHomeProps> = (props) => {
     {
       key: 'CASH_GAME',
       type: 'CASH_GAME',
-      icon: 'cash-multiple',
+      IconComponent: SVGS.CashGames,
       label: 'Cash Games',
       component: () => <CashComponentSection sections={sections} isTournament={false} />
     },
     {
       key: 'TOURNAMENTS',
       type: 'TOURNAMENTS',
-      icon: 'trophy-outline',
+      IconComponent: SVGS.TournamenHomeIcon,
       label: 'Tournaments',
       component: () => <CashComponentSection sections={sections} isTournament={true} />
     }

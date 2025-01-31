@@ -31,8 +31,7 @@ export const styles = StyleSheet.create({
 
   FilterContainer: {
     flexGrow: 0,
-    marginTop: 12,
-    marginHorizontal: 12
+    marginTop: 12
   } as ViewStyle,
 
   PreflopActionsContainer: {
@@ -60,7 +59,8 @@ export const styles = StyleSheet.create({
   PreflopActionItemValue: {
     fontSize: 12,
     fontFamily: fonts.bold,
-    color: colors.palette.black212
+    color: colors.palette.black212,
+    textAlign: 'center'
   } as TextStyle,
 
   PreflopActionItemKey: {
@@ -102,5 +102,13 @@ export const styles = StyleSheet.create({
     height: 1,
     backgroundColor: colors.palette.greyE9E,
     marginHorizontal: 16
-  } as ViewStyle
+  } as ViewStyle,
+
+  Padding: {
+    paddingLeft: 16
+  },
+
+  TitleStyle: {
+    fontSize: 10
+  }
 })

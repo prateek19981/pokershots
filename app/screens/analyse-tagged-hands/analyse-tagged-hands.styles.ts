@@ -29,7 +29,7 @@ export const styles = StyleSheet.create({
   },
 
   Container: {
-    height: '100%',
+    flex: 1,
     backgroundColor: colors.palette.grayF9
   } as ViewStyle,
 
@@ -46,7 +46,8 @@ export const styles = StyleSheet.create({
     color: colors.palette.black212,
     fontSize: 16,
     fontFamily: fonts.bold,
-    fontWeight: '700'
+    fontWeight: '700',
+    marginLeft: 1
   } as TextStyle,
 
   Switch: {
@@ -60,7 +61,6 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   FlatListContainer: {
-    paddingBottom: 100,
     paddingHorizontal: 16
   } as ViewStyle,
 
@@ -86,5 +86,9 @@ export const styles = StyleSheet.create({
 
   InfoBoxContinerStyle: {
     padding: 16
-  } as ViewStyle
+  } as ViewStyle,
+
+  EmptyComponent: {
+    marginBottom: 16
+  }
 })

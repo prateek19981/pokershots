@@ -1,5 +1,6 @@
 import { StyleSheet, ViewStyle, TextStyle, ImageStyle } from 'react-native'
 import { colors, fonts } from '@poker-shots/theme'
+import { Device } from '../../utils/device'
 
 export const styles = StyleSheet.create({
   BannerContainer: {
@@ -13,7 +14,8 @@ export const styles = StyleSheet.create({
   BannerContentContainer: {
     borderRadius: 16,
     flexDirection: 'row',
-    justifyContent: 'space-between'
+    justifyContent: 'space-between',
+    alignItems: 'center'
   } as ViewStyle,
 
   BannerDecoratorImage: {
@@ -27,32 +29,36 @@ export const styles = StyleSheet.create({
   BannerContent: {
     padding: 16,
     flexDirection: 'column',
+    alignItems: 'flex-start',
     gap: 8
   } as ViewStyle,
 
-  bannerButton: {
+  BannerButton: {
     flexDirection: 'row',
     gap: 8,
     backgroundColor: colors.palette.black000,
     justifyContent: 'space-between',
     alignItems: 'center',
-    width: 100,
     paddingHorizontal: 8,
     paddingVertical: 4,
     borderRadius: 16,
     fontSize: 12
   },
 
-  navigate: {
+  Navigate: {
     backgroundColor: colors.palette.white,
     borderRadius: 32,
     height: 16,
-    width: 16
+    width: 16,
+    alignItems: 'center',
+    justifyContent: 'center'
   },
 
   CheckoutIcon: {
     justifyContent: 'center',
-    alignItems: 'center'
+    alignItems: 'center',
+    marginTop: Device.isAndroid ? -2 : 0,
+    marginLeft: -2
   },
 
   BannerTitle: {
@@ -71,5 +77,12 @@ export const styles = StyleSheet.create({
     height: 100,
     width: 100,
     marginRight: 16
-  } as ImageStyle
+  } as ImageStyle,
+
+  ButtonText: {
+    fontSize: 12,
+    fontWeight: '500',
+    color: colors.palette.blue04,
+    marginRight: 2
+  }
 })

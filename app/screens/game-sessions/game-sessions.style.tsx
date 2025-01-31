@@ -28,7 +28,7 @@ export const styles = StyleSheet.create({
 
   FilterContainer: {
     backgroundColor: colors.screenBackgroundColorHigh,
-    paddingVertical: 16,
+    paddingVertical: 10,
     paddingLeft: 16
   } as ViewStyle,
 
@@ -124,16 +124,25 @@ export const styles = StyleSheet.create({
     fontWeight: '400',
     color: colors.palette.gre7A7
   },
-  chartHeaderText: {
+  ChartHeaderText: {
     alignSelf: 'flex-start',
     paddingLeft: 16,
     fontSize: 10,
     fontWeight: '600',
     color: colors.palette.grey4D5
   },
-  chartHeaderSubText: {
+
+  ChartHeaderSubText: {
     fontSize: 12,
     fontWeight: '600',
     color: colors.palette.green0F
+  },
+
+  Width: {
+    width: '100%'
+  },
+
+  Padding: {
+    paddingTop: 0
   }
 })

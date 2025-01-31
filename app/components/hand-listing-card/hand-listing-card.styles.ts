@@ -1,4 +1,3 @@
-
 import { colors, fonts } from '@poker-shots/theme'
 import { Device } from '@poker-shots/utils'
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
@@ -22,8 +21,8 @@ export const styles = StyleSheet.create({
   NewTagContainerHeader: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 8
-
+    gap: 8,
+    marginBottom: 8
   } as ViewStyle,
 
   IconContainer: {
@@ -277,8 +276,7 @@ export const styles = StyleSheet.create({
   },
 
   NewTagContainer: {
-    flexDirection: 'column',
-    gap: 16
+    flexDirection: 'column'
   },
 
   NewTagHeading: {
@@ -287,7 +285,6 @@ export const styles = StyleSheet.create({
     color: colors.palette.blue04,
     fontStyle: 'normal',
     lineHeight: 24
-
   },
 
   ModalInput: {
@@ -303,31 +300,29 @@ export const styles = StyleSheet.create({
     marginTop: 8,
     flexDirection: 'row',
     justifyContent: 'space-between',
-    marginBottom: 16,
     width: '100%',
     paddingTop: 8,
     paddingHorizontal: 16,
-    paddingBottom: 8
-
+    paddingBottom: Device.insetBottom / 2 + 16
   },
 
   ModalButton: {
+    flex: 1,
     backgroundColor: colors.palette.blue04,
     paddingVertical: 12,
     paddingHorizontal: 20,
     borderRadius: 8,
     marginLeft: 12,
-    width: 156,
     height: 48,
     borderColor: colors.palette.blue04
   },
 
   EditModal: {
+    flex: 1,
     backgroundColor: colors.palette.white,
     paddingVertical: 12,
     paddingHorizontal: 20,
     borderRadius: 8,
-    width: 156,
     height: 48,
     borderWidth: 1,
     color: colors.palette.blue04,

@@ -144,8 +144,13 @@ export const PreflopRangeModal = forwardRef(({ onHide }: { onHide?: () => void }
         }`}</Text>
       </View>
       <View style={styles.Container}>
-        <ScrollView style={styles.FilterContainer} horizontal showsHorizontalScrollIndicator={false}>
-          <FilterButtonsNew filters={PREFLOP_RANGE_MODAL_FILTERS} filterDetails={filterDetails} applyFilter={applyFilter} />
+        <ScrollView style={styles.FilterContainer} horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.Padding}>
+          <FilterButtonsNew
+            filters={PREFLOP_RANGE_MODAL_FILTERS}
+            filterDetails={filterDetails}
+            applyFilter={applyFilter}
+            customTitleStyle={styles.TitleStyle}
+          />
         </ScrollView>
         <PreflopActionsComponent headingText={'My preflop actions:'} preflopActionData={preflopRangeData?.userCards} />
         <View style={styles.LineBreak} />

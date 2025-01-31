@@ -38,7 +38,7 @@ export const styles = StyleSheet.create({
     marginVertical: 10
   },
   Title: {
-    fontSize: 18,
+    fontSize: 16,
     fontWeight: 'bold',
     marginBottom: 5,
     marginRight: 4,
