@@ -2,13 +2,18 @@ import React, { useState, JSX } from 'react'
 import { styles } from '../hand-listing-card.styles'
 import { getImage } from '@poker-shots/assets'
 import { CustomImage } from '../../custom-image'
-import { Text, View, Modal, TextInput, KeyboardAvoidingView, Platform, TouchableWithoutFeedback, Keyboard } from 'react-native'
+import { Text, View, Modal, TextInput, KeyboardAvoidingView, Platform, TouchableWithoutFeedback, Keyboard, Alert } from 'react-native'
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
 import { Tag, TagsResponse } from '../hand-listing.props'
 import { Api, AppConfig } from '@poker-shots/services'
 import { SaveTagResponse } from './hand-tagging-modal.props'
 import { CustomTouchableOpacity } from '../../custom-touchable-opacity'
 import Entypo from '@expo/vector-icons/Entypo'
+import AnalyseTaggedHandIcon from '../../../assets/svgs/analyse-tagged-hand-icon.svg.tsx'
+import AddHandTagIcon from '../../../assets/svgs/add-hand-tag-icon.svg.tsx'
+import { colors } from '@poker-shots/theme'
+import { Shadow } from 'react-native-shadow-2'
+import HandTaggingModalTagIcon from '../../../assets/svgs/hand-tagged-modal-tag-icon.svg.tsx'
 
 interface IHandTaggingModalProps {
   editingTag: boolean
@@ -24,8 +29,12 @@ export const HandTaggingModal: React.FC<IHandTaggingModalProps> = (props: IHandT
     selectedTags: [] as Tag[],
     newTagName: ''
   })
+  const [isInputFocussed, setIsInputFocussed] = useState(false)
+
+  const [openInput, setOpenInput] = useState(false)
 
   const handleTagStateUpdate = (updates: Partial<typeof tagState>) => {
+    console.log('updates', updates)
     setTagState((prev) => ({ ...prev, ...updates }))
   }
   const fetchUserTags = async (): Promise<TagsResponse> => {
@@ -38,6 +47,10 @@ export const HandTaggingModal: React.FC<IHandTaggingModalProps> = (props: IHandT
     queryFn: fetchUserTags,
     enabled: editingTag
   })
+
+  const handleOpenInput = () => {
+    setOpenInput(true)
+  }
 
   const handleCancelEdit = () => {
     setEditingTag(false)
@@ -81,52 +94,76 @@ export const HandTaggingModal: React.FC<IHandTaggingModalProps> = (props: IHandT
   return (
     <Modal visible={!!editingTag} animationType="slide" transparent>
       <KeyboardAvoidingView style={styles.ModalContainer} behavior={Platform.OS === 'ios' ? 'padding' : 'height'}>
-        <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
-          <View style={styles.ModalContent}>
-            <View style={styles.ModalHeader}>
-              <Text style={styles.ModalTitle}>Add Hand to existing tags</Text>
-            </View>
-            <View style={styles.TagsContainer}>
-              {isLoading ? (
-                <Text>Loading...</Text>
-              ) : (
-                tagsData?.map((tag: Tag, id: number) => (
-                  <CustomTouchableOpacity onPress={() => onTagSelect(tag)} key={id}>
-                    {selectedTags.includes(tag) ? (
-                      <View style={styles.TagHolderSelected}>
-                        <Text style={styles.TagText}>{tag.tag}</Text>
-                        <Entypo name="cross" size={20} style={styles.CrossIcon} />
-                      </View>
-                    ) : (
-                      <View style={styles.TagHolder}>
-                        <Text style={styles.TagText}>{tag.tag}</Text>
-                      </View>
-                    )}
+        <TouchableWithoutFeedback onPress={Keyboard.dismiss} >
+          <View style={{backgroundColor: colors.palette.white,width: '100%'}}>
+            <View style={styles.ModalContent}>
+              <View style={styles.ModalHeader}>
+                <HandTaggingModalTagIcon width={24} height={24}/>
+                <Text style={styles.ModalTitle}>Add Hand to existing tags</Text>
+
+              </View>
+              <View style={styles.TagsContainer}>
+                {isLoading
+                  ? (
+                    <Text>Loading...</Text>
+                  )
+                  : (
+                    tagsData?.map((tag: Tag, id: number) => (
+                      <CustomTouchableOpacity onPress={() => onTagSelect(tag)} key={id}>
+                        {selectedTags.includes(tag)
+                          ? (
+                            <View style={styles.TagHolderSelected}>
+                              <Text style={styles.TagText}>{tag.tag}</Text>
+                              <Entypo name="cross" size={20} style={styles.CrossIcon} />
+                            </View>
+                          )
+                          : (
+                            <View style={styles.TagHolder}>
+                              <Text style={styles.TagText}>{tag.tag}</Text>
+                            </View>
+                          )}
+                      </CustomTouchableOpacity>
+                    ))
+                  )}
+              </View>
+              <View style={styles.NewTagContainer}>
+                <View style={styles.NewTagContainerHeader}>
+                  <Text style={styles.NewTagHeading}>Create New Tag</Text>
+                  <CustomTouchableOpacity onPress={handleOpenInput}>
+                    {!openInput && <AddHandTagIcon height={24} width={24}/>}
                   </CustomTouchableOpacity>
-                ))
-              )}
+                </View>
+                {
+                  openInput && <TextInput
+                    style={[styles.ModalInput, isInputFocussed && styles.ModalInputFocused]}
+                    value={newTagName}
+                    onChangeText={(text) => {setTagState(p => ({...p, newTagName: text}))}}
+                    onFocus={() => setIsInputFocussed(true)}
+                    onBlur={() => setIsInputFocussed(false)}
+                    placeholder="Enter your tag name"
+                    placeholderTextColor="rgba(100, 102, 104, 0.4)"
+                  />
+
+                }
+
+              </View>
+
             </View>
-            <View style={styles.NewTagContainer}>
-              <Text style={styles.NewTagHeading}>Create New Tag</Text>
-              <TextInput
-                style={styles.ModalInput}
-                value={newTagName}
-                autoFocus
-                onChangeText={(text) => handleTagStateUpdate({ newTagName: text })}
-                placeholder="Enter your tag name"
-                placeholderTextColor="#646668"
-              />
-            </View>
-            <View style={styles.ModalButtonContainer}>
-              <CustomTouchableOpacity style={styles.EditModal} onPress={handleCancelEdit}>
-                <Text style={styles.BtnCancel}>Cancel</Text>
-              </CustomTouchableOpacity>
-              <CustomTouchableOpacity style={styles.ModalButton} onPress={handleSaveTag}>
-                <Text style={styles.ModalButtonText}>Save</Text>
-              </CustomTouchableOpacity>
-            </View>
+            <Shadow >
+              <View style={styles.ModalButtonContainer}>
+                <CustomTouchableOpacity style={styles.EditModal} onPress={handleCancelEdit}>
+                  <Text style={styles.BtnCancel}>Cancel</Text>
+                </CustomTouchableOpacity>
+                <CustomTouchableOpacity style={styles.ModalButton} onPress={handleSaveTag}>
+                  <Text style={styles.ModalButtonText}>Save</Text>
+                </CustomTouchableOpacity>
+
+              </View>
+            </Shadow>
+
           </View>
         </TouchableWithoutFeedback>
+
       </KeyboardAvoidingView>
     </Modal>
   )

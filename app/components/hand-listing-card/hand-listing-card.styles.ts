@@ -1,3 +1,4 @@
+
 import { colors, fonts } from '@poker-shots/theme'
 import { Device } from '@poker-shots/utils'
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
@@ -8,11 +9,21 @@ export const styles = StyleSheet.create({
     justifyContent: 'space-between',
     alignItems: 'center'
   } as ViewStyle,
+  ModalInputFocused: {
+    borderColor: colors.palette.blue04
+  } as ViewStyle,
 
   FlexCardsContainer: {
     flexDirection: 'row',
     alignItems: 'flex-end',
     justifyContent: 'space-evenly'
+  } as ViewStyle,
+
+  NewTagContainerHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8
+
   } as ViewStyle,
 
   IconContainer: {
@@ -28,7 +39,10 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     gap: 4
   },
-
+  placeHolderStyles: {
+    fontWeight: '500',
+    fontSize: 14
+  },
   BookmarkIcon: {
     height: 20,
     width: 20
@@ -255,12 +269,16 @@ export const styles = StyleSheet.create({
 
   NewTagContainer: {
     flexDirection: 'column',
-    gap: 8
+    gap: 16
   },
 
   NewTagHeading: {
-    fontSize: 14,
-    fontWeight: '600'
+    fontSize: 16,
+    fontWeight: '500',
+    color: colors.palette.blue04,
+    fontStyle: 'normal',
+    lineHeight: 24
+
   },
 
   ModalInput: {
@@ -268,13 +286,20 @@ export const styles = StyleSheet.create({
     borderColor: colors.palette.greyCC,
     padding: 12,
     marginBottom: 8,
-    borderRadius: 8
+    borderRadius: 8,
+    color: colors.palette.blue04
   },
 
   ModalButtonContainer: {
     marginTop: 8,
     flexDirection: 'row',
-    justifyContent: 'space-between'
+    justifyContent: 'space-between',
+    marginBottom: 16,
+    width: '100%',
+    paddingTop: 8,
+    paddingHorizontal: 16,
+    paddingBottom: 8
+
   },
 
   ModalButton: {
@@ -284,7 +309,8 @@ export const styles = StyleSheet.create({
     borderRadius: 8,
     marginLeft: 12,
     width: 156,
-    height: 48
+    height: 48,
+    borderColor: colors.palette.blue04
   },
 
   EditModal: {
@@ -295,13 +321,15 @@ export const styles = StyleSheet.create({
     width: 156,
     height: 48,
     borderWidth: 1,
-    color: colors.palette.black
+    color: colors.palette.blue04,
+    borderColor: colors.palette.blue04
   },
 
   BtnCancel: {
     fontSize: 16,
     textAlign: 'center',
-    color: colors.palette.black
+    color: colors.palette.blue04,
+    borderColor: colors.palette.blue04
   },
 
   btnDelete: {

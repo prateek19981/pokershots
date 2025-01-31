@@ -16,6 +16,8 @@ import PreflopIcon from './pre-flop-icon.svg.tsx'
 import SearchOpponentsIcon from './search-opponents-icon.svg.tsx'
 import TournamentIcon from './tournament-icon.svg.tsx'
 import BookMarkIcon from './bookmark-icon.svg.tsx'
+import AddHandTagIcon from './add-hand-tag-icon.svg.tsx'
+import HandTaggingModalTagIcon from './hand-tagged-modal-tag-icon.svg.tsx'
 
 export const SVGS = {
   HeaderBackIcon,
@@ -35,5 +37,7 @@ export const SVGS = {
   TournamentIcon,
   CashGames,
   HandsPlayed,
-  BookMarkIcon
+  BookMarkIcon,
+  AddHandTagIcon,
+  HandTaggingModalTagIcon
 }
