@@ -100,8 +100,10 @@ export const styles = StyleSheet.create({
   },
 
   ModalBody: {
+    fontSize: 16,
     marginBottom: 20,
-    textAlign: 'center'
+    textAlign: 'center',
+    paddingHorizontal: 32
   },
 
   ModalInput: {
@@ -116,23 +118,22 @@ export const styles = StyleSheet.create({
     justifyContent: 'space-between'
   },
   ModalButton: {
+    flex: 1,
     backgroundColor: colors.palette.blue04,
     paddingVertical: 12,
     paddingHorizontal: 20,
     borderRadius: 8,
-    marginLeft: 12,
-    width: 156,
     height: 48
   },
 
   EditModal: {
+    flex: 1,
     backgroundColor: colors.palette.white,
     paddingVertical: 12,
     paddingHorizontal: 20,
     borderRadius: 8,
-    marginLeft: 12,
-    width: 156,
     height: 48,
+    marginRight: 16,
     borderWidth: 1,
     color: colors.palette.black
   },

@@ -163,35 +163,42 @@ export const EditTagsScreen: React.FC = () => {
 
   const { editingTag, deletingTag, newTagName, isEditingTagLoading, isDeletingTagLoading } = tagState
 
-  const renderItem = useCallback(({ item, index}) => <View key={index} style={styles.TagItem}>
-    <View style={styles.TagNameContainer}>
-      <CustomImage source={getImage('tag_icon')} resizeMode="contain" style={styles.TagIcon} />
-      <Text style={styles.TagText}>{item.tag}</Text>
-    </View>
-    <View style={styles.ActionContainer}>
-      <CustomTouchableOpacity style={styles.ActionButton} onPress={() => handleTagUpdates(item, 'edit')}>
-        <CustomImage source={getImage('edit_icon')} resizeMode="contain" style={styles.TagIcon} />
-      </CustomTouchableOpacity>
-      <CustomTouchableOpacity style={styles.ActionButton} onPress={() => handleTagUpdates(item, 'delete')}>
-        <CustomImage source={getImage('delete_icon')} resizeMode="contain" style={styles.TagIcon} />
-      </CustomTouchableOpacity>
-    </View>
-  </View>, [])
+  const renderItem = useCallback(
+    ({ item, index }) => (
+      <View key={index} style={styles.TagItem}>
+        <View style={styles.TagNameContainer}>
+          <CustomImage source={getImage('tag_icon')} resizeMode="contain" style={styles.TagIcon} />
+          <Text style={styles.TagText}>{item.tag}</Text>
+        </View>
+        <View style={styles.ActionContainer}>
+          <CustomTouchableOpacity style={styles.ActionButton} onPress={() => handleTagUpdates(item, 'edit')}>
+            <CustomImage source={getImage('edit_icon')} resizeMode="contain" style={styles.TagIcon} />
+          </CustomTouchableOpacity>
+          <CustomTouchableOpacity style={styles.ActionButton} onPress={() => handleTagUpdates(item, 'delete')}>
+            <CustomImage source={getImage('delete_icon')} resizeMode="contain" style={styles.TagIcon} />
+          </CustomTouchableOpacity>
+        </View>
+      </View>
+    ),
+    []
+  )
 
-  const EmptyView = () => <View style={styles.EmptyContainer}>
-    <EmptyMessage/>
-  </View>
+  const EmptyView = () => (
+    <View style={styles.EmptyContainer}>
+      <EmptyMessage />
+    </View>
+  )
 
   return (
     <View style={styles.Container}>
       <ScreenHeader title={'Edit Tags'} />
-      {isLoading
-        ? <>
+      {isLoading ? (
+        <>
           <ListShimmerCardLoader />
           <ListShimmerCardLoader />
           <ListShimmerCardLoader />
         </>
-        :
+      ) : (
         <FlatList
           data={data || []}
           renderItem={renderItem}
@@ -200,7 +207,7 @@ export const EditTagsScreen: React.FC = () => {
           showsVerticalScrollIndicator={false}
           ListEmptyComponent={EmptyView}
         />
-      }
+      )}
 
       {editingTag && (
         <Modal visible={!!editingTag} animationType="slide" transparent>
@@ -233,14 +240,13 @@ export const EditTagsScreen: React.FC = () => {
               <View style={styles.ModalDelete}>
                 <CustomImage source={getImage('delete_icon')} resizeMode="contain" style={styles.ConfirmDelete} />
               </View>
-              <Text style={styles.ModalBody}>Are you sure you want to delete the tag?</Text>
-              <Text style={styles.ModalBody}>{deletingTag.tag}</Text>
+              <Text style={styles.ModalBody}>Removing “{deletingTag.tag}” will delete it from your saved list?</Text>
               <View style={styles.ModalButtonContainer}>
                 <CustomTouchableOpacity style={styles.EditModal} onPress={() => handleTagUpdates(null, 'cancel')}>
                   <Text style={styles.ModalCancelBtn}>Cancel</Text>
                 </CustomTouchableOpacity>
                 <CustomTouchableOpacity style={styles.ModalButton} onPress={() => handleTagUpdates(deletingTag, 'confirm')}>
-                  <Text style={styles.BtnDelete}>{isDeletingTagLoading ? 'Deleting tag...' : 'Delete'}</Text>
+                  <Text style={styles.BtnDelete}>{isDeletingTagLoading ? 'Deleting tag...' : 'Yes, Delete'}</Text>
                 </CustomTouchableOpacity>
               </View>
             </View>
