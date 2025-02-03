@@ -21,13 +21,6 @@ interface IHandInfo {
     }
   }
 }
-const tagsDetails: Array<TagsDetailsItem> = [
-  { key: 'tagTopHand', title: 'Top Hand', order: 1, isTagImage: true },
-  { key: 'tagSupremeHand', title: 'Supreme Hand', order: 2, isTagImage: true },
-  { key: 'tagBestHand', title: 'Best Hand', order: 3, isTagImage: false },
-  { key: 'tagBadBeatGiven', title: 'Bad Beat Given', order: 4, isTagImage: false },
-  { key: 'tagBadBeatGiven', title: 'Bad Beat Given', order: 5, isTagImage: false }
-]
 
 export const HandInfo: React.FC<IHandInfo> = ({ route }) => {
   const { handData } = route?.params || {}
@@ -61,6 +54,8 @@ export const HandInfo: React.FC<IHandInfo> = ({ route }) => {
     queryKey: [`hand-info-details-${handData.handId}`],
     queryFn: fetchHandInfoDetails
   })
+
+  const tagsDetails: Array<TagsDetailsItem> = data?.[0]?.user_tag
 
   const { data: handReplayerData, error: errorInHandReplayerData } = useQuery({
     queryKey: [`replayer-${handData.handId}-${handData.sessionId}`],
