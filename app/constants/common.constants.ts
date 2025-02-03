@@ -11,7 +11,7 @@ export const FAQ_TABS = {
   },
   glossary: {
     name: 'glossary',
-    label: 'GLOSSARY'
+    label: 'Glossary of Terms'
   }
 }
 

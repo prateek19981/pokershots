@@ -34,7 +34,15 @@ export const makeTopTabBarScreenOptions = (
   },
   tabBarStyle: {
     backgroundColor: colors.tabBarBackgroundColor,
-    height: tabBarHeight
+    height: tabBarHeight,
+    shadowColor: colors.palette.shadowColor,
+    shadowOffset: {
+      width: 0,
+      height: 1
+    },
+    shadowOpacity: 0.25,
+    shadowRadius: 3.84,
+    elevation: 4.5
   },
   lazyPreloadDistance: 0,
   ...(customOptions || {})
