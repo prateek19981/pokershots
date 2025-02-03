@@ -86,7 +86,6 @@ export const Tooltip: FC<TooltipProps> = memo(
               if (isVisible) {
                 onClose?.()
               }
-              console.log('TOOL?TIP', toggleValue)
               if (toggleValue === undefined) {
                 setIsVisible((prev) => !prev)
               } else {
@@ -264,7 +263,6 @@ export const Tooltip: FC<TooltipProps> = memo(
     useImperativeHandle(ref, () => ({ toggleTooltip }))
 
     const onRequestClose = (): void => {
-      console.log('onrequest close')
       setIsVisible(false)
       onClose?.()
     }
