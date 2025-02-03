@@ -1,55 +1,38 @@
-import React, { useMemo } from 'react'
+import React from 'react'
 import { SVGS } from '@poker-shots/assets'
 import { CustomImageSource, ScreenHeader } from '@poker-shots/components'
-import { palette } from '@poker-shots/theme'
-import { View, Text, ImageBackground } from 'react-native'
-import { SafeAreaView } from 'react-native-safe-area-context'
+import { colors } from '@poker-shots/theme'
+import { View, Text, ImageBackground, TouchableOpacity } from 'react-native'
 import { styles } from './profile-header.style'
+import { useNavigation } from '@react-navigation/native'
 
 interface ProfileCardProps {
   userDetails: Partial<{
     profilePicture: CustomImageSource
     username: string
-    skillScore: number
-    rank: string
     backgroundImage: CustomImageSource
+    skillScore: number
     scoreDiff: number
+    skillScoreRank: number
+    rankDiff: number
   }>
 }
 
-enum TriangleDirection {
-  UP,
-  DOWN
-}
-
 interface TriangleProps {
-  color?: string
-  size?: number
-  direction?: TriangleDirection
-  edgeRadius?: number
+  changeValue
 }
 
-export const TriangleView: React.FC<TriangleProps> = ({ color = '#000', size = 50, direction = TriangleDirection.UP, edgeRadius = 3 }) => {
-  const isUp = direction === TriangleDirection.UP
+export const TriangleView: React.FC<TriangleProps> = ({ changeValue }) => {
 
-  const triangleStyles = useMemo(() => ({
-    borderBottomColor: isUp ? color : palette.transparent,
-    borderTopColor: isUp ? palette.transparent : color,
-    borderLeftWidth: size / 2,
-    borderRightWidth: size / 2,
-    borderBottomWidth: isUp ? size : 0,
-    borderTopWidth: isUp ? 0 : size,
-    borderRadius: edgeRadius
-  }), [isUp, color, size, edgeRadius])
-
-  return (
-    <View
-      style={[
-        styles.triangle,
-        triangleStyles
-      ]}
-    />
-  )
+  if (changeValue > 0) {
+    return <SVGS.RoundedTriangleIcon fill={colors.palette.green65}/>
+  } else if (changeValue < 0) {
+    return <SVGS.RoundedTriangleIcon fill={colors.palette.redD5} style={styles.negativeChangeTriangle}/>
+  }
+  return <View style={styles.noChangeTriangleContainer}>
+    <SVGS.RoundedTriangleIcon fill={colors.palette.orange}/>
+    <SVGS.RoundedTriangleIcon fill={colors.palette.orange} style={styles.noChangeTriangle}/>
+  </View>
 }
 
 export const ProfileHeader: React.FC<ProfileCardProps> = ({ userDetails }) => {
@@ -58,30 +41,43 @@ export const ProfileHeader: React.FC<ProfileCardProps> = ({ userDetails }) => {
     username,
     skillScore,
     backgroundImage,
-    scoreDiff
+    scoreDiff,
+    skillScoreRank,
+    rankDiff
   } = userDetails || {}
 
-  const arrowDirection = scoreDiff >= 0 ? TriangleDirection.UP : TriangleDirection.DOWN
-  const arrowColour = scoreDiff >= 0 ? palette.green65 : palette.red4C
+  const navigation = useNavigation()
 
   return (
     <ImageBackground source={backgroundImage} style={styles.background} resizeMode='stretch'>
-      <ScreenHeader title='' containerStyle={styles.headerContainerStyle} />
+      {/** comment ScreenHeader when pokershot is from bottom tab bar */}
+      <ScreenHeader title='Pokershots' containerStyle={styles.headerContainerStyle} />
       <View style={styles.container}>
         <SVGS.CircleGradientIcon imageSource={profilePicture} imageStyle={styles.profilePicture} />
         <View style={styles.profileContainer}>
           <Text style={styles.username}>{username}</Text>
-          <View style={styles.infoContainer}>
+          <TouchableOpacity activeOpacity={0.7} style={styles.infoContainer} onPress={() => navigation.navigate('PoyLeaderboard')}>
             <View style={styles.pill}>
-              <Text style={styles.label}>
-                Skill Score:
-              </Text>
-              <Text style={styles.value}>{skillScore}</Text>
-              {scoreDiff !== 0
-                && <TriangleView size={15} color={arrowColour} direction={arrowDirection} />
-              }
+              <>
+                <Text style={styles.label}>
+                  POY Points:
+                </Text>
+                <Text style={styles.value}>{skillScore}</Text>
+                <TriangleView changeValue={scoreDiff} />
+              </>
+              <View style={styles.seprator} />
+              <>
+                <Text style={styles.label}>
+                  Rank:
+                </Text>
+                <Text style={styles.value}>{skillScoreRank}</Text>
+                <TriangleView changeValue={rankDiff} />
+              </>
+              <View style={styles.arrowContainer}>
+                <SVGS.HeaderBackIcon height={16} width={16} fill={colors.palette.greyBDB}/>
+              </View>
             </View>
-          </View>
+          </TouchableOpacity>
         </View>
       </View>
     </ImageBackground>

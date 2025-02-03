@@ -9,18 +9,21 @@ export const styles = StyleSheet.create({
   background: {
     width: '100%',
     resizeMode: 'contain',
-    height: CONTAINER_HEIGHT,
+    minHeight: CONTAINER_HEIGHT,
     backgroundColor: colors.palette.white
   },
   container: {
     paddingHorizontal: 36,
-    paddingVertical: 36,
+    paddingTop: 32,
+    paddingBottom: 24,
     flexDirection: 'row',
     alignItems: 'center',
     gap: 8,
-    minHeight: Device.isWeb ? 165 : Device.verticalScale(40),
-    width: '100%',
-    bottom: 24
+    width: '100%'
+
+    // uncomment this styles when pokershot is from bottom tab bar
+    // paddingTop: HEADER_HEIGHT,
+    // minHeight: Device.isWeb ? 165 : Device.verticalScale(40)
   },
   profilePicture: {
     width: 70,
@@ -34,8 +37,7 @@ export const styles = StyleSheet.create({
     gap: 8
   },
   infoContainer: {
-    flexDirection: 'row',
-    gap: 10
+    flexDirection: 'row'
   },
   username: {
     fontSize: 16,
@@ -43,18 +45,36 @@ export const styles = StyleSheet.create({
     color: colors.palette.white
   },
   pill: {
-    paddingHorizontal: 10,
-    paddingVertical: 8,
+    paddingLeft: 8,
+    paddingRight: 4,
+    paddingVertical: 4,
     borderRadius: 100,
     backgroundColor: colors.palette.black004D,
     flexDirection: 'row',
     justifyContent: 'center',
-    alignItems: 'center',
-    gap: 5
+    alignItems: 'center'
   },
   label: {
     fontSize: 10,
-    color: colors.palette.whiteD3
+    color: colors.palette.whiteD3,
+    marginRight: 4
+  },
+  seprator: {
+    height: 16,
+    width: 1,
+    backgroundColor: colors.palette.grey373,
+    marginHorizontal: 8
+  },
+  arrowContainer: {
+    padding: 2.5,
+    justifyContent: 'center',
+    alignItems: 'center',
+    backgroundColor: colors.palette.grey08,
+    transform: [{
+      rotate: '180deg'
+    }],
+    borderRadius: 100,
+    marginLeft: 8
   },
   value: {
     fontSize: 10,
@@ -66,8 +86,10 @@ export const styles = StyleSheet.create({
     height: 0,
     backgroundColor: colors.palette.transparent,
     borderStyle: 'solid',
-    borderLeftColor: colors.palette.transparent,
-    borderRightColor: colors.palette.transparent
+    borderTopColor: colors.palette.transparent,
+    borderRightColor: colors.palette.transparent,
+    borderLeftColor: colors.palette.transparent
+    // borderRadius: 1
   },
   IconBack: {
     height: 32,
@@ -86,5 +108,18 @@ export const styles = StyleSheet.create({
 
   headerContainerStyle: {
     backgroundColor: colors.palette.transparent
+  },
+
+  noChangeTriangleContainer: {
+    flexDirection: 'row',
+    width: 22
+  },
+
+  negativeChangeTriangle: {
+    transform: [{ rotate: '180deg' }]
+  },
+  noChangeTriangle: {
+    transform: [{ rotate: '180deg' }],
+    left: -8
   }
 })

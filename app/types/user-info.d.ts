@@ -23,8 +23,11 @@ export interface UserData {
   playing_since: string
   rank: UserRank
   user_skill_score: {
+    user_id: number
     skill_score: number
+    skill_score_rank: number
     score_diff?: number
+    rank_diff?: number
   }
   user_id: number
 }
