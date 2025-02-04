@@ -1,5 +1,6 @@
 import { StyleSheet, ViewStyle } from 'react-native'
 import { colors } from '../../theme'
+import { getShadowStyle } from '../custom-shadowed-view/custom-shadowed-view.styles'
 
 export const styles = StyleSheet.create({
   Down: {
@@ -43,6 +44,10 @@ export const styles = StyleSheet.create({
   },
   DefaultAbsoluteStyle: {
     position: 'absolute'
-  }
+  },
 
+  BorderColor: {
+    ...getShadowStyle(4),
+    elevation: 25
+  }
 })

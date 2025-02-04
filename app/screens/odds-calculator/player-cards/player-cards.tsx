@@ -28,7 +28,6 @@ interface PlayerCardInterface {
   showStats: boolean
   containerRef: any
   showTutorialStat?: boolean
-  showHand: boolean
 }
 
 export const DelayedCardView = ({ card, style }: { card: CardType; style?: StyleProp<ViewStyle> }) => {
@@ -57,8 +56,7 @@ export const PlayerCards = (props: PlayerCardInterface) => {
     onEmptyCardSelect,
     percentages = {},
     showStats = false,
-    showTutorialStat = false,
-    showHand = false
+    showTutorialStat = false
   } = props
 
   const handleEmptyCardTap = (playerIndex: number, cardIndex: number, translateX, translateY) => {
@@ -69,14 +67,12 @@ export const PlayerCards = (props: PlayerCardInterface) => {
     useAnimatedStyle(() => {
       const isSelected = selectedCardPosition?.playerIndex === playerIndex && selectedCardPosition?.cardIndex === cardIndex
 
-      const width = interpolate(isSelected ? 1 : 0, [0, 1], [CARD_WIDTH, CARD_WIDTH + 5])
-      const height = interpolate(isSelected ? 1 : 0, [0, 1], [CARD_HEIGHT, (CARD_WIDTH + 5) / CARD_ASPECT_RATIO])
-      const translateY = interpolate(isSelected ? 1 : 0, [0, 1], [0, -6]) // Adjust this value for upward movement
+      const width = interpolate(isSelected ? 1 : 0, [0, 1], [CARD_WIDTH, CARD_WIDTH])
+      const height = interpolate(isSelected ? 1 : 0, [0, 1], [CARD_HEIGHT, CARD_WIDTH / CARD_ASPECT_RATIO])
 
       return {
         width,
-        height,
-        transform: [{ translateY }]
+        height
       }
     })
 
@@ -93,9 +89,12 @@ export const PlayerCards = (props: PlayerCardInterface) => {
       {points.seats?.map((point, playerIndex) => {
         const params = point.params
         const seatShiftTimeline = point.seatShiftTimeline
-        const isPlayerMatching = parseInt(Object.keys(playerCards)[0]) === playerIndex
-        const showWinPercent = Array.isArray(percentages?.data) && percentages?.data?.[0]?.hands[playerIndex]?.player_id && showStats
-        const showWinPercentStyle = (showTutorialStat && isPlayerMatching) || showWinPercent
+        const tutorialPlayerIndex = Object.keys(playerCards).find((key) => playerCards[key].length === 2) || '-1'
+
+        const isPlayerMatching = parseInt(tutorialPlayerIndex) === playerIndex
+
+        const playerWinInfo = percentages?.data?.[0]?.hands?.filter((player) => +player.player_id === playerIndex + 1)?.[0]
+        const showWinPercent = playerWinInfo || (showTutorialStat && isPlayerMatching)
 
         const coords = getPointCoordinates(params.value, seatShiftTimeline)
         const containerStyle = useAnimatedStyle(() => ({
@@ -110,16 +109,13 @@ export const PlayerCards = (props: PlayerCardInterface) => {
                   const card = playerCards[playerIndex]?.[cardIndex] // Get the card if assigned
                   return (
                     <CustomTouchableOpacity
+                      activeOpacity={0.8}
                       key={`${playerIndex}-${cardIndex}`}
                       onPress={() => handleEmptyCardTap(playerIndex, cardIndex, coords.translateX, coords.translateY)} // Only select empty cards
                     >
                       <Animated.View style={[styles.CardContainer, getAnimatedStyle(playerIndex, cardIndex)]}>
-                        <CustomImage
-                          source={getImage('card_container')}
-                          style={[styles.Card, { position: 'absolute' }]}
-                          contentFit="fill"
-                        />
-                        <DelayedCardView card={card} />
+                        <CustomImage source={getImage('card_container')} style={[styles.Card, styles.Absolute]} contentFit="fill" />
+                        {card && <DelayedCardView card={card} />}
                         <Animated.View style={[styles.HighlightCard, animateHighlightCard(playerIndex, cardIndex)]}>
                           <CustomImage source={getImage('card_selected')} style={styles.Card} contentFit="fill" />
                         </Animated.View>
@@ -131,12 +127,12 @@ export const PlayerCards = (props: PlayerCardInterface) => {
             </View>
             <LinearGradient
               colors={PLAYER_WIN_PERCENT_GRADIENT}
-              locations={showWinPercentStyle ? [0.2, 0.7] : [1, 1]}
+              locations={showWinPercent ? [0.2, 0.7] : [1, 1]}
               style={[
                 styles.PlayerTextContainer,
                 {
-                  borderWidth: showWinPercentStyle ? 1 : 0,
-                  borderRadius: showWinPercentStyle ? 6 : 2
+                  borderWidth: showWinPercent ? 1 : 0,
+                  borderRadius: showWinPercent ? 6 : 2
                 }
               ]}
             >
@@ -154,15 +150,15 @@ export const PlayerCards = (props: PlayerCardInterface) => {
                   </View>
                 </View>
               ) : null}
-              {showWinPercent ? (
+              {playerWinInfo ? (
                 <View style={styles.PercentageContainer}>
                   <View style={styles.StatContainer}>
                     <Text style={styles.Percentage}>Win</Text>
-                    <Text style={styles.PercentageBold}>{`${percentages?.data?.[0]?.hands[playerIndex]?.winPer}%`}</Text>
+                    <Text style={styles.PercentageBold}>{`${playerWinInfo.winPer}%`}</Text>
                   </View>
                   <View style={styles.StatContainer}>
                     <Text style={styles.Percentage}>Tie</Text>
-                    <Text style={styles.PercentageBold}>{`${percentages?.data?.[0]?.hands[playerIndex]?.tiePer}%`}</Text>
+                    <Text style={styles.PercentageBold}>{`${playerWinInfo.tiePer}%`}</Text>
                   </View>
                 </View>
               ) : null}

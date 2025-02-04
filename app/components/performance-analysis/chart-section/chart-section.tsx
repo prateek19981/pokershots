@@ -4,7 +4,7 @@ import { styles } from './chart-section.styles'
 import Feather from '@expo/vector-icons/Feather'
 import { colors } from '../../../theme/colors'
 import { CustomBarChart, LegendConfigInterface } from '../../custom-bar-chart'
-import { CustomHorizontalBarChart, DropdownButton, FilterButtonsNew, Tooltip } from '../..'
+import { CustomFastText, CustomHorizontalBarChart, DropdownButton, FilterButtonsNew, Tooltip } from '../..'
 import { create } from 'zustand'
 import { immer } from 'zustand/middleware/immer'
 import { DURATION_DROPDOWN_OPTIONS, FILTERS, filterTitle } from '../performance-analysis.constants'
@@ -151,6 +151,13 @@ export const ChartSection = memo((props: ChartSectionProps) => {
   const handleFilterChange = (filter) => {
     applyFilter(chartName, filter)
   }
+  const renderToolTip = () => {
+    return (
+      <View style={styles.ToolTipContentContainer}>
+        <CustomFastText style={styles.ToolTipContent}>Play at least 5 games to get your skill score</CustomFastText>
+      </View>
+    )
+  }
 
   const { datasets: filteredDatasets, chartDesc: filteredChartDesc, chartTitle: filteredChartTitle } = getChartDataByFilter()
 
@@ -161,13 +168,12 @@ export const ChartSection = memo((props: ChartSectionProps) => {
           <Text style={styles.Title}>{title}</Text>
           <Tooltip
             skipAndroidStatusBar={true}
-            pointerColor={colors.palette.white}
-            containerStyle={styles.InfoView}
+            containerStyle={styles.DropDownContainer}
             backgroundColor={colors.palette.white}
-            closeOnlyOnBackdropPress={true}
-            withPointer
             overlayColor={colors.palette.transparent}
-            popover={<Text style={styles.InfoText}>Play at least 5 games to get your skill score</Text>}
+            popover={renderToolTip()}
+            closeOnlyOnBackdropPress={true}
+            width={160}
           >
             <Feather name="info" size={14} color={colors.palette.grey147} style={styles.InfoIcon} />
           </Tooltip>

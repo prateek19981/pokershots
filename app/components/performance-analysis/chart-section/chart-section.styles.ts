@@ -74,5 +74,24 @@ export const styles = StyleSheet.create({
   },
   ContentContainer: {
     marginBottom: 5
+  },
+  DropDownContainer: {
+    shadowColor: colors.palette.shadowColor,
+    backgroundColor: colors.palette.white,
+    elevation: 4.5,
+    ...getShadowStyle(4),
+    borderRadius: 8,
+    width: 160,
+    height: 'auto'
+  },
+  ToolTipContentContainer: {
+    justifyContent: 'flex-start',
+    alignItems: 'flex-start'
+  },
+  ToolTipContent: {
+    fontSize: 12,
+    color: colors.palette.black212,
+    fontWeight: '500',
+    lineHeight: 18
   }
 })

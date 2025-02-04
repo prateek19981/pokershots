@@ -8,17 +8,20 @@ export const NUMBER_OF_COMMUNITY_CARDS = 5
 
 export const styles = StyleSheet.create({
   Card: {
-    width: CARD_WIDTH + 2,
-    height: CARD_HEIGHT + 2
+    width: CARD_WIDTH,
+    height: CARD_HEIGHT,
+    justifyContent: 'flex-end'
+  },
+  Absolute: {
+    position: 'absolute'
   },
   CommunityCardsContainer: {
     position: 'absolute',
-    // Android: top is descreased by 30 due to extra gaping due to safe area view
     top: Device.tableHeight / 2.6 + HEADER_HEIGHT,
     alignSelf: 'center',
     justifyContent: 'center',
     flexDirection: 'row',
-    zIndex: 21
+    zIndex: 0
   },
   HighlightCard: {
     position: 'absolute',

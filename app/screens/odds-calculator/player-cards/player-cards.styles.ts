@@ -19,7 +19,7 @@ export const styles = StyleSheet.create({
     height: CARD_HEIGHT,
     alignItems: 'center',
     justifyContent: 'flex-end',
-    marginHorizontal: 1
+    marginHorizontal: 1.2
   },
   Card: {
     width: '100%',
@@ -68,7 +68,7 @@ export const styles = StyleSheet.create({
   } as TextStyle,
 
   PercentageBold: {
-    fontWeight: fonts.bold,
+    fontWeight: '600',
     fontSize: 8,
     color: colors.palette.white
   } as TextStyle,
@@ -87,5 +87,9 @@ export const styles = StyleSheet.create({
     justifyContent: 'space-between',
     paddingHorizontal: Device.horizontalScale(2.2),
     width: '100%'
-  } as ViewStyle
+  } as ViewStyle,
+
+  Absolute: {
+    position: 'absolute'
+  }
 })

@@ -9,13 +9,12 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'center',
     alignContent: 'center',
-    gap: 16,
+    gap: 14,
     marginTop: 16
   } as ViewStyle,
 
   InfoBoxes: {
-    flexDirection: 'column',
-    gap: 8
+    flexDirection: 'column'
   },
 
   InfoBox: {

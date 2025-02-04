@@ -1,4 +1,4 @@
-import React, { JSX, forwardRef, useImperativeHandle, useState, useCallback, useRef, useEffect } from 'react'
+import React, { JSX, forwardRef, useImperativeHandle, useState, useCallback, useRef, useEffect, memo } from 'react'
 import { View } from 'react-native'
 import { styles } from './bottom-cards-layout.styles'
 import { IconCard } from '../../icon-card'
@@ -89,7 +89,7 @@ const detectChangeInArray = (prev, current) => {
   }
 }
 
-const CardItem = ({ playerCards, communityCards, card, handleCardPress, getCardAlreadySelected, points, communityCardsRefs }) => {
+const CardItem = memo(({ playerCards, communityCards, card, handleCardPress, getCardAlreadySelected, points, communityCardsRefs }) => {
   const animatedCardPositionX = useSharedValue(0)
   const animatedCardPositionY = useSharedValue(0)
   const prevPlayerCardsRef = useRef(playerCards)
@@ -167,7 +167,7 @@ const CardItem = ({ playerCards, communityCards, card, handleCardPress, getCardA
       </CustomTouchableOpacity>
     </Animated.View>
   )
-}
+})
 
 export const BottomCardsLayout = forwardRef(
   (
@@ -176,7 +176,6 @@ export const BottomCardsLayout = forwardRef(
   ): JSX.Element => {
     const [selectedSuit, setSelectedSuit] = useState<CardType>('OS')
     const [selectedCard, setSelectedCard] = useState<string | null>(null)
-
     const animatedCard = useSharedValue<string | null>(null)
 
     const animatedHandX = useSharedValue(0)
@@ -213,6 +212,7 @@ export const BottomCardsLayout = forwardRef(
 
     const handleCardPress = (card: string) => {
       const isCardSelected = getCardAlreadySelected(card) // Check if card is selected by any player
+
       if (!isCardSelected) {
         onCardSelect(card)
         setSelectedCard(card)
@@ -224,16 +224,15 @@ export const BottomCardsLayout = forwardRef(
       getSelectedCard: () => selectedCard
     }))
 
-    const getCardStyles = (suitKey) =>
-      useAnimatedStyle(() => ({
-        opacity: selectedSuit === suitKey ? 1 : 0,
-        transform: [
-          {
-            scale: selectedSuit === suitKey ? 1 : 0
-          }
-        ],
-        position: 'absolute'
-      }))
+    const getCardStyles = (suitKey) => ({
+      opacity: selectedSuit === suitKey ? 1 : 0,
+      transform: [
+        {
+          scale: selectedSuit === suitKey ? 1 : 0
+        }
+      ],
+      display: selectedSuit === suitKey ? 'flex' : 'none' // Avoids rendering issues
+    })
 
     return (
       <View style={styles.Container}>
@@ -252,18 +251,20 @@ export const BottomCardsLayout = forwardRef(
         <View style={styles.CardsContainer}>
           {Object.entries(cardSuitMap)?.map(([suitKey, suitCards]) => (
             <Animated.View style={[styles.CardsContainer, getCardStyles(suitKey)]}>
-              {suitCards.map((card, index) => (
-                <CardItem
-                  key={index}
-                  playerCards={playerCards}
-                  communityCards={communityCards}
-                  card={card}
-                  handleCardPress={handleCardPress}
-                  getCardAlreadySelected={getCardAlreadySelected}
-                  points={points}
-                  communityCardsRefs={communityCardsRefs}
-                />
-              ))}
+              {selectedSuit === suitKey
+                ? suitCards.map((card, index) => (
+                    <CardItem
+                      key={index}
+                      playerCards={playerCards}
+                      communityCards={communityCards}
+                      card={card}
+                      handleCardPress={handleCardPress}
+                      getCardAlreadySelected={getCardAlreadySelected}
+                      points={points}
+                      communityCardsRefs={communityCardsRefs}
+                    />
+                  ))
+                : null}
             </Animated.View>
           ))}
         </View>
