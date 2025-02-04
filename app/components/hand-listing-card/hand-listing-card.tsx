@@ -17,6 +17,11 @@ import { NativeStackNavigationProp } from '@react-navigation/native-stack'
 import { Api } from '../../services/api/api'
 import { useQuery } from '@tanstack/react-query'
 import { CustomTouchableOpacity } from '../custom-touchable-opacity'
+import * as Clipboard from 'expo-clipboard'
+
+const copyHandIdToClipboard = async (handId: string) => {
+  Clipboard.setStringAsync(handId)
+}
 
 const CARD_DIMENSIONS = {
   cardHeight: 30,
@@ -157,17 +162,15 @@ export const HandListingCard = (props: HandListingCardProps): JSX.Element => {
     <CustomTouchableOpacity onPress={navigateToHandInfo}>
       <View style={styles.FlexContainerBetween}>
         <View style={styles.IconContainer}>
-          <Text style={styles.HandId}>
-            Hand Id: {handId}
-          </Text>
-          <CustomImage source={getImage('copy_icon')} style={styles.copyIcon}/>
-          {/* need to add copy icon functionality */}
+          <Text style={styles.HandId}>Hand Id: {handId}</Text>
+          <CustomTouchableOpacity onPress={() => copyHandIdToClipboard(handId)}>
+            <CustomImage source={getImage('copy_icon')} style={styles.copyIcon} />
+          </CustomTouchableOpacity>
         </View>
         <View style={styles.DateContainer}>
           <Text style={styles.Date}>{startDateTime}</Text>
           <CustomTouchableOpacity onPress={onBookmarkClick}>
-            {isTagBookmarked ? <CustomImage source={ getImage('bookmarked_icon')} style={styles.BookmarkedIcon} /> : <CustomImage source={ getImage('bookmark_icon')} style={styles.BookmarkIcon} />}
-            {/* need to add unbookmark functionality */}
+            {isTagBookmarked ? <CustomImage source={getImage('bookmarked_icon')} style={styles.BookmarkedIcon} /> : <CustomImage source={getImage('bookmark_icon')} style={styles.BookmarkIcon} />}
           </CustomTouchableOpacity>
         </View>
       </View>

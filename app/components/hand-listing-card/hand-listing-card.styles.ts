@@ -54,8 +54,10 @@ export const styles = StyleSheet.create({
 
   copyIcon: {
     width: 12,
-    height: 20
+    height: 20,
+    color: colors.palette.gre7A7
   },
+
   touchableContainer: {
     flexDirection: 'row',
     alignItems: 'center',
