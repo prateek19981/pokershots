@@ -52,6 +52,7 @@ export const useSelectionModal = ({ options, title }: IUseModalProps) => {
                   checkedIcon={<Icon name={'radio-checked'} size={20} color={colors.palette.blue04} />}
                   uncheckedIcon={<Icon name={'radio-unchecked'} size={20} color={colors.palette.blue04} />}
                   checkedColor={colors.palette.blue04}
+                  onPress={() => onItemPress(option)}
                 />
               </View>
             </CustomTouchableOpacity>
