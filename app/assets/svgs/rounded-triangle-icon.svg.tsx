@@ -1,11 +1,6 @@
 import React from 'react'
-import Svg, { Path, SvgProps } from 'react-native-svg'
-
-interface IconProps extends SvgProps {
-  width?: number
-  height?: number
-  fill?: string
-}
+import Svg, { Path } from 'react-native-svg'
+import {IconPropsWithSvgProps as IconProps} from '../../constants/interface.svg'
 
 const SvgIcon: React.FC<IconProps> = ({ width = 16, height = 16, fill = '#16A365', ...restProps }) => (
   <Svg width="16" height="16" viewBox="0 0 16 16" fill="none" {...restProps}>

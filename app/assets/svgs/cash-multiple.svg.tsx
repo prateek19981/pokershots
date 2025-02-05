@@ -1,12 +1,7 @@
 import * as React from 'react'
 import Svg, { Path, Rect, Circle } from 'react-native-svg'
+import {IconProps} from './../../constants/interface.svg'
 
-interface IconProps {
-  width?: number
-  height?: number
-  fill?: string
-  color?: string
-}
 const CashGames: React.FC<IconProps> = ({ width = 18, height = 14, fill = '#4D5052', color }) => (
   <Svg width={width} height={height} fill={fill}>
     <Rect x={1} y={1} width={16} height={12} rx={2.5} fill={fill} stroke={fill} />

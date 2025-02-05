@@ -1,11 +1,6 @@
 import React from 'react'
-import Svg, { ClipPath, Defs, G, Path } from 'react-native-svg'
-
-interface IconProps {
-  width?: number
-  height?: number
-  fill?: string
-}
+import Svg, { Path } from 'react-native-svg'
+import {IconProps} from './../../constants/interface.svg'
 
 const HandTaggingModalTagIcon: React.FC<IconProps> = ({ width = 18, height = 18, fill = '#0A206B' }) => (
   <Svg width={width} height={height} viewBox="0 0 24 24" fill='none'>

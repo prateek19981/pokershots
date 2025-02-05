@@ -1,11 +1,6 @@
 import React from 'react'
-import Svg, { G, Path, SvgProps } from 'react-native-svg'
-
-interface IconProps extends SvgProps {
-  width?: number
-  height?: number
-  fill?: string
-}
+import Svg, { G, Path } from 'react-native-svg'
+import {IconPropsWithSvgProps as IconProps} from '../../constants/interface.svg'
 
 const RobotIcon: React.FC<IconProps> = ({ width = 34, height = 34, fill = 'white', ...restProps }) => (
   <Svg width={width} height={height} viewBox="0 0 24 24" fill="none" {...restProps}>

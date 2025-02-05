@@ -1,16 +1,9 @@
 /* eslint-disable react-native/no-inline-styles */
-import { CustomImage, CustomImageSource } from '@poker-shots/components'
+import { CustomImage } from '@poker-shots/components'
 import React from 'react'
-import { View, ViewStyle } from 'react-native'
+import { View } from 'react-native'
 import { Svg, Path, Defs, LinearGradient, Stop } from 'react-native-svg'
-
-interface CircleGradientIconProps {
-  width?: number
-  height?: number
-  style?: ViewStyle
-  imageSource?: CustomImageSource // Profile image URL or local path
-  imageStyle?: ViewStyle // Style for the profile image
-}
+import {IconProps as CircleGradientIconProps} from './../../constants/interface.svg'
 
 const CircleGradientIcon: React.FC<CircleGradientIconProps> = ({ width = 74, height = 74, style, imageSource, imageStyle }) => (
   <View style={[{ width, height, position: 'relative', alignItems: 'center', justifyContent: 'center' }, style]}>

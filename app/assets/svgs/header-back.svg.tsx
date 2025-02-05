@@ -1,13 +1,7 @@
 import React from 'react'
-import { ViewStyle } from 'react-native'
 import Svg, { G, Path } from 'react-native-svg'
+import {IconProps} from './../../constants/interface.svg'
 
-interface IconProps {
-  width?: number
-  height?: number
-  fill?: string
-  style?: ViewStyle
-}
 const CustomIcon: React.FC<IconProps> = ({ width = 24, height = 24, fill = '#000', style }) => (
   <Svg width={width} height={height} viewBox="0 0 24 24" style={style}>
     <G transform="scale(0.6) translate(0 -45)">

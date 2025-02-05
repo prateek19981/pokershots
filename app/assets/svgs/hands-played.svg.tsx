@@ -1,11 +1,6 @@
 import * as React from 'react'
 import Svg, { Path } from 'react-native-svg'
-
-interface IconProps {
-  width?: number
-  height?: number
-  fill?: string
-}
+import {IconProps} from './../../constants/interface.svg'
 
 const HandsPlayed: React.FC<IconProps> = ({ width = 34, height = 22, fill = '#4D5052' }) => (
   <Svg width={width} height={height} fill="none">

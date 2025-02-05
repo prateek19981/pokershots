@@ -1,11 +1,6 @@
 import React from 'react'
 import Svg, { ClipPath, Defs, G, Path } from 'react-native-svg'
-
-interface IconProps {
-  width?: number
-  height?: number
-  fill?: string
-}
+import {IconProps} from './../../constants/interface.svg'
 
 const AnalyseTaggedHandIcon: React.FC<IconProps> = ({ width = 18, height = 18, fill = '#0A206B' }) => (
   <Svg width={width} height={height} fill="none" viewBox="0 0 18 18">
