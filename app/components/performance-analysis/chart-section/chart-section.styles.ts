@@ -57,7 +57,7 @@ export const styles = StyleSheet.create({
   ChartContainer: {
     backgroundColor: colors.palette.black249,
     marginVertical: 10,
-    paddingVertical: 30,
+    paddingVertical: 16,
     paddingHorizontal: 20
   },
   FooterContainer: {
