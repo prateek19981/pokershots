@@ -137,7 +137,7 @@ interface DetailProps {
 }
 
 export const HandInfoDetails = (props: DetailProps) => {
-  const { tagsDetails, handInfoDetails } = props
+  const { tagsDetails = [], handInfoDetails } = props
   const { big_blind } = handInfoDetails
 
   const flop = {
@@ -242,13 +242,9 @@ export const HandInfoDetails = (props: DetailProps) => {
 
   return (
     <View style={styles.SceneContainer}>
-      {tagsDetails?.length > 0
-        ? (
-          <View style={styles.TagsParentContainer}>
-            <Tags tagsDetails={tagsDetails} containerStyle={styles.TagsConatainer} />
-          </View>
-        )
-        : null}
+      <View style={styles.TagsParentContainer}>
+        <Tags tagsDetails={tagsDetails} containerStyle={styles.TagsConatainer} />
+      </View>
       <FilterComponent
         filterItems={filters}
         onSelect={onPressFilter}

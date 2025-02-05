@@ -108,7 +108,7 @@ interface SummaryProps {
 
 export const HandInfoSummary: React.FC<SummaryProps> = (props: SummaryProps) => {
   const isSummaryScreen = true
-  const { tagsDetails, handInfoDetails, displayTags = true } = props
+  const { tagsDetails = [], handInfoDetails, displayTags = true } = props
 
   const containerStyle = {}
 
@@ -168,18 +168,22 @@ export const HandInfoSummary: React.FC<SummaryProps> = (props: SummaryProps) => 
     </View>
   )
 
-  return isSummaryScreen ? (
-    <>
-      {displayTags && tagsDetails && tagsDetails.length > 0 ? (
-        <View style={styles.TagsParentContainer}>
-          <Tags tagsDetails={tagsDetails} containerStyle={styles.TagsConatainer} />
-        </View>
-      ) : null}
-      <ScrollView contentContainerStyle={[styles.FullFlex, containerStyle, displayTags && styles.SpaceStyle]} style={styles.Container}>
-        {doubleDeckerCardComponent}
-      </ScrollView>
-    </>
-  ) : (
-    <View>{doubleDeckerCardComponent}</View>
-  )
+  return isSummaryScreen
+    ? (
+      <>
+        {displayTags
+          ? (
+            <View style={styles.TagsParentContainer}>
+              <Tags tagsDetails={tagsDetails} containerStyle={styles.TagsConatainer} />
+            </View>
+          )
+          : null}
+        <ScrollView contentContainerStyle={[styles.FullFlex, containerStyle, displayTags && styles.SpaceStyle]} style={styles.Container}>
+          {doubleDeckerCardComponent}
+        </ScrollView>
+      </>
+    )
+    : (
+      <View>{doubleDeckerCardComponent}</View>
+    )
 }

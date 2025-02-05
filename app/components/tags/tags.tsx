@@ -11,7 +11,7 @@ export interface TagsDetailsItem {
 }
 
 interface TagsInterface {
-  tagsDetails: Array<TagsDetailsItem>
+  tagsDetails?: Array<TagsDetailsItem>
   containerStyle?: StyleProp<ViewStyle>
   tagItemContainerStyle?: StyleProp<ViewStyle>
   tagItemTextStyle?: StyleProp<TextStyle>
@@ -20,7 +20,7 @@ interface TagsInterface {
 }
 
 export const Tags: FC<TagsInterface> = (props) => {
-  const { tagsDetails, containerStyle, tagItemContainerStyle, tagItemTextStyle, tagImageStyle, showTagsTitleAndIcon = true } = props
+  const { tagsDetails = [], containerStyle, tagItemContainerStyle, tagItemTextStyle, tagImageStyle, showTagsTitleAndIcon = true } = props
 
   return (
     <ScrollView
@@ -38,16 +38,18 @@ export const Tags: FC<TagsInterface> = (props) => {
           </View>
         )
         : null}
-      {tagsDetails?.map((item: TagsDetailsItem, _) => (
-        <View key={item?.key} style={[styles.TagItemContainer, tagItemContainerStyle]}>
-          {item?.is_internal
-            ? (
-              <CustomImage source={getImage('pb_logo')} style={[styles.TagImage, tagImageStyle]} />
-            )
-            : null}
-          <Text style={[styles.TagItemText, tagItemTextStyle]}>{item?.tag}</Text>
-        </View>
-      ))}
+      {tagsDetails?.length > 0
+        ? tagsDetails?.map((item: TagsDetailsItem, _) => (
+          <View key={item?.key} style={[styles.TagItemContainer, tagItemContainerStyle]}>
+            {item?.is_internal && item?.tag
+              ? (
+                <CustomImage source={getImage('pb_logo')} style={[styles.TagImage, tagImageStyle]} />
+              )
+              : null}
+            <Text style={[styles.TagItemText, tagItemTextStyle]}>{item?.tag}</Text>
+          </View>
+        ))
+        : null}
     </ScrollView>
   )
 }

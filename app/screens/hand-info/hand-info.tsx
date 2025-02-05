@@ -55,7 +55,7 @@ export const HandInfo: React.FC<IHandInfo> = ({ route }) => {
     queryFn: fetchHandInfoDetails
   })
 
-  const tagsDetails: Array<TagsDetailsItem> = data?.[0]?.user_tag
+  const tagsDetails: Array<TagsDetailsItem> = data?.[0]?.user_tag || []
 
   const { data: handReplayerData, error: errorInHandReplayerData } = useQuery({
     queryKey: [`replayer-${handData.handId}-${handData.sessionId}`],
