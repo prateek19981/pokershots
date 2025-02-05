@@ -19,7 +19,7 @@ interface IHandTaggingModalProps {
   editingTag: boolean
   setEditingTag: React.Dispatch<React.SetStateAction<boolean>>
   handId: string
-  onSaveBookmark: any
+  onSaveBookmark?: any
 }
 export const HandTaggingModal: React.FC<IHandTaggingModalProps> = (props: IHandTaggingModalProps) => {
   const queryClient = useQueryClient()

@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import { View, Text, ActivityIndicator } from 'react-native'
 import { styles } from './hand-info.styles'
-import { CustomTouchableOpacity, LoaderView, ScreenHeader, TagsDetailsItem } from '@poker-shots/components'
+import { CustomTouchableOpacity, HandTaggingModal, LoaderView, ScreenHeader, TagsDetailsItem } from '@poker-shots/components'
 import { HandInfoNavigator } from '../../navigation/hand-info-navigator'
 import { Icon } from '@baazi-games/rn-icomoon'
 import { colors } from '@poker-shots/theme'
@@ -26,6 +26,7 @@ export const HandInfo: React.FC<IHandInfo> = ({ route }) => {
   const { handData } = route?.params || {}
   const [replayerData, setReplayerData] = useState({})
   const [fetchingReplayerData, setFetchingReplayerData] = useState(false)
+  const [editingTag, setEditingTag] = useState(false)
 
   const fetchHandInfoDetails = async (): Promise<HandInfoDetailsResponse> => {
     const result = await Api.getHandInfoDetails({
@@ -86,7 +87,7 @@ export const HandInfo: React.FC<IHandInfo> = ({ route }) => {
   const navigation = useNavigation()
   const ScreenHeaderRightComponent = () => (
     // TODO: [Chirayu] tags_bookmark issue with designers
-    <CustomTouchableOpacity style={styles.BookMarkTagContainer} onPress={() => navigation.navigate(ScreensMap.EditDeleteTags.name)}>
+    <CustomTouchableOpacity style={styles.BookMarkTagContainer} onPress={() => {setEditingTag(true)}}>
       <SVGS.BookMarkIcon/>
     </CustomTouchableOpacity>
   )
@@ -130,6 +131,7 @@ export const HandInfo: React.FC<IHandInfo> = ({ route }) => {
           <Text style={styles.ReplayHandTitle}>Replay Hand</Text>
         </CustomTouchableOpacity>
       </View>
+      <HandTaggingModal editingTag={editingTag} setEditingTag={setEditingTag} handId={handData.handId}/>
     </View>
   )
 }

@@ -29,6 +29,8 @@ import { SortingModal } from '../../components/sorting-modal-button/components'
 import { useInfiniteQuery, useQuery } from '@tanstack/react-query'
 import { Api, AppConfig } from '@poker-shots/services'
 import { transformCardMapping } from '@poker-shots/utils'
+import { useNavigation } from '@react-navigation/native'
+import { ScreensMap } from '@poker-shots/constants'
 
 const PBLogoComponent = () => <CustomImage source={getImage('pb_logo')} style={styles.FilterItemImage} />
 
@@ -84,6 +86,7 @@ const INFO_BOXES: InfoBoxItemInterface[] = [
 export const AnalyseTaggedHands = () => {
   const [selectedSortCategory, setSelectedSortCategory] = useState<SORT_CATEGORIES>(SORT_CATEGORIES.LATEST_TO_OLDEST)
   const sortingModalRef = useRef(null)
+  const navigation = useNavigation()
 
   const fetchAnalyzedTaggedHandsFilters = async (): Promise<AnalyzedTaggedHandsFilterResponse> => {
     const payload = {
@@ -155,7 +158,7 @@ export const AnalyseTaggedHands = () => {
 
   //TODO: [Chirayu] Icons have bg behind
   const ScreenHeaderRightComponent = () => (
-    <CustomTouchableOpacity style={styles.EditIcon}>
+    <CustomTouchableOpacity style={styles.EditIcon} onPress={() => navigation.navigate(ScreensMap.EditDeleteTags.name)}>
       <SVGS.EditIcon />
       <Text style={styles.EditIconText}>Edit</Text>
     </CustomTouchableOpacity>
