@@ -8,7 +8,8 @@ export const INFO_BOX_WIDTH = (Device.screenWidth - 48) / 2
 
 export const styles = StyleSheet.create({
   FilterContainer: {
-    backgroundColor: colors.palette.white
+    backgroundColor: colors.palette.white,
+    minHeight: 62
   } as ViewStyle,
 
   InfoBoxTitle: {
@@ -59,6 +60,19 @@ export const styles = StyleSheet.create({
     height: 20,
     width: 20
   } as ViewStyle,
+
+  EditIcon: {
+    flexDirection: 'row',
+    gap: 4,
+    paddingVertical: 6,
+    paddingHorizontal: 10,
+    backgroundColor: colors.palette.blue1D3,
+    borderRadius: 20
+  },
+
+  EditIconText: {
+    color: colors.palette.white
+  },
 
   FlatListContainer: {
     paddingHorizontal: 16

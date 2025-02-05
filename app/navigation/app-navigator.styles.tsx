@@ -78,5 +78,8 @@ export const styles = StyleSheet.create({
   TabBarLabelInactiveStyle: {
     fontSize: 12,
     fontWeight: '500'
+  },
+  TabBarRemovalStyle: {
+    display: 'none'
   }
 })

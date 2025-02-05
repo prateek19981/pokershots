@@ -7,7 +7,7 @@ export const MORE_INFO_MODAL_CONFIG = [
     items: [
       {
         title: 'Cash Games',
-        IconComponent: SVGS.CashGameIcon,
+        IconComponent: SVGS.CashGames,
         navigationParams: { screen: 'PokerShotHome', params: { tabName: 'CASH_GAME' } }
       },
       {

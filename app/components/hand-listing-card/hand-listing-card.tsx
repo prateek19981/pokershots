@@ -32,7 +32,7 @@ const HAND_HISTORY_HIT_SLOP = { top: 20, right: 20, bottom: 20, left: 20 }
 
 interface HandListingCardProps {
   data: {
-    sessionId: string
+    sessionId?: string
     handId: string
     startDateTime: string
     playerCards: CardType[]
@@ -46,7 +46,7 @@ interface HandListingCardProps {
     bombAnte: number
     isBombPot: boolean
   }
-  onItemPress: () => void
+  onItemPress?: () => void
   onHandPlayPress?: () => void
   showHandPlayIcon: boolean
 }
@@ -76,7 +76,7 @@ export const HandListingCard = (props: HandListingCardProps): JSX.Element => {
   const [replayerData, setReplayerData] = useState({})
   const [fetchingReplayerData, setFetchingReplayerData] = useState(false)
 
-  const tripleBoardCards: CardType[] = doubleBoardCards.length || tableRitCards.length ? ['5H', 'TC', '2C', '8S', '9H'] : []
+  // const tripleBoardCards: CardType[] = doubleBoardCards.length || tableRitCards.length ? ['5H', 'TC', '2C', '8S', '9H'] : []
   const isWinning = +winLoss > 0
   const isWinningAmountZero = +winLoss === 0
 
@@ -126,13 +126,11 @@ export const HandListingCard = (props: HandListingCardProps): JSX.Element => {
     if (isWinningAmountZero) {
       return (
         <View style={styles.FlexContainerBetween}>
-          {isWinning
-            ? (
-              <CustomImage source={getImage('session_listing_profit')} resizeMode="contain" style={styles.AmountSectionIcon} />
-            )
-            : (
-              <CustomImage source={getImage('session_listing_loss')} resizeMode="contain" style={styles.AmountSectionIcon} />
-            )}
+          {isWinning ? (
+            <CustomImage source={getImage('session_listing_profit')} resizeMode="contain" style={styles.AmountSectionIcon} />
+          ) : (
+            <CustomImage source={getImage('session_listing_loss')} resizeMode="contain" style={styles.AmountSectionIcon} />
+          )}
         </View>
       )
     }
@@ -170,7 +168,11 @@ export const HandListingCard = (props: HandListingCardProps): JSX.Element => {
         <View style={styles.DateContainer}>
           <Text style={styles.Date}>{startDateTime}</Text>
           <CustomTouchableOpacity onPress={onBookmarkClick}>
-            {isTagBookmarked ? <CustomImage source={getImage('bookmarked_icon')} style={styles.BookmarkedIcon} /> : <CustomImage source={getImage('bookmark_icon')} style={styles.BookmarkIcon} />}
+            {isTagBookmarked ? (
+              <CustomImage source={getImage('bookmarked_icon')} style={styles.BookmarkedIcon} />
+            ) : (
+              <CustomImage source={getImage('bookmark_icon')} style={styles.BookmarkIcon} />
+            )}
           </CustomTouchableOpacity>
         </View>
       </View>
@@ -198,23 +200,10 @@ export const HandListingCard = (props: HandListingCardProps): JSX.Element => {
         <LinearGradient colors={[colors.palette.grey06, colors.palette.grey524, colors.palette.grey06]} style={styles.GradientLine} />
 
         {/* Board Cards Section */}
-        <View
-          style={[
-            styles.CardsView,
-            tripleBoardCards.length
-              ? styles.TripleCardsView
-              : doubleBoardCards.length || tableRitCards.length
-                ? styles.DoubleCardsView
-                : null
-          ]}
-        >
+        <View style={[styles.CardsView, doubleBoardCards.length || tableRitCards.length ? styles.DoubleCardsView : null]}>
           <View style={{ width: tableCards.length ? tableCards.length * CARD_DIMENSIONS.cardWidth : 5 * CARD_DIMENSIONS.cardWidth }}>
             <OverlapCardHolder
-              cards={[
-                tableCards,
-                doubleBoardCards.length ? doubleBoardCards : tableRitCards,
-                tripleBoardCards.length ? tripleBoardCards : []
-              ]}
+              cards={[tableCards, doubleBoardCards.length ? doubleBoardCards : tableRitCards]}
               cardHeight={CARD_DIMENSIONS.cardHeight}
               cardWidth={CARD_DIMENSIONS.cardWidth}
               isBoardCard
@@ -243,20 +232,16 @@ export const HandListingCard = (props: HandListingCardProps): JSX.Element => {
         />
 
         {/* Replay Hand Section */}
-        {showHandPlayIcon
-          ? (
-            <CustomTouchableOpacity hitSlop={HAND_HISTORY_HIT_SLOP} style={styles.HandPlayButton} onPress={onHandPlayPressed}>
-              {fetchingReplayerData
-                ? (
-                  <ActivityIndicator size={'small'} />
-                )
-                : (
-                  <CustomImage source={getImage('session_listing_play_icon')} resizeMode="contain" style={styles.ReplayButtonIcon} />
-                )}
-              <Text style={styles.ReplayText}>Replay Hand</Text>
-            </CustomTouchableOpacity>
-          )
-          : null}
+        {showHandPlayIcon ? (
+          <CustomTouchableOpacity hitSlop={HAND_HISTORY_HIT_SLOP} style={styles.HandPlayButton} onPress={onHandPlayPressed}>
+            {fetchingReplayerData ? (
+              <ActivityIndicator size={'small'} />
+            ) : (
+              <CustomImage source={getImage('session_listing_play_icon')} resizeMode="contain" style={styles.ReplayButtonIcon} />
+            )}
+            <Text style={styles.ReplayText}>Replay Hand</Text>
+          </CustomTouchableOpacity>
+        ) : null}
       </View>
       <HandTaggingModal editingTag={editingTag} setEditingTag={setEditingTag} handId={handId} onSaveBookmark={handleSaveBookmark} />
     </CustomTouchableOpacity>

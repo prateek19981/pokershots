@@ -1,4 +1,4 @@
-import React, { useState, useRef, useCallback } from 'react'
+import React, { useState, useRef, useCallback, useMemo } from 'react'
 import { View, Text, ScrollView } from 'react-native'
 import {
   ScreenHeader,
@@ -9,19 +9,27 @@ import {
   CustomInfoBox,
   InfoBoxItemInterface,
   SortingModalButton,
-  CustomTouchableOpacity
+  CustomTouchableOpacity,
+  ListShimmerCardLoader,
+  LoaderView
 } from '@poker-shots/components'
-import { styles, HAND_SESSION_ITEM_HEIGHT, INFO_BOX_HEIGHT, INFO_BOX_WIDTH } from './analyse-tagged-hands.styles'
+import { styles, HAND_SESSION_ITEM_HEGHT, INFO_BOX_HEIGHT, INFO_BOX_WIDTH } from './analyse-tagged-hands.styles'
 import {
   AnalyseTaggedHandsStatic,
-  handsData,
   ANALYSE_TAGGED_HANDS_FILTERS_TITLE_ENUM,
   ANALYSE_TAGGED_HANDS_FILTERS_KEY_ENUM,
-  SORT_CATEGORIES
+  SORT_CATEGORIES,
+  AnalyzedTaggedHandsFilterResponse,
+  AnalyzedTaggedHandsResponse,
+  AnalyzedTaggedHands,
+  handsData
 } from './analyse-tagged-hands.props'
 import { colors } from '@poker-shots/theme'
-import { getImage } from '@poker-shots/assets'
+import { getImage, SVGS } from '@poker-shots/assets'
 import { SortingModal } from '../../components/sorting-modal-button/components'
+import { useInfiniteQuery, useQuery } from '@tanstack/react-query'
+import { Api, AppConfig } from '@poker-shots/services'
+import { transformCardMapping } from '@poker-shots/utils'
 
 const PBLogoComponent = () => <CustomImage source={getImage('pb_logo')} style={styles.FilterItemImage} />
 
@@ -96,41 +104,111 @@ export const AnalyseTaggedHands = () => {
   const [selectedSortCategory, setSelectedSortCategory] = useState<SORT_CATEGORIES>(SORT_CATEGORIES.LATEST_TO_OLDEST)
   const sortingModalRef = useRef(null)
 
-  const onHandItemPress = useCallback((item: any, index: number): void => {
-    console.log(item, index)
-  }, [])
+  const fetchAnalyzedTaggedHandsFilters = async (): Promise<AnalyzedTaggedHandsFilterResponse> => {
+    const payload = {
+      user_id: AppConfig.userId
+    }
+    const result = await Api.getAnalyzedTaggedHandsFilters(payload)
+    return result?.msg as AnalyzedTaggedHandsFilterResponse
+  }
 
-  const renderItem = useCallback(
-    ({ item, index }) => <HandListingCard data={item} showHandPlayIcon={true} onItemPress={() => onHandItemPress(item, index)} />,
-    []
-  )
+  const fetchAnalyzedTaggedHands = async ({ pageParam }): Promise<AnalyzedTaggedHandsResponse> => {
+    const payload = {
+      user_id: AppConfig.userId,
+      // filter to be converted to dynamic value when api support enabled
+      filter: 'ALL'
+      // offset: pageParam
+    }
+    const result = await Api.getAnalyzedTaggedHands(payload)
+    return result?.msg as AnalyzedTaggedHandsResponse
+  }
+
+  const { data, isLoading, isError } = useQuery<AnalyzedTaggedHandsFilterResponse>({
+    queryKey: ['analyzed-tagged-hands-filters'],
+    queryFn: fetchAnalyzedTaggedHandsFilters
+  })
+
+  const { data: analyzedTaggedHandsList, isLoading: isHandsLoading } = useQuery<AnalyzedTaggedHandsResponse>({
+    queryKey: ['analyzed-tagged-hands'],
+    queryFn: ({ pageParam = 0 }) => fetchAnalyzedTaggedHands({ pageParam })
+  })
+
+  // const {
+  //   data: analyzedTaggedHandsList,
+  //   isLoading: isHandsLoading,
+  //   fetchNextPage,
+  //   hasNextPage
+  // } = useInfiniteQuery<AnalyzedTaggedHandsResponse>({
+  //   queryKey: ['analyzed-tagged-hands'],
+  //   queryFn: ({ pageParam = 0 }) => fetchAnalyzedTaggedHands({ pageParam }),
+  //   getNextPageParam: (lastPage) => lastPage?.nextOffset ?? undefined,
+  //   initialPageParam: 0
+  // })
+
+  // const getAnalyzedTaggedHandsData = useMemo(
+  //   () => analyzedTaggedHandsList?.pages.flatMap((page) => page?.records) || [],
+  //   [analyzedTaggedHandsList]
+  // )
+
+  const transformedHandData = useMemo(() => analyzedTaggedHandsList?.records?.map((HandData) => HandData) || [], [analyzedTaggedHandsList])
+
+  const renderItem = useCallback(({ item }): React.ReactElement => {
+    if (!item) return <></>
+    // const analyzedTaggedHandData = transformHandData(item)
+    return <HandListingCard data={item} showHandPlayIcon={true} />
+  }, [])
 
   const onSortingModalShow = useRef(() => {
     sortingModalRef.current?.show()
   }).current
 
-  const keyExtractor = (item: { handId: string }): string => item.handId
+  const keyExtractor = (item): string => item?.handId
 
   const updateSelectedSortCategory = useRef((newSortCategory: SORT_CATEGORIES) => {
     setSelectedSortCategory(newSortCategory)
   }).current
 
+  // const onEndReachedHandListing = () => {
+  //   if (hasNextPage && !isHandsLoading) fetchNextPage()
+  // }
+
   //TODO: [Chirayu] Icons have bg behind
   const ScreenHeaderRightComponent = () => (
-    <CustomTouchableOpacity>
-      {/* <CustomImage source={getImage('edit')}  style={{ height: 16, width: 16 }}/>
-      <Text>Edit</Text> */}
+    <CustomTouchableOpacity style={styles.EditIcon}>
+      <SVGS.EditIcon />
+      <Text style={styles.EditIconText}>Edit</Text>
     </CustomTouchableOpacity>
   )
 
-  const ListFooterComponent = () => <View style={styles.EmptyComponent} />
+  // const renderFooterComponent = useCallback(() => {
+  //   if (isHandsLoading) {
+  //     return <ListShimmerCardLoader />
+  //   }
+  //   if (!isHandsLoading && hasNextPage) return <ListShimmerCardLoader />
+  // }, [hasNextPage, isHandsLoading])
+
+  const renderFooterComponent = useCallback(() => {
+    if (isHandsLoading) {
+      return <ListShimmerCardLoader />
+    }
+  }, [isHandsLoading])
+
+  const transformAnalyzedTaggedHandsFilters = useMemo(() => {
+    if (!data?.length) return []
+    return data?.map((item) => ({
+      name: item?.tag_id,
+      label: item?.tag,
+      leftComponent: item?.is_internal ? <PBLogoComponent /> : null,
+      filterItemStyle: item?.is_internal ? styles.FilterImageItemContainer : null
+    }))
+  }, [data])
 
   return (
     <>
       <View style={styles.Container}>
         <ScreenHeader title={AnalyseTaggedHandsStatic.screenHeaderTitle} rightComponent={<ScreenHeaderRightComponent />} />
         <View style={styles.FilterContainer}>
-          <FilterComponent filterItems={ANALYSE_TAGGED_HANDS_FILTERS} onSelect={() => {}} />
+          {isLoading ? <LoaderView /> : <FilterComponent filterItems={transformAnalyzedTaggedHandsFilters} onSelect={() => {}} />}
         </View>
         <ScrollView>
           <CustomInfoBox infoBoxes={INFO_BOXES} customInfoBoxesContainerStyle={styles.InfoBoxContinerStyle} />
@@ -138,14 +216,20 @@ export const AnalyseTaggedHands = () => {
             <Text style={styles.HandsText}>{AnalyseTaggedHandsStatic.HandsText}</Text>
             <SortingModalButton selectedSortCategory={selectedSortCategory} onSortingModalShow={onSortingModalShow} />
           </View>
-          <CustomFlashList
-            estimatedItemSize={HAND_SESSION_ITEM_HEIGHT}
-            data={handsData}
-            renderItem={renderItem}
-            keyExtractor={keyExtractor}
-            contentContainerStyle={styles.FlatListContainer}
-            ListFooterComponent={ListFooterComponent}
-          />
+          {isHandsLoading ? (
+            <ListShimmerCardLoader />
+          ) : (
+            <CustomFlashList
+              estimatedItemSize={HAND_SESSION_ITEM_HEGHT}
+              data={transformedHandData}
+              renderItem={renderItem}
+              // onEndReached={onEndReachedHandListing}
+              // onEndReachedThreshold={0.5}
+              keyExtractor={keyExtractor}
+              contentContainerStyle={styles.FlatListContainer}
+              ListFooterComponent={renderFooterComponent}
+            />
+          )}
         </ScrollView>
       </View>
       <SortingModal

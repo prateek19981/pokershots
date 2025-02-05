@@ -23,35 +23,28 @@ interface TriangleProps {
 }
 
 export const TriangleView: React.FC<TriangleProps> = ({ changeValue }) => {
-
   if (changeValue > 0) {
-    return <SVGS.RoundedTriangleIcon fill={colors.palette.green65}/>
+    return <SVGS.RoundedTriangleIcon fill={colors.palette.green65} />
   } else if (changeValue < 0) {
-    return <SVGS.RoundedTriangleIcon fill={colors.palette.redD5} style={styles.negativeChangeTriangle}/>
+    return <SVGS.RoundedTriangleIcon fill={colors.palette.redD5} style={styles.negativeChangeTriangle} />
   }
-  return <View style={styles.noChangeTriangleContainer}>
-    <SVGS.RoundedTriangleIcon fill={colors.palette.orange}/>
-    <SVGS.RoundedTriangleIcon fill={colors.palette.orange} style={styles.noChangeTriangle}/>
-  </View>
+  return (
+    <View style={styles.noChangeTriangleContainer}>
+      <SVGS.RoundedTriangleIcon fill={colors.palette.orange} />
+      <SVGS.RoundedTriangleIcon fill={colors.palette.orange} style={styles.noChangeTriangle} />
+    </View>
+  )
 }
 
 export const ProfileHeader: React.FC<ProfileCardProps> = ({ userDetails }) => {
-  const {
-    profilePicture,
-    username,
-    skillScore,
-    backgroundImage,
-    scoreDiff,
-    skillScoreRank,
-    rankDiff
-  } = userDetails || {}
+  const { profilePicture, username, skillScore, backgroundImage, scoreDiff, skillScoreRank, rankDiff } = userDetails || {}
 
   const navigation = useNavigation()
 
   return (
-    <ImageBackground source={backgroundImage} style={styles.background} resizeMode='stretch'>
+    <ImageBackground source={backgroundImage} style={styles.background} resizeMode="stretch">
       {/** comment ScreenHeader when pokershot is from bottom tab bar */}
-      <ScreenHeader title='Pokershots' containerStyle={styles.headerContainerStyle} />
+      <ScreenHeader title="Pokershots" containerStyle={styles.headerContainerStyle} />
       <View style={styles.container}>
         <SVGS.CircleGradientIcon imageSource={profilePicture} imageStyle={styles.profilePicture} />
         <View style={styles.profileContainer}>
@@ -59,22 +52,18 @@ export const ProfileHeader: React.FC<ProfileCardProps> = ({ userDetails }) => {
           <TouchableOpacity activeOpacity={0.7} style={styles.infoContainer} onPress={() => navigation.navigate('PoyLeaderboard')}>
             <View style={styles.pill}>
               <>
-                <Text style={styles.label}>
-                  POY Points:
-                </Text>
+                <Text style={styles.label}>POY Points:</Text>
                 <Text style={styles.value}>{skillScore}</Text>
                 <TriangleView changeValue={scoreDiff} />
               </>
               <View style={styles.seprator} />
               <>
-                <Text style={styles.label}>
-                  Rank:
-                </Text>
+                <Text style={styles.label}>Rank:</Text>
                 <Text style={styles.value}>{skillScoreRank}</Text>
                 <TriangleView changeValue={rankDiff} />
               </>
               <View style={styles.arrowContainer}>
-                <SVGS.HeaderBackIcon height={16} width={16} fill={colors.palette.greyBDB}/>
+                <SVGS.HeaderBackIcon height={16} width={16} fill={colors.palette.greyBDB} />
               </View>
             </View>
           </TouchableOpacity>

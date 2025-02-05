@@ -36,7 +36,9 @@ export const API_PATH = {
   GET_TOURNAMENT_OVERVIEW: '/mycareer/tournament/v2/overview',
   GET_TOURNAMENT_SESSIONS: '/tournament/v2/tournamentdetails',
   GET_TOURNAMENT_HAND_DETAIL: '/tournament/v1/tournamenthanddetails',
-  GET_ODDS: '/tools/v1/poker-odds'
+  GET_ODDS: '/tools/v1/poker-odds',
+  GET_ANALYZED_TAGGED_HANDS_FILTERS: 'v1/analyze-tag-hands/filters',
+  GET_ANALYZED_TAGGED_HANDS: 'v1/analyze-tag-hands'
 }
 
 // Axios config

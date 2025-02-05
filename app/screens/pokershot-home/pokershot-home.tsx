@@ -75,7 +75,7 @@ export const PokerShotHome: FC<PokerShotsHomeProps> = (props) => {
     {
       key: 'TOURNAMENTS',
       type: 'TOURNAMENTS',
-      IconComponent: SVGS.TournamenHomeIcon,
+      IconComponent: SVGS.TournamentIcon,
       label: 'Tournaments',
       component: () => <CashComponentSection sections={sections} isTournament={true} />
     }
