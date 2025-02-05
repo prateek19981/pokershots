@@ -1,8 +1,9 @@
 import { colors } from '@poker-shots/theme'
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
+import { HEADER_HEIGHT } from '../../components/screen-header/screen-header.styles'
 import { Device } from '../../utils/device'
 
-export const CARD_ASPECT_RATIO = 34 / 48
+export const CARD_ASPECT_RATIO = 32 / 48
 export const CARD_WIDTH = 30 * Device.tableScale
 export const CARD_HEIGHT = CARD_WIDTH / CARD_ASPECT_RATIO
 const BOTTOM_CARDS_LAYOUT_HEIGHT =
@@ -54,20 +55,20 @@ export const styles = StyleSheet.create({
   },
 
   TapImage: {
-    width: Device.horizontalScale(120),
-    height: Device.verticalScale(60)
+    width: Device.tableWidth / 2.5,
+    height: 40 * Device.tableScale
   } as ImageStyle,
 
   Highlight: {
     zIndex: 6,
     position: 'absolute',
-    top: Device.verticalScale(250),
+    top: Device.tableHeight / 1.8 + HEADER_HEIGHT,
     alignSelf: 'center'
   } as ViewStyle,
 
   TapCardContainer: {
+    bottom: BOTTOM_CARDS_LAYOUT_HEIGHT,
     position: 'absolute',
-    top: Device.verticalScale(360),
     alignSelf: 'center'
   } as ViewStyle,
 
@@ -81,8 +82,8 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   TapCardImage: {
-    width: Device.horizontalScale(160),
-    height: Device.verticalScale(80)
+    width: Device.tableWidth / 2,
+    height: 40 * Device.tableScale
   } as ImageStyle,
 
   ResetText: {

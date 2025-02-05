@@ -8,7 +8,7 @@ export const styles = StyleSheet.create({
     width: '100%',
     backgroundColor: colors.palette.orange215,
     borderRadius: 16,
-    marginTop: 8
+    marginTop: 12
   } as ViewStyle,
 
   BannerContentContainer: {

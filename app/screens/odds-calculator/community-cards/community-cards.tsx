@@ -12,6 +12,7 @@ interface CommunityCardProps {
   selectedCommunityCardPosition: number | null
   onEmptyCardSelect: (cardIndex: number) => void
   communityCardsRefs: any
+  showTutorial: boolean
 }
 
 enum CARD_LABELS {
@@ -21,7 +22,7 @@ enum CARD_LABELS {
 }
 
 export const CommunityCards = (props: CommunityCardProps) => {
-  const { communityCards, selectedCommunityCardPosition, onEmptyCardSelect, communityCardsRefs } = props
+  const { communityCards, selectedCommunityCardPosition, onEmptyCardSelect, communityCardsRefs, showTutorial } = props
 
   const getLabel = useCallback((cardIndex: number) => {
     if (cardIndex === 1) return CARD_LABELS.FLOP
@@ -39,7 +40,7 @@ export const CommunityCards = (props: CommunityCardProps) => {
   }, [])
 
   return (
-    <View style={styles.CommunityCardsContainer}>
+    <View style={styles.CommunityCardsContainer} pointerEvents={showTutorial ? 'none' : 'auto'}>
       {Array.from({ length: NUMBER_OF_COMMUNITY_CARDS }, (_, cardIndex) => {
         const card = communityCards?.[cardIndex]
 
@@ -59,19 +60,17 @@ export const CommunityCards = (props: CommunityCardProps) => {
               marginLeft: (cardIndex > 2 ? 8 : 3) * Device.tableScale
             }}
           >
-            <CustomTouchableOpacity onPress={() => onEmptyCardSelect(cardIndex)} ref={ref => communityCardsRefs.current[cardIndex].ref = ref}>
-              {card
-                ? (
-                  <DelayedCardView card={card as any} style={styles.Card} />
-                )
-                : (
-                  <View style={styles.Card}>
-                    <CustomImage source={getImage('card_container')} style={styles.Card} contentFit="fill" />
-                    <Animated.View style={[styles.HighlightCard, highlightStyle]}>
-                      <CustomImage source={getImage('card_selected')} style={styles.HighlightCard} contentFit="fill" />
-                    </Animated.View>
-                  </View>
-                )}
+            <CustomTouchableOpacity
+              onPress={() => onEmptyCardSelect(cardIndex)}
+              ref={(ref) => (communityCardsRefs.current[cardIndex].ref = ref)}
+            >
+              <View style={styles.Card}>
+                <CustomImage source={getImage('card_container')} style={[styles.Card, styles.Absolute]} contentFit="fill" />
+                {card && <DelayedCardView card={card as any} />}
+                <Animated.View style={[styles.HighlightCard, highlightStyle]}>
+                  <CustomImage source={getImage('card_selected')} style={styles.HighlightCard} contentFit="fill" />
+                </Animated.View>
+              </View>
             </CustomTouchableOpacity>
             {/* Label Text */}
             <CustomFastText style={styles.CardLabel}>{getLabel(cardIndex)}</CustomFastText>

@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react'
+import React, { useCallback, useEffect, useRef, useState } from 'react'
 import { StyleSheet, View } from 'react-native'
 import { getImage } from '../../assets/images'
 import { CustomImage } from '../../components/custom-image'
@@ -9,7 +9,7 @@ import { styles } from './odds-calculator.styles'
 import { PlayerCards } from './player-cards'
 import { BottomCardsLayout, CustomFastText, CustomTouchableOpacity } from '@poker-shots/components'
 import { PopupMessage } from '../../components/popup-message'
-import { useQuery } from '@tanstack/react-query'
+import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { APIResult } from '@poker-shots/types'
 import { Api } from '@poker-shots/services'
 import Animated, { useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated'
@@ -21,8 +21,13 @@ const DEFAULT_SELECTED_CARD = { playerIndex: 0, cardIndex: 0, translateX: 0, tra
 
 export const OddsCalculator = () => {
   const points = useGamePoints('odds-calculator', NUMBER_OF_SEATS, 1, PERIMETER_POINTS_COUNT)
+  const { showTutorial, setShowTutorial } = useTutorialStore()
+  const queryClient = useQueryClient()
+
   // State to track the currently selected card position
-  const [selectedCardPosition, setSelectedCardPosition] = useState<{ playerIndex: number; cardIndex: number } | null>(null)
+  const [selectedCardPosition, setSelectedCardPosition] = useState<{ playerIndex: number; cardIndex: number } | null>(
+    showTutorial ? null : DEFAULT_SELECTED_CARD
+  )
   // State to track player cards
   const [playerCards, setPlayerCards] = useState<{ [key: number]: string[] }>({})
   const [showStats, setShowStats] = useState<boolean>(false)
@@ -37,7 +42,6 @@ export const OddsCalculator = () => {
   const communityCardsRefs = useRef(Object.fromEntries([...Array(7).keys()].map((i) => [i, {}])))
   const [tutorialStep, setTutorialStep] = useState<number>(0)
   const [tutorialVisible, setTutorialVisible] = useState<boolean>(true)
-  const { showTutorial, setShowTutorial } = useTutorialStore()
   const opacity = useSharedValue(0) // Dark overlay opacity
   const cardHighlightScale = useSharedValue(1) // Scale for player card highlighting
   const bottomCardsOpacity = useSharedValue(0.5)
@@ -103,6 +107,7 @@ export const OddsCalculator = () => {
         if (updatedCards[playerIndex].length === 0) delete updatedCards[playerIndex] // Remove player if no cards left
         return updatedCards
       })
+      refetch()
     } else {
       // Otherwise, set or clear the selected slot
       setSelectedCardPosition((prev) =>
@@ -113,29 +118,37 @@ export const OddsCalculator = () => {
   }
 
   // Highlight the next available community card slot
-  const highlightCommunityCard = () => {
+  const highlightCommunityCard = (updatedCards) => {
     const startIndex = selectedCommunityCardPosition !== null ? selectedCommunityCardPosition + 1 : 0
 
     // Find the next available community card slot
-    const nextPosition = Array.from({ length: 5 }).findIndex((_, i) => !communityCards[(startIndex + i) % 5])
+    let nextPosition = -1
+    for (let i = 0; i < 5; i++) {
+      const index = (startIndex + i) % 5 // Circular index
+      if (!updatedCards[index]) {
+        nextPosition = index
+        break
+      }
+    }
 
     if (nextPosition === -1) {
-      // loop through player cards and select the first empty available slot
+      // If no community slots are available, loop through player cards to find the first empty slot
       for (let playerIndex = 0; playerIndex < NUMBER_OF_SEATS; playerIndex++) {
         // Check for the first empty card slot in the current player's cards
         if (!playerCards[playerIndex] || playerCards[playerIndex].length < 2) {
           const nextCardIndex = playerCards[playerIndex]?.[0] ? 1 : 0 // Check which slot is empty
           setSelectedCardPosition({ playerIndex, cardIndex: nextCardIndex })
-          return // Exit after finding the first empty slot
+          setSelectedCommunityCardPosition(null)
+          return
         }
       }
 
-      setSelectedCardPosition(null)
+      setSelectedCommunityCardPosition(null)
     } else {
-      // Otherwise, set the next available slot
-      setSelectedCommunityCardPosition((startIndex + nextPosition) % 5)
-      setSelectedCardPosition(null) // Reset player card selection
+      // Set the next available community card slot
+      setSelectedCommunityCardPosition(nextPosition)
     }
+    setSelectedCardPosition(null) // Reset player card selection
   }
 
   // Handle selection of a card
@@ -158,8 +171,7 @@ export const OddsCalculator = () => {
         bottomZIndex.value = withTiming(1, { duration: 1000 })
       }
 
-      const endTutorial =
-        Object.keys(updatedCards).length === 1 && Object.values(updatedCards).every((cards) => cards.length === 2) && tutorialStep
+      const endTutorial = Object.values(updatedCards).some((cards) => cards.length === 2) && tutorialStep
 
       if (endTutorial) {
         setShowTutorialStat(true)
@@ -221,19 +233,23 @@ export const OddsCalculator = () => {
       }
 
       // Highlight the next available slot
-      isTwoPlayersFilled ? highlightCommunityCard() : setSelectedCardPosition({ playerIndex: nextPlayerIndex, cardIndex: nextCardIndex })
+      isTwoPlayersFilled
+        ? highlightCommunityCard(communityCards)
+        : setSelectedCardPosition({ playerIndex: nextPlayerIndex, cardIndex: nextCardIndex })
     } else if (selectedCommunityCardPosition !== null) {
       // Update community cards if a community card slot is selected
-      setCommunityCards((prev) => {
-        const updatedCards = [...prev]
-        updatedCards[selectedCommunityCardPosition] = card
-        return updatedCards
-      })
+      const updatedCards = [...communityCards]
+      updatedCards[selectedCommunityCardPosition] = card
+      setCommunityCards(updatedCards)
 
-      highlightCommunityCard() // Move to the next community card slot
+      highlightCommunityCard(updatedCards) // Move to the next community card slot
     } else {
       popupMessageRef.current?.show('Select an empty card spot', true) // Show error message
     }
+  }
+
+  const resetFetchedData = () => {
+    queryClient.removeQueries({ queryKey: ['get-odds'] })
   }
 
   // Reset the table to its default state
@@ -243,13 +259,20 @@ export const OddsCalculator = () => {
     setCommunityCards([])
     setShowStats(false)
     setSelectedCommunityCardPosition(null)
+    resetFetchedData()
   }
 
-  const getPokerOdds = async () => {
-    const newCards = Object.keys(playerCards).map((item, index) => ({
-      player_id: index + 1,
-      hole_cards: playerCards[index]
-    }))
+  const getPokerOdds = useCallback(async () => {
+    const newCards = Object.entries(playerCards).reduce<{ player_id: number; hole_cards: string[] }[]>((acc, [key, value]) => {
+      if (value.length === 2) {
+        acc.push({
+          player_id: +key + 1,
+          hole_cards: value
+        })
+      }
+      return acc
+    }, [])
+
     const payload = {
       hands: newCards,
       community_cards: communityCards,
@@ -258,7 +281,7 @@ export const OddsCalculator = () => {
 
     const result = await Api.getOddsPercentage(payload)
     return result
-  }
+  }, [playerCards, communityCards])
 
   const { data: oddsData, refetch } = useQuery<APIResult>({
     queryKey: ['get-odds'],
@@ -267,12 +290,19 @@ export const OddsCalculator = () => {
     retry: 3,
     retryDelay: 1000
   })
+
   useEffect(() => {
     const filledCardsCount = communityCards.filter(Boolean).length
     if (filledCardsCount >= 3 && filledCardsCount <= 5) {
       refetch()
     }
   }, [communityCards, refetch])
+
+  useEffect(() => {
+    return () => {
+      resetFetchedData()
+    }
+  }, [])
 
   return (
     <View style={styles.Container}>
@@ -286,9 +316,9 @@ export const OddsCalculator = () => {
         percentages={oddsData ?? {}}
         showStats={showStats}
         containerRef={containerRef}
-        showTutorialStat={showTutorialStat}
-        showHand={tutorialStep === 1}
+        showTutorialStat={showTutorialStat && showTutorial}
       />
+
       {tutorialStep < 3 && tutorialVisible && showTutorial ? (
         <>
           <Animated.View style={[tutorialStyles.Overlay, overlayStyle]} pointerEvents="none" />
@@ -309,12 +339,15 @@ export const OddsCalculator = () => {
       <CustomTouchableOpacity activeOpacity={0.6} style={styles.ResetButtonContainer} onPress={resetTable}>
         <CustomFastText style={styles.ResetText}>Reset</CustomFastText>
       </CustomTouchableOpacity>
+
       <CommunityCards
         communityCards={communityCards}
         selectedCommunityCardPosition={selectedCommunityCardPosition}
         onEmptyCardSelect={handleEmptyCommunityCardSelect}
         communityCardsRefs={communityCardsRefs}
+        showTutorial={showTutorial}
       />
+
       <Animated.View style={[showTutorial ? bottomCardsStyle : {}, styles.BottomCardsContainer]}>
         <BottomCardsLayout
           onCardSelect={handleCardSelect}
@@ -322,7 +355,7 @@ export const OddsCalculator = () => {
           communityCards={communityCards}
           communityCardsRefs={communityCardsRefs}
           points={points}
-          showHand={tutorialStep === 1}
+          showHand={tutorialStep === 1 && showTutorial}
         />
       </Animated.View>
 

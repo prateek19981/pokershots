@@ -100,11 +100,13 @@ export const styles = StyleSheet.create({
     fontWeight: '500',
     fontSize: 12,
     color: colors.palette.black212,
-    padding: 0
+    padding: 0,
+    lineHeight: 18
   },
   InfoView: {
-    width: 225,
+    width: 160,
     height: 'auto',
+    backgroundColor: colors.palette.white,
     elevation: 3,
     ...getShadowStyle(4)
   },
