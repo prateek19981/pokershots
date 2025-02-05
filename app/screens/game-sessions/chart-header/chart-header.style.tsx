@@ -26,7 +26,7 @@ export const styles = StyleSheet.create({
     fontSize: 16,
     fontWeight: 'bold',
     color: colors.palette.black00,
-    marginRight: 8
+    marginRight: 4
   },
   subtitle: {
     fontSize: 10,

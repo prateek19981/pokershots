@@ -318,6 +318,15 @@ export const styles = StyleSheet.create({
     height: 48,
     borderColor: colors.palette.blue04
   },
+  disabledModalButton: {
+    flex: 1,
+    backgroundColor: colors.palette.greyE9E,
+    paddingVertical: 12,
+    paddingHorizontal: 20,
+    borderRadius: 8,
+    marginLeft: 12,
+    height: 48
+  },
 
   EditModal: {
     flex: 1,
@@ -348,5 +357,11 @@ export const styles = StyleSheet.create({
     color: colors.palette.white,
     fontSize: 16,
     textAlign: 'center'
+  },
+  disabledModalButtonText: {
+    color: colors.palette.black,
+    fontSize: 16,
+    textAlign: 'center',
+    fontWeight: '500'
   }
 })

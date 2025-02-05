@@ -1,6 +1,7 @@
 import { colors, fonts, palette } from '@poker-shots/theme'
 import { Device } from '@poker-shots/utils'
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
+import { HEADER_HEIGHT } from '../../components/screen-header/screen-header.styles'
 
 export const styles = StyleSheet.create({
   mainContainer: {
@@ -11,7 +12,9 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.backgroundBlue
   },
   FlatListContainer: {
-    paddingBottom: 150
+    paddingBottom: 150,
+    position: 'relative',
+    top: 74
   },
 
   InfoBoxTitle: {
@@ -29,7 +32,11 @@ export const styles = StyleSheet.create({
   FilterContainer: {
     backgroundColor: colors.screenBackgroundColorHigh,
     paddingVertical: 10,
-    paddingLeft: 16
+    paddingLeft: 16,
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    right: 0
   } as ViewStyle,
 
   SummaryContainer: {
@@ -144,5 +151,12 @@ export const styles = StyleSheet.create({
 
   Padding: {
     paddingTop: 0
+  },
+  container: {
+    zIndex: 100
+  },
+  ListHeaderContainer: {
+    marginTop: HEADER_HEIGHT + 9
+
   }
 })

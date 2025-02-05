@@ -1,4 +1,4 @@
-import React, { FunctionComponent, useCallback, useMemo, useRef } from 'react'
+import React, { FunctionComponent, useCallback, useEffect, useMemo, useRef } from 'react'
 import { ImageStyle, ScrollView, View, ViewStyle } from 'react-native'
 import { useFocusEffect, useIsFocused } from '@react-navigation/native'
 
@@ -7,6 +7,7 @@ import { FilterButton, IFilterButtonRef } from './filter-button.nonanimated'
 import { styles } from './filter-buttons-new.styles'
 import { TextStyle } from 'react-native'
 
+const SCROLL_TO_END_DELAY = 100
 interface FilterType {
   key?: string
   enabled?: boolean
@@ -43,9 +44,23 @@ export const FilterButtonsNew: FunctionComponent<FilterButtonsProps> = (props) =
   const totalFilterCount = filterDetails.numberOfFilters
 
   const isFocused = useIsFocused()
+  const isCustomFilter = filters.some((filter) => filter.key === 'custom')
+  const scrollViewRef = useRef<ScrollView>(null)
 
   const mainButtonRef = useRef<IFilterButtonRef>(null)
   const childButtonsRef = useRef<IFilterButtonRef>({}).current
+
+  const scrollToRight = () => {
+    scrollViewRef.current?.scrollToEnd({animated: true})
+  }
+
+  useEffect(() => {
+    if (isCustomFilter)
+    {
+      setTimeout(scrollToRight, SCROLL_TO_END_DELAY) // Small delay ensures UI is ready
+
+    }
+  }, [isCustomFilter])
 
   const filterValues = useMemo(
     () =>
@@ -84,9 +99,10 @@ export const FilterButtonsNew: FunctionComponent<FilterButtonsProps> = (props) =
   const FilterButtons = useMemo(
     () => (
       <ScrollView
-        showsHorizontalScrollIndicator={false}
         overScrollMode={'always'}
+        showsHorizontalScrollIndicator={false}
         horizontal={true}
+        ref={scrollViewRef}
         contentContainerStyle={styles.FilterButtonsScroll}
       >
         {filterValues.map((filter, index) => {
@@ -117,18 +133,20 @@ export const FilterButtonsNew: FunctionComponent<FilterButtonsProps> = (props) =
 
   return (
     <View style={[styles.Container, !showViewAll && styles.ContainerNoViewAll]}>
-      {showViewAll ? (
-        <FilterButton
-          ref={mainButtonRef}
-          key={'button-filter'}
-          title={mainFilterTitle}
-          filterKey={'view-all'}
-          onPress={onViewAllFiltersPress}
-          totalFilterCount={totalFilterCount}
-          iconPosition={'left'}
-          customTitleStyle={customTitleStyle}
-        />
-      ) : null}
+      {showViewAll
+        ? (
+          <FilterButton
+            ref={mainButtonRef}
+            key={'button-filter'}
+            title={mainFilterTitle}
+            filterKey={'view-all'}
+            onPress={onViewAllFiltersPress}
+            totalFilterCount={totalFilterCount}
+            iconPosition={'left'}
+            customTitleStyle={customTitleStyle}
+          />
+        )
+        : null}
       {FilterButtons}
     </View>
   )

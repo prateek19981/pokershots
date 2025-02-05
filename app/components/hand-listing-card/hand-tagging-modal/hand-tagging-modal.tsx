@@ -134,6 +134,7 @@ export const HandTaggingModal: React.FC<IHandTaggingModalProps> = (props: IHandT
                 {openInput && (
                   <TextInput
                     style={[styles.ModalInput, isInputFocussed && styles.ModalInputFocused]}
+                    maxLength={30}
                     value={newTagName}
                     onChangeText={(text) => {
                       setTagState((p) => ({ ...p, newTagName: text }))
@@ -151,8 +152,8 @@ export const HandTaggingModal: React.FC<IHandTaggingModalProps> = (props: IHandT
                 <CustomTouchableOpacity style={styles.EditModal} onPress={handleCancelEdit}>
                   <Text style={styles.BtnCancel}>Cancel</Text>
                 </CustomTouchableOpacity>
-                <CustomTouchableOpacity style={styles.ModalButton} onPress={handleSaveTag}>
-                  <Text style={styles.ModalButtonText}>Save</Text>
+                <CustomTouchableOpacity style={selectedTags.length === 0 ? styles.disabledModalButton : styles.ModalButton} onPress={handleSaveTag} disabled={selectedTags.length === 0}>
+                  <Text style={selectedTags.length === 0 ? styles.disabledModalButtonText : styles.ModalButtonText}>Save</Text>
                 </CustomTouchableOpacity>
               </View>
             </Shadow>
