@@ -90,6 +90,8 @@ export const HandTaggingModal: React.FC<IHandTaggingModalProps> = (props: IHandT
 
   const { selectedTags, newTagName } = tagState
 
+  const isButtonDisabled = selectedTags.length === 0  && tagState?.newTagName.length === 0
+
   return (
     <Modal visible={!!editingTag} animationType="slide" transparent onRequestClose={handleCancelEdit}>
       <KeyboardAvoidingView style={styles.ModalContainer} behavior={Platform.OS === 'ios' ? 'padding' : 'height'}>
@@ -152,8 +154,8 @@ export const HandTaggingModal: React.FC<IHandTaggingModalProps> = (props: IHandT
                 <CustomTouchableOpacity style={styles.EditModal} onPress={handleCancelEdit}>
                   <Text style={styles.BtnCancel}>Cancel</Text>
                 </CustomTouchableOpacity>
-                <CustomTouchableOpacity style={selectedTags.length === 0 ? styles.disabledModalButton : styles.ModalButton} onPress={handleSaveTag} disabled={selectedTags.length === 0}>
-                  <Text style={selectedTags.length === 0 ? styles.disabledModalButtonText : styles.ModalButtonText}>Save</Text>
+                <CustomTouchableOpacity style={isButtonDisabled ? styles.disabledModalButton : styles.ModalButton} onPress={handleSaveTag} disabled={isButtonDisabled}>
+                  <Text style={isButtonDisabled ? styles.disabledModalButtonText : styles.ModalButtonText}>Save</Text>
                 </CustomTouchableOpacity>
               </View>
             </Shadow>
