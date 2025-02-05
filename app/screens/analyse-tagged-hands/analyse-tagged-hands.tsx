@@ -21,8 +21,7 @@ import {
   SORT_CATEGORIES,
   AnalyzedTaggedHandsFilterResponse,
   AnalyzedTaggedHandsResponse,
-  AnalyzedTaggedHands,
-  handsData
+  AnalyzedTaggedHands
 } from './analyse-tagged-hands.props'
 import { colors } from '@poker-shots/theme'
 import { getImage, SVGS } from '@poker-shots/assets'
@@ -38,24 +37,6 @@ const sortCategoriesList = [
   SORT_CATEGORIES.OLDEST_TO_LATEST,
   SORT_CATEGORIES.WINNINGS_MAX_TO_MIN,
   SORT_CATEGORIES.WINNINGS_MIN_TO_MAX
-]
-
-const ANALYSE_TAGGED_HANDS_FILTERS = [
-  { label: ANALYSE_TAGGED_HANDS_FILTERS_TITLE_ENUM.ALL, name: ANALYSE_TAGGED_HANDS_FILTERS_KEY_ENUM.ALL },
-  {
-    label: ANALYSE_TAGGED_HANDS_FILTERS_TITLE_ENUM.TOP_HAND,
-    name: ANALYSE_TAGGED_HANDS_FILTERS_KEY_ENUM.TOP_HAND,
-    leftComponent: <PBLogoComponent />,
-    filterItemStyle: styles.FilterImageItemContainer
-  },
-  {
-    label: ANALYSE_TAGGED_HANDS_FILTERS_TITLE_ENUM.FLUSH,
-    name: ANALYSE_TAGGED_HANDS_FILTERS_KEY_ENUM.FLUSH,
-    leftComponent: <PBLogoComponent />,
-    filterItemStyle: styles.FilterImageItemContainer
-  },
-  { label: ANALYSE_TAGGED_HANDS_FILTERS_TITLE_ENUM.BEST_HAND, name: ANALYSE_TAGGED_HANDS_FILTERS_KEY_ENUM.BEST_HAND },
-  { label: ANALYSE_TAGGED_HANDS_FILTERS_TITLE_ENUM.BAD_BEAT_GIVEN, name: ANALYSE_TAGGED_HANDS_FILTERS_KEY_ENUM.BAD_BEAT_GIVEN }
 ]
 
 const customInfoBoxTitleStyle = styles.InfoBoxTitle

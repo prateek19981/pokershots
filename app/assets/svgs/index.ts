@@ -48,6 +48,6 @@ export const SVGS = {
   CalenderIcon,
   TournamenHomeIcon,
   SearchIcon,
-  EditIcon,
-  RoundedTriangleIcon
+  RoundedTriangleIcon,
+  EditIcon
 }
