@@ -17,13 +17,14 @@ import HandTaggingModalTagIcon from '../../../assets/svgs/hand-tagged-modal-tag-
 
 interface IHandTaggingModalProps {
   editingTag: boolean
-  setEditingTag: React.Dispatch<React.SetStateAction<boolean>>
+  onUpdateIsEditingTag: (value: boolean) => void
   handId: string
-  onSaveBookmark?: any
+  onSaveBookmark: any
+  onUpdateIsTagCreationErrorModalVisible: (value: boolean) => void
 }
 export const HandTaggingModal: React.FC<IHandTaggingModalProps> = (props: IHandTaggingModalProps) => {
   const queryClient = useQueryClient()
-  const { editingTag, setEditingTag, handId, onSaveBookmark } = props
+  const { editingTag, onUpdateIsEditingTag, handId, onSaveBookmark, onUpdateIsTagCreationErrorModalVisible } = props
 
   const [tagState, setTagState] = useState({
     selectedTags: [] as Tag[],
@@ -52,7 +53,7 @@ export const HandTaggingModal: React.FC<IHandTaggingModalProps> = (props: IHandT
   }
 
   const handleCancelEdit = () => {
-    setEditingTag(false)
+    onUpdateIsEditingTag(false)
   }
 
   const saveHandTags = async (): Promise<SaveTagResponse> => {
@@ -63,7 +64,7 @@ export const HandTaggingModal: React.FC<IHandTaggingModalProps> = (props: IHandT
       ...(tagState.newTagName && { created_tag: tagState.newTagName })
     }
     const result = await Api.createUpdateUserTag(payload)
-    setEditingTag(false)
+    onUpdateIsEditingTag(false)
     onSaveBookmark(true)
     return result?.msg as SaveTagResponse
   }
@@ -73,6 +74,10 @@ export const HandTaggingModal: React.FC<IHandTaggingModalProps> = (props: IHandT
     onSuccess: () => {
       // Refetch the 'get-user-tags' query after the mutation succeeds
       queryClient.invalidateQueries(['get-user-tags'])
+    },
+    onError: () => {
+      onUpdateIsTagCreationErrorModalVisible(true)
+      onUpdateIsEditingTag(false)
     }
   })
 

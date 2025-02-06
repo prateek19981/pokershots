@@ -18,6 +18,7 @@ import { Api } from '../../services/api/api'
 import { useQuery } from '@tanstack/react-query'
 import { CustomTouchableOpacity } from '../custom-touchable-opacity'
 import * as Clipboard from 'expo-clipboard'
+import { TagCreationErrorModal } from './tag-creation-error-modal/tag-creation-error-modal'
 
 const copyHandIdToClipboard = async (handId: string) => {
   Clipboard.setStringAsync(handId)
@@ -75,6 +76,7 @@ export const HandListingCard = (props: HandListingCardProps): JSX.Element => {
   const [isTagBookmarked, setIsTagBookmarked] = useState(false)
   const [replayerData, setReplayerData] = useState({})
   const [fetchingReplayerData, setFetchingReplayerData] = useState(false)
+  const [isTagCreationErrorModalVisible, setIsTagCreationErrorModalVisible] = useState(false)
 
   // const tripleBoardCards: CardType[] = doubleBoardCards.length || tableRitCards.length ? ['5H', 'TC', '2C', '8S', '9H'] : []
   const isWinning = +winLoss > 0
@@ -243,7 +245,7 @@ export const HandListingCard = (props: HandListingCardProps): JSX.Element => {
           </CustomTouchableOpacity>
         ) : null}
       </View>
-      <HandTaggingModal editingTag={editingTag} setEditingTag={setEditingTag} handId={handId} onSaveBookmark={handleSaveBookmark} />
+
     </CustomTouchableOpacity>
   )
   const HeaderComponent = (): JSX.Element | null => {
@@ -268,13 +270,38 @@ export const HandListingCard = (props: HandListingCardProps): JSX.Element => {
     return null
   }
 
+  const onUpdateIsTagCreationErrorModalVisible = useCallback((value: boolean) => {
+    setIsTagCreationErrorModalVisible(value)
+  }, [])
+
+  const onUpdateIsEditingTag = useCallback((value: boolean) => {
+    setEditingTag(value)
+  }, [])
+
   return (
-    <DoubleDeckerCard
-      topContainerComponent={<HeaderComponent />}
-      mainInfoComponent={<MainInfoComponent />}
-      customStyles={styles.CustomStyles}
-      onPress={onItemPress}
-      mainInfoStyles={styles.MainInfo}
-    />
+    <>
+      <DoubleDeckerCard
+        topContainerComponent={<HeaderComponent />}
+        mainInfoComponent={<MainInfoComponent />}
+        customStyles={styles.CustomStyles}
+        onPress={onItemPress}
+        mainInfoStyles={styles.MainInfo}
+      />
+
+      <HandTaggingModal
+        onUpdateIsTagCreationErrorModalVisible={onUpdateIsTagCreationErrorModalVisible}
+        editingTag={editingTag}
+        onUpdateIsEditingTag={onUpdateIsEditingTag}
+        handId={handId}
+        onSaveBookmark={handleSaveBookmark}
+      />
+
+      <TagCreationErrorModal
+        onUpdateIsTagCreationErrorModalVisible={onUpdateIsTagCreationErrorModalVisible}
+        isTagCreationErrorModalVisible={isTagCreationErrorModalVisible}
+      />
+
+    </>
+
   )
 }

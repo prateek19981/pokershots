@@ -23,6 +23,7 @@ import TournamenHomeIcon from './tournament-icon-home.svg.tsx'
 import SearchIcon from './search-icon.svg.tsx'
 import RoundedTriangleIcon from './rounded-triangle-icon.svg.tsx'
 import EditIcon from './edit-icon.svg.tsx'
+import HandTagInfoIcon from './hand-tag-info-icon.svg.tsx'
 
 export const SVGS = {
   HeaderBackIcon,
@@ -49,5 +50,6 @@ export const SVGS = {
   TournamenHomeIcon,
   SearchIcon,
   RoundedTriangleIcon,
-  EditIcon
+  EditIcon,
+  HandTagInfoIcon
 }
