@@ -34,6 +34,7 @@ export interface CashgameSessionsResponse {
 export interface CashgameSessionsData {
   sessionCount: number
   records: Records[]
+  totalHandsCount: number
 }
 
 export interface Records {

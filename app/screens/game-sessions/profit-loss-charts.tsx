@@ -45,12 +45,14 @@ export const ProfitLossChart = ({
     return result?.msg as ProfitLossResponse
   }
   const getXTitle = (type) => {
-    if (type == 'sessions' && !isHands) {
+    const handsCountTitleText = handsCount ? `Hands (${handsCount})` : ''
+    if (isHands) {
+      return handsCountTitleText
+    }
+    if (type == 'sessions') {
       return sessionCount ? `Sessions (${sessionCount})` : ''
-    } else if (isHands) {
-      return handsCount ? `Hands (${handsCount})` : ''
     } else {
-      return 'Hands'
+      return handsCountTitleText
     }
   }
 

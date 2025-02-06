@@ -196,6 +196,8 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
     return 0
   }, [isTournament, tournamentSessionsList])
 
+  const handsCount = useMemo(() => gameSessionsList?.pages?.[0]?.totalHandsCount || 0, [gameSessionsList?.pages])
+
   const adjustedFilters = useMemo(() => {
     const baseFilters = FILTERS
     if (preFillFilters.filterType !== 'custom' && preFillFilters.filterType !== 'monthly' && preFillFilters.filterType !== 'last_month') {
@@ -298,7 +300,7 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
         startDate={filters.startDate}
         endDate={filters.endDate}
         isTournament={isTournament}
-        handsCount={totalHandsCount || 0}
+        handsCount={handsCount}
         sessionCount={totalSessionsCount}
       />
       <MyCustomHeader
