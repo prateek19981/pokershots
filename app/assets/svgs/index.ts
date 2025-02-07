@@ -24,6 +24,7 @@ import SearchIcon from './search-icon.svg.tsx'
 import RoundedTriangleIcon from './rounded-triangle-icon.svg.tsx'
 import EditIcon from './edit-icon.svg.tsx'
 import HandTagInfoIcon from './hand-tag-info-icon.svg.tsx'
+import DownArrow from './down-arrow-icon.svg.tsx'
 
 export const SVGS = {
   HeaderBackIcon,
@@ -51,5 +52,6 @@ export const SVGS = {
   SearchIcon,
   RoundedTriangleIcon,
   EditIcon,
-  HandTagInfoIcon
+  HandTagInfoIcon,
+  DownArrow
 }

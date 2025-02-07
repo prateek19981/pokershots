@@ -98,7 +98,7 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     paddingHorizontal: 12,
-    paddingVertical: 4,
+    paddingVertical: 8,
     justifyContent: 'center'
   } as ViewStyle,
 
@@ -130,7 +130,8 @@ export const styles = StyleSheet.create({
   } as TextStyle,
 
   TableButtonTitleSelected: {
-    color: colors.filterActiveTextColor
+    color: colors.filterActiveTextColor,
+    fontSize: 12
   } as TextStyle,
 
   TableButtonTitleNotSelected: {
