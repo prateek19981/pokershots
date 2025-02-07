@@ -103,7 +103,7 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   ButtonBorderNormal: {
-    marginRight: 12
+    marginRight: 5
   } as ViewStyle,
 
   ButtonBorderSelected: {

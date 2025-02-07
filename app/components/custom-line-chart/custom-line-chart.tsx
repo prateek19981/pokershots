@@ -5,6 +5,7 @@ import { ScrollView, Text, View } from 'react-native'
 import { LineChart } from 'react-native-chart-kit'
 import { styles } from './custom-line-chart.styles'
 import { ActivityIndicator } from 'react-native'
+import { Svg, Line } from 'react-native-svg'
 
 const screenWidth = Device.screenWidth
 
@@ -29,12 +30,13 @@ interface CustomLineChartProps {
   sessionCount?: number
   isLoading?: boolean
   customHeader?: () => React.JSX.Element
+  average?: number
 }
 
 const defaultChartConfig = {
-  backgroundColor: colors.palette.whiteF5F,
-  backgroundGradientFrom: colors.palette.white,
-  backgroundGradientTo: colors.palette.white,
+  backgroundColor: colors.palette.grayF9,
+  backgroundGradientFrom: colors.palette.grayF9,
+  backgroundGradientTo: colors.palette.grayF9,
   decimalPlaces: 0,
   color: (opacity = 1) => `rgba(0, 0, 0, ${opacity})`,
   labelColor: (opacity = 0.4) => `rgba(0, 0, 0, ${opacity})`,
@@ -56,6 +58,28 @@ const defaultChartConfig = {
   fillShadowGradientTo: colors.palette.white00
 }
 
+const decorator = (chartWidth: number, chartHeight: number, datasets: any[], average: number) => () => {
+  const minY = Math.min(...datasets[0].data)
+  const maxY = Math.max(...datasets[0].data)
+
+  // Map average value to chart Y-coordinate
+  const yPosition = ((maxY - average) / (maxY - minY)) * chartHeight
+
+  return (
+    <Svg height="100%" width="100%">
+      <Line
+        x1='60'
+        y1={yPosition}
+        x2={chartWidth}
+        y2={yPosition}
+        stroke={colors.palette.black80} // Color of the line
+        strokeDasharray="6 6" // Dotted line pattern
+        strokeWidth="1"
+      />
+    </Svg>
+  )
+}
+
 export const CustomLineChart = (props: CustomLineChartProps) => {
   const {
     datasets = [],
@@ -68,6 +92,7 @@ export const CustomLineChart = (props: CustomLineChartProps) => {
     customChartStyle = {},
     customChartConfig = defaultChartConfig,
     xTitle = '',
+    average = 0,
     customHeader = null
   } = props
   return (
@@ -89,6 +114,7 @@ export const CustomLineChart = (props: CustomLineChartProps) => {
           withVerticalLines={false}
           style={customChartStyle}
           getDotColor={() => colors.palette.blue04}
+          decorator={decorator(chartWidth, chartHeight, datasets, average)}
         />
       </ScrollView>
       <Text style={[styles.textStyle, styles.containerStyles]}>{xTitle ? xTitle : <ActivityIndicator />}</Text>

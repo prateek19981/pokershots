@@ -73,7 +73,7 @@ export const styles = StyleSheet.create({
     color: colors.palette.grey104
   },
   ContentContainer: {
-    marginBottom: 5
+    marginBottom: 0
   },
   DropDownContainer: {
     shadowColor: colors.palette.shadowColor,
@@ -93,5 +93,6 @@ export const styles = StyleSheet.create({
     color: colors.palette.black212,
     fontWeight: '500',
     lineHeight: 18
-  }
+  },
+  DropDownButtonContainer: {flexDirection: 'row', alignItems: 'center', marginHorizontal: 16}
 })

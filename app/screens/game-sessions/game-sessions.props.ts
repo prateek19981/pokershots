@@ -100,4 +100,6 @@ export interface RecordDetails {
 export type ProfitLossResponse = {
   labels: string[] // Array of string values representing labels
   graphData: number[] // Array of number values representing graph data
+  avgProfitLoss: number
+  formattedSumProfitLoss: number
 }

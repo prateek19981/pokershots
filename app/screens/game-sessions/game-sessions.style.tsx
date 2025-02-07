@@ -136,7 +136,8 @@ export const styles = StyleSheet.create({
     paddingLeft: 16,
     fontSize: 10,
     fontWeight: '600',
-    color: colors.palette.grey4D5
+    color: colors.palette.grey4D5,
+    marginVertical: 18
   },
 
   ChartHeaderSubText: {

@@ -226,6 +226,7 @@ export const palette = {
   gray62: '#624174',
   gray34: '#343434',
   grey0A: '#0A0C1788',
+  grey04: 'rgba(4, 27, 103, 0.02)',
   black1619: '#161930',
   black16: '#160900',
   blackTransparent: '#00000000',

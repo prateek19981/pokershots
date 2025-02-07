@@ -9,6 +9,7 @@ import { Device } from '@poker-shots/utils'
 import moment from 'moment'
 import { styles } from './game-sessions.style'
 import { Text, View } from 'react-native'
+import { colors } from '@poker-shots/theme'
 
 export const ProfitLossChart = ({
   startDate,
@@ -59,7 +60,7 @@ export const ProfitLossChart = ({
   const dateRange = useMemo(() => {
     if (startDate && endDate) {
       return `${moment(startDate)?.format('DD MMM')} - ${
-        moment(endDate).isSame(moment(), 'day') ? 'Today' : moment(endDate)?.format("DD MMM' YY")
+        moment(endDate).isSame(moment(), 'day') ? 'Today' : moment(endDate)?.format('DD MMM\' YY')
       }`
     }
     return ''
@@ -71,6 +72,8 @@ export const ProfitLossChart = ({
   })
 
   const isEmptyData = useMemo(() => profitLossData?.labels?.length === 0, [profitLossData])
+  const average = useMemo(() => profitLossData?.avgProfitLoss, [profitLossData])
+  const totalProfitLoss = useMemo(() => profitLossData?.formattedSumProfitLoss, [profitLossData])
 
   const graphDataSet = useMemo(
     () => ({
@@ -88,44 +91,49 @@ export const ProfitLossChart = ({
 
   const ChartHeader = () => (
     <Text style={styles.ChartHeaderText}>
-      Profit & Loss: <Text style={styles.ChartHeaderSubText}>-</Text>
+      Profit & Loss: <Text style={styles.ChartHeaderSubText}>{totalProfitLoss}</Text>
     </Text>
   )
 
   const ChartComponent = useMemo(
     () =>
-      isLoading ? (
-        <ShimmerCardLoader />
-      ) : (
-        <View style={{ justifyContent: 'flex-start' }}>
-          <ProfitLossHeader
-            isShowTypeButton={isShowTypeButton}
-            isTournament={isTournament}
-            toggleBB={() => toggleBB((v) => !v)}
-            isBB={isBB}
-            type={type}
-            switchType={switchType}
-            dateRange={dateRange}
-          />
-          {isEmptyData ? (
-            <EmptyMessage />
-          ) : (
-            <CustomLineChart
-              chartWidth={Device.screenWidth * Math.ceil(graphDataSet.labels.length / 10)}
-              datasets={graphDataSet.datasets}
-              labels={graphDataSet.labels}
-              withShadow={true}
-              yAxisSuffix={isBB ? 'BB' : '₹'}
-              customChartStyle={styles.chartContainer}
-              xTitle={getXTitle(type)}
-              yTitle="y title"
-              sessionCount={sessionCount}
-              isLoading={isLoading}
-              customHeader={ChartHeader}
+      isLoading
+        ? (
+          <ShimmerCardLoader />
+        )
+        : (
+          <View style={{ justifyContent: 'flex-start', backgroundColor: colors.palette.grayF9  }}>
+            <ProfitLossHeader
+              isShowTypeButton={isShowTypeButton}
+              isTournament={isTournament}
+              toggleBB={() => toggleBB((v) => !v)}
+              isBB={isBB}
+              type={type}
+              switchType={switchType}
+              dateRange={dateRange}
             />
-          )}
-        </View>
-      ),
+            {isEmptyData
+              ? (
+                <EmptyMessage />
+              )
+              : (
+                <CustomLineChart
+                  chartWidth={Device.screenWidth * Math.ceil(graphDataSet.labels.length / 10)}
+                  datasets={graphDataSet.datasets}
+                  labels={graphDataSet.labels}
+                  withShadow={true}
+                  yAxisSuffix={isBB ? 'BB' : '₹'}
+                  customChartStyle={styles.chartContainer}
+                  xTitle={getXTitle(type)}
+                  yTitle="y title"
+                  sessionCount={sessionCount}
+                  isLoading={isLoading}
+                  customHeader={ChartHeader}
+                  average={average}
+                />
+              )}
+          </View>
+        ),
     [isLoading, graphDataSet, isTournament, isBB, type, isEmptyData]
   )
 
