@@ -1,0 +1,1 @@
+export const getSelectedTagIds = (tag) => tag?.tag_id

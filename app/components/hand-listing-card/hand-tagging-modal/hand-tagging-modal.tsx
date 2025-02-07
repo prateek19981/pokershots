@@ -1,7 +1,5 @@
-import React, { useState, JSX } from 'react'
+import React, { useState, JSX, useEffect } from 'react'
 import { styles } from '../hand-listing-card.styles'
-import { getImage } from '@poker-shots/assets'
-import { CustomImage } from '../../custom-image'
 import { Text, View, Modal, TextInput, KeyboardAvoidingView, Platform, TouchableWithoutFeedback, Keyboard, Alert } from 'react-native'
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
 import { Tag, TagsResponse } from '../hand-listing.props'
@@ -9,11 +7,11 @@ import { Api, AppConfig } from '@poker-shots/services'
 import { SaveTagResponse } from './hand-tagging-modal.props'
 import { CustomTouchableOpacity } from '../../custom-touchable-opacity'
 import Entypo from '@expo/vector-icons/Entypo'
-import AnalyseTaggedHandIcon from '../../../assets/svgs/analyse-tagged-hand-icon.svg.tsx'
 import AddHandTagIcon from '../../../assets/svgs/add-hand-tag-icon.svg.tsx'
 import { colors } from '@poker-shots/theme'
 import { Shadow } from 'react-native-shadow-2'
 import HandTaggingModalTagIcon from '../../../assets/svgs/hand-tagged-modal-tag-icon.svg.tsx'
+import {getSelectedTagIds} from './hand-listing-modal-helpers.ts'
 
 interface IHandTaggingModalProps {
   editingTag: boolean
@@ -26,19 +24,12 @@ export const HandTaggingModal: React.FC<IHandTaggingModalProps> = (props: IHandT
   const queryClient = useQueryClient()
   const { editingTag, onUpdateIsEditingTag, handId, onSaveBookmark, onUpdateIsTagCreationErrorModalVisible } = props
 
-  const [tagState, setTagState] = useState({
-    selectedTags: [] as Tag[],
-    newTagName: ''
-  })
   const [isInputFocussed, setIsInputFocussed] = useState(false)
 
   const [openInput, setOpenInput] = useState(false)
 
-  const handleTagStateUpdate = (updates: Partial<typeof tagState>) => {
-    setTagState((prev) => ({ ...prev, ...updates }))
-  }
   const fetchUserTags = async (): Promise<TagsResponse> => {
-    const result = await Api.getUserTags({ user_id: AppConfig.userId })
+    const result = await Api.getUserTags({ user_id: AppConfig.userId, hand_id: handId, get_all_tags: true })
     return result?.msg as TagsResponse
   }
 
@@ -47,6 +38,16 @@ export const HandTaggingModal: React.FC<IHandTaggingModalProps> = (props: IHandT
     queryFn: fetchUserTags,
     enabled: editingTag
   })
+
+  const [selectedTags, setSelectedTags] = useState([] as Tag[])
+  const [newTag, setNewTag] = useState('')
+
+  useEffect(() => {
+    if (tagsData?.length){
+      const filteredData = tagsData?.filter((t) => t?.is_selected)
+      setSelectedTags(filteredData)
+    }
+  }, [tagsData])
 
   const handleOpenInput = () => {
     setOpenInput(true)
@@ -60,12 +61,12 @@ export const HandTaggingModal: React.FC<IHandTaggingModalProps> = (props: IHandT
     const payload = {
       user_id: AppConfig.userId,
       hand_id: handId,
-      added_tag_ids: tagState.selectedTags.map((tag) => tag.tag_id),
-      ...(tagState.newTagName && { created_tag: tagState.newTagName })
+      added_tag_ids: selectedTags.map(getSelectedTagIds),
+      ...(newTag && { created_tag: newTag })
     }
     const result = await Api.createUpdateUserTag(payload)
     onUpdateIsEditingTag(false)
-    onSaveBookmark(true)
+    onSaveBookmark(selectedTags.length !== 0)
     return result?.msg as SaveTagResponse
   }
 
@@ -86,16 +87,16 @@ export const HandTaggingModal: React.FC<IHandTaggingModalProps> = (props: IHandT
   }
 
   const onTagSelect = (tag: Tag) => {
-    if (tagState.selectedTags.includes(tag)) {
-      handleTagStateUpdate({ selectedTags: tagState.selectedTags.filter((t) => t.tag_id !== tag.tag_id) })
+    if (selectedTags.includes(tag)) {
+      const updatedTags = selectedTags.filter((t) => t.tag_id !== tag.tag_id)
+      setSelectedTags(updatedTags)
     } else {
-      handleTagStateUpdate({ selectedTags: [...tagState.selectedTags, tag] })
+      const updatedTags = [...selectedTags, tag]
+      setSelectedTags(updatedTags)
     }
   }
 
-  const { selectedTags, newTagName } = tagState
-
-  const isButtonDisabled = selectedTags.length === 0  && tagState?.newTagName.length === 0
+  const isButtonDisabled = selectedTags.length === 0  && newTag.length === 0
 
   return (
     <Modal visible={!!editingTag} animationType="slide" transparent onRequestClose={handleCancelEdit}>
@@ -142,9 +143,9 @@ export const HandTaggingModal: React.FC<IHandTaggingModalProps> = (props: IHandT
                   <TextInput
                     style={[styles.ModalInput, isInputFocussed && styles.ModalInputFocused]}
                     maxLength={30}
-                    value={newTagName}
+                    value={newTag}
                     onChangeText={(text) => {
-                      setTagState((p) => ({ ...p, newTagName: text }))
+                      setNewTag( text)
                     }}
                     onFocus={() => setIsInputFocussed(true)}
                     onBlur={() => setIsInputFocussed(false)}
