@@ -24,12 +24,21 @@ export const SortingFilterModal = (props: HomeTourneyFilterModalProps) => {
   const animCurrentSection = useRef(new Animated.Value(0)).current
   const [form, setForm] = useState<SortingFilterType>(cloneDeep(filterDetails))
   const [currentSection, setCurrentSection] = useState(0)
+  const [hasChanged, setHasChanged] = useState(false)
   const isDark = false
 
   const onSubmit = (): void => {
     onModalClose?.()
     filterDetails.applyFilter(form)
   }
+
+  const checkIfChanged = useCallback(() => {
+    setHasChanged(JSON.stringify(form) !== JSON.stringify(filterDetails))
+  }, [form, filterDetails])
+
+  useEffect(() => {
+    checkIfChanged()
+  }, [form, checkIfChanged])
 
   const onClear = useRef(() => {
     filterDetails.resetFilter()
@@ -65,9 +74,7 @@ export const SortingFilterModal = (props: HomeTourneyFilterModalProps) => {
     })
   }, [])
 
-  const renderDivider = (filterLength: number, index: number) => {
-    return filterLength !== index ? <View style={styles.SelectionBorder} /> : null
-  }
+  const renderDivider = (filterLength: number, index: number) => filterLength !== index ? <View style={styles.SelectionBorder} /> : null
 
   const renderFirstFilterSection = (): JSX.Element => (
     <View style={styles.CheckboxFilterContainer}>
@@ -251,8 +258,8 @@ export const SortingFilterModal = (props: HomeTourneyFilterModalProps) => {
             </CustomTouchableOpacity>
           </View>
           <View style={styles.ApplyButton}>
-            <CustomTouchableOpacity style={styles.ApplyChangesButtonContainer} onPress={onSubmit}>
-              <Text style={styles.ApplyFilter}>Apply</Text>
+            <CustomTouchableOpacity style={styles.ApplyChangesButtonContainer} onPress={onSubmit} disabled={!hasChanged}>
+              <Text style={[styles.ApplyFilter, !hasChanged && styles.DisabledText]}>Apply</Text>
             </CustomTouchableOpacity>
           </View>
         </View>

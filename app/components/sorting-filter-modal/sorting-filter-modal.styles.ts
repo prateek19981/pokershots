@@ -380,5 +380,13 @@ export const makeStyles = (colors: any, isDark: boolean) =>
     BuyInLabelContainer: {
       justifyContent: 'space-between',
       flex: 0.8
-    } as ViewStyle
+    } as ViewStyle,
+
+    DisabledButton: {
+      opacity: 0.5,
+      backgroundColor: colors.palette.greyA2
+    },
+    DisabledText: {
+      color: colors.palette.grey70
+    }
   })
