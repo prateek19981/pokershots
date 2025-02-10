@@ -33,6 +33,7 @@ export class GetOpponentStats implements BaseApiHandler {
             opponentUserAvatar: data.opponent_user_avatar || 1,
             winRate: data.win_rate || '0',
             isAggressive: data.is_aggressive || false,
+            isPassive: data.is_passive || false,
             stats: {
               vpip: data.opponent_lifetime_stat?.vpip || 0,
               pfr: data.opponent_lifetime_stat?.pfr || 0,
