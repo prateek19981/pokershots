@@ -302,6 +302,7 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
         isTournament={isTournament}
         handsCount={handsCount}
         sessionCount={totalSessionsCount}
+        shouldShowHandsLabel={false}
       />
       <MyCustomHeader
         sessionCount={totalSessionsCount}

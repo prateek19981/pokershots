@@ -18,7 +18,8 @@ export const ProfitLossChart = ({
   sessionId,
   sessionCount = 0,
   handsCount,
-  isHands
+  isHands,
+  shouldShowHandsLabel
 }: {
   startDate?: string
   endDate?: string
@@ -27,6 +28,7 @@ export const ProfitLossChart = ({
   sessionCount?: number
   handsCount?: number
   isHands?: boolean
+  shouldShowHandsLabel?: boolean
 }) => {
   const [isBB, toggleBB] = useState(false)
   const [type, switchType] = useState<keyof typeof ButtonTypes>(ButtonTypes.sessions)
@@ -111,6 +113,7 @@ export const ProfitLossChart = ({
               type={type}
               switchType={switchType}
               dateRange={dateRange}
+              shouldShowHandsLabel={shouldShowHandsLabel}
             />
             {isEmptyData
               ? (
