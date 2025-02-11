@@ -57,11 +57,11 @@ export const DEVICE_COMPARISON = {
   legendConfig: [
     {
       title: 'Desktop',
-      backgroundColor: colors.palette.blue67
+      backgroundColor: colors.palette.blue100
     },
     {
       title: 'Mobile',
-      backgroundColor: colors.palette.blue100
+      backgroundColor: colors.palette.blue67
     }
   ]
 }
