@@ -87,8 +87,13 @@ export const HandInfo: React.FC<IHandInfo> = ({ route }) => {
   const navigation = useNavigation()
   const ScreenHeaderRightComponent = () => (
     // TODO: [Chirayu] tags_bookmark issue with designers
-    <CustomTouchableOpacity style={styles.BookMarkTagContainer} onPress={() => {setEditingTag(true)}}>
-      <SVGS.BookMarkIcon/>
+    <CustomTouchableOpacity
+      style={styles.BookMarkTagContainer}
+      onPress={() => {
+        setEditingTag(true)
+      }}
+    >
+      <SVGS.BookMarkIcon />
     </CustomTouchableOpacity>
   )
 
@@ -102,7 +107,8 @@ export const HandInfo: React.FC<IHandInfo> = ({ route }) => {
         data: 'analyse hand',
         intent: 'analyze_hand',
         intentParams: {
-          hand_id: handData.handId
+          hand_id: handData.handId,
+          user_id: AppConfig.userId
         },
         type: CHAT_TYPE.TEXT
       }
@@ -117,21 +123,19 @@ export const HandInfo: React.FC<IHandInfo> = ({ route }) => {
       {/** Footer */}
       <View style={styles.HandInfoFooter}>
         <CustomTouchableOpacity style={styles.Button} onPress={onAskBaaziBtnPress}>
-          <SVGS.RobotIcon fill={colors.palette.lightblue} height={24} width={24}/>
+          <SVGS.RobotIcon fill={colors.palette.lightblue} height={24} width={24} />
           <Text style={styles.AskBaaziTitle}>Ask Baazi</Text>
         </CustomTouchableOpacity>
         <CustomTouchableOpacity style={[styles.Button, styles.ReplayHandButtonContainer]} onPress={handleHandReplay}>
-          {fetchingReplayerData
-            ? (
-              <ActivityIndicator size={'small'} />
-            )
-            : (
-              <Icon name={'play-circle'} size={20} color={colors.palette.white} />
-            )}
+          {fetchingReplayerData ? (
+            <ActivityIndicator size={'small'} />
+          ) : (
+            <Icon name={'play-circle'} size={20} color={colors.palette.white} />
+          )}
           <Text style={styles.ReplayHandTitle}>Replay Hand</Text>
         </CustomTouchableOpacity>
       </View>
-      <HandTaggingModal editingTag={editingTag} setEditingTag={setEditingTag} handId={handData.handId}/>
+      <HandTaggingModal editingTag={editingTag} setEditingTag={setEditingTag} handId={handData.handId} />
     </View>
   )
 }

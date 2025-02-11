@@ -8,6 +8,7 @@ import Icon from '@expo/vector-icons/EvilIcons'
 import { colors } from '../../theme'
 import { uuid } from 'expo-modules-core'
 import { CustomTouchableOpacity } from '../custom-touchable-opacity'
+import { SVGS } from '@poker-shots/assets'
 
 interface DropdownData {
   key: string
@@ -90,7 +91,9 @@ export const DropdownButton = (props: AnimatedDropdownButtonProps) => {
       <View key={'button-' + index} style={[styles.ButtonBorder, styles.ButtonBorderNormal, styles.ButtonBorderSelected]}>
         {icon ? <CustomImage source={icon} style={[styles.FilterIconStyle, iconStyle]} /> : null}
         <Text style={styles.TableButtonTitleSelected}>{displayTitle}</Text>
-        <Icon name={isSelected ? 'chevron-up' : 'chevron-down'} size={30} color={colors.palette.gre7A7} style={styles.Margin} />
+        <View style={{transform: [{rotate: isSelected ? '180deg' : '0deg'}]}}>
+          <SVGS.DownArrow/>
+        </View>
       </View>
     </Tooltip>
   )
