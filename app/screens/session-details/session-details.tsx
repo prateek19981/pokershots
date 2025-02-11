@@ -22,7 +22,7 @@ const transformHandData = (item: HandRecord) => ({
   tableCards: transformCardMapping(item._source?.community_cards?.split(',')),
   tableRitCards: [],
   doubleBoardCards: [],
-  winLoss: parseFloat(item._source?.profit_loss),
+  winLoss: item._source?.profit_loss,
   bigBlind: item._source?.big_blind,
   splashAmount: item._source?.splash_amount,
   megaSplashDropped: item._source?.mega_splash_dropped,
@@ -214,7 +214,13 @@ export const SessionDetails: React.FC = () => {
       <View style={styles.SessionContainer}>
         {!!sessionData && <SessionListingCard data={isTournament ? sessionData?._source : sessionData} isTournament={isTournament} />}
       </View>
-      <ProfitLossChart sessionId={sessionData?.session_id} isTournament={isTournament} handsCount={totalHandsCount || 0} isHands={true} shouldShowHandsLabel={true} />
+      <ProfitLossChart
+        sessionId={sessionData?.session_id}
+        isTournament={isTournament}
+        handsCount={totalHandsCount || 0}
+        isHands={true}
+        shouldShowHandsLabel={true}
+      />
       <ListHeader count={totalHandsCount} />
     </>
   )
