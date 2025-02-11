@@ -8,6 +8,7 @@ import { CustomFastText, CustomHorizontalBarChart, DropdownButton, FilterButtons
 import { create } from 'zustand'
 import { immer } from 'zustand/middleware/immer'
 import { DURATION_DROPDOWN_OPTIONS, FILTERS, filterTitle } from '../performance-analysis.constants'
+import {SECTIONS_VS_INFO} from '../../../constants/info.constants'
 
 export interface ChartSectionProps {
   data: DataProps
@@ -153,7 +154,7 @@ export const ChartSection = memo((props: ChartSectionProps) => {
   }
   const renderToolTip = () => (
     <View style={styles.ToolTipContentContainer}>
-      <CustomFastText style={styles.ToolTipContent}>Play at least 5 games to get your skill score</CustomFastText>
+      <CustomFastText style={styles.ToolTipContent}>{SECTIONS_VS_INFO[chartName]}</CustomFastText>
     </View>
   )
 
