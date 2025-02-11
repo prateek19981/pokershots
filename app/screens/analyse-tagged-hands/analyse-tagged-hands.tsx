@@ -112,11 +112,6 @@ export const AnalyseTaggedHands = () => {
     queryFn: fetchAnalyzedTaggedHandsFilters
   })
 
-  // const { data: analyzedTaggedHandsList, isLoading: isHandsLoading } = useQuery<AnalyzedTaggedHandsResponse>({
-  //   queryKey: ['analyzed-tagged-hands'],
-  //   queryFn: ({ pageParam = 0 }) => fetchAnalyzedTaggedHands({ pageParam })
-  // })
-
   const {
     data: analyzedTaggedHandsList,
     isLoading: isHandsLoading,
@@ -133,8 +128,6 @@ export const AnalyseTaggedHands = () => {
     () => analyzedTaggedHandsList?.pages.flatMap((page) => page?.records) || [],
     [analyzedTaggedHandsList]
   )
-
-  // const transformedHandData = useMemo(() => analyzedTaggedHandsList?.records?.map((HandData) => HandData) || [], [analyzedTaggedHandsList])
 
   const renderItem = useCallback(({ item }): React.ReactElement => {
     if (!item) return <></>
@@ -179,12 +172,6 @@ export const AnalyseTaggedHands = () => {
     }
     if (!isHandsLoading && hasNextPage) return <ListShimmerCardLoader />
   }, [hasNextPage, isHandsLoading])
-
-  // const renderFooterComponent = useCallback(() => {
-  //   if (isHandsLoading) {
-  //     return <ListShimmerCardLoader />
-  //   }
-  // }, [isHandsLoading])
 
   const transformAnalyzedTaggedHandsFilters = useMemo(() => {
     if (!data?.length) return []
