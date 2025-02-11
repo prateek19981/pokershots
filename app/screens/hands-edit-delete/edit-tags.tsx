@@ -1,6 +1,6 @@
 import { CustomImage, CustomTouchableOpacity, EmptyMessage, ListShimmerCardLoader, ScreenHeader } from '@poker-shots/components'
 import React, { useCallback, useState } from 'react'
-import { View, Text, TextInput, Modal, FlatList } from 'react-native'
+import { View, Text, TextInput, Modal, FlatList, KeyboardAvoidingView, Platform } from 'react-native'
 import { EditTagResponse, Tag, UserTagsResponse } from './edit-tags.props'
 import { Api, AppConfig } from '@poker-shots/services'
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
@@ -20,6 +20,8 @@ export const EditTagsScreen: React.FC = () => {
   const handleTagStateUpdate = (updates: Partial<typeof tagState>) => {
     setTagState((prev) => ({ ...prev, ...updates }))
   }
+
+  const platformBehaviour = Platform.OS === 'ios' ? 'padding' : 'height'
 
   // Fetch user tags
   const fetchUserTags = async (): Promise<UserTagsResponse> => {
@@ -192,26 +194,28 @@ export const EditTagsScreen: React.FC = () => {
   return (
     <View style={styles.Container}>
       <ScreenHeader title={'Edit Tags'} />
-      {isLoading ? (
-        <>
-          <ListShimmerCardLoader />
-          <ListShimmerCardLoader />
-          <ListShimmerCardLoader />
-        </>
-      ) : (
-        <FlatList
-          data={data || []}
-          renderItem={renderItem}
-          keyExtractor={(item, index) => `${index}_${item.id}`}
-          contentContainerStyle={styles.TagContainer}
-          showsVerticalScrollIndicator={false}
-          ListEmptyComponent={EmptyView}
-        />
-      )}
+      {isLoading
+        ? (
+          <>
+            <ListShimmerCardLoader />
+            <ListShimmerCardLoader />
+            <ListShimmerCardLoader />
+          </>
+        )
+        : (
+          <FlatList
+            data={data || []}
+            renderItem={renderItem}
+            keyExtractor={(item, index) => `${index}_${item.id}`}
+            contentContainerStyle={styles.TagContainer}
+            showsVerticalScrollIndicator={false}
+            ListEmptyComponent={EmptyView}
+          />
+        )}
 
       {editingTag && (
         <Modal visible={!!editingTag} animationType="slide" transparent>
-          <View style={styles.ModalContainer}>
+          <KeyboardAvoidingView style={styles.ModalContainer} behavior={platformBehaviour}>
             <View style={styles.ModalContent}>
               <Text style={styles.ModalTitle}>Edit Your Tag</Text>
               <TextInput
@@ -229,7 +233,7 @@ export const EditTagsScreen: React.FC = () => {
                 </CustomTouchableOpacity>
               </View>
             </View>
-          </View>
+          </KeyboardAvoidingView>
         </Modal>
       )}
 
