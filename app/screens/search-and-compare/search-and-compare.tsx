@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState, JSX } from 'react'
+import React, { useCallback, useRef, useEffect, useState, JSX } from 'react'
 import { View, TextInput, ActivityIndicator } from 'react-native'
 import { styles } from './search-and-compare.styles'
 import { ScreenHeader, CustomFlashList, SearchListingCard, NetworkError } from '@poker-shots/components'
@@ -15,6 +15,7 @@ import { SVGS } from '../../assets/svgs'
 export const SearchAndCompare = (): JSX.Element => {
   const [searchValue, setSearchValue] = useState<string>('')
   const [searchResults, setSearchResults] = useState<SearchListingProps[]>([])
+  const searchInputRef = useRef<TextInput>(null)
 
   const fetchSearchData = async ({ pageParam = 0 }: { pageParam: number }): Promise<APIResult | APIError> => {
     const payload = {
@@ -61,10 +62,11 @@ export const SearchAndCompare = (): JSX.Element => {
     }
   }
   const renderSearchComponent = (): JSX.Element => (
-    <View style={styles.SearchContainer}>
+    <View style={styles.SearchContainer} onTouchStart={() => searchInputRef.current?.focus()}>
       <View style={styles.SearchBox}>
         <SVGS.SearchIcon />
         <TextInput
+          ref={searchInputRef}
           style={styles.SearchInput}
           placeholder="Search by username..."
           placeholderTextColor={colors.palette.greyE9E}
