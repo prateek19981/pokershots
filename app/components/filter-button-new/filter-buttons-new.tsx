@@ -77,7 +77,7 @@ export const FilterButtonsNew: FunctionComponent<FilterButtonsProps> = (props) =
     useCallback(() => {
       filterValues.forEach((el) => childButtonsRef[el.key]?.toggleFilter(filterDetails[el.key] ? 1 : 0))
       mainButtonRef?.current?.toggleFilter(totalFilterCount ? 1 : 0)
-    }, [totalFilterCount])
+    }, [totalFilterCount, filterDetails])
   )
 
   const onPressButtonFilter = (filterKey: string, value: boolean) => {
