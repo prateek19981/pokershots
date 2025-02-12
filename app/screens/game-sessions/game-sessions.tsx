@@ -141,19 +141,18 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
   }
 
   const fetchTournamentSessions = async ({ pageParam }): Promise<TournamentSessionsData> => {
+    const { order } = filterSortingDetails.getRequestParams()
     const result = await Api.getTournamentSessions({
       start_date: filters.startDate ?? preFillFilters.startDate,
       end_date: filters.endDate ?? preFillFilters.endDate,
       user_id: AppConfig.userId,
       from: 0,
       size: 10,
-      buy_in_range: ['all'],
-      minigames_type_id: ['all']
-      // offset: pageParam,
-      // limit: 10,
-      // ...filterParams
+      sortkey: 'tournament_start_time',
+      order
     })
-    return result?.msg[0] as TournamentSessionsData
+
+    return result?.msg as TournamentSessionsData
   }
 
   const {
@@ -189,12 +188,6 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
     initialPageParam: 0,
     enabled: isTournament
   })
-  const totalHandsCount = useMemo(() => {
-    if (isTournament) {
-      return tournamentSessionsList?.pages?.[0]?.rec_count || ''
-    }
-    return 0
-  }, [isTournament, tournamentSessionsList])
 
   const handsCount = useMemo(() => gameSessionsList?.pages?.[0]?.totalHandsCount || 0, [gameSessionsList?.pages])
 
@@ -239,7 +232,7 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
 
   const onSessionListItemPressed = useCallback(
     (data) => () => {
-      navigation.navigate(ScreensMap.SessionDetails.name, { isTournament, sessionData: JSON.stringify(data) })
+      navigation.navigate(ScreensMap.SessionDetails.name, { isTournament, sessionData: JSON.stringify(data), start_date: filters.startDate ?? preFillFilters.startDate, end_date: filters.endDate ?? preFillFilters.endDate})
     },
     []
   )
@@ -256,7 +249,7 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
     <View style={styles.ListComponent}>
       {!!item && (
         <SessionListingCard
-          data={isTournament ? item?._source : item}
+          data={item}
           isTournament={isTournament}
           onItemPresss={onSessionListItemPressed(item)}
         />
@@ -268,14 +261,14 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
 
   const gameSessionData = useMemo(() => {
     if (isTournament) {
-      return tournamentSessionsList?.pages.flatMap((page) => page?.record) || []
+      return tournamentSessionsList?.pages[0] || []
     }
     return gameSessionsList?.pages?.flatMap((page) => page?.records) || []
   }, [isTournament, tournamentSessionsList, gameSessionsList])
 
   const totalSessionsCount = useMemo(() => {
     if (isTournament) {
-      return tournamentSessionsList?.pages?.[0]?.rec_count || 0
+      return tournamentSessionsList?.pages[0]?.length || 0
     }
     return gameSessionsList?.pages?.[0]?.sessionCount || 0
   }, [isTournament, tournamentSessionsList, gameSessionsList])

@@ -31,7 +31,11 @@ const transformHandData = (item: HandRecord) => ({
 })
 
 interface SessionDetailsParams {
-  params: { isTournament: boolean; sessionData: string }
+  params: { isTournament: boolean
+    sessionData: string
+    start_date: string
+    end_date: string
+  }
 }
 
 const FILTER_MODAL_OPTIONS = [
@@ -76,7 +80,7 @@ const HANDS_PAGE_SIZE = 10
 export const SessionDetails: React.FC = () => {
   const { selectedValue, ModalComponent, openModal } = useSelectionModal({ options: FILTER_MODAL_OPTIONS, title: 'Select to Sort' })
   const route = useRoute() as SessionDetailsParams
-  const { isTournament, sessionData: stringifiedSessionData } = route.params || {}
+  const { isTournament, sessionData: stringifiedSessionData, start_date, end_date} = route.params || {}
 
   const sessionData = JSON.parse(stringifiedSessionData) || {}
 
@@ -212,7 +216,7 @@ export const SessionDetails: React.FC = () => {
   const renderListHeaderComponents = () => (
     <>
       <View style={styles.SessionContainer}>
-        {!!sessionData && <SessionListingCard data={isTournament ? sessionData?._source : sessionData} isTournament={isTournament} />}
+        {!!sessionData && <SessionListingCard data={sessionData} isTournament={isTournament} />}
       </View>
       <ProfitLossChart
         sessionId={sessionData?.session_id}
@@ -220,6 +224,8 @@ export const SessionDetails: React.FC = () => {
         handsCount={totalHandsCount || 0}
         isHands={true}
         shouldShowHandsLabel={true}
+        startDate={start_date}
+        endDate={end_date}
       />
       <ListHeader count={totalHandsCount} />
     </>

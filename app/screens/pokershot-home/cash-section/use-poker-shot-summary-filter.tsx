@@ -136,8 +136,12 @@ export const usePokerShotSummaryFilter = ({
 
   const fetchPokerShotsTournamentSummary = async (): Promise<TournamentOverviewResponse> => {
     //TODO: [Chirayu] change the payload
-    // const { startDate, endDate } = getDateRange(filters)
-    const payload = { minigames_type_id: '1', period: '30', user_id: AppConfig.userId }
+    const { startDate, endDate } = getDateRange(filters)
+    const payload = {
+      start_date: startDate,
+      end_date: endDate,
+      user_id: AppConfig.userId
+    }
     const result = await Api.getTournamentOverview(payload)
     return result?.msg as TournamentOverviewResponse
   }

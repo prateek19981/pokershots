@@ -122,7 +122,7 @@ export const SessionListingCard: FC<SessionListPropType> = (props): JSX.Element 
               <View style={styles.AmountDetailsSection}>
                 <View style={styles.AmountDetailTop}>
                   <Text style={[styles.AmountText, isPnl ? styles.GreenText : styles.RedText]}>
-                    {isTournament ? data?.profit_loss || '-' : data?.win_amount || '-'}
+                    {isTournament ? data?.amount_won || '-' : data?.win_amount || '-'}
                   </Text>
                   {!isTournament
                     ? (

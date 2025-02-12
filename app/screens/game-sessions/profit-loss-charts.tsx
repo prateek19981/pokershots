@@ -38,10 +38,8 @@ export const ProfitLossChart = ({
   const fetchProfitLossData = async (): Promise<ProfitLossResponse> => {
     const payload = {
       user_id: AppConfig.userId,
-      session_id: sessionId,
       start_date: startDate,
       end_date: endDate,
-      graph_type: isShowTypeButton ? type : ButtonTypes.hands,
       group_by: isBB ? 'bb' : 'amount'
     }
     const result = await Api.getProfitLoss(payload)
