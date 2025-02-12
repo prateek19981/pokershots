@@ -2,7 +2,7 @@ import { StyleSheet, ViewStyle, TextStyle, ImageStyle } from 'react-native'
 import { colors, fonts } from '@poker-shots/theme'
 import { Device } from '@poker-shots/utils'
 
-export const HAND_SESSION_ITEM_HEGHT = 50
+export const HAND_SESSION_ITEM_HEGHT = 178
 export const INFO_BOX_HEIGHT = 68
 export const INFO_BOX_WIDTH = (Device.screenWidth - 48) / 2
 

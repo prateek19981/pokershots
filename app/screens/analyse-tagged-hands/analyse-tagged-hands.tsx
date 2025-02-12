@@ -100,8 +100,8 @@ export const AnalyseTaggedHands = () => {
     const payload = {
       user_id: AppConfig.userId,
       // filter to be converted to dynamic value when api support enabled
-      filter: 'ALL'
-      // offset: pageParam
+      filter: 'ALL',
+      offset: pageParam
     }
     const result = await Api.getAnalyzedTaggedHands(payload)
     return result?.msg as AnalyzedTaggedHandsResponse
@@ -112,33 +112,25 @@ export const AnalyseTaggedHands = () => {
     queryFn: fetchAnalyzedTaggedHandsFilters
   })
 
-  const { data: analyzedTaggedHandsList, isLoading: isHandsLoading } = useQuery<AnalyzedTaggedHandsResponse>({
+  const {
+    data: analyzedTaggedHandsList,
+    isLoading: isHandsLoading,
+    fetchNextPage,
+    hasNextPage
+  } = useInfiniteQuery<AnalyzedTaggedHandsResponse>({
     queryKey: ['analyzed-tagged-hands'],
-    queryFn: ({ pageParam = 0 }) => fetchAnalyzedTaggedHands({ pageParam })
+    queryFn: ({ pageParam = 0 }) => fetchAnalyzedTaggedHands({ pageParam }),
+    getNextPageParam: (lastPage) => lastPage?.nextOffset ?? undefined,
+    initialPageParam: 0
   })
 
-  // const {
-  //   data: analyzedTaggedHandsList,
-  //   isLoading: isHandsLoading,
-  //   fetchNextPage,
-  //   hasNextPage
-  // } = useInfiniteQuery<AnalyzedTaggedHandsResponse>({
-  //   queryKey: ['analyzed-tagged-hands'],
-  //   queryFn: ({ pageParam = 0 }) => fetchAnalyzedTaggedHands({ pageParam }),
-  //   getNextPageParam: (lastPage) => lastPage?.nextOffset ?? undefined,
-  //   initialPageParam: 0
-  // })
-
-  // const getAnalyzedTaggedHandsData = useMemo(
-  //   () => analyzedTaggedHandsList?.pages.flatMap((page) => page?.records) || [],
-  //   [analyzedTaggedHandsList]
-  // )
-
-  const transformedHandData = useMemo(() => analyzedTaggedHandsList?.records?.map((HandData) => HandData) || [], [analyzedTaggedHandsList])
+  const getAnalyzedTaggedHandsData = useMemo(
+    () => analyzedTaggedHandsList?.pages.flatMap((page) => page?.records) || [],
+    [analyzedTaggedHandsList]
+  )
 
   const renderItem = useCallback(({ item }): React.ReactElement => {
     if (!item) return <></>
-    // const analyzedTaggedHandData = transformHandData(item)
     return <HandListingCard data={item} showHandPlayIcon={true} />
   }, [])
 
@@ -152,9 +144,9 @@ export const AnalyseTaggedHands = () => {
     setSelectedSortCategory(newSortCategory)
   }).current
 
-  // const onEndReachedHandListing = () => {
-  //   if (hasNextPage && !isHandsLoading) fetchNextPage()
-  // }
+  const onEndReachedHandListing = () => {
+    if (hasNextPage && !isHandsLoading) fetchNextPage()
+  }
 
   //TODO: [Chirayu] Icons have bg behind
   const ScreenHeaderRightComponent = () => (
@@ -164,18 +156,22 @@ export const AnalyseTaggedHands = () => {
     </CustomTouchableOpacity>
   )
 
-  // const renderFooterComponent = useCallback(() => {
-  //   if (isHandsLoading) {
-  //     return <ListShimmerCardLoader />
-  //   }
-  //   if (!isHandsLoading && hasNextPage) return <ListShimmerCardLoader />
-  // }, [hasNextPage, isHandsLoading])
+  const renderListHeaderComponent = () => (
+    <>
+      <CustomInfoBox infoBoxes={INFO_BOXES} customInfoBoxesContainerStyle={styles.InfoBoxContinerStyle} />
+      <View style={styles.HandsAndSortButtonContainer}>
+        <Text style={styles.HandsText}>{AnalyseTaggedHandsStatic.HandsText}</Text>
+        <SortingModalButton selectedSortCategory={selectedSortCategory} onSortingModalShow={onSortingModalShow} />
+      </View>
+    </>
+  )
 
   const renderFooterComponent = useCallback(() => {
     if (isHandsLoading) {
       return <ListShimmerCardLoader />
     }
-  }, [isHandsLoading])
+    if (!isHandsLoading && hasNextPage) return <ListShimmerCardLoader />
+  }, [hasNextPage, isHandsLoading])
 
   const transformAnalyzedTaggedHandsFilters = useMemo(() => {
     if (!data?.length) return []
@@ -194,27 +190,18 @@ export const AnalyseTaggedHands = () => {
         <View style={styles.FilterContainer}>
           {isLoading ? <LoaderView /> : <FilterComponent filterItems={transformAnalyzedTaggedHandsFilters} onSelect={() => {}} />}
         </View>
-        <ScrollView>
-          <CustomInfoBox infoBoxes={INFO_BOXES} customInfoBoxesContainerStyle={styles.InfoBoxContinerStyle} />
-          <View style={styles.HandsAndSortButtonContainer}>
-            <Text style={styles.HandsText}>{AnalyseTaggedHandsStatic.HandsText}</Text>
-            <SortingModalButton selectedSortCategory={selectedSortCategory} onSortingModalShow={onSortingModalShow} />
-          </View>
-          {isHandsLoading ? (
-            <ListShimmerCardLoader />
-          ) : (
-            <CustomFlashList
-              estimatedItemSize={HAND_SESSION_ITEM_HEGHT}
-              data={transformedHandData}
-              renderItem={renderItem}
-              // onEndReached={onEndReachedHandListing}
-              // onEndReachedThreshold={0.5}
-              keyExtractor={keyExtractor}
-              contentContainerStyle={styles.FlatListContainer}
-              ListFooterComponent={renderFooterComponent}
-            />
-          )}
-        </ScrollView>
+        <CustomFlashList
+          estimatedItemSize={HAND_SESSION_ITEM_HEGHT}
+          data={getAnalyzedTaggedHandsData}
+          renderItem={renderItem}
+          onEndReached={onEndReachedHandListing}
+          onEndReachedThreshold={0.5}
+          keyExtractor={keyExtractor}
+          nestedScrollEnabled={true}
+          contentContainerStyle={styles.FlatListContainer}
+          ListHeaderComponent={renderListHeaderComponent}
+          ListFooterComponent={renderFooterComponent}
+        />
       </View>
       <SortingModal
         ref={sortingModalRef}
