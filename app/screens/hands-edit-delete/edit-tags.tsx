@@ -129,6 +129,7 @@ export const EditTagsScreen: React.FC = () => {
         break
     }
   }, [])
+
   // const handleEditTag = (tag: Tag) => {
   //   handleTagStateUpdate({
   //     editingTag: tag,

@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import React, { useCallback, useEffect, useState } from 'react'
 import { View, Text, ActivityIndicator } from 'react-native'
 import { styles } from './hand-info.styles'
 import { CustomTouchableOpacity, HandTaggingModal, LoaderView, ScreenHeader, TagsDetailsItem } from '@poker-shots/components'
@@ -13,6 +13,7 @@ import { SVGS } from '@poker-shots/assets'
 import { useNavigation } from '@react-navigation/native'
 import { ScreensMap } from '../../constants/routes.constants'
 import { CHAT_TYPE } from '../ask-baazi/constants'
+import { TagCreationErrorModal } from '../../components/hand-listing-card/tag-creation-error-modal/tag-creation-error-modal'
 
 interface IHandInfo {
   route: {
@@ -27,6 +28,7 @@ export const HandInfo: React.FC<IHandInfo> = ({ route }) => {
   const [replayerData, setReplayerData] = useState({})
   const [fetchingReplayerData, setFetchingReplayerData] = useState(false)
   const [editingTag, setEditingTag] = useState(false)
+  const [isTagCreationErrorModalVisible, setIsTagCreationErrorModalVisible] = useState(false)
 
   const fetchHandInfoDetails = async (): Promise<HandInfoDetailsResponse> => {
     const result = await Api.getHandInfoDetails({
@@ -36,6 +38,13 @@ export const HandInfo: React.FC<IHandInfo> = ({ route }) => {
     })
     return result?.msg as HandInfoDetailsResponse
   }
+
+  const onUpdateIsEditingTag = () => {
+    setEditingTag(false)
+  }
+  const onUpdateIsTagCreationErrorModalVisible = useCallback((value: boolean) => {
+    setIsTagCreationErrorModalVisible(value)
+  }, [])
 
   const fetchHandReplayerData = async () => {
     if (handData?.handId && handData?.sessionId) {
@@ -127,15 +136,21 @@ export const HandInfo: React.FC<IHandInfo> = ({ route }) => {
           <Text style={styles.AskBaaziTitle}>Ask Baazi</Text>
         </CustomTouchableOpacity>
         <CustomTouchableOpacity style={[styles.Button, styles.ReplayHandButtonContainer]} onPress={handleHandReplay}>
-          {fetchingReplayerData ? (
-            <ActivityIndicator size={'small'} />
-          ) : (
-            <Icon name={'play-circle'} size={20} color={colors.palette.white} />
-          )}
+          {fetchingReplayerData
+            ? (
+              <ActivityIndicator size={'small'} />
+            )
+            : (
+              <Icon name={'play-circle'} size={20} color={colors.palette.white} />
+            )}
           <Text style={styles.ReplayHandTitle}>Replay Hand</Text>
         </CustomTouchableOpacity>
       </View>
-      <HandTaggingModal editingTag={editingTag} setEditingTag={setEditingTag} handId={handData.handId} />
+      <HandTaggingModal editingTag={editingTag} onUpdateIsEditingTag={onUpdateIsEditingTag} handId={handData.handId} onSaveBookmark={() => {}} onUpdateIsTagCreationErrorModalVisible={onUpdateIsTagCreationErrorModalVisible} />
+      <TagCreationErrorModal
+        onUpdateIsTagCreationErrorModalVisible={onUpdateIsTagCreationErrorModalVisible}
+        isTagCreationErrorModalVisible={isTagCreationErrorModalVisible}
+      />
     </View>
   )
 }
