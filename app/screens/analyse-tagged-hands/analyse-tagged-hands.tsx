@@ -41,6 +41,15 @@ const sortCategoriesList = [
   SORT_CATEGORIES.WINNINGS_MIN_TO_MAX
 ]
 
+const ALL_FILTER = {
+  name: 'ALL',
+  label: 'All',
+  leftComponent: null,
+  filterItemStyle: null
+}
+
+const concatAllFilter = filters =>  [ALL_FILTER, ...filters]
+
 const customInfoBoxTitleStyle = styles.InfoBoxTitle
 const customInfoBoxValueStyle = styles.InfoBoxValue
 
@@ -85,7 +94,7 @@ const INFO_BOXES: InfoBoxItemInterface[] = [
 
 export const AnalyseTaggedHands = () => {
   const [selectedSortCategory, setSelectedSortCategory] = useState<SORT_CATEGORIES>(SORT_CATEGORIES.LATEST_TO_OLDEST)
-  const [selectedFilter, setSelectedFilter] = useState<string[]>([])
+  const [selectedFilter, setSelectedFilter] = useState<string[]>([ALL_FILTER.name])
   const sortingModalRef = useRef(null)
   const navigation = useNavigation()
 
@@ -101,7 +110,7 @@ export const AnalyseTaggedHands = () => {
     const payload = {
       user_id: AppConfig.userId,
       // filter to be converted to dynamic value when api support enabled
-      filter: selectedFilter[0] || 'ALL',
+      filter: selectedFilter[0],
       offset: pageParam
     }
     const result = await Api.getAnalyzedTaggedHands(payload)
@@ -176,12 +185,14 @@ export const AnalyseTaggedHands = () => {
 
   const transformAnalyzedTaggedHandsFilters = useMemo(() => {
     if (!data?.length) return []
-    return data?.map((item) => ({
+
+    const filters =  data?.map((item) => ({
       name: item?.tag_id,
       label: item?.tag,
       leftComponent: item?.is_internal ? <PBLogoComponent /> : null,
       filterItemStyle: item?.is_internal ? styles.FilterImageItemContainer : null
     }))
+    return concatAllFilter(filters)
   }, [data])
 
   return (
@@ -189,7 +200,12 @@ export const AnalyseTaggedHands = () => {
       <View style={styles.Container}>
         <ScreenHeader title={AnalyseTaggedHandsStatic.screenHeaderTitle} rightComponent={<ScreenHeaderRightComponent />} />
         <View style={styles.FilterContainer}>
-          {isLoading ? <LoaderView /> : <FilterComponent filterItems={transformAnalyzedTaggedHandsFilters} onSelect={(filter) => setSelectedFilter(filter)} />}
+          {isLoading ?
+            <LoaderView /> :
+            <FilterComponent
+              filterItems={transformAnalyzedTaggedHandsFilters}
+              activeFilter={selectedFilter[0]}
+              onSelect={(filter) => setSelectedFilter(filter)} />}
         </View>
         <CustomFlashList
           estimatedItemSize={HAND_SESSION_ITEM_HEGHT}
