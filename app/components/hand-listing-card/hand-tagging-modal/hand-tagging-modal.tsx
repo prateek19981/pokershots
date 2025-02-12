@@ -17,7 +17,7 @@ interface IHandTaggingModalProps {
   editingTag: boolean
   onUpdateIsEditingTag: (value: boolean) => void
   handId: string
-  onSaveBookmark: any
+  onSaveBookmark?: any
   onUpdateIsTagCreationErrorModalVisible: (value: boolean) => void
 }
 export const HandTaggingModal: React.FC<IHandTaggingModalProps> = (props: IHandTaggingModalProps) => {
