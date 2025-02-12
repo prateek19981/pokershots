@@ -85,6 +85,7 @@ const INFO_BOXES: InfoBoxItemInterface[] = [
 
 export const AnalyseTaggedHands = () => {
   const [selectedSortCategory, setSelectedSortCategory] = useState<SORT_CATEGORIES>(SORT_CATEGORIES.LATEST_TO_OLDEST)
+  const [selectedFilter, setSelectedFilter] = useState<string[]>([])
   const sortingModalRef = useRef(null)
   const navigation = useNavigation()
 
@@ -100,7 +101,7 @@ export const AnalyseTaggedHands = () => {
     const payload = {
       user_id: AppConfig.userId,
       // filter to be converted to dynamic value when api support enabled
-      filter: 'ALL',
+      filter: selectedFilter[0] || 'ALL',
       offset: pageParam
     }
     const result = await Api.getAnalyzedTaggedHands(payload)
@@ -118,7 +119,7 @@ export const AnalyseTaggedHands = () => {
     fetchNextPage,
     hasNextPage
   } = useInfiniteQuery<AnalyzedTaggedHandsResponse>({
-    queryKey: ['analyzed-tagged-hands'],
+    queryKey: [`analyzed-tagged-hands ${selectedFilter}`],
     queryFn: ({ pageParam = 0 }) => fetchAnalyzedTaggedHands({ pageParam }),
     getNextPageParam: (lastPage) => lastPage?.nextOffset ?? undefined,
     initialPageParam: 0
@@ -188,7 +189,7 @@ export const AnalyseTaggedHands = () => {
       <View style={styles.Container}>
         <ScreenHeader title={AnalyseTaggedHandsStatic.screenHeaderTitle} rightComponent={<ScreenHeaderRightComponent />} />
         <View style={styles.FilterContainer}>
-          {isLoading ? <LoaderView /> : <FilterComponent filterItems={transformAnalyzedTaggedHandsFilters} onSelect={() => {}} />}
+          {isLoading ? <LoaderView /> : <FilterComponent filterItems={transformAnalyzedTaggedHandsFilters} onSelect={(filter) => setSelectedFilter(filter)} />}
         </View>
         <CustomFlashList
           estimatedItemSize={HAND_SESSION_ITEM_HEGHT}
