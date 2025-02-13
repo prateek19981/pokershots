@@ -16,6 +16,7 @@ export const ProfitLossChart = ({
   endDate,
   isTournament,
   sessionId,
+  tournamentId,
   sessionCount = 0,
   handsCount,
   isHands,
@@ -25,6 +26,7 @@ export const ProfitLossChart = ({
   endDate?: string
   isTournament: boolean
   sessionId?: string
+  tournamentId?: string
   sessionCount?: number
   handsCount?: number
   isHands?: boolean
@@ -45,13 +47,24 @@ export const ProfitLossChart = ({
     const result = await Api.getProfitLoss(payload)
     return result?.msg as ProfitLossResponse
   }
+
+  const fetchProfitLossDataTournament = async (): Promise<ProfitLossResponse> => {
+    const payload = {
+      user_id: AppConfig.userId,
+      start_date: startDate,
+      end_date: endDate,
+      group_by: isBB ? 'bb' : 'amount'
+    }
+    const result = await Api.getProfitLossTournaments(payload)
+    return result?.msg as ProfitLossResponse
+  }
   const getXTitle = (type) => {
     const handsCountTitleText = handsCount ? `Hands (${handsCount})` : ''
     if (isHands) {
       return handsCountTitleText
     }
     if (type == 'sessions') {
-      return sessionCount ? `Sessions (${sessionCount})` : ''
+      return `Sessions (${sessionCount})`
     } else {
       return handsCountTitleText
     }
@@ -60,15 +73,15 @@ export const ProfitLossChart = ({
   const dateRange = useMemo(() => {
     if (startDate && endDate) {
       return `${moment(startDate)?.format('DD MMM')} - ${
-        moment(endDate).isSame(moment(), 'day') ? 'Today' : moment(endDate)?.format('DD MMM\' YY')
+        moment(endDate).isSame(moment(), 'day') ? 'Today' : moment(endDate)?.format("DD MMM' YY")
       }`
     }
     return ''
   }, [startDate, endDate])
 
   const { data: profitLossData, isLoading } = useQuery<ProfitLossResponse>({
-    queryKey: [`cashgame-profit-loss-${startDate}-${endDate}-${type}-${isBB}-${sessionId}`],
-    queryFn: fetchProfitLossData
+    queryKey: [`cashgame-profit-loss-${startDate}-${endDate}-${type}-${isBB}-${sessionId}-${tournamentId}`],
+    queryFn: isTournament ? fetchProfitLossDataTournament : fetchProfitLossData
   })
 
   const isEmptyData = useMemo(() => profitLossData?.labels?.length === 0, [profitLossData])
@@ -97,44 +110,40 @@ export const ProfitLossChart = ({
 
   const ChartComponent = useMemo(
     () =>
-      isLoading
-        ? (
-          <ShimmerCardLoader />
-        )
-        : (
-          <View style={{ justifyContent: 'flex-start', backgroundColor: colors.palette.grayF9  }}>
-            <ProfitLossHeader
-              isShowTypeButton={isShowTypeButton}
-              isTournament={isTournament}
-              toggleBB={() => toggleBB((v) => !v)}
-              isBB={isBB}
-              type={type}
-              switchType={switchType}
-              dateRange={dateRange}
-              shouldShowHandsLabel={shouldShowHandsLabel}
+      isLoading ? (
+        <ShimmerCardLoader />
+      ) : (
+        <View style={{ justifyContent: 'flex-start', backgroundColor: colors.palette.grayF9 }}>
+          <ProfitLossHeader
+            isShowTypeButton={isShowTypeButton}
+            isTournament={isTournament}
+            toggleBB={() => toggleBB((v) => !v)}
+            isBB={isBB}
+            type={type}
+            switchType={switchType}
+            dateRange={dateRange}
+            shouldShowHandsLabel={shouldShowHandsLabel}
+          />
+          {isEmptyData ? (
+            <EmptyMessage />
+          ) : (
+            <CustomLineChart
+              chartWidth={Device.screenWidth * Math.ceil(graphDataSet.labels.length / 10)}
+              datasets={graphDataSet.datasets}
+              labels={graphDataSet.labels}
+              withShadow={true}
+              yAxisSuffix={isBB ? 'BB' : '₹'}
+              customChartStyle={styles.chartContainer}
+              xTitle={getXTitle(type)}
+              yTitle="y title"
+              sessionCount={sessionCount}
+              isLoading={isLoading}
+              customHeader={ChartHeader}
+              average={average}
             />
-            {isEmptyData
-              ? (
-                <EmptyMessage />
-              )
-              : (
-                <CustomLineChart
-                  chartWidth={Device.screenWidth * Math.ceil(graphDataSet.labels.length / 10)}
-                  datasets={graphDataSet.datasets}
-                  labels={graphDataSet.labels}
-                  withShadow={true}
-                  yAxisSuffix={isBB ? 'BB' : '₹'}
-                  customChartStyle={styles.chartContainer}
-                  xTitle={getXTitle(type)}
-                  yTitle="y title"
-                  sessionCount={sessionCount}
-                  isLoading={isLoading}
-                  customHeader={ChartHeader}
-                  average={average}
-                />
-              )}
-          </View>
-        ),
+          )}
+        </View>
+      ),
     [isLoading, graphDataSet, isTournament, isBB, type, isEmptyData]
   )
 

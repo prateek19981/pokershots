@@ -32,6 +32,7 @@ import { GetProfitLoss } from '../api-invokes/get-profit-loss'
 import { GetOddsPercentage } from '../api-invokes/get-odds-percentage'
 import { GetAnalyzedTaggedHandsFilters } from '../api-invokes/get-analyzed-tagged-hands-filters'
 import { GetAnalyzedTaggedHands } from '../api-invokes/get-analyzed-tagged-hands'
+import { GetProfitLossTournaments } from '../api-invokes/get-profit-loss-tournaments'
 
 /**
  * Manages all requests to the API.
@@ -78,6 +79,10 @@ export class Api {
 
   static getProfitLoss(payload): Promise<APIResult> {
     return new GetProfitLoss().invoke(payload)
+  }
+
+  static getProfitLossTournaments(payload): Promise<APIResult> {
+    return new GetProfitLossTournaments().invoke(payload)
   }
 
   static getHandsList(payload): Promise<APIResult> {

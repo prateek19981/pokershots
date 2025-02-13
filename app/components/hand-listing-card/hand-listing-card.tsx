@@ -46,6 +46,7 @@ interface HandListingCardProps {
     megaSplashDropped: boolean
     bombAnte: number
     isBombPot: boolean
+    isHandTagged: boolean
   }
   onItemPress?: () => void
   onHandPlayPress?: () => void
@@ -68,7 +69,8 @@ export const HandListingCard = (props: HandListingCardProps): JSX.Element => {
     splashAmount,
     megaSplashDropped,
     bombAnte,
-    isBombPot
+    isBombPot,
+    isHandTagged
   } = data
 
   const navigation = useNavigation<NavigationType>()
@@ -170,7 +172,7 @@ export const HandListingCard = (props: HandListingCardProps): JSX.Element => {
         <View style={styles.DateContainer}>
           <Text style={styles.Date}>{startDateTime}</Text>
           <CustomTouchableOpacity onPress={onBookmarkClick}>
-            {isTagBookmarked ? (
+            {isHandTagged || isTagBookmarked ? (
               <CustomImage source={getImage('bookmarked_icon')} style={styles.BookmarkedIcon} />
             ) : (
               <CustomImage source={getImage('bookmark_icon')} style={styles.BookmarkIcon} />
@@ -245,7 +247,6 @@ export const HandListingCard = (props: HandListingCardProps): JSX.Element => {
           </CustomTouchableOpacity>
         ) : null}
       </View>
-
     </CustomTouchableOpacity>
   )
   const HeaderComponent = (): JSX.Element | null => {
@@ -300,8 +301,6 @@ export const HandListingCard = (props: HandListingCardProps): JSX.Element => {
         onUpdateIsTagCreationErrorModalVisible={onUpdateIsTagCreationErrorModalVisible}
         isTagCreationErrorModalVisible={isTagCreationErrorModalVisible}
       />
-
     </>
-
   )
 }

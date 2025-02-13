@@ -11,7 +11,8 @@ import {
   SortingModalButton,
   CustomTouchableOpacity,
   ListShimmerCardLoader,
-  LoaderView
+  LoaderView,
+  ShimmerCardLoader
 } from '@poker-shots/components'
 import { styles, HAND_SESSION_ITEM_HEGHT, INFO_BOX_HEIGHT, INFO_BOX_WIDTH } from './analyse-tagged-hands.styles'
 import {
@@ -21,7 +22,8 @@ import {
   SORT_CATEGORIES,
   AnalyzedTaggedHandsFilterResponse,
   AnalyzedTaggedHandsResponse,
-  AnalyzedTaggedHands
+  AnalyzedTaggedHands,
+  getAnalyzedInfoBoxData
 } from './analyse-tagged-hands.props'
 import { colors } from '@poker-shots/theme'
 import { getImage, SVGS } from '@poker-shots/assets'
@@ -48,49 +50,37 @@ const ALL_FILTER = {
   filterItemStyle: null
 }
 
-const concatAllFilter = filters =>  [ALL_FILTER, ...filters]
-
-const customInfoBoxTitleStyle = styles.InfoBoxTitle
-const customInfoBoxValueStyle = styles.InfoBoxValue
-
-const INFO_BOXES: InfoBoxItemInterface[] = [
-  {
-    value: '10',
-    title: 'Number of hands',
-    backgroundColor: colors.palette.purpleAFF,
-    width: INFO_BOX_WIDTH,
-    height: INFO_BOX_HEIGHT,
-    customInfoBoxTitleStyle,
-    customInfoBoxValueStyle
-  },
-  {
-    value: '₹ 1089',
-    title: 'Winning Amount',
-    backgroundColor: colors.palette.green9B0,
-    width: INFO_BOX_WIDTH,
-    height: INFO_BOX_HEIGHT,
-    customInfoBoxTitleStyle,
-    customInfoBoxValueStyle
-  },
-  {
-    value: '74% & 26%',
-    title: 'Winning & Losing Hands',
-    backgroundColor: colors.palette.yellowFAF,
-    width: INFO_BOX_WIDTH,
-    height: INFO_BOX_HEIGHT,
-    customInfoBoxTitleStyle,
-    customInfoBoxValueStyle
-  },
-  {
-    value: '-38.5BB',
-    title: 'Win Rate',
-    backgroundColor: colors.palette.redFFC,
-    width: INFO_BOX_WIDTH,
-    height: INFO_BOX_HEIGHT,
-    customInfoBoxTitleStyle,
-    customInfoBoxValueStyle
+const getSortingParams = (selectedValue) => {
+  switch (selectedValue) {
+    case 'Latest to oldest':
+      return {
+        sort_by: 'hand_start_time',
+        order: 'desc'
+      }
+    case 'Oldest to latest':
+      return {
+        sort_by: 'hand_start_time',
+        order: 'asc'
+      }
+    case 'Winnings: Min to Max':
+      return {
+        sort_by: 'profit_loss',
+        order: 'asc'
+      }
+    case 'Winnings: Max to Min':
+      return {
+        sort_by: 'profit_loss',
+        order: 'desc'
+      }
+    default:
+      return {
+        sort_by: 'hand_start_time',
+        order: 'desc'
+      }
   }
-]
+}
+
+const concatAllFilter = (filters) => [ALL_FILTER, ...filters]
 
 export const AnalyseTaggedHands = () => {
   const [selectedSortCategory, setSelectedSortCategory] = useState<SORT_CATEGORIES>(SORT_CATEGORIES.LATEST_TO_OLDEST)
@@ -107,11 +97,13 @@ export const AnalyseTaggedHands = () => {
   }
 
   const fetchAnalyzedTaggedHands = async ({ pageParam }): Promise<AnalyzedTaggedHandsResponse> => {
+    const sortingParams = getSortingParams(selectedSortCategory)
     const payload = {
       user_id: AppConfig.userId,
       // filter to be converted to dynamic value when api support enabled
       filter: selectedFilter[0],
-      offset: pageParam
+      offset: pageParam,
+      ...sortingParams
     }
     const result = await Api.getAnalyzedTaggedHands(payload)
     return result?.msg as AnalyzedTaggedHandsResponse
@@ -128,7 +120,7 @@ export const AnalyseTaggedHands = () => {
     fetchNextPage,
     hasNextPage
   } = useInfiniteQuery<AnalyzedTaggedHandsResponse>({
-    queryKey: [`analyzed-tagged-hands ${selectedFilter}`],
+    queryKey: [`analyzed-tagged-hands-${selectedFilter}-${selectedSortCategory}`],
     queryFn: ({ pageParam = 0 }) => fetchAnalyzedTaggedHands({ pageParam }),
     getNextPageParam: (lastPage) => lastPage?.nextOffset ?? undefined,
     initialPageParam: 0
@@ -148,7 +140,7 @@ export const AnalyseTaggedHands = () => {
     sortingModalRef.current?.show()
   }).current
 
-  const keyExtractor = (item): string => item?.handId
+  const keyExtractor = (item): string => item?.handId || ''
 
   const updateSelectedSortCategory = useRef((newSortCategory: SORT_CATEGORIES) => {
     setSelectedSortCategory(newSortCategory)
@@ -158,6 +150,13 @@ export const AnalyseTaggedHands = () => {
     if (hasNextPage && !isHandsLoading) fetchNextPage()
   }
 
+  const analyzedHandsInfoBoxData = getAnalyzedInfoBoxData(
+    analyzedTaggedHandsList?.pages[0]?.aggregatedData,
+    INFO_BOX_WIDTH,
+    INFO_BOX_HEIGHT,
+    styles.InfoBoxTitle,
+    styles.InfoBoxValue
+  )
   //TODO: [Chirayu] Icons have bg behind
   const ScreenHeaderRightComponent = () => (
     <CustomTouchableOpacity style={styles.EditIcon} onPress={() => navigation.navigate(ScreensMap.EditDeleteTags.name)}>
@@ -168,7 +167,11 @@ export const AnalyseTaggedHands = () => {
 
   const renderListHeaderComponent = () => (
     <>
-      <CustomInfoBox infoBoxes={INFO_BOXES} customInfoBoxesContainerStyle={styles.InfoBoxContinerStyle} />
+      {isHandsLoading ? (
+        <ShimmerCardLoader />
+      ) : (
+        <CustomInfoBox infoBoxes={analyzedHandsInfoBoxData} customInfoBoxesContainerStyle={styles.InfoBoxContinerStyle} />
+      )}
       <View style={styles.HandsAndSortButtonContainer}>
         <Text style={styles.HandsText}>{AnalyseTaggedHandsStatic.HandsText}</Text>
         <SortingModalButton selectedSortCategory={selectedSortCategory} onSortingModalShow={onSortingModalShow} />
@@ -186,7 +189,7 @@ export const AnalyseTaggedHands = () => {
   const transformAnalyzedTaggedHandsFilters = useMemo(() => {
     if (!data?.length) return []
 
-    const filters =  data?.map((item) => ({
+    const filters = data?.map((item) => ({
       name: item?.tag_id,
       label: item?.tag,
       leftComponent: item?.is_internal ? <PBLogoComponent /> : null,
@@ -200,12 +203,15 @@ export const AnalyseTaggedHands = () => {
       <View style={styles.Container}>
         <ScreenHeader title={AnalyseTaggedHandsStatic.screenHeaderTitle} rightComponent={<ScreenHeaderRightComponent />} />
         <View style={styles.FilterContainer}>
-          {isLoading ?
-            <LoaderView /> :
+          {isLoading ? (
+            <LoaderView />
+          ) : (
             <FilterComponent
               filterItems={transformAnalyzedTaggedHandsFilters}
               activeFilter={selectedFilter[0]}
-              onSelect={(filter) => setSelectedFilter(filter)} />}
+              onSelect={(filter) => setSelectedFilter(filter)}
+            />
+          )}
         </View>
         <CustomFlashList
           estimatedItemSize={HAND_SESSION_ITEM_HEGHT}

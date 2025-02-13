@@ -18,8 +18,8 @@ const transformHandData = (item: HandRecord) => ({
   sessionId: item._source.session_id,
   handId: String(item._source?.hand_id),
   startDateTime: item._source?.hand_start_time,
-  playerCards: transformCardMapping(item._source?.player_cards?.split(',')),
-  tableCards: transformCardMapping(item._source?.community_cards?.split(',')),
+  playerCards: transformCardMapping(item._source?.player_cards),
+  tableCards: transformCardMapping(item._source?.community_cards),
   tableRitCards: [],
   doubleBoardCards: [],
   winLoss: item._source?.profit_loss,
@@ -27,15 +27,12 @@ const transformHandData = (item: HandRecord) => ({
   splashAmount: item._source?.splash_amount,
   megaSplashDropped: item._source?.mega_splash_dropped,
   bombAnte: item._source?.bomb_ante,
+  isHandTagged: item._source?.is_hand_tagged,
   isBombPot: item._source?.is_bomb_pod
 })
 
 interface SessionDetailsParams {
-  params: { isTournament: boolean
-    sessionData: string
-    start_date: string
-    end_date: string
-  }
+  params: { isTournament: boolean; sessionData: string; start_date: string; end_date: string }
 }
 
 const FILTER_MODAL_OPTIONS = [
@@ -80,7 +77,7 @@ const HANDS_PAGE_SIZE = 10
 export const SessionDetails: React.FC = () => {
   const { selectedValue, ModalComponent, openModal } = useSelectionModal({ options: FILTER_MODAL_OPTIONS, title: 'Select to Sort' })
   const route = useRoute() as SessionDetailsParams
-  const { isTournament, sessionData: stringifiedSessionData, start_date, end_date} = route.params || {}
+  const { isTournament, sessionData: stringifiedSessionData, start_date, end_date } = route.params || {}
 
   const sessionData = JSON.parse(stringifiedSessionData) || {}
 
@@ -101,9 +98,7 @@ export const SessionDetails: React.FC = () => {
     data: handsListPages,
     isLoading: isHandsListLoading,
     fetchNextPage,
-    hasNextPage,
-    isError,
-    refetch
+    hasNextPage
   } = useInfiniteQuery({
     queryKey: [`cashgame-hand-list-${sessionData?.session_id}`, selectedValue],
     queryFn: ({ pageParam = 0 }) => fetchHandsList({ pageParam }),
@@ -120,7 +115,7 @@ export const SessionDetails: React.FC = () => {
     const sortingParams = getSortingParams(selectedValue)
     const result = await Api.getTournamentHandDetails({
       user_id: AppConfig.userId,
-      tournament_id: 1911153,
+      tournament_id: sessionData?.tournament_id,
       from: pageParam,
       size: HANDS_PAGE_SIZE,
       ...sortingParams
@@ -128,14 +123,13 @@ export const SessionDetails: React.FC = () => {
     return result?.msg?.[0] || []
   }
 
-  //TODO: API not working from BE
   const {
     data: tournamentHandsListPages,
     isLoading: isTournamentHandsListLoading,
     fetchNextPage: fetchTournamentNextPage,
     hasNextPage: hasTournamentNextPage
   } = useInfiniteQuery({
-    queryKey: [`tournament-hand-list-${sessionData?.session_id}`, selectedValue],
+    queryKey: [`tournament-hand-list-${sessionData?.tournament_id}`, selectedValue],
     queryFn: ({ pageParam = 0 }) => fetchTournamentHandsList({ pageParam }),
     getNextPageParam: (lastPage, allPages) => {
       const totalCount = lastPage?.rec_count
@@ -145,9 +139,6 @@ export const SessionDetails: React.FC = () => {
     initialPageParam: 0,
     enabled: !!isTournament
   })
-
-  // const handsListData = useMemo(() => handsListPages?.pages.flatMap((page) => page?.record) || [], [handsListPages])
-  // const totalHandsCount = useMemo(() => handsListPages?.pages?.[0]?.rec_count || '', [handsListPages])
 
   const handsListData = useMemo(() => {
     if (isTournament) {
@@ -193,11 +184,13 @@ export const SessionDetails: React.FC = () => {
   const onEndReachedHandListing = () => {
     if (hasNextPage && !isHandsListLoading) {
       fetchNextPage()
+    } else if (hasTournamentNextPage && !isTournamentHandsListLoading) {
+      fetchTournamentNextPage()
     }
   }
 
   const renderEmptyComponent = useCallback(() => {
-    if (!isHandsListLoading) {
+    if (!isHandsListLoading && !isTournamentHandsListLoading) {
       return (
         <View>
           <Text>No Hand History</Text>
@@ -207,19 +200,18 @@ export const SessionDetails: React.FC = () => {
   }, [])
 
   const renderFooterComponent = useCallback(() => {
-    if (isHandsListLoading) {
+    if (isHandsListLoading || isTournamentHandsListLoading) {
       return <ListShimmerCardLoader />
     }
-    if (!isHandsListLoading && hasNextPage) return <ListShimmerCardLoader />
-  }, [hasNextPage, isHandsListLoading])
+    if ((!isHandsListLoading && hasNextPage) || (!isTournamentHandsListLoading && hasTournamentNextPage)) return <ListShimmerCardLoader />
+  }, [hasNextPage, isHandsListLoading, hasTournamentNextPage, isTournamentHandsListLoading])
 
   const renderListHeaderComponents = () => (
     <>
-      <View style={styles.SessionContainer}>
-        {!!sessionData && <SessionListingCard data={sessionData} isTournament={isTournament} />}
-      </View>
+      <View style={styles.SessionContainer}>{!!sessionData && <SessionListingCard data={sessionData} isTournament={isTournament} />}</View>
       <ProfitLossChart
         sessionId={sessionData?.session_id}
+        tournamentId={sessionData?.tournament_id}
         isTournament={isTournament}
         handsCount={totalHandsCount || 0}
         isHands={true}
