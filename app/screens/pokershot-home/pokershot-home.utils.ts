@@ -26,7 +26,7 @@ export const getTournamentInfoBoxData = (
 ) => [
   {
     title: TOURNAMENT_INFO_BOX.NO_OF_TOURNAMENT,
-    value: data?.noOfTournaments,
+    value: data?.total_tournament_played,
     backgroundColor: colors.palette.purpleAFF,
     width,
     height,
@@ -35,7 +35,7 @@ export const getTournamentInfoBoxData = (
   },
   {
     title: TOURNAMENT_INFO_BOX.TOURNAMENTS_WON,
-    value: data?.tournamentWon,
+    value: data?.tournament_won,
     backgroundColor: colors.palette.green9B0,
     width,
     height,
@@ -44,7 +44,7 @@ export const getTournamentInfoBoxData = (
   },
   {
     title: TOURNAMENT_INFO_BOX.TOTAL_CASHES,
-    value: getCommaSeparatedAmount(data?.totalCashes),
+    value: getCommaSeparatedAmount(data?.total_cashes),
     backgroundColor: colors.palette.yellowFAF,
     width,
     height,
@@ -53,7 +53,7 @@ export const getTournamentInfoBoxData = (
   },
   {
     title: TOURNAMENT_INFO_BOX.ITM,
-    value: data?.itmPercentage,
+    value: data?.itm_percentage,
     backgroundColor: colors.palette.redFFC,
     width,
     height,
@@ -62,7 +62,7 @@ export const getTournamentInfoBoxData = (
   },
   {
     title: TOURNAMENT_INFO_BOX.ROI,
-    value: data?.tournamentRoi,
+    value: data?.roi_percentage,
     backgroundColor: colors.palette.pink4F5,
     width,
     height,
@@ -71,7 +71,7 @@ export const getTournamentInfoBoxData = (
   },
   {
     title: TOURNAMENT_INFO_BOX.FT_FINISH,
-    value: data?.tournamentRoi,
+    value: data?.roi_percentage,
     backgroundColor: colors.palette.purple6FF,
     width,
     height,

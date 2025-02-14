@@ -19,7 +19,7 @@ interface IDateRangeDetails {
 
 export const getMaxMin30Days = () => {
   const currentDate = new Date() // Get the current date
-  const daysBefore = 30
+  const daysBefore = 90
 
   // Subtract 30 days
   const pastDate = new Date()

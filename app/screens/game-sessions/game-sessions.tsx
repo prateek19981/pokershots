@@ -141,19 +141,18 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
   }
 
   const fetchTournamentSessions = async ({ pageParam }): Promise<TournamentSessionsData> => {
+    const { order } = filterSortingDetails.getRequestParams()
     const result = await Api.getTournamentSessions({
       start_date: filters.startDate ?? preFillFilters.startDate,
       end_date: filters.endDate ?? preFillFilters.endDate,
       user_id: AppConfig.userId,
       from: 0,
       size: 10,
-      buy_in_range: ['all'],
-      minigames_type_id: ['all']
-      // offset: pageParam,
-      // limit: 10,
-      // ...filterParams
+      sortkey: 'tournament_start_time',
+      order
     })
-    return result?.msg[0] as TournamentSessionsData
+
+    return result?.msg as TournamentSessionsData
   }
 
   const {
@@ -189,12 +188,6 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
     initialPageParam: 0,
     enabled: isTournament
   })
-  const totalHandsCount = useMemo(() => {
-    if (isTournament) {
-      return tournamentSessionsList?.pages?.[0]?.rec_count || ''
-    }
-    return 0
-  }, [isTournament, tournamentSessionsList])
 
   const handsCount = useMemo(() => gameSessionsList?.pages?.[0]?.totalHandsCount || 0, [gameSessionsList?.pages])
 
@@ -209,11 +202,11 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
     return baseFilters.map((filter) =>
       filter.key === 'custom'
         ? {
-          ...filter,
-          title: `${moment(preFillFilters.startDate)?.format('DD MMM\' YY')} - ${
-            moment(preFillFilters.endDate).isSame(moment(), 'day') ? 'Today' : moment(preFillFilters.endDate)?.format('DD MMM\' YY')
-          }`
-        }
+            ...filter,
+            title: `${moment(preFillFilters.startDate)?.format("DD MMM' YY")} - ${
+              moment(preFillFilters.endDate).isSame(moment(), 'day') ? 'Today' : moment(preFillFilters.endDate)?.format("DD MMM' YY")
+            }`
+          }
         : filter
     )
   }, [preFillFilters])
@@ -239,7 +232,12 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
 
   const onSessionListItemPressed = useCallback(
     (data) => () => {
-      navigation.navigate(ScreensMap.SessionDetails.name, { isTournament, sessionData: JSON.stringify(data) })
+      navigation.navigate(ScreensMap.SessionDetails.name, {
+        isTournament,
+        sessionData: JSON.stringify(data),
+        start_date: filters.startDate ?? preFillFilters.startDate,
+        end_date: filters.endDate ?? preFillFilters.endDate
+      })
     },
     []
   )
@@ -254,13 +252,7 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
 
   const renderItem = ({ item }: { item: SessionData }): React.ReactElement => (
     <View style={styles.ListComponent}>
-      {!!item && (
-        <SessionListingCard
-          data={isTournament ? item?._source : item}
-          isTournament={isTournament}
-          onItemPresss={onSessionListItemPressed(item)}
-        />
-      )}
+      {!!item && <SessionListingCard data={item} isTournament={isTournament} onItemPresss={onSessionListItemPressed(item)} />}
     </View>
   )
 
@@ -268,30 +260,28 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
 
   const gameSessionData = useMemo(() => {
     if (isTournament) {
-      return tournamentSessionsList?.pages.flatMap((page) => page?.record) || []
+      return tournamentSessionsList?.pages[0] || []
     }
     return gameSessionsList?.pages?.flatMap((page) => page?.records) || []
   }, [isTournament, tournamentSessionsList, gameSessionsList])
 
   const totalSessionsCount = useMemo(() => {
     if (isTournament) {
-      return tournamentSessionsList?.pages?.[0]?.rec_count || 0
+      return tournamentSessionsList?.pages[0]?.length || 0
     }
     return gameSessionsList?.pages?.[0]?.sessionCount || 0
   }, [isTournament, tournamentSessionsList, gameSessionsList])
 
-  const HomeDetailComponent = isLoading
-    ? (
-      <ShimmerCardLoader />
-    )
-    : (
-      <HomeDetailCard
-        showTimePlayed={false}
-        infoBoxes={sessionsInfoBoxData}
-        showHomeDetailsContainer={false}
-        customHomeDetailCardStyle={styles.Padding}
-      />
-    )
+  const HomeDetailComponent = isLoading ? (
+    <ShimmerCardLoader />
+  ) : (
+    <HomeDetailCard
+      showTimePlayed={false}
+      infoBoxes={sessionsInfoBoxData}
+      showHomeDetailsContainer={false}
+      customHomeDetailCardStyle={styles.Padding}
+    />
+  )
 
   const renderListHeaderComponents = () => (
     <View style={styles.ListHeaderContainer}>

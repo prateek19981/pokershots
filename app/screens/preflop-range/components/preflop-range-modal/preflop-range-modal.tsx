@@ -90,6 +90,8 @@ export const PreflopRangeModal = forwardRef(({ onHide }: { onHide?: () => void }
   const { filterDetails, applyFilter } = useFilterStore()
 
   useEffect(() => {
+    if (!isVisible) return
+
     const selectedFilter: any = Object.entries(filterDetails).filter(([key, value]) => value === true) // Filter key-value pairs where value is true
     !!preflopRangeData && show(preflopRangeData.firstCard, preflopRangeData.secondCard, preflopRangeData.cardType, selectedFilter[0][0])
   }, [filterDetails])
@@ -110,6 +112,9 @@ export const PreflopRangeModal = forwardRef(({ onHide }: { onHide?: () => void }
   const hide = (): void => {
     modalRef.current?.hide()
     setIsVisible(false) // Update visibility state
+    setTimeout(() => {
+      applyFilter(defaultPreFlopFilterDetails) // Reset filters AFTER modal is closed
+    }, 0)
     onHide?.()
   }
 

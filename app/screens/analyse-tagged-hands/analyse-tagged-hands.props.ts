@@ -1,3 +1,6 @@
+import { colors } from '@poker-shots/theme'
+import { StyleProp, TextStyle } from 'react-native'
+
 export const AnalyseTaggedHandsStatic = {
   HandsText: 'Hands',
   screenHeaderTitle: 'Analyse Tagged Hands'
@@ -36,22 +39,86 @@ export interface AnalyzedTaggedHandsFilterResponse {
 }
 
 export interface AnalyzedTaggedHands {
-  hand_id: string
-  hand_start_time: string
-  player_cards: string[]
-  community_cards: string[]
-  community_cards_rit: string[]
-  community_cards_doubleboard: string[]
-  small_blind: number
-  big_blind: number
-  profit_loss: number
-  splash_drop_amount: number
-  is_mega_splash: boolean
+  handId: string
+  startDateTime: string
+  playerCards: string[]
+  communityCards: string[]
+  communityCardsRit: string[]
+  doubleBoardCards: string[]
+  smallBlind: number
+  bigBlind: number
+  winLoss: number
+  splashAmount: number
+  megaSplashDropped: boolean
   ante: number
-  is_bombpot: boolean
+  isBombPot: boolean
+  isHandTagged: boolean
+}
+
+export interface AggregatedData {
+  number_of_hands: number
+  lost_percentage: number
+  win_percentage: number
+  win_amount: number
+  win_rate: number
 }
 
 export interface AnalyzedTaggedHandsResponse {
+  aggregatedData: AggregatedData
   records: AnalyzedTaggedHands[]
   nextOffset: number
 }
+
+export enum ANALYZED_INFO_BOX {
+  NUMBER_OF_HANDS = 'Number of Hands',
+  WINNING_AMOUNT = 'Winning Amount',
+  WINNING_LOSING_HANDS = 'Winning & Losing Hands',
+  WIN_RATE = 'Win Rate'
+}
+export const getAnalyzedInfoBoxData = (
+  data,
+  width?: number,
+  height?: number,
+  customInfoBoxTitleStyle?: StyleProp<TextStyle>,
+  customInfoBoxValueStyle?: StyleProp<TextStyle>
+) => [
+  {
+    title: ANALYZED_INFO_BOX.NUMBER_OF_HANDS,
+    value: data?.number_of_hands,
+    width,
+    height,
+    backgroundColor: colors.palette.purpleAFF,
+    customInfoBoxTitleStyle,
+    customInfoBoxValueStyle
+  },
+  {
+    title: ANALYZED_INFO_BOX.WINNING_AMOUNT,
+    value: data?.win_amount,
+    width,
+    height,
+    isTopHand: true,
+    backgroundColor: colors.palette.green9B0,
+    customInfoBoxTitleStyle,
+    customInfoBoxValueStyle
+  },
+  {
+    title: ANALYZED_INFO_BOX.WINNING_LOSING_HANDS,
+    value: `${isNaN(Math.round(data?.win_percentage)) ? '-' : Math.round(data?.win_percentage)}% & ${
+      isNaN(Math.round(data?.lost_percentage)) ? '-' : Math.round(data?.lost_percentage)
+    }%`,
+    width,
+    height,
+    backgroundColor: colors.palette.yellowFAF,
+    customInfoBoxTitleStyle,
+    customInfoBoxValueStyle
+  },
+  {
+    title: ANALYZED_INFO_BOX.WIN_RATE,
+    value: data?.win_rate !== 0 ? `${Math.round(data?.win_rate)} BB` : '-',
+    width,
+    height,
+    backgroundColor: colors.palette.redFFC,
+    customInfoBoxTitleStyle,
+    customInfoBoxValueStyle
+  }
+]

@@ -25,6 +25,12 @@ import RoundedTriangleIcon from './rounded-triangle-icon.svg.tsx'
 import EditIcon from './edit-icon.svg.tsx'
 import HandTagInfoIcon from './hand-tag-info-icon.svg.tsx'
 import DownArrow from './down-arrow-icon.svg.tsx'
+import RankIcon from './rank-icon.svg.tsx'
+import FirstRankIcon from './first-rank-icon.svg.tsx'
+import SecondRankIcon from './second-rank-icon.svg.tsx'
+import ThirdRankIcon from './third-rank-icon.svg.tsx'
+import TicketsIcon from './tickets-icon.svg.tsx'
+import NoProfitNoLossTournamentIcon from './no-profit-no-loss-tournament-icon.svg.tsx'
 
 export const SVGS = {
   HeaderBackIcon,
@@ -53,5 +59,11 @@ export const SVGS = {
   RoundedTriangleIcon,
   EditIcon,
   HandTagInfoIcon,
-  DownArrow
+  DownArrow,
+  RankIcon,
+  FirstRankIcon,
+  SecondRankIcon,
+  ThirdRankIcon,
+  TicketsIcon,
+  NoProfitNoLossTournamentIcon
 }

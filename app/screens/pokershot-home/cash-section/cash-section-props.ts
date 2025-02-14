@@ -36,20 +36,18 @@ export const TOURNAMENT_BANNER = {
 
 export const LAST_CARD_BANNER = {
   title: 'Won Mega Splash',
-  subTitle: "That's a mega win!",
+  subTitle: 'That\'s a mega win!',
   image: 'mega_splash'
+}
+export interface TournamentData {
+  total_tournament_played: number | null
+  tournament_won: number | null
+  total_cashes: string
+  itm_percentage: number | null
+  ft_finish_percentage: number | null
+  roi_percentage: number | null
 }
 
 export interface TournamentOverviewResponse {
   data: TournamentData[]
-}
-export interface TournamentData {
-  noOfTournaments: number
-  bestTournament: Record<string, any>
-  tournamentWon: number | null
-  totalCashes: number | null
-  itmPercentage: string
-  ftFinishPercentage: string
-  tournamentRoi: number | null
-  bestBuyInRange: string
 }

@@ -26,6 +26,12 @@ export const styles = StyleSheet.create({
     height: 20
   } as ViewStyle,
 
+  RankIconStyle: {
+    position: 'absolute',
+    right: 0,
+    top: -20
+  }as ViewStyle,
+
   GameFormatText: {
     fontSize: 10,
     color: colors.palette.white,
@@ -35,7 +41,8 @@ export const styles = StyleSheet.create({
 
   TopContainer: {
     paddingVertical: Device.horizontalScale(10),
-    paddingHorizontal: Device.horizontalScale(15)
+    paddingHorizontal: Device.horizontalScale(15),
+    position: 'relative'
   } as ViewStyle,
 
   TopContainerGoldRank: {
@@ -52,6 +59,10 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.redAE34,
     borderColor: colors.palette.redAE34
   } as ViewStyle,
+
+  RankContainer: {
+    flexDirection: 'row'
+  },
 
   BottomContainer: {
     paddingVertical: Device.verticalScale(10),
@@ -81,6 +92,18 @@ export const styles = StyleSheet.create({
     borderStyle: 'dashed',
     borderColor: colors.palette.gray,
     marginVertical: 10
+  } as ViewStyle,
+
+  TicketsIconContainer: {
+    backgroundColor: colors.palette.gold32,
+    padding: 4
+  } as ViewStyle,
+
+  TicketText: {
+    fontSize: 14,
+    fontWeight: '600',
+    lineHeight: 14,
+    color: colors.palette.orange
   } as ViewStyle,
 
   GameDetailsContainer: {

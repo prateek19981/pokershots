@@ -29,6 +29,11 @@ export const SortingModal = forwardRef((props: ISortingModal, ref: Ref<SortingMo
     modalRef.current?.show()
   }
 
+  const updateSelection = (item) => {
+    updateSelectedSortCategory(item)
+    hide()
+  }
+
   useImperativeHandle(ref, () => ({ show, hide }))
 
   return (
@@ -47,15 +52,19 @@ export const SortingModal = forwardRef((props: ISortingModal, ref: Ref<SortingMo
         <View style={styles.HeaderContainer}>
           <Text style={styles.HeaderText}>{'Select to Sort'}</Text>
         </View>
-        <View style={styles.ShadowLineBreak}/>
+        <View style={styles.ShadowLineBreak} />
         <View style={styles.SortingParentContainer}>
           {sortCategoriesList?.map((item, index: number) => {
             const isSelected = item === selectedSortCategory
             const customBorderBottomStyles = index !== sortCategoriesList.length - 1 ? styles.SortingItemLineBreak : {}
             return (
-              <Pressable key={index} style={[styles.SortingItemContiner, customBorderBottomStyles]} onPress={() => updateSelectedSortCategory(item)}>
+              <Pressable key={index} style={[styles.SortingItemContiner, customBorderBottomStyles]} onPress={() => updateSelection(item)}>
                 <Text style={styles.SortingItemText}>{item}</Text>
-                <Icon name={isSelected ? 'radio-checked' : 'radio-unchecked'} size={18} color={isSelected ? colors.palette.blue04 : colors.palette.gre7A7} />
+                <Icon
+                  name={isSelected ? 'radio-checked' : 'radio-unchecked'}
+                  size={18}
+                  color={isSelected ? colors.palette.blue04 : colors.palette.gre7A7}
+                />
               </Pressable>
             )
           })}
