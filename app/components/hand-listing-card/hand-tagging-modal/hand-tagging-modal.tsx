@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react'
 import { styles } from '../hand-listing-card.styles'
+import { LoaderView } from '@poker-shots/components'
 import { Text, View, Modal, TextInput, KeyboardAvoidingView, Platform, TouchableWithoutFeedback, Keyboard } from 'react-native'
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
 import { Tag, TagsResponse } from '../hand-listing.props'
@@ -40,12 +41,14 @@ export const HandTaggingModal: React.FC<IHandTaggingModalProps> = (props: IHandT
   })
 
   const [selectedTags, setSelectedTags] = useState([] as Tag[])
+  const [prevTagsData, setPreTagsData] = useState([] as Tag[])
   const [newTag, setNewTag] = useState('')
 
   useEffect(() => {
     if (tagsData?.length) {
       const filteredData = tagsData?.filter((t) => t?.is_selected)
       setSelectedTags(filteredData)
+      setPreTagsData(filteredData)
     }
   }, [tagsData])
 
@@ -97,8 +100,9 @@ export const HandTaggingModal: React.FC<IHandTaggingModalProps> = (props: IHandT
       setSelectedTags(updatedTags)
     }
   }
-
-  const isButtonDisabled = selectedTags.length === 0 && newTag.length === 0
+  const hasSelectedTagsChanged =
+  JSON.stringify(prevTagsData) === JSON.stringify(selectedTags)
+  const isButtonDisabled = hasSelectedTagsChanged && newTag.length === 0
 
   return (
     <Modal visible={!!editingTag} animationType="slide" transparent onRequestClose={handleCancelEdit}>
@@ -111,24 +115,28 @@ export const HandTaggingModal: React.FC<IHandTaggingModalProps> = (props: IHandT
                 <Text style={styles.ModalTitle}>Add Hand to existing tags</Text>
               </View>
               <View style={styles.TagsContainer}>
-                {isLoading ? (
-                  <Text>Loading...</Text>
-                ) : (
-                  tagsData?.map((tag: Tag, id: number) => (
-                    <CustomTouchableOpacity onPress={() => onTagSelect(tag)} key={id}>
-                      {selectedTags.includes(tag) ? (
-                        <View style={styles.TagHolderSelected}>
-                          <Text style={styles.SelectedTagText}>{tag.tag}</Text>
-                          <Entypo name="cross" size={20} style={styles.CrossIcon} />
-                        </View>
-                      ) : (
-                        <View style={styles.TagHolder}>
-                          <Text style={styles.TagText}>{tag.tag}</Text>
-                        </View>
-                      )}
-                    </CustomTouchableOpacity>
-                  ))
-                )}
+                {isLoading
+                  ? (
+                    <LoaderView />
+                  )
+                  : (
+                    tagsData?.map((tag: Tag, id: number) => (
+                      <CustomTouchableOpacity onPress={() => onTagSelect(tag)} key={id}>
+                        {selectedTags.includes(tag)
+                          ? (
+                            <View style={styles.TagHolderSelected}>
+                              <Text style={styles.SelectedTagText}>{tag.tag}</Text>
+                              <Entypo name="cross" size={20} style={styles.CrossIcon} />
+                            </View>
+                          )
+                          : (
+                            <View style={styles.TagHolder}>
+                              <Text style={styles.TagText}>{tag.tag}</Text>
+                            </View>
+                          )}
+                      </CustomTouchableOpacity>
+                    ))
+                  )}
               </View>
               <View style={styles.NewTagContainer}>
                 <View style={styles.NewTagContainerHeader}>

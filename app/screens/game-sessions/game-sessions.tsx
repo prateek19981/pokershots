@@ -91,8 +91,8 @@ const MyCustomHeader = ({
   )
 }
 
-const getFilterParams = (filterSortingDetails: IFilterStoreType) => {
-  const { sortKey, order, stakes, gameType } = filterSortingDetails.getRequestParams()
+const getFilterParams = (filterSortingDetails: IFilterStoreType, isTournament) => {
+  const { sortKey, order, stakes, gameType } = filterSortingDetails.getRequestParams(isTournament)
   return {
     sortKey: sortKey,
     order: order,
@@ -133,7 +133,7 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
   const sessionsInfoBoxData = isTournament
     ? getTournamentInfoBoxData(tournamentSummaryData, INFO_BOX_WIDTH, INFO_BOX_HEIGHT, styles.InfoBoxTitle, styles.InfoBoxValue)
     : getCashInfoBoxData(playerData, INFO_BOX_WIDTH, INFO_BOX_HEIGHT, styles.InfoBoxTitle, styles.InfoBoxValue)
-  const filterParams = useMemo(() => getFilterParams(filterSortingDetails), [filterSortingDetails])
+  const filterParams = useMemo(() => getFilterParams(filterSortingDetails, isTournament), [filterSortingDetails])
 
   const fetchCashgameSessions = async ({ pageParam }): Promise<CashgameSessionsData> => {
     const result = await Api.getCashgameSessions({
@@ -148,14 +148,16 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
   }
 
   const fetchTournamentSessions = async ({ pageParam }): Promise<TournamentSessionsData> => {
-    const { order } = filterSortingDetails.getRequestParams()
+    const { order, gameType, sortKey, stakes } = filterSortingDetails.getRequestParams(isTournament)
     const result = await Api.getTournamentSessions({
       start_date: filters.startDate ?? preFillFilters.startDate,
       end_date: filters.endDate ?? preFillFilters.endDate,
       user_id: AppConfig.userId,
       from: 0,
       size: 10,
-      sortkey: 'tournament_start_time',
+      sortkey: sortKey,
+      stakes,
+      gameType,
       order
     })
 
