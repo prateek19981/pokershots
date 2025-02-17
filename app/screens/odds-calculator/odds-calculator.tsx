@@ -86,9 +86,9 @@ export const OddsCalculator = () => {
       })
     } else {
       // Otherwise, set or clear the selected slot
-      setSelectedCommunityCardPosition((prev) => (prev === cardIndex ? null : cardIndex))
       setSelectedCardPosition(null) // Reset player card selection
     }
+    setSelectedCommunityCardPosition((prev) => (prev === cardIndex ? null : cardIndex))
   }
 
   // Handle selection of an empty player card slot
@@ -107,7 +107,10 @@ export const OddsCalculator = () => {
         if (updatedCards[playerIndex].length === 0) delete updatedCards[playerIndex] // Remove player if no cards left
         return updatedCards
       })
-      refetch()
+      // call refetch after state update
+      setTimeout(() => {
+        refetch()
+      }, 0)
     } else {
       // Otherwise, set or clear the selected slot
       setSelectedCardPosition((prev) =>
@@ -167,6 +170,7 @@ export const OddsCalculator = () => {
         Object.keys(updatedCards).length === 1 && Object.values(updatedCards).every((cards) => cards.length === 1) && tutorialStep
       if (isOneCardSelected) {
         setTutorialStep(1.5)
+        // play with timing
         bottomCardZIndex.value = withTiming(1, { duration: 1000 })
         bottomZIndex.value = withTiming(1, { duration: 1000 })
       }
@@ -233,16 +237,20 @@ export const OddsCalculator = () => {
       }
 
       // Highlight the next available slot
-      isTwoPlayersFilled
-        ? highlightCommunityCard(communityCards)
-        : setSelectedCardPosition({ playerIndex: nextPlayerIndex, cardIndex: nextCardIndex })
+      setTimeout(() => {
+        if (isTwoPlayersFilled) {
+          highlightCommunityCard(communityCards)
+        } else {
+          setSelectedCardPosition({ playerIndex: nextPlayerIndex, cardIndex: nextCardIndex })
+        }
+      }, 500)
     } else if (selectedCommunityCardPosition !== null) {
       // Update community cards if a community card slot is selected
       const updatedCards = [...communityCards]
       updatedCards[selectedCommunityCardPosition] = card
       setCommunityCards(updatedCards)
 
-      highlightCommunityCard(updatedCards) // Move to the next community card slot
+      setTimeout(() => highlightCommunityCard(updatedCards), 500) // Move to the next community card slot
     } else {
       popupMessageRef.current?.show('Select an empty card spot', true) // Show error message
     }
@@ -298,11 +306,12 @@ export const OddsCalculator = () => {
     }
   }, [communityCards, refetch])
 
-  useEffect(() => {
-    return () => {
+  useEffect(
+    () => () => {
       resetFetchedData()
-    }
-  }, [])
+    },
+    []
+  )
 
   return (
     <View style={styles.Container}>
