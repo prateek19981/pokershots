@@ -42,12 +42,7 @@ export const styles = StyleSheet.create({
     fontWeight: '500',
     fontSize: 14
   },
-  BookmarkIcon: {
-    height: 20,
-    width: 20
-  },
-
-  BookmarkedIcon: {
+  IconStyle: {
     height: 20,
     width: 20
   },
