@@ -31,6 +31,7 @@ interface CustomLineChartProps {
   isLoading?: boolean
   customHeader?: () => React.JSX.Element
   average?: number
+  isExpanded?: boolean
 }
 
 const defaultChartConfig = {
@@ -93,10 +94,11 @@ export const CustomLineChart = (props: CustomLineChartProps) => {
     customChartConfig = defaultChartConfig,
     xTitle = '',
     average = 0,
-    customHeader = null
+    customHeader = null,
+    isExpanded = false
   } = props
   return (
-    <View style={styles.contentContainerStyle}>
+    <View style={[styles.contentContainerStyle, isExpanded && {width: chartWidth}]}>
       {customHeader?.()}
       <ScrollView horizontal>
         <LineChart

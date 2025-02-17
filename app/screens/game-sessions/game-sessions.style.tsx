@@ -1,6 +1,6 @@
-import { colors, fonts, palette } from '@poker-shots/theme'
+import { colors, fonts } from '@poker-shots/theme'
+import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { Device } from '@poker-shots/utils'
-import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { HEADER_HEIGHT } from '../../components/screen-header/screen-header.styles'
 
 export const styles = StyleSheet.create({
@@ -131,9 +131,25 @@ export const styles = StyleSheet.create({
     fontWeight: '400',
     color: colors.palette.gre7A7
   },
-  ChartHeaderText: {
-    alignSelf: 'flex-start',
+
+  ChartHearderContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between'
+  },
+
+  VerticalChartHearder: {
+    width: Device.screenHeight,
     paddingLeft: 16,
+    paddingRight: 72
+  },
+
+  HorizontalChartHeader: {
+    width: Device.screenWidth,
+    paddingHorizontal: 16
+  },
+
+  ChartHeaderText: {
     fontSize: 10,
     fontWeight: '600',
     color: colors.palette.grey4D5,
@@ -158,6 +174,17 @@ export const styles = StyleSheet.create({
   },
   ListHeaderContainer: {
     marginTop: HEADER_HEIGHT + 9
-
+  },
+  ExpendedIcon: {
+    height: 20,
+    width: 20
+  } as ImageStyle,
+  ChartHeaderContainer: {
+    justifyContent: 'flex-start',
+    backgroundColor: colors.palette.grayF9,
+    paddingVertical: 16
+  },
+  verticalHeader: {
+    width: Device.screenHeight
   }
 })

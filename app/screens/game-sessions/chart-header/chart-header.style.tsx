@@ -12,6 +12,10 @@ export const styles = StyleSheet.create({
     borderTopColor: colors.palette.grayBE4,
     borderTopWidth: 1
   },
+  fullScreenContainer: {
+    width: Device.screenHeight,
+    marginTop: 32
+  },
   header: {
     flexDirection: 'row',
     justifyContent: 'space-between',
@@ -37,6 +41,9 @@ export const styles = StyleSheet.create({
   switchContainer: {
     flexDirection: 'row',
     alignItems: 'center'
+  },
+  fullScreenSwitchContainer: {
+    marginRight: 72
   },
   icon: {
     marginLeft: 8

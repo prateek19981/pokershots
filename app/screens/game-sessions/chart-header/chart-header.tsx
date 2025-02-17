@@ -21,13 +21,14 @@ interface IProfitLossHeader {
   switchType: (value: keyof typeof ButtonTypes) => void
   dateRange: string
   shouldShowHandsLabel?: boolean
+  isExpanded?: boolean
 }
 
 export const ProfitLossHeader = (props: IProfitLossHeader) => {
-  const { isTournament, toggleBB, isBB, type, switchType, isShowTypeButton, dateRange, shouldShowHandsLabel } = props || {}
+  const { isTournament, toggleBB, isBB, type, switchType, isShowTypeButton, dateRange, shouldShowHandsLabel, isExpanded} = props || {}
 
   return (
-    <View style={styles.container}>
+    <View style={[styles.container, isExpanded && styles.fullScreenContainer]}>
       {/* Header Section */}
       <View style={styles.header}>
         <View>
@@ -42,6 +43,7 @@ export const ProfitLossHeader = (props: IProfitLossHeader) => {
               withPointer
               overlayColor={colors.palette.transparent}
               popover={<Text style={styles.InfoText}>Play at least 5 games to get your skill score</Text>}
+              direction={'down'}
             >
               <Icon name="information-outline" size={16} color={colors.palette.grey909} />
             </Tooltip>
@@ -49,7 +51,7 @@ export const ProfitLossHeader = (props: IProfitLossHeader) => {
           <Text style={styles.subtitle}>{dateRange}</Text>
         </View>
         {!isTournament && (
-          <View style={styles.switchContainer}>
+          <View style={[styles.switchContainer, isExpanded && styles.fullScreenSwitchContainer]}>
             <Switch
               value={isBB}
               activeTrackColor={colors.palette.blue235}
