@@ -57,7 +57,7 @@ export interface IFilterStoreType extends IFilterStateType {
   numberOfFilters: () => number
   formatCounter: () => number
   stakeCounter: () => number
-  getRequestParams: () => { sortKey: string; order: string; gameType: string[]; stakes: string[] }
+  getRequestParams: (isTournament: boolean) => { sortKey: string; order: string; gameType: string[]; stakes: string[] }
 }
 
 export type SortingFilterType = typeof defaultFilterValues
@@ -136,11 +136,13 @@ export const useFilterSortingStore = create<IFilterStoreType>((set, get) => ({
   applyFilter: (filterData: { [key: string]: any }) =>
     set((state) => ({ ...state, ...filterData, isVisible: false })),
 
-  getRequestParams: () => {
+  getRequestParams: (isTournament) => {
     const filterSortingDetails = get()
     const stakes: string[] = []
     let sortKey = ''
     let order = ''
+    const timeKey = isTournament ? 'tournament_start_time' : 'session_start_time'
+    const prizeKey =  isTournament ? 'amount_won' : 'win_amount'
     if (filterSortingDetails.stakeLow) {
       stakes.push('1BB', '2BB', '5BB', '10BB', '25BB')
     }
@@ -155,19 +157,19 @@ export const useFilterSortingStore = create<IFilterStoreType>((set, get) => ({
     }
     if (filterSortingDetails.sortBy == SortByEnum.TIME_DESCENDING) {
       order = 'desc'
-      sortKey = 'session_start_time'
+      sortKey = timeKey
     }
     if (filterSortingDetails.sortBy == SortByEnum.TIME_ASCENDING) {
       order = 'asc'
-      sortKey = 'session_start_time'
+      sortKey = timeKey
     }
     if (filterSortingDetails.sortBy == SortByEnum.PRIZE_HIGH_TO_LOW) {
       order = 'desc'
-      sortKey = 'win_amount'
+      sortKey = prizeKey
     }
     if (filterSortingDetails.sortBy == SortByEnum.PRIZE_LOW_TO_HIGH) {
       order = 'asc'
-      sortKey = 'win_amount'
+      sortKey = prizeKey
     }
     const gameType: string[] = []
     if (filterSortingDetails.gameTypeTexas) {
