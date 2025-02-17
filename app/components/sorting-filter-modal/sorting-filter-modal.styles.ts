@@ -383,10 +383,15 @@ export const makeStyles = (colors: any, isDark: boolean) =>
     } as ViewStyle,
 
     DisabledButton: {
-      opacity: 0.5,
-      backgroundColor: colors.palette.greyA2
+      flex: 1,
+      backgroundColor: colors.palette.greyE9E,
+      borderRadius: 8,
+      marginLeft: 12,
+      height: 48
     },
     DisabledText: {
-      color: colors.palette.grey70
+      color: colors.palette.black,
+      fontSize: 14,
+      textAlign: 'center'
     }
   })

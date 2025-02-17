@@ -258,7 +258,7 @@ export const SortingFilterModal = (props: HomeTourneyFilterModalProps) => {
             </CustomTouchableOpacity>
           </View>
           <View style={styles.ApplyButton}>
-            <CustomTouchableOpacity style={styles.ApplyChangesButtonContainer} onPress={onSubmit} disabled={!hasChanged}>
+            <CustomTouchableOpacity style={!hasChanged ? styles.DisabledButton : styles.ApplyChangesButtonContainer} onPress={onSubmit} disabled={!hasChanged}>
               <Text style={[styles.ApplyFilter, !hasChanged && styles.DisabledText]}>Apply</Text>
             </CustomTouchableOpacity>
           </View>
