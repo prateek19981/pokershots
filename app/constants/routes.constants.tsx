@@ -112,6 +112,12 @@ export const ScreensMap = {
     label: 'Odds Calculator',
     route: '/odds-calculator',
     component: Screens.OddsCalculator
+  },
+  FullScreenChart: {
+    name: 'FullScreenChart',
+    label: 'Full Screen Chart',
+    route: '/full-screen-chart',
+    component: Screens.FullScreenChart
   }
 } as const
 

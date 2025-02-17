@@ -3,7 +3,8 @@ import { useQuery } from '@tanstack/react-query'
 import { useMemo, useState } from 'react'
 import { ProfitLossResponse } from './game-sessions.props'
 import { ButtonTypes, ProfitLossHeader } from './chart-header/chart-header'
-import { CustomLineChart, EmptyMessage, ShimmerCardLoader } from '@poker-shots/components'
+import { SVGS } from '@poker-shots/assets'
+import { CustomLineChart, CustomTouchableOpacity, EmptyMessage, ShimmerCardLoader } from '@poker-shots/components'
 import React from 'react'
 import { Device } from '@poker-shots/utils'
 import moment from 'moment'
@@ -20,7 +21,9 @@ export const ProfitLossChart = ({
   sessionCount = 0,
   handsCount,
   isHands,
-  shouldShowHandsLabel
+  shouldShowHandsLabel,
+  onHandleExpand,
+  isExpanded
 }: {
   startDate?: string
   endDate?: string
@@ -31,6 +34,8 @@ export const ProfitLossChart = ({
   handsCount?: number
   isHands?: boolean
   shouldShowHandsLabel?: boolean
+  onHandleExpand?: any
+  isExpanded?: boolean
 }) => {
   const [isBB, toggleBB] = useState(false)
   const [type, switchType] = useState<keyof typeof ButtonTypes>(ButtonTypes.sessions)
@@ -73,7 +78,7 @@ export const ProfitLossChart = ({
   const dateRange = useMemo(() => {
     if (startDate && endDate) {
       return `${moment(startDate)?.format('DD MMM')} - ${
-        moment(endDate).isSame(moment(), 'day') ? 'Today' : moment(endDate)?.format("DD MMM' YY")
+        moment(endDate).isSame(moment(), 'day') ? 'Today' : moment(endDate)?.format('DD MMM\' YY')
       }`
     }
     return ''
@@ -103,48 +108,63 @@ export const ProfitLossChart = ({
   )
 
   const ChartHeader = () => (
-    <Text style={styles.ChartHeaderText}>
-      Profit & Loss: <Text style={styles.ChartHeaderSubText}>{totalProfitLoss}</Text>
-    </Text>
+    <View style={[styles.ChartHearderContainer, isExpanded ? styles.VerticalChartHearder : styles.HorizontalChartHeader]}>
+      <Text style={styles.ChartHeaderText}>
+        Profit & Loss: <Text style={styles.ChartHeaderSubText}>{totalProfitLoss}</Text>
+      </Text>
+      <CustomTouchableOpacity onPress={() => {
+        onHandleExpand(!isExpanded)
+      }}>
+        {!isExpanded ? <SVGS.ExpandIcon /> : <SVGS.ShrinkIcon/>}
+      </CustomTouchableOpacity>
+    </View>
   )
 
   const ChartComponent = useMemo(
     () =>
-      isLoading ? (
-        <ShimmerCardLoader />
-      ) : (
-        <View style={{ justifyContent: 'flex-start', backgroundColor: colors.palette.grayF9 }}>
-          <ProfitLossHeader
-            isShowTypeButton={isShowTypeButton}
-            isTournament={isTournament}
-            toggleBB={() => toggleBB((v) => !v)}
-            isBB={isBB}
-            type={type}
-            switchType={switchType}
-            dateRange={dateRange}
-            shouldShowHandsLabel={shouldShowHandsLabel}
-          />
-          {isEmptyData ? (
-            <EmptyMessage />
-          ) : (
-            <CustomLineChart
-              chartWidth={Device.screenWidth * Math.ceil(graphDataSet.labels.length / 10)}
-              datasets={graphDataSet.datasets}
-              labels={graphDataSet.labels}
-              withShadow={true}
-              yAxisSuffix={isBB ? 'BB' : '₹'}
-              customChartStyle={styles.chartContainer}
-              xTitle={getXTitle(type)}
-              yTitle="y title"
-              sessionCount={sessionCount}
-              isLoading={isLoading}
-              customHeader={ChartHeader}
-              average={average}
+    {
+      const lineChartWidth = isExpanded ? Device.screenHeight : Device.screenWidth * Math.ceil(graphDataSet.labels.length / 10)
+      return (isLoading
+        ? (
+          <ShimmerCardLoader />
+        )
+        : (
+          <View style={[styles.ChartHeaderContainer, isExpanded && styles.verticalHeader]}>
+            <ProfitLossHeader
+              isShowTypeButton={isShowTypeButton}
+              isTournament={isTournament}
+              toggleBB={() => toggleBB((v) => !v)}
+              isBB={isBB}
+              type={type}
+              switchType={switchType}
+              dateRange={dateRange}
+              shouldShowHandsLabel={shouldShowHandsLabel}
+              isExpanded={isExpanded}
             />
-          )}
-        </View>
-      ),
-    [isLoading, graphDataSet, isTournament, isBB, type, isEmptyData]
+            {isEmptyData
+              ? (
+                <EmptyMessage />
+              )
+              : (
+                <CustomLineChart
+                  chartWidth={lineChartWidth}
+                  datasets={graphDataSet.datasets}
+                  labels={graphDataSet.labels}
+                  withShadow={true}
+                  yAxisSuffix={isBB ? 'BB' : '₹'}
+                  customChartStyle={styles.chartContainer}
+                  xTitle={getXTitle(type)}
+                  yTitle="y title"
+                  sessionCount={sessionCount}
+                  isLoading={isLoading}
+                  customHeader={ChartHeader}
+                  average={average}
+                  isExpanded={isExpanded}
+                />
+              )}
+          </View>
+        ))},
+    [isLoading, graphDataSet, isTournament, isBB, type, isEmptyData, isExpanded]
   )
 
   return <>{ChartComponent}</>

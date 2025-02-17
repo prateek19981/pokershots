@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useMemo } from 'react'
+import React, { useCallback, useEffect, useMemo, useState } from 'react'
 import { View, Text } from 'react-native'
 import { styles } from './game-sessions.style'
 import {
@@ -123,6 +123,13 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
     defaultEndDate: preFillFilters.endDate
   })
 
+  const [isExpanded, setIsExpanded] = useState(false)
+
+  const onClickExpanded = (value) => {
+    navigation.navigate(ScreensMap.FullScreenChart.name, {startDate: filters.startDate, endDate: filters.endDate, isTournament, handsCount, totalSessionsCount, setIsExpanded})
+    setIsExpanded(value)
+  }
+
   const sessionsInfoBoxData = isTournament
     ? getTournamentInfoBoxData(tournamentSummaryData, INFO_BOX_WIDTH, INFO_BOX_HEIGHT, styles.InfoBoxTitle, styles.InfoBoxValue)
     : getCashInfoBoxData(playerData, INFO_BOX_WIDTH, INFO_BOX_HEIGHT, styles.InfoBoxTitle, styles.InfoBoxValue)
@@ -202,11 +209,11 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
     return baseFilters.map((filter) =>
       filter.key === 'custom'
         ? {
-            ...filter,
-            title: `${moment(preFillFilters.startDate)?.format("DD MMM' YY")} - ${
-              moment(preFillFilters.endDate).isSame(moment(), 'day') ? 'Today' : moment(preFillFilters.endDate)?.format("DD MMM' YY")
-            }`
-          }
+          ...filter,
+          title: `${moment(preFillFilters.startDate)?.format('DD MMM\' YY')} - ${
+            moment(preFillFilters.endDate).isSame(moment(), 'day') ? 'Today' : moment(preFillFilters.endDate)?.format('DD MMM\' YY')
+          }`
+        }
         : filter
     )
   }, [preFillFilters])
@@ -272,16 +279,18 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
     return gameSessionsList?.pages?.[0]?.sessionCount || 0
   }, [isTournament, tournamentSessionsList, gameSessionsList])
 
-  const HomeDetailComponent = isLoading ? (
-    <ShimmerCardLoader />
-  ) : (
-    <HomeDetailCard
-      showTimePlayed={false}
-      infoBoxes={sessionsInfoBoxData}
-      showHomeDetailsContainer={false}
-      customHomeDetailCardStyle={styles.Padding}
-    />
-  )
+  const HomeDetailComponent = isLoading
+    ? (
+      <ShimmerCardLoader />
+    )
+    : (
+      <HomeDetailCard
+        showTimePlayed={false}
+        infoBoxes={sessionsInfoBoxData}
+        showHomeDetailsContainer={false}
+        customHomeDetailCardStyle={styles.Padding}
+      />
+    )
 
   const renderListHeaderComponents = () => (
     <View style={styles.ListHeaderContainer}>
@@ -293,6 +302,8 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
         handsCount={handsCount}
         sessionCount={totalSessionsCount}
         shouldShowHandsLabel={false}
+        onHandleExpand={onClickExpanded}
+        isExpanded={isExpanded}
       />
       <MyCustomHeader
         sessionCount={totalSessionsCount}

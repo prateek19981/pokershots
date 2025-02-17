@@ -145,6 +145,7 @@ export const getPokerShotStack = (PokerStack): JSX.Element => (
     <PokerStack.Screen name={ScreensMap.AnalyseTaggedHandsScreen.name} component={ScreensMap.AnalyseTaggedHandsScreen.component} />
     <PokerStack.Screen name={ScreensMap.AskBaaziScreen.name} component={ScreensMap.AskBaaziScreen.component} />
     <PokerStack.Screen name={ScreensMap.OddsCalculator.name} component={ScreensMap.OddsCalculator.component} />
+    <PokerStack.Screen name={ScreensMap.FullScreenChart.name} component={ScreensMap.FullScreenChart.component} />
   </>
 )
 

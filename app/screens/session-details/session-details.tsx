@@ -1,4 +1,4 @@
-import React, { ReactElement, useCallback, useMemo } from 'react'
+import React, { ReactElement, useCallback, useMemo, useState } from 'react'
 import { View, Text } from 'react-native'
 import { styles } from './session-details.style'
 import { ScreenHeader, SessionListingCard, CustomFlashList, HandListingCard, CustomTouchableOpacity } from '@poker-shots/components'
@@ -6,9 +6,12 @@ import { Api, AppConfig } from '@poker-shots/services'
 import { useInfiniteQuery } from '@tanstack/react-query'
 import { HandDetailsResponse, HandRecord } from './session-details.prop'
 import { useRoute } from '@react-navigation/native'
+import { useNavigation } from '@react-navigation/native'
 import { transformCardMapping } from '@poker-shots/utils'
 import { useSelectionModal } from './selection-modal'
 import { AntDesign } from '@expo/vector-icons'
+import { ScreensMap, RootStackParamList } from '@poker-shots/constants'
+import { NativeStackNavigationProp } from '@react-navigation/native-stack'
 import { ListShimmerCardLoader } from '@poker-shots/components'
 import { ProfitLossChart } from '../game-sessions/profit-loss-charts'
 
@@ -78,6 +81,9 @@ export const SessionDetails: React.FC = () => {
   const { selectedValue, ModalComponent, openModal } = useSelectionModal({ options: FILTER_MODAL_OPTIONS, title: 'Select to Sort' })
   const route = useRoute() as SessionDetailsParams
   const { isTournament, sessionData: stringifiedSessionData, start_date, end_date } = route.params || {}
+  const [isExpanded, setIsExpanded] = useState(false)
+  type NavigationType = NativeStackNavigationProp<RootStackParamList, 'SessionDetails'>
+  const navigation = useNavigation<NavigationType>()
 
   const sessionData = JSON.parse(stringifiedSessionData) || {}
 
@@ -206,6 +212,11 @@ export const SessionDetails: React.FC = () => {
     if ((!isHandsListLoading && hasNextPage) || (!isTournamentHandsListLoading && hasTournamentNextPage)) return <ListShimmerCardLoader />
   }, [hasNextPage, isHandsListLoading, hasTournamentNextPage, isTournamentHandsListLoading])
 
+  const onClickExpanded = (value) => {
+    navigation.navigate(ScreensMap.FullScreenChart.name, {sessionId: sessionData?.session_id, tournamentId: sessionData?.tournament_id, isHands: true, startDate: start_date, endDate: end_date, isTournament, handsCount: totalHandsCount || 0, setIsExpanded, shouldShowHandsLabel: true})
+    setIsExpanded(value)
+  }
+
   const renderListHeaderComponents = () => (
     <>
       <View style={styles.SessionContainer}>{!!sessionData && <SessionListingCard data={sessionData} isTournament={isTournament} />}</View>
@@ -218,6 +229,8 @@ export const SessionDetails: React.FC = () => {
         shouldShowHandsLabel={true}
         startDate={start_date}
         endDate={end_date}
+        isExpanded={isExpanded}
+        onHandleExpand={onClickExpanded}
       />
       <ListHeader count={totalHandsCount} />
     </>

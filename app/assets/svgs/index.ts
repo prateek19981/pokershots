@@ -31,6 +31,8 @@ import SecondRankIcon from './second-rank-icon.svg.tsx'
 import ThirdRankIcon from './third-rank-icon.svg.tsx'
 import TicketsIcon from './tickets-icon.svg.tsx'
 import NoProfitNoLossTournamentIcon from './no-profit-no-loss-tournament-icon.svg.tsx'
+import ExpandIcon from './expend-icon.svg.tsx'
+import ShrinkIcon from './shink-icon.svg.tsx'
 
 export const SVGS = {
   HeaderBackIcon,
@@ -65,5 +67,7 @@ export const SVGS = {
   SecondRankIcon,
   ThirdRankIcon,
   TicketsIcon,
-  NoProfitNoLossTournamentIcon
+  NoProfitNoLossTournamentIcon,
+  ExpandIcon,
+  ShrinkIcon
 }
