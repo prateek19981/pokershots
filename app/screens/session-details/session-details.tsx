@@ -229,7 +229,7 @@ export const SessionDetails: React.FC = () => {
         shouldShowHandsLabel={true}
         startDate={start_date}
         endDate={end_date}
-        isExpanded={isExpanded}
+        isExpanded={false}
         onHandleExpand={onClickExpanded}
       />
       <ListHeader count={totalHandsCount} />
