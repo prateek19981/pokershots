@@ -10,7 +10,6 @@ import { Device } from '@poker-shots/utils'
 import moment from 'moment'
 import { styles } from './game-sessions.style'
 import { Text, View } from 'react-native'
-import { colors } from '@poker-shots/theme'
 
 export const ProfitLossChart = ({
   startDate,
@@ -41,13 +40,14 @@ export const ProfitLossChart = ({
   const [type, switchType] = useState<keyof typeof ButtonTypes>(ButtonTypes.sessions)
 
   const isShowTypeButton = !sessionId
-
   const fetchProfitLossData = async (): Promise<ProfitLossResponse> => {
     const payload = {
       user_id: AppConfig.userId,
       start_date: startDate,
       end_date: endDate,
-      group_by: isBB ? 'bb' : 'amount'
+      graph_type: type,
+      group_by: isBB ? 'bb' : 'amount',
+      ...(sessionId && { sessionId })
     }
     const result = await Api.getProfitLoss(payload)
     return result?.msg as ProfitLossResponse
@@ -78,7 +78,7 @@ export const ProfitLossChart = ({
   const dateRange = useMemo(() => {
     if (startDate && endDate) {
       return `${moment(startDate)?.format('DD MMM')} - ${
-        moment(endDate).isSame(moment(), 'day') ? 'Today' : moment(endDate)?.format('DD MMM\' YY')
+        moment(endDate).isSame(moment(), 'day') ? 'Today' : moment(endDate)?.format("DD MMM' YY")
       }`
     }
     return ''
@@ -112,60 +112,55 @@ export const ProfitLossChart = ({
       <Text style={styles.ChartHeaderText}>
         Profit & Loss: <Text style={styles.ChartHeaderSubText}>{totalProfitLoss}</Text>
       </Text>
-      <CustomTouchableOpacity onPress={() => {
-        onHandleExpand(!isExpanded)
-      }}>
-        {!isExpanded ? <SVGS.ExpandIcon /> : <SVGS.ShrinkIcon/>}
+      <CustomTouchableOpacity
+        onPress={() => {
+          onHandleExpand(!isExpanded)
+        }}
+      >
+        {!isExpanded ? <SVGS.ExpandIcon /> : <SVGS.ShrinkIcon />}
       </CustomTouchableOpacity>
     </View>
   )
 
-  const ChartComponent = useMemo(
-    () =>
-    {
-      const lineChartWidth = isExpanded ? Device.screenHeight : Device.screenWidth * Math.ceil(graphDataSet.labels.length / 10)
-      return (isLoading
-        ? (
-          <ShimmerCardLoader />
-        )
-        : (
-          <View style={[styles.ChartHeaderContainer, isExpanded && styles.verticalHeader]}>
-            <ProfitLossHeader
-              isShowTypeButton={isShowTypeButton}
-              isTournament={isTournament}
-              toggleBB={() => toggleBB((v) => !v)}
-              isBB={isBB}
-              type={type}
-              switchType={switchType}
-              dateRange={dateRange}
-              shouldShowHandsLabel={shouldShowHandsLabel}
-              isExpanded={isExpanded}
-            />
-            {isEmptyData
-              ? (
-                <EmptyMessage />
-              )
-              : (
-                <CustomLineChart
-                  chartWidth={lineChartWidth}
-                  datasets={graphDataSet.datasets}
-                  labels={graphDataSet.labels}
-                  withShadow={true}
-                  yAxisSuffix={isBB ? 'BB' : '₹'}
-                  customChartStyle={styles.chartContainer}
-                  xTitle={getXTitle(type)}
-                  yTitle="y title"
-                  sessionCount={sessionCount}
-                  isLoading={isLoading}
-                  customHeader={ChartHeader}
-                  average={average}
-                  isExpanded={isExpanded}
-                />
-              )}
-          </View>
-        ))},
-    [isLoading, graphDataSet, isTournament, isBB, type, isEmptyData, isExpanded]
-  )
+  const ChartComponent = useMemo(() => {
+    const lineChartWidth = isExpanded ? Device.screenHeight : Device.screenWidth * Math.ceil(graphDataSet.labels.length / 10)
+    return isLoading ? (
+      <ShimmerCardLoader />
+    ) : (
+      <View style={[styles.ChartHeaderContainer, isExpanded && styles.verticalHeader]}>
+        <ProfitLossHeader
+          isShowTypeButton={isShowTypeButton}
+          isTournament={isTournament}
+          toggleBB={() => toggleBB((v) => !v)}
+          isBB={isBB}
+          type={type}
+          switchType={switchType}
+          dateRange={dateRange}
+          shouldShowHandsLabel={shouldShowHandsLabel}
+          isExpanded={isExpanded}
+        />
+        {isEmptyData ? (
+          <EmptyMessage />
+        ) : (
+          <CustomLineChart
+            chartWidth={lineChartWidth}
+            datasets={graphDataSet.datasets}
+            labels={graphDataSet.labels}
+            withShadow={true}
+            yAxisSuffix={isBB ? 'BB' : '₹'}
+            customChartStyle={styles.chartContainer}
+            xTitle={getXTitle(type)}
+            yTitle="y title"
+            sessionCount={sessionCount}
+            isLoading={isLoading}
+            customHeader={ChartHeader}
+            average={average}
+            isExpanded={isExpanded}
+          />
+        )}
+      </View>
+    )
+  }, [isLoading, graphDataSet, isTournament, isBB, type, isEmptyData, isExpanded])
 
   return <>{ChartComponent}</>
 }
