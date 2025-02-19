@@ -123,6 +123,7 @@ export const palette = {
   greyD4D: '#4D4D4D',
   grayB7: '#B7B7B7',
   gray9E: '#9E9E9E1A',
+  grey9F2: '#9E9E9E1F',
   grey384: '#38454D',
   gray6A: '#6A6A6A',
   grey989: '#989898',
