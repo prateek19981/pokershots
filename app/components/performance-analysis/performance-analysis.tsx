@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState } from 'react'
+import React, { useCallback, useEffect, useState, useRef } from 'react'
 import { ActivityIndicator, View } from 'react-native'
 import { styles } from './performance-analysis.styles'
 import { useQueries } from '@tanstack/react-query'
@@ -15,6 +15,8 @@ import {
 import DraggableFlatList from 'react-native-draggable-flatlist'
 import { colors } from '../../theme/colors'
 import { GestureHandlerRootView } from 'react-native-gesture-handler'
+import { CustomFlashList } from '@poker-shots/components'
+import { ReorderModal } from './../reorder-modal'
 
 interface ChartsDataInterface {
   key: string
@@ -26,6 +28,7 @@ interface ChartsDataInterface {
 export const PerformanceAnalysis = () => {
   const { filterDetails, dropdownFilter } = useChartsFilterStore()
   const [data, setData] = useState<ChartsDataInterface[]>([])
+  const reorderModalRef = useRef(null)
 
   const getTimeDuration = useCallback(
     (chartName: string) => {
@@ -177,36 +180,41 @@ export const PerformanceAnalysis = () => {
     )
   }
 
-  const renderItem = ({ item, drag, isActive }) => (
-    <>
+  const handleReorderModalShow = () => {
+    reorderModalRef.current?.show()
+  }
+
+  const handleApplyReorder = (data) => {
+    setData(data)
+  }
+
+  const renderItem = ({ item, index }) => {
+    const shouldShowReorderButton = index === 0
+    return (<>
       <ChartSection
         data={item.data || {}}
         isLoading={item.isLoading || false}
         chartName={item.chartName || item.key}
         horizontalChart={item.horizontalChart || false}
+        shouldShowReorderButton={shouldShowReorderButton}
+        handleReorderModalShow={handleReorderModalShow}
       />
-      {/* Drag functionality commented as of now */}
-      {/* <CustomTouchableOpacity
-        onPressIn={drag} // Trigger drag when button is pressed
-        disabled={isActive}
-        style={styles.DragButton}
-      >
-        <CustomFastText style={styles.ButtonText}>Drag</CustomFastText>
-      </CustomTouchableOpacity> */}
-    </>
-  )
+    </>)
+  }
 
   return (
     <GestureHandlerRootView style={styles.MainContainer}>
-      <DraggableFlatList
+      <CustomFlashList
         data={data}
-        onDragEnd={({ data }) => {
-          setData(data)
-        }}
         keyExtractor={(item) => item.key}
         renderItem={renderItem}
         contentContainerStyle={styles.ContentContainer}
-        activationDistance={10}
+      />
+
+      <ReorderModal
+        ref={reorderModalRef}
+        chartsList={data}
+        handleApplyReorder={handleApplyReorder}
       />
     </GestureHandlerRootView>
   )
