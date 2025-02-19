@@ -5,6 +5,8 @@ import { colors } from '@poker-shots/theme'
 import { View, Text, ImageBackground, TouchableOpacity } from 'react-native'
 import { styles } from './profile-header.style'
 import { useNavigation } from '@react-navigation/native'
+import { AppConfig } from '../../services/app-initialization'
+import { ScreensMap } from '@poker-shots/constants'
 
 interface ProfileCardProps {
   userDetails: Partial<{
@@ -40,6 +42,15 @@ export const ProfileHeader: React.FC<ProfileCardProps> = ({ userDetails }) => {
   const { profilePicture, username, skillScore, backgroundImage, scoreDiff, skillScoreRank, rankDiff } = userDetails || {}
 
   const navigation = useNavigation()
+  const navigateToGameCareer = () => {
+    if (!AppConfig.partnerName) {
+      navigation.navigate(ScreensMap.GameCareerMobile.name, {
+        userData: { user_id: AppConfig.userId }
+      })
+    } else {
+      navigation.navigate(AppConfig.extraConfig?.careerScreenName, { userId: AppConfig.userId, userName: username })
+    }
+  }
 
   return (
     <ImageBackground source={backgroundImage} style={styles.background} resizeMode="stretch">
@@ -49,7 +60,7 @@ export const ProfileHeader: React.FC<ProfileCardProps> = ({ userDetails }) => {
         <SVGS.CircleGradientIcon imageSource={profilePicture} imageStyle={styles.profilePicture} />
         <View style={styles.profileContainer}>
           <Text style={styles.username}>{username}</Text>
-          <TouchableOpacity activeOpacity={0.7} style={styles.infoContainer} onPress={() => navigation.navigate('PoyLeaderboard')}>
+          <TouchableOpacity activeOpacity={0.7} style={styles.infoContainer} onPress={navigateToGameCareer}>
             <View style={styles.pill}>
               <>
                 <Text style={styles.label}>POY Points:</Text>
