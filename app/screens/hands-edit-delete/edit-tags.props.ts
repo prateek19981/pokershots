@@ -11,4 +11,5 @@ export interface Tag {
   id: number
   tag: string
   tag_id: string
+  hands_count: number
 }

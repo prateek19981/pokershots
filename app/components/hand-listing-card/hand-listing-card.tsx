@@ -35,6 +35,7 @@ const HAND_HISTORY_HIT_SLOP = { top: 20, right: 20, bottom: 20, left: 20 }
 interface HandListingCardProps {
   data: {
     sessionId?: string
+    is_tournament?: boolean
     handId: string
     startDateTime: string
     playerCards: CardType[]
@@ -88,7 +89,7 @@ export const HandListingCard = (props: HandListingCardProps): JSX.Element => {
   const fetchHandReplayerData = async () => {
     const result = await Api.getReplayerInfo({
       hand_id: data.handId,
-      game_type: 'zoompoker',
+      game_type: data?.is_tournament ? 'tournament' : 'zoompoker',
       session_id: data.sessionId
     })
 

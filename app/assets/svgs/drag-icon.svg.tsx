@@ -1,6 +1,6 @@
 import React from 'react'
 import Svg, { Rect, Path } from 'react-native-svg'
-import { IconProps } from './../../constants/interface.svg'
+import {IconProps} from './../../constants/interface.svg'
 
 const DragIcon: React.FC<IconProps> = ({ width = 24, height = 24, fill = '#F2F2F2', stroke = '#A6A7A9' }) => (
   <Svg width={width} height={height} viewBox="0 0 24 24" fill="none">

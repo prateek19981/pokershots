@@ -50,7 +50,7 @@ export const HandInfo: React.FC<IHandInfo> = ({ route }) => {
     if (handData?.handId && handData?.sessionId) {
       const result = await Api.getReplayerInfo({
         hand_id: handData.handId,
-        game_type: 'tournament',
+        game_type: 'zoompoker',
         session_id: handData.sessionId
       })
 
