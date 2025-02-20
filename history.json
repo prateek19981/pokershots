@@ -1,9 +1,9 @@
 [
   {
-    "time": "2025-02-18T04:51:48.172Z",
-    "version": "1.0.24",
+    "time": "2025-02-20T17:06:02.179Z",
+    "version": "1.0.25",
     "changes": [
-      "bug fixes"
+      "Performance improvements & bug fixes"
     ]
   }
 ]
