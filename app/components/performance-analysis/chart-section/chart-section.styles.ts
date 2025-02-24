@@ -18,12 +18,33 @@ export const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center'
   },
-  Row: {
+  HeadingContainer: {
     flexDirection: 'row',
     alignItems: 'center',
     paddingHorizontal: 16,
+    justifyContent: 'space-between',
     paddingTop: 6,
     marginBottom: 8
+  },
+  ReorderContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    borderWidth: 1,
+    borderColor: colors.palette.blueC67,
+    borderRadius: 8,
+    paddingHorizontal: 8,
+    paddingVertical: 6,
+    backgroundColor: colors.palette.blueF4
+  },
+  ReorderText: {
+    fontSize: 10,
+    fontWeight: '500',
+    lineHeight: 16,
+    color: colors.palette.blue04
+  },
+  Row: {
+    flexDirection: 'row',
+    alignItems: 'center'
   },
   ChartTitle: {
     fontSize: 11,

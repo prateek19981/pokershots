@@ -1,13 +1,16 @@
 import { CustomImage, CustomTouchableOpacity, EmptyMessage, ListShimmerCardLoader, ScreenHeader } from '@poker-shots/components'
-import React, { useCallback, useState } from 'react'
-import { View, Text, TextInput, Modal, FlatList, KeyboardAvoidingView, Platform } from 'react-native'
-import { EditTagResponse, Tag, UserTagsResponse } from './edit-tags.props'
+import React, { useCallback, useEffect, useState } from 'react'
+import { View, Text, TextInput, Modal, KeyboardAvoidingView, Platform } from 'react-native'
+import { EditTagResponse, Tag } from './edit-tags.props'
 import { Api, AppConfig } from '@poker-shots/services'
-import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
-import { getImage } from '@poker-shots/assets'
+import {  useMutation, useQueryClient } from '@tanstack/react-query'
+import { getImage, SVGS } from '@poker-shots/assets'
 import { styles } from './edit-tags.style'
+import DraggableFlatList from 'react-native-draggable-flatlist'
 
-export const EditTagsScreen: React.FC = () => {
+export const EditTagsScreen: React.FC = (props) => {
+  const {data, isLoading} = props?.route?.params || {}
+
   const queryClient = useQueryClient()
   const [tagState, setTagState] = useState({
     editingTag: null as Tag | null,
@@ -17,31 +20,19 @@ export const EditTagsScreen: React.FC = () => {
     isDeletingTagLoading: false
   })
 
+  const [draggableData, setDraggableData] = useState(data || [])
+  const [prevData, setPrevData] = useState(data || [])
+
   const handleTagStateUpdate = (updates: Partial<typeof tagState>) => {
     setTagState((prev) => ({ ...prev, ...updates }))
   }
 
   const platformBehaviour = Platform.OS === 'ios' ? 'padding' : 'height'
 
-  // Fetch user tags
-  const fetchUserTags = async (): Promise<UserTagsResponse> => {
-    const result = await Api.getUserTags({
-      user_id: AppConfig.userId
-    })
-    handleTagStateUpdate({
-      editingTag: null,
-      deletingTag: null,
-      newTagName: '',
-      isEditingTagLoading: false,
-      isDeletingTagLoading: false
-    })
-    return result?.msg as UserTagsResponse
-  }
-
-  const { data, isLoading } = useQuery<UserTagsResponse>({
-    queryKey: ['get-user-tags'],
-    queryFn: fetchUserTags
-  })
+  useEffect(() => {
+    setDraggableData(data || [])
+    setPrevData(data || [])
+  }, [data])
 
   const editUserTag = async (): Promise<EditTagResponse> => {
     if (tagState.editingTag) {
@@ -86,8 +77,31 @@ export const EditTagsScreen: React.FC = () => {
     }
   }
 
+  const reorderUserTags = async (): Promise<EditTagResponse> => {
+    const tagOrderIds = draggableData.map(tag => tag?.tag_id
+    )
+    const payload = {user_id: AppConfig.userId, tag_order: tagOrderIds}
+    if (draggableData) {
+      const result = await Api.reorderUserTags(payload)
+      setPrevData(draggableData)
+      return result?.msg as EditTagResponse
+    }
+    return {
+      kind: 'error',
+      data: ['error']
+    }
+  }
+
   const deleteTagMutation = useMutation<EditTagResponse, Error, void>({
     mutationFn: deleteUserTag,
+    onSuccess: () => {
+      // Refetch the 'get-user-tags' query after the mutation succeeds
+      queryClient.invalidateQueries(['get-user-tags'])
+    }
+  })
+
+  const reorderTagsMutation = useMutation<EditTagResponse, Error, void>({
+    mutationFn: reorderUserTags,
     onSuccess: () => {
       // Refetch the 'get-user-tags' query after the mutation succeeds
       queryClient.invalidateQueries(['get-user-tags'])
@@ -164,25 +178,50 @@ export const EditTagsScreen: React.FC = () => {
   //   })
   // }
 
+  const getDeleteCountLabel = (deletingTagName, deletingCount) => {
+    if (deletingCount === 0) {
+      return <Text style={styles.ModalBody}>Do you want to continue?</Text>
+    }
+    if (deletingCount === 1) {
+      return (
+        <Text style={styles.ModalBody}>
+          Removing <Text style={styles.InnerTag}>{`"${deletingTagName}"`}</Text> will permanently delete {deletingCount} hand from the list. Do you want to continue?
+        </Text>
+      )
+    }
+    return (
+      <Text style={styles.ModalBody}>
+        Removing <Text style={styles.InnerTag}>{`"${deletingTagName}"`}</Text> will permanently delete all {deletingCount} hands from the list. Do you want to continue?
+      </Text>
+    )
+  }
+
   const { editingTag, deletingTag, newTagName, isEditingTagLoading, isDeletingTagLoading } = tagState
+  const deletingCount = deletingTag?.hands_count
+  const deletingTagName =  deletingTag?.tag
 
   const renderItem = useCallback(
-    ({ item, index }) => (
-      <View key={index} style={styles.TagItem}>
-        <View style={styles.TagNameContainer}>
-          <CustomImage source={getImage('tag_icon')} resizeMode="contain" style={styles.TagIcon} />
-          <Text style={styles.TagText}>{item.tag}</Text>
+    ({ item, index, drag }) => {
+      const isInternalTag = item?.is_internal
+      return (
+        <View key={index} style={styles.TagItem}>
+          <View style={styles.TagNameContainer}>
+            <CustomImage source={getImage('tag_icon')} resizeMode="contain" style={styles.TagIcon} />
+            <Text style={styles.TagText}>{item.tag}</Text>
+          </View>
+          <View style={styles.ActionContainer}>
+            <CustomTouchableOpacity style={[styles.ActionButton, isInternalTag && styles.DisabledSVG]} onPress={() => handleTagUpdates(item, 'edit')} disabled={isInternalTag}>
+              <CustomImage source={getImage('edit_icon')} resizeMode="contain" style={styles.TagIcon} />
+            </CustomTouchableOpacity>
+            <CustomTouchableOpacity style={[styles.ActionButton, isInternalTag && styles.DisabledSVG]} onPress={() => handleTagUpdates(item, 'delete')} disabled={isInternalTag}>
+              <CustomImage source={getImage('delete_icon')} resizeMode="contain" style={styles.TagIcon} />
+            </CustomTouchableOpacity>
+            <CustomTouchableOpacity style={styles.DragButton} onPressIn={drag}>
+              <SVGS.DragIcon />
+            </CustomTouchableOpacity>
+          </View>
         </View>
-        <View style={styles.ActionContainer}>
-          <CustomTouchableOpacity style={styles.ActionButton} onPress={() => handleTagUpdates(item, 'edit')}>
-            <CustomImage source={getImage('edit_icon')} resizeMode="contain" style={styles.TagIcon} />
-          </CustomTouchableOpacity>
-          <CustomTouchableOpacity style={styles.ActionButton} onPress={() => handleTagUpdates(item, 'delete')}>
-            <CustomImage source={getImage('delete_icon')} resizeMode="contain" style={styles.TagIcon} />
-          </CustomTouchableOpacity>
-        </View>
-      </View>
-    ),
+      )},
     []
   )
 
@@ -192,27 +231,58 @@ export const EditTagsScreen: React.FC = () => {
     </View>
   )
 
+  const onClickReset = () => {
+    setDraggableData(prevData)
+  }
+
+  const onClickAppy = () => {
+    reorderTagsMutation.mutate()
+  }
+
+  const hasChanged =  JSON.stringify(prevData) !== JSON.stringify(draggableData)
+
   return (
     <View style={styles.Container}>
-      <ScreenHeader title={'Edit Tags'} />
-      {isLoading
-        ? (
-          <>
-            <ListShimmerCardLoader />
-            <ListShimmerCardLoader />
-            <ListShimmerCardLoader />
-          </>
-        )
-        : (
-          <FlatList
-            data={data || []}
-            renderItem={renderItem}
-            keyExtractor={(item, index) => `${index}_${item.id}`}
-            contentContainerStyle={styles.TagContainer}
-            showsVerticalScrollIndicator={false}
-            ListEmptyComponent={EmptyView}
-          />
-        )}
+      <View style={styles.DraggableContainer}>
+        <ScreenHeader title={'Edit Tags'} />
+        {isLoading
+          ? (
+            <>
+              <ListShimmerCardLoader />
+              <ListShimmerCardLoader />
+              <ListShimmerCardLoader />
+            </>
+          )
+          : (
+            <View>
+              <DraggableFlatList
+                data={draggableData || []}
+                renderItem={renderItem}
+                activationDistance={10}
+                onDragEnd={({ data }) => setDraggableData(data)}
+                keyExtractor={(item, index) => `${index}_${item.id}`}
+                contentContainerStyle={styles.TagContainer}
+                showsVerticalScrollIndicator={false}
+                ListEmptyComponent={EmptyView}
+              />
+            </View>
+          )}
+      </View>
+
+      <View style={styles.ButtonContainer}>
+        <View style={styles.ModalButtonInnerContainer} >
+          <View style={styles.ResetButton}>
+            <CustomTouchableOpacity style={styles.ResetChangesButtonContainer} onPress={onClickReset}>
+              <Text style={styles.ResetFilter}>Reset</Text>
+            </CustomTouchableOpacity>
+          </View>
+          <View style={styles.ApplyButton}>
+            <CustomTouchableOpacity style={!hasChanged ? styles.DisabledButton : styles.ApplyChangesButtonContainer} onPress={onClickAppy}>
+              <Text style={[styles.ApplyFilter, !hasChanged && styles.DisabledText]}>Save</Text>
+            </CustomTouchableOpacity>
+          </View>
+        </View>
+      </View>
 
       {editingTag && (
         <Modal visible={!!editingTag} animationType="slide" transparent>
@@ -245,7 +315,7 @@ export const EditTagsScreen: React.FC = () => {
               <View style={styles.ModalDelete}>
                 <CustomImage source={getImage('delete_icon')} resizeMode="contain" style={styles.ConfirmDelete} />
               </View>
-              <Text style={styles.ModalBody}>Removing “{deletingTag.tag}” will delete it from your saved list?</Text>
+              {getDeleteCountLabel(deletingTagName, deletingCount)}
               <View style={styles.ModalButtonContainer}>
                 <CustomTouchableOpacity style={styles.EditModal} onPress={() => handleTagUpdates(null, 'cancel')}>
                   <Text style={styles.ModalCancelBtn}>Cancel</Text>

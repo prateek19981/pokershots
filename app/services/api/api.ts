@@ -22,6 +22,7 @@ import { GetHandInfoDetails } from '../api-invokes/hand-info-details'
 import { GetUserTags } from '../api-invokes/get-user-tags'
 import { EditUserTag } from '../api-invokes/edit-user-tag'
 import { DeleteUserTag } from '../api-invokes/delete-user-tag'
+import { ReorderUserTags } from '../api-invokes/reorder-user-tag'
 import { CreateUpdateUserTag } from '../api-invokes/create-update-user-tag'
 import { GetStats } from '../api-invokes/get-stats'
 import { GetOFPStats } from '../api-invokes/get-ofp-stats'
@@ -137,6 +138,10 @@ export class Api {
 
   static deleteUserTag(payload): Promise<APIResult> {
     return new DeleteUserTag().invoke(payload)
+  }
+
+  static reorderUserTags(payload): Promise<APIResult>{
+    return new ReorderUserTags().invoke(payload)
   }
 
   static getStats(payload): Promise<APIResult> {

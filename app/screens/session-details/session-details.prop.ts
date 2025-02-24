@@ -23,6 +23,7 @@ export type HandRecord = {
     bomb_ante: number
     is_bomb_pod: boolean
     is_hand_tagged: boolean
+    is_tournament: boolean
   }
 }
 

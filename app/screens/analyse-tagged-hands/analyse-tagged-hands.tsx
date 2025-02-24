@@ -159,7 +159,7 @@ export const AnalyseTaggedHands = () => {
   )
   //TODO: [Chirayu] Icons have bg behind
   const ScreenHeaderRightComponent = () => (
-    <CustomTouchableOpacity style={styles.EditIcon} onPress={() => navigation.navigate(ScreensMap.EditDeleteTags.name)}>
+    <CustomTouchableOpacity style={styles.EditIcon} onPress={() => navigation.navigate(ScreensMap.EditDeleteTags.name, {data, isLoading})}>
       <SVGS.EditIcon />
       <Text style={styles.EditIconText}>Edit</Text>
     </CustomTouchableOpacity>
@@ -167,11 +167,13 @@ export const AnalyseTaggedHands = () => {
 
   const renderListHeaderComponent = () => (
     <>
-      {isHandsLoading ? (
-        <ShimmerCardLoader />
-      ) : (
-        <CustomInfoBox infoBoxes={analyzedHandsInfoBoxData} customInfoBoxesContainerStyle={styles.InfoBoxContinerStyle} />
-      )}
+      {isHandsLoading
+        ? (
+          <ShimmerCardLoader />
+        )
+        : (
+          <CustomInfoBox infoBoxes={analyzedHandsInfoBoxData} customInfoBoxesContainerStyle={styles.InfoBoxContinerStyle} />
+        )}
       <View style={styles.HandsAndSortButtonContainer}>
         <Text style={styles.HandsText}>{AnalyseTaggedHandsStatic.HandsText}</Text>
         <SortingModalButton selectedSortCategory={selectedSortCategory} onSortingModalShow={onSortingModalShow} />
@@ -203,15 +205,17 @@ export const AnalyseTaggedHands = () => {
       <View style={styles.Container}>
         <ScreenHeader title={AnalyseTaggedHandsStatic.screenHeaderTitle} rightComponent={<ScreenHeaderRightComponent />} />
         <View style={styles.FilterContainer}>
-          {isLoading ? (
-            <LoaderView />
-          ) : (
-            <FilterComponent
-              filterItems={transformAnalyzedTaggedHandsFilters}
-              activeFilter={selectedFilter[0]}
-              onSelect={(filter) => setSelectedFilter(filter)}
-            />
-          )}
+          {isLoading
+            ? (
+              <LoaderView />
+            )
+            : (
+              <FilterComponent
+                filterItems={transformAnalyzedTaggedHandsFilters}
+                activeFilter={selectedFilter[0]}
+                onSelect={(filter) => setSelectedFilter(filter)}
+              />
+            )}
         </View>
         <CustomFlashList
           estimatedItemSize={HAND_SESSION_ITEM_HEGHT}

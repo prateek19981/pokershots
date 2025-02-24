@@ -31,7 +31,8 @@ const transformHandData = (item: HandRecord) => ({
   megaSplashDropped: item._source?.mega_splash_dropped,
   bombAnte: item._source?.bomb_ante,
   isHandTagged: item._source?.is_hand_tagged,
-  isBombPot: item._source?.is_bomb_pod
+  isBombPot: item._source?.is_bomb_pod,
+  is_tournament: item._source?.is_tournament
 })
 
 interface SessionDetailsParams {
@@ -229,7 +230,7 @@ export const SessionDetails: React.FC = () => {
         shouldShowHandsLabel={true}
         startDate={start_date}
         endDate={end_date}
-        isExpanded={isExpanded}
+        isExpanded={false}
         onHandleExpand={onClickExpanded}
       />
       <ListHeader count={totalHandsCount} />

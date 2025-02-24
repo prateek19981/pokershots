@@ -1,5 +1,5 @@
 import React, { memo, useCallback } from 'react'
-import { View, Text, ScrollView } from 'react-native'
+import { View, Text, ScrollView, Button } from 'react-native'
 import { styles } from './chart-section.styles'
 import Feather from '@expo/vector-icons/Feather'
 import { colors } from '../../../theme/colors'
@@ -8,6 +8,9 @@ import { CustomFastText, CustomHorizontalBarChart, DropdownButton, FilterButtons
 import { create } from 'zustand'
 import { immer } from 'zustand/middleware/immer'
 import { DURATION_DROPDOWN_OPTIONS, FILTERS, filterTitle } from '../performance-analysis.constants'
+import { CustomTouchableOpacity } from '@poker-shots/components'
+import { Icon } from '@baazi-games/rn-icomoon'
+import { SVGS } from '@poker-shots/assets'
 import {SECTIONS_VS_INFO} from '../../../constants/info.constants'
 
 export interface ChartSectionProps {
@@ -15,6 +18,8 @@ export interface ChartSectionProps {
   horizontalChart?: boolean
   chartName: string
   isLoading?: boolean
+  shouldShowReorderButton?: boolean
+  handleReorderModalShow: () => void
 }
 
 export interface DataProps {
@@ -104,7 +109,7 @@ export const useChartsFilterStore = create<ChartsFilterStore>()(
 )
 
 export const ChartSection = memo((props: ChartSectionProps) => {
-  const { data, horizontalChart = false, isLoading = true, chartName } = props
+  const { data, horizontalChart = false, isLoading = true, chartName, shouldShowReorderButton, handleReorderModalShow } = props
   const { filterDetails, applyFilter, dropdownFilter, applyDropdownFilter } = useChartsFilterStore()
   const {
     title = 'Statistics',
@@ -163,19 +168,34 @@ export const ChartSection = memo((props: ChartSectionProps) => {
   return (
     <View style={styles.Container}>
       <View style={styles.Section}>
-        <View style={styles.Row}>
-          <Text style={styles.Title}>{title}</Text>
-          <Tooltip
-            skipAndroidStatusBar={true}
-            containerStyle={styles.DropDownContainer}
-            backgroundColor={colors.palette.white}
-            overlayColor={colors.palette.transparent}
-            popover={renderToolTip()}
-            closeOnlyOnBackdropPress={true}
-            width={160}
-          >
-            <Feather name="info" size={14} color={colors.palette.grey147} style={styles.InfoIcon} />
-          </Tooltip>
+        <View style={styles.HeadingContainer}>
+          <View style={styles.Row}>
+            <Text style={styles.Title}>{title}</Text>
+            <Tooltip
+              skipAndroidStatusBar={true}
+              containerStyle={styles.DropDownContainer}
+              backgroundColor={colors.palette.white}
+              overlayColor={colors.palette.transparent}
+              popover={renderToolTip()}
+              closeOnlyOnBackdropPress={true}
+              width={160}
+            >
+              <Feather name="info" size={14} color={colors.palette.grey147} style={styles.InfoIcon} />
+            </Tooltip>
+          </View>
+          {shouldShowReorderButton &&
+            <CustomTouchableOpacity
+              key={'reorderButton'}
+              onPress={handleReorderModalShow}
+            >
+              <View style={styles.ReorderContainer}>
+                <SVGS.ReorderIcon />
+                <Text style={styles.ReorderText}>
+                  Reorder
+                </Text>
+              </View>
+            </CustomTouchableOpacity>
+          }
         </View>
         <View style={styles.DropDownButtonContainer}>
           <DropdownButton
