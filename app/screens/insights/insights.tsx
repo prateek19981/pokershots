@@ -1,5 +1,5 @@
-import React, { useEffect } from 'react'
-import { View, Dimensions, Text } from 'react-native'
+import React, { useEffect, useState } from 'react'
+import { View, Dimensions, Text, Platform} from 'react-native'
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
 import { colors } from '../../theme'
 import { makeTopTabBarScreenOptions } from '../../navigation/navigator-styles'
@@ -8,6 +8,8 @@ import { styles } from './insights.styles'
 import { ScreenHeader } from '../../components/screen-header'
 import { Opponents, PerformanceAnalysis } from '../../components'
 import { useNavigation } from '@react-navigation/native'
+import {TABS_VS_LABLES} from './insights.constants'
+import WebHeader from '../../components/web-header'
 
 const screenWidth = Dimensions.get('screen').width
 const Tab = createMaterialTopTabNavigator()
@@ -39,7 +41,14 @@ const TabBarLabel = ({ focused, tabLabel }) => (
 export const InsightScreen = (props: InsightScreenProps) => {
   const topTabBarScreenOptions = tabOptions(colors, false)
   const { tabName } = props.route?.params || {}
+  const [selectedTab, setSelectedTab] = useState(tabName)
+
+  useEffect(() => {
+    if (tabName){setSelectedTab(tabName)}
+  }, [tabName])
+
   const navigation = useNavigation()
+  const isWeb = Platform.OS === 'web'
 
   const TABS = [
     {
@@ -63,10 +72,13 @@ export const InsightScreen = (props: InsightScreenProps) => {
     }
   }, [tabName, navigation])
 
+  const currentTab = TABS.find(tab => tab.name === selectedTab)
+  const {initialProps: webInitialProps, component: WebScreen} = currentTab || {}
+
   return (
     <View style={styles.MainContainer}>
-      <ScreenHeader title={'Insights'} />
-      <Tab.Navigator
+      {isWeb ? <WebHeader title={ TABS_VS_LABLES[selectedTab]} /> : <ScreenHeader title={'Insights'} />}
+      {!isWeb && <Tab.Navigator
         screenOptions={topTabBarScreenOptions}
         initialLayout={styles.InitialLayout}
         sceneContainerStyle={{
@@ -74,7 +86,7 @@ export const InsightScreen = (props: InsightScreenProps) => {
         }}
         initialRouteName={tabName || INSIGHTS_TABS.performanceAnalysis.name} // Use tabName or default to the first tab
       >
-        {TABS.map(({ name, initialProps, component: Screen, options }) => (
+        {TABS.map(({ name, initialProps, component: Screen, options  }) => (
           <Tab.Screen
             key={name}
             name={name}
@@ -85,7 +97,8 @@ export const InsightScreen = (props: InsightScreenProps) => {
             {(props) => <Screen {...props} {...initialProps} />}
           </Tab.Screen>
         ))}
-      </Tab.Navigator>
+      </Tab.Navigator>}
+      {isWeb && <WebScreen {...webInitialProps} />}
     </View>
   )
 }

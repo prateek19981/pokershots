@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useState, useRef } from 'react'
-import { ActivityIndicator, View } from 'react-native'
+import { ActivityIndicator, View, Platform, ScrollView, Text, TouchableOpacity } from 'react-native'
 import { styles } from './performance-analysis.styles'
 import { useQueries } from '@tanstack/react-query'
 import { Api, AppConfig } from '@poker-shots/services'
@@ -12,7 +12,6 @@ import {
   TIME_OF_DAY,
   FILTERS_VS_KEYS
 } from './performance-analysis.constants'
-import DraggableFlatList from 'react-native-draggable-flatlist'
 import { colors } from '../../theme/colors'
 import { GestureHandlerRootView } from 'react-native-gesture-handler'
 import { CustomFlashList } from '@poker-shots/components'
@@ -23,12 +22,58 @@ interface ChartsDataInterface {
   data: any
   isLoading: boolean
   chartName: string
+  horizontalChart?: boolean
+}
+
+// Reusable Chart Card component
+const ChartCard = ({ chartData, isWeb }) => {
+  if (!chartData) return null
+
+  return (
+    <View style={webStyles.chartCard}>
+      <ChartSection
+        data={chartData.data || {}}
+        isLoading={chartData.isLoading || false}
+        chartName={chartData.chartName || chartData.key}
+        horizontalChart={chartData.horizontalChart || false}
+        isWeb={isWeb}
+      />
+    </View>
+  )
+}
+
+// Reusable Chart Grid component using map instead of for loop
+const ChartGrid = ({ chartsData, isWeb }) => {
+  // Convert the data array into pairs for rows
+  const chartPairs = chartsData.reduce((result, item, index, array) => {
+    if (index % 2 === 0) {
+      result.push(array.slice(index, index + 2))
+    }
+    return result
+  }, [])
+
+  return (
+    <View style={webStyles.chartsGrid}>
+      {chartPairs.map((pair, rowIndex) => (
+        <View key={`row-${rowIndex}`} style={webStyles.row}>
+          {pair.map((chartData) => (
+            <ChartCard
+              key={chartData.key}
+              chartData={chartData}
+              isWeb={isWeb}
+            />
+          ))}
+        </View>
+      ))}
+    </View>
+  )
 }
 
 export const PerformanceAnalysis = () => {
   const { filterDetails, dropdownFilter } = useChartsFilterStore()
   const [data, setData] = useState<ChartsDataInterface[]>([])
   const reorderModalRef = useRef(null)
+  const isWeb = Platform.OS === 'web'
 
   const getTimeDuration = useCallback(
     (chartName: string) => {
@@ -70,19 +115,19 @@ export const PerformanceAnalysis = () => {
   const results = useQueries({
     queries: [
       {
-        queryKey: ['device', getTimeDuration('deviceComparison'), filterDetails.deviceComparison], // Include the filter duration
+        queryKey: ['device', getTimeDuration('deviceComparison'), filterDetails.deviceComparison],
         queryFn: getPerformanceByDevice
       },
       {
-        queryKey: ['numOfOpponents', getTimeDuration('numOfOpponents')], // Filter duration for Opponents
+        queryKey: ['numOfOpponents', getTimeDuration('numOfOpponents')],
         queryFn: getPerformanceByNumOfOpponents
       },
       {
-        queryKey: ['timeOfDay', getTimeDuration('timeOfDay')], // Filter duration for Time of Day
+        queryKey: ['timeOfDay', getTimeDuration('timeOfDay')],
         queryFn: getPerformanceByTime
       },
       {
-        queryKey: ['sessionLength', getTimeDuration('sessionLength')], // Filter duration for Session Length
+        queryKey: ['sessionLength', getTimeDuration('sessionLength')],
         queryFn: getPerformanceBySession
       }
     ]
@@ -93,6 +138,7 @@ export const PerformanceAnalysis = () => {
   const { data: sessionData, isLoading: loadingSessionData, error: errorInSessionData } = sessionLengthStats || {}
   const { data: durationStats, isLoading: loadingDurationStats, error: errorInDurationStats } = timeOfDayStats || {}
   const { data: numOfOpponentStats, isLoading: loadingNumOfOpponentStats, error: errorInNumOfOpponentStats } = numOfOpponentsStats || {}
+
   const getChartsData = useCallback(
     () => [
       {
@@ -184,13 +230,13 @@ export const PerformanceAnalysis = () => {
     reorderModalRef.current?.show()
   }
 
-  const handleApplyReorder = (data) => {
-    setData(data)
+  const handleApplyReorder = (newData) => {
+    setData(newData)
   }
 
   const renderItem = ({ item, index }) => {
-    const shouldShowReorderButton = index === 0
-    return (<>
+    const shouldShowReorderButton = index === 0 && !isWeb
+    return (
       <ChartSection
         data={item.data || {}}
         isLoading={item.isLoading || false}
@@ -198,24 +244,72 @@ export const PerformanceAnalysis = () => {
         horizontalChart={item.horizontalChart || false}
         shouldShowReorderButton={shouldShowReorderButton}
         handleReorderModalShow={handleReorderModalShow}
+        isWeb={isWeb}
       />
-    </>)
+    )
   }
+
+  // Reusable web layout component
+  const renderWebLayout = () => (
+    <View style={webStyles.container}>
+      <ChartGrid chartsData={data} isWeb={isWeb} />
+    </View>
+  )
 
   return (
     <GestureHandlerRootView style={styles.MainContainer}>
-      <CustomFlashList
-        data={data}
-        keyExtractor={(item) => item.key}
-        renderItem={renderItem}
-        contentContainerStyle={styles.ContentContainer}
-      />
-
-      <ReorderModal
-        ref={reorderModalRef}
-        chartsList={data}
-        handleApplyReorder={handleApplyReorder}
-      />
+      {isWeb
+        ? (
+          <ScrollView contentContainerStyle={webStyles.scrollViewContent}>
+            {renderWebLayout()}
+          </ScrollView>
+        )
+        : (
+          <>
+            <CustomFlashList
+              data={data}
+              keyExtractor={(item) => item.key}
+              renderItem={renderItem}
+              contentContainerStyle={styles.ContentContainer}
+            />
+            <ReorderModal
+              ref={reorderModalRef}
+              chartsList={data}
+              handleApplyReorder={handleApplyReorder}
+            />
+          </>
+        )}
     </GestureHandlerRootView>
   )
+}
+
+// Web-specific styles to match the design in the image
+const webStyles = {
+  container: {
+    borderRadius: 8,
+    overflow: 'hidden',
+    maxWidth: '1200px'
+  },
+  scrollViewContent: {
+    flexGrow: 1,
+    padding: 8
+  },
+  chartsGrid: {
+    padding: 8
+  },
+  row: {
+    flexDirection: 'row',
+    marginBottom: 8
+  },
+  chartCard: {
+    flex: 1,
+    margin: 8,
+    backgroundColor: 'white',
+    borderRadius: 8,
+    overflow: 'hidden',
+    padding: 8,
+    boxShadow: '0px 2px 6px rgba(0, 0, 0, 0.05)',
+    border: '1px solid #f0f0f0'
+    // height: 408
+  }
 }

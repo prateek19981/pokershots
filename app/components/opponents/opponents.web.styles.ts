@@ -1,0 +1,44 @@
+import { StyleSheet } from 'react-native'
+import { colors } from '@poker-shots/theme'
+
+export const webStyles = StyleSheet.create({
+  Container: {
+    flex: 1,
+    backgroundColor: colors.palette.white,
+    paddingHorizontal: 16,
+    paddingTop: 16
+  },
+  ToggleContainer: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginBottom: 16
+  },
+  ToggleDescText: {
+    fontSize: 16,
+    fontWeight: '500',
+    color: colors.palette.black
+  },
+  ToggleStyle: {
+    width: 100
+  },
+  ToggleTextONStyle: {
+    color: colors.palette.white
+  },
+  ToggleTextOFFStyle: {
+    color: colors.palette.white
+  },
+  LoaderContainer: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center'
+  },
+  NoDataText: {
+    fontSize: 16,
+    fontWeight: '500',
+    color: colors.palette.black
+  },
+  ListItemContainer: {
+    marginBottom: 16
+  }
+})

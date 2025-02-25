@@ -1,28 +1,28 @@
 import { SVGS } from '../../assets/svgs'
 
 const HOME = {
-    title: 'PokerShotHome',
-    IconComponent: SVGS.CashGames,
-    section: 'Overview',
-    navigationParams: { screen: 'PokerShotHome', params: { tabName: 'CASH_GAME' } }
-  }
+  title: 'PokerShotHome',
+  IconComponent: SVGS.CashGames,
+  section: 'Overview',
+  navigationParams: { screen: 'PokerShotHome', params: { tabName: 'CASH_GAME' } }
+}
 
 export const DEFAULT_SCREEN = HOME
 
 export const MORE_INFO_MODAL_CONFIG = [
-    HOME,
+  HOME,
   {
     section: 'Insights',
     items: [
       {
-        title: 'Opponents',
-        IconComponent: SVGS.OpponentsIcon,
-        navigationParams: { screen: 'InsightsScreen', params: { tabName: 'opponents' } }
-      },
-      {
         title: 'Performance Analysis',
         IconComponent: SVGS.PerfAnalysisIcon,
         navigationParams: { screen: 'InsightsScreen', params: { tabName: 'performanceAnalysis' } }
+      },
+      {
+        title: 'Opponents',
+        IconComponent: SVGS.OpponentsIcon,
+        navigationParams: { screen: 'InsightsScreen', params: { tabName: 'opponents' } }
       },
       {
         title: 'Search Opponents',
