@@ -243,14 +243,14 @@ export const OddsCalculator = () => {
         } else {
           setSelectedCardPosition({ playerIndex: nextPlayerIndex, cardIndex: nextCardIndex })
         }
-      }, 500)
+      }, 400)
     } else if (selectedCommunityCardPosition !== null) {
       // Update community cards if a community card slot is selected
       const updatedCards = [...communityCards]
       updatedCards[selectedCommunityCardPosition] = card
       setCommunityCards(updatedCards)
 
-      setTimeout(() => highlightCommunityCard(updatedCards), 500) // Move to the next community card slot
+      setTimeout(() => highlightCommunityCard(updatedCards), 400) // Move to the next community card slot
     } else {
       popupMessageRef.current?.show('Select an empty card spot', true) // Show error message
     }
@@ -281,9 +281,11 @@ export const OddsCalculator = () => {
       return acc
     }, [])
 
+    const filteredCommunityCards = communityCards.filter((card) => card)
+
     const payload = {
       hands: newCards,
-      community_cards: communityCards,
+      community_cards: filteredCommunityCards,
       version: 'v2'
     }
 
