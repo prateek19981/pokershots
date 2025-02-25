@@ -66,3 +66,20 @@ export const AskBaaziScreen: React.FC<Props> = ({ route }) => {
     </View>
   )
 }
+
+// called from the screen once from ask baazi has to be called.
+
+navigation.navigate(ScreensMap.AskBaaziScreen.name, {
+  query: {
+    data: { heading: 'select date for analysze hand', options: [{ label: '', value: '' }, { label: '', value: '' }] },
+    intent: 'analyze_hand_date_selection',
+    intentParams: {
+      hand_id: handData.handId,
+      userId: '7659736t95'
+    },
+    type: CHAT_TYPE.SELECT,
+    sender: 'user'
+  }
+})
+
+// called from the screen once from ask baazi has to be called.

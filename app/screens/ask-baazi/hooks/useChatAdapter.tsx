@@ -4,6 +4,9 @@ import { CHAT_TYPE } from '../constants'
 import Markdown from 'react-native-markdown-display'
 
 export const useChatAdapter = () => {
+  const handleChatClick = useProcessUserResponse();
+
+
   const renderChat = (chatItemData, onChatPress) => {
     const { type, data, sender } = chatItemData ?? {}
     switch (type) {
@@ -18,6 +21,8 @@ export const useChatAdapter = () => {
           <Markdown>{data}</Markdown></MessageBubble>
       case CHAT_TYPE.PLAIN_TEXT:
         return <MessageBubble text={data} sender={sender} />
+      case CHAT_TYPE.SELECT:
+        return <Select handleChatClick={handleChatClick}></>
       default:
         return null
     }

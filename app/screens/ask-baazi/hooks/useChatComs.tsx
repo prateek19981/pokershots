@@ -18,6 +18,7 @@ export const useChatComs = () => {
   // separate handlesend and state. put state with text input and call handlesend from there.
   const handleSend = async (data: Message) => {
     const newMessage = { ...data, sender: SENDER_TYPE.user, type: CHAT_TYPE.PLAIN_TEXT }
+
     const waitMessage = {
       data: 'generating response. please wait...',
       type: CHAT_TYPE.TEXT
@@ -25,32 +26,32 @@ export const useChatComs = () => {
     setMessages((prev) => [...prev, newMessage, waitMessage])
 
     // Send the message to the backend
-    try {
+    // try {
 
-      const response = await Api.getAskBaaziChatResponse({
-        intent: data.intent,
-        data: data.intentParams
-      })
-      const message = response?.msg ?? ''
+    //   const response = await Api.getAskBaaziChatResponse({
+    //     intent: data.intent,
+    //     data: data.intentParams
+    //   })
+    //   const message = response?.msg ?? ''
 
-      setMessages((prev) => {
-        const temp = prev.slice(0, -1)
-        return ([...temp, {
-          'data': message,
-          'sender': SENDER_TYPE.bot,
-          'type': CHAT_TYPE.TEXT
-        }])
-      })
+    //   setMessages((prev) => {
+    //     const temp = prev.slice(0, -1)
+    //     return ([...temp, {
+    //       'data': message,
+    //       'sender': SENDER_TYPE.bot,
+    //       'type': CHAT_TYPE.TEXT
+    //     }])
+    //   })
 
-    } catch (error) {
-      const newMessage = {
-        'data': 'unable to process request',
-        'sender': SENDER_TYPE.bot,
-        'type': CHAT_TYPE.TEXT
+    // } catch (error) {
+    //   const newMessage = {
+    //     'data': 'unable to process request',
+    //     'sender': SENDER_TYPE.bot,
+    //     'type': CHAT_TYPE.TEXT
 
-      }
-      setMessages((prev) => [...prev, newMessage])
-    }
+    //   }
+    //   setMessages((prev) => [...prev, newMessage])
+    // }
 
     // setInput('')
 
