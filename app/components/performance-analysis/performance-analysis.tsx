@@ -144,7 +144,8 @@ export const PerformanceAnalysis = () => {
           ...DEVICE_COMPARISON,
           datasets: deviceData?.msg?.datasets || {},
           labels: deviceData?.msg?.labels || [],
-          chartDesc: deviceData?.msg?.chartMessage
+          chartDesc: deviceData?.msg?.chartMessage,
+          average: deviceData?.msg?.average
         },
         horizontalChart: true,
         isLoading: loadingDeviceData && !errorInDeviceData,

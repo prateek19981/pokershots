@@ -14,7 +14,7 @@ export const styles = StyleSheet.create({
   },
   YAxisLabelText: {
     position: 'absolute',
-    fontSize: 9,
+    fontSize: 8,
     fontWeight: '500'
   },
 

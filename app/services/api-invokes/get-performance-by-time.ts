@@ -26,18 +26,19 @@ export class GetPerformanceByTime implements BaseApiHandler {
         const datasets = {
           hand_winning_percentage: [],
           session_winning_percentage: [],
-          winrate: []
+          winrate: [],
+          average: ''
         }
         const labels = []
         const chartMessage = {
           hand_winning_percentage: '',
-          session_winning_percentage: '',
           winrate: ''
         }
 
         const graphData = response[0]?.timeOfTheDayResponseData?.graphData || {}
         const messageData = response[0]?.timeOfTheDayResponseData?.bestTimeOfTheDay || {}
         const sessionLengthLabels = response[0]?.timeOfTheDayResponseData?.timeOfTheDayLabels || []
+        const average = response[0]?.timeOfTheDayResponseData?.avgGraphLineData
 
         sessionLengthLabels.forEach((label) => {
           const data = graphData[label]
@@ -45,6 +46,7 @@ export class GetPerformanceByTime implements BaseApiHandler {
             datasets.hand_winning_percentage.push(data.hand_winning_percentage)
             datasets.session_winning_percentage.push(data.session_winning_percentage)
             datasets.winrate.push(data.winrate)
+            datasets.average = average
             labels.push(label)
           }
         })

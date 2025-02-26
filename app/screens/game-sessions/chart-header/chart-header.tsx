@@ -62,7 +62,7 @@ export const ProfitLossHeader = (props: IProfitLossHeader) => {
               toggleTextStyle={isBB ? styles.ToggleTextONStyle : styles.ToggleTextOFFStyle}
             />
           </View>
-        )}
+        )} */}
       </View>
 
       {/* Toggle Buttons and EV Chart Option */}
