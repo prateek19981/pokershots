@@ -25,7 +25,7 @@ interface IProfitLossHeader {
 }
 
 export const ProfitLossHeader = (props: IProfitLossHeader) => {
-  const { isTournament, toggleBB, isBB, type, switchType, isShowTypeButton, dateRange, shouldShowHandsLabel, isExpanded} = props || {}
+  const { isTournament, toggleBB, isBB, type, switchType, isShowTypeButton, dateRange, shouldShowHandsLabel, isExpanded } = props || {}
 
   return (
     <View style={[styles.container, isExpanded && styles.fullScreenContainer]}>
@@ -62,33 +62,31 @@ export const ProfitLossHeader = (props: IProfitLossHeader) => {
               toggleTextStyle={isBB ? styles.ToggleTextONStyle : styles.ToggleTextOFFStyle}
             />
           </View>
-        )} */}
+        )}
       </View>
 
       {/* Toggle Buttons and EV Chart Option */}
       <View style={styles.bottomSection}>
-        {!isTournament && isShowTypeButton
-          ? (
-            <View style={styles.buttonGroupContainer}>
-              <CustomTouchableOpacity
-                label="Sessions"
-                disabled={type == ButtonTypes.sessions}
-                style={[styles.toggleButton, type == ButtonTypes.sessions && styles.activeButton]}
-                onPress={() => switchType(ButtonTypes.sessions)}
-              >
-                <Text style={[styles.buttonText, type == ButtonTypes.sessions && styles.activeButtonText]}>Sessions</Text>
-              </CustomTouchableOpacity>
-              <CustomTouchableOpacity
-                label="Hands"
-                disabled={type == ButtonTypes.hands}
-                style={[styles.toggleButton, type == ButtonTypes.hands && styles.activeButton]}
-                onPress={() => switchType(ButtonTypes.hands)}
-              >
-                <Text style={[styles.buttonText, type == ButtonTypes.hands && styles.activeButtonText]}>Hands</Text>
-              </CustomTouchableOpacity>
-            </View>
-          )
-          : null}
+        {!isTournament && isShowTypeButton ? (
+          <View style={styles.buttonGroupContainer}>
+            <CustomTouchableOpacity
+              label="Sessions"
+              disabled={type == ButtonTypes.sessions}
+              style={[styles.toggleButton, type == ButtonTypes.sessions && styles.activeButton]}
+              onPress={() => switchType(ButtonTypes.sessions)}
+            >
+              <Text style={[styles.buttonText, type == ButtonTypes.sessions && styles.activeButtonText]}>Sessions</Text>
+            </CustomTouchableOpacity>
+            <CustomTouchableOpacity
+              label="Hands"
+              disabled={type == ButtonTypes.hands}
+              style={[styles.toggleButton, type == ButtonTypes.hands && styles.activeButton]}
+              onPress={() => switchType(ButtonTypes.hands)}
+            >
+              <Text style={[styles.buttonText, type == ButtonTypes.hands && styles.activeButtonText]}>Hands</Text>
+            </CustomTouchableOpacity>
+          </View>
+        ) : null}
         {/* {!isTournament ? (
           <View style={styles.evChartToggleContainer}>
             <Text style={styles.evChartText}>EV Chart</Text>
