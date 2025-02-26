@@ -107,16 +107,16 @@ export const ProfitLossChart = ({
     [profitLossData]
   )
 
+  const handleExpandIconClick = () => {
+    onHandleExpand(!isExpanded)
+  }
+
   const ChartHeader = () => (
     <View style={[styles.ChartHearderContainer, isExpanded ? styles.VerticalChartHearder : styles.HorizontalChartHeader]}>
       <Text style={styles.ChartHeaderText}>
         Profit & Loss: <Text style={styles.ChartHeaderSubText}>{totalProfitLoss}</Text>
       </Text>
-      <CustomTouchableOpacity
-        onPress={() => {
-          onHandleExpand(!isExpanded)
-        }}
-      >
+      <CustomTouchableOpacity onPress={handleExpandIconClick}>
         {!isExpanded ? <SVGS.ExpandIcon /> : <SVGS.ShrinkIcon />}
       </CustomTouchableOpacity>
     </View>
