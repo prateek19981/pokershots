@@ -111,7 +111,7 @@ export const Opponents = () => {
     <View>
       <OpponentsOverview
         info={opponentOverallStatsData}
-        listTitle={`Your Opponents (${opponentCount})`}
+        listTitle={isWeb ? `Your Opponents (${opponentCount})` : `Opponents (${(opponentCount)})`}
         opponentCount={opponentCount}
         isWeb={isWeb}
       />

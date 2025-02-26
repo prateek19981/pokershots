@@ -15,7 +15,7 @@ interface OpponentsOverviewProps {
 }
 
 export const OpponentsOverview = (props: OpponentsOverviewProps) => {
-  const { info = {}, listTitle = 'Your Opponents (10)', opponentCount = 0, isWeb} = props
+  const { info = {}, listTitle = '', opponentCount = 0, isWeb} = props
 
   const OPPONENTS_OVERVIEW = [
     {

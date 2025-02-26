@@ -26,12 +26,14 @@ export const webStyles = StyleSheet.create({
     width: 28,
     height: 28,
     borderRadius: 20,
-    marginRight: 12
+    marginRight: 12,
+    flexShrink: 0
   },
   Username: {
-    fontSize: 16,
-    fontWeight: 'bold',
-    color: colors.palette.black391
+    fontSize: 12,
+    fontWeight: '600',
+    color: colors.palette.black391,
+    textTransform: 'capitalize'
   },
   TagContainer: {
     backgroundColor: colors.palette.orange232,
@@ -43,7 +45,7 @@ export const webStyles = StyleSheet.create({
   },
   Tag: {
     color: colors.palette.orange671,
-    fontSize: 12,
+    fontSize: 10,
     fontWeight: '500'
   },
   StatsContainer: {
@@ -57,7 +59,7 @@ export const webStyles = StyleSheet.create({
     flex: 1
   },
   StatValue: {
-    fontSize: 18,
+    fontSize: 14,
     fontWeight: '600',
     color: colors.palette.black391,
     marginBottom: 4,
@@ -66,7 +68,7 @@ export const webStyles = StyleSheet.create({
   StatLabel: {
     fontSize: 12,
     color: colors.palette.grey154,
-    fontWeight: '400',
+    fontWeight: '500',
     textAlign: 'center'
   },
   VerticalDivider: {

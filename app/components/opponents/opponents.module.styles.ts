@@ -15,7 +15,7 @@ export const webStyles = StyleSheet.create({
     marginBottom: 16
   },
   ToggleDescText: {
-    fontSize: 16,
+    fontSize: 17,
     fontWeight: '500',
     color: colors.palette.grey909
   },
