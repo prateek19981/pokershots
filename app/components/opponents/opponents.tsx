@@ -4,12 +4,13 @@ import React, { useCallback, useMemo, useState } from 'react'
 import { View, ActivityIndicator, Text } from 'react-native'
 import { useQuery } from '@tanstack/react-query'
 import { styles } from './opponents.styles'
-import { webStyles } from './opponents.web.styles'
+import { webStyles } from './opponents.module.styles'
 import { OpponentsOverview } from './opponents-overview/opponents-overview'
 import PlayerStatsCard from './player-stats-card/player-stats-card'
 import { Switch } from '../switch'
 import { CustomFlashList } from '../custom-flash-list/custom-flash-list'
 import { Device } from '@baazi-games/rn-utils-device'
+import WebSwitch from '../webSwitch'
 
 export const Opponents = () => {
   const [toggleValue, setToggleValue] = useState(true)
@@ -63,15 +64,7 @@ export const Opponents = () => {
         </Text>
         {isWeb
           ? (
-            <div className="toggle-switch">
-              <input
-                type="checkbox"
-                id="winners-switch"
-                checked={toggleValue}
-                onChange={() => setToggleValue(!toggleValue)}
-              />
-              <label htmlFor="winners-switch">Winners</label>
-            </div>
+            <WebSwitch value={toggleValue} toggleTextValue={toggleValue ? 'Loosers' : 'Winners'} onValueChange={setToggleValue}/>
           )
           : (
             <Switch
@@ -100,7 +93,7 @@ export const Opponents = () => {
   if (loadingOpponentStats || loadingOpponentOverallStats) {
     return (
       <>
-        {renderToggleComponent()}
+        {!isWeb && renderToggleComponent()}
         <View style={currentStyles.LoaderContainer}>
           <ActivityIndicator size={'large'} color={colors.palette.blue67} />
         </View>
@@ -110,30 +103,34 @@ export const Opponents = () => {
 
   const renderComponent = ({ item, index }) => (
     <View style={currentStyles.ListItemContainer} key={`${item.opponentUserName}${index}`}>
-      <PlayerStatsCard cardInfo={item} />
+      <PlayerStatsCard cardInfo={item} isWeb={isWeb} />
     </View>
   )
 
   const listHeaderComponent = () => (
-    <OpponentsOverview
-      info={opponentOverallStatsData}
-      listTitle={`Your Opponents (${opponentCount})`}
-      opponentCount={opponentCount}
-      isWeb={isWeb}
-    />
+    <View>
+      <OpponentsOverview
+        info={opponentOverallStatsData}
+        listTitle={`Your Opponents (${opponentCount})`}
+        opponentCount={opponentCount}
+        isWeb={isWeb}
+      />
+    </View>
   )
 
   // For web rendering
   if (isWeb && chartData?.length) {
     return (
       <View style={currentStyles.Container}>
-        {renderToggleComponent()}
-        <div className="opponents-stats-container">
+        <View style={webStyles.CompareHeader}>
+          {renderToggleComponent()}
+        </View>
+        <View>
           {listHeaderComponent()}
-          <div className="opponents-list">
+          <View style={currentStyles.ListContainer}>
             {chartData.map((item, index) => renderComponent({ item, index }))}
-          </div>
-        </div>
+          </View>
+        </View>
       </View>
     )
   }
