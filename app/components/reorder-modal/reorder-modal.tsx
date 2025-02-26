@@ -1,4 +1,4 @@
-import React, { useRef, useState, useImperativeHandle, forwardRef, Ref, useEffect } from 'react'
+import React, { useRef, useState, useImperativeHandle, forwardRef, Ref, useEffect, useCallback } from 'react'
 import { View, Text } from 'react-native'
 import { SwipeModal, SwipeModalRef } from '@baazi-games/rn-components-swipe-modal'
 import DraggableFlatList from 'react-native-draggable-flatlist'
@@ -43,8 +43,8 @@ export const ReorderModal = forwardRef((props: ReorderModal, ref: Ref<ReorderMod
 
   useImperativeHandle(ref, () => ({ show, hide }))
 
-  const renderItem = ({ item, drag, isActive }) => (
-    <View
+  const renderItem = useCallback(({ item, drag, isActive }) => {
+    return (<View
       key={item.key}
       style={styles.DraggableItemContainer}
     >
@@ -55,8 +55,8 @@ export const ReorderModal = forwardRef((props: ReorderModal, ref: Ref<ReorderMod
       >
         <SVGS.DragIcon />
       </CustomTouchableOpacity>
-    </View>
-  )
+    </View>)
+  }, [])
 
   const handleReset = () => {
     setData(prevData)
