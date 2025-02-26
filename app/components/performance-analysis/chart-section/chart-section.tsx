@@ -1,6 +1,7 @@
 import React, { memo, useCallback } from 'react'
-import { View, Text, ScrollView, Button } from 'react-native'
+import { View, Text, ScrollView } from 'react-native'
 import { styles } from './chart-section.styles'
+import { webStyles } from './chart-section.module.styles'
 import Feather from '@expo/vector-icons/Feather'
 import { colors } from '../../../theme/colors'
 import { CustomBarChart, LegendConfigInterface } from '../../custom-bar-chart'
@@ -19,7 +20,8 @@ export interface ChartSectionProps {
   chartName: string
   isLoading?: boolean
   shouldShowReorderButton?: boolean
-  handleReorderModalShow: () => void
+  handleReorderModalShow?: () => void
+  isWeb?: boolean
 }
 
 export interface DataProps {
@@ -109,7 +111,7 @@ export const useChartsFilterStore = create<ChartsFilterStore>()(
 )
 
 export const ChartSection = memo((props: ChartSectionProps) => {
-  const { data, horizontalChart = false, isLoading = true, chartName, shouldShowReorderButton, handleReorderModalShow } = props
+  const { data, horizontalChart = false, isLoading = true, chartName, shouldShowReorderButton, handleReorderModalShow, isWeb } = props
   const { filterDetails, applyFilter, dropdownFilter, applyDropdownFilter } = useChartsFilterStore()
   const {
     title = 'Statistics',

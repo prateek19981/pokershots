@@ -29,6 +29,7 @@ interface IHomeDetailCardProps {
   customBannerSubTitleStyle?: StyleProp<TextStyle>
   customBannerImageStyle?: StyleProp<ImageStyle>
   customHomeDetailCardStyle?: StyleProp<ViewStyle>
+  isWeb?: boolean
 }
 
 export const HomeDetailCard: React.FC<IHomeDetailCardProps> = ({
@@ -50,7 +51,8 @@ export const HomeDetailCard: React.FC<IHomeDetailCardProps> = ({
   customBannerTitleStyle,
   customBannerSubTitleStyle,
   customBannerImageStyle,
-  customHomeDetailCardStyle
+  customHomeDetailCardStyle,
+  isWeb
 }) => {
   const styles = makeStyles(shadow)
   const TimePlayedComponent = useMemo(() => {
@@ -69,17 +71,24 @@ export const HomeDetailCard: React.FC<IHomeDetailCardProps> = ({
     }
     return (
       <View style={styles.TimePlayedContainer}>
-        {components.length ? (
-          components.map((component, index) => <View key={index}>{component}</View>)
-        ) : (
-          <>
-            <Text style={styles.TimePlayed}>0</Text>
-            <Text style={styles.TimePlayedSufix}>m</Text>
-          </>
-        )}
+        {components.length
+          ? (
+            components.map((component, index) => <View key={index}>{component}</View>)
+          )
+          : (
+            <>
+              <Text style={styles.TimePlayed}>0</Text>
+              <Text style={styles.TimePlayedSufix}>m</Text>
+            </>
+          )}
       </View>
     )
   }, [timePlayed])
+
+  if (isWeb){
+    return ( <CustomInfoBox infoBoxes={infoBoxes} isWeb={isWeb} />)
+  }
+
   return (
     <TouchableWithoutFeedback onPress={onPress}>
       <View style={[styles.detailsContainer, !showHomeDetailsContainer && styles.containerWithoutStyles, customHomeDetailCardStyle]}>
@@ -92,7 +101,7 @@ export const HomeDetailCard: React.FC<IHomeDetailCardProps> = ({
             <View style={styles.detailCardHeader}>{TimePlayedComponent}</View>
           </>
         )}
-        <CustomInfoBox infoBoxes={infoBoxes} />
+        <CustomInfoBox infoBoxes={infoBoxes} isWeb={isWeb} />
         {!!showBanner && (
           <DetailCardBanner
             bannerTitle={bannerTitle}

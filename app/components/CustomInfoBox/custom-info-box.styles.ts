@@ -14,7 +14,7 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   InfoBoxes: {
-    flexDirection: 'column'
+    flexDirection: 'row'
   },
 
   InfoBox: {

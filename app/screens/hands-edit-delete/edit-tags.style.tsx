@@ -7,11 +7,39 @@ export const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: colors.palette.white
   },
+  DragContainer: {
+    backgroundColor: colors.palette.white,
+    borderTopLeftRadius: 16,
+    borderTopRightRadius: 16,
+    paddingBottom: Device.insetBottom || 35
+  },
+
+  InnerTag: {
+    fontWeight: '600'
+  },
+
+  DisabledSVG: {
+    opacity: 0.5
+  },
 
   header: {
     borderWidth: 1,
     height: 80,
     backgroundColor: colors.palette.blue04
+  },
+
+  DisabledButton: {
+    flex: 1,
+    backgroundColor: colors.palette.greyE9E,
+    borderRadius: 8,
+    marginLeft: 12,
+    height: 48
+  },
+
+  DisabledText: {
+    color: colors.palette.black,
+    fontSize: 14,
+    textAlign: 'center'
   },
 
   heading: {
@@ -74,6 +102,10 @@ export const styles = StyleSheet.create({
   ActionButton: {
     marginLeft: 16
   },
+  DragButton: {
+    marginTop: 4,
+    marginLeft: 16
+  },
   ModalContainer: {
     flex: 1,
     backgroundColor: colors.palette.black05,
@@ -113,9 +145,60 @@ export const styles = StyleSheet.create({
     marginBottom: 16,
     borderRadius: 8
   },
+  ButtonContainer: {
+    padding: 4,
+    justifyContent: 'flex-end',
+    marginTop: 8
+  },
+
   ModalButtonContainer: {
+    justifyContent: 'flex-end',
+    flexDirection: 'row'
+  },
+
+  ModalButtonInnerContainer: {
     flexDirection: 'row',
-    justifyContent: 'space-between'
+    height: 70,
+    alignItems: 'center',
+    borderTopWidth: 1,
+    borderColor: colors.palette.greyF2,
+    backgroundColor: colors.palette.white,
+    padding: 8
+  },
+  ResetButton: {
+    flex: 1,
+    height: 45,
+    marginRight: 16
+  },
+  ApplyButton: {
+    flex: 1,
+    height: 45
+  },
+  ApplyChangesButtonContainer: {
+    backgroundColor: colors.palette.blue04,
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderRadius: 8
+  },
+  ApplyFilter: {
+    fontSize: 14,
+    color: colors.palette.white,
+    fontFamily: fonts.medium,
+    lineHeight: 42
+  },
+  ResetChangesButtonContainer: {
+    backgroundColor: colors.palette.white,
+    borderWidth: 1,
+    borderColor: colors.palette.blue04,
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderRadius: 8
+  },
+  ResetFilter: {
+    fontSize: 14,
+    color: colors.palette.blue04,
+    fontFamily: fonts.medium,
+    lineHeight: 42
   },
   ModalButton: {
     flex: 1,
@@ -159,5 +242,12 @@ export const styles = StyleSheet.create({
     color: colors.palette.black,
     fontSize: 16,
     textAlign: 'center'
+  },
+  footerContainer: {
+    justifyContent: 'flex-end'
+  },
+  DraggableContainer: {
+    flexGrow: 1,
+    height: '60%'
   }
 })

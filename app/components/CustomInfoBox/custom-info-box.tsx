@@ -24,6 +24,7 @@ export interface InfoBoxItemInterface {
 interface CustomInfoBoxProps {
   infoBoxes: Array<InfoBoxItemInterface>
   customInfoBoxesContainerStyle?: StyleProp<ViewStyle>
+  isWeb?: boolean
 }
 
 const InfoBoxItem = (props: InfoBoxItemInterface) => {
@@ -80,7 +81,7 @@ const InfoBoxItem = (props: InfoBoxItemInterface) => {
 }
 
 export const CustomInfoBox: FC<CustomInfoBoxProps> = (props) => {
-  const { infoBoxes } = props
+  const { infoBoxes, isWeb} = props
   const infoBoxesRows = useMemo(
     () =>
       infoBoxes.reduce((result: Array<InfoBoxItemInterface[]>, item, index) => {
@@ -92,6 +93,28 @@ export const CustomInfoBox: FC<CustomInfoBoxProps> = (props) => {
       }, []),
     [infoBoxes]
   )
+
+  if (isWeb){
+    return (
+      <View style={styles.InfoBoxes}>
+        {infoBoxes.map((infoBox) => (
+          <InfoBoxItem
+            title={infoBox?.title}
+            value={infoBox?.value}
+            chipContent={infoBox?.chipContent}
+            isTopHand={infoBox?.isTopHand}
+            isDecorator={infoBox?.isDecorator}
+            height={infoBox?.height}
+            width={infoBox?.width}
+            backgroundColor={infoBox?.backgroundColor}
+            customInfoBoxContainerStyle={infoBox?.customInfoBoxContainerStyle}
+            customInfoBoxTitleStyle={infoBox?.customInfoBoxTitleStyle}
+            customInfoBoxValueStyle={infoBox?.customInfoBoxValueStyle}
+          />
+        ))}
+      </View>
+    )
+  }
 
   return (
     <View style={styles.InfoBoxes}>

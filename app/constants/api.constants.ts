@@ -32,6 +32,7 @@ export const API_PATH = {
   CREATE_UPDATE_USER_TAG: '/user/v1/tags/manage',
   EDIT_USER_TAG: 'v1/tags/edit',
   DELETE_USER_TAG: 'v1/tags/delete',
+  REORDER_TAGS: 'v1/analyze-tag-hands/reorder',
   GET_STATS: '/v2/stats/',
   GET_OFP_STATS: '/v1/stats/open-face-poker',
   GET_TOURNAMENT_OVERVIEW: 'tournament/v1/overview',
