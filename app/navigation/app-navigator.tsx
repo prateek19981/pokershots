@@ -16,7 +16,7 @@ import { CustomTouchableOpacity, DateRangeSelector, MoreInfoModal, useFilterStor
 import { StackParamList } from './app-navigator.props'
 import { Device } from '@poker-shots/utils'
 import { SVGS } from '../assets/svgs'
-import Sidebar from './sidebar/sidebar'
+import Sidebar from './sidebar/Sidebar'
 
 // Bottom Tab Navigator
 const Tab = createBottomTabNavigator()
