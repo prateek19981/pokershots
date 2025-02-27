@@ -1,43 +1,43 @@
 // Library
-import React, { useEffect, useState } from 'react';
-import { View, ScrollView, TouchableOpacity, Text, Animated } from 'react-native';
-import { useNavigation, NavigationProp } from '@react-navigation/native';
-import Icon from 'react-native-vector-icons/MaterialIcons';
+import React, { useEffect, useState } from 'react'
+import { View, ScrollView, TouchableOpacity, Text, Animated } from 'react-native'
+import { useNavigation, NavigationProp } from '@react-navigation/native'
+import Icon from 'react-native-vector-icons/MaterialIcons'
 import { colors } from '@poker-shots/theme'
 
 // Constants
-import { SIDEBAR_MENU_ITEMS, DEFAULT_SCREEN, SidebarItem, SidebarSection } from './sidebar.constants';
-import { SVGS } from '@poker-shots/assets';
+import { SIDEBAR_MENU_ITEMS, DEFAULT_SCREEN, SidebarItem, SidebarSection } from './sidebar.constants'
+import { SVGS } from '@poker-shots/assets'
 
 // Helpers
-import { getSectionIconColor, getSectionStyles, getSectionTextStyles, getSubmenuItemStyles, getSubmenuIconColor, getSubmenuTextStyles, getSectionState } from './sidebar.helpers';
+import { getSectionIconColor, getSectionStyles, getSectionTextStyles, getSubmenuItemStyles, getSubmenuIconColor, getSubmenuTextStyles, getSectionState } from './sidebar.helpers'
 
 // Styles
-import { styles } from './sidebar.styles';
+import { styles } from './sidebar.styles'
 
 const Sidebar: React.FC = () => {
-  const navigation = useNavigation();
+  const navigation = useNavigation()
   const [expanded, setExpanded] = useState<Record<string, boolean>>({
-    [DEFAULT_SCREEN.section]: true,
-  });
-  const [selectedItem, setSelectedItem] = useState<string>(DEFAULT_SCREEN.title);
-  const [selectedSection, setSelectedSection] = useState<string>(DEFAULT_SCREEN.section);
+    [DEFAULT_SCREEN.section]: true
+  })
+  const [selectedItem, setSelectedItem] = useState<string>(DEFAULT_SCREEN.title)
+  const [selectedSection, setSelectedSection] = useState<string>(DEFAULT_SCREEN.section)
 
   useEffect(() => {
     if (DEFAULT_SCREEN.navigationParams) {
-      navigation.navigate(DEFAULT_SCREEN.navigationParams.screen, DEFAULT_SCREEN.navigationParams.params);
+      navigation.navigate(DEFAULT_SCREEN.navigationParams.screen, DEFAULT_SCREEN.navigationParams.params)
     }
-  }, []);
+  }, [])
 
   const handlePress = (section: string) => {
-    setExpanded((prev) => ({ ...prev, [section]: !prev[section] }));
-  };
+    setExpanded((prev) => ({ ...prev, [section]: !prev[section] }))
+  }
 
   const handleNavigation = (item: SidebarItem, section: string) => {
-    setSelectedItem(item.title);
-    setSelectedSection(section);
-    navigation.navigate(item.navigationParams.screen, item.navigationParams.params);
-  };
+    setSelectedItem(item.title)
+    setSelectedSection(section)
+    navigation.navigate(item.navigationParams.screen, item.navigationParams.params)
+  }
 
   return (
     <View style={styles.sidebarContainer}>
@@ -48,8 +48,8 @@ const Sidebar: React.FC = () => {
         </View>
 
         {SIDEBAR_MENU_ITEMS.map((section: SidebarSection) => {
-          const { isExpandable, isExpanded, isSectionActive, isExpandedSectionItemSelected } = 
-          getSectionState(section, expanded, selectedItem, selectedSection);
+          const { isExpandable, isExpanded, isSectionActive, isExpandedSectionItemSelected } =
+          getSectionState(section, expanded, selectedItem, selectedSection)
 
           return (
             <View key={section.section}>
@@ -106,11 +106,11 @@ const Sidebar: React.FC = () => {
                 </View>
               )}
             </View>
-          );
+          )
         })}
       </ScrollView>
     </View>
-  );
-};
+  )
+}
 
-export default Sidebar;
+export default Sidebar
