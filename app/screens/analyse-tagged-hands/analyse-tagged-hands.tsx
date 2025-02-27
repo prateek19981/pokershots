@@ -30,9 +30,11 @@ import { getImage, SVGS } from '@poker-shots/assets'
 import { SortingModal } from '../../components/sorting-modal-button/components'
 import { useInfiniteQuery, useQuery } from '@tanstack/react-query'
 import { Api, AppConfig } from '@poker-shots/services'
-import { transformCardMapping } from '@poker-shots/utils'
+import { Device, transformCardMapping } from '@poker-shots/utils'
 import { useNavigation } from '@react-navigation/native'
 import { ScreensMap } from '@poker-shots/constants'
+import WebHeader from '../../components/web-header'
+import { webStyles } from './analyse-tagged-hands.module.styles'
 
 const PBLogoComponent = () => <CustomImage source={getImage('pb_logo')} style={styles.FilterItemImage} />
 
@@ -87,6 +89,7 @@ export const AnalyseTaggedHands = () => {
   const [selectedFilter, setSelectedFilter] = useState<string[]>([ALL_FILTER.name])
   const sortingModalRef = useRef(null)
   const navigation = useNavigation()
+  const isWeb = Device.isWeb
 
   const fetchAnalyzedTaggedHandsFilters = async (): Promise<AnalyzedTaggedHandsFilterResponse> => {
     const payload = {
@@ -130,6 +133,7 @@ export const AnalyseTaggedHands = () => {
     () => analyzedTaggedHandsList?.pages.flatMap((page) => page?.records) || [],
     [analyzedTaggedHandsList]
   )
+  const totalHands = getAnalyzedTaggedHandsData.length
 
   const renderItem = useCallback(({ item }): React.ReactElement => {
     if (!item) return <></>
@@ -155,7 +159,8 @@ export const AnalyseTaggedHands = () => {
     INFO_BOX_WIDTH,
     INFO_BOX_HEIGHT,
     styles.InfoBoxTitle,
-    styles.InfoBoxValue
+    styles.InfoBoxValue,
+    isWeb
   )
   //TODO: [Chirayu] Icons have bg behind
   const ScreenHeaderRightComponent = () => (
@@ -172,10 +177,12 @@ export const AnalyseTaggedHands = () => {
           <ShimmerCardLoader />
         )
         : (
-          <CustomInfoBox infoBoxes={analyzedHandsInfoBoxData} customInfoBoxesContainerStyle={styles.InfoBoxContinerStyle} />
+          <View style={isWeb ? webStyles.InfoBoxContinerStyle : ''}>
+            <CustomInfoBox infoBoxes={analyzedHandsInfoBoxData} customInfoBoxesContainerStyle={styles.InfoBoxContinerStyle} isWeb={isWeb} />
+          </View>
         )}
       <View style={styles.HandsAndSortButtonContainer}>
-        <Text style={styles.HandsText}>{AnalyseTaggedHandsStatic.HandsText}</Text>
+        <Text style={styles.HandsText}>{`${AnalyseTaggedHandsStatic.HandsText} (${totalHands})`}</Text>
         <SortingModalButton selectedSortCategory={selectedSortCategory} onSortingModalShow={onSortingModalShow} />
       </View>
     </>
@@ -203,7 +210,7 @@ export const AnalyseTaggedHands = () => {
   return (
     <>
       <View style={styles.Container}>
-        <ScreenHeader title={AnalyseTaggedHandsStatic.screenHeaderTitle} rightComponent={<ScreenHeaderRightComponent />} />
+        { isWeb ? <WebHeader title={AnalyseTaggedHandsStatic.screenHeaderTitle}/> : <ScreenHeader title={AnalyseTaggedHandsStatic.screenHeaderTitle} rightComponent={<ScreenHeaderRightComponent />} />}
         <View style={styles.FilterContainer}>
           {isLoading
             ? (

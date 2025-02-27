@@ -31,7 +31,8 @@ export const styles = StyleSheet.create({
 
   Container: {
     flex: 1,
-    backgroundColor: colors.palette.grayF9
+    backgroundColor: colors.palette.grayF9,
+    overflow: 'scroll'
   } as ViewStyle,
 
   HandsAndSortButtonContainer: {

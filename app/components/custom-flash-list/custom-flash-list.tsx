@@ -9,11 +9,13 @@ import { FlashList } from '@shopify/flash-list'
 const width = Device.screenWidth
 
 export const CustomFlashList = memo((props: CustomFlashListProps) => {
+  const isWeb = Device.isWeb
+
   const {
     data,
     isLoading = false,
     listHeight = '100%',
-    listWidth = width,
+    listWidth = 'width',
     isRefreshing = false,
     refreshControl,
     onRefresh,
@@ -66,7 +68,7 @@ export const CustomFlashList = memo((props: CustomFlashListProps) => {
 
   return (
     <>
-      <View onLayout={onLayout} style={[{ height: listHeight, width: listWidth }, containerStyle]}>
+      <View onLayout={onLayout} style={[{ height: listHeight, width: isWeb ? '100%' : listWidth }, containerStyle]}>
         <FlashList
           refreshing={isRefreshing}
           data={data}

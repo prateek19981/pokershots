@@ -1,5 +1,6 @@
 import { colors } from '@poker-shots/theme'
 import { StyleProp, TextStyle } from 'react-native'
+import {webStyles} from './analyse-tagged-hands.module.styles'
 
 export const AnalyseTaggedHandsStatic = {
   HandsText: 'Hands',
@@ -80,45 +81,50 @@ export const getAnalyzedInfoBoxData = (
   width?: number,
   height?: number,
   customInfoBoxTitleStyle?: StyleProp<TextStyle>,
-  customInfoBoxValueStyle?: StyleProp<TextStyle>
+  customInfoBoxValueStyle?: StyleProp<TextStyle>,
+  isWeb?: boolean
 ) => [
   {
     title: ANALYZED_INFO_BOX.NUMBER_OF_HANDS,
     value: data?.number_of_hands,
-    width,
-    height,
+    width: isWeb ? '' : width,
+    height: isWeb ? 96 : height,
     backgroundColor: colors.palette.purpleAFF,
-    customInfoBoxTitleStyle,
-    customInfoBoxValueStyle
+    customInfoBoxTitleStyle: isWeb ? webStyles.CustomInfoBoxTitleStyle : customInfoBoxTitleStyle,
+    customInfoBoxValueStyle: isWeb ? webStyles.CustomInfoBoxValueStyle : customInfoBoxValueStyle,
+    customInfoBoxContainerStyle: isWeb ? webStyles.CustomInfoBoxContainerStyle : ''
   },
   {
     title: ANALYZED_INFO_BOX.WINNING_AMOUNT,
     value: data?.win_amount,
-    width,
-    height,
+    width: isWeb ? '' : width,
+    height: isWeb ? 96 : height,
     isTopHand: true,
     backgroundColor: colors.palette.green9B0,
-    customInfoBoxTitleStyle,
-    customInfoBoxValueStyle
+    customInfoBoxTitleStyle: isWeb ? webStyles.CustomInfoBoxTitleStyle : customInfoBoxTitleStyle,
+    customInfoBoxValueStyle: isWeb ? webStyles.CustomInfoBoxValueStyle : customInfoBoxValueStyle,
+    customInfoBoxContainerStyle: isWeb ? webStyles.CustomInfoBoxContainerStyle : ''
   },
   {
     title: ANALYZED_INFO_BOX.WINNING_LOSING_HANDS,
     value: `${isNaN(Math.round(data?.win_percentage)) ? '-' : Math.round(data?.win_percentage)}% & ${
       isNaN(Math.round(data?.lost_percentage)) ? '-' : Math.round(data?.lost_percentage)
     }%`,
-    width,
-    height,
+    width: isWeb ? '' : width,
+    height: isWeb ? 96 : height,
     backgroundColor: colors.palette.yellowFAF,
-    customInfoBoxTitleStyle,
-    customInfoBoxValueStyle
+    customInfoBoxTitleStyle: isWeb ? webStyles.CustomInfoBoxTitleStyle : customInfoBoxTitleStyle,
+    customInfoBoxValueStyle: isWeb ? webStyles.CustomInfoBoxValueStyle : customInfoBoxValueStyle,
+    customInfoBoxContainerStyle: isWeb ? webStyles.CustomInfoBoxContainerStyle : ''
   },
   {
     title: ANALYZED_INFO_BOX.WIN_RATE,
     value: data?.win_rate !== 0 ? `${Math.round(data?.win_rate)} BB` : '-',
-    width,
-    height,
+    width: isWeb ? '' : width,
+    height: isWeb ? 96 : height,
     backgroundColor: colors.palette.redFFC,
-    customInfoBoxTitleStyle,
-    customInfoBoxValueStyle
+    customInfoBoxTitleStyle: isWeb ? webStyles.CustomInfoBoxTitleStyle : customInfoBoxTitleStyle,
+    customInfoBoxValueStyle: isWeb ? webStyles.CustomInfoBoxValueStyle : customInfoBoxValueStyle,
+    customInfoBoxContainerStyle: isWeb ? webStyles.CustomInfoBoxContainerStyle : ''
   }
 ]

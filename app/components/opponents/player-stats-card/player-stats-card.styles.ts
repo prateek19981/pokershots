@@ -22,8 +22,7 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
     marginVertical: 12,
-    paddingHorizontal: 16,
-    width: 100
+    paddingHorizontal: 16
   },
 
   Avatar: {
