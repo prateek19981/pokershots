@@ -19,7 +19,8 @@ export const webStyles = StyleSheet.create({
     fontStyle: 'normal'
   },
   InfoBoxContinerStyle: {
-    marginTop: 16
+    marginTop: 16,
+    marginHorizontal: 16
   },
   HandsAndSortButtonContainer: {
     paddingTop: 24,
@@ -41,6 +42,9 @@ export const webStyles = StyleSheet.create({
     backgroundColor: colors.palette.blue1D3,
     borderRadius: 20,
     marginRight: 32
+  },
+  ItemContainer: {
+    flexDirection: 'row'
   }
 
 })

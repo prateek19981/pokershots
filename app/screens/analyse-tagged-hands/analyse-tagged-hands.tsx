@@ -1,4 +1,4 @@
-import React, { useState, useRef, useCallback, useMemo } from 'react'
+import React, { useState, useRef, useCallback, useMemo, useEffect } from 'react'
 import { View, Text, ScrollView } from 'react-native'
 import {
   ScreenHeader,
@@ -35,6 +35,7 @@ import { useNavigation } from '@react-navigation/native'
 import { ScreensMap } from '@poker-shots/constants'
 import WebHeader from '../../components/web-header'
 import { webStyles } from './analyse-tagged-hands.module.styles'
+import { HandInfo } from '../hand-info'
 
 const PBLogoComponent = () => <CustomImage source={getImage('pb_logo')} style={styles.FilterItemImage} />
 
@@ -87,6 +88,7 @@ const concatAllFilter = (filters) => [ALL_FILTER, ...filters]
 export const AnalyseTaggedHands = () => {
   const [selectedSortCategory, setSelectedSortCategory] = useState<SORT_CATEGORIES>(SORT_CATEGORIES.LATEST_TO_OLDEST)
   const [selectedFilter, setSelectedFilter] = useState<string[]>([ALL_FILTER.name])
+  const [handData, setHandData] = useState({})
   const sortingModalRef = useRef(null)
   const navigation = useNavigation()
   const isWeb = Device.isWeb
@@ -130,14 +132,22 @@ export const AnalyseTaggedHands = () => {
   })
 
   const getAnalyzedTaggedHandsData = useMemo(
-    () => analyzedTaggedHandsList?.pages.flatMap((page) => page?.records) || [],
+    () => {
+      const analyzedTaggedHands = analyzedTaggedHandsList?.pages.flatMap((page) => page?.records) || []
+      setHandData(analyzedTaggedHands?.[0])
+      return analyzedTaggedHands },
     [analyzedTaggedHandsList]
   )
+
   const totalHands = getAnalyzedTaggedHandsData.length
+
+  const onClickHand = (data) => {
+    setHandData(data)
+  }
 
   const renderItem = useCallback(({ item }): React.ReactElement => {
     if (!item) return <></>
-    return <View style={isWeb ? webStyles.HandItemContainer : ''}><HandListingCard data={item} showHandPlayIcon={true} /></View>
+    return <HandListingCard data={item} showHandPlayIcon={true} isWeb={isWeb} onHandleHandClick={onClickHand} />
   }, [])
 
   const onSortingModalShow = useRef(() => {
@@ -224,18 +234,25 @@ export const AnalyseTaggedHands = () => {
               />
             )}
         </View>
-        <CustomFlashList
-          estimatedItemSize={HAND_SESSION_ITEM_HEGHT}
-          data={getAnalyzedTaggedHandsData}
-          renderItem={renderItem}
-          onEndReached={onEndReachedHandListing}
-          onEndReachedThreshold={0.5}
-          keyExtractor={keyExtractor}
-          nestedScrollEnabled={true}
-          contentContainerStyle={styles.FlatListContainer}
-          ListHeaderComponent={renderListHeaderComponent}
-          ListFooterComponent={renderFooterComponent}
-        />
+        <View>
+          {renderListHeaderComponent()}
+          <View style={isWeb ? webStyles.ItemContainer : ''}>
+            <View style={isWeb ? webStyles.HandItemContainer : ''}>
+              <CustomFlashList
+                estimatedItemSize={HAND_SESSION_ITEM_HEGHT}
+                data={getAnalyzedTaggedHandsData}
+                renderItem={renderItem}
+                onEndReached={onEndReachedHandListing}
+                onEndReachedThreshold={0.5}
+                keyExtractor={keyExtractor}
+                nestedScrollEnabled={true}
+                contentContainerStyle={styles.FlatListContainer}
+                ListFooterComponent={renderFooterComponent}
+              />
+            </View>
+            {isWeb && handData && <View style={isWeb ? webStyles.HandItemContainer : ''}><HandInfo info={{handData: handData, isWeb}} /></View>}
+          </View>
+        </View>
       </View>
       <SortingModal
         ref={sortingModalRef}
