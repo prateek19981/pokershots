@@ -9,7 +9,7 @@ import { styles } from './edit-tags.style'
 import DraggableFlatList from 'react-native-draggable-flatlist'
 
 export const EditTagsScreen: React.FC = (props) => {
-  const {data, isLoading} = props?.route?.params || {}
+  const {data, isLoading, isWeb} = props?.route?.params || {}
 
   const queryClient = useQueryClient()
   const [tagState, setTagState] = useState({

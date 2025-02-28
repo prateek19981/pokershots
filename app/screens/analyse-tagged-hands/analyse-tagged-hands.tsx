@@ -137,7 +137,7 @@ export const AnalyseTaggedHands = () => {
 
   const renderItem = useCallback(({ item }): React.ReactElement => {
     if (!item) return <></>
-    return <HandListingCard data={item} showHandPlayIcon={true} />
+    return <View style={isWeb ? webStyles.HandItemContainer : ''}><HandListingCard data={item} showHandPlayIcon={true} /></View>
   }, [])
 
   const onSortingModalShow = useRef(() => {
@@ -164,9 +164,9 @@ export const AnalyseTaggedHands = () => {
   )
   //TODO: [Chirayu] Icons have bg behind
   const ScreenHeaderRightComponent = () => (
-    <CustomTouchableOpacity style={styles.EditIcon} onPress={() => navigation.navigate(ScreensMap.EditDeleteTags.name, {data, isLoading})}>
+    <CustomTouchableOpacity style={isWeb ? webStyles.EditIcon : styles.EditIcon} onPress={() => navigation.navigate(ScreensMap.EditDeleteTags.name, {data, isLoading, isWeb})}>
       <SVGS.EditIcon />
-      <Text style={styles.EditIconText}>Edit</Text>
+      <Text style={styles.EditIconText}>{!isWeb ? 'Edit' : 'Edit/Reorder'}</Text>
     </CustomTouchableOpacity>
   )
 
@@ -181,7 +181,7 @@ export const AnalyseTaggedHands = () => {
             <CustomInfoBox infoBoxes={analyzedHandsInfoBoxData} customInfoBoxesContainerStyle={styles.InfoBoxContinerStyle} isWeb={isWeb} />
           </View>
         )}
-      <View style={styles.HandsAndSortButtonContainer}>
+      <View style={isWeb ? webStyles.HandsAndSortButtonContainer : styles.HandsAndSortButtonContainer}>
         <Text style={styles.HandsText}>{`${AnalyseTaggedHandsStatic.HandsText} (${totalHands})`}</Text>
         <SortingModalButton selectedSortCategory={selectedSortCategory} onSortingModalShow={onSortingModalShow} />
       </View>
@@ -210,7 +210,7 @@ export const AnalyseTaggedHands = () => {
   return (
     <>
       <View style={styles.Container}>
-        { isWeb ? <WebHeader title={AnalyseTaggedHandsStatic.screenHeaderTitle}/> : <ScreenHeader title={AnalyseTaggedHandsStatic.screenHeaderTitle} rightComponent={<ScreenHeaderRightComponent />} />}
+        { isWeb ? <WebHeader title={AnalyseTaggedHandsStatic.screenHeaderTitle} rightComponent={<ScreenHeaderRightComponent />}/> : <ScreenHeader title={AnalyseTaggedHandsStatic.screenHeaderTitle} rightComponent={<ScreenHeaderRightComponent />} />}
         <View style={styles.FilterContainer}>
           {isLoading
             ? (

@@ -4,7 +4,7 @@ import { colors } from '@poker-shots/theme'
 const styles = StyleSheet.create({
   PerformanceHeader: {
     display: 'flex',
-    justifyContent: 'flex-start',
+    justifyContent: 'space-between',
     alignItems: 'center',
     backgroundColor: colors.palette.blue67,
     paddingLeft: 32,

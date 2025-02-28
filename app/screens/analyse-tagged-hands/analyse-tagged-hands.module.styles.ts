@@ -1,4 +1,5 @@
 import { StyleSheet } from 'react-native'
+import { colors } from '@poker-shots/theme'
 
 export const webStyles = StyleSheet.create({
 
@@ -19,6 +20,27 @@ export const webStyles = StyleSheet.create({
   },
   InfoBoxContinerStyle: {
     marginTop: 16
+  },
+  HandsAndSortButtonContainer: {
+    paddingTop: 24,
+    paddingHorizontal: 16,
+    paddingBottom: 16,
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    width: '50%'
+  },
+  HandItemContainer: {
+    width: '50%'
+  },
+  EditIcon: {
+    flexDirection: 'row',
+    gap: 4,
+    paddingVertical: 6,
+    paddingHorizontal: 10,
+    backgroundColor: colors.palette.blue1D3,
+    borderRadius: 20,
+    marginRight: 32
   }
 
 })
