@@ -16,7 +16,7 @@ import { CustomTouchableOpacity, DateRangeSelector, MoreInfoModal, useFilterStor
 import { StackParamList } from './app-navigator.props'
 import { Device } from '@poker-shots/utils'
 import { SVGS } from '../assets/svgs'
-import Sidebar from './sidebar/sidebar'
+import Sidebar from './sidebar'
 
 // Bottom Tab Navigator
 const Tab = createBottomTabNavigator()
@@ -156,18 +156,17 @@ export const AppNavigator = ({ initPokerStack }: { initPokerStack: boolean }) =>
   const navigation = useNavigation()
 
   return (<View style={[styles.rootContainer, Platform.OS === 'web' && styles.webContainer]}>
-     {Platform.OS === 'web' && <Sidebar/>}
-      <View style={styles.mainContainer}>
-        <DateRangeSelector />
-          <Stack.Navigator screenOptions={{ headerShown: false }}>
-            {Platform.OS !== 'web' && <Stack.Screen name="PokerShotMain" component={TabNavigator} />}
-            {initPokerStack && getPokerShotStack(Stack)}
-          </Stack.Navigator>
-        <MoreInfoModal />
-      </View>
+    {Platform.OS === 'web' && <Sidebar/>}
+    <View style={styles.mainContainer}>
+      <DateRangeSelector />
+      <Stack.Navigator screenOptions={{ headerShown: false }}>
+        {Platform.OS !== 'web' && <Stack.Screen name="PokerShotMain" component={TabNavigator} />}
+        {initPokerStack && getPokerShotStack(Stack)}
+      </Stack.Navigator>
+      <MoreInfoModal />
+    </View>
   </View>)
 }
-
 
 // App Entry Point
 export const RootRoutes = () => {

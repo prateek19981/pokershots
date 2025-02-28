@@ -4,9 +4,9 @@ import { colors } from '@poker-shots/theme'
 export const webStyles = StyleSheet.create({
   Container: {
     flex: 1,
-    backgroundColor: colors.palette.white,
-    paddingHorizontal: 16,
-    paddingTop: 16
+    paddingHorizontal: 32,
+    paddingTop: 16,
+    overflow: 'scroll'
   },
   ToggleContainer: {
     flexDirection: 'row',
@@ -15,9 +15,9 @@ export const webStyles = StyleSheet.create({
     marginBottom: 16
   },
   ToggleDescText: {
-    fontSize: 16,
+    fontSize: 17,
     fontWeight: '500',
-    color: colors.palette.black
+    color: colors.palette.grey909
   },
   ToggleStyle: {
     width: 100
@@ -40,5 +40,17 @@ export const webStyles = StyleSheet.create({
   },
   ListItemContainer: {
     marginBottom: 16
+  },
+  ListContainer: {
+    marginTop: 16
+  },
+  CompareHeader: {
+    shadowColor: colors.palette.gray00,
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.2,
+    shadowRadius: 4,
+    elevation: 4,
+    marginBottom: 16
   }
+
 })

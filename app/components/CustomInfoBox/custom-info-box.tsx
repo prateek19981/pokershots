@@ -5,6 +5,7 @@ import { getImage } from '@poker-shots/assets'
 import { transformCardMapping, Device } from '@poker-shots/utils'
 import { styles } from './custom-info-box.styles'
 import { CustomImage } from '@poker-shots/components'
+import {webStyles} from './custom-info-box.module.styles'
 
 export interface InfoBoxItemInterface {
   title: string
@@ -24,6 +25,7 @@ export interface InfoBoxItemInterface {
 interface CustomInfoBoxProps {
   infoBoxes: Array<InfoBoxItemInterface>
   customInfoBoxesContainerStyle?: StyleProp<ViewStyle>
+  isWeb?: boolean
 }
 
 const InfoBoxItem = (props: InfoBoxItemInterface) => {
@@ -80,7 +82,8 @@ const InfoBoxItem = (props: InfoBoxItemInterface) => {
 }
 
 export const CustomInfoBox: FC<CustomInfoBoxProps> = (props) => {
-  const { infoBoxes } = props
+  const { infoBoxes, isWeb = false} = props
+
   const infoBoxesRows = useMemo(
     () =>
       infoBoxes.reduce((result: Array<InfoBoxItemInterface[]>, item, index) => {
@@ -92,6 +95,28 @@ export const CustomInfoBox: FC<CustomInfoBoxProps> = (props) => {
       }, []),
     [infoBoxes]
   )
+
+  if (isWeb){
+    return (
+      <View style={webStyles.InfoBoxes}>
+        {infoBoxes.map((infoBox) => (
+          <InfoBoxItem
+            title={infoBox?.title}
+            value={infoBox?.value}
+            chipContent={infoBox?.chipContent}
+            isTopHand={infoBox?.isTopHand}
+            isDecorator={infoBox?.isDecorator}
+            height={infoBox?.height}
+            width={infoBox?.width}
+            backgroundColor={infoBox?.backgroundColor}
+            customInfoBoxContainerStyle={infoBox?.customInfoBoxContainerStyle}
+            customInfoBoxTitleStyle={infoBox?.customInfoBoxTitleStyle}
+            customInfoBoxValueStyle={infoBox?.customInfoBoxValueStyle}
+          />
+        ))}
+      </View>
+    )
+  }
 
   return (
     <View style={styles.InfoBoxes}>

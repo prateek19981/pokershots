@@ -1,28 +1,44 @@
 import { SVGS } from '../../assets/svgs'
+import React from 'react'
 
-const HOME = {
+// Define TypeScript interfaces
+export interface SidebarItem {
+  title: string
+  IconComponent?: React.FC<any>
+  section?: string
+  navigationParams?: { screen: string; params?: { tabName?: string } }
+}
+
+export interface SidebarSection {
+  section: string
+  IconComponent?: React.FC<any>
+  items?: SidebarItem[]
+  navigationParams?: { screen: string; params?: { tabName?: string } }
+}
+
+export const DEFAULT_SCREEN: SidebarItem = {
   title: 'PokerShotHome',
-  IconComponent: SVGS.CashGames,
+  IconComponent: SVGS.Weboverview,
   section: 'Overview',
   navigationParams: { screen: 'PokerShotHome', params: { tabName: 'CASH_GAME' } }
 }
 
-export const DEFAULT_SCREEN = HOME
-
-export const MORE_INFO_MODAL_CONFIG = [
-  HOME,
+// Sidebar menu items
+export const SIDEBAR_MENU_ITEMS: SidebarSection[] = [
+  DEFAULT_SCREEN,
   {
     section: 'Insights',
+    IconComponent: SVGS.WebDefaultIcon,
     items: [
-      {
-        title: 'Performance Analysis',
-        IconComponent: SVGS.PerfAnalysisIcon,
-        navigationParams: { screen: 'InsightsScreen', params: { tabName: 'performanceAnalysis' } }
-      },
       {
         title: 'Opponents',
         IconComponent: SVGS.OpponentsIcon,
         navigationParams: { screen: 'InsightsScreen', params: { tabName: 'opponents' } }
+      },
+      {
+        title: 'Performance Analysis',
+        IconComponent: SVGS.PerfAnalysisIcon,
+        navigationParams: { screen: 'InsightsScreen', params: { tabName: 'performanceAnalysis' } }
       },
       {
         title: 'Search Opponents',
@@ -33,8 +49,9 @@ export const MORE_INFO_MODAL_CONFIG = [
   },
   {
     section: 'Study Zone',
+    IconComponent: SVGS.WebDefaultIcon,
     items: [
-      { title: 'EV Chart', iconName: 'bar-chart', navigationParams: null, IconComponent: SVGS.EvChartIcon },
+      { title: 'EV Chart', IconComponent: SVGS.EvChartIcon, navigationParams: null },
       {
         title: 'Pre-Flop Ranges',
         IconComponent: SVGS.PreflopIcon,
@@ -53,9 +70,8 @@ export const MORE_INFO_MODAL_CONFIG = [
     ]
   },
   {
-    title: 'FAQ’s',
-    IconComponent: SVGS.FaqIcon,
     section: 'FAQ’s',
+    IconComponent: SVGS.WebDefaultIcon,
     navigationParams: { screen: 'FAQScreen', params: { tabName: 'faq' } }
   }
 ]
