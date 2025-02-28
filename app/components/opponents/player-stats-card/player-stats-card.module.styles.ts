@@ -4,7 +4,7 @@ import { StyleSheet } from 'react-native'
 export const webStyles = StyleSheet.create({
   ShadowContainer: {
     width: '100%',
-    maxWidth: 1200,
+    // maxWidth: 1200,
     margin: '0 auto'
   },
   CardContainer: {

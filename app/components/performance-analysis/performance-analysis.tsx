@@ -287,8 +287,7 @@ export const PerformanceAnalysis = () => {
 const webStyles = {
   container: {
     borderRadius: 8,
-    overflow: 'hidden',
-    maxWidth: '1200px'
+    overflow: 'hidden'
   },
   scrollViewContent: {
     flexGrow: 1,
@@ -310,6 +309,5 @@ const webStyles = {
     padding: 8,
     boxShadow: '0px 2px 6px rgba(0, 0, 0, 0.05)',
     border: '1px solid #f0f0f0'
-    // height: 408
   }
 }
