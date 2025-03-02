@@ -1,13 +1,11 @@
 import { MaterialTopTabNavigationOptions } from '@react-navigation/material-top-tabs'
 import { Dimensions } from 'react-native'
-import { Device } from '@baazi-games/rn-utils-device'
-import { FlexAlignType } from 'react-native'
-import { BackgroundImage, color } from '@rneui/base'
+import { getIsWeb } from '@poker-shots/utils'
 
 export const TAB_BAR_TOURNEY_DETAILS_HEIGHT = 55
 export const TAB_BAR_DEFAULT_HEIGHT = 46
 const screenWidth = Dimensions.get('screen').width
-const isWeb = Device.isWeb
+const isWeb = getIsWeb()
 export const makeTopTabBarScreenOptions = (
   colors: any,
   isDark: boolean,

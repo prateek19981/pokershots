@@ -1,5 +1,5 @@
-import React, { useState, useRef, useCallback, useMemo, useEffect } from 'react'
-import { View, Text, ScrollView } from 'react-native'
+import React, { useState, useRef, useCallback, useMemo } from 'react'
+import { View, Text } from 'react-native'
 import {
   ScreenHeader,
   HandListingCard,
@@ -7,7 +7,6 @@ import {
   FilterComponent,
   CustomImage,
   CustomInfoBox,
-  InfoBoxItemInterface,
   SortingModalButton,
   CustomTouchableOpacity,
   ListShimmerCardLoader,
@@ -17,20 +16,16 @@ import {
 import { styles, HAND_SESSION_ITEM_HEGHT, INFO_BOX_HEIGHT, INFO_BOX_WIDTH } from './analyse-tagged-hands.styles'
 import {
   AnalyseTaggedHandsStatic,
-  ANALYSE_TAGGED_HANDS_FILTERS_TITLE_ENUM,
-  ANALYSE_TAGGED_HANDS_FILTERS_KEY_ENUM,
   SORT_CATEGORIES,
   AnalyzedTaggedHandsFilterResponse,
   AnalyzedTaggedHandsResponse,
-  AnalyzedTaggedHands,
   getAnalyzedInfoBoxData
 } from './analyse-tagged-hands.props'
-import { colors } from '@poker-shots/theme'
 import { getImage, SVGS } from '@poker-shots/assets'
 import { SortingModal } from '../../components/sorting-modal-button/components'
 import { useInfiniteQuery, useQuery } from '@tanstack/react-query'
 import { Api, AppConfig } from '@poker-shots/services'
-import { Device, transformCardMapping } from '@poker-shots/utils'
+import { getIsWeb } from '@poker-shots/utils'
 import { useNavigation } from '@react-navigation/native'
 import { ScreensMap } from '@poker-shots/constants'
 import WebHeader from '../../components/web-header'
@@ -88,10 +83,9 @@ const concatAllFilter = (filters) => [ALL_FILTER, ...filters]
 export const AnalyseTaggedHands = () => {
   const [selectedSortCategory, setSelectedSortCategory] = useState<SORT_CATEGORIES>(SORT_CATEGORIES.LATEST_TO_OLDEST)
   const [selectedFilter, setSelectedFilter] = useState<string[]>([ALL_FILTER.name])
-  const [handData, setHandData] = useState({})
   const sortingModalRef = useRef(null)
   const navigation = useNavigation()
-  const isWeb = Device.isWeb
+  const isWeb = getIsWeb()
 
   const fetchAnalyzedTaggedHandsFilters = async (): Promise<AnalyzedTaggedHandsFilterResponse> => {
     const payload = {
@@ -134,20 +128,15 @@ export const AnalyseTaggedHands = () => {
   const getAnalyzedTaggedHandsData = useMemo(
     () => {
       const analyzedTaggedHands = analyzedTaggedHandsList?.pages.flatMap((page) => page?.records) || []
-      setHandData(analyzedTaggedHands?.[0])
       return analyzedTaggedHands },
     [analyzedTaggedHandsList]
   )
 
   const totalHands = getAnalyzedTaggedHandsData.length
 
-  const onClickHand = (data) => {
-    setHandData(data)
-  }
-
   const renderItem = useCallback(({ item }): React.ReactElement => {
     if (!item) return <></>
-    return <HandListingCard data={item} showHandPlayIcon={true} isWeb={isWeb} onHandleHandClick={onClickHand} />
+    return <HandListingCard data={item} showHandPlayIcon={true} isWeb={isWeb}/>
   }, [])
 
   const onSortingModalShow = useRef(() => {
@@ -174,9 +163,9 @@ export const AnalyseTaggedHands = () => {
   )
   //TODO: [Chirayu] Icons have bg behind
   const ScreenHeaderRightComponent = () => (
-    <CustomTouchableOpacity style={isWeb ? webStyles.EditIcon : styles.EditIcon} onPress={() => navigation.navigate(ScreensMap.EditDeleteTags.name, {data, isLoading, isWeb})}>
+    <CustomTouchableOpacity style={styles.EditIcon} onPress={() => navigation.navigate(ScreensMap.EditDeleteTags.name, {data, isLoading, isWeb})}>
       <SVGS.EditIcon />
-      <Text style={styles.EditIconText}>{!isWeb ? 'Edit' : 'Edit/Reorder'}</Text>
+      <Text style={styles.EditIconText}>{ 'Edit'}</Text>
     </CustomTouchableOpacity>
   )
 
@@ -187,11 +176,11 @@ export const AnalyseTaggedHands = () => {
           <ShimmerCardLoader />
         )
         : (
-          <View style={isWeb ? webStyles.InfoBoxContinerStyle : ''}>
-            <CustomInfoBox infoBoxes={analyzedHandsInfoBoxData} customInfoBoxesContainerStyle={styles.InfoBoxContinerStyle} isWeb={isWeb} />
+          <View>
+            <CustomInfoBox infoBoxes={analyzedHandsInfoBoxData} customInfoBoxesContainerStyle={styles.InfoBoxContinerStyle} />
           </View>
         )}
-      <View style={isWeb ? webStyles.HandsAndSortButtonContainer : styles.HandsAndSortButtonContainer}>
+      <View style={styles.HandsAndSortButtonContainer}>
         <Text style={styles.HandsText}>{`${AnalyseTaggedHandsStatic.HandsText} (${totalHands})`}</Text>
         <SortingModalButton selectedSortCategory={selectedSortCategory} onSortingModalShow={onSortingModalShow} />
       </View>
@@ -220,7 +209,7 @@ export const AnalyseTaggedHands = () => {
   return (
     <>
       <View style={styles.Container}>
-        { isWeb ? <WebHeader title={AnalyseTaggedHandsStatic.screenHeaderTitle} rightComponent={<ScreenHeaderRightComponent />}/> : <ScreenHeader title={AnalyseTaggedHandsStatic.screenHeaderTitle} rightComponent={<ScreenHeaderRightComponent />} />}
+        <ScreenHeader title={AnalyseTaggedHandsStatic.screenHeaderTitle} rightComponent={<ScreenHeaderRightComponent />} />
         <View style={styles.FilterContainer}>
           {isLoading
             ? (
@@ -236,8 +225,8 @@ export const AnalyseTaggedHands = () => {
         </View>
         <View>
           {renderListHeaderComponent()}
-          <View style={isWeb ? webStyles.ItemContainer : ''}>
-            <View style={isWeb ? webStyles.HandItemContainer : ''}>
+          <View >
+            <View >
               <CustomFlashList
                 estimatedItemSize={HAND_SESSION_ITEM_HEGHT}
                 data={getAnalyzedTaggedHandsData}
@@ -250,7 +239,6 @@ export const AnalyseTaggedHands = () => {
                 ListFooterComponent={renderFooterComponent}
               />
             </View>
-            {isWeb && handData && <View style={isWeb ? webStyles.HandItemContainer : ''}><HandInfo info={{handData: handData, isWeb}} /></View>}
           </View>
         </View>
       </View>

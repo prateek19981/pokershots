@@ -19,19 +19,17 @@ interface IHandInfo {
   route?: {
     params: {
       handData?: any
-      isWeb?: boolean
     }
   }
   info?: {
     handData?: any
-    isWeb?: boolean
   }
 }
 
 export const HandInfo: React.FC<IHandInfo> = (props) => {
 
   const {route = null, info = null} = props
-  const { handData, isWeb = false} = route?.params || info || {}
+  const { handData} = route?.params || info || {}
 
   const [replayerData, setReplayerData] = useState({})
   const [fetchingReplayerData, setFetchingReplayerData] = useState(false)
@@ -134,10 +132,10 @@ export const HandInfo: React.FC<IHandInfo> = (props) => {
 
   return (
     <View style={styles.Container}>
-      {!isWeb && <ScreenHeader title={'Hand Info'} rightComponent={<ScreenHeaderRightComponent />} />}
+      <ScreenHeader title={'Hand Info'} rightComponent={<ScreenHeaderRightComponent />} />
       <HandInfoNavigator tagsDetails={tagsDetails} handInfoDetails={data?.[0]} />
       {/** Footer */}
-      {!isWeb && <View style={styles.HandInfoFooter}>
+      <View style={styles.HandInfoFooter}>
         <CustomTouchableOpacity style={styles.Button} onPress={onAskBaaziBtnPress}>
           <SVGS.RobotIcon fill={colors.palette.lightblue} height={24} width={24} />
           <Text style={styles.AskBaaziTitle}>Ask Baazi</Text>
@@ -152,12 +150,12 @@ export const HandInfo: React.FC<IHandInfo> = (props) => {
             )}
           <Text style={styles.ReplayHandTitle}>Replay Hand</Text>
         </CustomTouchableOpacity>
-      </View>}
-      {!isWeb && <HandTaggingModal editingTag={editingTag} onUpdateIsEditingTag={onUpdateIsEditingTag} handId={handData?.handId} onSaveBookmark={() => {}} onUpdateIsTagCreationErrorModalVisible={onUpdateIsTagCreationErrorModalVisible} />}
-      {!isWeb &&  <TagCreationErrorModal
+      </View>
+      <HandTaggingModal editingTag={editingTag} onUpdateIsEditingTag={onUpdateIsEditingTag} handId={handData?.handId} onSaveBookmark={() => {}} onUpdateIsTagCreationErrorModalVisible={onUpdateIsTagCreationErrorModalVisible} />
+      <TagCreationErrorModal
         onUpdateIsTagCreationErrorModalVisible={onUpdateIsTagCreationErrorModalVisible}
         isTagCreationErrorModalVisible={isTagCreationErrorModalVisible}
-      />}
+      />
     </View>
   )
 }

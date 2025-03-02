@@ -1,1 +1,1 @@
-export * from './custom-info-box'
+export {CustomInfoBox} from './custom-info-box'

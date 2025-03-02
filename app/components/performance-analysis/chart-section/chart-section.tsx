@@ -21,7 +21,6 @@ export interface ChartSectionProps {
   isLoading?: boolean
   shouldShowReorderButton?: boolean
   handleReorderModalShow?: () => void
-  isWeb?: boolean
 }
 
 export interface DataProps {
@@ -111,7 +110,7 @@ export const useChartsFilterStore = create<ChartsFilterStore>()(
 )
 
 export const ChartSection = memo((props: ChartSectionProps) => {
-  const { data, horizontalChart = false, isLoading = true, chartName, shouldShowReorderButton, handleReorderModalShow, isWeb } = props
+  const { data, horizontalChart = false, isLoading = true, chartName, shouldShowReorderButton, handleReorderModalShow } = props
   const { filterDetails, applyFilter, dropdownFilter, applyDropdownFilter } = useChartsFilterStore()
   const {
     title = 'Statistics',

@@ -1,15 +1,13 @@
 import React, { JSX, memo } from 'react'
-import { Text, View } from 'react-native'
-import { Device } from '@poker-shots/utils'
+import { View } from 'react-native'
+import { getIsWeb } from '@poker-shots/utils'
 import { LoadProgress } from '../load-progress'
 import { CustomFlashListProps } from './custom-flash-list.props'
 import { styles } from './custom-flash-list.styles'
 import { FlashList } from '@shopify/flash-list'
 
-const width = Device.screenWidth
-
 export const CustomFlashList = memo((props: CustomFlashListProps) => {
-  const isWeb = Device.isWeb
+  const isWeb = getIsWeb()
 
   const {
     data,

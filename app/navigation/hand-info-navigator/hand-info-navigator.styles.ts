@@ -1,6 +1,6 @@
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@poker-shots/theme'
-import { Device } from '@poker-shots/utils'
+import { Device, getIsWeb } from '@poker-shots/utils'
 import { makeTopTabBarScreenOptions } from '../navigator-styles'
 export const TAB_BAR_DEFAULT_HEIGHT = 46
 
@@ -41,7 +41,7 @@ export const getTopTabBarScreenOptions = (isDark: boolean, tabs, fonts) => {
   return ({ route }) => {
     const indicatorWidth = calculateIndicatorWidth(route.name, baseWidthPerCharacter, padding)
     const commonOptions = makeTopTabBarScreenOptions(colors, isDark, false, 2)
-    const isWeb = Device.isWeb
+    const isWeb = getIsWeb()
     const MOBILE_SCREEN_OPTIONS = {
       ...commonOptions,
       tabBarIndicatorStyle: {

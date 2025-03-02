@@ -3,7 +3,8 @@ import { Text, TouchableWithoutFeedback, View, StyleProp, TextStyle, ImageStyle,
 import { makeStyles } from './home-detail-card.style'
 import { DetailCardBanner } from '../DetailCardBanner'
 import { CustomImageSource } from '../custom-image'
-import { CustomInfoBox, InfoBoxItemInterface } from '../CustomInfoBox'
+import { CustomInfoBox } from '../CustomInfoBox'
+import {InfoBoxItemInterface} from '../CustomInfoBox/custom-info-box'
 import { SVGS } from '@poker-shots/assets'
 
 interface IHomeDetailCardProps {
@@ -86,7 +87,7 @@ export const HomeDetailCard: React.FC<IHomeDetailCardProps> = ({
   }, [timePlayed])
 
   if (isWeb){
-    return ( <CustomInfoBox infoBoxes={infoBoxes} isWeb={isWeb} />)
+    return ( <CustomInfoBox infoBoxes={infoBoxes} />)
   }
 
   return (
@@ -101,7 +102,7 @@ export const HomeDetailCard: React.FC<IHomeDetailCardProps> = ({
             <View style={styles.detailCardHeader}>{TimePlayedComponent}</View>
           </>
         )}
-        <CustomInfoBox infoBoxes={infoBoxes} isWeb={isWeb} />
+        <CustomInfoBox infoBoxes={infoBoxes} />
         {!!showBanner && (
           <DetailCardBanner
             bannerTitle={bannerTitle}

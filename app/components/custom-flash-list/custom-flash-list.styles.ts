@@ -15,8 +15,5 @@ export const styles = StyleSheet.create({
 
   FlashListFooterView: {
     height: 50
-  } as ViewStyle,
-  ItemContainer: {
-    flexDirection: 'row'
-  }
+  } as ViewStyle
 })
