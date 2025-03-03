@@ -28,7 +28,7 @@ export const Opponents = () => {
     queryFn: fetchOpponentStats
   })
 
-  const { opponentUserIds, chartData } = opponentStats || {}
+  const { opponentUserIds, chartData } = opponentStats || { opponentUserIds: [], chartData: [] }
 
   const fetchOpponentOverallStats = async () => {
     const result = await Api.getOpponentOverallStats({
@@ -38,7 +38,7 @@ export const Opponents = () => {
     return result
   }
 
-  const opponentCount = useMemo(() => opponentUserIds?.length, [opponentUserIds])
+  const opponentCount = useMemo(() => opponentUserIds?.length || 0, [opponentUserIds])
 
   const {
     data: opponentOverallStats,
@@ -97,23 +97,24 @@ export const Opponents = () => {
     </View>
   )
 
-  const listHeaderComponent = () => <OpponentsOverview info={opponentOverallStatsData} listTitle={`Opponents (${(opponentCount)})`} opponentCount={opponentCount} />
-
+  const listHeaderComponent = () => (
+    <OpponentsOverview info={opponentOverallStatsData} listTitle={`Opponents (${opponentCount})`} opponentCount={opponentCount} />
+  )
   return (
     <View style={styles.Container}>
       {renderToggleComponent()}
-      {opponentCount > 0 && chartData?.length
-        ? (
-          <CustomFlashList
-            data={chartData}
-            renderItem={renderComponent}
-            ListHeaderComponent={listHeaderComponent}
-            keyExtractor={(item, index) => `${item.opponentUserName}${index}`}
-          />
-        )
-        :  <View style={styles.LoaderContainer}>
+      {opponentCount > 0 && chartData.length > 0 ? (
+        <CustomFlashList
+          data={chartData}
+          renderItem={renderComponent}
+          ListHeaderComponent={listHeaderComponent}
+          keyExtractor={(item, index) => `${item.opponentUserName}${index}`}
+        />
+      ) : (
+        <View style={styles.LoaderContainer}>
           <Text style={styles.NoDataText}>No Data Available</Text>
-        </View>}
+        </View>
+      )}
     </View>
   )
 }

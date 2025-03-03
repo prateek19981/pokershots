@@ -26,7 +26,7 @@ export const OpponentsOverview = (props: OpponentsOverviewProps) => {
     },
     {
       title: 'Winning Amount',
-      value: `${info?.winningAmount > 0 ? '' : '-'}${kConverter(Math.abs(parseInt(info?.winningAmount)))}`,
+      value: `${info?.winningAmount > 0 ? `${kConverter(Math.abs(parseInt(info?.winningAmount)))}` : '-'}`,
       backgroundColor: colors.palette.green9B0,
       customInfoBoxContainerStyle: styles.CustomInfoBoxContainerStyle,
       customInfoBoxTitleStyle: styles.CustomInfoBoxTitleStyle,
@@ -44,7 +44,7 @@ export const OpponentsOverview = (props: OpponentsOverviewProps) => {
     },
     {
       title: 'Win Rate',
-      value: `${info?.winRate}%`,
+      value: `${info?.winRate > 0 ? `${info?.winRate}%` : '-'}`,
       backgroundColor: colors.palette.redFFC,
       customInfoBoxContainerStyle: styles.CustomInfoBoxContainerStyle,
       customInfoBoxTitleStyle: styles.CustomInfoBoxTitleStyle,

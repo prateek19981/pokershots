@@ -67,10 +67,14 @@ export const useDateRangeStore = create<IDateRangeDetails>()(
 )
 
 export const DateRangeSelector = () => {
-  const { startDate, endDate, isOpen, closeDateSelector, displayedDate, applyFilter } = useDateRangeStore()
-
+  const { startDate, endDate, isOpen, closeDateSelector, displayedDate, applyFilter, resetDate } = useDateRangeStore()
   const onDateChange = (range) => {
     applyFilter(range)
+  }
+
+  const onOverlayPress = () => {
+    closeDateSelector()
+    resetDate()
   }
 
   return (
@@ -85,6 +89,7 @@ export const DateRangeSelector = () => {
         maxDate={getMaxMin30Days().currentDate}
         minDate={getMaxMin30Days().pastDate}
         onBackdropPress={closeDateSelector}
+        onOverlayPress={onOverlayPress}
         buttonStyle={styles.ButtonStyle}
         buttonTextStyle={styles.ButtonTextStyle}
       />
