@@ -49,7 +49,8 @@ export const webStyles = StyleSheet.create({
     marginRight: 32
   },
   ItemContainer: {
-    flexDirection: 'row'
+    flexDirection: 'row',
+    flex: 1
   }
 
 })

@@ -237,22 +237,21 @@ export const AnalyseTaggedHands = () => {
         </View>
         <View>
           {renderListHeaderComponent()}
-          <View style={ webStyles.ItemContainer}>
-            <View style={ webStyles.HandItemContainer}>
-              <CustomFlashList
-                estimatedItemSize={HAND_SESSION_ITEM_HEGHT}
-                data={getAnalyzedTaggedHandsData}
-                renderItem={renderItem}
-                onEndReached={onEndReachedHandListing}
-                onEndReachedThreshold={0.5}
-                keyExtractor={keyExtractor}
-                nestedScrollEnabled={true}
-                contentContainerStyle={styles.FlatListContainer}
-                ListFooterComponent={renderFooterComponent}
-              />
-            </View>
-            {handData && <View style={ webStyles.HandItemContainer}><HandInfo info={{handData: handData}} /></View>}
-          </View>
+        </View>
+        <View style={webStyles.ItemContainer}>
+          <CustomFlashList
+            estimatedItemSize={HAND_SESSION_ITEM_HEGHT}
+            data={getAnalyzedTaggedHandsData}
+            renderItem={renderItem}
+            onEndReached={onEndReachedHandListing}
+            onEndReachedThreshold={0.5}
+            keyExtractor={keyExtractor}
+            nestedScrollEnabled={true}
+            contentContainerStyle={styles.FlatListContainer}
+            ListFooterComponent={renderFooterComponent}
+            containerStyle={webStyles.HandItemContainer}
+          />
+          {handData && <View style={ webStyles.HandItemContainer}><HandInfo info={{handData: handData}} /></View>}
         </View>
       </View>
       <SortingModal
