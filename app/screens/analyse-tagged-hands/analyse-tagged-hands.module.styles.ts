@@ -3,6 +3,11 @@ import { colors } from '@poker-shots/theme'
 
 export const webStyles = StyleSheet.create({
 
+  Container: {
+    flex: 1,
+    backgroundColor: colors.palette.grayF9
+  },
+
   CustomInfoBoxContainerStyle: {
     width: '24%',
     marginRight: 16

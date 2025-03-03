@@ -12,29 +12,28 @@ export const styles = {
     zIndex: 1000
   },
   modalContainer: {
-    width: '90%',
-    maxWidth: '500px',
+    width: 360,
+    maxWidth: 500,
     backgroundColor: 'white',
-    borderRadius: '12px',
-    boxShadow: '0 4px 6px rgba(0, 0, 0, 0.1)',
+    borderRadius: 16,
+    boxShadow: '0px 2px 10px 0px rgba(0, 0, 0, 0.43)',
     overflow: 'hidden'
   },
   modalHeader: {
     display: 'flex',
     justifyContent: 'space-between',
     alignItems: 'center',
-    padding: '16px',
-    borderBottom: '1px solid #E5E5E5'
+    padding: '16px'
   },
   modalTitle: {
-    fontSize: '18px',
+    fontSize: 16,
     fontWeight: '600',
-    color: '#333333',
+    color: '#373A3D',
     margin: 0
   },
   closeButton: {
-    width: '32px',
-    height: '32px',
+    width: 24,
+    height: 24,
     borderRadius: '50%',
     backgroundColor: '#E5E5E5',
     border: 'none',
@@ -44,11 +43,11 @@ export const styles = {
     cursor: 'pointer'
   },
   closeButtonText: {
-    fontSize: '18px',
+    fontSize: '20px',
     color: '#666',
     lineHeight: 1
-  },
-  modalContent: {
-    padding: '16px'
   }
+  // modalContent: {
+  //   padding: '16px'
+  // }
 }

@@ -7,11 +7,10 @@ import {  useMutation, useQueryClient } from '@tanstack/react-query'
 import { getImage, SVGS } from '@poker-shots/assets'
 import { styles } from './edit-tags.style'
 import DraggableFlatList from 'react-native-draggable-flatlist'
-import WebModal from '../../components/web-modal'
 import { useNavigation } from '@react-navigation/native'
 
 export const EditTagsScreen: React.FC = (props) => {
-  const {data, isWeb} = props?.route?.params || {}
+  const {data} = props?.route?.params || {}
 
   const queryClient = useQueryClient()
   const [tagState, setTagState] = useState({
@@ -24,19 +23,7 @@ export const EditTagsScreen: React.FC = (props) => {
 
   const [draggableData, setDraggableData] = useState(data || [])
   const [prevData, setPrevData] = useState(data || [])
-  const [isModalOpen, setIsModalOpen] = useState(true)
-  // const [isEditModalOpen, setIsEditModalOpen] = useState(!!editingTag)
   const navigation = useNavigation()
-
-  const closeModal = () => {
-    setIsModalOpen(false)
-    return navigation.goBack()
-  }
-
-  // const closeEditModal = () => {
-  //   setIsEditModalOpen(false)
-  //   return navigation.goBack()
-  // }
 
   const handleTagStateUpdate = (updates: Partial<typeof tagState>) => {
     setTagState((prev) => ({ ...prev, ...updates }))
@@ -160,40 +147,6 @@ export const EditTagsScreen: React.FC = (props) => {
     }
   }, [])
 
-  // const handleEditTag = (tag: Tag) => {
-  //   handleTagStateUpdate({
-  //     editingTag: tag,
-  //     newTagName: tag.tag
-  //   })
-  // }
-
-  // const handleSaveTag = () => {
-  //   editTagMutation.mutate()
-  // }
-
-  // const handleCancelEdit = () => {
-  //   handleTagStateUpdate({
-  //     editingTag: null,
-  //     newTagName: ''
-  //   })
-  // }
-
-  // const handleDeleteTag = (tag: Tag) => {
-  //   handleTagStateUpdate({
-  //     deletingTag: tag
-  //   })
-  // }
-
-  // const handleConfirmDelete = () => {
-  //   deleteTagMutation.mutate()
-  // }
-
-  // const handleCancelDelete = () => {
-  //   handleTagStateUpdate({
-  //     deletingTag: null
-  //   })
-  // }
-
   const getDeleteCountLabel = (deletingTagName, deletingCount) => {
     if (deletingCount === 0) {
       return <Text style={styles.ModalBody}>Do you want to continue?</Text>
@@ -259,78 +212,25 @@ export const EditTagsScreen: React.FC = (props) => {
 
   const hasChanged =  JSON.stringify(prevData) !== JSON.stringify(draggableData)
 
-  const renderWebData = () => (
-    <>
-      <View>
-        <DraggableFlatList
-          data={draggableData || []}
-          renderItem={renderItem}
-          activationDistance={10}
-          onDragEnd={({ data }) => setDraggableData(data)}
-          keyExtractor={(item, index) => `${index}_${item.id}`}
-          contentContainerStyle={styles.TagContainer}
-          showsVerticalScrollIndicator={false}
-          ListEmptyComponent={EmptyView}
-        />
-      </View>
-      <View style={styles.ButtonContainer}>
-        <View style={styles.ModalButtonInnerContainer} >
-          <View style={styles.ResetButton}>
-            <CustomTouchableOpacity style={styles.ResetChangesButtonContainer} onPress={onClickReset}>
-              <Text style={styles.ResetFilter}>Reset</Text>
-            </CustomTouchableOpacity>
-          </View>
-          <View style={styles.ApplyButton}>
-            <CustomTouchableOpacity style={(!hasChanged || isSaving) ? styles.DisabledButton : styles.ApplyChangesButtonContainer} onPress={onClickAppy}>
-              <Text style={[styles.ApplyFilter, (!hasChanged || isSaving) && styles.DisabledText]}>{isSaving ? 'Saving...' : 'Save'}</Text>
-            </CustomTouchableOpacity>
-          </View>
-        </View>
-      </View></>
-  )
-
-  // const renderEditData = () => {
-  //   <View style={styles.ModalContent}>
-  //     <Text style={styles.ModalTitle}>Edit Your Tag</Text>
-  //     <TextInput
-  //       style={styles.ModalInput}
-  //       value={newTagName}
-  //       onChangeText={(text) => handleTagStateUpdate({ newTagName: text })}
-  //       placeholder="Tag name"
-  //     />
-  //     <View style={styles.ModalButtonContainer}>
-  //       <CustomTouchableOpacity style={styles.EditModal} onPress={() => handleTagUpdates(null, 'cancel')}>
-  //         <Text style={styles.BtnCancel}>Cancel</Text>
-  //       </CustomTouchableOpacity>
-  //       <CustomTouchableOpacity style={styles.ModalButton} onPress={() => handleTagUpdates(editingTag, 'save')}>
-  //         <Text style={styles.ModalButtonText}>{isEditingTagLoading ? 'Saving tag...' : 'Save'}</Text>
-  //       </CustomTouchableOpacity>
-  //     </View>
-  //   </View>
-  // }
-
   return (
     <View style={styles.Container}>
-      {isWeb
-        ? <WebModal title='Edit/Reorder Tags' isOpen={isModalOpen}
-          onClose={closeModal} children={renderWebData()}/>
-        : <View style={styles.DraggableContainer}>
-          <ScreenHeader title={'Edit Tags'} />
-          <View>
-            <DraggableFlatList
-              data={draggableData || []}
-              renderItem={renderItem}
-              activationDistance={10}
-              onDragEnd={({ data }) => setDraggableData(data)}
-              keyExtractor={(item, index) => `${index}_${item.id}`}
-              contentContainerStyle={styles.TagContainer}
-              showsVerticalScrollIndicator={false}
-              ListEmptyComponent={EmptyView}
-            />
-          </View>
-        </View>}
+      <View style={styles.DraggableContainer}>
+        <ScreenHeader title={'Edit Tags'} />
+        <View>
+          <DraggableFlatList
+            data={draggableData || []}
+            renderItem={renderItem}
+            activationDistance={10}
+            onDragEnd={({ data }) => setDraggableData(data)}
+            keyExtractor={(item, index) => `${index}_${item.id}`}
+            contentContainerStyle={styles.TagContainer}
+            showsVerticalScrollIndicator={false}
+            ListEmptyComponent={EmptyView}
+          />
+        </View>
+      </View>
 
-      {!isWeb && <View style={styles.ButtonContainer}>
+      <View style={styles.ButtonContainer}>
         <View style={styles.ModalButtonInnerContainer} >
           <View style={styles.ResetButton}>
             <CustomTouchableOpacity style={styles.ResetChangesButtonContainer} onPress={onClickReset}>
@@ -343,9 +243,9 @@ export const EditTagsScreen: React.FC = (props) => {
             </CustomTouchableOpacity>
           </View>
         </View>
-      </View>}
+      </View>
 
-      {editingTag && !isWeb && (
+      {editingTag && (
         <Modal visible={!!editingTag} animationType='slide' transparent>
           <KeyboardAvoidingView style={styles.ModalContainer} behavior={platformBehaviour}>
             <View style={styles.ModalContent}>
@@ -368,8 +268,6 @@ export const EditTagsScreen: React.FC = (props) => {
           </KeyboardAvoidingView>
         </Modal>
       )}
-
-      {/* {isWeb && <WebModal title='Edit your tag' isOpen={isEditModalOpen} onClose={closeEditModal} children={renderEditData()} />} */}
 
       {deletingTag && (
         <Modal visible={!!deletingTag} animationType="slide" transparent>

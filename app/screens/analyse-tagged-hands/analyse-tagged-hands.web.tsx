@@ -31,6 +31,8 @@ import { ScreensMap } from '@poker-shots/constants'
 import WebHeader from '../../components/web-header'
 import { webStyles } from './analyse-tagged-hands.module.styles'
 import { HandInfo } from '../hand-info'
+import ReorderModal  from './components/reorder-modal'
+import WebModal from '../../components/web-modal'
 
 const PBLogoComponent = () => <CustomImage source={getImage('pb_logo')} style={styles.FilterItemImage} />
 
@@ -85,9 +87,12 @@ export const AnalyseTaggedHands = () => {
   const [selectedFilter, setSelectedFilter] = useState<string[]>([ALL_FILTER.name])
   const [handData, setHandData] = useState({})
   const sortingModalRef = useRef(null)
-  const navigation = useNavigation()
   const isWeb = getIsWeb()
+  const [isModalOpen, setIsModalOpen] = useState(false)
 
+  const closeModal = () => {
+    setIsModalOpen(false)
+  }
   const fetchAnalyzedTaggedHandsFilters = async (): Promise<AnalyzedTaggedHandsFilterResponse> => {
     const payload = {
       user_id: AppConfig.userId
@@ -129,7 +134,8 @@ export const AnalyseTaggedHands = () => {
   const getAnalyzedTaggedHandsData = useMemo(
     () => {
       const analyzedTaggedHands = analyzedTaggedHandsList?.pages.flatMap((page) => page?.records) || []
-      setHandData(analyzedTaggedHands?.[0])
+      if ((handData && Object.keys(handData).length === 0) || !handData){ setHandData(analyzedTaggedHands?.[0])}
+
       return analyzedTaggedHands },
     [analyzedTaggedHandsList]
   )
@@ -169,7 +175,7 @@ export const AnalyseTaggedHands = () => {
   )
   //TODO: [Chirayu] Icons have bg behind
   const ScreenHeaderRightComponent = () => (
-    <CustomTouchableOpacity style={webStyles.EditIcon} onPress={() => navigation.navigate(ScreensMap.EditDeleteTags.name, {data, isLoading, isWeb})}>
+    <CustomTouchableOpacity style={webStyles.EditIcon} onPress={() => setIsModalOpen(true)}>
       <SVGS.EditIcon />
       <Text style={styles.EditIconText}>{'Edit/Reorder'}</Text>
     </CustomTouchableOpacity>
@@ -214,7 +220,7 @@ export const AnalyseTaggedHands = () => {
 
   return (
     <>
-      <View style={styles.Container}>
+      <View style={webStyles.Container}>
         <WebHeader title={AnalyseTaggedHandsStatic.screenHeaderTitle} rightComponent={<ScreenHeaderRightComponent />}/>
         <View style={styles.FilterContainer}>
           {isLoading
@@ -255,6 +261,10 @@ export const AnalyseTaggedHands = () => {
         selectedSortCategory={selectedSortCategory}
         updateSelectedSortCategory={updateSelectedSortCategory}
       />
+      <WebModal title='Edit/Reorder Tags' isOpen={isModalOpen}
+        onClose={closeModal}>
+        <ReorderModal data={data} closeModal={closeModal}/>
+      </WebModal>
     </>
   )
 }

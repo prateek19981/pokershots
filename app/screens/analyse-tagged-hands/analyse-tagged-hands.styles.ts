@@ -35,6 +35,11 @@ export const styles = StyleSheet.create({
     overflow: 'scroll'
   } as ViewStyle,
 
+  ReorderModalConatiner: {
+    flex: 1,
+    backgroundColor: colors.palette.white
+  },
+
   HandsAndSortButtonContainer: {
     paddingTop: 24,
     paddingHorizontal: 16,
