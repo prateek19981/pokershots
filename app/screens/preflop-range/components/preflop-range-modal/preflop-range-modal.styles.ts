@@ -3,6 +3,7 @@ import { Device } from '@poker-shots/utils'
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 
 const MODAL_HEIGHT = Device.screenHeight * 0.45
+const isWeb = Device.isWeb
 
 export const styles = StyleSheet.create({
   ModalContainer: {
@@ -18,6 +19,11 @@ export const styles = StyleSheet.create({
     paddingVertical: 9
   } as ViewStyle,
 
+  ContainerWeb: {
+    height: 330,
+    backgroundColor: colors.palette.white
+  } as ViewStyle,
+
   HeaderText: {
     fontSize: 14,
     fontFamily: fonts.semibold,
@@ -31,7 +37,7 @@ export const styles = StyleSheet.create({
 
   FilterContainer: {
     flexGrow: 0,
-    marginTop: 12
+    marginTop: isWeb ? 0 : 12
   } as ViewStyle,
 
   PreflopActionsContainer: {

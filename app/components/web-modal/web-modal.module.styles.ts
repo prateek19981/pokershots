@@ -1,6 +1,8 @@
+import { palette } from '../../theme/palette'
 export const styles = {
   modalOverlay: {
     position: 'fixed',
+    width: '100%',
     top: 0,
     left: 0,
     right: 0,
@@ -9,10 +11,11 @@ export const styles = {
     display: 'flex',
     justifyContent: 'center',
     alignItems: 'center',
-    zIndex: 1000
+    zIndex: 1000,
+    justifySelf: 'flex-end'
   },
   modalContainer: {
-    width: 360,
+    width: 'auto',
     maxWidth: 500,
     backgroundColor: 'white',
     borderRadius: 16,
@@ -46,8 +49,16 @@ export const styles = {
     fontSize: '20px',
     color: '#666',
     lineHeight: 1
+  },
+  closeButtonPreflopText: {
+    color: palette.white,
+    backgroundColor: palette.blue005
+  },
+  closeButtonPreflop: {
+    marginLeft: 'auto',
+    color: palette.white,
+    cursor: 'pointer',
+    transform: 'scale(1.5)'
   }
-  // modalContent: {
-  //   padding: '16px'
-  // }
+
 }
