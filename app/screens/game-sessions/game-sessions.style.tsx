@@ -27,6 +27,11 @@ export const styles = StyleSheet.create({
     fontWeight: '800'
   } as TextStyle,
 
+  CustomContainer: {
+    marginRight: 16,
+    width: '24%'
+  },
+
   HomeDetailsContainer: { flex: 1 },
 
   FilterContainer: {

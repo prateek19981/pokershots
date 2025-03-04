@@ -123,7 +123,7 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
   }
   const sessionsInfoBoxData = isTournament
     ? getTournamentInfoBoxData(tournamentSummaryData, INFO_BOX_WIDTH, INFO_BOX_HEIGHT, styles.InfoBoxTitle, styles.InfoBoxValue)
-    : getCashInfoBoxData(playerData, INFO_BOX_WIDTH, INFO_BOX_HEIGHT, styles.InfoBoxTitle, styles.InfoBoxValue)
+    : getCashInfoBoxData(playerData, INFO_BOX_WIDTH, INFO_BOX_HEIGHT, styles.InfoBoxTitle, styles.InfoBoxValue, styles.CustomContainer)
   const filterParams = useMemo(() => getFilterParams(filterSortingDetails, isTournament), [filterSortingDetails])
   const fetchCashgameSessions = async ({ pageParam }): Promise<CashgameSessionsData> => {
     const result = await Api.getCashgameSessions({

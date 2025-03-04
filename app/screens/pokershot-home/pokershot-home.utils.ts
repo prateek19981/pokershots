@@ -96,7 +96,8 @@ export const getCashInfoBoxData = (
   width?: number,
   height?: number,
   customInfoBoxTitleStyle?: StyleProp<TextStyle>,
-  customInfoBoxValueStyle?: StyleProp<TextStyle>
+  customInfoBoxValueStyle?: StyleProp<TextStyle>,
+  customInfoBoxContainerStyle?: StyleProp<TextStyle>
 ) => [
   {
     title: CASH_INFO_BOX.SESSIONS_PLAYED,
@@ -105,7 +106,8 @@ export const getCashInfoBoxData = (
     height,
     backgroundColor: colors.palette.purpleAFF,
     customInfoBoxTitleStyle,
-    customInfoBoxValueStyle
+    customInfoBoxValueStyle,
+    customInfoBoxContainerStyle
   },
   {
     title: CASH_INFO_BOX.TOP_HAND,
@@ -116,7 +118,8 @@ export const getCashInfoBoxData = (
     isTopHand: true,
     backgroundColor: colors.palette.green9B0,
     customInfoBoxTitleStyle,
-    customInfoBoxValueStyle
+    customInfoBoxValueStyle,
+    customInfoBoxContainerStyle
   },
   {
     title: CASH_INFO_BOX.HANDS_PLAYED,
@@ -126,7 +129,8 @@ export const getCashInfoBoxData = (
     isDecorator: data?.totalHands === '0' ? false : true,
     backgroundColor: colors.palette.yellowFAF,
     customInfoBoxTitleStyle,
-    customInfoBoxValueStyle
+    customInfoBoxValueStyle,
+    customInfoBoxContainerStyle
   },
   {
     title: CASH_INFO_BOX.WIN_RATE,
@@ -135,6 +139,7 @@ export const getCashInfoBoxData = (
     height,
     backgroundColor: colors.palette.redFFC,
     customInfoBoxTitleStyle,
-    customInfoBoxValueStyle
+    customInfoBoxValueStyle,
+    customInfoBoxContainerStyle
   }
 ]

@@ -7,8 +7,7 @@ const CARD_HEIGHT = 30
 export const webStyles = StyleSheet.create({
   InfoBoxes: {
     flexDirection: 'row',
-    width: '100%',
-    gap: 16
+    width: '100%'
   },
   Value: {
     fontSize: 24,
