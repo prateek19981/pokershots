@@ -1,5 +1,5 @@
-import React, { ForwardedRef, forwardRef, memo, useCallback, useEffect, useImperativeHandle, useRef } from 'react'
-import { TouchableOpacity, View } from 'react-native'
+import React, { ForwardedRef, forwardRef, memo, useCallback, useEffect, useImperativeHandle, useRef, useState } from 'react'
+import { FlexAlignType, TouchableOpacity, View } from 'react-native'
 
 import Animated, { Extrapolation, interpolate, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated'
 
@@ -92,27 +92,17 @@ const SwitchInternal = forwardRef((props: SwitchProps, ref: ForwardedRef<SwitchR
   const switchRef = useRef<TouchableOpacity>(null)
   const currentStateRef = useRef<boolean>(value)
 
-  const setColor = useRef(() => {
-    switchRef.current?.setNativeProps({
-      style: !currentStateRef.current
-        ? { alignItems: 'flex-start', backgroundColor: inActiveTrackColor }
-        : { alignItems: 'flex-end', backgroundColor: activeTrackColor }
-    })
-  }).current
-
-  useEffect(() => {
-    setColor()
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [])
+  const getToggleColor = () => !value
+    ? { alignItems: 'flex-start' as FlexAlignType, backgroundColor: inActiveTrackColor }
+    : { alignItems: 'flex-end' as FlexAlignType, backgroundColor: activeTrackColor }
 
   const setValue = useCallback(
     (val: boolean, shouldVibrate = true) => {
       currentStateRef.current = val
       shouldVibrate && AppHaptics.impactAsync(AppHaptics.ImpactFeedbackStyle.Medium)
-      setColor()
       onValueChange && onValueChange(currentStateRef.current)
     },
-    [onValueChange, setColor]
+    [onValueChange]
   )
 
   useImperativeHandle(ref, () => ({ setValue }))
@@ -131,7 +121,7 @@ const SwitchInternal = forwardRef((props: SwitchProps, ref: ForwardedRef<SwitchR
     <CustomTouchableOpacity
       ref={switchRef}
       {...props}
-      style={[styles.Container, { backgroundColor: currentStateRef.current ? activeTrackColor : inActiveTrackColor }, style]}
+      style={[styles.Container, style, getToggleColor()]}
       onPress={onPress}
       activeOpacity={1}
       disabled={disabled}
