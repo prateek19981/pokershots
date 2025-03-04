@@ -35,6 +35,15 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.white
   } as ViewStyle,
 
+  CustomModalOverlay: {
+    width: '100%',
+    justifySelf: 'flex-end'
+  },
+
+  CustomModlaContainer: {
+    width: 'auto'
+  },
+
   FilterContainer: {
     flexGrow: 0,
     marginTop: isWeb ? 0 : 12

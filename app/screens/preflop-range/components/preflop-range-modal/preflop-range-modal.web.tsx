@@ -127,7 +127,7 @@ export const PreflopRangeModal = forwardRef(( { onHide }: { onHide?: () => void 
     <WebModal title={`${preflopRangeData?.firstCard}-${preflopRangeData?.secondCard}${
       preflopRangeData?.cardType ? `-${preflopRangeData.cardType}` : ''
     }`
-    } isOpen={isVisible} onClose={hide} headerStyles={{ backgroundColor: palette.blue04, justifyContent: 'center' }} headerTitleStyles={{ color: palette.white, marginLeft: 'auto', height: 32, display: 'flex', alignItems: 'center', fontSize: 16 }} isPreflop={true}>
+    } isOpen={isVisible} onClose={hide} customModalOverlay={styles.CustomModalOverlay} customModlaContainer={styles.CustomModlaContainer} headerStyles={{ backgroundColor: palette.blue04, justifyContent: 'center', padding: '16px' }} headerTitleStyles={{ color: palette.white, marginLeft: 'auto', height: 32, display: 'flex', alignItems: 'center', fontSize: 16 }} isPreflop={true}>
       <View style={styles.ContainerWeb}>
         <ScrollView style={styles.FilterContainer} horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.Padding}>
           <FilterButtonsNew

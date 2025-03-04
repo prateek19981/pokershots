@@ -8,15 +8,17 @@ interface ModalProps {
   children: ReactNode
   headerStyles?: object
   headerTitleStyles?: object
-  isPreflop: boolean
+  isPreflop?: boolean
+  customModalOverlay?: object
+  customModlaContainer?: object
 }
 
-const WebModal: React.FC<ModalProps> = ({ title, isOpen, onClose, headerStyles = {}, headerTitleStyles = {}, isPreflop, children }) => {
+const WebModal: React.FC<ModalProps> = ({ title, isOpen, onClose, headerStyles = {}, headerTitleStyles = {}, isPreflop, children, customModalOverlay = {}, customModlaContainer = {} }) => {
   if (!isOpen) return null
 
   return (
-    <div style={styles.modalOverlay}>
-      <div style={styles.modalContainer}>
+    <div style={{...styles.modalOverlay, ...customModalOverlay}}>
+      <div style={{...styles.modalContainer, ...customModlaContainer}}>
         <div style={{...styles.modalHeader, ...headerStyles}}>
           <h2 style={{...styles.modalTitle, ...headerTitleStyles}}>{title}</h2>
           {!isPreflop

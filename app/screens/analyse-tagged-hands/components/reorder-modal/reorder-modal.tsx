@@ -256,7 +256,7 @@ export const ReorderModal = (props) => {
           </View>
         </View>
       </View>
-      { isEditModalOpen && <WebModal title='Edit your tag' isOpen={isEditModalOpen}
+      { isEditModalOpen && <WebModal title='Edit your tag' isOpen={isEditModalOpen} headerStyles={styles.EditExtendedHeader}
         onClose={onCloseEditModal}>
         <View style={styles.ModalContent}>
           <TextInput
@@ -275,7 +275,7 @@ export const ReorderModal = (props) => {
           </View>
         </View>
       </WebModal>}
-      { isDeleteModalOpen && <WebModal title='' isOpen={isDeleteModalOpen}
+      { isDeleteModalOpen && <WebModal title='' isOpen={isDeleteModalOpen} headerStyles={styles.DeleteExtendedHeader}
         onClose={onCloseDeleteModal}>
         <View style={styles.ModalContainer}>
           <View style={styles.ModalContent}>
@@ -284,7 +284,7 @@ export const ReorderModal = (props) => {
             </View>
             {getDeleteCountLabel(deletingTagName, deletingCount)}
             <View style={styles.ModalButtonContainer}>
-              <CustomTouchableOpacity style={styles.EditModal} onPress={() => onCloseDeleteModal}>
+              <CustomTouchableOpacity style={styles.EditModal} onPress={onCloseDeleteModal}>
                 <Text style={styles.ModalCancelBtn}>Cancel</Text>
               </CustomTouchableOpacity>
               <CustomTouchableOpacity style={styles.ModalButton} onPress={() => handleTagUpdates(deletingTag, 'confirm')}>
