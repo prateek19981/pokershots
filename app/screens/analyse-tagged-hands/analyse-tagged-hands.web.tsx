@@ -260,7 +260,7 @@ export const AnalyseTaggedHands = () => {
         selectedSortCategory={selectedSortCategory}
         updateSelectedSortCategory={updateSelectedSortCategory}
       />
-      <WebModal title='Edit/Reorder Tags' isOpen={isModalOpen}
+      <WebModal title='Edit/Reorder Tags' isOpen={isModalOpen} headerStyles={webStyles.ExtendedHeader}
         onClose={closeModal}>
         <ReorderModal data={data} closeModal={closeModal}/>
       </WebModal>

@@ -18,6 +18,11 @@ export const webStyles = StyleSheet.create({
     fontStyle: 'normal'
   },
 
+  ExtendedHeader: {
+    padding: 16,
+    paddingBottom: 0
+  },
+
   CustomInfoBoxValueStyle: {
     fontSize: 24,
     fontWeight: '700',

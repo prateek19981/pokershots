@@ -2,7 +2,6 @@ import { palette } from '../../theme/palette'
 export const styles = {
   modalOverlay: {
     position: 'fixed',
-    width: '100%',
     top: 0,
     left: 0,
     right: 0,
@@ -11,11 +10,11 @@ export const styles = {
     display: 'flex',
     justifyContent: 'center',
     alignItems: 'center',
-    zIndex: 1000,
-    justifySelf: 'flex-end'
+    zIndex: 1000
   },
   modalContainer: {
-    width: 'auto',
+    width: 360,
+    maxHeight: 540,
     maxWidth: 500,
     backgroundColor: 'white',
     borderRadius: 16,
@@ -25,8 +24,7 @@ export const styles = {
   modalHeader: {
     display: 'flex',
     justifyContent: 'space-between',
-    alignItems: 'center',
-    padding: '16px'
+    alignItems: 'center'
   },
   modalTitle: {
     fontSize: 16,

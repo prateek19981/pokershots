@@ -56,7 +56,8 @@ export const styles = StyleSheet.create({
   TagContainer: {
     flexGrow: 1,
     marginTop: 16,
-    paddingHorizontal: 16
+    paddingHorizontal: 16,
+    overflow: 'scroll'
   },
 
   TagItem: {
@@ -148,6 +149,15 @@ export const styles = StyleSheet.create({
     padding: 4,
     justifyContent: 'flex-end',
     marginTop: 8
+  },
+
+  DeleteExtendedHeader: {
+    padding: 16,
+    paddingBottom: 0
+  },
+
+  EditExtendedHeader: {
+    padding: 16
   },
 
   ModalButtonContainer: {
