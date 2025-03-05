@@ -33,6 +33,8 @@ import { webStyles } from './analyse-tagged-hands.module.styles'
 import { HandInfo } from '../hand-info'
 import ReorderModal  from './components/reorder-modal'
 import WebModal from '../../components/web-modal'
+import { HandTaggingModal } from '../../components/hand-listing-card/hand-tagging-modal/hand-listing-modal.web'
+import { TagCreationErrorModal } from '../../components/hand-listing-card/tag-creation-error-modal/tag-creation-error-modal.web'
 
 const PBLogoComponent = () => <CustomImage source={getImage('pb_logo')} style={styles.FilterItemImage} />
 
@@ -86,13 +88,44 @@ export const AnalyseTaggedHands = () => {
   const [selectedSortCategory, setSelectedSortCategory] = useState<SORT_CATEGORIES>(SORT_CATEGORIES.LATEST_TO_OLDEST)
   const [selectedFilter, setSelectedFilter] = useState<string[]>([ALL_FILTER.name])
   const [handData, setHandData] = useState({})
+  const [editingTag, setEditingTag] = useState(false)
+  const [isTagBookmarked, setIsTagBookmarked] = useState(false)
   const sortingModalRef = useRef(null)
   const isWeb = getIsWeb()
   const [isModalOpen, setIsModalOpen] = useState(false)
+  const [handId, setHandId] = useState()
+  const [isTagCreationErrorModalVisible, setIsTagCreationErrorModalVisible] = useState(false)
 
   const closeModal = () => {
     setIsModalOpen(false)
   }
+  const onOpenReorderModal = () => {
+    setIsModalOpen(true)
+  }
+  const onUpdateIsEditingTag = () => {
+    setEditingTag(false)
+  }
+
+  const onClickHandId = (handId) => {
+    setHandId(handId)
+  }
+
+  const onBookmarkClick = () => {
+    setEditingTag(true)
+  }
+
+  const onCloseIsTagCreationErrorModalVisible = () => {
+    setIsTagCreationErrorModalVisible(false)
+  }
+
+  const onUpdateIsTagCreationErrorModalVisible = () => {
+    setIsTagCreationErrorModalVisible(true)
+  }
+
+  const handleSaveBookmark = (isBookMarked = false) => {
+    setIsTagBookmarked(isBookMarked)
+  }
+
   const fetchAnalyzedTaggedHandsFilters = async (): Promise<AnalyzedTaggedHandsFilterResponse> => {
     const payload = {
       user_id: AppConfig.userId
@@ -148,7 +181,7 @@ export const AnalyseTaggedHands = () => {
 
   const renderItem = useCallback(({ item }): React.ReactElement => {
     if (!item) return <></>
-    return <HandListingCard data={item} showHandPlayIcon={true} isWeb={isWeb} onHandleHandClick={onClickHand} />
+    return <HandListingCard data={item} showHandPlayIcon={true} onClickHandId={onClickHandId} isWeb={isWeb} onHandleHandClick={onClickHand} onBookmarkClick={onBookmarkClick} isTagBookmarked={isTagBookmarked} />
   }, [])
 
   const onSortingModalShow = useRef(() => {
@@ -175,7 +208,7 @@ export const AnalyseTaggedHands = () => {
   )
   //TODO: [Chirayu] Icons have bg behind
   const ScreenHeaderRightComponent = () => (
-    <CustomTouchableOpacity style={webStyles.EditIcon} onPress={() => setIsModalOpen(true)}>
+    <CustomTouchableOpacity style={webStyles.EditIcon} onPress={() => onOpenReorderModal}>
       <SVGS.EditIcon />
       <Text style={styles.EditIconText}>{'Edit/Reorder'}</Text>
     </CustomTouchableOpacity>
@@ -260,9 +293,23 @@ export const AnalyseTaggedHands = () => {
         selectedSortCategory={selectedSortCategory}
         updateSelectedSortCategory={updateSelectedSortCategory}
       />
-      <WebModal title='Edit/Reorder Tags' isOpen={isModalOpen} headerStyles={webStyles.ExtendedHeader}
-        onClose={closeModal}>
+      <WebModal title='Edit/Reorder Tags' isOpen={isModalOpen} headerStyles={webStyles.ExtendedHeader} onClose={closeModal}>
         <ReorderModal data={data} closeModal={closeModal}/>
+      </WebModal>
+      <WebModal isOpen={editingTag} onClose={onUpdateIsEditingTag} headerStyles={webStyles.ExtendedHeader} shouldShowDeleteIcon={false}>
+        <HandTaggingModal
+          editingTag={editingTag}
+          onUpdateIsTagCreationErrorModalVisible={onUpdateIsTagCreationErrorModalVisible}
+          handId={handId}
+          onSaveBookmark={handleSaveBookmark}
+          onUpdateIsEditingTag={onUpdateIsEditingTag}
+        />
+      </WebModal>
+      <WebModal isOpen={isTagCreationErrorModalVisible} onClose={onCloseIsTagCreationErrorModalVisible} shouldShowDeleteIcon={false}>
+        <TagCreationErrorModal
+          onCloseIsTagCreationErrorModalVisible={onCloseIsTagCreationErrorModalVisible}
+          onOpenReorderModal={onOpenReorderModal}
+        />
       </WebModal>
     </>
   )

@@ -55,6 +55,9 @@ interface HandListingCardProps {
   showHandPlayIcon: boolean
   isWeb?: boolean
   onHandleHandClick?: any
+  isTagBookmarked?: any
+  onBookmarkClick?: any
+  onClickHandId?: (handId: string) => void
 }
 
 type NavigationType = NativeStackNavigationProp<RootStackParamList, 'HandInfoScreen'>
