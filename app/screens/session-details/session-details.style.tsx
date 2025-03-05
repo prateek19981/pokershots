@@ -9,6 +9,11 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.white
   },
 
+  SessionContainer: {
+    backgroundColor: colors.screenBackgroundColorHigh,
+    padding: 16
+  },
+
   HandItemContainer: {
     width: '50%'
   },
@@ -32,6 +37,13 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   HeaderContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    padding: 16
+  } as ViewStyle,
+
+  WebHeaderContainer: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',

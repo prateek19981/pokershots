@@ -12,14 +12,12 @@ import { useNavigation } from '@react-navigation/native'
 import { RootStackParamList, ScreensMap } from '@poker-shots/constants'
 import { ActivityIndicator, Text, View } from 'react-native'
 import { DoubleDeckerCard } from '../double-decker-card'
-import { HandTaggingModal } from './hand-tagging-modal/hand-listing-modal.web'
 import { NativeStackNavigationProp } from '@react-navigation/native-stack'
 import { Api } from '../../services/api/api'
 import { useQuery } from '@tanstack/react-query'
 import { CustomTouchableOpacity } from '../custom-touchable-opacity'
 import * as Clipboard from 'expo-clipboard'
 import {getMaskedHandId} from './hand-listing-card.helper'
-import WebModal from '../web-modal'
 
 const copyHandIdToClipboard = async (handId: string) => {
   Clipboard.setStringAsync(handId)

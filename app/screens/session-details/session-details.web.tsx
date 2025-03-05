@@ -194,7 +194,7 @@ export const SessionDetails: React.FC = () => {
   }, [])
 
   const ListHeader = ({ count }): ReactElement => (
-    <View style={styles.HeaderContainer}>
+    <View style={styles.WebHeaderContainer}>
       <Text style={styles.HeaderTitle}>{`Hands ${count ? `(${count})` : ''}`}</Text>
       <CustomTouchableOpacity onPress={openModal}>
         <View style={styles.FilterButton}>
