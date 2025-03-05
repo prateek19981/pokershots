@@ -24,12 +24,15 @@ export const HandInfo: React.FC<IHandInfo> = (props) => {
   const { handData} = route?.params || info || {}
 
   const fetchHandInfoDetails = async (): Promise<HandInfoDetailsResponse> => {
-    const result = await Api.getHandInfoDetails({
-      hand_id: handData?.handId,
-      user_id: AppConfig?.userId,
-      big_blind: handData?.bigBlind
-    })
-    return result?.msg as HandInfoDetailsResponse
+    const bigBlind = (handData?.bigBlind || handData?.big_blind)
+    const handId = handData?.handId || handData?.hand_id
+    if ( bigBlind && handId){
+      const result = await Api.getHandInfoDetails({
+        hand_id: handId,
+        user_id: AppConfig?.userId,
+        big_blind: bigBlind
+      })
+      return result?.msg as HandInfoDetailsResponse}
   }
 
   const { data, isLoading, isError } = useQuery<HandInfoDetailsResponse>({

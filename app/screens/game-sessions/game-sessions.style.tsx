@@ -189,7 +189,15 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.grayF9,
     paddingVertical: 16
   },
+  WebChartHeaderContainer: {
+    justifyContent: 'flex-start',
+    backgroundColor: colors.palette.grayF9
+  },
   verticalHeader: {
     width: Device.screenHeight
+  },
+
+  sessionDetailsHeader: {
+    paddingTop: 0
   }
 })

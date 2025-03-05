@@ -268,7 +268,9 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
     )
   const renderListHeaderComponents = () => (
     <View style={styles.ListHeaderContainer}>
-      {HomeDetailComponent}
+      <View style={{paddingBottom: '32px'}}>
+        {HomeDetailComponent}
+      </View>
       <ProfitLossChart
         startDate={filters.startDate}
         endDate={filters.endDate}

@@ -9,9 +9,13 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.white
   },
 
-  SessionContainer: {
-    backgroundColor: colors.screenBackgroundColorHigh,
-    padding: 16
+  HandItemContainer: {
+    width: '50%'
+  },
+
+  ItemContainer: {
+    flexDirection: 'row',
+    flex: 1
   },
 
   SummaryContainer: {
@@ -31,7 +35,8 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    padding: 16
+    padding: 16,
+    width: '50%'
   } as ViewStyle,
 
   HeaderTitle: {

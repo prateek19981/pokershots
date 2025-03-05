@@ -111,7 +111,6 @@ export const ProfitLossChart = ({
       </CustomTouchableOpacity>
     </View>
   )
-  console.log('width', Device.screenWidth)
   const ChartComponent = useMemo(
     () =>
     {
@@ -121,7 +120,7 @@ export const ProfitLossChart = ({
           <ShimmerCardLoader />
         )
         : (
-          <View style={[styles.ChartHeaderContainer, isExpanded && styles.verticalHeader, { $$css: true, _: classes.HeaderContainer }]}>
+          <View style={[styles.WebChartHeaderContainer, isExpanded && styles.verticalHeader]}>
             <ProfitLossHeader
               isShowTypeButton={isShowTypeButton}
               isTournament={isTournament}
