@@ -54,6 +54,18 @@ export const styles = StyleSheet.create({
     paddingHorizontal: 16
   } as ViewStyle,
 
+  PreflopActionsContainerWeb: {
+    marginVertical: 4,
+    paddingHorizontal: 16,
+    marginTop: 16
+
+  },
+
+  WebFilterContainer: {
+    marginTop: 8
+
+  },
+
   PreflopActionsHeading: {
     fontSize: 14,
     fontFamily: fonts.bold,
@@ -103,6 +115,10 @@ export const styles = StyleSheet.create({
     borderRadius: 20
   } as ViewStyle,
 
+  PreflopActionSubTextContainerWeb: {
+    marginBottom: 16
+
+  } as ViewStyle,
   PreflopActionSubText: {
     fontSize: 10,
     fontFamily: fonts.regular,

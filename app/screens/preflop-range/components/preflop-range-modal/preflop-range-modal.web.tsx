@@ -56,7 +56,7 @@ const PreflopActionsComponent = (props: PreflopActionsComponentProps): JSX.Eleme
     { key: PREFLOP_ACTIONS_ENUM.THREE_BET, value: preflopActionData?.threeBet }
   ]
   return (
-    <View style={styles.PreflopActionsContainer}>
+    <View style={styles.PreflopActionsContainerWeb}>
       <Text style={styles.PreflopActionsHeading}>{headingText}</Text>
       <View style={styles.PreflopActionsItemContainer}>
         {preflopActions.map((item: PreflopAction, index: number) => (
@@ -69,7 +69,7 @@ const PreflopActionsComponent = (props: PreflopActionsComponentProps): JSX.Eleme
           </View>
         ))}
       </View>
-      <View style={styles.PreflopActionSubTextContainer}>
+      <View style={[styles.PreflopActionSubTextContainer, styles.PreflopActionSubTextContainerWeb]}>
         <Text style={styles.PreflopActionSubText}>{`${PreflopActionSubText?.subText1 || 'You were dealt'}`}</Text>
         <Text style={[styles.PreflopActionSubText, styles.PreflopActionSubTextBold]}>{`${preflopActionData?.cardCount || 0} `}</Text>
         <Text style={styles.PreflopActionSubText}>{`${PreflopActionSubText?.subText2 || 'times and won '}`}</Text>
@@ -127,15 +127,19 @@ export const PreflopRangeModal = forwardRef(( { onHide }: { onHide?: () => void 
     <WebModal title={`${preflopRangeData?.firstCard}-${preflopRangeData?.secondCard}${
       preflopRangeData?.cardType ? `-${preflopRangeData.cardType}` : ''
     }`
-    } isOpen={isVisible} onClose={hide} customModalOverlay={styles.CustomModalOverlay} customModlaContainer={styles.CustomModlaContainer} headerStyles={{ backgroundColor: palette.blue04, justifyContent: 'center', padding: '16px' }} headerTitleStyles={{ color: palette.white, marginLeft: 'auto', height: 32, display: 'flex', alignItems: 'center', fontSize: 16 }} isPreflop={true}>
+    } isOpen={isVisible} onClose={hide} customModalOverlay={styles.CustomModalOverlay} customModlaContainer={styles.CustomModlaContainer} headerStyles={{ backgroundColor: palette.blue04, justifyContent: 'center', paddingTop: 9, paddingBottom: 4 }} headerTitleStyles={{ color: palette.white, marginLeft: 'auto', height: 32, display: 'flex', alignItems: 'center', fontSize: 16 }} isPreflop={true}>
       <View style={styles.ContainerWeb}>
         <ScrollView style={styles.FilterContainer} horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.Padding}>
-          <FilterButtonsNew
-            filters={PREFLOP_RANGE_MODAL_FILTERS}
-            filterDetails={filterDetails}
-            applyFilter={applyFilter}
-            customTitleStyle={styles.TitleStyle}
-          />
+          <View style={styles.WebFilterContainer}>
+            <FilterButtonsNew
+              filters={PREFLOP_RANGE_MODAL_FILTERS}
+              filterDetails={filterDetails}
+              applyFilter={applyFilter}
+              customTitleStyle={styles.TitleStyle}
+            />
+
+          </View>
+
         </ScrollView>
         <PreflopActionsComponent headingText={'My preflop actions:'} preflopActionData={preflopRangeData?.userCards} />
         <View style={styles.LineBreak} />

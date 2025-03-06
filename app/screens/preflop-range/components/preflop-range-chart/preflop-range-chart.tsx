@@ -13,7 +13,7 @@ interface PreflopRangeChart {
   onItemPress: (...args) => void
 }
 const isWeb = Device.isWeb
-const screenWidth = isWeb &&  window?.innerWidth || 51
+const screenWidth = isWeb &&  window?.innerWidth - 32 || 51
 
 interface PreflopChartCellProps {
   cell: { label: string; filterType: FilterType }
@@ -51,7 +51,7 @@ const PreflopChartCell = memo((props: PreflopChartCellProps) => {
   const [firstCard, secondCard, cardType, position] = cell?.label ?? []
   return (
     <CustomTouchableOpacity
-      style={[styles.CellContainer, { backgroundColor: cellColor, width: dynamicCellWidth }, opacityStyle]}
+      style={[styles.CellContainer, { backgroundColor: cellColor, width: dynamicCellWidth }, opacityStyle, isWeb && { height: 40 }]}
       onPress={() => onItemPress(firstCard, secondCard, cardType, position)}
     >
       {!!cell?.label && <Text style={styles.CellText}>{cell?.label}</Text>}
@@ -78,7 +78,7 @@ export const PreflopRangeChart = memo((props: PreflopRangeChart) => {
   }, [filterDetails])
 
   return (
-    <View>
+    <View style={isWeb && styles.ChartContainer}>
       {chartTable.map((row, rowIdx) => (
         <View key={rowIdx} style={styles.RowContainer}>
           {row.map((cell, colIdx) => (
