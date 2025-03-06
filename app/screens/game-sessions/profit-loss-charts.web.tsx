@@ -1,6 +1,6 @@
 import { Api, AppConfig } from '@poker-shots/services'
 import { useQuery } from '@tanstack/react-query'
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { ProfitLossResponse } from './game-sessions.props'
 import { ButtonTypes, ProfitLossHeader } from './chart-header/chart-header'
 import { SVGS } from '@poker-shots/assets'
@@ -40,6 +40,19 @@ export const ProfitLossChart = ({
   const [isBB, toggleBB] = useState(false)
   const [type, switchType] = useState<keyof typeof ButtonTypes>(ButtonTypes.sessions)
   const isShowTypeButton = !sessionId
+  const componentRef = useRef(null)  // Create a ref to the component
+  const [chartComponentWidth, setChartComponentWidth] = useState(0)  // State to store the width
+
+  // Function to calculate the width of the component
+  const calculateWidth = () => {
+    if (componentRef.current) {
+      setChartComponentWidth(componentRef.current?.getBoundingClientRect().width)  // Get the width
+    }
+  }
+
+  useEffect(() => {
+    calculateWidth()
+  }, [])
   const fetchProfitLossData = async (): Promise<ProfitLossResponse> => {
     const payload = {
       user_id: AppConfig.userId,
@@ -104,23 +117,18 @@ export const ProfitLossChart = ({
       <Text style={styles.ChartHeaderText}>
         Profit & Loss: <Text style={styles.ChartHeaderSubText}>{totalProfitLoss}</Text>
       </Text>
-      <CustomTouchableOpacity onPress={() => {
-        onHandleExpand(!isExpanded)
-      }}>
-        {!isExpanded ? <SVGS.ExpandIcon /> : <SVGS.ShrinkIcon/>}
-      </CustomTouchableOpacity>
     </View>
   )
   const ChartComponent = useMemo(
     () =>
     {
-      const lineChartWidth = isExpanded ? Device.screenHeight : Device.screenHeight - 330
+      const lineChartWidth = isExpanded ? Device.screenHeight : chartComponentWidth || Device.screenHeight - 330
       return (isLoading
         ? (
           <ShimmerCardLoader />
         )
         : (
-          <View style={[styles.WebChartHeaderContainer, isExpanded && styles.verticalHeader]}>
+          <View style={[styles.ChartHeaderContainer, isExpanded && styles.verticalHeader, { $$css: true, _: classes.HeaderContainer }]} ref={componentRef}>
             <ProfitLossHeader
               isShowTypeButton={isShowTypeButton}
               isTournament={isTournament}

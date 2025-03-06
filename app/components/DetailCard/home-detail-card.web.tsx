@@ -6,6 +6,7 @@ import { CustomImageSource } from '../custom-image'
 import { CustomInfoBox } from '../CustomInfoBox'
 import {InfoBoxItemInterface} from '../CustomInfoBox/custom-info-box'
 import { SVGS } from '@poker-shots/assets'
+import classes from './home-detail-card.module.css'
 interface IHomeDetailCardProps {
   period?: string
   timePlayed?: {

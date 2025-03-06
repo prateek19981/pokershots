@@ -21,6 +21,7 @@ interface IFilterButtonProps {
   rightIconName?: string
   label?: string
   customTitleStyle?: ViewStyle
+  customButtonContainer?: object
 }
 
 export interface IFilterButtonRef {
@@ -28,7 +29,8 @@ export interface IFilterButtonRef {
 }
 
 const FilterButtonComponent = forwardRef((props: IFilterButtonProps, ref: Ref<IFilterButtonRef>) => {
-  const { onPress, title, iconPosition, totalFilterCount, filterKey = '', icon, iconStyle, label = '', customTitleStyle } = props
+  const { onPress, title, iconPosition, totalFilterCount, filterKey = '', icon, iconStyle, label = '', customTitleStyle, customButtonContainer = {} } = props
+  console.log({customButtonContainer})
 
   const [isSelected, setIsSelected] = useState(false)
   const animatedValueRef = useRef(0)
@@ -58,7 +60,7 @@ const FilterButtonComponent = forwardRef((props: IFilterButtonProps, ref: Ref<IF
       <CustomTouchableOpacity
         key={filterKey}
         onPress={() => !!onPress && onPress(filterKey, animatedValueRef.current)}
-        style={styles.ButtonContainer}
+        style={{...styles.ButtonContainer, customButtonContainer}}
       >
         <View style={styles.ButtonLeft}>
           {isSelected ? (
@@ -84,7 +86,7 @@ const FilterButtonComponent = forwardRef((props: IFilterButtonProps, ref: Ref<IF
     <CustomTouchableOpacity
       testID={filterKey}
       key={filterKey}
-      style={[styles.ButtonBorder, styles.ButtonBorderNormal, isSelected ? styles.ButtonBorderSelected : styles.ButtonBorderNotSelected]}
+      style={[styles.ButtonBorder, styles.ButtonBorderNormal, isSelected ? styles.ButtonBorderSelected : styles.ButtonBorderNotSelected, customButtonContainer]}
       onPress={() => !!onPress && onPress(filterKey, animatedValueRef.current, label)}
     >
       {icon ? <CustomImage source={icon} style={[styles.FilterIconStyle, iconStyle]} /> : null}

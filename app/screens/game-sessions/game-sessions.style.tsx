@@ -67,7 +67,9 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
     borderTopWidth: 1,
-    borderTopColor: colors.palette.greyE9E
+    borderTopColor: colors.palette.greyE9E,
+    position: 'relative',
+    zIndex: 999
   } as ViewStyle,
 
   HeaderTitle: {
@@ -178,7 +180,9 @@ export const styles = StyleSheet.create({
     zIndex: 100
   },
   ListHeaderContainer: {
-    marginTop: HEADER_HEIGHT + 9
+    marginTop: HEADER_HEIGHT + 9,
+    position: 'relative',
+    zIndex: 9999
   },
   ExpendedIcon: {
     height: 20,
