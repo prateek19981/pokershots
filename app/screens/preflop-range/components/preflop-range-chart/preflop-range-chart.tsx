@@ -1,4 +1,4 @@
-import React, { memo, useMemo, useState } from 'react'
+import React, { memo, useEffect, useMemo, useRef, useState } from 'react'
 import { View, Text } from 'react-native'
 import { colors } from '../../../../theme'
 import { styles } from './preflop-range-chart.styles'
@@ -22,10 +22,11 @@ interface PreflopChartCellProps {
   isSelected: boolean
   isModalVisible?: boolean
   numOfCell?: number
+  containerHeight?: number
 }
 
 const PreflopChartCell = memo((props: PreflopChartCellProps) => {
-  const { cell, currentActiveFilter, onItemPress, isSelected, isModalVisible, numOfCell = 13 } = props
+  const { cell, currentActiveFilter, onItemPress, isSelected, isModalVisible, numOfCell = 13, containerHeight } = props
   const dynamicCellWidth = isWeb ? Math.min(1440, (Math.max(720, screenWidth) - 360) / numOfCell) : 51
 
   const getCellColor = (filterType: FilterType): string => {
@@ -51,7 +52,7 @@ const PreflopChartCell = memo((props: PreflopChartCellProps) => {
   const [firstCard, secondCard, cardType, position] = cell?.label ?? []
   return (
     <CustomTouchableOpacity
-      style={[styles.CellContainer, { backgroundColor: cellColor, width: dynamicCellWidth }, opacityStyle, isWeb && { height: 40 }]}
+      style={[styles.CellContainer, { backgroundColor: cellColor, width: dynamicCellWidth }, opacityStyle, isWeb && { height: (containerHeight - 100) / 13 }]}
       onPress={() => onItemPress(firstCard, secondCard, cardType, position)}
     >
       {!!cell?.label && <Text style={styles.CellText}>{cell?.label}</Text>}
@@ -62,12 +63,25 @@ const PreflopChartCell = memo((props: PreflopChartCellProps) => {
 export const PreflopRangeChart = memo((props: PreflopRangeChart) => {
   const { isModalVisible, filterDetails, onItemPress } = props
   const [selectedCell, setSelectedCell] = useState<string | null>(null)
+  const [chartComponentHeight, setChartComponentHeight] = useState(0)
+  const componentRef = useRef(null)
 
   const handleCellPress = (firstCard: string, secondCard: string, cardType: string, position: string) => {
     const cellKey = cardType ? `${firstCard}${secondCard}${cardType}` : `${firstCard}${secondCard}`
     setSelectedCell(cellKey) // Update the selected cell
     onItemPress(firstCard, secondCard, cardType, position) // Call the passed function
   }
+
+  const calculateScreenHeight = () => {
+
+    if (componentRef.current) {
+      setChartComponentHeight(componentRef.current?.getBoundingClientRect().height)  // Get the width
+    }
+
+  }
+  useEffect(() => {
+    calculateScreenHeight()
+  }, [])
 
   const currentActiveFilter = useMemo((): FilterType => {
     if (filterDetails.filterShowAll) return FilterType.FILTER_ALL
@@ -78,7 +92,7 @@ export const PreflopRangeChart = memo((props: PreflopRangeChart) => {
   }, [filterDetails])
 
   return (
-    <View style={isWeb && styles.ChartContainer}>
+    <View style={isWeb && styles.ChartContainer} ref={componentRef}>
       {chartTable.map((row, rowIdx) => (
         <View key={rowIdx} style={styles.RowContainer}>
           {row.map((cell, colIdx) => (
@@ -90,6 +104,7 @@ export const PreflopRangeChart = memo((props: PreflopRangeChart) => {
               onItemPress={(firstCard, secondCard, cardType, position) => handleCellPress(firstCard, secondCard, cardType, position)}
               isSelected={selectedCell === `${cell?.label}`}
               numOfCell={row.length}
+              containerHeight={chartComponentHeight}
             />
           ))}
         </View>
