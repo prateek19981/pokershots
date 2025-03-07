@@ -18,6 +18,11 @@ export const styles = StyleSheet.create({
     width: '50%'
   },
 
+  ExtendedHeader: {
+    padding: 16,
+    paddingBottom: 0
+  },
+
   ItemContainer: {
     flexDirection: 'row',
     flex: 1
