@@ -5,7 +5,7 @@ import { Device } from '@poker-shots/utils'
 export const styles = StyleSheet.create({
   Container: {
     borderRadius: 16,
-    borderWidth: 1,
+    borderWidth: 10,
     borderColor: colors.palette.greyE9E,
     backgroundColor: colors.palette.greyF2,
     shadowOffset: {
@@ -15,7 +15,8 @@ export const styles = StyleSheet.create({
     shadowColor: colors.palette.grey1A,
     shadowRadius: 4,
     shadowOpacity: 0.2,
-    width: '100%'
+    width: '100%',
+    zIndex: -999
   } as ViewStyle,
 
   GameFormatContainer: {

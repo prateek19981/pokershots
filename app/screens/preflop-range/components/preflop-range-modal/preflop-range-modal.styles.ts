@@ -1,3 +1,4 @@
+import { blue } from './../../../../../node_modules/react-native-reanimated/src/reanimated2/Colors'
 import { colors, fonts } from '@poker-shots/theme'
 import { Device } from '@poker-shots/utils'
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
@@ -54,6 +55,18 @@ export const styles = StyleSheet.create({
     paddingHorizontal: 16
   } as ViewStyle,
 
+  PreflopActionsContainerWeb: {
+    marginVertical: 4,
+    paddingHorizontal: 16,
+    marginTop: 16
+
+  },
+
+  WebFilterContainer: {
+    marginTop: 8
+
+  },
+
   PreflopActionsHeading: {
     fontSize: 14,
     fontFamily: fonts.bold,
@@ -103,6 +116,10 @@ export const styles = StyleSheet.create({
     borderRadius: 20
   } as ViewStyle,
 
+  PreflopActionSubTextContainerWeb: {
+    marginBottom: 16
+
+  } as ViewStyle,
   PreflopActionSubText: {
     fontSize: 10,
     fontFamily: fonts.regular,
@@ -125,5 +142,21 @@ export const styles = StyleSheet.create({
 
   TitleStyle: {
     fontSize: 10
+  },
+  customheaderWebStyles: {
+    backgroundColor: colors.palette.blue04,
+    justifyContent: 'center',
+    paddingTop: 9,
+    paddingBottom: 4
+
+  },
+  customHeaderTitleStyles: {
+    color: colors.palette.white,
+    marginLeft: 'auto',
+    height: 32,
+    display: 'flex',
+    alignItems: 'center',
+    fontSize: 16
   }
+
 })

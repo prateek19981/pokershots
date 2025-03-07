@@ -56,7 +56,8 @@ export const styles = {
     marginLeft: 'auto',
     color: palette.white,
     cursor: 'pointer',
-    transform: 'scale(1.5)'
+    transform: 'scale(1.5)',
+    marginRight: 16
   }
 
 }

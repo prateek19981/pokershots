@@ -14,6 +14,11 @@ export const styles = StyleSheet.create({
     margin: 1
   } as ViewStyle,
 
+  ChartContainer: {
+    marginTop: 16,
+    marginHorizontal: 16
+  } as ViewStyle,
+
   CellText: {
     fontSize: 12,
     fontFamily: fonts.medium

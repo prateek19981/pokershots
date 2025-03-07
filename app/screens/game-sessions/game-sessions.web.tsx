@@ -1,6 +1,8 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { View, Text } from 'react-native'
 import { styles } from './game-sessions.style'
+import cloneDeep from 'lodash/cloneDeep'
 import {
   ScreenHeader,
   FilterButtonsNew,
@@ -26,18 +28,20 @@ import { SessionData } from '../EVChartsScreen'
 import { RootStackParamList, ScreensMap } from '@poker-shots/constants'
 import { useNavigation } from '@react-navigation/native'
 import { NativeStackNavigationProp } from '@react-navigation/native-stack'
-import { SortingFilterModal } from '../../components/sorting-filter-modal/sorting-filter-modal'
-import { IFilterStoreType, useFilterSortingStore } from '../../store/filter-sorting-store'
-import { Entypo, SimpleLineIcons } from '@expo/vector-icons'
+import  {SortingFilterModal}  from '../../components/sorting-filter-modal/sorting-filter-modal'
+import { IFilterStoreType, useFilterSortingStore, SortingFilterType } from '../../store/filter-sorting-store'
 import { ListShimmerCardLoader, ShimmerCardLoader } from '@poker-shots/components'
 import { getTournamentInfoBoxData, getCashInfoBoxData } from '../pokershot-home'
 import { ProfitLossChart } from './profit-loss-charts'
 import moment from 'moment'
-import { Device } from '@poker-shots/utils'
-import { Shadow } from 'react-native-shadow-2'
-import { HEADER_HEIGHT } from '../../components/screen-header/screen-header.styles'
-import { colors } from '@poker-shots/theme'
-import classes from '../../components/DetailCard/home-detail-card.module.css'
+import classes from './game-sessions.module.css'
+import { gameTypeFilterValues } from '../../components/sorting-filter-modal/sorting-filter-modal.presets'
+import { buyInFilterValues } from '../../components/sorting-filter-modal/sorting-filter-modal.presets'
+import { FilterButton } from '@poker-shots/components'
+import Dropdown from 'react-dropdown'
+import 'react-dropdown/style.css'
+import { ScrollView } from 'react-native-gesture-handler'
+
 const INFO_BOX_WIDTH = '24%'
 const INFO_BOX_HEIGHT = 98
 const useFilterStore = create<FilterStore>()(
@@ -59,32 +63,57 @@ const useFilterStore = create<FilterStore>()(
 const MyCustomHeader = ({
   sessionCount,
   filterCount = 0,
-  showFilters
+  showFilters,
+  filterDetails
 }: {
   sessionCount?: number
   filterCount?: number
   showFilters?: () => void
+  filterDetails?: IFilterDetails
 }): React.ReactElement => {
   const isFilterActive = filterCount > 0
+  const [sortingFilterState, setSortingFilterState] = useState<SortingFilterType>(cloneDeep(filterDetails))
+
+  const activeFilters = useMemo(() => {
+    const activeFilters = []
+    for (const key in sortingFilterState) {
+      if (typeof sortingFilterState[key] === 'boolean' && sortingFilterState[key]) {
+        activeFilters.push(key)
+
+      }
+
+    }
+    return activeFilters
+
+  }, [sortingFilterState])
+  const iscurrentFilterActive = (key) => activeFilters.includes(key)
+  const updateValue = useCallback((filterName: string, value: boolean | string, key: string) => {
+    setSortingFilterState((prev) => {
+      let newSortingFilterState: SortingFilterType
+      switch (filterName) {
+        case 'sortBy':
+          newSortingFilterState = { ...prev, [key]: value }
+          break
+
+        default:
+          newSortingFilterState = { ...prev, [key]: value }
+          break
+      }
+      filterDetails?.applyFilter(newSortingFilterState)
+      return newSortingFilterState
+    })
+  }, [])
   return (
-    <View style={styles.HeaderContainer}>
+    <View style={styles.HeaderContainer, { $$css: true, _: classes.flex }}>
       <Text style={styles.HeaderTitle}>{`Sessions (${sessionCount})`}</Text>
-      <CustomTouchableOpacity onPress={showFilters}>
-        <View style={[styles.FilterButton, isFilterActive && styles.ActiveFilterButton]}>
-          <SimpleLineIcons
-            name="equalizer"
-            size={15}
-            style={[styles.FilterEqualizerButton, isFilterActive && styles.ActiveFilterEqualizerButton]}
-          />
-          {isFilterActive && (
-            <View style={styles.FilterCountContainer}>
-              <Text style={styles.FilterCountText}>{filterCount}</Text>
-            </View>
-          )}
-          <Text style={[styles.FilterLabel, isFilterActive && styles.ActiveFilterLabel]}>Filter</Text>
-          {isFilterActive && <Entypo name="circle-with-cross" size={20} style={styles.CrossIcon} />}
-        </View>
-      </CustomTouchableOpacity>
+      <View style={{ $$css: true, _: classes.filterContainer }} >
+        {
+          [...gameTypeFilterValues, ...buyInFilterValues].map((filterValue) => <FilterButton  customTitleStyle={{ $$css: true, _: iscurrentFilterActive(filterValue.key) ? classes.activeFilter : classes.inActiveFilter }} customButtonContainer= { { $$css: true, _: iscurrentFilterActive(filterValue.key) ? classes.activeFilterConatiner : classes.inActiveFilterContainer}} onPress={() => {updateValue('', !form[filterValue.key], filterValue.key)}} title={filterValue.title} iconPosition={'right'}><Text>{filterValue.title}</Text></FilterButton>)
+        }
+        <SortingFilterModal/>
+
+      </View>
+
     </View>
   )
 }
@@ -203,6 +232,7 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
     )
   }, [preFillFilters])
   const { filterDetails, applyFilter } = useFilterStore()
+  const estimatedItemSize = 150
   useEffect(() => {
     // Change the filter details when the component loads
     if (!preFillFilters.filterType.indexOf('month')) {
@@ -263,7 +293,8 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
         showTimePlayed={false}
         infoBoxes={sessionsInfoBoxData}
         showHomeDetailsContainer={false}
-        customHomeDetailCardStyle={{...styles.Padding, ...{ $$css: true, _: classes.detailsContainer }}}
+        customHomeDetailCardStyle={{...styles.Padding, ...{  marginTop: 80,
+          width: '100%' }}}
       />
     )
   const renderListHeaderComponents = () => (
@@ -285,6 +316,7 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
         sessionCount={totalSessionsCount}
         filterCount={filterSortingDetails?.numberOfFilters?.()}
         showFilters={filterSortingDetails.showFilters}
+        filterDetails={filterSortingDetails}
       />
     </View>
   )
@@ -302,24 +334,23 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
           <FilterButtonsNew filters={adjustedFilters} filterDetails={filterDetails} showViewAll={false} applyFilter={applyFilter} />
         </View>
       </View>
-      <CustomFlashList
-        data={gameSessionData}
-        renderItem={renderItem}
-        estimatedItemSize={150}
-        keyExtractor={(_, index) => index.toString()}
-        ItemSeparatorComponent={renderItemSeperator}
-        onEndReached={onEndReachedHandListing}
-        contentContainerStyle={styles.FlatListContainer}
-        onEndReachedThreshold={0.5}
-        nestedScrollEnabled={true}
-        ListHeaderComponent={renderListHeaderComponents}
-        ListFooterComponent={renderFooterComponent}
-      />
-      <SortingFilterModal
-        isVisible={filterSortingDetails.isVisible}
-        filterDetails={filterSortingDetails}
-        onModalClose={filterSortingDetails.hideFilters}
-      />
+      <ScrollView>
+        {renderListHeaderComponents()}
+        <CustomFlashList
+          data={gameSessionData}
+          renderItem={renderItem}
+          estimatedItemSize={estimatedItemSize}
+          keyExtractor={(_, index) => index.toString()}
+          ItemSeparatorComponent={renderItemSeperator}
+          onEndReached={onEndReachedHandListing}
+          contentContainerStyle={styles.FlatListContainer}
+          onEndReachedThreshold={0.5}
+          nestedScrollEnabled={true}
+          ListFooterComponent={renderFooterComponent}
+        />
+
+      </ScrollView>
+
     </View>
   )
 }
