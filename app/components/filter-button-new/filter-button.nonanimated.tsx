@@ -30,7 +30,6 @@ export interface IFilterButtonRef {
 
 const FilterButtonComponent = forwardRef((props: IFilterButtonProps, ref: Ref<IFilterButtonRef>) => {
   const { onPress, title, iconPosition, totalFilterCount, filterKey = '', icon, iconStyle, label = '', customTitleStyle, customButtonContainer = {} } = props
-  console.log({customButtonContainer})
 
   const [isSelected, setIsSelected] = useState(false)
   const animatedValueRef = useRef(0)

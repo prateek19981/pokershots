@@ -1,3 +1,4 @@
+import { blue } from './../../../../../node_modules/react-native-reanimated/src/reanimated2/Colors'
 import { colors, fonts } from '@poker-shots/theme'
 import { Device } from '@poker-shots/utils'
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
@@ -141,5 +142,21 @@ export const styles = StyleSheet.create({
 
   TitleStyle: {
     fontSize: 10
+  },
+  customheaderWebStyles: {
+    backgroundColor: colors.palette.blue04,
+    justifyContent: 'center',
+    paddingTop: 9,
+    paddingBottom: 4
+
+  },
+  customHeaderTitleStyles: {
+    color: colors.palette.white,
+    marginLeft: 'auto',
+    height: 32,
+    display: 'flex',
+    alignItems: 'center',
+    fontSize: 16
   }
+
 })

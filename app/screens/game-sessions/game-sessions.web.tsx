@@ -60,7 +60,6 @@ const useFilterStore = create<FilterStore>()(
       })
   }))
 )
-console.log('filters__', FILTERS)
 const MyCustomHeader = ({
   sessionCount,
   filterCount = 0,
@@ -73,13 +72,12 @@ const MyCustomHeader = ({
   filterDetails?: IFilterDetails
 }): React.ReactElement => {
   const isFilterActive = filterCount > 0
-  const [form, setForm] = useState<SortingFilterType>(cloneDeep(filterDetails))
+  const [sortingFilterState, setSortingFilterState] = useState<SortingFilterType>(cloneDeep(filterDetails))
 
-  console.log({form})
   const activeFilters = useMemo(() => {
     const activeFilters = []
-    for (const key in form) {
-      if (typeof form[key] === 'boolean' && form[key]) {
+    for (const key in sortingFilterState) {
+      if (typeof sortingFilterState[key] === 'boolean' && sortingFilterState[key]) {
         activeFilters.push(key)
 
       }
@@ -87,23 +85,22 @@ const MyCustomHeader = ({
     }
     return activeFilters
 
-  }, [form])
-  console.log({activeFilters})
+  }, [sortingFilterState])
   const iscurrentFilterActive = (key) => activeFilters.includes(key)
   const updateValue = useCallback((filterName: string, value: boolean | string, key: string) => {
-    setForm((prevForm) => {
-      let newForm: SortingFilterType
+    setSortingFilterState((prev) => {
+      let newSortingFilterState: SortingFilterType
       switch (filterName) {
         case 'sortBy':
-          newForm = { ...prevForm, [key]: value }
+          newSortingFilterState = { ...prev, [key]: value }
           break
 
         default:
-          newForm = { ...prevForm, [key]: value }
+          newSortingFilterState = { ...prev, [key]: value }
           break
       }
-      filterDetails.applyFilter(newForm)
-      return newForm
+      filterDetails?.applyFilter(newSortingFilterState)
+      return newSortingFilterState
     })
   }, [])
   return (
@@ -235,6 +232,7 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
     )
   }, [preFillFilters])
   const { filterDetails, applyFilter } = useFilterStore()
+  const estimatedItemSize = 150
   useEffect(() => {
     // Change the filter details when the component loads
     if (!preFillFilters.filterType.indexOf('month')) {
@@ -341,7 +339,7 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
         <CustomFlashList
           data={gameSessionData}
           renderItem={renderItem}
-          estimatedItemSize={150}
+          estimatedItemSize={estimatedItemSize}
           keyExtractor={(_, index) => index.toString()}
           ItemSeparatorComponent={renderItemSeperator}
           onEndReached={onEndReachedHandListing}

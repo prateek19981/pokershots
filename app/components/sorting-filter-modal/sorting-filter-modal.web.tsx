@@ -12,9 +12,9 @@ export const SortingFilterModal = () => {
     setShwowModal(!showModal)
   }
   const updateFilter = (sortBy) => {
-    const tempFilterDetails = deepClone(filterSortingDetails)
-    tempFilterDetails.sortBy = sortBy
-    filterSortingDetails.applyFilter(tempFilterDetails)
+    const currentFilterDetails = deepClone(filterSortingDetails)
+    currentFilterDetails.sortBy = sortBy
+    filterSortingDetails.applyFilter(currentFilterDetails)
     handleToggleModal()
 
   }
@@ -24,7 +24,7 @@ export const SortingFilterModal = () => {
     { showModal && <div className={classes.modalContainer} >
       <ul className={classes.list}>
         {
-          sortByValues.map((value, index) => <li key={index} className={classes.listItem} onClick={() => updateFilter(value.value)}><Text style={{fontFamily: 'Inter', fontSize: 14, fontWeight: 400, color: '#212427'}}>{value.label}</Text></li>)
+          sortByValues.map((value, index) => <li key={index} className={classes.listItem} onClick={() => updateFilter(value.value)}><Text style={{ $$css: true, _: classes.filterDropDownText }}>{value.label}</Text></li>)
         }
       </ul>
     </div>}

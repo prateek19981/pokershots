@@ -19,10 +19,6 @@ import { immer } from 'zustand/middleware/immer'
 import { create } from 'zustand'
 import { ScrollView } from 'react-native-gesture-handler'
 import WebModal from '../../../../components/web-modal'
-import { Device } from '@poker-shots/utils'
-import { palette } from '@poker-shots/theme'
-import { color } from '@rneui/base'
-const isWeb = Device.isWeb
 const useFilterStore = create<PreFlopFilterStore>()(
   immer((set) => ({
     filterDetails: defaultPreFlopFilterDetails,
@@ -127,7 +123,7 @@ export const PreflopRangeModal = forwardRef(( { onHide }: { onHide?: () => void 
     <WebModal title={`${preflopRangeData?.firstCard}-${preflopRangeData?.secondCard}${
       preflopRangeData?.cardType ? `-${preflopRangeData.cardType}` : ''
     }`
-    } isOpen={isVisible} onClose={hide} customModalOverlay={styles.CustomModalOverlay} customModlaContainer={styles.CustomModlaContainer} headerStyles={{ backgroundColor: palette.blue04, justifyContent: 'center', paddingTop: 9, paddingBottom: 4 }} headerTitleStyles={{ color: palette.white, marginLeft: 'auto', height: 32, display: 'flex', alignItems: 'center', fontSize: 16 }} isPreflop={true}>
+    } isOpen={isVisible} onClose={hide} customModalOverlay={styles.CustomModalOverlay} customModlaContainer={styles.CustomModlaContainer} headerStyles={styles.customheaderWebStyles} headerTitleStyles={styles.customHeaderTitleStyles} isPreflop={true}>
       <View style={styles.ContainerWeb}>
         <ScrollView style={styles.FilterContainer} horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.Padding}>
           <View style={styles.WebFilterContainer}>
