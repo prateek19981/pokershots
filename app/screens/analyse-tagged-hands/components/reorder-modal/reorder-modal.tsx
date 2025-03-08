@@ -1,16 +1,20 @@
 import { CustomImage, CustomTouchableOpacity, EmptyMessage, ListShimmerCardLoader, ScreenHeader } from '@poker-shots/components'
 import React, { useCallback, useEffect, useState } from 'react'
-import { View, Text, TextInput, Modal, KeyboardAvoidingView, Platform } from 'react-native'
+import { View, Text, TextInput, Modal, KeyboardAvoidingView, Platform, ScrollView } from 'react-native'
 import { EditTagResponse, Tag } from '../../../hands-edit-delete/edit-tags.props'
 import { Api, AppConfig } from '@poker-shots/services'
-import {  useMutation, useQueryClient } from '@tanstack/react-query'
+import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { getImage, SVGS } from '@poker-shots/assets'
 import { styles } from './reorder-modal.styles'
 import DraggableFlatList from 'react-native-draggable-flatlist'
 import WebModal from '../../../../components/web-modal'
+import { Device } from '@poker-shots/utils'
+import classes from './reorder-modal.module.css'
+
+const isWeb = Device.isWeb
 
 export const ReorderModal = (props) => {
-  const {data, closeModal} = props
+  const { data, closeModal } = props
 
   const [isEditModalOpen, setIsEditModalOpen] = useState(false)
   const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false)
@@ -26,7 +30,7 @@ export const ReorderModal = (props) => {
 
   const { editingTag, deletingTag, newTagName, isEditingTagLoading, isDeletingTagLoading } = tagState
   const deletingCount = deletingTag?.hands_count
-  const deletingTagName =  deletingTag?.tag
+  const deletingTagName = deletingTag?.tag
 
   const [draggableData, setDraggableData] = useState(data || [])
   const [prevData, setPrevData] = useState(data || [])
@@ -44,9 +48,8 @@ export const ReorderModal = (props) => {
   }, [data])
 
   const reorderUserTags = async (): Promise<EditTagResponse> => {
-    const tagOrderIds = draggableData.map(tag => tag?.tag_id
-    )
-    const payload = {user_id: AppConfig.userId, tag_order: tagOrderIds}
+    const tagOrderIds = draggableData.map((tag) => tag?.tag_id)
+    const payload = { user_id: AppConfig.userId, tag_order: tagOrderIds }
     if (draggableData) {
       const result = await Api.reorderUserTags(payload)
       setPrevData(draggableData)
@@ -133,13 +136,15 @@ export const ReorderModal = (props) => {
     if (deletingCount === 1) {
       return (
         <Text style={styles.ModalBody}>
-          Removing <Text style={styles.InnerTag}>{`"${deletingTagName}"`}</Text> will permanently delete {deletingCount} hand from the list. Do you want to continue?
+          Removing <Text style={styles.InnerTag}>{`"${deletingTagName}"`}</Text> will permanently delete {deletingCount} hand from the list.
+          Do you want to continue?
         </Text>
       )
     }
     return (
       <Text style={styles.ModalBody}>
-        Removing <Text style={styles.InnerTag}>{`"${deletingTagName}"`}</Text> will permanently delete all {deletingCount} hands from the list. Do you want to continue?
+        Removing <Text style={styles.InnerTag}>{`"${deletingTagName}"`}</Text> will permanently delete all {deletingCount} hands from the
+        list. Do you want to continue?
       </Text>
     )
   }
@@ -182,34 +187,42 @@ export const ReorderModal = (props) => {
 
   const [isSaving, setIsSaving] = useState(false)
 
-  const renderItem = useCallback(
-    ({ item, index, drag }) => {
-      const isInternalTag = item?.is_internal
-      return (
-        <View key={index} style={styles.TagItem}>
-          <View style={styles.TagNameContainer}>
-            <CustomImage source={getImage('tag_icon')} resizeMode="contain" style={styles.TagIcon} />
-            <Text style={styles.TagText}>{item.tag}</Text>
-          </View>
-          <View style={styles.ActionContainer}>
-            <CustomTouchableOpacity style={[styles.ActionButton, isInternalTag && styles.DisabledSVG]} onPress={() => {
-              setIsEditModalOpen(true)
-              return handleTagUpdates(item, 'edit')}} disabled={isInternalTag}>
-              <CustomImage source={getImage('edit_icon')} resizeMode="contain" style={styles.TagIcon} />
-            </CustomTouchableOpacity>
-            <CustomTouchableOpacity style={[styles.ActionButton, isInternalTag && styles.DisabledSVG]} onPress={() => {
-              setIsDeleteModalOpen(true)
-              return handleTagUpdates(item, 'delete')}} disabled={isInternalTag}>
-              <CustomImage source={getImage('delete_icon')} resizeMode="contain" style={styles.TagIcon} />
-            </CustomTouchableOpacity>
-            <CustomTouchableOpacity style={styles.DragButton} onPressIn={drag}>
-              <SVGS.DragIcon />
-            </CustomTouchableOpacity>
-          </View>
+  const renderItem = useCallback(({ item, index, drag }) => {
+    const isInternalTag = item?.is_internal
+    return (
+      <View key={index} style={styles.TagItem}>
+        <View style={styles.TagNameContainer}>
+          <CustomImage source={getImage('tag_icon')} resizeMode="contain" style={styles.TagIcon} />
+          <Text style={styles.TagText}>{item.tag}</Text>
         </View>
-      )},
-    []
-  )
+        <View style={styles.ActionContainer}>
+          <CustomTouchableOpacity
+            style={[styles.ActionButton, isInternalTag && styles.DisabledSVG]}
+            onPress={() => {
+              setIsEditModalOpen(true)
+              return handleTagUpdates(item, 'edit')
+            }}
+            disabled={isInternalTag}
+          >
+            <CustomImage source={getImage('edit_icon')} resizeMode="contain" style={styles.TagIcon} />
+          </CustomTouchableOpacity>
+          <CustomTouchableOpacity
+            style={[styles.ActionButton, isInternalTag && styles.DisabledSVG]}
+            onPress={() => {
+              setIsDeleteModalOpen(true)
+              return handleTagUpdates(item, 'delete')
+            }}
+            disabled={isInternalTag}
+          >
+            <CustomImage source={getImage('delete_icon')} resizeMode="contain" style={styles.TagIcon} />
+          </CustomTouchableOpacity>
+          <CustomTouchableOpacity style={styles.DragButton} onPressIn={drag}>
+            <SVGS.DragIcon />
+          </CustomTouchableOpacity>
+        </View>
+      </View>
+    )
+  }, [])
 
   const EmptyView = () => (
     <View style={styles.EmptyContainer}>
@@ -226,76 +239,98 @@ export const ReorderModal = (props) => {
     reorderTagsMutation.mutate()
   }
 
-  const hasChanged =  JSON.stringify(prevData) !== JSON.stringify(draggableData)
+  const hasChanged = JSON.stringify(prevData) !== JSON.stringify(draggableData)
 
   return (
-    <>
-      <View>
-        <DraggableFlatList
-          data={draggableData || []}
-          renderItem={renderItem}
-          activationDistance={10}
-          onDragEnd={({ data }) => setDraggableData(data)}
-          keyExtractor={(item, index) => `${index}_${item.id}`}
-          contentContainerStyle={styles.TagContainer}
-          showsVerticalScrollIndicator={false}
-          ListEmptyComponent={EmptyView}
-        />
-      </View>
+    <View style={{ $$css: true, _: classes.reorderModalContainerWrapper }}>
+      {isWeb
+        ? (
+          <ScrollView>
+            <DraggableFlatList
+              data={draggableData || []}
+              renderItem={renderItem}
+              activationDistance={10}
+              onDragEnd={({ data }) => setDraggableData(data)}
+              keyExtractor={(item, index) => `${index}_${item.id}`}
+              contentContainerStyle={styles.TagContainer}
+              showsVerticalScrollIndicator={false}
+              ListEmptyComponent={EmptyView}
+            />
+          </ScrollView>
+        )
+        : (
+          <View>
+            <DraggableFlatList
+              data={draggableData || []}
+              renderItem={renderItem}
+              activationDistance={10}
+              onDragEnd={({ data }) => setDraggableData(data)}
+              keyExtractor={(item, index) => `${index}_${item.id}`}
+              contentContainerStyle={styles.TagContainer}
+              showsVerticalScrollIndicator={false}
+              ListEmptyComponent={EmptyView}
+            />
+          </View>
+        )}
+
       <View style={styles.ButtonContainer}>
-        <View style={styles.ModalButtonInnerContainer} >
+        <View style={styles.ModalButtonInnerContainer}>
           <View style={styles.ResetButton}>
             <CustomTouchableOpacity style={styles.ResetChangesButtonContainer} onPress={onClickReset}>
               <Text style={styles.ResetFilter}>Reset</Text>
             </CustomTouchableOpacity>
           </View>
           <View style={styles.ApplyButton}>
-            <CustomTouchableOpacity style={(!hasChanged || isSaving) ? styles.DisabledButton : styles.ApplyChangesButtonContainer} onPress={onClickAppy}>
+            <CustomTouchableOpacity
+              style={!hasChanged || isSaving ? styles.DisabledButton : styles.ApplyChangesButtonContainer}
+              onPress={onClickAppy}
+            >
               <Text style={[styles.ApplyFilter, (!hasChanged || isSaving) && styles.DisabledText]}>{isSaving ? 'Saving...' : 'Save'}</Text>
             </CustomTouchableOpacity>
           </View>
         </View>
       </View>
-      { isEditModalOpen && <WebModal title='Edit your tag' isOpen={isEditModalOpen} headerStyles={styles.EditExtendedHeader}
-        onClose={onCloseEditModal}>
-        <View style={styles.ModalContent}>
-          <TextInput
-            style={styles.ModalInput}
-            value={newTagName}
-            onChangeText={(text) => handleTagStateUpdate({ newTagName: text })}
-            placeholder="Tag name"
-          />
-          <View style={styles.ModalButtonContainer}>
-            <CustomTouchableOpacity style={styles.EditModal} onPress={onCloseEditModal}>
-              <Text style={styles.BtnCancel}>Cancel</Text>
-            </CustomTouchableOpacity>
-            <CustomTouchableOpacity style={styles.ModalButton} onPress={() => handleTagUpdates(editingTag, 'save')}>
-              <Text style={styles.ModalButtonText}>{isEditingTagLoading ? 'Saving tag...' : 'Save'}</Text>
-            </CustomTouchableOpacity>
-          </View>
-        </View>
-      </WebModal>}
-      { isDeleteModalOpen && <WebModal title='' isOpen={isDeleteModalOpen} headerStyles={styles.DeleteExtendedHeader}
-        onClose={onCloseDeleteModal}>
-        <View style={styles.ModalContainer}>
+      {isEditModalOpen && (
+        <WebModal title="Edit your tag" isOpen={isEditModalOpen} headerStyles={styles.EditExtendedHeader} onClose={onCloseEditModal}>
           <View style={styles.ModalContent}>
-            <View style={styles.ModalDelete}>
-              <CustomImage source={getImage('delete_icon')} resizeMode="contain" style={styles.ConfirmDelete} />
-            </View>
-            {getDeleteCountLabel(deletingTagName, deletingCount)}
+            <TextInput
+              style={styles.ModalInput}
+              value={newTagName}
+              onChangeText={(text) => handleTagStateUpdate({ newTagName: text })}
+              placeholder="Tag name"
+            />
             <View style={styles.ModalButtonContainer}>
-              <CustomTouchableOpacity style={styles.EditModal} onPress={onCloseDeleteModal}>
-                <Text style={styles.ModalCancelBtn}>Cancel</Text>
+              <CustomTouchableOpacity style={styles.EditModal} onPress={onCloseEditModal}>
+                <Text style={styles.BtnCancel}>Cancel</Text>
               </CustomTouchableOpacity>
-              <CustomTouchableOpacity style={styles.ModalButton} onPress={() => handleTagUpdates(deletingTag, 'confirm')}>
-                <Text style={styles.BtnDelete}>{isDeletingTagLoading ? 'Deleting tag...' : 'Yes, Delete'}</Text>
+              <CustomTouchableOpacity style={styles.ModalButton} onPress={() => handleTagUpdates(editingTag, 'save')}>
+                <Text style={styles.ModalButtonText}>{isEditingTagLoading ? 'Saving tag...' : 'Save'}</Text>
               </CustomTouchableOpacity>
             </View>
           </View>
-        </View>
-      </WebModal>}
-    </>
-
+        </WebModal>
+      )}
+      {isDeleteModalOpen && (
+        <WebModal title="" isOpen={isDeleteModalOpen} headerStyles={styles.DeleteExtendedHeader} onClose={onCloseDeleteModal}>
+          <View style={styles.ModalContainer}>
+            <View style={styles.ModalContent}>
+              <View style={styles.ModalDelete}>
+                <CustomImage source={getImage('delete_icon')} resizeMode="contain" style={styles.ConfirmDelete} />
+              </View>
+              {getDeleteCountLabel(deletingTagName, deletingCount)}
+              <View style={styles.ModalButtonContainer}>
+                <CustomTouchableOpacity style={styles.EditModal} onPress={onCloseDeleteModal}>
+                  <Text style={styles.ModalCancelBtn}>Cancel</Text>
+                </CustomTouchableOpacity>
+                <CustomTouchableOpacity style={styles.ModalButton} onPress={() => handleTagUpdates(deletingTag, 'confirm')}>
+                  <Text style={styles.BtnDelete}>{isDeletingTagLoading ? 'Deleting tag...' : 'Yes, Delete'}</Text>
+                </CustomTouchableOpacity>
+              </View>
+            </View>
+          </View>
+        </WebModal>
+      )}
+    </View>
   )
 }
 
