@@ -33,13 +33,15 @@ export const webStyles = StyleSheet.create({
     marginHorizontal: 16
   },
   HandsAndSortButtonContainer: {
+    position: 'relative',
     paddingTop: 24,
     paddingHorizontal: 16,
     paddingBottom: 16,
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    width: '50%'
+    width: '50%',
+    zIndex: 9999
   },
   HandItemContainer: {
     width: '50%'
