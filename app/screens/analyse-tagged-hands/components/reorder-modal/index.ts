@@ -1,1 +1,3 @@
-export {default} from './reorder-modal'
+import { ReorderModal } from './reorder-modal'
+
+export default ReorderModal
