@@ -378,5 +378,48 @@ export const styles = StyleSheet.create({
     fontSize: 20,
     color: '#666',
     lineHeight: 1
-  }
+  },
+
+  SelectedCard: {
+    borderWidth: 2,
+    borderColor: colors.palette.black18,
+    borderRadius: 16,
+    backgroundColor: colors.palette.white,
+    marginBottom: 16,
+    position: 'relative'
+  } as ViewStyle,
+
+  SelectedCardArrow: {
+    position: 'absolute',
+    right: -16,
+    top: '50%',
+    marginTop: -12,
+    width: 0,
+    height: 0,
+    borderStyle: 'solid',
+    borderTopWidth: 12,
+    borderTopColor: 'transparent',
+    borderBottomWidth: 12,
+    borderBottomColor: 'transparent',
+    borderLeftWidth: 16,
+    borderLeftColor: colors.palette.black18,
+    zIndex: 1
+  } as ViewStyle,
+
+  SelectedCardArrowInner: {
+    position: 'absolute',
+    right: -13,
+    top: '50%',
+    marginTop: -10,
+    width: 0,
+    height: 0,
+    borderStyle: 'solid',
+    borderTopWidth: 10,
+    borderTopColor: 'transparent',
+    borderBottomWidth: 10,
+    borderBottomColor: 'transparent',
+    borderLeftWidth: 13,
+    borderLeftColor: colors.palette.white,
+    zIndex: 2
+  } as ViewStyle
 })

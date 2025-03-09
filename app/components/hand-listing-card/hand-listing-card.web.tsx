@@ -1,6 +1,6 @@
 import React, { useState, JSX, useCallback, useEffect } from 'react'
 import { OverlapCardHolder } from '../overlap-card-holder'
-import { styles } from './hand-listing-card.styles'
+import { styles } from './hand-listing-card.module.styles'
 import { colors } from '@poker-shots/theme'
 import { CardType, getImage } from '@poker-shots/assets'
 import { LinearGradient } from 'expo-linear-gradient'
@@ -56,12 +56,13 @@ interface HandListingCardProps {
   isTagBookmarked?: any
   onBookmarkClick?: any
   onClickHandId?: (handId: string) => void
+  isSelected?: boolean
 }
 
 type NavigationType = NativeStackNavigationProp<RootStackParamList, 'HandInfoScreen'>
 
 export const HandListingCard = (props: HandListingCardProps): JSX.Element => {
-  const { data, showHandPlayIcon, onItemPress, onHandPlayPress, isWeb, onHandleHandClick = () => {}, onClickHandId = null, isTagBookmarked, onBookmarkClick} = props
+  const { data, showHandPlayIcon, onItemPress, onHandPlayPress, isWeb, onHandleHandClick = () => {}, onClickHandId = null, isTagBookmarked, onBookmarkClick, isSelected} = props
   const {
     handId,
     startDateTime,
@@ -280,10 +281,19 @@ export const HandListingCard = (props: HandListingCardProps): JSX.Element => {
       <DoubleDeckerCard
         topContainerComponent={<HeaderComponent />}
         mainInfoComponent={<MainInfoComponent />}
-        customStyles={styles.CustomStyles}
+        customStyles={{
+          ...styles.CustomStyles,
+          ...(isSelected ? styles.SelectedCard : {})
+        }}
         onPress={onItemPress || navigateToHandInfo}
         mainInfoStyles={styles.MainInfo}
       />
+      {isSelected && (
+        <>
+          <View style={styles.SelectedCardArrow} />
+          <View style={styles.SelectedCardArrowInner} />
+        </>
+      )}
     </>
   )
 }

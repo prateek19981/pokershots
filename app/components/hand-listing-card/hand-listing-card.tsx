@@ -58,6 +58,7 @@ interface HandListingCardProps {
   isTagBookmarked?: any
   onBookmarkClick?: any
   onClickHandId?: (handId: string) => void
+  isSelected?: boolean
 }
 
 type NavigationType = NativeStackNavigationProp<RootStackParamList, 'HandInfoScreen'>

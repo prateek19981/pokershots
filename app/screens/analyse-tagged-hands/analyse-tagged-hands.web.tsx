@@ -167,10 +167,12 @@ export const AnalyseTaggedHands = () => {
   const getAnalyzedTaggedHandsData = useMemo(
     () => {
       const analyzedTaggedHands = analyzedTaggedHandsList?.pages.flatMap((page) => page?.records) || []
-      if ((handData && Object.keys(handData).length === 0) || !handData){ setHandData(analyzedTaggedHands?.[0])}
-
-      return analyzedTaggedHands },
-    [analyzedTaggedHandsList]
+      if (!handData || Object.keys(handData).length === 0) {
+        setHandData(analyzedTaggedHands?.[0])
+      }
+      return analyzedTaggedHands
+    },
+    [analyzedTaggedHandsList, handData]
   )
 
   const totalHands = getAnalyzedTaggedHandsData.length
@@ -181,8 +183,20 @@ export const AnalyseTaggedHands = () => {
 
   const renderItem = useCallback(({ item }): React.ReactElement => {
     if (!item) return <></>
-    return <HandListingCard data={item} showHandPlayIcon={true} onClickHandId={onClickHandId} isWeb={isWeb} onHandleHandClick={onClickHand} onBookmarkClick={onBookmarkClick} isTagBookmarked={isTagBookmarked} />
-  }, [])
+    const isSelected = handData?.handId === item?.handId
+    return (
+      <HandListingCard
+        data={item}
+        showHandPlayIcon={true}
+        onClickHandId={onClickHandId}
+        isWeb={isWeb}
+        onHandleHandClick={onClickHand}
+        onBookmarkClick={onBookmarkClick}
+        isTagBookmarked={isTagBookmarked}
+        isSelected={isSelected}
+      />
+    )
+  }, [handData, isWeb, onClickHandId, onClickHand, onBookmarkClick, isTagBookmarked])
 
   const onSortingModalShow = useRef(() => {
     sortingModalRef.current?.show()
