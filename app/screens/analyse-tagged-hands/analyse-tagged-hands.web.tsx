@@ -167,7 +167,7 @@ export const AnalyseTaggedHands = () => {
   const getAnalyzedTaggedHandsData = useMemo(
     () => {
       const analyzedTaggedHands = analyzedTaggedHandsList?.pages.flatMap((page) => page?.records) || []
-      if (!handData || Object.keys(handData).length === 0) {
+      if (!handData || Object.keys(handData).length === 0 || analyzedTaggedHands.length === 0) {
         setHandData(analyzedTaggedHands?.[0])
       }
       return analyzedTaggedHands

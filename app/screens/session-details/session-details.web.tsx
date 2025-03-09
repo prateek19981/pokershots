@@ -214,13 +214,13 @@ export const SessionDetails: React.FC = () => {
 
     if (isTournament) {
       const tournamentData = tournamentHandsListPages?.pages.flatMap((page) => page?.record) || []
-      if ((handData && Object.keys(handData).length === 0) || !handData){
+      if ((handData && Object.keys(handData).length === 0) || !handData || tournamentData.length === 0){
         setHandData(tournamentData?.[0]?._source)
       }
       return tournamentData
     }
     const handsData = handsListPages?.pages.flatMap((page) => page?.record) || []
-    if ((handData && Object.keys(handData).length === 0) || !handData){
+    if ((handData && Object.keys(handData).length === 0) || !handData || handsData.length === 0){
       setHandData(handsData?.[0]?._source)
     }
     return handsData
