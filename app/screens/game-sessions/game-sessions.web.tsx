@@ -38,8 +38,6 @@ import classes from './game-sessions.module.css'
 import { gameTypeFilterValues } from '../../components/sorting-filter-modal/sorting-filter-modal.presets'
 import { buyInFilterValues } from '../../components/sorting-filter-modal/sorting-filter-modal.presets'
 import { FilterButton } from '@poker-shots/components'
-import Dropdown from 'react-dropdown'
-import 'react-dropdown/style.css'
 import { ScrollView } from 'react-native-gesture-handler'
 
 const INFO_BOX_WIDTH = '24%'
