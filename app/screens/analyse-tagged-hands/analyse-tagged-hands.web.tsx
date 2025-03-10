@@ -95,6 +95,7 @@ export const AnalyseTaggedHands = () => {
   const [isModalOpen, setIsModalOpen] = useState(false)
   const [handId, setHandId] = useState()
   const [isTagCreationErrorModalVisible, setIsTagCreationErrorModalVisible] = useState(false)
+  const [isSortModalOpen, setIsSortModalOpen] = useState(false)
 
   const closeModal = () => {
     setIsModalOpen(false)
@@ -104,6 +105,17 @@ export const AnalyseTaggedHands = () => {
   }
   const onUpdateIsEditingTag = () => {
     setEditingTag(false)
+  }
+  const onOpenSortModal = () => {
+    setIsSortModalOpen(true)
+  }
+
+  const onCloseSortModal = () => {
+    setIsSortModalOpen(false)
+  }
+
+  const toggleSortModal = () => {
+    setIsSortModalOpen(!isSortModalOpen)
   }
 
   const onClickHandId = (handId) => {
@@ -198,10 +210,6 @@ export const AnalyseTaggedHands = () => {
     )
   }, [handData, isWeb, onClickHandId, onClickHand, onBookmarkClick, isTagBookmarked])
 
-  const onSortingModalShow = useRef(() => {
-    sortingModalRef.current?.show()
-  }).current
-
   const keyExtractor = (item): string => item?.handId || ''
 
   const updateSelectedSortCategory = useRef((newSortCategory: SORT_CATEGORIES) => {
@@ -241,7 +249,15 @@ export const AnalyseTaggedHands = () => {
         )}
       <View style={webStyles.HandsAndSortButtonContainer}>
         <Text style={styles.HandsText}>{`${AnalyseTaggedHandsStatic.HandsText} (${totalHands})`}</Text>
-        <SortingModalButton selectedSortCategory={selectedSortCategory} onSortingModalShow={onSortingModalShow} />
+        <SortingModalButton selectedSortCategory={selectedSortCategory} onSortingModalShow={toggleSortModal} />
+        {isSortModalOpen && <SortingModal
+          sortCategoriesList={sortCategoriesList}
+          selectedSortCategory={selectedSortCategory}
+          updateSelectedSortCategory={updateSelectedSortCategory}
+          onOpenSortingModal={onOpenSortModal}
+          onCloseSortingModal={onCloseSortModal}
+
+        />}
       </View>
     </>
   )
@@ -282,9 +298,8 @@ export const AnalyseTaggedHands = () => {
               />
             )}
         </View>
-        <View>
-          {renderListHeaderComponent()}
-        </View>
+
+        {renderListHeaderComponent()}
         <View style={webStyles.ItemContainer}>
           <CustomFlashList
             estimatedItemSize={HAND_SESSION_ITEM_HEGHT}
@@ -301,12 +316,6 @@ export const AnalyseTaggedHands = () => {
           {handData && <View style={ webStyles.HandItemContainer}><HandInfo info={{handData: handData}} /></View>}
         </View>
       </View>
-      <SortingModal
-        ref={sortingModalRef}
-        sortCategoriesList={sortCategoriesList}
-        selectedSortCategory={selectedSortCategory}
-        updateSelectedSortCategory={updateSelectedSortCategory}
-      />
       <WebModal title='Edit/Reorder Tags' isOpen={isModalOpen} headerStyles={webStyles.ExtendedHeader} onClose={closeModal}>
         <ReorderModal data={data} closeModal={closeModal}/>
       </WebModal>
