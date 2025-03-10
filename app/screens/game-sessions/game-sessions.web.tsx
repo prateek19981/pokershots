@@ -106,7 +106,7 @@ const MyCustomHeader = ({
       <Text style={styles.HeaderTitle}>{`Sessions (${sessionCount})`}</Text>
       <View style={{ $$css: true, _: classes.filterContainer }} >
         {
-          [...gameTypeFilterValues, ...buyInFilterValues].map((filterValue) => <FilterButton  customTitleStyle={{ $$css: true, _: iscurrentFilterActive(filterValue.key) ? classes.activeFilter : classes.inActiveFilter }} customButtonContainer= { { $$css: true, _: iscurrentFilterActive(filterValue.key) ? classes.activeFilterConatiner : classes.inActiveFilterContainer}} onPress={() => {updateValue('', !form[filterValue.key], filterValue.key)}} title={filterValue.title} iconPosition={'right'}><Text>{filterValue.title}</Text></FilterButton>)
+          [...gameTypeFilterValues, ...buyInFilterValues].map((filterValue) => <FilterButton  customTitleStyle={{ $$css: true, _: iscurrentFilterActive(filterValue.key) ? classes.activeFilter : classes.inActiveFilter }} customButtonContainer= { { $$css: true, _: iscurrentFilterActive(filterValue.key) ? classes.activeFilterConatiner : classes.inActiveFilterContainer}} onPress={() => {updateValue('', !sortingFilterState[filterValue.key], filterValue.key)}} title={filterValue.title} iconPosition={'right'}><Text>{filterValue.title}</Text></FilterButton>)
         }
         <SortingFilterModal/>
 
