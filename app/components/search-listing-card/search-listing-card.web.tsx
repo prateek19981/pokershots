@@ -69,23 +69,24 @@ const ListingCard = ({ data }: { data: SearchListingProps }): JSX.Element => {
   const CustomTouchableOpacity = ({ style, onPress, children }) => {
     const touchableStyle = {
       ...style,
-      transition: 'transform 0.2s ease'
+      transition: 'transform 0.2s ease',
+      cursor: 'pointer'
     }
 
     return (
       <View
         style={touchableStyle}
         onClick={onPress}
-        onMouseOver={(e) => {
-          if (e.currentTarget.style) {
-            e.currentTarget.style.transform = 'scale(1.02)'
-          }
-        }}
-        onMouseOut={(e) => {
-          if (e.currentTarget.style) {
-            e.currentTarget.style.transform = 'scale(1)'
-          }
-        }}
+        // onMouseOver={(e) => {
+        //   if (e.currentTarget.style) {
+        //     e.currentTarget.style.transform = 'scale(1.02)'
+        //   }
+        // }}
+        // onMouseOut={(e) => {
+        //   if (e.currentTarget.style) {
+        //     e.currentTarget.style.transform = 'scale(1)'
+        //   }
+        // }}
       >
         {children}
       </View>
