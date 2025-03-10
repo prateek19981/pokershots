@@ -11,23 +11,13 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   SearchContainer: {
-    backgroundColor: colors.headerColor,
-    height: 60,
-    width: Device.horizontalScale(168),
-    paddingHorizontal: Device.horizontalScale(8),
-    paddingVertical: Device.verticalScale(4),
-    justifyContent: 'center'
-  } as ViewStyle,
-
-  SearchBox: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    backgroundColor: colors.palette.blue18,
-    paddingHorizontal: Device.horizontalScale(8),
-    height: '100%',
+    height: 40,
+    width: 328,
     borderRadius: 8,
-    width: '100%',
-    gap: 15
+    marginRight: 32,
+    backgroundColor: colors.palette.blue18,
+    flexDirection: 'row',
+    alignItems: 'center'
   } as ViewStyle,
 
   SearchPlaceholder: {
@@ -40,11 +30,20 @@ export const styles = StyleSheet.create({
     justifyContent: 'center'
   },
 
+  SearchIcon: {
+    paddingLeft: 12,
+    lineHeight: 24,
+    paddingVertical: 8
+  },
+
   SearchInput: {
-    fontSize: 14,
+    fontSize: 16,
     color: colors.palette.white,
-    width: '100%',
-    height: '100%'
+    lineHeight: 24,
+    marginLeft: 12,
+    paddingRight: 12,
+    paddingVertical: 8,
+    width: '100%'
   } as ViewStyle,
 
   EmptyContainer: {

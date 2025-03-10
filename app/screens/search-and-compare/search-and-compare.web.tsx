@@ -73,18 +73,20 @@ export const SearchAndCompare = (): JSX.Element => {
   }
 
   const renderSearchComponent = (): JSX.Element => (
-    <View style={styles.SearchContainer} onTouchStart={() => searchInputRef.current?.focus()}>
-      <View style={styles.SearchBox}>
-        <SVGS.SearchIcon />
-        <TextInput
-          ref={searchInputRef}
-          style={styles.SearchInput}
-          placeholder="Search by username..."
-          placeholderTextColor={colors.palette.greyE9E}
-          selectionColor={colors.palette.greyE9E}
-          onChangeText={(text) => debouncedSearch(text)}
-        />
-      </View>
+    <View
+      style={styles.SearchContainer}
+      onTouchStart={() => searchInputRef.current?.focus()}
+      onClick={() => searchInputRef.current?.focus()}
+    >
+      <View style={styles.SearchIcon}><SVGS.SearchIcon /></View>
+      <TextInput
+        ref={searchInputRef}
+        style={styles.SearchInput}
+        placeholder="Search by username..."
+        placeholderTextColor={colors.palette.greyE9E}
+        selectionColor={colors.palette.greyE9E}
+        onChangeText={(text) => debouncedSearch(text)}
+      />
     </View>
   )
 
