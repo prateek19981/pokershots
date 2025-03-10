@@ -1,6 +1,6 @@
 import React, { useCallback, useRef, useEffect, useState, JSX } from 'react'
 import { View, TextInput, ActivityIndicator } from 'react-native'
-import { webStyles, styles, flashListStyles } from './search-and-compare.module.styles'
+import styles from './search-and-compare.module.css'
 import {  CustomFlashList, SearchListingCard, NetworkError } from '@poker-shots/components'
 import { debounce, SearchListingProps } from '@poker-shots/utils'
 import { Api } from '@poker-shots/services'
@@ -73,30 +73,27 @@ export const SearchAndCompare = (): JSX.Element => {
   }
 
   const renderSearchComponent = (): JSX.Element => (
-    <View
-      style={styles.SearchContainer}
-      onTouchStart={() => searchInputRef.current?.focus()}
+    <div
+      className={styles.searchContainer}
       onClick={() => searchInputRef.current?.focus()}
     >
-      <View style={styles.SearchIcon}><SVGS.SearchIcon /></View>
-      <TextInput
+      <div className={styles.searchIcon}><SVGS.SearchIcon /></div>
+      <input
         ref={searchInputRef}
-        style={styles.SearchInput}
+        className={styles.searchInput}
         placeholder="Search by username..."
-        placeholderTextColor={colors.palette.greyE9E}
-        selectionColor={colors.palette.greyE9E}
-        onChangeText={(text) => debouncedSearch(text)}
+        onChange={(e) => debouncedSearch(e.target.value)}
       />
-    </View>
+    </div>
   )
 
   const renderItem = useCallback(({ item }: { item: any }) => <SearchListingCard data={item} />, [])
 
   const renderEmptyComponent = useCallback(
     () => (
-      <View style={styles.EmptyContainer}>
+      <div className={styles.emptyContainer}>
         <ActivityIndicator size={'large'} />
-      </View>
+      </div>
     ),
     []
   )
@@ -104,29 +101,31 @@ export const SearchAndCompare = (): JSX.Element => {
   const renderFooter = useCallback(() => {
     if (!isLoading && hasNextPage)
       return (
-        <View style={styles.Footer}>
+        <div className={styles.footer}>
           <ActivityIndicator size="small" color={colors.palette.black00} />
-        </View>
+        </div>
       )
   }, [hasNextPage, isLoading])
 
   if (isError && !data) return <NetworkError onRetry={refetch} />
   return (
-    <div style={webStyles.Container}>
+    <div className={styles.container}>
       <WebHeader title="Search and Compare" rightComponent={renderSearchComponent()} />
-      <div style={webStyles.ListContainer}>
-        <CustomFlashList
-          data={searchResults}
-          renderItem={renderItem}
-          keyExtractor={(_, index) => index.toString()}
-          estimatedItemSize={Device.verticalScale(50)}
-          containerStyle={flashListStyles.InnerList}
-          contentContainerStyle={styles.ContentContainerStyle}
-          onEndReached={handleEndReached}
-          onEndReachedThreshold={0.5}
-          ListEmptyComponent={renderEmptyComponent}
-          ListFooterComponent={renderFooter}
-        />
+      <div className={styles.listContainer}>
+        <div className={styles.scrollView}>
+          <CustomFlashList
+            data={searchResults}
+            renderItem={renderItem}
+            keyExtractor={(_, index) => index.toString()}
+            estimatedItemSize={Device.verticalScale(50)}
+            containerStyle={{ paddingLeft: Device.horizontalScale(12), paddingRight: Device.horizontalScale(12) }}
+            contentContainerStyle={styles.contentContainerStyle}
+            onEndReached={handleEndReached}
+            onEndReachedThreshold={0.5}
+            ListEmptyComponent={renderEmptyComponent}
+            ListFooterComponent={renderFooter}
+          />
+        </div>
       </div>
     </div>
   )
