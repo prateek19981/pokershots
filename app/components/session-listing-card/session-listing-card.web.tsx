@@ -1,20 +1,16 @@
 import React, { FC, JSX } from 'react'
 import { Text, View, ViewStyle } from 'react-native'
-import { styles } from './session-listing-card.styles'
+import { styles } from './session-listing-card.module.styles'
 import { GameVariantColorPresets, GameVariants } from '../../constants/game.constants'
 import Svg, { Line } from 'react-native-svg'
 import { colors } from '@poker-shots/theme'
 import { CustomImage } from '../custom-image'
 import { SessionData } from '@poker-shots/screens'
+import { palette } from '@poker-shots/theme'
 import { getImage } from '@poker-shots/assets'
 import { CustomTouchableOpacity } from '../custom-touchable-opacity'
 import { SVGS } from '@poker-shots/assets'
-
-const DashedLine = (): JSX.Element => (
-  <Svg height="5" width="100%">
-    <Line x1="0" y1="5" x2="100%" y2="5" stroke={colors.palette.greyD3D} strokeWidth="2" strokeDasharray="4 4" />
-  </Svg>
-)
+import Icon from '@expo/vector-icons/EvilIcons'
 
 const RANK_TO_CONTAINER = {
   'RANK_TO_HEADER_STYLE': {
@@ -120,19 +116,13 @@ export const SessionListingCard: FC<SessionListPropType> = (props): JSX.Element 
                   <View style={styles.CardItem}>
                     <CustomImage source={getImage('session_listing_games_chip')} resizeMode="contain" style={styles.Icon} />
                     <Text style={styles.Value}>{`${data?.small_blind || '-'}/${data?.big_blind || '-'}`}</Text>
-                    <Text style={styles.DisplayText}>Blinds</Text>
                   </View>
                   <View style={styles.CardItem}>
                     <CustomImage source={getImage('session_listing_card_deck')} resizeMode="contain" style={styles.Icon} />
                     <Text style={styles.Value}>{data?.number_of_hands || '-'}</Text>
-                    <Text style={styles.DisplayText}>Hands</Text>
                   </View>
                 </>
               )}
-            <Text style={styles.SessionDate}>{isTournament ? data?.tournament_start_time || '-' : data?.session_start_time || '-'}</Text>
-          </View>
-          <DashedLine />
-          <View style={styles.PnlContainer}>
             <View style={styles.AmountBlockContainer}>
               <CustomImage source={getImage('session_listing_amount')} resizeMode="contain" style={styles.AmountSectionIcon} />
               <View style={styles.AmountDetailsSection}>
@@ -140,7 +130,6 @@ export const SessionListingCard: FC<SessionListPropType> = (props): JSX.Element 
                   <Text style={styles.AmountText}>{data?.total_buyin || '-'}</Text>
                   {!isTournament ? <Text style={styles.BbText}>{`(${data?.big_blind || '-'}BB)`}</Text> : null}
                 </View>
-                <Text style={styles.AmountTitleText}>Buy-In</Text>
               </View>
             </View>
             <View style={styles.AmountBlockContainer}>
@@ -173,9 +162,10 @@ export const SessionListingCard: FC<SessionListPropType> = (props): JSX.Element 
                     )
                     : null}
                 </View>
-                <Text style={styles.AmountTitleText}>{isTournament ? 'Winnings' : 'Profit/Loss'}</Text>
               </View>
             </View>
+            <Text style={styles.SessionDate}>{isTournament ? data?.tournament_start_time || '-' : data?.session_start_time || '-'}</Text>
+            <Icon name={'chevron-right'} size={34} color={palette.grey9901} />
           </View>
         </View>
       </View>
