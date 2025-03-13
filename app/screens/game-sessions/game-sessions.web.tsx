@@ -31,7 +31,7 @@ import { NativeStackNavigationProp } from '@react-navigation/native-stack'
 import  {SortingFilterModal}  from '../../components/sorting-filter-modal/sorting-filter-modal'
 import { IFilterStoreType, useFilterSortingStore, SortingFilterType } from '../../store/filter-sorting-store'
 import { ListShimmerCardLoader, ShimmerCardLoader } from '@poker-shots/components'
-import { getTournamentInfoBoxData, getCashInfoBoxData } from '../pokershot-home'
+import { getTournamentInfoBoxData, getCashInfoBoxData, getTournamentInfoDetailsBoxData } from '../pokershot-home'
 import { ProfitLossChart } from './profit-loss-charts'
 import moment from 'moment'
 import classes from './game-sessions.module.css'
@@ -150,7 +150,8 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
   }
   const sessionsInfoBoxData = isTournament
     ? getTournamentInfoBoxData(tournamentSummaryData, INFO_BOX_WIDTH, INFO_BOX_HEIGHT, styles.InfoBoxTitle, styles.InfoBoxValue)
-    : getCashInfoBoxData(playerData, INFO_BOX_WIDTH, INFO_BOX_HEIGHT, styles.InfoBoxTitle, styles.InfoBoxValue, styles.CustomContainer)
+    : getCashInfoBoxData(playerData, styles.InfoBoxTitle, styles.InfoBoxValue, styles.CustomContainer, INFO_BOX_WIDTH, INFO_BOX_HEIGHT)
+
   const filterParams = useMemo(() => getFilterParams(filterSortingDetails, isTournament), [filterSortingDetails])
   const fetchCashgameSessions = async ({ pageParam }): Promise<CashgameSessionsData> => {
     const result = await Api.getCashgameSessions({
@@ -293,11 +294,12 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
         showHomeDetailsContainer={false}
         customHomeDetailCardStyle={{...styles.Padding, ...{  marginTop: 80,
           width: '100%' }}}
+        isTournament={isTournament}
       />
     )
   const renderListHeaderComponents = () => (
     <View style={styles.ListHeaderContainer}>
-      <View style={{paddingBottom: '32px'}}>
+      <View style={[{paddingBottom: '32px'}, { $$css: true, _: classes.wrapper }]}>
         {HomeDetailComponent}
       </View>
       <ProfitLossChart
@@ -327,7 +329,7 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
   return (
     <View style={styles.mainContainer}>
       <ScreenHeader title={isTournament ? 'Tournament Sessions' : 'Cash Game Sessions'} />
-      <View style={styles.container}>
+      <View style={[styles.container, { $$css: true, _: classes.wrapper }]}>
         <View style={styles.FilterContainer}>
           <FilterButtonsNew filters={adjustedFilters} filterDetails={filterDetails} showViewAll={false} applyFilter={applyFilter} />
         </View>

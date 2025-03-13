@@ -1,0 +1,135 @@
+import React, { FC } from 'react'
+import { View, Text, ViewStyle, StyleProp, TextStyle } from 'react-native'
+import { IconCard } from '../icon-card'
+import { getImage } from '@poker-shots/assets'
+import { transformCardMapping, Device } from '@poker-shots/utils'
+import { CustomImage } from '@poker-shots/components'
+import { webStyles } from './custom-info-box.module.styles'
+// Import your Banner component - update this import to match your actual component
+import { DetailCardBanner } from '../DetailCardBanner/detail-card-banner'
+export interface InfoBoxItemInterface {
+  title: string
+  value: string | number | null
+  backgroundColor: string
+  height?: number
+  width?: number
+  chipContent?: string | number | null
+  isTopHand?: boolean
+  customInfoBoxContainerStyle?: StyleProp<ViewStyle>
+  customInfoBoxTitleStyle?: StyleProp<TextStyle>
+  customInfoBoxValueStyle?: StyleProp<TextStyle>
+  isDecorator?: boolean
+  valueStyling?: any
+  type?: string
+}
+
+interface CustomInfoBoxProps {
+  infoBoxes: Array<any> // Allows nested structure
+  customInfoBoxesContainerStyle?: StyleProp<ViewStyle>
+}
+
+const InfoBoxItem = (props: InfoBoxItemInterface) => {
+  const {
+    title,
+    value,
+    chipContent = '',
+    height = 100,
+    width = (Device.screenWidth - 80) / 2,
+    backgroundColor,
+    customInfoBoxContainerStyle,
+    customInfoBoxTitleStyle,
+    customInfoBoxValueStyle,
+    isTopHand = false,
+    isDecorator = false,
+    valueStyling
+  } = props
+
+  const cards: Array<any> = []
+  const overlap = true
+
+  const renderDeck = () => {
+    if (!Array.isArray(value)) {
+      return <Text style={[webStyles.Value, valueStyling, customInfoBoxValueStyle]}>{'-'}</Text>
+    }
+    const renderCards: any = transformCardMapping(value)
+    const marginRight = overlap ? 0 : 3
+    for (let i = 0; i < renderCards.length; i++) {
+      const left = overlap ? -2 * i : 0
+      cards.push(
+        <IconCard deckType={'classic'} key={`key${i}`} cardType={renderCards[i]} style={[webStyles.CardIcon, { marginRight, left }]} />
+      )
+    }
+    return <View style={webStyles.Cards}>{cards}</View>
+  }
+
+  const customStyles = { height, width, backgroundColor }
+  return (
+    <View style={[webStyles.InfoBoxOverview, customStyles, customInfoBoxContainerStyle]}>
+      <View style={webStyles.Content}>
+        <Text style={[webStyles.InfoBoxTitle, customInfoBoxTitleStyle]}>{title}</Text>
+        {!!chipContent && (
+          <View style={webStyles.Chip}>
+            <Text style={webStyles.ChipText}>{chipContent}</Text>
+          </View>
+        )}
+      </View>
+      <View style={webStyles.Content}>
+        {isTopHand ? renderDeck() : <Text style={[webStyles.Value, valueStyling, customInfoBoxValueStyle]}>{value || '-'}</Text>}
+        {isDecorator && <CustomImage source={getImage('info_box_decorator')} style={webStyles.InfoBoxDecorator} />}
+      </View>
+    </View>
+  )
+}
+
+// Component to render a specific item based on its type
+const RenderItem = ({ item }) => {
+  if (item.type === 'info-box') {
+    return (
+      <InfoBoxItem
+        title={item?.title}
+        value={item?.value}
+        chipContent={item?.chipContent}
+        isTopHand={item?.isTopHand}
+        isDecorator={item?.isDecorator}
+        height={item?.height}
+        width={item?.width}
+        backgroundColor={item?.backgroundColor}
+        customInfoBoxContainerStyle={item?.customInfoBoxContainerStyle}
+        customInfoBoxTitleStyle={item?.customInfoBoxTitleStyle}
+        customInfoBoxValueStyle={item?.customInfoBoxValueStyle}
+      />
+    )
+  } else if (item.type === 'banner') {
+    return (
+      item.showBanner && (
+        <DetailCardBanner
+          bannerTitle={item?.bannerTitle}
+          bannerSubTitle={item?.bannerSubTitle}
+          bannerImage={getImage(item?.bannerImage)}
+          showCheckoutButtonInBanner={item?.showCheckoutButtonInBanner}
+        />)
+    )
+  }
+  return null
+}
+
+// Component to render a column of items
+const InfoBoxColumn = ({ columnItems }) => (
+  <View style={webStyles.InfoBoxColumn}>
+    {columnItems.map((item, index) => (
+      <RenderItem key={`item-${index}`} item={item} />
+    ))}
+  </View>
+)
+
+export const CustomInfoBoxOverview: FC<CustomInfoBoxProps> = (props) => {
+  const { infoBoxes, customInfoBoxesContainerStyle } = props
+
+  return (
+    <View style={[webStyles.infoBoxesOverview, customInfoBoxesContainerStyle]} id="info-boxes-container">
+      {infoBoxes.map((column, colIndex) => (
+        <InfoBoxColumn key={`column-${colIndex}`} columnItems={column} />
+      ))}
+    </View>
+  )
+}

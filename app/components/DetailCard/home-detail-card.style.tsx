@@ -70,5 +70,11 @@ export const makeStyles = (shadow) =>
 
     ChildBox: {
       marginTop: 8
-    } as ViewStyle
-  })
+    } as ViewStyle,
+    customInfoBoxesContainerStyle: {
+      display: 'flex',
+      flexWrap: 'wrap',
+      width: '100%'
+
+    }
+  } )
