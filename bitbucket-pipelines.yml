@@ -1,17 +1,39 @@
----
-image: node:18.1.0
-options:
-  docker: true
+image: node:16.17.1
+
+definitions:
+  steps:
+    - step: &deploy
+        name: Deploy to S3
+        oidc: true
+        script:
+        - export AWS_REGION=$AWS_DEFAULT_REGION
+        - export AWS_ROLE_ARN=$OIDC_ROLE_ARN
+        - export AWS_WEB_IDENTITY_TOKEN_FILE=$(pwd)/web-identity-token
+        - echo $BITBUCKET_STEP_OIDC_TOKEN > $(pwd)/web-identity-token
+        - pwd
+        - ls -l
+        - npm install
+        - npm run build
+        - pipe: atlassian/aws-s3-deploy:0.5.0
+          variables:
+             AWS_OIDC_ROLE_ARN: $OIDC_ROLE_ARN
+             AWS_DEFAULT_REGION: $AWS_DEFAULT_REGION
+             S3_BUCKET: $S3_BUCKET
+             LOCAL_PATH: 'build'
+             DELETE_FLAG: 'true'
+        - pipe: atlassian/aws-cloudfront-invalidate:0.5.0
+          variables:
+             AWS_OIDC_ROLE_ARN: $OIDC_ROLE_ARN
+             DISTRIBUTION_ID: $DISTRIBUTION_ID    
 pipelines:
-  tags:
-    version-*:
+  branches:
+   staging :
       - step:
-          size: 2x
           deployment: staging
-          name: Publish NPM package
-          caches:
-            - node
-          script:
-            - pipe: atlassian/npm-publish:1.1.0
-              variables:
-                NPM_TOKEN: $NPM_TOKEN
+          oidc: true
+          <<: *deploy
+   main :
+      - step:
+          deployment: production
+          oidc: true
+          <<: *deploy
