@@ -79,8 +79,7 @@ export const webStyles = StyleSheet.create({
     borderRadius: 16,
     padding: 16,
     display: 'flex',
-    flexDirection: 'column',
-    justifyContent: 'space-between'
+    flexDirection: 'column'
   }
 
 })

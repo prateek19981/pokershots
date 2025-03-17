@@ -27,7 +27,8 @@ export const styles = StyleSheet.create({
   TabRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'center' // Center horizontally if needed
+    justifyContent: 'center', // Center horizontally if needed
+    paddingTop: 20
   } as ViewStyle,
 
   TabText: {

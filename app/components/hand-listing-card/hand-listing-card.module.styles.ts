@@ -381,7 +381,7 @@ export const styles = StyleSheet.create({
   },
 
   SelectedCard: {
-    borderWidth: 2,
+    borderWidth: 1,
     borderColor: colors.palette.black18,
     borderRadius: 16,
     backgroundColor: colors.palette.white,
@@ -422,6 +422,6 @@ export const styles = StyleSheet.create({
     borderLeftWidth: 13,
     borderLeftColor: colors.palette.white,
     zIndex: 2,
-    transform: [{ scale: '1.3' }]
+    transform: [{ scale: '1.45' }]
   } as ViewStyle
 })

@@ -46,6 +46,12 @@ export const webStyles = StyleSheet.create({
   HandItemContainer: {
     width: '50%'
   },
+  HandItemInfoContainer: {
+    width: '50%',
+    position: 'relative',
+    bottom: 47,
+    height: '100%'
+  },
   EditIcon: {
     flexDirection: 'row',
     gap: 4,

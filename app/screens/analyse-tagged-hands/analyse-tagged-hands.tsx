@@ -28,9 +28,6 @@ import { Api, AppConfig } from '@poker-shots/services'
 import { getIsWeb } from '@poker-shots/utils'
 import { useNavigation } from '@react-navigation/native'
 import { ScreensMap } from '@poker-shots/constants'
-import WebHeader from '../../components/web-header'
-import { webStyles } from './analyse-tagged-hands.module.styles'
-import { HandInfo } from '../hand-info'
 
 const PBLogoComponent = () => <CustomImage source={getImage('pb_logo')} style={styles.FilterItemImage} />
 

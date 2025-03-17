@@ -1,0 +1,94 @@
+.headerContainer{
+    position: absolute;
+    top:24px;
+    right:0;
+    z-index: 10000;
+    display: flex;
+    gap:16px;
+}
+
+.left{
+    display: flex;
+    border-radius: 16px;
+    border-top:1px solid rgba(4, 27, 103, 0.16);
+    border-left:1px solid rgba(4, 27, 103, 0.16);
+    border-right:1px solid rgba(4, 27, 103, 0.16);
+    height:100%;
+    padding:15px 8px;
+    background-color: #FAFBFF;
+
+
+}
+
+.poy{
+    padding-left:16px;
+    padding-right: 8px;
+}
+
+
+.poyTitle
+{
+    padding-right: 8px;
+    margin:0;
+    border-right:1px solid #D3D3D4;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    font-weight: 400;
+    color: #4D5052;
+}
+
+.rankTitle
+{
+
+    margin:0;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    font-weight: 400;
+    color: #4D5052;
+
+}
+
+.right{
+    border-radius: 16px;
+    border-top: 1px solid rgba(4, 27, 103, 0.16);
+
+
+    border-left:1px solid rgba(4, 27, 103, 0.16);
+    border-right:1px solid rgba(4, 27, 103, 0.16);
+    height:100%;
+    padding:0px 17px;
+    padding-top: 15px;
+    background-color:#FAFBFF;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap:5px
+}
+
+.rightTitle
+{
+
+}
+
+.Value{
+    font-size: 16px;
+    font-weight: 700;
+    
+}
+
+.rank{
+    display: flex;
+   
+}
+
+.arrowContainer{
+    background-color: #E9E9E9;
+    display:flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 150px;
+    padding:3px;
+    cursor: pointer;
+}
