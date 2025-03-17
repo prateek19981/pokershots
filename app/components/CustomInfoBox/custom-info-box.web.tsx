@@ -1,4 +1,4 @@
-import React, { FC } from 'react'
+import React, { FC, Fragment } from 'react'
 import { View, Text, ViewStyle, StyleProp, TextStyle } from 'react-native'
 import { IconCard } from '../icon-card'
 import { getImage } from '@poker-shots/assets'
@@ -24,6 +24,7 @@ export interface InfoBoxItemInterface {
 interface CustomInfoBoxProps {
   infoBoxes: Array<InfoBoxItemInterface>
   customInfoBoxesContainerStyle?: StyleProp<ViewStyle>
+  isTournament: boolean
 }
 
 const InfoBoxItem = (props: InfoBoxItemInterface) => {
@@ -35,7 +36,7 @@ const InfoBoxItem = (props: InfoBoxItemInterface) => {
     width = (Device.screenWidth - 80) / 2,
     backgroundColor,
     customInfoBoxContainerStyle,
-    customInfoBoxTitleStyle,
+    customInfoBoxTitleStyle = {},
     customInfoBoxValueStyle,
     isTopHand = false,
     isDecorator = false,
@@ -61,6 +62,7 @@ const InfoBoxItem = (props: InfoBoxItemInterface) => {
   }
 
   const customStyles = { height, width, backgroundColor }
+  console.log({customInfoBoxTitleStyle})
   return (
     <View style={[webStyles.InfoBox, customStyles, customInfoBoxContainerStyle]}>
       <View style={webStyles.Content}>
@@ -80,25 +82,66 @@ const InfoBoxItem = (props: InfoBoxItemInterface) => {
 }
 
 export const CustomInfoBox: FC<CustomInfoBoxProps> = (props) => {
-  const { infoBoxes} = props
+  const { infoBoxes, customInfoBoxesContainerStyle, isTournament = false} = props
+  console.log({infoBoxes})
 
   return (
-    <View style={webStyles.InfoBoxes}>
-      {infoBoxes.map((infoBox) => (
-        <InfoBoxItem
-          title={infoBox?.title}
-          value={infoBox?.value}
-          chipContent={infoBox?.chipContent}
-          isTopHand={infoBox?.isTopHand}
-          isDecorator={infoBox?.isDecorator}
-          height={infoBox?.height}
-          width={infoBox?.width}
-          backgroundColor={infoBox?.backgroundColor}
-          customInfoBoxContainerStyle={infoBox?.customInfoBoxContainerStyle}
-          customInfoBoxTitleStyle={infoBox?.customInfoBoxTitleStyle}
-          customInfoBoxValueStyle={infoBox?.customInfoBoxValueStyle}
-        />
-      ))}
+    <View style={[webStyles.InfoBoxes, isTournament && customInfoBoxesContainerStyle]}>
+      {
+        isTournament
+          ? <View style={{width: '100%', gap: 22}}>
+            <View style={{flexDirection: 'row', width: '100%', gap: 22}}>
+              {infoBoxes.map((infoBox, index) => (
+                index < infoBoxes.length / 2 && (<InfoBoxItem
+                  title={infoBox?.title}
+                  value={infoBox?.value}
+                  chipContent={infoBox?.chipContent}
+                  isTopHand={infoBox?.isTopHand}
+                  isDecorator={infoBox?.isDecorator}
+                  height={infoBox?.height}
+                  width={330}
+                  backgroundColor={infoBox?.backgroundColor}
+                  customInfoBoxContainerStyle={infoBox?.customInfoBoxContainerStyle}
+                  customInfoBoxTitleStyle={infoBox?.customInfoBoxTitleStyle}
+                  customInfoBoxValueStyle={infoBox?.customInfoBoxValueStyle}
+                />)
+              ))}
+            </View>
+            <View style={{flexDirection: 'row', width: '100%', gap: 22}}>
+              {infoBoxes.map((infoBox, index) => (
+                index >= infoBoxes.length / 2 && (<InfoBoxItem
+                  title={infoBox?.title}
+                  value={infoBox?.value}
+                  chipContent={infoBox?.chipContent}
+                  isTopHand={infoBox?.isTopHand}
+                  isDecorator={infoBox?.isDecorator}
+                  height={infoBox?.height}
+                  width={330}
+                  backgroundColor={infoBox?.backgroundColor}
+                  customInfoBoxContainerStyle={infoBox?.customInfoBoxContainerStyle}
+                  customInfoBoxTitleStyle={infoBox?.customInfoBoxTitleStyle}
+                  customInfoBoxValueStyle={infoBox?.customInfoBoxValueStyle}
+                />)
+              ))}
+            </View>
+
+          </View>
+          : infoBoxes.map((infoBox) => (
+            <InfoBoxItem
+              title={infoBox?.title}
+              value={infoBox?.value}
+              chipContent={infoBox?.chipContent}
+              isTopHand={infoBox?.isTopHand}
+              isDecorator={infoBox?.isDecorator}
+              height={infoBox?.height}
+              width={infoBox?.width}
+              backgroundColor={infoBox?.backgroundColor}
+              customInfoBoxContainerStyle={infoBox?.customInfoBoxContainerStyle}
+              customInfoBoxTitleStyle={infoBox?.customInfoBoxTitleStyle}
+              customInfoBoxValueStyle={infoBox?.customInfoBoxValueStyle}
+            />
+          ))
+      }
     </View>
   )
 }

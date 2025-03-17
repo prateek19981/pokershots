@@ -10,7 +10,10 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.white
   },
   dateInfo: {
-    flex: 1
+    flex: 1,
+    flexDirection: 'row',
+    gap: 8,
+    marginLeft: 16
   },
   toggle: {
     height: 23,
