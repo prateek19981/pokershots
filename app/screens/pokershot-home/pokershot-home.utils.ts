@@ -448,8 +448,8 @@ export const getCashInfoBoxData = (
   customInfoBoxTitleStyle: number | TextStyle | undefined,
   customInfoBoxValueStyle: number | TextStyle | undefined,
   customInfoBoxContainerStyle: TextStyle | undefined,
-  width = '100%',
-  height = '100%'
+  width: number,
+  height: number
 ) => [
   {
     title: CASH_INFO_BOX.SESSIONS_PLAYED,
