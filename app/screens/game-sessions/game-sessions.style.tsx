@@ -57,6 +57,10 @@ export const styles = StyleSheet.create({
     height: Device.verticalScale(20)
   } as ViewStyle,
 
+  ItemSeperatorWeb: {
+    height: Device.verticalScale(8)
+  } as ViewStyle,
+
   ListComponent: {
     paddingHorizontal: 16
   } as ViewStyle,

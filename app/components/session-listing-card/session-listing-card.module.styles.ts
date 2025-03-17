@@ -65,13 +65,13 @@ export const styles = StyleSheet.create({
   },
 
   BottomContainer: {
-    paddingVertical: Device.verticalScale(10),
+    paddingVertical: Device.verticalScale(8),
     backgroundColor: colors.palette.white,
     borderColor: colors.palette.greyE9E,
     borderWidth: 1,
     borderRadius: 16,
     gap: 10,
-    paddingHorizontal: Device.horizontalScale(15)
+    paddingHorizontal: Device.horizontalScale(8)
   } as ViewStyle,
 
   BottomContainerGoldRank: {

@@ -269,7 +269,7 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
       {!!item && <SessionListingCard data={item} isTournament={isTournament} onItemPresss={onSessionListItemPressed(item)} />}
     </View>
   )
-  const renderItemSeperator = (): React.ReactElement => <View style={styles.ItemSeperator} />
+  const renderItemSeperator = (): React.ReactElement => <View style={styles.ItemSeperatorWeb} />
   const gameSessionData = useMemo(() => {
     if (isTournament) {
       return tournamentSessionsList?.pages[0] || []
