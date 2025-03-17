@@ -62,7 +62,6 @@ const InfoBoxItem = (props: InfoBoxItemInterface) => {
   }
 
   const customStyles = { height, width, backgroundColor }
-  console.log({customInfoBoxTitleStyle})
   return (
     <View style={[webStyles.InfoBox, customStyles, customInfoBoxContainerStyle]}>
       <View style={webStyles.Content}>
@@ -83,7 +82,6 @@ const InfoBoxItem = (props: InfoBoxItemInterface) => {
 
 export const CustomInfoBox: FC<CustomInfoBoxProps> = (props) => {
   const { infoBoxes, customInfoBoxesContainerStyle, isTournament = false} = props
-  console.log({infoBoxes})
 
   return (
     <View style={[webStyles.InfoBoxes, isTournament && customInfoBoxesContainerStyle]}>

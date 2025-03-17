@@ -1,0 +1,211 @@
+import { colors, fonts } from '@poker-shots/theme'
+import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
+import { Device } from '@poker-shots/utils'
+import { HEADER_HEIGHT } from '../../components/screen-header/screen-header.styles'
+
+export const styles = StyleSheet.create({
+  mainContainer: {
+    flex: 1,
+    backgroundColor: colors.palette.white
+  },
+  chartContainer: {
+    backgroundColor: colors.palette.backgroundBlue
+  },
+  FlatListContainer: {
+    paddingBottom: 150,
+    position: 'relative',
+    top: 74
+  },
+
+  InfoBoxTitle: {
+    fontSize: 12,
+    fontFamily: fonts.regular
+  } as TextStyle,
+
+  InfoBoxValue: {
+    fontSize: 20,
+    fontWeight: '800'
+  } as TextStyle,
+
+  CustomContainer: {
+    marginRight: 16,
+    width: '24%'
+  },
+
+  HomeDetailsContainer: { flex: 1 },
+
+  FilterContainer: {
+    backgroundColor: colors.screenBackgroundColorHigh,
+    paddingVertical: 10,
+    paddingLeft: 16,
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    right: 0
+  } as ViewStyle,
+
+  SummaryContainer: {
+    backgroundColor: colors.palette.white,
+    width: '100%'
+  },
+
+  HandsContainer: {
+    backgroundColor: colors.palette.white
+  },
+
+  ItemSeperator: {
+    height: Device.verticalScale(20)
+  } as ViewStyle,
+
+  ItemSeperatorWeb: {
+    height: Device.verticalScale(8)
+  } as ViewStyle,
+
+  ListComponent: {
+    paddingHorizontal: 16
+  } as ViewStyle,
+
+  HeaderContainer: {
+    padding: Device.verticalScale(8),
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    borderTopWidth: 1,
+    borderTopColor: colors.palette.greyE9E,
+    position: 'relative',
+    zIndex: 999
+  } as ViewStyle,
+
+  HeaderTitle: {
+    fontSize: 16,
+    fontWeight: '700'
+  } as TextStyle,
+
+  FilterButton: {
+    borderWidth: 1,
+    borderColor: colors.palette.grayBE,
+    backgroundColor: colors.palette.white,
+    paddingHorizontal: 8,
+    paddingVertical: 7,
+    borderRadius: 8,
+    flexDirection: 'row'
+  },
+
+  ActiveFilterButton: {
+    borderWidth: 1,
+    borderColor: colors.palette.blue04,
+    backgroundColor: colors.palette.blueF4,
+    paddingHorizontal: 10,
+    paddingVertical: 10,
+    borderRadius: 8,
+    flexDirection: 'row'
+  },
+
+  FilterEqualizerButton: {
+    transform: [{ rotateZ: '90deg' }],
+    marginRight: 10,
+    color: colors.palette.gre7A7
+  },
+
+  ActiveFilterEqualizerButton: {
+    color: colors.palette.blue04
+  },
+
+  CrossIcon: {
+    color: colors.palette.blue04,
+    marginLeft: 2
+  },
+
+  FilterCountContainer: {
+    backgroundColor: colors.palette.blue04,
+    paddingHorizontal: 5,
+    paddingVertical: 3,
+    position: 'absolute',
+    top: 6,
+    left: 18,
+    borderRadius: 10
+  },
+
+  FilterCountText: {
+    color: colors.palette.white,
+    fontSize: 8
+  },
+
+  ActiveFilterLabel: {
+    color: colors.palette.blue04,
+    fontSize: 16,
+    fontWeight: '700'
+  },
+
+  FilterLabel: {
+    fontSize: 12,
+    fontWeight: '400',
+    color: colors.palette.gre7A7
+  },
+
+  ChartHearderContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between'
+  },
+
+  VerticalChartHearder: {
+    width: Device.screenHeight,
+    paddingLeft: 16,
+    paddingRight: 72
+  },
+
+  HorizontalChartHeader: {
+    width: Device.screenWidth,
+    paddingHorizontal: 16
+  },
+
+  ChartHeaderText: {
+    fontSize: 10,
+    fontWeight: '600',
+    color: colors.palette.grey4D5,
+    marginVertical: 18
+  },
+
+  ChartHeaderSubText: {
+    fontSize: 12,
+    fontWeight: '600',
+    color: colors.palette.green0F
+  },
+
+  Width: {
+    width: '100%'
+  },
+
+  Padding: {
+    paddingTop: 0
+  },
+  container: {
+    zIndex: 100
+  },
+  ListHeaderContainer: {
+    marginTop: HEADER_HEIGHT + 9,
+    position: 'relative',
+    zIndex: 9999
+  },
+  ExpendedIcon: {
+    height: 20,
+    width: 20
+  } as ImageStyle,
+  ChartHeaderContainer: {
+    justifyContent: 'flex-start',
+    backgroundColor: colors.palette.grayF9,
+    paddingVertical: 16
+  },
+  WebChartHeaderContainer: {
+    justifyContent: 'flex-start',
+    backgroundColor: colors.palette.grayF9
+  },
+  verticalHeader: {
+    width: Device.screenHeight
+  },
+
+  sessionDetailsHeader: {
+    paddingTop: 0
+  }
+})

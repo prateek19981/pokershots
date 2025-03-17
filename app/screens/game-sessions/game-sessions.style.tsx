@@ -197,6 +197,11 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.grayF9,
     paddingVertical: 16
   },
+  evChartHeaderContainer: {
+    paddingVertical: 0,
+    marginTop: 0,
+    backgroundColor: colors.palette.white
+  },
   WebChartHeaderContainer: {
     justifyContent: 'flex-start',
     backgroundColor: colors.palette.grayF9

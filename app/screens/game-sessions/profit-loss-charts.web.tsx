@@ -23,7 +23,8 @@ export const ProfitLossChart = ({
   isHands,
   shouldShowHandsLabel,
   onHandleExpand,
-  isExpanded
+  isExpanded,
+  isEvChartData
 }: {
   startDate?: string
   endDate?: string
@@ -36,12 +37,14 @@ export const ProfitLossChart = ({
   shouldShowHandsLabel?: boolean
   onHandleExpand?: any
   isExpanded?: boolean
+  isEvChartData?: boolean
 }) => {
   const [isBB, toggleBB] = useState(false)
   const [type, switchType] = useState<keyof typeof ButtonTypes>(ButtonTypes.sessions)
   const isShowTypeButton = !sessionId
   const componentRef = useRef(null)  // Create a ref to the component
   const [chartComponentWidth, setChartComponentWidth] = useState(0)  // State to store the width
+  const [isEvChart, setIsEvChart] = useState(isEvChartData)
 
   // Function to calculate the width of the component
   const calculateWidth = () => {
@@ -58,7 +61,8 @@ export const ProfitLossChart = ({
       user_id: AppConfig.userId,
       start_date: startDate,
       end_date: endDate,
-      group_by: isBB ? 'bb' : 'amount'
+      group_by: isBB ? 'bb' : 'amount',
+      ev_chart: isEvChart
     }
     const result = await Api.getProfitLoss(payload)
     return result?.msg as ProfitLossResponse
@@ -93,7 +97,7 @@ export const ProfitLossChart = ({
     return ''
   }, [startDate, endDate])
   const { data: profitLossData, isLoading } = useQuery<ProfitLossResponse>({
-    queryKey: [`cashgame-profit-loss-${startDate}-${endDate}-${type}-${isBB}-${sessionId}-${tournamentId}`],
+    queryKey: [`cashgame-profit-loss-${startDate}-${endDate}-${type}-${isBB}-${sessionId}-${tournamentId}-${isEvChart}`],
     queryFn: isTournament ? fetchProfitLossDataTournament : fetchProfitLossData
   })
   const isEmptyData = useMemo(() => profitLossData?.labels?.length === 0, [profitLossData])
@@ -110,7 +114,7 @@ export const ProfitLossChart = ({
       ],
       labels: profitLossData?.labels?.map((label) => `${label}`) ?? []
     }),
-    [profitLossData]
+    [profitLossData, isEvChart]
   )
   const ChartHeader = () => (
     <View style={[styles.ChartHearderContainer, isExpanded ? styles.VerticalChartHearder : styles.HorizontalChartHeader, { $$css: true, _: classes.ChartHearderContainer }]}>
@@ -128,7 +132,7 @@ export const ProfitLossChart = ({
           <ShimmerCardLoader />
         )
         : (
-          <View style={[styles.ChartHeaderContainer, isExpanded && styles.verticalHeader, { $$css: true, _: classes.HeaderContainer }]} ref={componentRef}>
+          <View style={[styles.ChartHeaderContainer, isExpanded && styles.verticalHeader,  isEvChartData ? styles.evChartHeaderContainer : { $$css: true, _: classes.HeaderContainer }]} ref={componentRef}>
             <ProfitLossHeader
               isShowTypeButton={isShowTypeButton}
               isTournament={isTournament}
@@ -139,6 +143,9 @@ export const ProfitLossChart = ({
               dateRange={dateRange}
               shouldShowHandsLabel={shouldShowHandsLabel}
               isExpanded={isExpanded}
+              isEvChart={isEvChart}
+              setIsEvChart={setIsEvChart}
+              isEvChartData={isEvChartData}
             />
             {isEmptyData
               ? (

@@ -51,7 +51,7 @@ export const SIDEBAR_MENU_ITEMS: SidebarSection[] = [
     section: 'Study Zone',
     IconComponent: SVGS.WebDefaultIcon,
     items: [
-      { title: 'EV Chart', IconComponent: SVGS.EvChartIcon, navigationParams: null },
+      { title: 'EV Chart', IconComponent: SVGS.EvChartIcon, navigationParams: { screen: 'EvChartsScreen' } },
       {
         title: 'Pre-Flop Ranges',
         IconComponent: SVGS.PreflopIcon,

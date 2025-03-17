@@ -23,7 +23,8 @@ export const ProfitLossChart = ({
   isHands,
   shouldShowHandsLabel,
   onHandleExpand,
-  isExpanded
+  isExpanded,
+  isEvChartData
 }: {
   startDate?: string
   endDate?: string
@@ -36,9 +37,11 @@ export const ProfitLossChart = ({
   shouldShowHandsLabel?: boolean
   onHandleExpand?: any
   isExpanded?: boolean
+  isEvChartData?: boolean
 }) => {
   const [isBB, toggleBB] = useState(false)
   const [type, switchType] = useState<keyof typeof ButtonTypes>(ButtonTypes.sessions)
+  const [isEvChart, setIsEvChart] = useState(isEvChartData)
 
   const isShowTypeButton = !sessionId
 
@@ -47,7 +50,8 @@ export const ProfitLossChart = ({
       user_id: AppConfig.userId,
       start_date: startDate,
       end_date: endDate,
-      group_by: isBB ? 'bb' : 'amount'
+      group_by: isBB ? 'bb' : 'amount',
+      ev_chart: isEvChart
     }
     const result = await Api.getProfitLoss(payload)
     return result?.msg as ProfitLossResponse
@@ -85,7 +89,7 @@ export const ProfitLossChart = ({
   }, [startDate, endDate])
 
   const { data: profitLossData, isLoading } = useQuery<ProfitLossResponse>({
-    queryKey: [`cashgame-profit-loss-${startDate}-${endDate}-${type}-${isBB}-${sessionId}-${tournamentId}`],
+    queryKey: [`cashgame-profit-loss-${startDate}-${endDate}-${type}-${isBB}-${sessionId}-${tournamentId}-${isEvChart}`],
     queryFn: isTournament ? fetchProfitLossDataTournament : fetchProfitLossData
   })
 
@@ -104,7 +108,7 @@ export const ProfitLossChart = ({
       ],
       labels: profitLossData?.labels?.map((label) => `${label}`) ?? []
     }),
-    [profitLossData]
+    [profitLossData, isEvChart]
   )
 
   const ChartHeader = () => (
@@ -129,7 +133,7 @@ export const ProfitLossChart = ({
           <ShimmerCardLoader />
         )
         : (
-          <View style={[styles.ChartHeaderContainer, isExpanded && styles.verticalHeader]}>
+          <View style={[styles.ChartHeaderContainer, isExpanded && styles.verticalHeader, isEvChartData && styles.evChartHeaderContainer]}>
             <ProfitLossHeader
               isShowTypeButton={isShowTypeButton}
               isTournament={isTournament}
@@ -140,6 +144,9 @@ export const ProfitLossChart = ({
               dateRange={dateRange}
               shouldShowHandsLabel={shouldShowHandsLabel}
               isExpanded={isExpanded}
+              isEvChart={isEvChart}
+              setIsEvChart={setIsEvChart}
+              isEvChartData={isEvChartData}
             />
             {isEmptyData
               ? (
