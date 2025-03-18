@@ -105,6 +105,16 @@ export const ProfitLossChart = ({
           data: profitLossData?.graphData?.map((tophand) => parseInt(tophand)) ?? [],
           color: (opacity = 1) => `rgba(0, 0, 255, ${opacity})`, // Blue Line
           strokeWidth: 1
+        },
+        {
+          data: profitLossData?.avGraphData?.map((tophand) => parseInt(tophand)) ?? [],
+          color: (opacity = 1) => `rgba(22, 63, 101, ${opacity})`, // Green
+          strokeWidth: 1
+        },
+        {
+          data: profitLossData?.evGraphData?.map((tophand) => parseInt(tophand)) ?? [],
+          color: (opacity = 1) => `rgba(213, 54, 73, ${opacity})`, // Red
+          strokeWidth: 1
         }
       ],
       labels: profitLossData?.labels?.map((label) => `${label}`) ?? []
