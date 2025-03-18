@@ -166,13 +166,30 @@ export const RootRoutes = () => {
   const [appLoaded, setAppLoaded] = useState(false)
   useFonts(fontSources)
 
+  const handleMessage = (event) => {
+    try {
+      const data = JSON.parse(event.data)
+      console.log('Received JSON Data:', data)
+    } catch (error) {
+      console.error('Failed to parse JSON:', error)
+    }
+  }
+
   useEffect(() => {
     const initialise = async () => {
       await initIcons()
+      if (Device.isWeb) {
+        window.addEventListener('message', handleMessage)
+      }
       await AppConfig.init({})
       setAppLoaded(true)
     }
     initialise()
+    return () => {
+      if (Device.isWeb) {
+        window.removeEventListener('message', handleMessage)
+      }
+    }
   }, [])
 
   if (appLoaded) {
