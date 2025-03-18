@@ -272,7 +272,7 @@ export const EvChartsScreen: React.FC<IEVChart> = ({ route }) => {
   }, [isTournament, tournamentSessionsList, gameSessionsList])
 
   const renderListHeaderComponents = () => (
-    <View style={styles.ListHeaderContainer}>
+    <>
       <ProfitLossChart
         startDate={filters.startDate}
         endDate={filters.endDate}
@@ -289,7 +289,7 @@ export const EvChartsScreen: React.FC<IEVChart> = ({ route }) => {
         filterCount={filterSortingDetails?.numberOfFilters?.()}
         showFilters={filterSortingDetails.showFilters}
       />
-    </View>
+    </>
   )
 
   const renderFooterComponent = useCallback(() => {

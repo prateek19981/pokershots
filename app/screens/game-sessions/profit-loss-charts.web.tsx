@@ -61,8 +61,10 @@ export const ProfitLossChart = ({
       user_id: AppConfig.userId,
       start_date: startDate,
       end_date: endDate,
+      ev_chart: isEvChart,
+      graph_type: type,
       group_by: isBB ? 'bb' : 'amount',
-      ev_chart: isEvChart
+      ...(sessionId && { sessionId })
     }
     const result = await Api.getProfitLoss(payload)
     return result?.msg as ProfitLossResponse
@@ -110,12 +112,23 @@ export const ProfitLossChart = ({
           data: profitLossData?.graphData?.map((tophand) => parseInt(tophand)) ?? [],
           color: (opacity = 1) => `rgba(0, 0, 255, ${opacity})`, // Blue Line
           strokeWidth: 1
+        },
+        {
+          data: profitLossData?.avGraphData?.map((tophand) => parseInt(tophand)) ?? [],
+          color: (opacity = 1) => `rgba(22, 63, 101, ${opacity})`, // Green
+          strokeWidth: 1
+        },
+        {
+          data: profitLossData?.evGraphData?.map((tophand) => parseInt(tophand)) ?? [],
+          color: (opacity = 1) => `rgba(213, 54, 73, ${opacity})`, // Red
+          strokeWidth: 1
         }
       ],
       labels: profitLossData?.labels?.map((label) => `${label}`) ?? []
     }),
     [profitLossData, isEvChart]
   )
+
   const ChartHeader = () => (
     <View style={[styles.ChartHearderContainer, isExpanded ? styles.VerticalChartHearder : styles.HorizontalChartHeader, { $$css: true, _: classes.ChartHearderContainer }]}>
       <Text style={styles.ChartHeaderText}>

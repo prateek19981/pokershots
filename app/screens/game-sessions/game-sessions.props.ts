@@ -102,4 +102,6 @@ export type ProfitLossResponse = {
   graphData: number[] // Array of number values representing graph data
   avgProfitLoss: number
   formattedSumProfitLoss: number
+  avGraphData: number[]
+  evGraphData: number[]
 }

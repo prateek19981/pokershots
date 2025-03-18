@@ -26,10 +26,8 @@ import { RootStackParamList, ScreensMap } from '@poker-shots/constants'
 import { useNavigation } from '@react-navigation/native'
 import { NativeStackNavigationProp } from '@react-navigation/native-stack'
 import { IFilterStoreType, useFilterSortingStore, SortingFilterType } from '../../store/filter-sorting-store'
-import { ListShimmerCardLoader, ShimmerCardLoader } from '@poker-shots/components'
-import { getCashInfoBoxData } from '../pokershot-home'
+import { ListShimmerCardLoader } from '@poker-shots/components'
 import { ProfitLossChart } from './../game-sessions/profit-loss-charts'
-import moment from 'moment'
 import classes from './ev-chart.module.css'
 import { gameTypeFilterValues } from '../../components/sorting-filter-modal/sorting-filter-modal.presets'
 import { buyInFilterValues } from '../../components/sorting-filter-modal/sorting-filter-modal.presets'
@@ -37,8 +35,6 @@ import { FilterButton } from '@poker-shots/components'
 import { ScrollView } from 'react-native-gesture-handler'
 import WebHeader from '../../components/web-header'
 
-const INFO_BOX_WIDTH = '24%'
-const INFO_BOX_HEIGHT = 98
 const useFilterStore = create<FilterStore>()(
   immer((set) => ({
     filterDetails: defaultFilterDetails,
@@ -69,9 +65,10 @@ const MyCustomHeader = ({
   const [sortingFilterState, setSortingFilterState] = useState<SortingFilterType>(cloneDeep(filterDetails))
 
   const activeFilters = useMemo(() => {
+    const activeFilters = []
     for (const key in sortingFilterState) {
       if (typeof sortingFilterState[key] === 'boolean' && sortingFilterState[key]) {
-        activeFilters.push(key)
+        activeFilters?.push(key)
 
       }
 
