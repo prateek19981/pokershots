@@ -35,6 +35,9 @@ import ExpandIcon from './expend-icon.svg.tsx'
 import ShrinkIcon from './shink-icon.svg.tsx'
 import DragIcon from './drag-icon.svg.tsx'
 import ReorderIcon from './reorder-icon.svg.tsx'
+import PokerShots from './pokershots-logo.svg.tsx'
+import Weboverview from './web-overview-icon.svg.tsx'
+import WebDefaultIcon from './web-default-menu-icon.svg.tsx'
 
 export const SVGS = {
   HeaderBackIcon,
@@ -73,5 +76,8 @@ export const SVGS = {
   ExpandIcon,
   ShrinkIcon,
   ReorderIcon,
-  DragIcon
+  DragIcon,
+  PokerShots,
+  Weboverview,
+  WebDefaultIcon
 }

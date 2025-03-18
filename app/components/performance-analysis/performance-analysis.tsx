@@ -13,17 +13,18 @@ import {
   TIME_OF_DAY,
   FILTERS_VS_KEYS
 } from './performance-analysis.constants'
-import DraggableFlatList from 'react-native-draggable-flatlist'
 import { colors } from '../../theme/colors'
 import { GestureHandlerRootView } from 'react-native-gesture-handler'
 import { CustomFlashList } from '@poker-shots/components'
 import { ReorderModal } from './../reorder-modal'
+import { getIsWeb } from '../../utils/common'
 
 interface ChartsDataInterface {
   key: string
   data: any
   isLoading: boolean
   chartName: string
+  horizontalChart?: boolean
 }
 
 export const PerformanceAnalysis = () => {
@@ -39,6 +40,7 @@ export const PerformanceAnalysis = () => {
     }
     fetchData()
   }, [])
+  const isWeb = getIsWeb()
 
   const getTimeDuration = useCallback(
     (chartName: string) => {
@@ -80,19 +82,19 @@ export const PerformanceAnalysis = () => {
   const results = useQueries({
     queries: [
       {
-        queryKey: ['device', getTimeDuration('deviceComparison'), filterDetails.deviceComparison], // Include the filter duration
+        queryKey: ['device', getTimeDuration('deviceComparison'), filterDetails.deviceComparison],
         queryFn: getPerformanceByDevice
       },
       {
-        queryKey: ['numOfOpponents', getTimeDuration('numOfOpponents')], // Filter duration for Opponents
+        queryKey: ['numOfOpponents', getTimeDuration('numOfOpponents')],
         queryFn: getPerformanceByNumOfOpponents
       },
       {
-        queryKey: ['timeOfDay', getTimeDuration('timeOfDay')], // Filter duration for Time of Day
+        queryKey: ['timeOfDay', getTimeDuration('timeOfDay')],
         queryFn: getPerformanceByTime
       },
       {
-        queryKey: ['sessionLength', getTimeDuration('sessionLength')], // Filter duration for Session Length
+        queryKey: ['sessionLength', getTimeDuration('sessionLength')],
         queryFn: getPerformanceBySession
       }
     ]
@@ -103,6 +105,7 @@ export const PerformanceAnalysis = () => {
   const { data: sessionData, isLoading: loadingSessionData, error: errorInSessionData } = sessionLengthStats || {}
   const { data: durationStats, isLoading: loadingDurationStats, error: errorInDurationStats } = timeOfDayStats || {}
   const { data: numOfOpponentStats, isLoading: loadingNumOfOpponentStats, error: errorInNumOfOpponentStats } = numOfOpponentsStats || {}
+
   const getChartsData = useCallback(
     () => [
       {
@@ -201,31 +204,34 @@ export const PerformanceAnalysis = () => {
   }
 
   const renderItem = ({ item, index }) => {
-    const shouldShowReorderButton = index === 0
+    const shouldShowReorderButton = index === 0 && !isWeb
     return (
-      <>
-        <ChartSection
-          data={item.data || {}}
-          isLoading={item.isLoading || false}
-          chartName={item.chartName || item.key}
-          horizontalChart={item.horizontalChart || false}
-          shouldShowReorderButton={shouldShowReorderButton}
-          handleReorderModalShow={handleReorderModalShow}
-        />
-      </>
+      <ChartSection
+        data={item.data || {}}
+        isLoading={item.isLoading || false}
+        chartName={item.chartName || item.key}
+        horizontalChart={item.horizontalChart || false}
+        shouldShowReorderButton={shouldShowReorderButton}
+        handleReorderModalShow={handleReorderModalShow}
+      />
     )
   }
 
   return (
     <GestureHandlerRootView style={styles.MainContainer}>
-      <CustomFlashList
-        data={data}
-        keyExtractor={(item) => item.key}
-        renderItem={renderItem}
-        contentContainerStyle={styles.ContentContainer}
-      />
-
-      <ReorderModal ref={reorderModalRef} chartsList={data} handleApplyReorder={handleApplyReorder} />
+      <>
+        <CustomFlashList
+          data={data}
+          keyExtractor={(item) => item.key}
+          renderItem={renderItem}
+          contentContainerStyle={styles.ContentContainer}
+        />
+        <ReorderModal
+          ref={reorderModalRef}
+          chartsList={data}
+          handleApplyReorder={handleApplyReorder}
+        />
+      </>
     </GestureHandlerRootView>
   )
 }

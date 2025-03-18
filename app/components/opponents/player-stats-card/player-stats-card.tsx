@@ -14,7 +14,7 @@ export interface PlayerStatsCardProps {
   cardInfo: any
 }
 
-const PlayerStatsCard = (props: PlayerStatsCardProps) => {
+export const PlayerStatsCard = (props: PlayerStatsCardProps) => {
   const { cardInfo } = props
   const navigation = useNavigation()
 
@@ -40,11 +40,12 @@ const PlayerStatsCard = (props: PlayerStatsCardProps) => {
     }
   }
 
+  // Original mobile layout
   return (
     <Shadow
       style={styles.ShadowContainer}
-      distance={6} // Controls shadow intensity
-      startColor={colors.palette.white55} // Shadow color with opacity
+      distance={6}
+      startColor={colors.palette.white55}
     >
       <CustomTouchableOpacity activeOpacity={0.8} onPress={navigateToGameCareer} style={styles.CardContainer}>
         {/* Top Section: Avatar, Username, and Tag */}
@@ -113,5 +114,3 @@ const PlayerStatsCard = (props: PlayerStatsCardProps) => {
     </Shadow>
   )
 }
-
-export default PlayerStatsCard

@@ -53,12 +53,18 @@ interface HandListingCardProps {
   onItemPress?: () => void
   onHandPlayPress?: () => void
   showHandPlayIcon: boolean
+  isWeb?: boolean
+  onHandleHandClick?: any
+  isTagBookmarked?: any
+  onBookmarkClick?: any
+  onClickHandId?: (handId: string) => void
+  isSelected?: boolean
 }
 
 type NavigationType = NativeStackNavigationProp<RootStackParamList, 'HandInfoScreen'>
 
 export const HandListingCard = (props: HandListingCardProps): JSX.Element => {
-  const { data, showHandPlayIcon, onItemPress, onHandPlayPress } = props
+  const { data, showHandPlayIcon, onItemPress, onHandPlayPress, isWeb, onHandleHandClick = () => {}} = props
   const {
     handId,
     startDateTime,
@@ -156,7 +162,10 @@ export const HandListingCard = (props: HandListingCardProps): JSX.Element => {
   }
 
   const navigateToHandInfo = () => {
-    navigation.navigate(ScreensMap.HandInfoScreen.name, { handData: data })
+    if (!isWeb){
+      navigation.navigate(ScreensMap.HandInfoScreen.name, { handData: data })
+    }
+    return onHandleHandClick(data)
   }
 
   const MainInfoComponent = (): JSX.Element => {
@@ -290,7 +299,7 @@ export const HandListingCard = (props: HandListingCardProps): JSX.Element => {
         topContainerComponent={<HeaderComponent />}
         mainInfoComponent={<MainInfoComponent />}
         customStyles={styles.CustomStyles}
-        onPress={onItemPress}
+        onPress={onItemPress || navigateToHandInfo}
         mainInfoStyles={styles.MainInfo}
       />
 

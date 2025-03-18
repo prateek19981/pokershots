@@ -4,6 +4,7 @@ import { styles } from './opponents-overview.styles'
 import { HomeDetailCard } from '../..'
 import { colors } from '@poker-shots/theme'
 import { kConverter } from '../../../screens/pokershot-home/cash-section'
+import { getIsWeb } from '@poker-shots/utils'
 
 interface OpponentsOverviewProps {
   info: any
@@ -12,7 +13,8 @@ interface OpponentsOverviewProps {
 }
 
 export const OpponentsOverview = (props: OpponentsOverviewProps) => {
-  const { info = {}, listTitle = 'Your Opponents (10)', opponentCount = 0 } = props
+  const { info = {}, listTitle = '', opponentCount = 0} = props
+  const isWeb = getIsWeb()
 
   const OPPONENTS_OVERVIEW = [
     {
@@ -62,6 +64,7 @@ export const OpponentsOverview = (props: OpponentsOverviewProps) => {
         showHomeDetailsContainer={false}
         showTimePlayed={false}
         customHomeDetailCardStyle={styles.Padding}
+        isWeb={isWeb}
       />
       {opponentCount ? <Text style={styles.Title}>{listTitle}</Text> : 0}
     </>

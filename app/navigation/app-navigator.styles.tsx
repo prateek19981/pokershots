@@ -81,5 +81,11 @@ export const styles = StyleSheet.create({
   },
   TabBarRemovalStyle: {
     display: 'none'
-  }
+  },
+  webContainer: {
+    flexDirection: 'row',
+  },
+  mainContainer: {
+    flex: 1,
+  },
 })

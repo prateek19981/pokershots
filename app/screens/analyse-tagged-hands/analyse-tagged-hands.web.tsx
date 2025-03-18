@@ -1,0 +1,339 @@
+import React, { useState, useRef, useCallback, useMemo } from 'react'
+import { View, Text } from 'react-native'
+import {
+  ScreenHeader,
+  HandListingCard,
+  CustomFlashList,
+  FilterComponent,
+  CustomImage,
+  CustomInfoBox,
+  SortingModalButton,
+  CustomTouchableOpacity,
+  ListShimmerCardLoader,
+  LoaderView,
+  ShimmerCardLoader
+} from '@poker-shots/components'
+import { styles, HAND_SESSION_ITEM_HEGHT, INFO_BOX_HEIGHT, INFO_BOX_WIDTH } from './analyse-tagged-hands.styles'
+import {
+  AnalyseTaggedHandsStatic,
+  SORT_CATEGORIES,
+  AnalyzedTaggedHandsFilterResponse,
+  AnalyzedTaggedHandsResponse,
+  getAnalyzedInfoBoxData
+} from './analyse-tagged-hands.props'
+import { getImage, SVGS } from '@poker-shots/assets'
+import { SortingModal } from '../../components/sorting-modal-button/components'
+import { useInfiniteQuery, useQuery } from '@tanstack/react-query'
+import { Api, AppConfig } from '@poker-shots/services'
+import { getIsWeb } from '@poker-shots/utils'
+import { useNavigation } from '@react-navigation/native'
+import { ScreensMap } from '@poker-shots/constants'
+import WebHeader from '../../components/web-header'
+import { webStyles } from './analyse-tagged-hands.module.styles'
+import { HandInfo } from '../hand-info'
+import ReorderModal  from './components/reorder-modal'
+import WebModal from '../../components/web-modal'
+import { HandTaggingModal } from '../../components/hand-listing-card/hand-tagging-modal/hand-listing-modal.web'
+import { TagCreationErrorModal } from '../../components/hand-listing-card/tag-creation-error-modal/tag-creation-error-modal.web'
+
+const PBLogoComponent = () => <CustomImage source={getImage('pb_logo')} style={styles.FilterItemImage} />
+
+const sortCategoriesList = [
+  SORT_CATEGORIES.LATEST_TO_OLDEST,
+  SORT_CATEGORIES.OLDEST_TO_LATEST,
+  SORT_CATEGORIES.WINNINGS_MAX_TO_MIN,
+  SORT_CATEGORIES.WINNINGS_MIN_TO_MAX
+]
+
+const ALL_FILTER = {
+  name: 'ALL',
+  label: 'All',
+  leftComponent: null,
+  filterItemStyle: null
+}
+
+const getSortingParams = (selectedValue) => {
+  switch (selectedValue) {
+    case 'Latest to oldest':
+      return {
+        sort_by: 'hand_start_time',
+        order: 'desc'
+      }
+    case 'Oldest to latest':
+      return {
+        sort_by: 'hand_start_time',
+        order: 'asc'
+      }
+    case 'Winnings: Min to Max':
+      return {
+        sort_by: 'profit_loss',
+        order: 'asc'
+      }
+    case 'Winnings: Max to Min':
+      return {
+        sort_by: 'profit_loss',
+        order: 'desc'
+      }
+    default:
+      return {
+        sort_by: 'hand_start_time',
+        order: 'desc'
+      }
+  }
+}
+
+const concatAllFilter = (filters) => [ALL_FILTER, ...filters]
+
+export const AnalyseTaggedHands = () => {
+  const [selectedSortCategory, setSelectedSortCategory] = useState<SORT_CATEGORIES>(SORT_CATEGORIES.LATEST_TO_OLDEST)
+  const [selectedFilter, setSelectedFilter] = useState<string[]>([ALL_FILTER.name])
+  const [handData, setHandData] = useState({})
+  const [editingTag, setEditingTag] = useState(false)
+  const [isTagBookmarked, setIsTagBookmarked] = useState(false)
+  const sortingModalRef = useRef(null)
+  const isWeb = getIsWeb()
+  const [isModalOpen, setIsModalOpen] = useState(false)
+  const [handId, setHandId] = useState()
+  const [isTagCreationErrorModalVisible, setIsTagCreationErrorModalVisible] = useState(false)
+  const [isSortModalOpen, setIsSortModalOpen] = useState(false)
+
+  const closeModal = () => {
+    setIsModalOpen(false)
+  }
+  const onOpenReorderModal = () => {
+    setIsModalOpen(true)
+  }
+  const onUpdateIsEditingTag = () => {
+    setEditingTag(false)
+  }
+  const onOpenSortModal = () => {
+    setIsSortModalOpen(true)
+  }
+
+  const onCloseSortModal = () => {
+    setIsSortModalOpen(false)
+  }
+
+  const toggleSortModal = () => {
+    setIsSortModalOpen(!isSortModalOpen)
+  }
+
+  const onClickHandId = (handId) => {
+    setHandId(handId)
+  }
+
+  const onBookmarkClick = () => {
+    setEditingTag(true)
+  }
+
+  const onCloseIsTagCreationErrorModalVisible = () => {
+    setIsTagCreationErrorModalVisible(false)
+  }
+
+  const onUpdateIsTagCreationErrorModalVisible = () => {
+    setIsTagCreationErrorModalVisible(true)
+  }
+
+  const handleSaveBookmark = (isBookMarked = false) => {
+    setIsTagBookmarked(isBookMarked)
+  }
+
+  const fetchAnalyzedTaggedHandsFilters = async (): Promise<AnalyzedTaggedHandsFilterResponse> => {
+    const payload = {
+      user_id: AppConfig.userId
+    }
+    const result = await Api.getAnalyzedTaggedHandsFilters(payload)
+    return result?.msg as AnalyzedTaggedHandsFilterResponse
+  }
+
+  const fetchAnalyzedTaggedHands = async ({ pageParam }): Promise<AnalyzedTaggedHandsResponse> => {
+    const sortingParams = getSortingParams(selectedSortCategory)
+    const payload = {
+      user_id: AppConfig.userId,
+      // filter to be converted to dynamic value when api support enabled
+      filter: selectedFilter[0],
+      offset: pageParam,
+      ...sortingParams
+    }
+    const result = await Api.getAnalyzedTaggedHands(payload)
+    return result?.msg as AnalyzedTaggedHandsResponse
+  }
+
+  const { data, isLoading, isError } = useQuery<AnalyzedTaggedHandsFilterResponse>({
+    queryKey: ['analyzed-tagged-hands-filters'],
+    queryFn: fetchAnalyzedTaggedHandsFilters
+  })
+
+  const {
+    data: analyzedTaggedHandsList,
+    isLoading: isHandsLoading,
+    fetchNextPage,
+    hasNextPage
+  } = useInfiniteQuery<AnalyzedTaggedHandsResponse>({
+    queryKey: [`analyzed-tagged-hands-${selectedFilter}-${selectedSortCategory}`],
+    queryFn: ({ pageParam = 0 }) => fetchAnalyzedTaggedHands({ pageParam }),
+    getNextPageParam: (lastPage) => lastPage?.nextOffset ?? undefined,
+    initialPageParam: 0
+  })
+
+  const getAnalyzedTaggedHandsData = useMemo(
+    () => {
+      const analyzedTaggedHands = analyzedTaggedHandsList?.pages.flatMap((page) => page?.records) || []
+      if (!handData || Object.keys(handData).length === 0 || analyzedTaggedHands.length === 0) {
+        setHandData(analyzedTaggedHands?.[0])
+      }
+      return analyzedTaggedHands
+    },
+    [analyzedTaggedHandsList, handData]
+  )
+
+  const totalHands = getAnalyzedTaggedHandsData.length
+
+  const onClickHand = (data) => {
+    setHandData(data)
+  }
+
+  const renderItem = useCallback(({ item }): React.ReactElement => {
+    if (!item) return <></>
+    const isSelected = handData?.handId === item?.handId
+    return (
+      <HandListingCard
+        data={item}
+        showHandPlayIcon={true}
+        onClickHandId={onClickHandId}
+        isWeb={isWeb}
+        onHandleHandClick={onClickHand}
+        onBookmarkClick={onBookmarkClick}
+        isTagBookmarked={isTagBookmarked}
+        isSelected={isSelected}
+      />
+    )
+  }, [handData, isWeb, onClickHandId, onClickHand, onBookmarkClick, isTagBookmarked])
+
+  const keyExtractor = (item): string => item?.handId || ''
+
+  const updateSelectedSortCategory = useRef((newSortCategory: SORT_CATEGORIES) => {
+    setSelectedSortCategory(newSortCategory)
+  }).current
+
+  const onEndReachedHandListing = () => {
+    if (hasNextPage && !isHandsLoading) fetchNextPage()
+  }
+
+  const analyzedHandsInfoBoxData = getAnalyzedInfoBoxData(
+    analyzedTaggedHandsList?.pages[0]?.aggregatedData,
+    INFO_BOX_WIDTH,
+    INFO_BOX_HEIGHT,
+    styles.InfoBoxTitle,
+    styles.InfoBoxValue,
+    isWeb
+  )
+  //TODO: [Chirayu] Icons have bg behind
+  const ScreenHeaderRightComponent = () => (
+    <CustomTouchableOpacity style={webStyles.EditIcon} onPress={onOpenReorderModal}>
+      <SVGS.EditIcon />
+      <Text style={styles.EditIconText}>{'Edit/Reorder'}</Text>
+    </CustomTouchableOpacity>
+  )
+
+  const renderListHeaderComponent = () => (
+    <>
+      {isHandsLoading
+        ? (
+          <ShimmerCardLoader />
+        )
+        : (
+          <View style={webStyles.InfoBoxContinerStyle}>
+            <CustomInfoBox infoBoxes={analyzedHandsInfoBoxData} customInfoBoxesContainerStyle={styles.InfoBoxContinerStyle} />
+          </View>
+        )}
+      <View style={webStyles.HandsAndSortButtonContainer}>
+        <Text style={styles.HandsText}>{`${AnalyseTaggedHandsStatic.HandsText} (${totalHands})`}</Text>
+        <SortingModalButton selectedSortCategory={selectedSortCategory} onSortingModalShow={toggleSortModal} />
+        {isSortModalOpen && <SortingModal
+          sortCategoriesList={sortCategoriesList}
+          selectedSortCategory={selectedSortCategory}
+          updateSelectedSortCategory={updateSelectedSortCategory}
+          onOpenSortingModal={onOpenSortModal}
+          onCloseSortingModal={onCloseSortModal}
+
+        />}
+      </View>
+    </>
+  )
+
+  const renderFooterComponent = useCallback(() => {
+    if (isHandsLoading) {
+      return <ListShimmerCardLoader />
+    }
+    if (!isHandsLoading && hasNextPage) return <ListShimmerCardLoader />
+  }, [hasNextPage, isHandsLoading])
+
+  const transformAnalyzedTaggedHandsFilters = useMemo(() => {
+    if (!data?.length) return []
+
+    const filters = data?.map((item) => ({
+      name: item?.tag_id,
+      label: item?.tag,
+      leftComponent: item?.is_internal ? <PBLogoComponent /> : null,
+      filterItemStyle: item?.is_internal ? styles.FilterImageItemContainer : null
+    }))
+    return concatAllFilter(filters)
+  }, [data])
+
+  return (
+    <>
+      <View style={webStyles.Container}>
+        <WebHeader title={AnalyseTaggedHandsStatic.screenHeaderTitle} rightComponent={<ScreenHeaderRightComponent />}/>
+        <View style={styles.FilterContainer}>
+          {isLoading
+            ? (
+              <LoaderView />
+            )
+            : (
+              <FilterComponent
+                filterItems={transformAnalyzedTaggedHandsFilters}
+                activeFilter={selectedFilter[0]}
+                onSelect={(filter) => setSelectedFilter(filter)}
+              />
+            )}
+        </View>
+
+        {renderListHeaderComponent()}
+        <View style={webStyles.ItemContainer}>
+          <CustomFlashList
+            estimatedItemSize={HAND_SESSION_ITEM_HEGHT}
+            data={getAnalyzedTaggedHandsData}
+            renderItem={renderItem}
+            onEndReached={onEndReachedHandListing}
+            onEndReachedThreshold={0.5}
+            keyExtractor={keyExtractor}
+            nestedScrollEnabled={true}
+            contentContainerStyle={styles.FlatListContainer}
+            ListFooterComponent={renderFooterComponent}
+            containerStyle={webStyles.HandItemContainer}
+          />
+          {handData && <View style={ webStyles.HandItemContainer}><HandInfo info={{handData: handData}} /></View>}
+        </View>
+      </View>
+      <WebModal title='Edit/Reorder Tags' isOpen={isModalOpen} headerStyles={webStyles.ExtendedHeader} onClose={closeModal}>
+        <ReorderModal data={data} closeModal={closeModal}/>
+      </WebModal>
+      <WebModal isOpen={editingTag} onClose={onUpdateIsEditingTag} headerStyles={webStyles.ExtendedHeader} shouldShowDeleteIcon={false}>
+        <HandTaggingModal
+          editingTag={editingTag}
+          onUpdateIsTagCreationErrorModalVisible={onUpdateIsTagCreationErrorModalVisible}
+          handId={handId}
+          onSaveBookmark={handleSaveBookmark}
+          onUpdateIsEditingTag={onUpdateIsEditingTag}
+        />
+      </WebModal>
+      <WebModal isOpen={isTagCreationErrorModalVisible} onClose={onCloseIsTagCreationErrorModalVisible} shouldShowDeleteIcon={false}>
+        <TagCreationErrorModal
+          onCloseIsTagCreationErrorModalVisible={onCloseIsTagCreationErrorModalVisible}
+          onOpenReorderModal={onOpenReorderModal}
+        />
+      </WebModal>
+    </>
+  )
+}

@@ -1,4 +1,4 @@
-import { CustomImage, CustomTouchableOpacity, EmptyMessage, ListShimmerCardLoader, ScreenHeader } from '@poker-shots/components'
+import { CustomImage, CustomTouchableOpacity, EmptyMessage, ScreenHeader } from '@poker-shots/components'
 import React, { useCallback, useEffect, useState } from 'react'
 import { View, Text, TextInput, Modal, KeyboardAvoidingView, Platform } from 'react-native'
 import { EditTagResponse, Tag } from './edit-tags.props'
@@ -7,9 +7,10 @@ import {  useMutation, useQueryClient } from '@tanstack/react-query'
 import { getImage, SVGS } from '@poker-shots/assets'
 import { styles } from './edit-tags.style'
 import DraggableFlatList from 'react-native-draggable-flatlist'
+import { useNavigation } from '@react-navigation/native'
 
 export const EditTagsScreen: React.FC = (props) => {
-  const {data, isLoading} = props?.route?.params || {}
+  const {data} = props?.route?.params || {}
 
   const queryClient = useQueryClient()
   const [tagState, setTagState] = useState({
@@ -22,6 +23,7 @@ export const EditTagsScreen: React.FC = (props) => {
 
   const [draggableData, setDraggableData] = useState(data || [])
   const [prevData, setPrevData] = useState(data || [])
+  const navigation = useNavigation()
 
   const handleTagStateUpdate = (updates: Partial<typeof tagState>) => {
     setTagState((prev) => ({ ...prev, ...updates }))
@@ -105,6 +107,7 @@ export const EditTagsScreen: React.FC = (props) => {
     onSuccess: () => {
       // Refetch the 'get-user-tags' query after the mutation succeeds
       queryClient.invalidateQueries(['get-user-tags'])
+      navigation.goBack()
     }
   })
 
@@ -144,39 +147,23 @@ export const EditTagsScreen: React.FC = (props) => {
     }
   }, [])
 
-  // const handleEditTag = (tag: Tag) => {
-  //   handleTagStateUpdate({
-  //     editingTag: tag,
-  //     newTagName: tag.tag
-  //   })
-  // }
-
-  // const handleSaveTag = () => {
-  //   editTagMutation.mutate()
-  // }
-
-  // const handleCancelEdit = () => {
-  //   handleTagStateUpdate({
-  //     editingTag: null,
-  //     newTagName: ''
-  //   })
-  // }
-
-  // const handleDeleteTag = (tag: Tag) => {
-  //   handleTagStateUpdate({
-  //     deletingTag: tag
-  //   })
-  // }
-
-  // const handleConfirmDelete = () => {
-  //   deleteTagMutation.mutate()
-  // }
-
-  // const handleCancelDelete = () => {
-  //   handleTagStateUpdate({
-  //     deletingTag: null
-  //   })
-  // }
+  const getDeleteCountLabel = (deletingTagName, deletingCount) => {
+    if (deletingCount === 0) {
+      return <Text style={styles.ModalBody}>Do you want to continue?</Text>
+    }
+    if (deletingCount === 1) {
+      return (
+        <Text style={styles.ModalBody}>
+          Removing <Text style={styles.InnerTag}>{`"${deletingTagName}"`}</Text> will permanently delete {deletingCount} hand from the list. Do you want to continue?
+        </Text>
+      )
+    }
+    return (
+      <Text style={styles.ModalBody}>
+        Removing <Text style={styles.InnerTag}>{`"${deletingTagName}"`}</Text> will permanently delete all {deletingCount} hands from the list. Do you want to continue?
+      </Text>
+    )
+  }
 
   const getDeleteCountLabel = (deletingTagName, deletingCount) => {
     if (deletingCount === 0) {
@@ -199,6 +186,7 @@ export const EditTagsScreen: React.FC = (props) => {
   const { editingTag, deletingTag, newTagName, isEditingTagLoading, isDeletingTagLoading } = tagState
   const deletingCount = deletingTag?.hands_count
   const deletingTagName =  deletingTag?.tag
+  const [isSaving, setIsSaving] = useState(false)
 
   const renderItem = useCallback(
     ({ item, index, drag }) => {
@@ -236,6 +224,7 @@ export const EditTagsScreen: React.FC = (props) => {
   }
 
   const onClickAppy = () => {
+    setIsSaving(true)
     reorderTagsMutation.mutate()
   }
 
@@ -245,28 +234,18 @@ export const EditTagsScreen: React.FC = (props) => {
     <View style={styles.Container}>
       <View style={styles.DraggableContainer}>
         <ScreenHeader title={'Edit Tags'} />
-        {isLoading
-          ? (
-            <>
-              <ListShimmerCardLoader />
-              <ListShimmerCardLoader />
-              <ListShimmerCardLoader />
-            </>
-          )
-          : (
-            <View>
-              <DraggableFlatList
-                data={draggableData || []}
-                renderItem={renderItem}
-                activationDistance={10}
-                onDragEnd={({ data }) => setDraggableData(data)}
-                keyExtractor={(item, index) => `${index}_${item.id}`}
-                contentContainerStyle={styles.TagContainer}
-                showsVerticalScrollIndicator={false}
-                ListEmptyComponent={EmptyView}
-              />
-            </View>
-          )}
+        <View>
+          <DraggableFlatList
+            data={draggableData || []}
+            renderItem={renderItem}
+            activationDistance={10}
+            onDragEnd={({ data }) => setDraggableData(data)}
+            keyExtractor={(item, index) => `${index}_${item.id}`}
+            contentContainerStyle={styles.TagContainer}
+            showsVerticalScrollIndicator={false}
+            ListEmptyComponent={EmptyView}
+          />
+        </View>
       </View>
 
       <View style={styles.ButtonContainer}>
@@ -285,7 +264,7 @@ export const EditTagsScreen: React.FC = (props) => {
       </View>
 
       {editingTag && (
-        <Modal visible={!!editingTag} animationType="slide" transparent>
+        <Modal visible={!!editingTag} animationType='slide' transparent>
           <KeyboardAvoidingView style={styles.ModalContainer} behavior={platformBehaviour}>
             <View style={styles.ModalContent}>
               <Text style={styles.ModalTitle}>Edit Your Tag</Text>

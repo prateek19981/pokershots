@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react'
-import { View, Dimensions, Text } from 'react-native'
+import { View, Dimensions, Text} from 'react-native'
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
 import { colors } from '../../theme'
 import { makeTopTabBarScreenOptions } from '../../navigation/navigator-styles'
@@ -39,6 +39,7 @@ const TabBarLabel = ({ focused, tabLabel }) => (
 export const InsightScreen = (props: InsightScreenProps) => {
   const topTabBarScreenOptions = tabOptions(colors, false)
   const { tabName } = props.route?.params || {}
+
   const navigation = useNavigation()
 
   const TABS = [
@@ -74,7 +75,7 @@ export const InsightScreen = (props: InsightScreenProps) => {
         }}
         initialRouteName={tabName || INSIGHTS_TABS.performanceAnalysis.name} // Use tabName or default to the first tab
       >
-        {TABS.map(({ name, initialProps, component: Screen, options }) => (
+        {TABS.map(({ name, initialProps, component: Screen, options  }) => (
           <Tab.Screen
             key={name}
             name={name}

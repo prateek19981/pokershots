@@ -6,6 +6,8 @@ import { create } from 'zustand'
 import { immer } from 'zustand/middleware/immer'
 import { PreflopRangeChart, PreflopRangeModal, PreflopModalRef } from './components'
 import { FilterStore, FILTERS, IFilterDetails, defaultFilterDetails } from './preflop-range.props'
+import WebHeader from '../../components/web-header'
+import { getIsWeb } from '@poker-shots/utils'
 
 const useFilterStore = create<FilterStore>()(
   immer((set) => ({
@@ -39,7 +41,7 @@ export const PreflopRange = () => {
 
   return (
     <View style={styles.Container}>
-      <ScreenHeader title={'Preflop Range'} />
+      {getIsWeb() ? <WebHeader title={'Preflop Range'}/> : <ScreenHeader title={'Preflop Range'} />}
       <View style={styles.FilterContainer}>
         <FilterButtonsNew filters={FILTERS} filterDetails={filterDetails} showViewAll={false} applyFilter={applyFilter} />
       </View>

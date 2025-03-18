@@ -7,6 +7,8 @@ import { makeTopTabBarScreenOptions } from '../../navigation/navigator-styles'
 import { FAQ_TABS } from '../../constants'
 import { styles } from './faq-screen.styles'
 import { Device } from '../../utils/device'
+import WebHeader from '../../components/web-header'
+import { getIsWeb } from '@poker-shots/utils'
 
 const Tab = createMaterialTopTabNavigator()
 
@@ -55,7 +57,7 @@ export const FAQScreen = (props: FAQScreenProps) => {
 
   return (
     <View style={styles.MainContainer}>
-      <ScreenHeader title={'FAQs'} />
+      {getIsWeb() ? <WebHeader title='FAQs'/> : <ScreenHeader title={'FAQs'} />}
       <Tab.Navigator
         screenOptions={topTabBarScreenOptions}
         initialLayout={styles.InitialLayout}

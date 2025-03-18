@@ -56,7 +56,7 @@ export const styles = StyleSheet.create({
     marginBottom: 2
   },
   Section: {
-    marginVertical: 10
+    marginVertical: 8
   },
   Title: {
     fontSize: 16,
