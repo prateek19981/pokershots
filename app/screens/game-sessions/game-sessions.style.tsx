@@ -6,13 +6,14 @@ import { HEADER_HEIGHT } from '../../components/screen-header/screen-header.styl
 export const styles = StyleSheet.create({
   mainContainer: {
     flex: 1,
-    backgroundColor: colors.palette.white
+    backgroundColor: colors.palette.white,
+    height: '100%'
   },
   chartContainer: {
     backgroundColor: colors.palette.backgroundBlue
   },
   FlatListContainer: {
-    paddingBottom: 150,
+    paddingBottom: 40,
     position: 'relative',
     top: 74
   },
@@ -73,7 +74,7 @@ export const styles = StyleSheet.create({
     borderTopWidth: 1,
     borderTopColor: colors.palette.greyE9E,
     position: 'relative',
-    zIndex: 999
+    zIndex: 999,
   } as ViewStyle,
 
   HeaderTitle: {

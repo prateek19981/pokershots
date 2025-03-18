@@ -2,9 +2,7 @@ import { SVGS } from '@poker-shots/assets'
 import classes from './overview-header.module.css'
 import { TriangleView } from '../profile-header'
 export const OverViewHeader = (props) => {
-  console.log({props})
   const {profilePicture, skillScore, skillScoreRank, username, scoreDiff, rankDiff} = props.userDetails
-  console.log({profilePicture})
   return <div className={classes.headerContainer}>
     <div id="left" style={{fontFamily: 'Inter'}}className={classes.left}>
       <div className={classes.poy}>
@@ -13,10 +11,6 @@ export const OverViewHeader = (props) => {
       </div>
       <div className={classes.rank}>
         <div className={classes.rankTitle}>RANK: <span className={classes.Value}>{skillScoreRank}</span> <TriangleView changeValue={rankDiff} /></div>
-        <div className={classes.arrowContainer}>
-          <SVGS.RightIcon height={16} width={16}/>
-        </div>
-
       </div>
 
     </div>

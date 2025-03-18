@@ -1,3 +1,4 @@
+import { getIsWeb } from './../../utils/common'
 import { StyleSheet, ViewStyle, TextStyle } from 'react-native'
 import { colors } from '@poker-shots/theme'
 import { Device } from '@poker-shots/utils'
@@ -28,7 +29,8 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center', // Center horizontally if needed
-    paddingTop: 20
+    paddingTop: 20,
+    marginTop: getIsWeb() ? 11 : 0
   } as ViewStyle,
 
   TabText: {
