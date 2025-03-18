@@ -179,6 +179,7 @@ export const RootRoutes = () => {
     const initialise = async () => {
       await initIcons()
       if (Device.isWeb) {
+        console.log('web')
         window.addEventListener('message', handleMessage)
       }
       await AppConfig.init({})
