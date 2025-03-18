@@ -17,6 +17,7 @@ interface PokerShotsHomeProps {
 // Screens
 export const PokerShotHome: FC<PokerShotsHomeProps> = (props) => {
   const { tabName } = props.route?.params || {}
+  console.log('Logs check')
 
   const fetchUserData = async () => {
     const result = await Api.getUserInfo({})
