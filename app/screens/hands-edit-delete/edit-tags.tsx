@@ -165,24 +165,6 @@ export const EditTagsScreen: React.FC = (props) => {
     )
   }
 
-  const getDeleteCountLabel = (deletingTagName, deletingCount) => {
-    if (deletingCount === 0) {
-      return <Text style={styles.ModalBody}>Do you want to continue?</Text>
-    }
-    if (deletingCount === 1) {
-      return (
-        <Text style={styles.ModalBody}>
-          Removing <Text style={styles.InnerTag}>{`"${deletingTagName}"`}</Text> will permanently delete {deletingCount} hand from the list. Do you want to continue?
-        </Text>
-      )
-    }
-    return (
-      <Text style={styles.ModalBody}>
-        Removing <Text style={styles.InnerTag}>{`"${deletingTagName}"`}</Text> will permanently delete all {deletingCount} hands from the list. Do you want to continue?
-      </Text>
-    )
-  }
-
   const { editingTag, deletingTag, newTagName, isEditingTagLoading, isDeletingTagLoading } = tagState
   const deletingCount = deletingTag?.hands_count
   const deletingTagName =  deletingTag?.tag
