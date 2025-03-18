@@ -40,6 +40,7 @@ export interface AnalyzedTaggedHandsFilterResponse {
 
 export interface AnalyzedTaggedHands {
   handId: string
+  sessionId: string
   startDateTime: string
   playerCards: string[]
   communityCards: string[]
