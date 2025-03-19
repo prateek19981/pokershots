@@ -1,4 +1,4 @@
-mage: node:16.17.1
+image: node:16.17.1
 
 definitions:
   steps:

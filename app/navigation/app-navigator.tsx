@@ -152,11 +152,9 @@ export const getPokerShotStack = (PokerStack): JSX.Element => (
 )
 
 // Navigator used by parent app
-export const AppNavigator = ({ initPokerStack }: { initPokerStack: boolean }) => {
-  const navigation = useNavigation()
-
-  return (<View style={[styles.rootContainer, Platform.OS === 'web' && styles.webContainer]}>
-    {Platform.OS === 'web' && <Sidebar/>}
+export const AppNavigator = ({ initPokerStack }: { initPokerStack: boolean }) => (
+  <View style={[styles.rootContainer, Platform.OS === 'web' && styles.webContainer]}>
+    {Platform.OS === 'web' && <Sidebar />}
     <View style={styles.mainContainer}>
       <DateRangeSelector />
       <Stack.Navigator screenOptions={{ headerShown: false }}>
@@ -165,8 +163,8 @@ export const AppNavigator = ({ initPokerStack }: { initPokerStack: boolean }) =>
       </Stack.Navigator>
       <MoreInfoModal />
     </View>
-  </View>)
-}
+  </View>
+)
 
 // App Entry Point
 export const RootRoutes = () => {
