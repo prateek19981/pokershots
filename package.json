@@ -7,7 +7,7 @@
     "start": "npx expo start",
     "start:prod": "npx expo start",
     "build:prod": "npx expo export -p web",
-    "build:test": "npx expo export -p web",
+    "build:test": "npx expo export -p web --dev --no-minify",
     "test": "echo \"Error: no test specified\" && exit 1",
     "clean": "npm cache clean --force && rm -rf node_modules && rm -rf package-lock.json && npm i --legacy-peer-deps",
     "lint": "npx eslint app --fix",
