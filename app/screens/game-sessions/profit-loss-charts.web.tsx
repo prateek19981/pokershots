@@ -107,26 +107,27 @@ export const ProfitLossChart = ({
   const totalProfitLoss = useMemo(() => profitLossData?.formattedSumProfitLoss, [profitLossData])
   const graphDataSet = useMemo(
     () => ({
-      datasets: [
+      datasets: !(isEvChartData || isEvChart) ? [
         {
           data: profitLossData?.graphData?.map((tophand) => parseInt(tophand)) ?? [],
           color: (opacity = 1) => `rgba(0, 0, 255, ${opacity})`, // Blue Line
           strokeWidth: 1
-        },
-        {
-          data: profitLossData?.avGraphData?.map((tophand) => parseInt(tophand)) ?? [],
-          color: (opacity = 1) => `rgba(22, 63, 101, ${opacity})`, // Green
-          strokeWidth: 1
-        },
-        {
-          data: profitLossData?.evGraphData?.map((tophand) => parseInt(tophand)) ?? [],
-          color: (opacity = 1) => `rgba(213, 54, 73, ${opacity})`, // Red
-          strokeWidth: 1
-        }
-      ],
+        }] :
+        [
+          {
+            data: profitLossData?.avGraphData?.map((tophand) => parseInt(tophand)) ?? [],
+            color: (opacity = 1) => colors.palette.green65, // Green
+            strokeWidth: 1
+          },
+          {
+            data: profitLossData?.evGraphData?.map((tophand) => parseInt(tophand)) ?? [],
+            color: (opacity = 1) => colors.palette.redD5, // Red
+            strokeWidth: 1
+          }
+        ],
       labels: profitLossData?.labels?.map((label) => `${label}`) ?? []
     }),
-    [profitLossData, isEvChart]
+    [profitLossData, isEvChartData, isEvChart]
   )
 
   const ChartHeader = () => (
@@ -179,6 +180,7 @@ export const ProfitLossChart = ({
                   customHeader={ChartHeader}
                   average={average}
                   isExpanded={isExpanded}
+                  isEvChartData={isEvChartData}
                 />
               )}
           </View>
