@@ -5,7 +5,7 @@ import { Device } from '@poker-shots/utils'
 
 export default function App() {
   useEffect(() => {
-    // console.log('Device ', Device.isWeb)
+    console.log('Device ', Device.isWeb)
     // if (Device.isWeb) {
     if (typeof window !== 'undefined') {
       const handleResize = () => {
