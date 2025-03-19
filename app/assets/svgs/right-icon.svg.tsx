@@ -2,7 +2,7 @@ import React from 'react'
 import Svg, { ClipPath, Defs, G, Path, Rect } from 'react-native-svg'
 import {IconProps} from './../../constants/interface.svg'
 
-const RightIcon: React.FC<IconProps> = ({ width = 18, height = 18, fill = '#0A206B' }) => (
+const HeaderRightIcon: React.FC<IconProps> = ({ width = 18, height = 18, fill = '#0A206B' }) => (
   <Svg width={width} height={height} fill="none" viewBox="0 0 16 16">
     <G id="rightarrow_16" clip-path="url(#clip0_482_17971)">
       <G id="rightarrow_16" clip-path="url(#clip0_482_17971)">
@@ -19,4 +19,4 @@ const RightIcon: React.FC<IconProps> = ({ width = 18, height = 18, fill = '#0A20
   </Svg>
 )
 
-export default RightIcon
+export default HeaderRightIcon

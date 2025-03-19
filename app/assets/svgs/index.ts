@@ -38,7 +38,7 @@ import ReorderIcon from './reorder-icon.svg.tsx'
 import PokerShots from './pokershots-logo.svg.tsx'
 import Weboverview from './web-overview-icon.svg.tsx'
 import WebDefaultIcon from './web-default-menu-icon.svg.tsx'
-import RightIcon from './right-icon.svg.tsx'
+import HeaderRightIcon from './right-icon.svg.tsx'
 
 export const SVGS = {
   HeaderBackIcon,
@@ -81,5 +81,5 @@ export const SVGS = {
   PokerShots,
   Weboverview,
   WebDefaultIcon,
-  RightIcon
+  HeaderRightIcon
 }
