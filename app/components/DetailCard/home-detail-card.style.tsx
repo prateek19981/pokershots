@@ -6,8 +6,6 @@ export const makeStyles = (shadow) =>
   StyleSheet.create({
     detailsContainer: {
       flex: 1,
-      gap: 4,
-      justifyContent: 'space-between',
       backgroundColor: colors.palette.white,
       borderRadius: 16,
       marginHorizontal: 16,
@@ -77,4 +75,4 @@ export const makeStyles = (shadow) =>
       width: '100%'
 
     }
-  } )
+  })

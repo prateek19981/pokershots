@@ -29,7 +29,7 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center', // Center horizontally if needed
-    paddingTop: 20,
+    paddingTop: getIsWeb() ? 20 : 0,
     marginTop: getIsWeb() ? 11 : 0
   } as ViewStyle,
 
