@@ -19,6 +19,7 @@ export const PokerShotHome: FC<PokerShotsHomeProps> = (props) => {
   const { tabName } = props.route?.params || {}
 
   const fetchUserData = async () => {
+    console.log('API CALL TRIGGER')
     const result = await Api.getUserInfo({})
     const userData = result?.response?.data?.[0]
     if (userData && userData.user_id) {
