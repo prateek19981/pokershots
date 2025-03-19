@@ -40,6 +40,7 @@ export interface CashgameSessionsData {
 export interface Records {
   minigames_type_id: string
   session_start_time: string
+  session_end_time: string
   big_blind: number
   small_blind: number
   total_buyin: string

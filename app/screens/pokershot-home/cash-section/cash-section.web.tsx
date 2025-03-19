@@ -39,7 +39,6 @@ export const CashComponentSection: React.FC<CashComponentSectionProps> = ({ sect
   const navigation = useNavigation<NavigationType>()
 
   const getTimePlayer = useCallback((data) => data?.formattedTimePlayed, [])
-  console.log('cash-section-web________')
 
   const navigateToSessionDetails = ({ isTournament, isLast }: { isTournament: boolean; isLast?: boolean }) =>
     navigation.navigate(ScreensMap.GameSessions.name, {
@@ -95,7 +94,6 @@ export const CashComponentSection: React.FC<CashComponentSectionProps> = ({ sect
                 showBanner={true}
                 onPress={() =>
                 {
-                  console.log('pressed')
                   navigateToSessionDetails({
                     isTournament: false
                   })}
