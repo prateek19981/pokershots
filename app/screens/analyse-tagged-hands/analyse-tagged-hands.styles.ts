@@ -64,8 +64,6 @@ export const styles = StyleSheet.create({
   EditIcon: {
     flexDirection: 'row',
     gap: 4,
-    paddingVertical: 6,
-    paddingHorizontal: 10,
     backgroundColor: colors.palette.blue1D3,
     borderRadius: 20
   },

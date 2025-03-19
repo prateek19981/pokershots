@@ -30,7 +30,6 @@ import { getImage, SVGS } from '@poker-shots/assets'
 import { SortingModal } from '../../components/sorting-modal-button/components'
 import { useInfiniteQuery, useQuery } from '@tanstack/react-query'
 import { Api, AppConfig } from '@poker-shots/services'
-import { transformCardMapping } from '@poker-shots/utils'
 import { useNavigation } from '@react-navigation/native'
 import { ScreensMap } from '@poker-shots/constants'
 
@@ -164,7 +163,6 @@ export const AnalyseTaggedHands = () => {
       onPress={() => navigation.navigate(ScreensMap.EditDeleteTags.name, { data, isLoading })}
     >
       <SVGS.EditIcon />
-      <Text style={styles.EditIconText}>Edit</Text>
     </CustomTouchableOpacity>
   )
 
