@@ -198,8 +198,7 @@ export const styles = StyleSheet.create({
     paddingVertical: 16
   },
   evChartHeaderContainer: {
-    paddingVertical: 0,
-    marginTop: 0,
+    paddingTop: 68,
     backgroundColor: colors.palette.white
   },
   WebChartHeaderContainer: {

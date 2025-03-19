@@ -302,6 +302,11 @@ export const EvChartsScreen: React.FC<IEVChart> = ({ route }) => {
   return (
     <View style={styles.mainContainer}>
       <ScreenHeader title={'EV Chart'} />
+      <View style={styles.container}>
+        <View style={styles.FilterContainer}>
+          <FilterButtonsNew filters={adjustedFilters} filterDetails={filterDetails} showViewAll={false} applyFilter={applyFilter} />
+        </View>
+      </View>
       <CustomFlashList
         data={gameSessionData}
         renderItem={renderItem}
