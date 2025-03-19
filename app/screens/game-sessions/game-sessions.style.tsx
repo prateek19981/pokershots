@@ -33,6 +33,11 @@ export const styles = StyleSheet.create({
     width: '24%'
   },
 
+  CustomContainer: {
+    marginRight: 16,
+    width: '24%'
+  },
+
   HomeDetailsContainer: { flex: 1 },
 
   FilterContainer: {
@@ -199,8 +204,7 @@ export const styles = StyleSheet.create({
     paddingVertical: 16
   },
   evChartHeaderContainer: {
-    paddingVertical: 0,
-    marginTop: 0,
+    paddingTop: 68,
     backgroundColor: colors.palette.white
   },
   WebChartHeaderContainer: {

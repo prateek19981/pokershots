@@ -1,4 +1,4 @@
-import { CustomImage, CustomTouchableOpacity, EmptyMessage, ListShimmerCardLoader, ScreenHeader } from '@poker-shots/components'
+import { CustomImage, CustomTouchableOpacity, EmptyMessage, ScreenHeader } from '@poker-shots/components'
 import React, { useCallback, useEffect, useState } from 'react'
 import { View, Text, TextInput, Modal, KeyboardAvoidingView, Platform } from 'react-native'
 import { EditTagResponse, Tag } from './edit-tags.props'

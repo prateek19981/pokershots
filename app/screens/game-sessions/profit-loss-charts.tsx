@@ -122,6 +122,10 @@ export const ProfitLossChart = ({
     [profitLossData, isEvChart]
   )
 
+  const handleExpandIconClick = () => {
+    onHandleExpand(!isExpanded)
+  }
+
   const ChartHeader = () => (
     <View style={[styles.ChartHearderContainer, isExpanded ? styles.VerticalChartHearder : styles.HorizontalChartHeader]}>
       <Text style={styles.ChartHeaderText}>

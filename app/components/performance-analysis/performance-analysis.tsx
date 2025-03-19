@@ -4,6 +4,7 @@ import { styles } from './performance-analysis.styles'
 import { useQueries } from '@tanstack/react-query'
 import { Api, AppConfig } from '@poker-shots/services'
 import { ChartSection, useChartsFilterStore } from './chart-section'
+import AsyncStorage from '@react-native-async-storage/async-storage'
 import {
   DEVICE_COMPARISON,
   DURATION_FILTER_VALUES,
@@ -28,8 +29,17 @@ interface ChartsDataInterface {
 
 export const PerformanceAnalysis = () => {
   const { filterDetails, dropdownFilter } = useChartsFilterStore()
+  const fetchGraphOrderData: () => Promise<string> = async () => (await AsyncStorage.getItem('graphOrder')) || ''
   const [data, setData] = useState<ChartsDataInterface[]>([])
   const reorderModalRef = useRef(null)
+
+  useEffect(() => {
+    const fetchData = async () => {
+      const result = await fetchGraphOrderData() // Your async function
+      setData(JSON.parse(result)) // Update state after async call
+    }
+    fetchData()
+  }, [])
   const isWeb = getIsWeb()
 
   const getTimeDuration = useCallback(
@@ -137,7 +147,8 @@ export const PerformanceAnalysis = () => {
           ...DEVICE_COMPARISON,
           datasets: deviceData?.msg?.datasets || {},
           labels: deviceData?.msg?.labels || [],
-          chartDesc: deviceData?.msg?.chartMessage
+          chartDesc: deviceData?.msg?.chartMessage,
+          average: deviceData?.msg?.average
         },
         horizontalChart: true,
         isLoading: loadingDeviceData && !errorInDeviceData,
@@ -187,8 +198,9 @@ export const PerformanceAnalysis = () => {
     reorderModalRef.current?.show()
   }
 
-  const handleApplyReorder = (newData) => {
-    setData(newData)
+  const handleApplyReorder = async (data) => {
+    await AsyncStorage.setItem('graphOrder', JSON.stringify(data))
+    setData(data)
   }
 
   const renderItem = ({ item, index }) => {
