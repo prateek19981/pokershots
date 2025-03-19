@@ -169,16 +169,32 @@ export const AppNavigator = ({ initPokerStack }: { initPokerStack: boolean }) =>
 // App Entry Point
 export const RootRoutes = () => {
   const [appLoaded, setAppLoaded] = useState(false)
+  const [token, setToken] = useState('')
   useFonts(fontSources)
+  const handleMessage = (event) => {
+    if (event.data !== 'undefined' && event.data.authToken) {
+      setToken(event.data.authToken)
+    }
+  }
+
+  useEffect(() => {
+    if (Device.isWeb) {
+      window.addEventListener('message', handleMessage)
+    }
+
+    return () => {
+      window.removeEventListener('message', handleMessage)
+    }
+  }, [])
 
   useEffect(() => {
     const initialise = async () => {
       await initIcons()
-      await AppConfig.init({})
+      await AppConfig.init({ authToken: token })
       setAppLoaded(true)
     }
     initialise()
-  }, [])
+  }, [token])
 
   if (appLoaded) {
     return (
