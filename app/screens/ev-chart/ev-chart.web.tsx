@@ -22,6 +22,7 @@ import { usePokerShotSummaryFilter } from '../pokershot-home/cash-section/use-po
 import { Api, AppConfig } from '@poker-shots/services'
 import { useInfiniteQuery } from '@tanstack/react-query'
 import { SessionData } from '../EVChartsScreen'
+import moment from 'moment'
 import { RootStackParamList, ScreensMap } from '@poker-shots/constants'
 import { useNavigation } from '@react-navigation/native'
 import { NativeStackNavigationProp } from '@react-navigation/native-stack'
@@ -195,6 +196,24 @@ export const EvChartsScreen: React.FC<IEVChart> = ({ route }) => {
     enabled: isTournament
   })
   const handsCount = useMemo(() => gameSessionsList?.pages?.[0]?.totalHandsCount || 0, [gameSessionsList?.pages])
+  const adjustedFilters = useMemo(() => {
+    const baseFilters = FILTERS
+    if (filters.filterType !== 'custom' && filters.filterType !== 'monthly' && filters.filterType !== 'last_month') {
+      // Filter out the 'Custom' item if filterType is not 'custom'
+      return baseFilters.filter((filter) => filter.key !== 'custom')
+    }
+    // Return the full array if filterType is 'custom'
+    return baseFilters.map((filter) =>
+      filter.key === 'custom'
+        ? {
+          ...filter,
+          title: `${moment(filters.startDate)?.format('DD MMM\' YY')} - ${
+            moment(filters.endDate).isSame(moment(), 'day') ? 'Today' : moment(filters.endDate)?.format('DD MMM\' YY')
+          }`
+        }
+        : filter
+    )
+  }, [filters])
   const { filterDetails, applyFilter } = useFilterStore()
   const estimatedItemSize = 150
   useEffect(() => {
@@ -279,6 +298,11 @@ export const EvChartsScreen: React.FC<IEVChart> = ({ route }) => {
   return (
     <View style={styles.mainContainer}>
       <WebHeader title={'EV Chart'} />
+      <View style={[styles.container, { $$css: true, _: classes.wrapper }]}>
+        <View style={styles.FilterContainer}>
+          <FilterButtonsNew filters={adjustedFilters} filterDetails={filterDetails} showViewAll={false} applyFilter={applyFilter} />
+        </View>
+      </View>
       <ScrollView>
         {renderListHeaderComponents()}
         <CustomFlashList
