@@ -15,8 +15,8 @@ import { HEADING, SUB_HEADING, CANCEL_BUTTON_TEXT, REMOVE_BUTTON_TEXT } from './
 import { ScreensMap } from '../../../constants/routes.constants'
 
 interface TagCreationErrorModalProps {
-  onUpdateIsTagCreationErrorModalVisible: (value: boolean) => void
-  isTagCreationErrorModalVisible: boolean
+  onUpdateIsTagCreationErrorModalVisible?: (value: boolean) => void
+  isTagCreationErrorModalVisible?: boolean
 }
 
 export const TagCreationErrorModal: React.FC<TagCreationErrorModalProps> = (props) => {

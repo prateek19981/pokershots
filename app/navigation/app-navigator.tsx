@@ -4,7 +4,7 @@ import { createBottomTabNavigator } from '@react-navigation/bottom-tabs'
 import { createNativeStackNavigator } from '@react-navigation/native-stack'
 import { ScreensMap, WebRoutesConfig } from '../constants/routes.constants'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
-import { View, Text } from 'react-native'
+import { View, Text, Platform } from 'react-native'
 import { Ionicons } from '@expo/vector-icons'
 import { styles } from './app-navigator.styles'
 import { fontSources, palette } from '../theme'
@@ -16,6 +16,7 @@ import { CustomTouchableOpacity, DateRangeSelector, MoreInfoModal, useFilterStor
 import { StackParamList } from './app-navigator.props'
 import { Device } from '@poker-shots/utils'
 import { SVGS } from '../assets/svgs'
+import Sidebar from './sidebar'
 
 // Bottom Tab Navigator
 const Tab = createBottomTabNavigator()
@@ -131,6 +132,7 @@ const queryClient = new QueryClient({
 
 export const getPokerShotStack = (PokerStack): JSX.Element => (
   <>
+    <PokerStack.Screen name={ScreensMap.PokerShotHome.name} component={ScreensMap.PokerShotHome.component} />
     <PokerStack.Screen name={ScreensMap.EvChartsScreen.name} component={ScreensMap.EvChartsScreen.component} />
     <PokerStack.Screen name={ScreensMap.ChartsScreen.name} component={ScreensMap.ChartsScreen.component} />
     <PokerStack.Screen name={ScreensMap.GameSessions.name} component={ScreensMap.GameSessions.component} />
@@ -150,16 +152,21 @@ export const getPokerShotStack = (PokerStack): JSX.Element => (
 )
 
 // Navigator used by parent app
-export const AppNavigator = ({ initPokerStack }: { initPokerStack: boolean }) => (
-  <View style={styles.rootContainer}>
-    <DateRangeSelector />
-    <Stack.Navigator screenOptions={{ headerShown: false }}>
-      <Stack.Screen name="PokerShotMain" component={TabNavigator} />
-      {initPokerStack && getPokerShotStack(Stack)}
-    </Stack.Navigator>
-    <MoreInfoModal />
-  </View>
-)
+export const AppNavigator = ({ initPokerStack }: { initPokerStack: boolean }) => {
+  const navigation = useNavigation()
+
+  return (<View style={[styles.rootContainer, Platform.OS === 'web' && styles.webContainer]}>
+    {Platform.OS === 'web' && <Sidebar/>}
+    <View style={styles.mainContainer}>
+      <DateRangeSelector />
+      <Stack.Navigator screenOptions={{ headerShown: false }}>
+        {Platform.OS !== 'web' && <Stack.Screen name="PokerShotMain" component={TabNavigator} />}
+        {initPokerStack && getPokerShotStack(Stack)}
+      </Stack.Navigator>
+      <MoreInfoModal />
+    </View>
+  </View>)
+}
 
 // App Entry Point
 export const RootRoutes = () => {

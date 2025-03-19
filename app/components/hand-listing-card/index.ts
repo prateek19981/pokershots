@@ -1,2 +1,2 @@
-export * from './hand-listing-card'
-export * from './hand-tagging-modal/hand-tagging-modal'
+export {HandListingCard} from './hand-listing-card'
+export {HandTaggingModal} from './hand-tagging-modal/hand-tagging-modal'

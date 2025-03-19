@@ -2,7 +2,7 @@ import React, { useRef, useState, useImperativeHandle, forwardRef, Ref, useEffec
 import { View, Text } from 'react-native'
 import { SwipeModal, SwipeModalRef } from '@baazi-games/rn-components-swipe-modal'
 import DraggableFlatList from 'react-native-draggable-flatlist'
-import { CustomFastText, CustomTouchableOpacity } from '@poker-shots/components'
+import { CustomTouchableOpacity } from '@poker-shots/components'
 import { SVGS } from '@poker-shots/assets'
 import { styles } from './reorder-modal.styles'
 
@@ -43,20 +43,18 @@ export const ReorderModal = forwardRef((props: ReorderModal, ref: Ref<ReorderMod
 
   useImperativeHandle(ref, () => ({ show, hide }))
 
-  const renderItem = useCallback(({ item, drag, isActive }) => {
-    return (<View
-      key={item.key}
-      style={styles.DraggableItemContainer}
+  const renderItem = useCallback(({ item, drag, isActive }) => (<View
+    key={item.key}
+    style={styles.DraggableItemContainer}
+  >
+    <Text style={styles.DraggableItemText}>{item?.data?.title}</Text>
+    <CustomTouchableOpacity
+      onPressIn={drag}
+      disabled={isActive}
     >
-      <Text style={styles.DraggableItemText}>{item?.data?.title}</Text>
-      <CustomTouchableOpacity
-        onPressIn={drag}
-        disabled={isActive}
-      >
-        <SVGS.DragIcon />
-      </CustomTouchableOpacity>
-    </View>)
-  }, [])
+      <SVGS.DragIcon />
+    </CustomTouchableOpacity>
+  </View>), [])
 
   const handleReset = () => {
     setData(prevData)

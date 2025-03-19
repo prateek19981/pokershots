@@ -1,0 +1,99 @@
+.container {
+  flex: 1;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.searchContainer {
+  width: 328px;
+  border-radius: 8px;
+  margin-right: 32px;
+  background-color: #182D73;
+  flex-direction: row;
+  display: flex;
+  align-items: center;
+  padding: 8px 12px;
+  cursor: pointer;
+}
+
+.searchPlaceholder {
+  color: #ffffff;
+}
+
+.footer {
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+  display: flex;
+}
+
+.searchIcon {
+  display: flex;
+  line-height: 24px;
+  padding-right: 12px;
+  align-self: center;
+}
+
+.searchInput {
+  display: flex;
+  align-self: center;
+  font-size: 14px;
+  color: #D3D3D4;
+  line-height: 24px;
+  width: 100%;
+  border: none;
+  background: transparent;
+}
+
+.searchInput:focus {
+  outline: none;
+}
+
+.searchInput::placeholder {
+  color: #D3D3D4;
+}
+
+.emptyContainer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: transparent;
+  z-index: 999;
+}
+
+.listContainer {
+  flex-grow: 1;
+  background-color: #FFF;
+  height: calc(100vh - 60px);
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.innerList {
+  justify-content: center;
+  padding: 0 12px;
+  flex: 1;
+  display: flex;
+}
+
+.contentContainerStyle {
+  padding-top: 10px;
+  padding-bottom: 80px;
+}
+
+.separator {
+  height: 10px;
+}
+
+.scrollView {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+} 

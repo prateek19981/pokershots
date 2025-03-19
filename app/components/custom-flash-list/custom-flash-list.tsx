@@ -1,19 +1,19 @@
 import React, { JSX, memo } from 'react'
-import { Text, View } from 'react-native'
-import { Device } from '@poker-shots/utils'
+import { View } from 'react-native'
+import { getIsWeb } from '@poker-shots/utils'
 import { LoadProgress } from '../load-progress'
 import { CustomFlashListProps } from './custom-flash-list.props'
 import { styles } from './custom-flash-list.styles'
 import { FlashList } from '@shopify/flash-list'
 
-const width = Device.screenWidth
-
 export const CustomFlashList = memo((props: CustomFlashListProps) => {
+  const isWeb = getIsWeb()
+
   const {
     data,
     isLoading = false,
     listHeight = '100%',
-    listWidth = width,
+    listWidth = 'width',
     isRefreshing = false,
     refreshControl,
     onRefresh,
@@ -66,7 +66,7 @@ export const CustomFlashList = memo((props: CustomFlashListProps) => {
 
   return (
     <>
-      <View onLayout={onLayout} style={[{ height: listHeight, width: listWidth }, containerStyle]}>
+      <View onLayout={onLayout} style={[{ height: listHeight, width: isWeb ? '100%' : listWidth }, containerStyle]}>
         <FlashList
           refreshing={isRefreshing}
           data={data}

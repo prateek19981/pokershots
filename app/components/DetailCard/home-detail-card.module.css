@@ -1,0 +1,23 @@
+.detailsContainer {
+  margin-top: 80px;
+  width: 100%;
+}
+
+.detailsContainerOverview {
+  border: 1px solid rgba(240, 240, 240, 0.8);
+  border-radius: 16px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  padding: 24px;
+}
+.TimePlayedContainerWeb
+{
+    margin-bottom: 26px;
+
+}
+
+.detailsContainerFlex{
+  display:flex;
+  flex-wrap: wrap;
+  gap:10px;
+
+}

@@ -51,5 +51,6 @@ export const styles = StyleSheet.create({
   ToggleTextOFFStyle: {
     left: (TOGGLE_WIDTH / 2.6) * Device.tableScale,
     color: colors.palette.white
-  }
+  },
+  ListContainer: {}
 })

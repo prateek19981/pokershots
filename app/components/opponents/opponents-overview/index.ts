@@ -1,1 +1,1 @@
-export * from './opponents-overview'
+export {OpponentsOverview} from './opponents-overview'

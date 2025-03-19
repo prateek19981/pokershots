@@ -80,7 +80,8 @@ const InfoBoxItem = (props: InfoBoxItemInterface) => {
 }
 
 export const CustomInfoBox: FC<CustomInfoBoxProps> = (props) => {
-  const { infoBoxes } = props
+  const { infoBoxes} = props
+
   const infoBoxesRows = useMemo(
     () =>
       infoBoxes.reduce((result: Array<InfoBoxItemInterface[]>, item, index) => {

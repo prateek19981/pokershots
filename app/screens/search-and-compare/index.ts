@@ -1,1 +1,1 @@
-export * from './search-and-compare'
+export { SearchAndCompare } from './search-and-compare'

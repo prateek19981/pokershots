@@ -1,1 +1,1 @@
-export * from './session-details'
+export {SessionDetails} from './session-details'

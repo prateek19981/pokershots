@@ -14,6 +14,20 @@ export const styles = StyleSheet.create({
     padding: 16
   },
 
+  HandItemContainer: {
+    width: '50%'
+  },
+
+  ExtendedHeader: {
+    padding: 16,
+    paddingBottom: 0
+  },
+
+  ItemContainer: {
+    flexDirection: 'row',
+    flex: 1
+  },
+
   SummaryContainer: {
     backgroundColor: colors.palette.white,
     width: '100%'
@@ -32,6 +46,14 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
     padding: 16
+  } as ViewStyle,
+
+  WebHeaderContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    padding: 16,
+    width: '50%'
   } as ViewStyle,
 
   HeaderTitle: {
