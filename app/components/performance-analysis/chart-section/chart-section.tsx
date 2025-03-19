@@ -1,6 +1,7 @@
 import React, { memo, useCallback } from 'react'
-import { View, Text, ScrollView, Button } from 'react-native'
+import { View, Text, ScrollView } from 'react-native'
 import { styles } from './chart-section.styles'
+import { webStyles } from './chart-section.module.styles'
 import Feather from '@expo/vector-icons/Feather'
 import { colors } from '../../../theme/colors'
 import { CustomBarChart, LegendConfigInterface } from '../../custom-bar-chart'

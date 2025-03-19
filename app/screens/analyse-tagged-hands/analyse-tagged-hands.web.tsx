@@ -313,7 +313,7 @@ export const AnalyseTaggedHands = () => {
             ListFooterComponent={renderFooterComponent}
             containerStyle={webStyles.HandItemContainer}
           />
-          {handData && <View style={ webStyles.HandItemContainer}><HandInfo info={{handData: handData}} /></View>}
+          {handData && <View style={ webStyles.HandItemInfoContainer}><HandInfo info={{handData: handData}} /></View>}
         </View>
       </View>
       <WebModal title='Edit/Reorder Tags' isOpen={isModalOpen} headerStyles={webStyles.ExtendedHeader} onClose={closeModal}>
