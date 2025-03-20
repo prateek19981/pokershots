@@ -6,13 +6,20 @@ import { CARD_HEIGHT, CARD_WIDTH } from '../../../screens/odds-calculator'
 export const styles = StyleSheet.create({
   Container: {} as ViewStyle,
 
+  SuitCardsContainer: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    paddingHorizontal: 32
+  },
+
   CardsContainer: {
     flexDirection: 'row',
     flexWrap: 'wrap',
     alignSelf: 'center',
     justifyContent: 'center', // Align items horizontally
-    width: CARD_WIDTH * 8 + Device.horizontalScale(5) * 10,
-    height: CARD_HEIGHT * 2 + Device.horizontalScale(2) * 20,
+    width: CARD_WIDTH * (Device.isWeb ? 5 : 8) + Device.horizontalScale(5) * 10,
+    height: CARD_HEIGHT * (Device.isWeb ? 3 : 2) + Device.horizontalScale(2) * 20,
     marginBottom: 12 * Device.tableScale
   },
 

@@ -21,8 +21,8 @@ const transformHandData = (item: HandRecord) => ({
   sessionId: item._source.session_id,
   handId: String(item._source?.hand_id),
   startDateTime: item._source?.hand_start_time,
-  playerCards: transformCardMapping(item._source?.player_cards),
-  tableCards: transformCardMapping(item._source?.community_cards),
+  playerCards: item._source?.player_cards,
+  tableCards: item._source?.community_cards,
   tableRitCards: [],
   doubleBoardCards: [],
   winLoss: item._source?.profit_loss,
@@ -215,7 +215,17 @@ export const SessionDetails: React.FC = () => {
   }, [hasNextPage, isHandsListLoading, hasTournamentNextPage, isTournamentHandsListLoading])
 
   const onClickExpanded = (value) => {
-    navigation.navigate(ScreensMap.FullScreenChart.name, {sessionId: sessionData?.session_id, tournamentId: sessionData?.tournament_id, isHands: true, startDate: start_date, endDate: end_date, isTournament, handsCount: totalHandsCount || 0, setIsExpanded, shouldShowHandsLabel: true})
+    navigation.navigate(ScreensMap.FullScreenChart.name, {
+      sessionId: sessionData?.session_id,
+      tournamentId: sessionData?.tournament_id,
+      isHands: true,
+      startDate: start_date,
+      endDate: end_date,
+      isTournament,
+      handsCount: totalHandsCount || 0,
+      setIsExpanded,
+      shouldShowHandsLabel: true
+    })
     setIsExpanded(value)
   }
 

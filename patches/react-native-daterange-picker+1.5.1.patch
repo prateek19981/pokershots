@@ -11,19 +11,85 @@ index 83a63a3..7a4bd74 100644
        <Text style={mergedStyles.buttonText}>{children}</Text>
      </TouchableOpacity>
    );
+diff --git a/node_modules/react-native-daterange-picker/src/components/Day/index.js b/node_modules/react-native-daterange-picker/src/components/Day/index.js
+index 6132953..6bc796a 100644
+--- a/node_modules/react-native-daterange-picker/src/components/Day/index.js
++++ b/node_modules/react-native-daterange-picker/src/components/Day/index.js
+@@ -1,5 +1,5 @@
+ import React from "react";
+-import { TouchableOpacity, StyleSheet, Text, View } from "react-native";
++import { TouchableOpacity, StyleSheet, Text, View, Platform } from "react-native";
+ import { height, width } from "../../modules";
+ 
+ const Day = ({
+@@ -73,7 +73,7 @@ export default Day;
+ 
+ const styles = StyleSheet.create({
+   day: {
+-    width: width * 0.09,
++    width: Platform.OS === "web" ? width * 0.03 : width * 0.09,
+     height: height * 0.065,
+     justifyContent: "center",
+   },
+diff --git a/node_modules/react-native-daterange-picker/src/components/Header/index.js b/node_modules/react-native-daterange-picker/src/components/Header/index.js
+index 62d4a8a..27e01de 100644
+--- a/node_modules/react-native-daterange-picker/src/components/Header/index.js
++++ b/node_modules/react-native-daterange-picker/src/components/Header/index.js
+@@ -1,5 +1,5 @@
+ import React from "react";
+-import { View, StyleSheet, Text } from "react-native";
++import { View, StyleSheet, Text, Platform } from "react-native";
+ import { width, height } from "../../modules";
+ 
+ const Header = ({ index, dayHeaderTextStyle, dayHeaderStyle, day }) => {
+@@ -22,7 +22,7 @@ export default Header;
+ 
+ const styles = StyleSheet.create({
+   dayHeader: {
+-    width: width * 0.09,
++    width: Platform.OS === "web" ? width * 0.03 : width * 0.09,
+     height: height * 0.03,
+     justifyContent: "center",
+   },
 diff --git a/node_modules/react-native-daterange-picker/src/index.js b/node_modules/react-native-daterange-picker/src/index.js
-index 38517d4..204bf3d 100644
+index 38517d4..077439f 100644
 --- a/node_modules/react-native-daterange-picker/src/index.js
 +++ b/node_modules/react-native-daterange-picker/src/index.js
-@@ -46,6 +46,7 @@ const DateRangePicker = ({
+@@ -8,6 +8,7 @@ import {
+   TouchableWithoutFeedback,
+   View,
+   Image,
++  Platform
+ } from "react-native";
+ import Button from "./components/Button";
+ import Day from "./components/Day";
+@@ -46,6 +47,8 @@ const DateRangePicker = ({
    buttonStyle,
    buttonTextStyle,
    presetButtons,
 +  onBackdropPress,
++  onOverlayPress,
    open,
  }) => {
    const [isOpen, setIsOpen] = useState(false);
-@@ -316,7 +317,7 @@ const DateRangePicker = ({
+@@ -99,11 +102,11 @@ const DateRangePicker = ({
+   const onClose = () => {
+     setIsOpen(false);
+     setSelecting(false);
+-    if (!endDate) {
+-      onChange({
+-        endDate: startDate,
+-      });
+-    }
++    // if (!endDate) {
++    //   onChange({
++    //     endDate: startDate,
++    //   });
++    // }
+   };
+ 
+   const previousMonth = () => {
+@@ -316,7 +319,7 @@ const DateRangePicker = ({
            children
          ) : (
            <View>
@@ -32,16 +98,16 @@ index 38517d4..204bf3d 100644
            </View>
          )}
        </TouchableWithoutFeedback>
-@@ -328,7 +329,7 @@ const DateRangePicker = ({
+@@ -328,7 +331,7 @@ const DateRangePicker = ({
        <View style={mergedStyles.backdrop}>
          <TouchableWithoutFeedback
            style={styles.closeTrigger}
 -          onPress={_onClose}
-+          onPress={onBackdropPress}
++          onPress={onOverlayPress}
          >
            <View style={styles.closeContainer} />
          </TouchableWithoutFeedback>
-@@ -365,6 +366,15 @@ const DateRangePicker = ({
+@@ -365,6 +368,15 @@ const DateRangePicker = ({
                )}
                {weeks}
              </View>
@@ -57,18 +123,29 @@ index 38517d4..204bf3d 100644
              {presetButtons && (
                <View style={mergedStyles.buttonContainer}>
                  <Button
-@@ -431,12 +441,13 @@ DateRangePicker.propTypes = {
+@@ -431,12 +443,14 @@ DateRangePicker.propTypes = {
    buttonStyle: PropTypes.object,
    buttonContainerStyle: PropTypes.object,
    presetButtons: PropTypes.bool,
 +  onBackdropPress: PropTypes.func,
++  onOverlayPress: PropTypes.func,
  };
  
  const styles = StyleSheet.create({
    backdrop: {
-     backgroundColor: "rgba(0,0,0,0.6)",
+-    backgroundColor: "rgba(0,0,0,0.6)",
 -    position: "absolute",
++    backgroundColor: "rgba(0, 0, 0, 0.65)",
 +    // position: "absolute",
      width: width,
      height: height,
      justifyContent: "center",
+@@ -446,7 +460,7 @@ const styles = StyleSheet.create({
+   container: {
+     backgroundColor: "white",
+     borderRadius: 8,
+-    width: width * 0.85,
++    width: Platform.OS === "web" ? width * 0.35 : width * 0.85,
+   },
+   closeTrigger: {
+     width: width,

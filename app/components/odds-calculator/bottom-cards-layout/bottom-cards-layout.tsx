@@ -49,7 +49,7 @@ const CARD_RANKS = ['A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q',
 const SUITS = { OS: 'S', OC: 'C', OD: 'D', OH: 'H' }
 
 interface BottomCardsLayoutProps {
-  onCardSelect: (card: string) => void
+  onCardSelect?: (card: string) => void
   playerCards: { [key: number]: string[] }
   points: PlayerPoints
   communityCards: string[]
@@ -182,24 +182,24 @@ export const BottomCardsLayout = forwardRef(
     const animatedHandY = useSharedValue(0)
     const animatedHandOpacity = useSharedValue(1)
 
-    const handStyle = useAnimatedStyle(() => ({
-      transform: [{ translateX: animatedHandX.value }, { translateY: animatedHandY.value }],
-      opacity: animatedHandOpacity.value
-    }))
+    // const handStyle = useAnimatedStyle(() => ({
+    //   transform: [{ translateX: animatedHandX.value }, { translateY: animatedHandY.value }],
+    //   opacity: animatedHandOpacity.value
+    // }))
 
-    useEffect(() => {
-      if (showHand) {
-        const handAnimation = withRepeat(withSequence(withTiming(-10, { duration: 500 }), withTiming(10, { duration: 500 })), -1, true)
-        animatedHandX.value = handAnimation
-        animatedHandY.value = handAnimation
-      }
-    }, [animatedHandX, animatedHandY, showHand])
+    // useEffect(() => {
+    //   if (showHand) {
+    //     const handAnimation = withRepeat(withSequence(withTiming(-10, { duration: 500 }), withTiming(10, { duration: 500 })), -1, true)
+    //     animatedHandX.value = handAnimation
+    //     animatedHandY.value = handAnimation
+    //   }
+    // }, [animatedHandX, animatedHandY, showHand])
 
-    useEffect(() => {
-      if (selectedCard) {
-        animatedHandOpacity.value = withTiming(0, { duration: 300 })
-      }
-    }, [selectedCard])
+    // useEffect(() => {
+    //   if (selectedCard) {
+    //     animatedHandOpacity.value = withTiming(0, { duration: 300 })
+    //   }
+    // }, [selectedCard])
 
     const changeSuite = (card: CardType) => {
       setSelectedSuit(card)
@@ -236,7 +236,7 @@ export const BottomCardsLayout = forwardRef(
 
     return (
       <View style={styles.Container}>
-        <View style={styles.StaticCardContainer}>
+        {/* <View style={styles.StaticCardContainer}>
           {cardsMap.map((card) => (
             <CustomTouchableOpacity
               key={card}
@@ -246,29 +246,27 @@ export const BottomCardsLayout = forwardRef(
               <IconCard cardType={card} style={styles.InnerCard} />
             </CustomTouchableOpacity>
           ))}
-        </View>
+        </View> */}
 
-        <View style={styles.CardsContainer}>
+        <View style={styles.SuitCardsContainer}>
           {Object.entries(cardSuitMap)?.map(([suitKey, suitCards]) => (
-            <Animated.View style={[styles.CardsContainer, getCardStyles(suitKey)]}>
-              {selectedSuit === suitKey
-                ? suitCards.map((card, index) => (
-                    <CardItem
-                      key={index}
-                      playerCards={playerCards}
-                      communityCards={communityCards}
-                      card={card}
-                      handleCardPress={handleCardPress}
-                      getCardAlreadySelected={getCardAlreadySelected}
-                      points={points}
-                      communityCardsRefs={communityCardsRefs}
-                    />
-                  ))
-                : null}
-            </Animated.View>
+            <View style={styles.CardsContainer}>
+              {suitCards.map((card, index) => (
+                <CardItem
+                  key={index}
+                  playerCards={playerCards}
+                  communityCards={communityCards}
+                  card={card}
+                  handleCardPress={handleCardPress}
+                  getCardAlreadySelected={getCardAlreadySelected}
+                  points={points}
+                  communityCardsRefs={communityCardsRefs}
+                />
+              ))}
+            </View>
           ))}
         </View>
-        {showHand ? <Animated.Image source={getImage('hand_pointer')} style={[styles.HandImage, handStyle]} /> : null}
+        {/* {showHand ? <Animated.Image source={getImage('hand_pointer')} style={[styles.HandImage, handStyle]} /> : null} */}
       </View>
     )
   }

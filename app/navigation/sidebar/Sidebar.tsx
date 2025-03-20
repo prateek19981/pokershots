@@ -10,7 +10,15 @@ import { SIDEBAR_MENU_ITEMS, DEFAULT_SCREEN, SidebarItem, SidebarSection } from 
 import { SVGS } from '@poker-shots/assets'
 
 // Helpers
-import { getSectionIconColor, getSectionStyles, getSectionTextStyles, getSubmenuItemStyles, getSubmenuIconColor, getSubmenuTextStyles, getSectionState } from './sidebar.helpers'
+import {
+  getSectionIconColor,
+  getSectionStyles,
+  getSectionTextStyles,
+  getSubmenuItemStyles,
+  getSubmenuIconColor,
+  getSubmenuTextStyles,
+  getSectionState
+} from './sidebar.helpers'
 
 // Styles
 import { styles } from './sidebar.styles'
@@ -48,14 +56,20 @@ const Sidebar: React.FC = () => {
         </View>
 
         {SIDEBAR_MENU_ITEMS.map((section: SidebarSection) => {
-          const { isExpandable, isExpanded, isSectionActive, isExpandedSectionItemSelected } =
-          getSectionState(section, expanded, selectedItem, selectedSection)
+          const { isExpandable, isExpanded, isSectionActive, isExpandedSectionItemSelected } = getSectionState(
+            section,
+            expanded,
+            selectedItem,
+            selectedSection
+          )
 
           return (
             <View key={section.section}>
               <TouchableOpacity
                 style={getSectionStyles({ isExpandable, isExpanded, isSectionActive })}
-                onPress={() => (isExpandable ? handlePress(section.section) : section.navigationParams && handleNavigation(section, section.section))}
+                onPress={() =>
+                  isExpandable ? handlePress(section.section) : section.navigationParams && handleNavigation(section, section.section)
+                }
               >
                 <View style={styles.textContainer}>
                   <View style={styles.iconContainer}>
@@ -73,7 +87,11 @@ const Sidebar: React.FC = () => {
 
                 {isExpandable && (
                   <Animated.View style={[styles.arrowContainer, { transform: [{ rotate: isExpanded ? '180deg' : '0deg' }] }]}>
-                    <Icon name="keyboard-arrow-down" size={20} color={isExpandedSectionItemSelected ? colors.palette.blue04 : colors.palette.grey646} />
+                    <Icon
+                      name="keyboard-arrow-down"
+                      size={20}
+                      color={isExpandedSectionItemSelected ? colors.palette.blue04 : colors.palette.grey646}
+                    />
                   </Animated.View>
                 )}
               </TouchableOpacity>
