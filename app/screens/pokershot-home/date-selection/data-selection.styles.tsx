@@ -1,4 +1,5 @@
 import { colors } from '@poker-shots/theme'
+import { getIsWeb } from '@poker-shots/utils'
 import { StyleSheet } from 'react-native'
 
 export const styles = StyleSheet.create({
@@ -11,7 +12,7 @@ export const styles = StyleSheet.create({
   },
   dateInfo: {
     flex: 1,
-    flexDirection: 'row',
+    flexDirection: getIsWeb() ? 'row' : 'column',
     gap: 8,
     marginLeft: 16
   },
