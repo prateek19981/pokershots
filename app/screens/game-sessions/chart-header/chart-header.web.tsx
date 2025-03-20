@@ -66,11 +66,12 @@ export const ProfitLossHeader = (props: IProfitLossHeader) => {
               toggleTextValue={isBB ? 'BB' : '₹'}
               toggleTextStyle={{ $$css: true, _: isBB ? classes.ToggleTextONStyle : classes.ToggleTextOFFStyle }}
             />
+
           </View>
         )}
       </View>
       {/* Toggle Buttons and EV Chart Option */}
-      <View style={styles.bottomSection}>
+      <View style={[styles.bottomSection, !(!isTournament && isShowTypeButton) && styles.extendedBottomSection]}>
         {!isTournament && isShowTypeButton
           ? (
             <View style={styles.buttonGroupContainer}>

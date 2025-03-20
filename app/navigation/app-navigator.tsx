@@ -17,6 +17,7 @@ import { StackParamList } from './app-navigator.props'
 import { Device } from '@poker-shots/utils'
 import { SVGS } from '../assets/svgs'
 import Sidebar from './sidebar'
+import { useChatbotStore } from '../store/chatbot-store'
 
 // Bottom Tab Navigator
 const Tab = createBottomTabNavigator()
@@ -51,12 +52,21 @@ const tabBarButton = (props) => (
   />
 )
 
-const FloatingHelpButton = ({ marginBottom }) => {
+export const FloatingHelpButton = ({ marginBottom }) => {
   const navigation = useNavigation()
+  const { showChatbot, setShowChatbot } = useChatbotStore()
 
   return (
-    <CustomTouchableOpacity style={[styles.helpButton, marginBottom]} onPress={() => navigation.navigate(ScreensMap.AskBaaziScreen.name)}>
-      <SVGS.RobotIcon width={24} height={24} />
+    <CustomTouchableOpacity
+      style={[styles.helpButton, marginBottom]}
+      onPress={() => {
+        Device.isWeb ? setShowChatbot(!showChatbot) : navigation.navigate(ScreensMap.AskBaaziScreen.name)
+      }}
+    >
+      <View style={styles.helpButtonIcon}>
+        <SVGS.RobotIcon width={24} height={24} />
+      </View>
+      {Device.isWeb && <Text style={styles.helpButtonText}>Ask Baazi</Text>}
     </CustomTouchableOpacity>
   )
 }
@@ -65,6 +75,7 @@ const EmptyComponent = () => null
 
 const TabNavigator = () => {
   const { showMoreFilterModal, setShowMoreFilterModal } = useFilterStore()
+  // const { showChatbot } = useChatbotStore()
 
   const marginBottom = {
     bottom: Device.isAndroid ? 24 : 20
@@ -116,7 +127,12 @@ const TabNavigator = () => {
           }}
         />
       </Tab.Navigator>
-      {/* <FloatingHelpButton marginBottom={marginBottom} /> */}
+      <FloatingHelpButton marginBottom={marginBottom} />
+      {/* {Device.isWeb && showChatbot && (
+        <View style={styles.Chatbot}>
+          <AskBaaziScreen />
+        </View>
+      )} */}
     </>
   )
 }
@@ -152,19 +168,30 @@ export const getPokerShotStack = (PokerStack): JSX.Element => (
 )
 
 // Navigator used by parent app
-export const AppNavigator = ({ initPokerStack }: { initPokerStack: boolean }) => (
-  <View style={[styles.rootContainer, Platform.OS === 'web' && styles.webContainer]}>
-    {Platform.OS === 'web' && <Sidebar />}
-    <View style={styles.mainContainer}>
-      <DateRangeSelector />
-      <Stack.Navigator screenOptions={{ headerShown: false }}>
-        {Platform.OS !== 'web' && <Stack.Screen name="PokerShotMain" component={TabNavigator} />}
-        {initPokerStack && getPokerShotStack(Stack)}
-      </Stack.Navigator>
-      <MoreInfoModal />
+export const AppNavigator = ({ initPokerStack }: { initPokerStack: boolean }) => {
+  const navigation = useNavigation()
+  const { showChatbot } = useChatbotStore()
+
+  return (
+    <View style={[styles.rootContainer, Platform.OS === 'web' && styles.webContainer]}>
+      <View style={styles.mainContainer}>
+        {Platform.OS === 'web' && <Sidebar />}
+        {/* {Platform.OS === 'web' && !showChatbot && <FloatingHelpButton marginBottom={100} />} */}
+        {/* {Device.isWeb && showChatbot && (
+          <View style={styles.Chatbot}>
+            <AskBaaziScreen />
+          </View>
+        )} */}
+        <DateRangeSelector />
+        <Stack.Navigator screenOptions={{ headerShown: false }}>
+          {Platform.OS !== 'web' && <Stack.Screen name="PokerShotMain" component={TabNavigator} />}
+          {initPokerStack && getPokerShotStack(Stack)}
+        </Stack.Navigator>
+        {Platform.OS !== 'web' && <MoreInfoModal />}
+      </View>
     </View>
-  </View>
-)
+  )
+}
 
 // App Entry Point
 export const RootRoutes = () => {
@@ -194,7 +221,9 @@ export const RootRoutes = () => {
       await AppConfig.init({ authToken: token })
       setAppLoaded(true)
     }
-    if ((Device.isWeb && token) || !Device.isWeb) { initialise() }
+    if ((Device.isWeb && token) || !Device.isWeb) {
+      initialise()
+    }
   }, [token])
 
   if (appLoaded) {

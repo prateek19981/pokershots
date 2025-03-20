@@ -1,4 +1,4 @@
-import { CustomImage, CustomTouchableOpacity, EmptyMessage, ScreenHeader } from '@poker-shots/components'
+import { CustomImage, CustomTouchableOpacity, EmptyMessage, LoaderView, ScreenHeader } from '@poker-shots/components'
 import React, { useCallback, useEffect, useState } from 'react'
 import { View, Text, TextInput, Modal, KeyboardAvoidingView, Platform } from 'react-native'
 import { EditTagResponse, Tag } from './edit-tags.props'
@@ -10,7 +10,7 @@ import DraggableFlatList from 'react-native-draggable-flatlist'
 import { useNavigation } from '@react-navigation/native'
 
 export const EditTagsScreen: React.FC = (props) => {
-  const { data } = props?.route?.params || {}
+  const { data, isFetching} = props?.route?.params || {}
 
   const queryClient = useQueryClient()
   const [tagState, setTagState] = useState({
@@ -46,6 +46,10 @@ export const EditTagsScreen: React.FC = (props) => {
         tag_id: tagState.editingTag.tag_id,
         tag_name: tagState.newTagName
       })
+      handleTagStateUpdate({
+        isEditingTagLoading: false,
+        editingTag: null
+      })
       return result?.msg as EditTagResponse
     }
     return {
@@ -70,6 +74,10 @@ export const EditTagsScreen: React.FC = (props) => {
       const result = await Api.deleteUserTag({
         user_id: AppConfig.userId,
         tag_id: tagState.deletingTag.tag_id
+      })
+      handleTagStateUpdate({
+        isDeletingTagLoading: false,
+        deletingTag: null
       })
       return result?.msg as EditTagResponse
     }
@@ -224,16 +232,18 @@ export const EditTagsScreen: React.FC = (props) => {
       <View style={styles.DraggableContainer}>
         <ScreenHeader title={'Edit/Reorder Tags'} />
         <View>
-          <DraggableFlatList
-            data={draggableData || []}
-            renderItem={renderItem}
-            activationDistance={10}
-            onDragEnd={({ data }) => setDraggableData(data)}
-            keyExtractor={(item, index) => `${index}_${item.id}`}
-            contentContainerStyle={styles.TagContainer}
-            showsVerticalScrollIndicator={false}
-            ListEmptyComponent={EmptyView}
-          />
+          {isFetching
+            ? <LoaderView /> :
+            <DraggableFlatList
+              data={draggableData || []}
+              renderItem={renderItem}
+              activationDistance={10}
+              onDragEnd={({ data }) => setDraggableData(data)}
+              keyExtractor={(item, index) => `${index}_${item.id}`}
+              contentContainerStyle={styles.TagContainer}
+              showsVerticalScrollIndicator={false}
+              ListEmptyComponent={EmptyView}
+            />}
         </View>
       </View>
 

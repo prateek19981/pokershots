@@ -159,7 +159,7 @@ export const AnalyseTaggedHands = () => {
     return result?.msg as AnalyzedTaggedHandsResponse
   }
 
-  const { data, isLoading, isError } = useQuery<AnalyzedTaggedHandsFilterResponse>({
+  const { data, isLoading, isError, isFetching } = useQuery<AnalyzedTaggedHandsFilterResponse>({
     queryKey: ['analyzed-tagged-hands-filters'],
     queryFn: fetchAnalyzedTaggedHandsFilters
   })
@@ -317,7 +317,7 @@ export const AnalyseTaggedHands = () => {
         </View>
       </View>
       <WebModal title='Edit/Reorder Tags' isOpen={isModalOpen} headerStyles={webStyles.ExtendedHeader} onClose={closeModal}>
-        <ReorderModal data={data} closeModal={closeModal}/>
+        <ReorderModal data={data} closeModal={closeModal} isFetching={isFetching}/>
       </WebModal>
       <WebModal isOpen={editingTag} onClose={onUpdateIsEditingTag} headerStyles={webStyles.ExtendedHeader} shouldShowDeleteIcon={false}>
         <HandTaggingModal

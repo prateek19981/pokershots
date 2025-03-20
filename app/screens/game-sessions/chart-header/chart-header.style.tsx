@@ -52,7 +52,11 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
+    display: 'flex',
     gap: 20
+  },
+  extendedBottomSection: {
+    justifyContent: 'flex-end'
   },
   buttonGroupContainer: {
     flex: 1,

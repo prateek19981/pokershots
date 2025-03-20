@@ -6,7 +6,8 @@ import { StyleSheet } from 'react-native'
 export const styles = StyleSheet.create({
   Container: {
     flex: 1,
-    backgroundColor: colors.palette.white
+    backgroundColor: colors.palette.white,
+    borderTopLeftRadius: Device.isWeb ? 10 : 0
   },
 
   card: {
