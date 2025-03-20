@@ -13,8 +13,7 @@ const BOTTOM_CARDS_LAYOUT_HEIGHT =
   // padding between cards
   36 * Device.tableScale +
   // suit card select height
-  CARD_HEIGHT +
-  20
+  CARD_HEIGHT
 
 export const styles = StyleSheet.create({
   Container: {
@@ -52,7 +51,7 @@ export const styles = StyleSheet.create({
   ResetButtonContainer: {
     position: 'absolute',
     bottom: BOTTOM_CARDS_LAYOUT_HEIGHT,
-    right: 32
+    left: 20
   },
 
   TapImage: {

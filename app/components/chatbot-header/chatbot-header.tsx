@@ -4,7 +4,7 @@ import { Text, View } from 'react-native'
 import { styles } from './chatbot-header.styles'
 import { colors } from '@poker-shots/theme'
 import { CustomTouchableOpacity } from '../custom-touchable-opacity'
-import { useChatbotStore } from '../../navigation/app-navigator'
+import { useChatbotStore } from '../../store/chatbot-store'
 
 export const ChatBotHeader = () => {
   const { showChatbot, setShowChatbot } = useChatbotStore()

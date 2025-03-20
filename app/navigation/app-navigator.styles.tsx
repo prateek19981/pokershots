@@ -84,22 +84,6 @@ export const styles = StyleSheet.create({
     borderRadius: 30
   },
 
-  Chatbot: {
-    position: 'absolute',
-    bottom: 0,
-    right: 0,
-    width: 300,
-    height: 550,
-    backgroundColor: palette.white,
-    borderRadius: 10,
-    shadowColor: palette.shadowColor,
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.3,
-    shadowRadius: 4,
-    elevation: 5,
-    zIndex: 999
-  },
-
   helpButtonText: {
     color: palette.blueAFF,
     fontSize: 14,

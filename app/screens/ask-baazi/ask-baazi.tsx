@@ -13,9 +13,10 @@ import { Device } from '@poker-shots/utils'
 
 interface Props {
   route?: ObjectType
+  askQuery?: ObjectType
 }
 // create a sample json that is expected and prefill with context value.
-export const AskBaaziScreen: React.FC<Props> = ({ route }) => {
+export const AskBaaziScreen: React.FC<Props> = ({ route, askQuery }) => {
   const navigation = useNavigation()
   const { messages, handleSend } = useChatComs()
   const { renderChat, processUserResponse } = useChatAdapter()
@@ -23,8 +24,8 @@ export const AskBaaziScreen: React.FC<Props> = ({ route }) => {
 
   // Load chat history on component mount
   useEffect(() => {
-    handleSend(query)
-  }, [query])
+    handleSend(query || askQuery)
+  }, [query, askQuery])
 
   const openFaqScreen = useCallback(() => {
     navigation.navigate(ScreensMap.FAQScreen.name)

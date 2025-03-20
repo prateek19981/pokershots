@@ -5,8 +5,11 @@ import { LoaderView, TagsDetailsItem } from '@poker-shots/components'
 import { HandInfoNavigator } from '../../navigation/hand-info-navigator'
 import { Api, AppConfig } from '@poker-shots/services'
 import { useQuery } from '@tanstack/react-query'
+import { CHAT_TYPE } from '../ask-baazi/constants'
 import { HandInfoDetailsResponse } from '../../types/hand-info-details.type'
 import { FloatingHelpButton } from '../../navigation/app-navigator'
+import { useChatbotStore } from '../../store/chatbot-store'
+import { AskBaaziScreen } from '../ask-baazi'
 
 interface IHandInfo {
   route?: {
@@ -22,6 +25,7 @@ interface IHandInfo {
 export const HandInfo: React.FC<IHandInfo> = (props) => {
   const { route = null, info = null } = props
   const { handData } = route?.params || info || {}
+  const { showChatbot } = useChatbotStore()
 
   const fetchHandInfoDetails = async (): Promise<HandInfoDetailsResponse> => {
     const bigBlind = handData?.bigBlind || handData?.big_blind
@@ -47,10 +51,25 @@ export const HandInfo: React.FC<IHandInfo> = (props) => {
     return <LoaderView />
   }
 
+  const askQuery = {
+    data: 'analyse hand',
+    intent: 'analyze_hand',
+    intentParams: {
+      hand_id: handData?.hand_id,
+      user_id: AppConfig.userId
+    },
+    type: CHAT_TYPE.TEXT
+  }
+
   return (
     <View style={styles.Container}>
       <FloatingHelpButton marginBottom={100} />
       <HandInfoNavigator tagsDetails={tagsDetails} handInfoDetails={data?.[0]} />
+      {showChatbot && (
+        <View style={styles.Chatbot}>
+          <AskBaaziScreen askQuery={askQuery} />
+        </View>
+      )}
     </View>
   )
 }

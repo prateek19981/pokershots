@@ -9,7 +9,7 @@ export const PLAYER_WIN_PERCENT_GRADIENT = [colors.palette.grey33, colors.palett
 export const styles = StyleSheet.create({
   CardsContainer: {
     position: 'absolute',
-    top: Device.isWeb ? Device.tableHeight / 2.4 : Device.tableHeight / 2.4 + HEADER_HEIGHT,
+    top: Device.tableHeight / 2.4 + HEADER_HEIGHT,
     left: Device.tableWidth / 2.36,
     alignItems: 'center',
     zIndex: 20

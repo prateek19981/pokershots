@@ -110,18 +110,12 @@ export class Layout {
     return points
   }
 
-  public static getPerimeterPoints(type: LayoutType, numberOfPoints: number, factor: number, isDesktop: boolean) {
-    let a1 = Layout.TABLE_PERIMETER[type].P[0] * factor * 1.2
-    let b1 = Layout.TABLE_PERIMETER[type].P[1] * factor * 1.0
-    let a2 = Layout.TABLE_PERIMETER[type].P[2] * factor * 1.2
-    let b2 = Layout.TABLE_PERIMETER[type].P[3] * factor * 1.0
+  public static getPerimeterPoints(type: LayoutType, numberOfPoints: number, factor: number) {
+    const a1 = Layout.TABLE_PERIMETER[type].P[0] * factor * 0.8
+    const b1 = Layout.TABLE_PERIMETER[type].P[1] * factor * 0.8
+    const a2 = Layout.TABLE_PERIMETER[type].P[2] * factor * 0.8
+    const b2 = Layout.TABLE_PERIMETER[type].P[3] * factor * 0.8
     const distance = Layout.TABLE_PERIMETER[type].P[4] * factor
-
-    // Swap X and Y for desktop layout (rotate 90 degrees)
-    if (isDesktop) {
-      ;[a1, b1] = [b1, a1] // Swap X and Y
-      ;[a2, b2] = [b2, a2]
-    }
 
     const verticalOffset = distance / 2
     const topEllipse = Layout.getEllipseDimensions(a1, b1, 0, verticalOffset - b1)
@@ -148,7 +142,7 @@ export class Layout {
     offset = (step - ((lineLength - offset) % step)) % step
     const topLeftCorner = Layout.getEllipsePoints(topEllipse, step, 0, b1, true, true, offset).reverse()
 
-    let points = [
+    return [
       { x: 0, y: b2 + verticalOffset },
       ...bottomLeftCorner,
       ...leftSide,
@@ -158,13 +152,6 @@ export class Layout {
       ...rightSide,
       ...bottomRightCorner
     ]
-
-    // If desktop, swap all x and y coordinates to keep layout horizontal
-    if (isDesktop) {
-      points = points.map(({ x, y }) => ({ x: y, y: -x }))
-    }
-
-    return points
   }
 
   public static getPerimeterLayout(type: LayoutType, numberOfPoints: number, numberOfSeats: number) {
@@ -181,7 +168,7 @@ export class Layout {
 
     return perimeterTypes.reduce(
       (result, perimeterType) => {
-        const points = Layout.getPerimeterPoints(perimeterType, numberOfPoints, Device.tableScale, true)
+        const points = Layout.getPerimeterPoints(perimeterType, numberOfPoints, Device.tableScale)
         const layout = Layout.getPerimeterLayout(perimeterType, numberOfPoints, numberOfSeats)
 
         const pointIndices = [...points.keys()]
