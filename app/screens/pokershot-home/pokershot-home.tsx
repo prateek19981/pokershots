@@ -24,7 +24,7 @@ export const PokerShotHome: FC<PokerShotsHomeProps> = (props) => {
     const result = await Api.getUserInfo({})
     const userData = result?.response?.data?.[0]
     if (userData && userData.user_id) {
-      AppConfig.userId = 14666
+      AppConfig.userId = userData.user_id
     }
     return userData
   }
@@ -88,7 +88,7 @@ export const PokerShotHome: FC<PokerShotsHomeProps> = (props) => {
       <View style={styles.container}>
         {!getIsWeb() && <ProfileHeader userDetails={userDetails} />}
         <PokerShotsHomeNavigator tabs={tabs} tabName={tabName} />
-        {getIsWeb() && <OverViewHeader userDetails={userDetails}/>}
+        {getIsWeb() && <OverViewHeader userDetails={userDetails} />}
       </View>
     </>
   )
