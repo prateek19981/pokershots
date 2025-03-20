@@ -171,7 +171,8 @@ export const RootRoutes = () => {
   const [appLoaded, setAppLoaded] = useState(false)
   const [token, setToken] = useState('')
   useFonts(fontSources)
-  const handleMessage = (event) => {
+
+  const handleAuthTokenEvent = (event) => {
     if (event.data !== 'undefined' && event.data.authToken) {
       setToken(event.data.authToken)
     }
@@ -179,11 +180,11 @@ export const RootRoutes = () => {
 
   useEffect(() => {
     if (Device.isWeb) {
-      window.addEventListener('message', handleMessage)
+      window.addEventListener('message', handleAuthTokenEvent)
     }
 
     return () => {
-      window.removeEventListener('message', handleMessage)
+      window.removeEventListener('message', handleAuthTokenEvent)
     }
   }, [])
 
@@ -193,7 +194,7 @@ export const RootRoutes = () => {
       await AppConfig.init({ authToken: token })
       setAppLoaded(true)
     }
-    initialise()
+    if ((Device.isWeb && token) || !Device.isWeb) { initialise() }
   }, [token])
 
   if (appLoaded) {
