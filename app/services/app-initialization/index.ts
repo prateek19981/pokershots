@@ -37,7 +37,8 @@ export const AppConfig: AppConfigType = {
   extraConfig: {},
   async init({ initApi = true, Logger, ErrorHandler, CustomImage, userId, partnerName, extraConfig, authToken = '' }) {
     if (initApi) {
-      ApiService.getInstance(API_TOKEN).init({
+      const token = authToken || API_TOKEN
+      ApiService.getInstance(token).init({
         // For API calls pass the token in getInstance method
         commonRequestParams: {}
       })
