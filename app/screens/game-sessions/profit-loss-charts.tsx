@@ -22,7 +22,8 @@ export const ProfitLossChart = ({
   isHands,
   shouldShowHandsLabel,
   onHandleExpand,
-  isExpanded
+  isExpanded,
+  isEvChartData
 }: {
   startDate?: string
   endDate?: string
@@ -35,9 +36,11 @@ export const ProfitLossChart = ({
   shouldShowHandsLabel?: boolean
   onHandleExpand?: any
   isExpanded?: boolean
+  isEvChartData?: boolean
 }) => {
   const [isBB, toggleBB] = useState(false)
   const [type, switchType] = useState<keyof typeof ButtonTypes>(ButtonTypes.sessions)
+  const [isEvChart, setIsEvChart] = useState(isEvChartData)
 
   const isShowTypeButton = !sessionId
   const fetchProfitLossData = async (): Promise<ProfitLossResponse> => {
@@ -47,6 +50,7 @@ export const ProfitLossChart = ({
       end_date: endDate,
       graph_type: type,
       group_by: isBB ? 'bb' : 'amount',
+      ev_chart: isEvChart,
       ...(sessionId && { sessionId })
     }
     const result = await Api.getProfitLoss(payload)
@@ -85,7 +89,7 @@ export const ProfitLossChart = ({
   }, [startDate, endDate])
 
   const { data: profitLossData, isLoading } = useQuery<ProfitLossResponse>({
-    queryKey: [`cashgame-profit-loss-${startDate}-${endDate}-${type}-${isBB}-${sessionId}-${tournamentId}`],
+    queryKey: [`cashgame-profit-loss-${startDate}-${endDate}-${type}-${isBB}-${sessionId}-${tournamentId}-${isEvChart}`],
     queryFn: isTournament ? fetchProfitLossDataTournament : fetchProfitLossData
   })
 
@@ -93,19 +97,33 @@ export const ProfitLossChart = ({
   const average = useMemo(() => profitLossData?.avgProfitLoss, [profitLossData])
   const totalProfitLoss = useMemo(() => profitLossData?.formattedSumProfitLoss, [profitLossData])
 
-  const graphDataSet = useMemo(
-    () => ({
-      datasets: [
-        {
-          data: profitLossData?.graphData?.map((tophand) => parseInt(tophand)) ?? [],
-          color: (opacity = 1) => `rgba(0, 0, 255, ${opacity})`, // Blue Line
-          strokeWidth: 1
-        }
-      ],
+  const graphDataSet = useMemo(() => {
+    const nonEvDataSet = [
+      {
+        data: profitLossData?.graphData?.map((tophand) => parseInt(tophand)) ?? [],
+        color: (opacity = 1) => `rgba(0, 0, 255, ${opacity})`, // Blue Line
+        strokeWidth: 1
+      }
+    ]
+
+    const evDataSet = [
+      {
+        data: profitLossData?.avGraphData?.map((tophand) => parseInt(tophand)) ?? [],
+        color: (opacity = 1) => `rgba(22, 63, 101, ${opacity})`, // Green
+        strokeWidth: 1
+      },
+      {
+        data: profitLossData?.evGraphData?.map((tophand) => parseInt(tophand)) ?? [],
+        color: (opacity = 1) => `rgba(213, 54, 73, ${opacity})`, // Red
+        strokeWidth: 1
+      }
+    ]
+
+    return {
+      datasets: !(isEvChartData || isEvChart) ? nonEvDataSet : evDataSet,
       labels: profitLossData?.labels?.map((label) => `${label}`) ?? []
-    }),
-    [profitLossData]
-  )
+    }
+  }, [profitLossData, isEvChart, isEvChartData])
 
   const handleExpandIconClick = () => {
     onHandleExpand(!isExpanded)
@@ -116,7 +134,11 @@ export const ProfitLossChart = ({
       <Text style={styles.ChartHeaderText}>
         Profit & Loss: <Text style={styles.ChartHeaderSubText}>{totalProfitLoss}</Text>
       </Text>
-      <CustomTouchableOpacity onPress={handleExpandIconClick}>
+      <CustomTouchableOpacity
+        onPress={() => {
+          onHandleExpand(!isExpanded)
+        }}
+      >
         {!isExpanded ? <SVGS.ExpandIcon /> : <SVGS.ShrinkIcon />}
       </CustomTouchableOpacity>
     </View>
@@ -124,8 +146,10 @@ export const ProfitLossChart = ({
 
   const ChartComponent = useMemo(() => {
     const lineChartWidth = isExpanded ? Device.screenHeight : Device.screenWidth * Math.ceil(graphDataSet.labels.length / 10)
-    return (
-      <View style={[styles.ChartHeaderContainer, isExpanded && styles.verticalHeader]}>
+    return isLoading ? (
+      <ShimmerCardLoader />
+    ) : (
+      <View style={[styles.ChartHeaderContainer, isExpanded && styles.verticalHeader, isEvChartData && styles.evChartHeaderContainer]}>
         <ProfitLossHeader
           isShowTypeButton={isShowTypeButton}
           isTournament={isTournament}
@@ -136,10 +160,11 @@ export const ProfitLossChart = ({
           dateRange={dateRange}
           shouldShowHandsLabel={shouldShowHandsLabel}
           isExpanded={isExpanded}
+          isEvChart={isEvChart}
+          setIsEvChart={setIsEvChart}
+          isEvChartData={isEvChartData}
         />
-        {isLoading ? (
-          <ShimmerCardLoader />
-        ) : isEmptyData ? (
+        {isEmptyData ? (
           <EmptyMessage />
         ) : (
           <CustomLineChart

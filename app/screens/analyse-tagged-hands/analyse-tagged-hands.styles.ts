@@ -31,8 +31,14 @@ export const styles = StyleSheet.create({
 
   Container: {
     flex: 1,
-    backgroundColor: colors.palette.grayF9
+    backgroundColor: colors.palette.grayF9,
+    overflow: 'scroll'
   } as ViewStyle,
+
+  ReorderModalConatiner: {
+    flex: 1,
+    backgroundColor: colors.palette.white
+  },
 
   HandsAndSortButtonContainer: {
     paddingTop: 24,
@@ -64,6 +70,8 @@ export const styles = StyleSheet.create({
   EditIcon: {
     flexDirection: 'row',
     gap: 4,
+    paddingVertical: 6,
+    paddingHorizontal: 10,
     backgroundColor: colors.palette.blue1D3,
     borderRadius: 20
   },

@@ -1,6 +1,7 @@
 import React, { memo, useCallback } from 'react'
-import { View, Text, ScrollView, Button } from 'react-native'
+import { View, Text, ScrollView } from 'react-native'
 import { styles } from './chart-section.styles'
+import { webStyles } from './chart-section.module.styles'
 import Feather from '@expo/vector-icons/Feather'
 import { colors } from '../../../theme/colors'
 import { CustomBarChart, LegendConfigInterface } from '../../custom-bar-chart'
@@ -9,7 +10,6 @@ import { create } from 'zustand'
 import { immer } from 'zustand/middleware/immer'
 import { DURATION_DROPDOWN_OPTIONS, FILTERS, filterTitle } from '../performance-analysis.constants'
 import { CustomTouchableOpacity } from '@poker-shots/components'
-import { Icon } from '@baazi-games/rn-icomoon'
 import { SVGS } from '@poker-shots/assets'
 import {SECTIONS_VS_INFO} from '../../../constants/info.constants'
 
@@ -19,7 +19,7 @@ export interface ChartSectionProps {
   chartName: string
   isLoading?: boolean
   shouldShowReorderButton?: boolean
-  handleReorderModalShow: () => void
+  handleReorderModalShow?: () => void
 }
 
 export interface DataProps {

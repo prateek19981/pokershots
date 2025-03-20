@@ -5,10 +5,9 @@ import { View, ActivityIndicator, Text } from 'react-native'
 import { useQuery } from '@tanstack/react-query'
 import { styles } from './opponents.styles'
 import { OpponentsOverview } from './opponents-overview/opponents-overview'
-import PlayerStatsCard from './player-stats-card/player-stats-card'
+import {PlayerStatsCard} from './player-stats-card/player-stats-card'
 import { Switch } from '../switch'
 import { CustomFlashList } from '../custom-flash-list/custom-flash-list'
-import { Device } from '@baazi-games/rn-utils-device'
 
 export const Opponents = () => {
   const [toggleValue, setToggleValue] = useState(true)
@@ -55,21 +54,21 @@ export const Opponents = () => {
   const renderToggleComponent = useCallback(
     () => (
       <View style={styles.ToggleContainer}>
-        <Text style={styles.ToggleDescText}>Compare top 10 {isWinner}s vs me</Text>
-        {!Device.isWeb && (
-          <Switch
-            value={toggleValue}
-            activeTrackColor={colors.palette.blue235}
-            inActiveTrackColor={colors.palette.blue235}
-            onValueChange={setToggleValue}
-            style={styles.ToggleStyle}
-            toggleTextValue={toggleValue ? 'Loosers' : 'Winners'}
-            toggleTextStyle={toggleValue ? styles.ToggleTextONStyle : styles.ToggleTextOFFStyle}
-          />
-        )}
+        <Text style={styles.ToggleDescText}>
+          Compare with Top 10 {toggleValue ? 'Winners' : 'Winners'} vs Me
+        </Text>
+        <Switch
+          value={toggleValue}
+          activeTrackColor={colors.palette.blue235}
+          inActiveTrackColor={colors.palette.blue235}
+          onValueChange={setToggleValue}
+          style={styles.ToggleStyle}
+          toggleTextValue={toggleValue ? 'Loosers' : 'Winners'}
+          toggleTextStyle={toggleValue ? styles.ToggleTextONStyle : styles.ToggleTextOFFStyle}
+        />
       </View>
     ),
-    [toggleValue]
+    [toggleValue, styles]
   )
 
   if (errorInOpponentStats) {
@@ -91,30 +90,39 @@ export const Opponents = () => {
     )
   }
 
-  const renderComponent = ({ key, item }) => (
-    <View style={styles.ListItemContainer}>
+  const renderComponent = ({ item, index }) => (
+    <View style={styles.ListItemContainer} key={`${item.opponentUserName}${index}`}>
       <PlayerStatsCard cardInfo={item} />
     </View>
   )
 
   const listHeaderComponent = () => (
-    <OpponentsOverview info={opponentOverallStatsData} listTitle={`Opponents (${opponentCount})`} opponentCount={opponentCount} />
+    <View>
+      <OpponentsOverview
+        info={opponentOverallStatsData}
+        listTitle={`Opponents (${(opponentCount)})`}
+        opponentCount={opponentCount}
+      />
+    </View>
   )
+
   return (
     <View style={styles.Container}>
       {renderToggleComponent()}
-      {opponentCount > 0 && chartData.length > 0 ? (
-        <CustomFlashList
-          data={chartData}
-          renderItem={renderComponent}
-          ListHeaderComponent={listHeaderComponent}
-          keyExtractor={(item, index) => `${item.opponentUserName}${index}`}
-        />
-      ) : (
-        <View style={styles.LoaderContainer}>
-          <Text style={styles.NoDataText}>No Data Available</Text>
-        </View>
-      )}
+      {opponentCount > 0 && chartData.length > 0
+        ? (
+          <CustomFlashList
+            data={chartData}
+            renderItem={renderComponent}
+            ListHeaderComponent={listHeaderComponent}
+            keyExtractor={(item, index) => `${item.opponentUserName}${index}`}
+          />
+        )
+        : (
+          <View style={styles.LoaderContainer}>
+            <Text style={styles.NoDataText}>No Data Available</Text>
+          </View>
+        )}
     </View>
   )
 }

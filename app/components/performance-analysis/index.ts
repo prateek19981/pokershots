@@ -1,1 +1,1 @@
-export * from './performance-analysis'
+export {PerformanceAnalysis} from './performance-analysis'

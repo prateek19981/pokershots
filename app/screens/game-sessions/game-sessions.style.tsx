@@ -6,13 +6,14 @@ import { HEADER_HEIGHT } from '../../components/screen-header/screen-header.styl
 export const styles = StyleSheet.create({
   mainContainer: {
     flex: 1,
-    backgroundColor: colors.palette.white
+    backgroundColor: colors.palette.white,
+    height: '100%'
   },
   chartContainer: {
-    backgroundColor: colors.palette.backgroundBlue
+    backgroundColor: colors.palette.grayF9
   },
   FlatListContainer: {
-    paddingBottom: 150,
+    paddingBottom: 40,
     position: 'relative',
     top: 74
   },
@@ -27,6 +28,10 @@ export const styles = StyleSheet.create({
     fontWeight: '800'
   } as TextStyle,
 
+  CustomContainer: {
+    marginRight: 16,
+    width: '24%'
+  },
   HomeDetailsContainer: { flex: 1 },
 
   FilterContainer: {
@@ -52,6 +57,10 @@ export const styles = StyleSheet.create({
     height: Device.verticalScale(20)
   } as ViewStyle,
 
+  ItemSeperatorWeb: {
+    height: Device.verticalScale(8)
+  } as ViewStyle,
+
   ListComponent: {
     paddingHorizontal: 16
   } as ViewStyle,
@@ -62,7 +71,9 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
     borderTopWidth: 1,
-    borderTopColor: colors.palette.greyE9E
+    borderTopColor: colors.palette.greyE9E,
+    position: 'relative',
+    zIndex: 999
   } as ViewStyle,
 
   HeaderTitle: {
@@ -173,7 +184,9 @@ export const styles = StyleSheet.create({
     zIndex: 100
   },
   ListHeaderContainer: {
-    marginTop: HEADER_HEIGHT + 9
+    marginTop: HEADER_HEIGHT + 9,
+    position: 'relative',
+    zIndex: 9999
   },
   ExpendedIcon: {
     height: 20,
@@ -184,7 +197,19 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.grayF9,
     paddingVertical: 16
   },
+  evChartHeaderContainer: {
+    paddingTop: 68,
+    backgroundColor: colors.palette.white
+  },
+  WebChartHeaderContainer: {
+    justifyContent: 'flex-start',
+    backgroundColor: colors.palette.grayF9
+  },
   verticalHeader: {
     width: Device.screenHeight
+  },
+
+  sessionDetailsHeader: {
+    paddingTop: 0
   }
 })

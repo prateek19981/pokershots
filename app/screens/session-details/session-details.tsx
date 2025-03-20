@@ -7,7 +7,7 @@ import { useInfiniteQuery } from '@tanstack/react-query'
 import { HandDetailsResponse, HandRecord } from './session-details.prop'
 import { useRoute } from '@react-navigation/native'
 import { useNavigation } from '@react-navigation/native'
-import { transformCardMapping } from '@poker-shots/utils'
+import { getIsWeb, transformCardMapping } from '@poker-shots/utils'
 import { useSelectionModal } from './selection-modal'
 import { AntDesign } from '@expo/vector-icons'
 import { ScreensMap, RootStackParamList } from '@poker-shots/constants'
@@ -83,6 +83,7 @@ export const SessionDetails: React.FC = () => {
   const route = useRoute() as SessionDetailsParams
   const { isTournament, sessionData: stringifiedSessionData, start_date, end_date } = route.params || {}
   const [isExpanded, setIsExpanded] = useState(false)
+  const isWeb = getIsWeb()
   type NavigationType = NativeStackNavigationProp<RootStackParamList, 'SessionDetails'>
   const navigation = useNavigation<NavigationType>()
 
@@ -168,7 +169,7 @@ export const SessionDetails: React.FC = () => {
     const handData = transformHandData(item)
     return (
       <View style={styles.HandListItem}>
-        <HandListingCard data={handData} showHandPlayIcon={true} />
+        <HandListingCard data={handData} showHandPlayIcon={true} isWeb={isWeb} />
       </View>
     )
   }, [])

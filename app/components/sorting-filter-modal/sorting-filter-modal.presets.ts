@@ -1,8 +1,8 @@
 export enum SortByEnum {
-  TIME_ASCENDING = 'Time: Latest to oldest',
-  TIME_DESCENDING = 'Time: Oldest to latest',
-  PRIZE_LOW_TO_HIGH = 'Winnings: Max to Min',
-  PRIZE_HIGH_TO_LOW = 'Winnings: Min to Max',
+  TIME_ASCENDING = 'Time: Oldest to latest',
+  TIME_DESCENDING = 'Time: Latest to oldest',
+  PRIZE_LOW_TO_HIGH = 'Winnings: Min to Max',
+  PRIZE_HIGH_TO_LOW = 'Winnings: Max to Min',
 }
 
 export const gameTypeFilterValues = [

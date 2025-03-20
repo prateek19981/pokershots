@@ -80,7 +80,8 @@ const InfoBoxItem = (props: InfoBoxItemInterface) => {
 }
 
 export const CustomInfoBox: FC<CustomInfoBoxProps> = (props) => {
-  const { infoBoxes } = props
+  const { infoBoxes, customInfoBoxesContainerStyle = {} } = props
+
   const infoBoxesRows = useMemo(
     () =>
       infoBoxes.reduce((result: Array<InfoBoxItemInterface[]>, item, index) => {
@@ -94,7 +95,7 @@ export const CustomInfoBox: FC<CustomInfoBoxProps> = (props) => {
   )
 
   return (
-    <View style={styles.InfoBoxes}>
+    <View style={[styles.InfoBoxes, customInfoBoxesContainerStyle]}>
       {infoBoxesRows.map((row, rowIndex) => (
         <View key={`row-${rowIndex}`} style={styles.InfoBoxesContainer}>
           {row.map((infoBox, index) => (

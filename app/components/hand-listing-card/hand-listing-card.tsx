@@ -42,7 +42,7 @@ interface HandListingCardProps {
     tableCards: CardType[]
     tableRitCards: CardType[]
     doubleBoardCards: CardType[]
-    winLoss: number
+    winLoss: string
     bigBlind: number
     splashAmount: number
     megaSplashDropped: boolean
@@ -51,12 +51,18 @@ interface HandListingCardProps {
     isHandTagged: boolean
   }
   showHandPlayIcon: boolean
+  isWeb?: boolean
+  onHandleHandClick?: any
+  isTagBookmarked?: any
+  onBookmarkClick?: any
+  onClickHandId?: (handId: string) => void
+  isSelected?: boolean
 }
 
 type NavigationType = NativeStackNavigationProp<RootStackParamList, 'HandInfoScreen'>
 
 export const HandListingCard = (props: HandListingCardProps): JSX.Element => {
-  const { data, showHandPlayIcon } = props
+  const { data, showHandPlayIcon, isWeb, onHandleHandClick = () => {} } = props
   const {
     handId,
     startDateTime,
@@ -81,7 +87,7 @@ export const HandListingCard = (props: HandListingCardProps): JSX.Element => {
   const [isTagCreationErrorModalVisible, setIsTagCreationErrorModalVisible] = useState(false)
 
   // const tripleBoardCards: CardType[] = doubleBoardCards.length || tableRitCards.length ? ['5H', 'TC', '2C', '8S', '9H'] : []
-  const isWinning = +winLoss > 0
+  const isWinning = winLoss[0] && winLoss[0] !== '-'
   const isWinningAmountZero = +winLoss === 0
 
   const fetchHandReplayerData = async () => {
@@ -149,7 +155,10 @@ export const HandListingCard = (props: HandListingCardProps): JSX.Element => {
   }
 
   const navigateToHandInfo = () => {
-    navigation.navigate(ScreensMap.HandInfoScreen.name, { handData: data })
+    if (!isWeb) {
+      navigation.navigate(ScreensMap.HandInfoScreen.name, { handData: data })
+    }
+    return onHandleHandClick(data)
   }
 
   const MainInfoComponent = (): JSX.Element => {
@@ -279,6 +288,7 @@ export const HandListingCard = (props: HandListingCardProps): JSX.Element => {
         topContainerComponent={<HeaderComponent />}
         mainInfoComponent={<MainInfoComponent />}
         customStyles={styles.CustomStyles}
+        onPress={navigateToHandInfo}
         mainInfoStyles={styles.MainInfo}
       />
 

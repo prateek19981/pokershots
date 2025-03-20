@@ -9,6 +9,8 @@ import { Api, AppConfig } from '@poker-shots/services'
 import { UserData } from '@poker-shots/types'
 import { PokerShotsHomeNavigator } from '../../navigation/pokershots-home-navigator/pokershots-home-navigator'
 import { Section } from './pokershot-home.utils'
+import { getIsWeb } from '@poker-shots/utils'
+import OverViewHeader from '../../components/overview-header'
 
 interface PokerShotsHomeProps {
   route: any
@@ -84,8 +86,9 @@ export const PokerShotHome: FC<PokerShotsHomeProps> = (props) => {
   return (
     <>
       <View style={styles.container}>
-        <ProfileHeader userDetails={userDetails} />
+        {!getIsWeb() && <ProfileHeader userDetails={userDetails} />}
         <PokerShotsHomeNavigator tabs={tabs} tabName={tabName} />
+        {getIsWeb() && <OverViewHeader userDetails={userDetails}/>}
       </View>
     </>
   )

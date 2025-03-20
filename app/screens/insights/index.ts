@@ -1,1 +1,1 @@
-export * from './insights'
+export {InsightScreen} from './insights'

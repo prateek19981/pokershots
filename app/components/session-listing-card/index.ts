@@ -1,1 +1,1 @@
-export * from './session-listing-card'
+export {SessionListingCard} from './session-listing-card'
