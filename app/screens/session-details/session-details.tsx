@@ -163,10 +163,6 @@ export const SessionDetails: React.FC = () => {
     return handsListPages?.pages?.[0]?.rec_count || ''
   }, [isTournament, tournamentHandsListPages, handsListPages])
 
-  const onHandItemPressed = useCallback(() => {
-    // Navigate to hand info screen
-  }, [])
-
   const renderHandItem = useCallback(({ item }: { item: HandRecord }): React.ReactElement => {
     if (!item) return <></>
 
@@ -216,7 +212,17 @@ export const SessionDetails: React.FC = () => {
   }, [hasNextPage, isHandsListLoading, hasTournamentNextPage, isTournamentHandsListLoading])
 
   const onClickExpanded = (value) => {
-    navigation.navigate(ScreensMap.FullScreenChart.name, {sessionId: sessionData?.session_id, tournamentId: sessionData?.tournament_id, isHands: true, startDate: start_date, endDate: end_date, isTournament, handsCount: totalHandsCount || 0, setIsExpanded, shouldShowHandsLabel: true})
+    navigation.navigate(ScreensMap.FullScreenChart.name, {
+      sessionId: sessionData?.session_id,
+      tournamentId: sessionData?.tournament_id,
+      isHands: true,
+      startDate: start_date,
+      endDate: end_date,
+      isTournament,
+      handsCount: totalHandsCount || 0,
+      setIsExpanded,
+      shouldShowHandsLabel: true
+    })
     setIsExpanded(value)
   }
 

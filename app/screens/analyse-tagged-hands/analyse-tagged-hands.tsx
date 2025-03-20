@@ -162,7 +162,7 @@ export const AnalyseTaggedHands = () => {
   const ScreenHeaderRightComponent = () => (
     <CustomTouchableOpacity style={styles.EditIcon} onPress={() => navigation.navigate(ScreensMap.EditDeleteTags.name, {data, isLoading, isWeb})}>
       <SVGS.EditIcon />
-      <Text style={styles.EditIconText}>{ 'Edit'}</Text>
+      {isWeb && <Text style={styles.EditIconText}>{ 'Edit'}</Text>}
     </CustomTouchableOpacity>
   )
 

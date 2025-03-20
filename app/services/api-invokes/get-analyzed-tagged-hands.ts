@@ -26,6 +26,7 @@ export class GetAnalyzedTaggedHands implements BaseApiHandler {
         const response = res.response.data
         const filteredRecords = response?.records?.map((item) => ({
           handId: item?.hand_id || '',
+          sessionId: item?.session_id || '',
           startDateTime: item?.hand_start_time || '',
           playerCards: transformCardMapping(item?.player_cards) || [],
           tableCards: transformCardMapping(item?.community_cards) || [],
