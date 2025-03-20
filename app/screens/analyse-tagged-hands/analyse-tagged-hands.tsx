@@ -122,18 +122,16 @@ export const AnalyseTaggedHands = () => {
     initialPageParam: 0
   })
 
-  const getAnalyzedTaggedHandsData = useMemo(
-    () => {
-      const analyzedTaggedHands = analyzedTaggedHandsList?.pages.flatMap((page) => page?.records) || []
-      return analyzedTaggedHands },
-    [analyzedTaggedHandsList]
-  )
+  const getAnalyzedTaggedHandsData = useMemo(() => {
+    const analyzedTaggedHands = analyzedTaggedHandsList?.pages.flatMap((page) => page?.records) || []
+    return analyzedTaggedHands
+  }, [analyzedTaggedHandsList])
 
   const totalHands = getAnalyzedTaggedHandsData.length
 
   const renderItem = useCallback(({ item }): React.ReactElement => {
     if (!item) return <></>
-    return <HandListingCard data={item} showHandPlayIcon={true} isWeb={isWeb}/>
+    return <HandListingCard data={item} showHandPlayIcon={true} isWeb={isWeb} />
   }, [])
 
   const onSortingModalShow = useRef(() => {
@@ -160,23 +158,22 @@ export const AnalyseTaggedHands = () => {
   )
   //TODO: [Chirayu] Icons have bg behind
   const ScreenHeaderRightComponent = () => (
-    <CustomTouchableOpacity style={styles.EditIcon} onPress={() => navigation.navigate(ScreensMap.EditDeleteTags.name, {data, isLoading, isWeb})}>
+    <CustomTouchableOpacity
+      style={styles.EditIcon}
+      onPress={() => navigation.navigate(ScreensMap.EditDeleteTags.name, { data, isLoading, isWeb })}
+    >
       <SVGS.EditIcon />
-      {isWeb && <Text style={styles.EditIconText}>{ 'Edit'}</Text>}
+      {isWeb && <Text style={styles.EditIconText}>{'Edit'}</Text>}
     </CustomTouchableOpacity>
   )
 
   const renderListHeaderComponent = () => (
     <>
-      {isHandsLoading
-        ? (
-          <ShimmerCardLoader />
-        )
-        : (
-          <View>
-            <CustomInfoBox infoBoxes={analyzedHandsInfoBoxData} customInfoBoxesContainerStyle={styles.InfoBoxContinerStyle} />
-          </View>
-        )}
+      {isHandsLoading ? (
+        <ShimmerCardLoader />
+      ) : (
+        <CustomInfoBox infoBoxes={analyzedHandsInfoBoxData} customInfoBoxesContainerStyle={styles.InfoBoxContinerStyle} />
+      )}
       <View style={styles.HandsAndSortButtonContainer}>
         <Text style={styles.HandsText}>{`${AnalyseTaggedHandsStatic.HandsText} (${totalHands})`}</Text>
         <SortingModalButton selectedSortCategory={selectedSortCategory} onSortingModalShow={onSortingModalShow} />
@@ -208,21 +205,17 @@ export const AnalyseTaggedHands = () => {
       <View style={styles.Container}>
         <ScreenHeader title={AnalyseTaggedHandsStatic.screenHeaderTitle} rightComponent={<ScreenHeaderRightComponent />} />
         <View style={styles.FilterContainer}>
-          {isLoading
-            ? (
-              <LoaderView />
-            )
-            : (
-              <FilterComponent
-                filterItems={transformAnalyzedTaggedHandsFilters}
-                activeFilter={selectedFilter[0]}
-                onSelect={(filter) => setSelectedFilter(filter)}
-              />
-            )}
+          {isLoading ? (
+            <LoaderView />
+          ) : (
+            <FilterComponent
+              filterItems={transformAnalyzedTaggedHandsFilters}
+              activeFilter={selectedFilter[0]}
+              onSelect={(filter) => setSelectedFilter(filter)}
+            />
+          )}
         </View>
-        <View>
-          {renderListHeaderComponent()}
-        </View>
+        <View>{renderListHeaderComponent()}</View>
         <CustomFlashList
           estimatedItemSize={HAND_SESSION_ITEM_HEGHT}
           data={getAnalyzedTaggedHandsData}

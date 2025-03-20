@@ -3,14 +3,14 @@ import React, { useCallback, useEffect, useState } from 'react'
 import { View, Text, TextInput, Modal, KeyboardAvoidingView, Platform } from 'react-native'
 import { EditTagResponse, Tag } from './edit-tags.props'
 import { Api, AppConfig } from '@poker-shots/services'
-import {  useMutation, useQueryClient } from '@tanstack/react-query'
+import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { getImage, SVGS } from '@poker-shots/assets'
 import { styles } from './edit-tags.style'
 import DraggableFlatList from 'react-native-draggable-flatlist'
 import { useNavigation } from '@react-navigation/native'
 
 export const EditTagsScreen: React.FC = (props) => {
-  const {data} = props?.route?.params || {}
+  const { data } = props?.route?.params || {}
 
   const queryClient = useQueryClient()
   const [tagState, setTagState] = useState({
@@ -80,9 +80,8 @@ export const EditTagsScreen: React.FC = (props) => {
   }
 
   const reorderUserTags = async (): Promise<EditTagResponse> => {
-    const tagOrderIds = draggableData.map(tag => tag?.tag_id
-    )
-    const payload = {user_id: AppConfig.userId, tag_order: tagOrderIds}
+    const tagOrderIds = draggableData.map((tag) => tag?.tag_id)
+    const payload = { user_id: AppConfig.userId, tag_order: tagOrderIds }
     if (draggableData) {
       const result = await Api.reorderUserTags(payload)
       setPrevData(draggableData)
@@ -154,46 +153,54 @@ export const EditTagsScreen: React.FC = (props) => {
     if (deletingCount === 1) {
       return (
         <Text style={styles.ModalBody}>
-          Removing <Text style={styles.InnerTag}>{`"${deletingTagName}"`}</Text> will permanently delete {deletingCount} hand from the list. Do you want to continue?
+          Removing <Text style={styles.InnerTag}>{`"${deletingTagName}"`}</Text> will permanently delete {deletingCount} hand from the list.
+          Do you want to continue?
         </Text>
       )
     }
     return (
       <Text style={styles.ModalBody}>
-        Removing <Text style={styles.InnerTag}>{`"${deletingTagName}"`}</Text> will permanently delete all {deletingCount} hands from the list. Do you want to continue?
+        Removing <Text style={styles.InnerTag}>{`"${deletingTagName}"`}</Text> will permanently delete all {deletingCount} hands from the
+        list. Do you want to continue?
       </Text>
     )
   }
 
   const { editingTag, deletingTag, newTagName, isEditingTagLoading, isDeletingTagLoading } = tagState
   const deletingCount = deletingTag?.hands_count
-  const deletingTagName =  deletingTag?.tag
+  const deletingTagName = deletingTag?.tag
   const [isSaving, setIsSaving] = useState(false)
 
-  const renderItem = useCallback(
-    ({ item, index, drag }) => {
-      const isInternalTag = item?.is_internal
-      return (
-        <View key={index} style={styles.TagItem}>
-          <View style={styles.TagNameContainer}>
-            <CustomImage source={getImage('tag_icon')} resizeMode="contain" style={styles.TagIcon} />
-            <Text style={styles.TagText}>{item.tag}</Text>
-          </View>
-          <View style={styles.ActionContainer}>
-            <CustomTouchableOpacity style={[styles.ActionButton, isInternalTag && styles.DisabledSVG]} onPress={() => handleTagUpdates(item, 'edit')} disabled={isInternalTag}>
-              <CustomImage source={getImage('edit_icon')} resizeMode="contain" style={styles.TagIcon} />
-            </CustomTouchableOpacity>
-            <CustomTouchableOpacity style={[styles.ActionButton, isInternalTag && styles.DisabledSVG]} onPress={() => handleTagUpdates(item, 'delete')} disabled={isInternalTag}>
-              <CustomImage source={getImage('delete_icon')} resizeMode="contain" style={styles.TagIcon} />
-            </CustomTouchableOpacity>
-            <CustomTouchableOpacity style={styles.DragButton} onPressIn={drag}>
-              <SVGS.DragIcon />
-            </CustomTouchableOpacity>
-          </View>
+  const renderItem = useCallback(({ item, index, drag }) => {
+    const isInternalTag = item?.is_internal
+    return (
+      <View key={index} style={styles.TagItem}>
+        <View style={styles.TagNameContainer}>
+          <CustomImage source={getImage(!isInternalTag ? 'tag_icon' : 'pb_logo')} resizeMode="contain" style={styles.TagIcon} />
+          <Text style={styles.TagText}>{item.tag}</Text>
         </View>
-      )},
-    []
-  )
+        <View style={styles.ActionContainer}>
+          <CustomTouchableOpacity
+            style={[styles.ActionButton, isInternalTag && styles.DisabledSVG]}
+            onPress={() => handleTagUpdates(item, 'edit')}
+            disabled={isInternalTag}
+          >
+            <CustomImage source={getImage('edit_icon')} resizeMode="contain" style={styles.UpdateIcon} />
+          </CustomTouchableOpacity>
+          <CustomTouchableOpacity
+            style={[styles.ActionButton, isInternalTag && styles.DisabledSVG]}
+            onPress={() => handleTagUpdates(item, 'delete')}
+            disabled={isInternalTag}
+          >
+            <CustomImage source={getImage('delete_icon')} resizeMode="contain" style={styles.UpdateIcon} />
+          </CustomTouchableOpacity>
+          <CustomTouchableOpacity style={styles.DragButton} onPressIn={drag}>
+            <SVGS.DragIcon />
+          </CustomTouchableOpacity>
+        </View>
+      </View>
+    )
+  }, [])
 
   const EmptyView = () => (
     <View style={styles.EmptyContainer}>
@@ -210,12 +217,12 @@ export const EditTagsScreen: React.FC = (props) => {
     reorderTagsMutation.mutate()
   }
 
-  const hasChanged =  JSON.stringify(prevData) !== JSON.stringify(draggableData)
+  const hasChanged = JSON.stringify(prevData) !== JSON.stringify(draggableData)
 
   return (
     <View style={styles.Container}>
       <View style={styles.DraggableContainer}>
-        <ScreenHeader title={'Edit Tags'} />
+        <ScreenHeader title={'Edit/Reorder Tags'} />
         <View>
           <DraggableFlatList
             data={draggableData || []}
@@ -231,7 +238,7 @@ export const EditTagsScreen: React.FC = (props) => {
       </View>
 
       <View style={styles.ButtonContainer}>
-        <View style={styles.ModalButtonInnerContainer} >
+        <View style={styles.ModalButtonInnerContainer}>
           <View style={styles.ResetButton}>
             <CustomTouchableOpacity style={styles.ResetChangesButtonContainer} onPress={onClickReset}>
               <Text style={styles.ResetFilter}>Reset</Text>
@@ -246,7 +253,7 @@ export const EditTagsScreen: React.FC = (props) => {
       </View>
 
       {editingTag && (
-        <Modal visible={!!editingTag} animationType='slide' transparent>
+        <Modal visible={!!editingTag} animationType="slide" transparent>
           <KeyboardAvoidingView style={styles.ModalContainer} behavior={platformBehaviour}>
             <View style={styles.ModalContent}>
               <Text style={styles.ModalTitle}>Edit Your Tag</Text>

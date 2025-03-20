@@ -251,12 +251,12 @@ export const styles = StyleSheet.create({
 
   SelectedTagText: {
     fontSize: 12,
+    fontWeight: '500',
     color: colors.palette.blue04
   },
 
   CrossIcon: {
-    color: colors.palette.blue04,
-    fontFamily: fonts.regular
+    color: colors.palette.blue04
   },
 
   TagHolderSelected: {

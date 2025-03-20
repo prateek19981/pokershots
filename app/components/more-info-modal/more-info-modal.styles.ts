@@ -19,7 +19,7 @@ export const styles = StyleSheet.create({
   },
   Header: {
     fontSize: 16,
-    fontWeight: '700',
+    fontWeight: '800',
     marginTop: 20,
     marginBottom: 10
   },
