@@ -10,7 +10,7 @@ export const styles = StyleSheet.create({
     height: '100%'
   },
   chartContainer: {
-    backgroundColor: colors.palette.backgroundBlue
+    backgroundColor: colors.palette.grayF9
   },
   FlatListContainer: {
     paddingBottom: 40,
@@ -32,12 +32,6 @@ export const styles = StyleSheet.create({
     marginRight: 16,
     width: '24%'
   },
-
-  CustomContainer: {
-    marginRight: 16,
-    width: '24%'
-  },
-
   HomeDetailsContainer: { flex: 1 },
 
   FilterContainer: {
@@ -79,7 +73,7 @@ export const styles = StyleSheet.create({
     borderTopWidth: 1,
     borderTopColor: colors.palette.greyE9E,
     position: 'relative',
-    zIndex: 999,
+    zIndex: 999
   } as ViewStyle,
 
   HeaderTitle: {

@@ -21,7 +21,8 @@ export const styles = StyleSheet.create({
     flexDirection: 'column',
     justifyContent: 'space-between',
     borderRadius: 16,
-    padding: 16
+    padding: 16,
+    flex: 1
   } as ViewStyle,
 
   Value: {
