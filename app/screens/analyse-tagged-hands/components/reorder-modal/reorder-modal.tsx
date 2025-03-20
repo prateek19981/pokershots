@@ -14,7 +14,7 @@ import classes from './reorder-modal.module.css'
 const isWeb = Device.isWeb
 
 export const ReorderModal = (props) => {
-  const { data, closeModal } = props
+  const { data, closeModal, isFetching = false } = props
 
   const [isEditModalOpen, setIsEditModalOpen] = useState(false)
   const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false)
@@ -240,7 +240,11 @@ export const ReorderModal = (props) => {
   }
 
   const hasChanged = JSON.stringify(prevData) !== JSON.stringify(draggableData)
-
+  if (isFetching){
+    return (
+      <ListShimmerCardLoader />
+    )
+  }
   return (
     <View style={{ $$css: true, _: classes.reorderModalContainerWrapper }}>
       {isWeb

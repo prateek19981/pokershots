@@ -72,7 +72,7 @@ export const ProfitLossHeader = (props: IProfitLossHeader) => {
       </View>
 
       {/* Toggle Buttons and EV Chart Option */}
-      <View style={styles.bottomSection}>
+      <View style={[styles.bottomSection, !(!isTournament && isShowTypeButton) && styles.extendedBottomSection]}>
         {!isTournament && isShowTypeButton
           ? (
             <View style={styles.buttonGroupContainer}>

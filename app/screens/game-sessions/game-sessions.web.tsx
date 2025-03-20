@@ -230,6 +230,7 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
         : filter
     )
   }, [preFillFilters])
+
   const { filterDetails, applyFilter } = useFilterStore()
   const estimatedItemSize = 150
   useEffect(() => {
@@ -326,6 +327,7 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
     }
     if ((!isSessionsLoading && hasNextPage) || (!isTournamentSessionsLoading && hasNextTournamentPage)) return <ListShimmerCardLoader />
   }, [hasNextPage, hasNextTournamentPage, isSessionsLoading, isTournamentSessionsLoading])
+
   return (
     <View style={styles.mainContainer}>
       <ScreenHeader title={isTournament ? 'Tournament Sessions' : 'Cash Game Sessions'} />
