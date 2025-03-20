@@ -17,12 +17,13 @@ export const styles = StyleSheet.create({
     textAlign: 'center',
     color: colors.palette.gre7A7,
     lineHeight: 16,
-    letterSpacing: 0.056
+    letterSpacing: 0.056,
+    fontWeight: '600'
   } as TextStyle,
 
   TabBarLabelFocused: {
     lineHeight: 16,
-    fontWeight: '800',
+    fontWeight: '900',
     color: colors.palette.blue04
   } as TextStyle,
 

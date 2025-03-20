@@ -206,15 +206,15 @@ export const EditTagsScreen: React.FC = (props) => {
       return (
         <View key={index} style={styles.TagItem}>
           <View style={styles.TagNameContainer}>
-            <CustomImage source={getImage('tag_icon')} resizeMode="contain" style={styles.TagIcon} />
+            <CustomImage source={getImage(!isInternalTag ? 'tag_icon' : 'pb_logo')} resizeMode="contain" style={styles.TagIcon} />
             <Text style={styles.TagText}>{item.tag}</Text>
           </View>
           <View style={styles.ActionContainer}>
             <CustomTouchableOpacity style={[styles.ActionButton, isInternalTag && styles.DisabledSVG]} onPress={() => handleTagUpdates(item, 'edit')} disabled={isInternalTag}>
-              <CustomImage source={getImage('edit_icon')} resizeMode="contain" style={styles.TagIcon} />
+              <CustomImage source={getImage('edit_icon')} resizeMode="contain" style={styles.UpdateIcon} />
             </CustomTouchableOpacity>
             <CustomTouchableOpacity style={[styles.ActionButton, isInternalTag && styles.DisabledSVG]} onPress={() => handleTagUpdates(item, 'delete')} disabled={isInternalTag}>
-              <CustomImage source={getImage('delete_icon')} resizeMode="contain" style={styles.TagIcon} />
+              <CustomImage source={getImage('delete_icon')} resizeMode="contain" style={styles.UpdateIcon} />
             </CustomTouchableOpacity>
             <CustomTouchableOpacity style={styles.DragButton} onPressIn={drag}>
               <SVGS.DragIcon />
@@ -244,7 +244,7 @@ export const EditTagsScreen: React.FC = (props) => {
   return (
     <View style={styles.Container}>
       <View style={styles.DraggableContainer}>
-        <ScreenHeader title={'Edit Tags'} />
+        <ScreenHeader title={'Edit/Reorder Tags'} />
         {isLoading
           ? (
             <>
