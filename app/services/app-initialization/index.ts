@@ -17,6 +17,7 @@ export interface AppConfigType {
     CustomImage?: React.ReactElement
     userId?: number
     partnerName?: string
+    authToken?: string
     extraConfig?: Record<string, any>
   }) => Promise<any>
   components: {
@@ -34,9 +35,10 @@ export const AppConfig: AppConfigType = {
   userId: 14666,
   partnerName: '',
   extraConfig: {},
-  async init({ initApi = true, Logger, ErrorHandler, CustomImage, userId, partnerName, extraConfig }) {
+  async init({ initApi = true, Logger, ErrorHandler, CustomImage, userId, partnerName, extraConfig, authToken = '' }) {
     if (initApi) {
-      ApiService.getInstance(API_TOKEN).init({
+      const token = authToken || API_TOKEN
+      ApiService.getInstance(token).init({
         // For API calls pass the token in getInstance method
         commonRequestParams: {}
       })

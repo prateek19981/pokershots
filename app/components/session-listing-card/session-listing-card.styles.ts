@@ -5,7 +5,6 @@ import { Device } from '@poker-shots/utils'
 export const styles = StyleSheet.create({
   Container: {
     borderRadius: 16,
-    borderWidth: 10,
     borderColor: colors.palette.greyE9E,
     backgroundColor: colors.palette.greyF2,
     shadowOffset: {

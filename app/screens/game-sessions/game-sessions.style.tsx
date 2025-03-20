@@ -6,13 +6,14 @@ import { HEADER_HEIGHT } from '../../components/screen-header/screen-header.styl
 export const styles = StyleSheet.create({
   mainContainer: {
     flex: 1,
-    backgroundColor: colors.palette.white
+    backgroundColor: colors.palette.white,
+    height: '100%'
   },
   chartContainer: {
-    backgroundColor: colors.palette.backgroundBlue
+    backgroundColor: colors.palette.grayF9
   },
   FlatListContainer: {
-    paddingBottom: 150,
+    paddingBottom: 40,
     position: 'relative',
     top: 74
   },
@@ -31,7 +32,6 @@ export const styles = StyleSheet.create({
     marginRight: 16,
     width: '24%'
   },
-
   HomeDetailsContainer: { flex: 1 },
 
   FilterContainer: {
@@ -55,6 +55,10 @@ export const styles = StyleSheet.create({
 
   ItemSeperator: {
     height: Device.verticalScale(20)
+  } as ViewStyle,
+
+  ItemSeperatorWeb: {
+    height: Device.verticalScale(8)
   } as ViewStyle,
 
   ListComponent: {
@@ -192,6 +196,10 @@ export const styles = StyleSheet.create({
     justifyContent: 'flex-start',
     backgroundColor: colors.palette.grayF9,
     paddingVertical: 16
+  },
+  evChartHeaderContainer: {
+    paddingTop: 68,
+    backgroundColor: colors.palette.white
   },
   WebChartHeaderContainer: {
     justifyContent: 'flex-start',

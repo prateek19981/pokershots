@@ -93,6 +93,7 @@ const EmptyComponent = () => null
 
 const TabNavigator = () => {
   const { showMoreFilterModal, setShowMoreFilterModal } = useFilterStore()
+  const { showChatbot } = useChatbotStore()
 
   const marginBottom = {
     bottom: Device.isAndroid ? 24 : 20
@@ -213,16 +214,35 @@ export const AppNavigator = ({ initPokerStack }: { initPokerStack: boolean }) =>
 // App Entry Point
 export const RootRoutes = () => {
   const [appLoaded, setAppLoaded] = useState(false)
+  const [token, setToken] = useState('')
   useFonts(fontSources)
+
+  const handleAuthTokenEvent = (event) => {
+    if (event.data !== 'undefined' && event.data.authToken) {
+      setToken(event.data.authToken)
+    }
+  }
+
+  useEffect(() => {
+    if (Device.isWeb) {
+      window.addEventListener('message', handleAuthTokenEvent)
+    }
+
+    return () => {
+      window.removeEventListener('message', handleAuthTokenEvent)
+    }
+  }, [])
 
   useEffect(() => {
     const initialise = async () => {
       await initIcons()
-      await AppConfig.init({})
+      await AppConfig.init({ authToken: token })
       setAppLoaded(true)
     }
-    initialise()
-  }, [])
+    if ((Device.isWeb && token) || !Device.isWeb) {
+      initialise()
+    }
+  }, [token])
 
   if (appLoaded) {
     return (

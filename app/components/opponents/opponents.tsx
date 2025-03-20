@@ -27,7 +27,7 @@ export const Opponents = () => {
     queryFn: fetchOpponentStats
   })
 
-  const { opponentUserIds, chartData } = opponentStats || {}
+  const { opponentUserIds, chartData } = opponentStats || { opponentUserIds: [], chartData: [] }
 
   const fetchOpponentOverallStats = async () => {
     const result = await Api.getOpponentOverallStats({
@@ -37,7 +37,7 @@ export const Opponents = () => {
     return result
   }
 
-  const opponentCount = useMemo(() => opponentUserIds?.length, [opponentUserIds])
+  const opponentCount = useMemo(() => opponentUserIds?.length || 0, [opponentUserIds])
 
   const {
     data: opponentOverallStats,
@@ -109,7 +109,7 @@ export const Opponents = () => {
   return (
     <View style={styles.Container}>
       {renderToggleComponent()}
-      {opponentCount > 0 && chartData?.length
+      {opponentCount > 0 && chartData.length > 0
         ? (
           <CustomFlashList
             data={chartData}

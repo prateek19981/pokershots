@@ -3,6 +3,7 @@ import React from 'react'
 import { Text, View, Modal } from 'react-native'
 import { CustomTouchableOpacity } from '../../custom-touchable-opacity'
 import { useNavigation } from '@react-navigation/native'
+import { Api, AppConfig } from '@poker-shots/services'
 
 // Assets
 import { SVGS } from '@poker-shots/assets'
@@ -13,6 +14,8 @@ import { styles } from './tag-creation-error-modal.styles'
 // Constants
 import { HEADING, SUB_HEADING, CANCEL_BUTTON_TEXT, REMOVE_BUTTON_TEXT } from './tag-creation-error-modal.constants'
 import { ScreensMap } from '../../../constants/routes.constants'
+import { AnalyzedTaggedHandsFilterResponse } from '../../../screens/analyse-tagged-hands/analyse-tagged-hands.props'
+import { useQuery } from '@tanstack/react-query'
 
 interface TagCreationErrorModalProps {
   onUpdateIsTagCreationErrorModalVisible?: (value: boolean) => void
@@ -24,13 +27,26 @@ export const TagCreationErrorModal: React.FC<TagCreationErrorModalProps> = (prop
   const navigation = useNavigation()
   const { onUpdateIsTagCreationErrorModalVisible, isTagCreationErrorModalVisible } = props
 
+  const fetchAnalyzedTaggedHandsFilters = async (): Promise<AnalyzedTaggedHandsFilterResponse> => {
+    const payload = {
+      user_id: AppConfig.userId
+    }
+    const result = await Api.getAnalyzedTaggedHandsFilters(payload)
+    return result?.msg as AnalyzedTaggedHandsFilterResponse
+  }
+
+  const { data, isLoading, isFetching } = useQuery<AnalyzedTaggedHandsFilterResponse>({
+    queryKey: ['analyzed-tagged-hands-filters'],
+    queryFn: fetchAnalyzedTaggedHandsFilters
+  })
+
   const handleClose = () => {
     onUpdateIsTagCreationErrorModalVisible(false)
   }
 
   const handleRemoveClick = () => {
     onUpdateIsTagCreationErrorModalVisible(false)
-    navigation.navigate(ScreensMap.EditDeleteTags.name)
+    navigation.navigate(ScreensMap.EditDeleteTags.name, { data, isLoading, isFetching })
   }
 
   return <Modal

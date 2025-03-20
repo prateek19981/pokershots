@@ -7,6 +7,7 @@ import { colors } from '@poker-shots/theme'
 import { Tooltip } from '../../../components/tooltip'
 import { CustomTouchableOpacity, Switch } from '@poker-shots/components'
 import classes from '../game-sessions.module.css'
+import { CheckBox } from '@rneui/base'
 export const ButtonTypes = {
   sessions: 'sessions',
   hands: 'hands'
@@ -22,16 +23,22 @@ interface IProfitLossHeader {
   shouldShowHandsLabel?: boolean
   isExpanded?: boolean
   customStyles?: object
+  isEvChart?: boolean
+  setIsEvChart?: (value: boolean) => void
+  isEvChartData?: boolean
 }
 export const ProfitLossHeader = (props: IProfitLossHeader) => {
-  const { isTournament, toggleBB, isBB, type, switchType, isShowTypeButton, dateRange, shouldShowHandsLabel, isExpanded, customStyles} = props || {}
+  const { isTournament, toggleBB, isBB, type, switchType, isShowTypeButton, dateRange, shouldShowHandsLabel, isEvChartData, isExpanded, customStyles, isEvChart, setIsEvChart } = props || {}
+  const onChangeEvChart = () => {
+    setIsEvChart?.(!isEvChart)
+  }
   return (
     <View style={[styles.container, isExpanded && styles.fullScreenContainer, customStyles]}>
       {/* Header Section */}
       <View style={styles.header}>
         <View>
           <View style={styles.row}>
-            <Text style={styles.title}>{shouldShowHandsLabel ? 'Profit/Loss (Hands wise)' : 'Profit/Loss'}</Text>
+            <Text style={styles.title}>{isEvChartData ? 'All-in Expected Value' : shouldShowHandsLabel ? 'Profit/Loss (Hands wise)' : 'Profit/Loss'}</Text>
             <Tooltip
               skipAndroidStatusBar={true}
               pointerColor={colors.palette.white}
@@ -48,7 +55,7 @@ export const ProfitLossHeader = (props: IProfitLossHeader) => {
           </View>
           <Text style={styles.subtitle}>{dateRange}</Text>
         </View>
-        {!isTournament && (
+        {!isTournament && !isEvChartData && (
           <View style={[styles.switchContainer, isExpanded && styles.fullScreenSwitchContainer]}>
             <Switch
               value={isBB}
@@ -59,11 +66,12 @@ export const ProfitLossHeader = (props: IProfitLossHeader) => {
               toggleTextValue={isBB ? 'BB' : '₹'}
               toggleTextStyle={{ $$css: true, _: isBB ? classes.ToggleTextONStyle : classes.ToggleTextOFFStyle }}
             />
+
           </View>
         )}
       </View>
       {/* Toggle Buttons and EV Chart Option */}
-      <View style={styles.bottomSection}>
+      <View style={[styles.bottomSection, !(!isTournament && isShowTypeButton) && styles.extendedBottomSection]}>
         {!isTournament && isShowTypeButton
           ? (
             <View style={styles.buttonGroupContainer}>
@@ -86,12 +94,14 @@ export const ProfitLossHeader = (props: IProfitLossHeader) => {
             </View>
           )
           : null}
-        {/* {!isTournament ? (
-          <View style={styles.evChartToggleContainer}>
-            <Text style={styles.evChartText}>EV Chart</Text>
-            <CheckBox checked={isEVChartEnabled} onPress={enableEVChart} containerStyle={styles.evChartCheckbox} />
-          </View>
-        ) : null} */}
+        {!isTournament && !isEvChartData
+          ? (
+            <View style={styles.evChartToggleContainer}>
+              <Text style={styles.evChartText}>EV Chart</Text>
+              <CheckBox checked={isEvChart || false} onPress={onChangeEvChart} containerStyle={styles.evChartCheckbox} />
+            </View>
+          )
+          : null}
       </View>
     </View>
   )

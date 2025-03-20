@@ -142,6 +142,7 @@ export const SessionDetails: React.FC = () => {
       session_id: sessionData?.session_id,
       from: pageParam,
       size: HANDS_PAGE_SIZE,
+      session_end_time: Date.now(),
       ...sortingParams
     })
     return result?.msg?.[0] as HandDetailsResponse
@@ -172,7 +173,7 @@ export const SessionDetails: React.FC = () => {
     return result?.msg as AnalyzedTaggedHandsFilterResponse
   }
 
-  const { data: tagsData } = useQuery<AnalyzedTaggedHandsFilterResponse>({
+  const { data: tagsData, isFetching} = useQuery<AnalyzedTaggedHandsFilterResponse>({
     queryKey: ['analyzed-tagged-hands-filters'],
     queryFn: fetchAnalyzedTaggedHandsFilters
   })
@@ -340,7 +341,7 @@ export const SessionDetails: React.FC = () => {
         {ModalComponent}
       </View>
       <WebModal title='Edit/Reorder Tags' isOpen={isModalOpen} headerStyles={styles.ExtendedHeader} onClose={closeModal}>
-        <ReorderModal data={tagsData} closeModal={closeModal}/>
+        <ReorderModal data={tagsData} closeModal={closeModal} isFetching={isFetching}/>
       </WebModal>
       <WebModal isOpen={editingTag} onClose={onUpdateIsEditingTag} headerStyles={styles.ExtendedHeader} shouldShowDeleteIcon={false}>
         <HandTaggingModal

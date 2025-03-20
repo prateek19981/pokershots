@@ -9,6 +9,16 @@ export const webStyles = StyleSheet.create({
     flexDirection: 'row',
     width: '100%'
   },
+  column: {
+    flex: 1,
+    padding: 24
+  },
+  infoBoxesOverview: {
+    display: 'flex',
+    flexDirection: 'row',
+    gap: 22,
+    minHeight: 248
+  },
   Value: {
     fontSize: 24,
     fontWeight: '800'
@@ -34,7 +44,7 @@ export const webStyles = StyleSheet.create({
     justifyContent: 'space-between'
   } as ViewStyle,
   InfoBoxTitle: {
-    fontSize: 12
+    fontSize: 14
   } as TextStyle,
   Chip: {
     paddingHorizontal: 5,
@@ -51,5 +61,25 @@ export const webStyles = StyleSheet.create({
   InfoBoxDecorator: {
     height: 20,
     width: 32
-  } as ImageStyle
+  } as ImageStyle,
+  InfoBoxColumn: {
+    display: 'flex',
+    flexDirection: 'column',
+    flex: 1,
+    gap: 22
+  } as ViewStyle,
+  InfoBoxesContainer: {
+    display: 'flex',
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    gap: 16,
+    width: '100%'
+  },
+  InfoBoxOverview: {
+    borderRadius: 16,
+    padding: 16,
+    display: 'flex',
+    flexDirection: 'column'
+  }
+
 })

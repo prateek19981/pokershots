@@ -23,6 +23,7 @@ export class GetOpponentStats implements BaseApiHandler {
       if (res.status === API_SUCCESS && res?.response?.data) {
         const response = res.response.data
         const opponentUserIds: number[] = []
+        if (response?.[0]?.message) return { kind: 'ok', data: [] }
         const updatedResponse = response.map((data) => {
           opponentUserIds.push(data?.opponent_user_id)
           return {

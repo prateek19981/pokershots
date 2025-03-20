@@ -10,6 +10,8 @@ export interface PlayerData {
   winRate: string
   sessionCount: string
   topHand: TopHand
+  megaSplashVisible: boolean
+  supremeHandVisible: boolean
 }
 
 // Top hand object

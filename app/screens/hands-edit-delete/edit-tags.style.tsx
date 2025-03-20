@@ -32,7 +32,6 @@ export const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: colors.palette.greyE9E,
     borderRadius: 8,
-    marginLeft: 12,
     height: 48
   },
 
@@ -84,9 +83,15 @@ export const styles = StyleSheet.create({
     alignItems: 'center'
   },
   TagIcon: {
+    height: 24,
+    width: 24
+  },
+
+  UpdateIcon: {
     height: 32,
     width: 32
   },
+
   ConfirmDelete: {
     height: 72,
     width: 72

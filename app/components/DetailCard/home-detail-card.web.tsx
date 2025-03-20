@@ -6,7 +6,7 @@ import { CustomImageSource } from '../custom-image'
 import { CustomInfoBox } from '../CustomInfoBox'
 import {InfoBoxItemInterface} from '../CustomInfoBox/custom-info-box'
 import { SVGS } from '@poker-shots/assets'
-import classes from './home-detail-card.module.css'
+
 interface IHomeDetailCardProps {
   period?: string
   timePlayed?: {
@@ -31,7 +31,9 @@ interface IHomeDetailCardProps {
   customBannerImageStyle?: StyleProp<ImageStyle>
   customHomeDetailCardStyle?: StyleProp<ViewStyle>
   isWeb?: boolean
+  isTournament?: boolean
 }
+
 export const HomeDetailCard: React.FC<IHomeDetailCardProps> = ({
   timePlayed = {
     hours: 0,
@@ -52,7 +54,8 @@ export const HomeDetailCard: React.FC<IHomeDetailCardProps> = ({
   customBannerSubTitleStyle,
   customBannerImageStyle,
   customHomeDetailCardStyle,
-  isWeb
+  isWeb,
+  isTournament
 }) => {
   const styles = makeStyles(shadow)
   const TimePlayedComponent = useMemo(() => {
@@ -84,12 +87,14 @@ export const HomeDetailCard: React.FC<IHomeDetailCardProps> = ({
       </View>
     )
   }, [timePlayed])
+
   if (isWeb){
     return ( <CustomInfoBox infoBoxes={infoBoxes} />)
   }
+
   return (
     <TouchableWithoutFeedback onPress={onPress}>
-      <View style={[styles.detailsContainer, !showHomeDetailsContainer && styles.containerWithoutStyles, customHomeDetailCardStyle]}>
+      <View style={[styles.detailsContainer, !showHomeDetailsContainer && styles.containerWithoutStyles, customHomeDetailCardStyle]} id="web">
         {showTimePlayed && (
           <>
             <View style={styles.detailCardHeader}>
@@ -99,7 +104,7 @@ export const HomeDetailCard: React.FC<IHomeDetailCardProps> = ({
             <View style={styles.detailCardHeader}>{TimePlayedComponent}</View>
           </>
         )}
-        <CustomInfoBox infoBoxes={infoBoxes} />
+        <CustomInfoBox infoBoxes={infoBoxes} customInfoBoxesContainerStyle={styles.customInfoBoxesContainerStyle} isTournament={isTournament}/>
         {!!showBanner && (
           <DetailCardBanner
             bannerTitle={bannerTitle}

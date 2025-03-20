@@ -97,6 +97,7 @@ export const SessionDetails: React.FC = () => {
       session_id: sessionData?.session_id,
       from: pageParam,
       size: HANDS_PAGE_SIZE,
+      session_end_time: Date.now(),
       ...sortingParams
     })
     return result?.msg?.[0] as HandDetailsResponse
@@ -162,17 +163,13 @@ export const SessionDetails: React.FC = () => {
     return handsListPages?.pages?.[0]?.rec_count || ''
   }, [isTournament, tournamentHandsListPages, handsListPages])
 
-  const onHandItemPressed = useCallback(() => {
-    // Navigate to hand info screen
-  }, [])
-
   const renderHandItem = useCallback(({ item }: { item: HandRecord }): React.ReactElement => {
     if (!item) return <></>
 
     const handData = transformHandData(item)
     return (
       <View style={styles.HandListItem}>
-        <HandListingCard data={handData} showHandPlayIcon={true} onItemPress={onHandItemPressed} isWeb={isWeb} />
+        <HandListingCard data={handData} showHandPlayIcon={true} isWeb={isWeb} />
       </View>
     )
   }, [])

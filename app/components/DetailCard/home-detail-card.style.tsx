@@ -6,8 +6,6 @@ export const makeStyles = (shadow) =>
   StyleSheet.create({
     detailsContainer: {
       flex: 1,
-      gap: 4,
-      justifyContent: 'space-between',
       backgroundColor: colors.palette.white,
       borderRadius: 16,
       marginHorizontal: 16,
@@ -70,5 +68,11 @@ export const makeStyles = (shadow) =>
 
     ChildBox: {
       marginTop: 8
-    } as ViewStyle
+    } as ViewStyle,
+    customInfoBoxesContainerStyle: {
+      display: 'flex',
+      flexWrap: 'wrap',
+      width: '100%'
+
+    }
   })

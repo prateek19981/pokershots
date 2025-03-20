@@ -7,6 +7,7 @@ import { colors } from '../theme'
 export interface SessionData {
   minigames_type_id: string
   session_start_time: string
+  session_end_time: string
   small_blind: number
   big_blind: number
   number_of_hands: number

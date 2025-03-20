@@ -1,5 +1,5 @@
 import { Device } from '@baazi-games/rn-utils-device'
-import React, { Fragment } from 'react'
+import React, { Fragment, useState } from 'react'
 import { ActivityIndicator, ScrollView, Text, ViewStyle } from 'react-native'
 import { View } from 'react-native'
 import { colors } from '../../theme'
@@ -7,6 +7,11 @@ import { ChartLegends } from './chart-legends'
 import { BAR_WIDTH, CHART_BOTTOM_MARGIN, MAX_BAR_SPACING, MIN_BAR_SPACING, styles } from './custom-bar-chart.styles'
 import { HorizontalGridLines } from './horizontal-grid-lines'
 import { YAxisLabels } from './y-axis-labels'
+import { CLASSIFY_NUMBERS } from '../performance-analysis/chart-section/chart-section.const'
+import { classifyNumbers } from '../../utils/chart-section-utils'
+import { CustomTouchableOpacity } from '../custom-touchable-opacity'
+import { BAR_HEIGHT } from '../custom-horizontal-bar-chart/custom-horizontal-bar-chart.styles'
+import Svg, { Line } from 'react-native-svg'
 
 export interface LegendConfigInterface {
   title: string
@@ -29,6 +34,8 @@ interface CustomBarChartProps {
   showLegends?: boolean
   legendConfig?: LegendConfigInterface[]
   isLoadingChart?: boolean
+  average?: any
+  chartName?: string
 }
 
 export const CustomBarChart = (props: CustomBarChartProps) => {
@@ -40,7 +47,9 @@ export const CustomBarChart = (props: CustomBarChartProps) => {
     chartHeight = 220,
     customChartConfig = {},
     customChartStyle = {},
-    isLoadingChart = false
+    isLoadingChart = false,
+    average,
+    chartName
   } = props
 
   const barCount = datasets?.[0]?.data?.length || 0
@@ -52,9 +61,31 @@ export const CustomBarChart = (props: CustomBarChartProps) => {
   const dynamicSpacing = Math.min(MAX_BAR_SPACING, Math.max(MIN_BAR_SPACING, availableWidth / (barCount)))
 
   const maxValue = Math.max(...(datasets?.[0]?.data || []), 0) || 1
-  const usableHeightPercentage = ((chartHeight - CHART_BOTTOM_MARGIN) / chartHeight) * 100
+  const minValue = Math.min(...(datasets?.[0]?.data || []), 0) || 1
+  const usableHeightPercentage = (((chartHeight - CHART_BOTTOM_MARGIN) / chartHeight) * 100)
+  const classifyDataset = classifyNumbers(datasets?.[0]?.data)
+  const averagePositionPositive = (average / maxValue) * usableHeightPercentage
+  const averagePositionNegative = (average / minValue) * usableHeightPercentage
+  const [selectedBar, setSelectedBar] = useState(0)
+  const [toolTipPosition, setTooltipPosition] = useState<{ left: number; top: number } | null>(null)
+  const topCalc  = average >= 0
+    ? chartHeight - (averagePositionPositive / 100) * chartHeight || 1 // For positive average
+    : (averagePositionNegative / 100) * chartHeight || 1  // For negative average
 
   // 70 height is added extra for chart description message at the bottom
+  const handlePress = (index, leftPosition, value, type) => {
+    if (type === 'mixed')
+    {
+      setSelectedBar(prev => prev === index ? null : index)
+      setTooltipPosition({ left: leftPosition + 10, top: value > 0 ? 80 : 105 })
+    }
+    else
+    {setSelectedBar(prev => prev === index ? null : index)
+      setTooltipPosition({ left: leftPosition, top: value > 0 ? 20 : 100  })
+
+    }
+  }
+
   if (isLoadingChart)
     return (
       <View style={[styles.EmptyContainer, { height: chartHeight + 70 }]}>
@@ -75,7 +106,7 @@ export const CustomBarChart = (props: CustomBarChartProps) => {
     <>
       <View style={[styles.FlexRow, { height: chartHeight + 25 }]}>
         {/* Static Y-Axis Labels */}
-        <YAxisLabels {...props} />
+        <YAxisLabels {...props} classifyDataset={classifyDataset}/>
 
         {/* Scrollable Chart */}
         <ScrollView horizontal style={customStyle} contentContainerStyle={{ minWidth: CHART_WIDTH }} showsHorizontalScrollIndicator={true}>
@@ -84,21 +115,76 @@ export const CustomBarChart = (props: CustomBarChartProps) => {
             <View style={styles.VerticalGridLine} />
 
             {/* Horizontal grid lines */}
-            <HorizontalGridLines {...props} />
-            {datasets?.[0].data?.map((value, index) => (
-              <Fragment key={index}>
+            <HorizontalGridLines {...props}/>
+            <Svg height="1" width={chartWidth} style={{position: 'absolute', top: topCalc, height: '100%', width: '100%'}}>
+              {
+                chartName !== 'numOfOpponents' ?         <Line
+                  x1="0"
+                  y1="5" // Start Y-position of the line
+                  x2={CHART_WIDTH}
+                  y2="5" // End Y-position of the line
+                  stroke={colors.palette.black80} // Line color
+                  strokeWidth="1" // Line thickness
+                  strokeDasharray="2,5" // Dash pattern (5px dashes, 5px gaps)
+                /> : average.map((item, index) => {
+                  if (index === average.length - 1) return <></>
+                  const x1 = index * (BAR_WIDTH + dynamicSpacing) + BAR_WIDTH / 2 + 30
+                  const x2 = (index + 1) * (BAR_WIDTH + dynamicSpacing) + BAR_WIDTH / 2 + 30
+
+                  // Y position based on the average value
+                  const y1 = item >= 0
+                    ? chartHeight - ((item / maxValue) * (chartHeight - CHART_BOTTOM_MARGIN)) + 15
+                    : (item / Math.abs(minValue)) * (chartHeight - CHART_BOTTOM_MARGIN) + 15
+                  const y2 = chartHeight - ((average[index + 1] / maxValue) * (chartHeight - CHART_BOTTOM_MARGIN)) + 15
+
+                  return <Line
+                    x1={x1}
+                    y1={y1}
+                    x2={x2}
+                    y2={y2}
+                    stroke={colors.palette.black80} // Line color
+                    strokeWidth="1" // Line thickness
+                    strokeDasharray="1,5" // Dash pattern (5px dashes, 5px gaps)
+                  />
+                })
+              }
+
+            </Svg>
+
+            {datasets?.[0].data?.map((value, index) => {
+              const barHeight = `${ (value >= 0 ? (value / maxValue) * usableHeightPercentage : (value / minValue) * usableHeightPercentage) / 2} %`
+              const leftPosition = index * (BAR_WIDTH + dynamicSpacing)
+
+              return <Fragment key={index}>
                 {/* Rounded Vertical Bars */}
-                <View
-                  style={[
-                    styles.RoundedBar,
-                    {
-                      backgroundColor: customChartConfig?.barColor || colors.palette.blue176,
-                      left: index * (BAR_WIDTH + dynamicSpacing),
-                      width: customChartConfig?.barWidth || BAR_WIDTH,
-                      height: `${(value / maxValue) * usableHeightPercentage}%` // Adjusted height percentage
-                    }
-                  ]}
-                />
+                {
+                  classifyDataset === CLASSIFY_NUMBERS.mixed ?
+                    <CustomTouchableOpacity onPress={() => {handlePress(index, leftPosition, value, 'mixed')}}
+                      style={[
+                        value >= 0 ? styles.RoundedBarMixedPositive : styles.RoundedBarMixedNegative,
+                        {
+                          backgroundColor: customChartConfig?.barColor || colors.palette.blue176,
+                          left: index * (BAR_WIDTH + dynamicSpacing),
+                          width: customChartConfig?.barWidth || BAR_WIDTH,
+                          height: barHeight,
+                          top: value < 0 && chartHeight / 2,
+                          bottom: value > 0 && 25
+                        }
+                      ]}
+                    />
+                    : <CustomTouchableOpacity onPress={ () => handlePress(index, leftPosition, value, 'normal') }
+                      style={[
+                        value >= 0 ? styles.RoundedBarPositive : styles.RoundedBarNegative,
+                        {
+                          backgroundColor: customChartConfig?.barColor || colors.palette.blue176,
+                          left: index * (BAR_WIDTH + dynamicSpacing),
+                          width: customChartConfig?.barWidth || BAR_WIDTH,
+                          height: `${value >= 0 ? (value / maxValue) * usableHeightPercentage : (value / minValue) * usableHeightPercentage }%` // Adjusted height percentage
+                        }
+                      ]}
+                    />
+                }
+
                 {/* X-Axis labels */}
                 <Text
                   style={[
@@ -113,8 +199,21 @@ export const CustomBarChart = (props: CustomBarChartProps) => {
                 >
                   {labels[index]} {/* Display the value or any label */}
                 </Text>
+                {selectedBar === index && toolTipPosition &&  (
+                  <View
+                    style={[
+                      styles.tooltipContainer,
+                      {
+                        left: value < 0 ? toolTipPosition.left + 10 : toolTipPosition.left + 20,
+                        top: classifyDataset === CLASSIFY_NUMBERS.allNegative ? toolTipPosition.top - 20 : classifyDataset === CLASSIFY_NUMBERS.mixed ? (value < 0 ? toolTipPosition.top : toolTipPosition.top + 67) : usableHeightPercentage + value
+                      }
+                    ]}
+                  >
+                    <Text style={styles.tooltipText}>{value}</Text>
+                  </View>
+                )}
               </Fragment>
-            ))}
+            } )}
           </View>
         </ScrollView>
       </View>

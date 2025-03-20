@@ -381,7 +381,7 @@ export const styles = StyleSheet.create({
   },
 
   SelectedCard: {
-    borderWidth: 2,
+    borderWidth: 1,
     borderColor: colors.palette.black18,
     borderRadius: 16,
     backgroundColor: colors.palette.white,
@@ -403,7 +403,8 @@ export const styles = StyleSheet.create({
     borderBottomColor: 'transparent',
     borderLeftWidth: 16,
     borderLeftColor: colors.palette.black18,
-    zIndex: 1
+    zIndex: 1,
+    transform: [{ scale: '1.255' }]
   } as ViewStyle,
 
   SelectedCardArrowInner: {
@@ -420,6 +421,7 @@ export const styles = StyleSheet.create({
     borderBottomColor: 'transparent',
     borderLeftWidth: 13,
     borderLeftColor: colors.palette.white,
-    zIndex: 2
+    zIndex: 2,
+    transform: [{ scale: '1.45' }]
   } as ViewStyle
 })

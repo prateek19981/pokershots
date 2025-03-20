@@ -4,23 +4,40 @@ import { sortByValues } from './sorting-filter-modal.presets'
 import { useFilterSortingStore } from '../../store/filter-sorting-store'
 import { useState } from 'react'
 import deepClone from 'lodash/cloneDeep'
+import { Icon } from '@baazi-games/rn-icomoon'
 
 export const SortingFilterModal = () => {
   const filterSortingDetails = useFilterSortingStore()
+  const [sortingFilterState, setSortingFilterState] = useState(deepClone(filterSortingDetails))
   const [showModal, setShwowModal] = useState(false)
   const handleToggleModal = () => {
     setShwowModal(!showModal)
   }
   const updateFilter = (sortBy) => {
-    const currentFilterDetails = deepClone(filterSortingDetails)
-    currentFilterDetails.sortBy = sortBy
-    filterSortingDetails.applyFilter(currentFilterDetails)
+    const newSortingFilterState = {...sortingFilterState, sortBy}
+    sortingFilterState.applyFilter(newSortingFilterState)
+    setSortingFilterState(newSortingFilterState)
     handleToggleModal()
 
   }
+  const getSortByText = () => {
+    if (sortingFilterState?.sortBy.includes('Time:'))
+    {
+      return sortingFilterState?.sortBy.replace('Time:', '')
+
+    }
+    else if (sortingFilterState?.sortBy.includes('Winnings:'))
+    {
+      return sortingFilterState?.sortBy.replace('Winnings:', '')
+
+    }
+    return sortingFilterState?.sortBy
+  }
 
   return <div className={classes.container}>
-    <button className={classes.filterButton} onClick={handleToggleModal}>{filterSortingDetails.sortBy}</button>
+    <button className={classes.filterButton} onClick={handleToggleModal}>
+      {getSortByText()}
+      <Icon name={'table-arrow-down'} size={12} /></button>
     { showModal && <div className={classes.modalContainer} >
       <ul className={classes.list}>
         {

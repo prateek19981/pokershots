@@ -31,6 +31,7 @@ interface CustomLineChartProps {
   isLoading?: boolean
   customHeader?: () => React.JSX.Element
   average?: number
+  isEvChartData?: boolean
   isExpanded?: boolean
 }
 
@@ -95,8 +96,17 @@ export const CustomLineChart = (props: CustomLineChartProps) => {
     xTitle = '',
     average = 0,
     customHeader = null,
-    isExpanded = false
+    isExpanded = false,
+    isEvChartData = false
   } = props
+
+  const chartConfig = isEvChartData ? {...customChartConfig, propsForDots: {
+    r: '0', // Adjust this to make dots smaller (e.g., '4' for larger dots)
+    stroke: colors.palette.white,
+    strokeWidth: 1
+  }
+  } : customChartConfig
+
   return (
     <View style={[styles.contentContainerStyle, isExpanded && {width: chartWidth}]}>
       {customHeader?.()}
@@ -111,7 +121,7 @@ export const CustomLineChart = (props: CustomLineChartProps) => {
           yAxisLabel={yAxisLabel}
           yAxisSuffix={yAxisSuffix}
           yAxisInterval={1}
-          chartConfig={customChartConfig}
+          chartConfig={chartConfig}
           withShadow={withShadow}
           withVerticalLines={false}
           style={customChartStyle}

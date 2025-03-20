@@ -19,7 +19,7 @@ import { useQuery } from '@tanstack/react-query'
 import { CustomTouchableOpacity } from '../custom-touchable-opacity'
 import * as Clipboard from 'expo-clipboard'
 import { TagCreationErrorModal } from './tag-creation-error-modal/tag-creation-error-modal'
-import {getMaskedHandId} from './hand-listing-card.helper'
+import { getMaskedHandId } from './hand-listing-card.helper'
 
 const copyHandIdToClipboard = async (handId: string) => {
   Clipboard.setStringAsync(handId)
@@ -42,7 +42,7 @@ interface HandListingCardProps {
     tableCards: CardType[]
     tableRitCards: CardType[]
     doubleBoardCards: CardType[]
-    winLoss: number
+    winLoss: string
     bigBlind: number
     splashAmount: number
     megaSplashDropped: boolean
@@ -50,8 +50,6 @@ interface HandListingCardProps {
     isBombPot: boolean
     isHandTagged: boolean
   }
-  onItemPress?: () => void
-  onHandPlayPress?: () => void
   showHandPlayIcon: boolean
   isWeb?: boolean
   onHandleHandClick?: any
@@ -64,7 +62,7 @@ interface HandListingCardProps {
 type NavigationType = NativeStackNavigationProp<RootStackParamList, 'HandInfoScreen'>
 
 export const HandListingCard = (props: HandListingCardProps): JSX.Element => {
-  const { data, showHandPlayIcon, onItemPress, onHandPlayPress, isWeb, onHandleHandClick = () => {}} = props
+  const { data, showHandPlayIcon, isWeb, onHandleHandClick = () => {} } = props
   const {
     handId,
     startDateTime,
@@ -89,7 +87,7 @@ export const HandListingCard = (props: HandListingCardProps): JSX.Element => {
   const [isTagCreationErrorModalVisible, setIsTagCreationErrorModalVisible] = useState(false)
 
   // const tripleBoardCards: CardType[] = doubleBoardCards.length || tableRitCards.length ? ['5H', 'TC', '2C', '8S', '9H'] : []
-  const isWinning = +winLoss > 0
+  const isWinning = winLoss[0] && winLoss[0] !== '-'
   const isWinningAmountZero = +winLoss === 0
 
   const fetchHandReplayerData = async () => {
@@ -103,14 +101,9 @@ export const HandListingCard = (props: HandListingCardProps): JSX.Element => {
     return result
   }
 
-  const onHandPlayPressed = useCallback(() => {
-    if (onHandPlayPress) {
-      onHandPlayPress()
-      return
-    }
-
+  const onHandPlayPressed = () => {
     setFetchingReplayerData(true)
-  }, [])
+  }
 
   useEffect(() => {
     if (Object.keys(replayerData || {}).length) {
@@ -162,14 +155,14 @@ export const HandListingCard = (props: HandListingCardProps): JSX.Element => {
   }
 
   const navigateToHandInfo = () => {
-    if (!isWeb){
+    if (!isWeb) {
       navigation.navigate(ScreensMap.HandInfoScreen.name, { handData: data })
     }
     return onHandleHandClick(data)
   }
 
   const MainInfoComponent = (): JSX.Element => {
-    const  maskedHandId = getMaskedHandId(handId)
+    const maskedHandId = getMaskedHandId(handId)
     const isHandTaggedOrBookmarked = isHandTagged || isTagBookmarked
     const tagMarkedIcon = isHandTaggedOrBookmarked ? 'bookmarked_icon' : 'bookmark_icon'
 
@@ -245,20 +238,16 @@ export const HandListingCard = (props: HandListingCardProps): JSX.Element => {
           />
 
           {/* Replay Hand Section */}
-          {showHandPlayIcon
-            ? (
-              <CustomTouchableOpacity hitSlop={HAND_HISTORY_HIT_SLOP} style={styles.HandPlayButton} onPress={onHandPlayPressed}>
-                {fetchingReplayerData
-                  ? (
-                    <ActivityIndicator size={'small'} />
-                  )
-                  : (
-                    <CustomImage source={getImage('session_listing_play_icon')} resizeMode="contain" style={styles.ReplayButtonIcon} />
-                  )}
-                <Text style={styles.ReplayText}>Replay Hand</Text>
-              </CustomTouchableOpacity>
-            )
-            : null}
+          {showHandPlayIcon ? (
+            <CustomTouchableOpacity hitSlop={HAND_HISTORY_HIT_SLOP} style={styles.HandPlayButton} onPress={onHandPlayPressed}>
+              {fetchingReplayerData ? (
+                <ActivityIndicator size={'small'} />
+              ) : (
+                <CustomImage source={getImage('session_listing_play_icon')} resizeMode="contain" style={styles.ReplayButtonIcon} />
+              )}
+              <Text style={styles.ReplayText}>Replay Hand</Text>
+            </CustomTouchableOpacity>
+          ) : null}
         </View>
       </CustomTouchableOpacity>
     )
@@ -299,7 +288,7 @@ export const HandListingCard = (props: HandListingCardProps): JSX.Element => {
         topContainerComponent={<HeaderComponent />}
         mainInfoComponent={<MainInfoComponent />}
         customStyles={styles.CustomStyles}
-        onPress={onItemPress || navigateToHandInfo}
+        onPress={navigateToHandInfo}
         mainInfoStyles={styles.MainInfo}
       />
 

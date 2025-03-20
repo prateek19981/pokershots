@@ -28,9 +28,6 @@ import { Api, AppConfig } from '@poker-shots/services'
 import { getIsWeb } from '@poker-shots/utils'
 import { useNavigation } from '@react-navigation/native'
 import { ScreensMap } from '@poker-shots/constants'
-import WebHeader from '../../components/web-header'
-import { webStyles } from './analyse-tagged-hands.module.styles'
-import { HandInfo } from '../hand-info'
 
 const PBLogoComponent = () => <CustomImage source={getImage('pb_logo')} style={styles.FilterItemImage} />
 
@@ -108,7 +105,7 @@ export const AnalyseTaggedHands = () => {
     return result?.msg as AnalyzedTaggedHandsResponse
   }
 
-  const { data, isLoading, isError } = useQuery<AnalyzedTaggedHandsFilterResponse>({
+  const { data, isLoading, isFetching } = useQuery<AnalyzedTaggedHandsFilterResponse>({
     queryKey: ['analyzed-tagged-hands-filters'],
     queryFn: fetchAnalyzedTaggedHandsFilters
   })
@@ -125,18 +122,16 @@ export const AnalyseTaggedHands = () => {
     initialPageParam: 0
   })
 
-  const getAnalyzedTaggedHandsData = useMemo(
-    () => {
-      const analyzedTaggedHands = analyzedTaggedHandsList?.pages.flatMap((page) => page?.records) || []
-      return analyzedTaggedHands },
-    [analyzedTaggedHandsList]
-  )
+  const getAnalyzedTaggedHandsData = useMemo(() => {
+    const analyzedTaggedHands = analyzedTaggedHandsList?.pages.flatMap((page) => page?.records) || []
+    return analyzedTaggedHands
+  }, [analyzedTaggedHandsList])
 
   const totalHands = getAnalyzedTaggedHandsData.length
 
   const renderItem = useCallback(({ item }): React.ReactElement => {
     if (!item) return <></>
-    return <HandListingCard data={item} showHandPlayIcon={true} isWeb={isWeb}/>
+    return <HandListingCard data={item} showHandPlayIcon={true} isWeb={isWeb} />
   }, [])
 
   const onSortingModalShow = useRef(() => {
@@ -163,9 +158,12 @@ export const AnalyseTaggedHands = () => {
   )
   //TODO: [Chirayu] Icons have bg behind
   const ScreenHeaderRightComponent = () => (
-    <CustomTouchableOpacity style={styles.EditIcon} onPress={() => navigation.navigate(ScreensMap.EditDeleteTags.name, {data, isLoading, isWeb})}>
+    <CustomTouchableOpacity
+      style={styles.EditIcon}
+      onPress={() => navigation.navigate(ScreensMap.EditDeleteTags.name, { data, isLoading, isFetching})}
+    >
       <SVGS.EditIcon />
-      <Text style={styles.EditIconText}>{ 'Edit'}</Text>
+      {isWeb && <Text style={styles.EditIconText}>{'Edit'}</Text>}
     </CustomTouchableOpacity>
   )
 
@@ -176,9 +174,7 @@ export const AnalyseTaggedHands = () => {
           <ShimmerCardLoader />
         )
         : (
-          <View>
-            <CustomInfoBox infoBoxes={analyzedHandsInfoBoxData} customInfoBoxesContainerStyle={styles.InfoBoxContinerStyle} />
-          </View>
+          <CustomInfoBox infoBoxes={analyzedHandsInfoBoxData} customInfoBoxesContainerStyle={styles.InfoBoxContinerStyle} />
         )}
       <View style={styles.HandsAndSortButtonContainer}>
         <Text style={styles.HandsText}>{`${AnalyseTaggedHandsStatic.HandsText} (${totalHands})`}</Text>
@@ -223,9 +219,7 @@ export const AnalyseTaggedHands = () => {
               />
             )}
         </View>
-        <View>
-          {renderListHeaderComponent()}
-        </View>
+        <View>{renderListHeaderComponent()}</View>
         <CustomFlashList
           estimatedItemSize={HAND_SESSION_ITEM_HEGHT}
           data={getAnalyzedTaggedHandsData}

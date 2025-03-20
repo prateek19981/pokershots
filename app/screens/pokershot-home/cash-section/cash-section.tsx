@@ -11,7 +11,7 @@ import { getImage } from '@poker-shots/assets'
 import { CashComponentSectionProps, CURRENT_CARD_BANNER, TOURNAMENT_BANNER, LAST_CARD_BANNER } from './cash-section-props'
 import { NativeStackNavigationProp } from '@react-navigation/native-stack'
 import { ShimmerCardLoader } from '../../../components/shimmer-cards'
-import { Section, getTournamentInfoBoxData, getCashInfoBoxData } from '../pokershot-home.utils'
+import { Section, getTournamentInfoBoxData, getCashInfoBoxData, getCashInfoOverviewBoxDataCurrent, getCashInfoOverviewBoxDataLast } from '../pokershot-home.utils'
 
 const getLastWeekSelection = (filterType) => {
   if (filterType === ToggleConstants.weekly) {
@@ -106,6 +106,7 @@ export const CashComponentSection: React.FC<CashComponentSectionProps> = ({ sect
                 bannerImage={getImage(CURRENT_CARD_BANNER.image)}
                 showCheckoutButtonInBanner={true}
               />
+
             )}
         </View>
       )
@@ -133,7 +134,7 @@ export const CashComponentSection: React.FC<CashComponentSectionProps> = ({ sect
                 infoBoxes={getTournamentInfoBoxData(lastWeekTournamentSummaryData)}
                 bannerTitle={TOURNAMENT_BANNER.title}
                 bannerSubTitle={TOURNAMENT_BANNER.subTitle}
-                bannerImage={getImage(TOURNAMENT_BANNER.image)}
+                bannerImage={getImage(CURRENT_CARD_BANNER.image)}
                 customBannerTitleStyle={styles.TournamentBannerTitle}
                 customBannerSubTitleStyle={styles.TournamentBannerSubTitle}
                 customBannerImageStyle={styles.TournamentBannerImage}
@@ -156,6 +157,7 @@ export const CashComponentSection: React.FC<CashComponentSectionProps> = ({ sect
                 bannerImage={getImage('mega_splash')}
                 showCheckoutButtonInBanner={true}
               />
+
             )}
           <View style={styles.EmptyView} />
         </View>
