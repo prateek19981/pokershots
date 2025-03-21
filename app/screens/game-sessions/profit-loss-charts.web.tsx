@@ -109,6 +109,7 @@ export const ProfitLossChart = ({
       })
     }
   })
+
   const isEmptyData = useMemo(() => profitLossData?.labels?.length === 0, [profitLossData])
   const average = useMemo(() => profitLossData?.avgProfitLoss, [profitLossData])
   const totalProfitLoss = useMemo(() => profitLossData?.formattedSumProfitLoss, [profitLossData])
@@ -186,7 +187,7 @@ export const ProfitLossChart = ({
                 customChartStyle={styles.chartContainer}
                 xTitle={getXTitle(type)}
                 yTitle="y title"
-                sessionCount={sessionCount}
+                sessionCount={sessionCount || handsCount}
                 isLoading={isLoading}
                 customHeader={ChartHeader}
                 average={average}
