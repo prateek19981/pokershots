@@ -113,6 +113,10 @@ export const styles = StyleSheet.create({
 
   HandListItem: {
     paddingHorizontal: 16
+  },
+
+  LastItemContainer: {
+    paddingBottom: 50
   }
 
 })

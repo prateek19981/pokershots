@@ -161,7 +161,7 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
       order
     })
 
-    return result?.msg as TournamentSessionsData
+    return result?.msg as TournamentSessionsData || []
   }
 
   const {
@@ -259,12 +259,6 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
     }
   }
 
-  const renderItem = ({ item }: { item: SessionData }): React.ReactElement => (
-    <View style={styles.ListComponent}>
-      {!!item && <SessionListingCard data={item} isTournament={isTournament} onItemPresss={onSessionListItemPressed(item)} />}
-    </View>
-  )
-
   const renderItemSeperator = (): React.ReactElement => <View style={styles.ItemSeperator} />
 
   const gameSessionData = useMemo(() => {
@@ -280,6 +274,14 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
     }
     return gameSessionsList?.pages?.[0]?.sessionCount || 0
   }, [isTournament, tournamentSessionsList, gameSessionsList])
+
+  const renderItem = ({ item, index }: { item: SessionData; index: number }): React.ReactElement => {
+    const isLastItem = index === gameSessionData.length - 1
+    return (
+      <View style={isLastItem ? [styles.ListComponent, styles.LastItemContainer] : styles.ListComponent}>
+        {!!item && <SessionListingCard data={item} isTournament={isTournament} onItemPresss={onSessionListItemPressed(item)} />}
+      </View>
+    )}
 
   const HomeDetailComponent = isLoading
     ? (
