@@ -12,6 +12,7 @@ import { classifyNumbers } from '../../utils/chart-section-utils'
 import { CustomTouchableOpacity } from '../custom-touchable-opacity'
 import { BAR_HEIGHT } from '../custom-horizontal-bar-chart/custom-horizontal-bar-chart.styles'
 import Svg, { Line } from 'react-native-svg'
+import { getIsWeb } from '@poker-shots/utils'
 
 export interface LegendConfigInterface {
   title: string
@@ -152,7 +153,7 @@ export const CustomBarChart = (props: CustomBarChartProps) => {
             </Svg>
 
             {datasets?.[0].data?.map((value, index) => {
-              const barHeight = `${ (value >= 0 ? (value / maxValue) * usableHeightPercentage : (value / minValue) * usableHeightPercentage) / 2} %`
+              const barHeight = `${ (value >= 0 ? (value / maxValue) * usableHeightPercentage : (value / minValue) * usableHeightPercentage) / 2}%`
               const leftPosition = index * (BAR_WIDTH + dynamicSpacing)
 
               return <Fragment key={index}>
@@ -168,7 +169,7 @@ export const CustomBarChart = (props: CustomBarChartProps) => {
                           width: customChartConfig?.barWidth || BAR_WIDTH,
                           height: barHeight,
                           top: value < 0 && chartHeight / 2,
-                          bottom: value > 0 && 25
+                          bottom: value > 0 && getIsWeb() ? 135 : 25
                         }
                       ]}
                     />

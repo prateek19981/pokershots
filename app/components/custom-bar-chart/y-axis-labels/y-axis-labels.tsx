@@ -51,41 +51,21 @@ export const YAxisLabels = (props: YAxislabelsProps) => {
     )
   })
   const renderNegativeLabel = Array.from({ length: segments + 1 }).map((_, index) => {
-    const labelValue = Math.round((minValue / segments) * (datasets[0].data.length - (segments - index)))
-    const lineHeight = (index / segments) * chartHeight
-    if (index === 0)
-    {
-      return (
-        <Text
-          key={index}
-          style={[
-            styles.YAxisLabelText,
-            { color: customChartConfig?.labelColor || colors.palette.grey909, bottom: chartHeight - lineHeight }
-          ]}
-        >
-          {yAxisLabel}
-          {0}
-          {yAxisSuffix}
-        </Text>
-      )
-
-    }
-    else {
-      return (
-        <Text
-          key={index}
-          style={[
-            styles.YAxisLabelText,
-            { color: customChartConfig?.labelColor || colors.palette.grey909, bottom: chartHeight - lineHeight }
-          ]}
-        >
-          {yAxisLabel}
-          {labelValue}
-          {yAxisSuffix}
-        </Text>
-      )
-
-    }
+    const labelValue = Math.round((minValue / segments) * index)
+    const lineHeight = ((index) / segments) * chartHeight
+    return (
+      <Text
+        key={index}
+        style={[
+          styles.YAxisLabelText,
+          { color: customChartConfig?.labelColor || colors.palette.grey909, bottom: chartHeight - lineHeight }
+        ]}
+      >
+        {yAxisLabel}
+        {labelValue}
+        {yAxisSuffix}
+      </Text>
+    )
 
   })
   const renderMixedLabel = (() => {
