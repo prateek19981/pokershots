@@ -1,5 +1,5 @@
 import React, { useState, useRef, useCallback, useMemo } from 'react'
-import { View, Text } from 'react-native'
+import { View, Text, ScrollView } from 'react-native'
 import {
   ScreenHeader,
   HandListingCard,
@@ -300,7 +300,7 @@ export const AnalyseTaggedHands = () => {
         </View>
 
         {renderListHeaderComponent()}
-        <View style={webStyles.ItemContainer}>
+        <ScrollView contentContainerStyle={webStyles.ItemContainer}>
           <CustomFlashList
             estimatedItemSize={HAND_SESSION_ITEM_HEGHT}
             data={getAnalyzedTaggedHandsData}
@@ -314,7 +314,7 @@ export const AnalyseTaggedHands = () => {
             containerStyle={webStyles.HandItemContainer}
           />
           {handData && <View style={ webStyles.HandItemInfoContainer}><HandInfo info={{handData: handData}} /></View>}
-        </View>
+        </ScrollView>
       </View>
       <WebModal title='Edit/Reorder Tags' isOpen={isModalOpen} headerStyles={webStyles.ExtendedHeader} onClose={closeModal}>
         <ReorderModal data={data} closeModal={closeModal} isFetching={isFetching}/>
