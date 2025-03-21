@@ -238,7 +238,7 @@ export const HandListingCard = (props: HandListingCardProps): JSX.Element => {
           {/* Replay Hand Section */}
           {showHandPlayIcon
             ? (
-              <CustomTouchableOpacity hitSlop={HAND_HISTORY_HIT_SLOP} style={styles.HandPlayButton} onPress={onHandPlayPressed}>
+              <CustomTouchableOpacity hitSlop={HAND_HISTORY_HIT_SLOP} style={styles.HandPlayButton}>
                 {fetchingReplayerData
                   ? (
                     <ActivityIndicator size={'small'} />

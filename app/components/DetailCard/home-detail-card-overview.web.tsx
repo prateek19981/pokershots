@@ -32,6 +32,7 @@ interface IHomeDetailCardProps {
   customBannerImageStyle?: StyleProp<ImageStyle>
   customHomeDetailCardStyle?: StyleProp<ViewStyle>
   isWeb?: boolean
+  isTournament?: boolean
 }
 
 export const HomeDetailCardOverview: React.FC<IHomeDetailCardProps> = ({
@@ -54,7 +55,8 @@ export const HomeDetailCardOverview: React.FC<IHomeDetailCardProps> = ({
   customBannerSubTitleStyle,
   customBannerImageStyle,
   customHomeDetailCardStyle,
-  isWeb
+  isWeb,
+  isTournament
 }) => {
   const styles = makeStyles(shadow)
   const TimePlayedComponent = useMemo(() => {
@@ -90,7 +92,7 @@ export const HomeDetailCardOverview: React.FC<IHomeDetailCardProps> = ({
   return (
     <TouchableWithoutFeedback onPress={onPress}>
       <View style={[styles.detailsContainer, !showHomeDetailsContainer && styles.containerWithoutStyles, customHomeDetailCardStyle, { $$css: true, _: classes.detailsContainerOverview }]}>
-        {showTimePlayed && (
+        {showTimePlayed && !isTournament && (
           <>
             <View style={styles.detailCardHeader}>
               <Text style={styles.detailCardHeaderTitle}>Time Played</Text>

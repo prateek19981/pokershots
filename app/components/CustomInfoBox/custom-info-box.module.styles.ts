@@ -37,7 +37,8 @@ export const webStyles = StyleSheet.create({
     justifyContent: 'space-between',
     borderRadius: 16,
     paddingHorizontal: 16,
-    paddingVertical: 20
+    paddingVertical: 20,
+    cursor: 'pointer'
   } as ViewStyle,
   Content: {
     flexDirection: 'row',
@@ -79,7 +80,8 @@ export const webStyles = StyleSheet.create({
     borderRadius: 16,
     padding: 16,
     display: 'flex',
-    flexDirection: 'column'
-  }
+    flexDirection: 'column',
+    cursor: 'pointer'
+  } as ViewStyle
 
 })

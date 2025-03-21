@@ -111,11 +111,11 @@ export class Layout {
   }
 
   public static getPerimeterPoints(type: LayoutType, numberOfPoints: number, factor: number) {
-    const a1 = Layout.TABLE_PERIMETER[type]['P'][0] * factor * 0.8
-    const b1 = Layout.TABLE_PERIMETER[type]['P'][1] * factor * 0.8
-    const a2 = Layout.TABLE_PERIMETER[type]['P'][2] * factor * 0.8
-    const b2 = Layout.TABLE_PERIMETER[type]['P'][3] * factor * 0.8
-    const distance = Layout.TABLE_PERIMETER[type]['P'][4] * factor
+    const a1 = Layout.TABLE_PERIMETER[type].P[0] * factor * 0.8
+    const b1 = Layout.TABLE_PERIMETER[type].P[1] * factor * 0.8
+    const a2 = Layout.TABLE_PERIMETER[type].P[2] * factor * 0.8
+    const b2 = Layout.TABLE_PERIMETER[type].P[3] * factor * 0.8
+    const distance = Layout.TABLE_PERIMETER[type].P[4] * factor
 
     const verticalOffset = distance / 2
     const topEllipse = Layout.getEllipseDimensions(a1, b1, 0, verticalOffset - b1)

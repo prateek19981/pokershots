@@ -2,28 +2,30 @@ import React, { useCallback, useEffect } from 'react'
 import { FlatList, Text, View } from 'react-native'
 import { useChatAdapter } from './hooks/useChatAdapter.tsx'
 import { useChatComs } from './hooks/useChatComs.tsx'
-import { CustomTouchableOpacity, ScreenHeader } from '@poker-shots/components'
+import { CustomTouchableOpacity, ScreenHeader, ChatBotHeader } from '@poker-shots/components'
 import { AntDesign } from '@expo/vector-icons'
 import { useNavigation } from '@react-navigation/native'
 import { ScreensMap } from '@poker-shots/constants'
 import { styles } from './ask-baazi.style.tsx'
 import BackIcon from '../../assets/svgs/back-icon.svg.tsx'
 import { TRANSLATIONS } from '../../constants/Translations.ts'
+import { Device } from '@poker-shots/utils'
 
 interface Props {
-  route: ObjectType
+  route?: ObjectType
+  askQuery?: ObjectType
 }
 // create a sample json that is expected and prefill with context value.
-export const AskBaaziScreen: React.FC<Props> = ({ route }) => {
+export const AskBaaziScreen: React.FC<Props> = ({ route, askQuery }) => {
   const navigation = useNavigation()
   const { messages, handleSend } = useChatComs()
   const { renderChat, processUserResponse } = useChatAdapter()
-  const { query } = route.params ?? {}
+  const { query } = route?.params ?? {}
 
   // Load chat history on component mount
   useEffect(() => {
-    handleSend(query)
-  }, [query])
+    handleSend(query || askQuery)
+  }, [query, askQuery])
 
   const openFaqScreen = useCallback(() => {
     navigation.navigate(ScreensMap.FAQScreen.name)
@@ -44,9 +46,9 @@ export const AskBaaziScreen: React.FC<Props> = ({ route }) => {
 
   return (
     <View style={styles.Container}>
-      <ScreenHeader title="Ask Baazi" rightComponent={headerRightComponent} />
+      {!Device.isWeb && <ScreenHeader title="Ask Baazi" rightComponent={headerRightComponent} />}
       {/* Chat history */}
-
+      {Device.isWeb && <ChatBotHeader />}
       <FlatList
         data={messages}
         // replace with a unique id when chat arch is implemented

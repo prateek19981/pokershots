@@ -15,7 +15,8 @@ export const styles = StyleSheet.create({
   },
 
   HandItemContainer: {
-    width: '50%'
+    width: '50%',
+    height: 600
   },
 
   ExtendedHeader: {

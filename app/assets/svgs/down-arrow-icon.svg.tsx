@@ -2,11 +2,10 @@ import * as React from 'react'
 import Svg, { Path, Rect, Circle } from 'react-native-svg'
 import { IconProps } from './../../constants/interface.svg'
 const DownArrow: React.FC<IconProps> = ({ width = 18, height = 14, fill = '#041b67' }) => (
-  <Svg width={width} height={height} fill="none" viewBox="0 0 14 14">
+  <Svg width={width} height={height} fill={fill} viewBox="0 0 14 14">
     <Path
       d="M7.00154 7.92558L2.96887 3.88958C2.82574 3.74681 2.63176 3.66674 2.42959 3.66699C2.22743 3.66724 2.03364 3.74779 1.89087 3.89092C1.74809 4.03405 1.66802 4.22803 1.66827 4.43019C1.66852 4.63236 1.74907 4.82614 1.8922 4.96892L6.46154 9.54158C6.60023 9.67991 6.78694 9.75941 6.98279 9.76351C7.17863 9.7676 7.36851 9.69599 7.51287 9.56358L12.1129 4.97158C12.256 4.82881 12.3365 4.63502 12.3368 4.43286C12.337 4.2307 12.257 4.03671 12.1142 3.89358C11.9714 3.75045 11.7776 3.66991 11.5755 3.66966C11.3733 3.66941 11.1793 3.74947 11.0362 3.89225L7.00154 7.92558Z"
-      fill={'#7A7C7D'}
-
+      fill={fill}
     />
   </Svg>
 )

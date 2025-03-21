@@ -9,10 +9,11 @@ import {
   HomeDetailCard,
   SessionListingCard,
   CustomFlashList,
-  CustomTouchableOpacity
+  CustomTouchableOpacity,
 } from '@poker-shots/components'
 import { create } from 'zustand'
 import { immer } from 'zustand/middleware/immer'
+import WebHeader from '../../components/web-header'
 import {
   FILTERS,
   defaultFilterDetails,
@@ -230,6 +231,7 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
         : filter
     )
   }, [preFillFilters])
+
   const { filterDetails, applyFilter } = useFilterStore()
   const estimatedItemSize = 150
   useEffect(() => {
@@ -326,9 +328,10 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
     }
     if ((!isSessionsLoading && hasNextPage) || (!isTournamentSessionsLoading && hasNextTournamentPage)) return <ListShimmerCardLoader />
   }, [hasNextPage, hasNextTournamentPage, isSessionsLoading, isTournamentSessionsLoading])
+
   return (
     <View style={styles.mainContainer}>
-      <ScreenHeader title={isTournament ? 'Tournament Sessions' : 'Cash Game Sessions'} />
+      <WebHeader title={isTournament ? 'Tournament Sessions' : 'Cash Game Sessions'} />
       <View style={[styles.container, { $$css: true, _: classes.wrapper }]}>
         <View style={styles.FilterContainer}>
           <FilterButtonsNew filters={adjustedFilters} filterDetails={filterDetails} showViewAll={false} applyFilter={applyFilter} />

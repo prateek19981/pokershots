@@ -82,10 +82,11 @@ export const CashComponentSection: React.FC<CashComponentSectionProps> = ({ sect
                   })
                 }
                 timePlayed={getTimePlayer(playerData)}
-                infoBoxes={getTournamentInfoOverviewBoxDataCurrent({data: playerData})}
+                infoBoxes={getTournamentInfoOverviewBoxDataCurrent({data: tournamentSummaryData})}
                 bannerTitle={TOURNAMENT_BANNER.title}
                 bannerSubTitle={TOURNAMENT_BANNER.subTitle}
                 bannerImage={getImage(TOURNAMENT_BANNER.image)}
+                isTournament={isTournament}
               />
             )
             : (
@@ -103,6 +104,7 @@ export const CashComponentSection: React.FC<CashComponentSectionProps> = ({ sect
                 bannerTitle={TOURNAMENT_BANNER.title}
                 bannerSubTitle={TOURNAMENT_BANNER.subTitle}
                 bannerImage={getImage(TOURNAMENT_BANNER.image)}
+                isTournament={isTournament}
               />
             )}
         </View>
@@ -133,6 +135,7 @@ export const CashComponentSection: React.FC<CashComponentSectionProps> = ({ sect
                 bannerImage={getImage('mega_splash')}
                 showCheckoutButtonInBanner={true}
                 infoBoxes={getTournamentInfoOverviewBoxDataLast({data: lastWeekTournamentSummaryData})}
+                isTournament={isTournament}
               />
             )
             : (
@@ -151,6 +154,7 @@ export const CashComponentSection: React.FC<CashComponentSectionProps> = ({ sect
                 bannerImage={getImage('mega_splash')}
                 showCheckoutButtonInBanner={true}
                 infoBoxes={getCashInfoOverviewBoxDataLast({data: lastWeekPlayerData})}
+                isTournament={isTournament}
               />
             )}
           <View style={styles.EmptyView} />

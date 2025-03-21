@@ -38,7 +38,8 @@ export const styles = StyleSheet.create({
     lineHeight: 18,
     marginLeft: 4,
     fontWeight: '600',
-    color: colors.palette.greyB0B
+    color: colors.palette.greyB0B,
+    width: 100
   } as TextStyle,
 
   ActiveTabText: {

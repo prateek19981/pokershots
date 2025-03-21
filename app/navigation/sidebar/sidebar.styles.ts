@@ -5,7 +5,9 @@ const { height } = Dimensions.get('window')
 
 export const styles = StyleSheet.create({
   sidebarContainer: {
-    width: '100%',
+    // width: '100%',
+    flex: 1,
+    flexDirection: 'row',
     maxWidth: 300,
     height: height,
     backgroundColor: colors.palette.white,

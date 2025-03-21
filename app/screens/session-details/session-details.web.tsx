@@ -22,6 +22,7 @@ import WebModal from '../../components/web-modal'
 import ReorderModal from '../analyse-tagged-hands/components/reorder-modal'
 import { HandTaggingModal } from '../../components/hand-listing-card/hand-tagging-modal/hand-listing-modal.web'
 import { TagCreationErrorModal } from '../../components/hand-listing-card/tag-creation-error-modal/tag-creation-error-modal.web'
+import { ScrollView } from 'react-native-gesture-handler'
 
 const HAND_SESSION_ITEM_HEIGHT = 178
 
@@ -173,7 +174,7 @@ export const SessionDetails: React.FC = () => {
     return result?.msg as AnalyzedTaggedHandsFilterResponse
   }
 
-  const { data: tagsData } = useQuery<AnalyzedTaggedHandsFilterResponse>({
+  const { data: tagsData, isFetching} = useQuery<AnalyzedTaggedHandsFilterResponse>({
     queryKey: ['analyzed-tagged-hands-filters'],
     queryFn: fetchAnalyzedTaggedHandsFilters
   })
@@ -335,13 +336,13 @@ export const SessionDetails: React.FC = () => {
 
   return (
     <>
-      <View style={styles.mainContainer}>
+      <ScrollView style={styles.mainContainer}>
         <WebHeader title={'Sessions Details'}/>
         {HandsListingContainer}
         {ModalComponent}
-      </View>
+      </ScrollView>
       <WebModal title='Edit/Reorder Tags' isOpen={isModalOpen} headerStyles={styles.ExtendedHeader} onClose={closeModal}>
-        <ReorderModal data={tagsData} closeModal={closeModal}/>
+        <ReorderModal data={tagsData} closeModal={closeModal} isFetching={isFetching}/>
       </WebModal>
       <WebModal isOpen={editingTag} onClose={onUpdateIsEditingTag} headerStyles={styles.ExtendedHeader} shouldShowDeleteIcon={false}>
         <HandTaggingModal
