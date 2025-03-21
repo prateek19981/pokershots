@@ -54,7 +54,7 @@ export const CustomBarChart = (props: CustomBarChartProps) => {
   } = props
 
   const barCount = datasets?.[0]?.data?.length || 0
-  const CHART_WIDTH = Math.max(chartWidth || Device.screenWidth - 70, barCount * BAR_WIDTH + (barCount - 1) * MIN_BAR_SPACING)
+  const CHART_WIDTH = !getIsWeb() ? Math.max(chartWidth || Device.screenWidth - 70, barCount * BAR_WIDTH + (barCount - 1) * MIN_BAR_SPACING) : Math.max(chartWidth || window.innerWidth - 300, barCount * BAR_WIDTH + (barCount - 1) * MIN_BAR_SPACING)
   const numberOfBars = datasets?.[0].data?.length
 
   const availableWidth = CHART_WIDTH - barCount * BAR_WIDTH
