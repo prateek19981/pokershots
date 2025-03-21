@@ -127,7 +127,7 @@ const TabNavigator = () => {
           }}
         />
       </Tab.Navigator>
-      <FloatingHelpButton marginBottom={marginBottom} />
+      {/* <FloatingHelpButton marginBottom={marginBottom} /> */}
       {/* {Device.isWeb && showChatbot && (
         <View style={styles.Chatbot}>
           <AskBaaziScreen />
