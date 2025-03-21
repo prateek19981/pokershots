@@ -9,10 +9,11 @@ import {
   HomeDetailCard,
   SessionListingCard,
   CustomFlashList,
-  CustomTouchableOpacity
+  CustomTouchableOpacity,
 } from '@poker-shots/components'
 import { create } from 'zustand'
 import { immer } from 'zustand/middleware/immer'
+import WebHeader from '../../components/web-header'
 import {
   FILTERS,
   defaultFilterDetails,
@@ -330,7 +331,7 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
 
   return (
     <View style={styles.mainContainer}>
-      <ScreenHeader title={isTournament ? 'Tournament Sessions' : 'Cash Game Sessions'} />
+      <WebHeader title={isTournament ? 'Tournament Sessions' : 'Cash Game Sessions'} />
       <View style={[styles.container, { $$css: true, _: classes.wrapper }]}>
         <View style={styles.FilterContainer}>
           <FilterButtonsNew filters={adjustedFilters} filterDetails={filterDetails} showViewAll={false} applyFilter={applyFilter} />

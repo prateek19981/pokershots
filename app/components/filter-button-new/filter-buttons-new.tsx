@@ -68,8 +68,27 @@ export const FilterButtonsNew: FunctionComponent<FilterButtonsProps> = (props) =
         ...filter,
         value: !!filterDetails[filter.key]
       })),
-    [isFocused]
+    [filters, filterDetails, isFocused]
   )
+  useEffect(() => {
+    // Identify which filter is the "current week" filter
+    const currentWeekFilter = filters.find(filter => filter.key === 'weekly') // Replace 'current_week' with your actual key
+
+    if (currentWeekFilter) {
+      const newFilterState = {}
+
+      // First set all to false
+      filters.forEach(filter => {
+        newFilterState[filter.key] = false
+      })
+
+      // Then set current week to true
+      newFilterState[currentWeekFilter.key] = true
+
+      // Apply the filter
+      applyFilter(newFilterState)
+    }
+  }, [filters, applyFilter, isFocused])
 
   const filterOrder = useMemo(() => filterValues.map((filter) => filter.order).join(''), [filterValues])
 
@@ -77,7 +96,7 @@ export const FilterButtonsNew: FunctionComponent<FilterButtonsProps> = (props) =
     useCallback(() => {
       filterValues.forEach((el) => childButtonsRef[el.key]?.toggleFilter(filterDetails[el.key] ? 1 : 0))
       mainButtonRef?.current?.toggleFilter(totalFilterCount ? 1 : 0)
-    }, [totalFilterCount, filterDetails])
+    }, [filterValues, totalFilterCount, childButtonsRef, filterDetails])
   )
 
   const onPressButtonFilter = (filterKey: string, value: boolean) => {
