@@ -129,9 +129,10 @@ export const AnalyseTaggedHands = () => {
 
   const totalHands = getAnalyzedTaggedHandsData.length
 
-  const renderItem = useCallback(({ item }): React.ReactElement => {
+  const renderItem = useCallback(({ item, index }): React.ReactElement => {
+    const isLastItem = index === getAnalyzedTaggedHandsData.length - 1
     if (!item) return <></>
-    return <HandListingCard data={item} showHandPlayIcon={true} isWeb={isWeb} />
+    return <View style={isLastItem ? { paddingBottom: 50 } : undefined}><HandListingCard data={item} showHandPlayIcon={true} isWeb={isWeb} /></View>
   }, [])
 
   const onSortingModalShow = useRef(() => {

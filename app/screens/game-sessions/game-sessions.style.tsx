@@ -65,6 +65,10 @@ export const styles = StyleSheet.create({
     paddingHorizontal: 16
   } as ViewStyle,
 
+  LastItemContainer: {
+    paddingBottom: 50
+  },
+
   HeaderContainer: {
     padding: Device.verticalScale(8),
     flexDirection: 'row',
