@@ -104,7 +104,7 @@ export const Opponents = () => {
       <View>
         {listHeaderComponent()}
         <View style={webStyles.ListContainer}>
-          {chartData.map((item, index) => renderComponent({ item, index }))}
+          {chartData?.length && chartData.map((item, index) => renderComponent({ item, index }))}
         </View>
       </View>
     </View>
