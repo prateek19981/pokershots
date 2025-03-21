@@ -19,6 +19,8 @@ import { CustomFlashList } from '@poker-shots/components'
 import { ReorderModal } from './../reorder-modal'
 import { getIsWeb } from '../../utils/common'
 
+const STORAGE_KEY = 'graphOrder'
+
 interface ChartsDataInterface {
   key: string
   data: any
@@ -29,14 +31,23 @@ interface ChartsDataInterface {
 
 export const PerformanceAnalysis = () => {
   const { filterDetails, dropdownFilter } = useChartsFilterStore()
-  const fetchGraphOrderData: () => Promise<string> = async () => (await AsyncStorage.getItem('graphOrder')) || ''
+  const fetchGraphOrderData = async () => {
+    try {
+      return await AsyncStorage.getItem(STORAGE_KEY) || ''
+    } catch (error) {
+      console.error('Error fetching graph order:', error)
+      return ''
+    }
+  }
   const [data, setData] = useState<ChartsDataInterface[]>([])
   const reorderModalRef = useRef(null)
 
   useEffect(() => {
     const fetchData = async () => {
-      const result = await fetchGraphOrderData() // Your async function
-      setData(JSON.parse(result)) // Update state after async call
+      const result = await fetchGraphOrderData()
+      if (result) {
+        setData(JSON.parse(result))
+      }
     }
     fetchData()
   }, [])
@@ -199,8 +210,12 @@ export const PerformanceAnalysis = () => {
   }
 
   const handleApplyReorder = async (data) => {
-    await AsyncStorage.setItem('graphOrder', JSON.stringify(data))
-    setData(data)
+    try {
+      await AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(data))
+      setData(data)
+    } catch (error) {
+      console.error('Error saving graph order:', error)
+    }
   }
 
   const renderItem = ({ item, index }) => {
