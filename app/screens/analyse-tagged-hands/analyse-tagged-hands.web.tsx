@@ -300,7 +300,7 @@ export const AnalyseTaggedHands = () => {
         </View>
 
         {renderListHeaderComponent()}
-        <ScrollView contentContainerStyle={webStyles.ItemContainer}>
+        <View style={webStyles.ItemContainer}>
           <CustomFlashList
             estimatedItemSize={HAND_SESSION_ITEM_HEGHT}
             data={getAnalyzedTaggedHandsData}
@@ -314,7 +314,7 @@ export const AnalyseTaggedHands = () => {
             containerStyle={webStyles.HandItemContainer}
           />
           {handData && <View style={ webStyles.HandItemInfoContainer}><HandInfo info={{handData: handData}} /></View>}
-        </ScrollView>
+        </View>
       </View>
       <WebModal title='Edit/Reorder Tags' isOpen={isModalOpen} headerStyles={webStyles.ExtendedHeader} onClose={closeModal}>
         <ReorderModal data={data} closeModal={closeModal} isFetching={isFetching}/>
