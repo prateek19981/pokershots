@@ -163,12 +163,13 @@ export const SessionDetails: React.FC = () => {
     return handsListPages?.pages?.[0]?.rec_count || ''
   }, [isTournament, tournamentHandsListPages, handsListPages])
 
-  const renderHandItem = useCallback(({ item }: { item: HandRecord }): React.ReactElement => {
+  const renderHandItem = useCallback(({ item, index }: { item: HandRecord; index: number }): React.ReactElement => {
+    const isLastItem = index === handsListData.length - 1
     if (!item) return <></>
 
     const handData = transformHandData(item)
     return (
-      <View style={styles.HandListItem}>
+      <View style={isLastItem ? [styles.HandListItem, styles.LastItemContainer] : styles.HandListItem}>
         <HandListingCard data={handData} showHandPlayIcon={true} isWeb={isWeb} />
       </View>
     )
