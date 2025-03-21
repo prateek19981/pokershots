@@ -38,8 +38,6 @@ export const styles = StyleSheet.create({
     lineHeight: 18,
     marginLeft: 4,
     fontWeight: '600',
-    borderWidth: 1,
-    blankSpace: 'nowrap',
     color: colors.palette.greyB0B,
     width: 100
   } as TextStyle,
