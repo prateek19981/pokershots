@@ -303,7 +303,7 @@ export const EvChartsScreen: React.FC<IEVChart> = ({ route }) => {
           <FilterButtonsNew filters={adjustedFilters} filterDetails={filterDetails} showViewAll={false} applyFilter={applyFilter} />
         </View>
       </View>
-      <ScrollView>
+      <ScrollView contentContainerStyle={{flex: 1}}>
         {renderListHeaderComponents()}
         <CustomFlashList
           data={gameSessionData}
