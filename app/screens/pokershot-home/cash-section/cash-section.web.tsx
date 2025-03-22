@@ -125,7 +125,7 @@ export const CashComponentSection: React.FC<CashComponentSectionProps> = ({ sect
                 showBanner={true}
                 onPress={() =>
                   navigateToSessionDetails({
-                    isTournament: false,
+                    isTournament: true,
                     isLast: true
                   })
                 }
