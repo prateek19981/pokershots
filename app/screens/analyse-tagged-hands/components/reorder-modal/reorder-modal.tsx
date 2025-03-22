@@ -187,13 +187,19 @@ export const ReorderModal = (props) => {
 
   const [isSaving, setIsSaving] = useState(false)
 
+  function getUpdatedLabel(str) {
+    return str.length > 15 ? str.slice(0, 15) + '...' : str
+  }
+
   const renderItem = useCallback(({ item, index, drag }) => {
     const isInternalTag = item?.is_internal
+    const title = item.tag
+    const updatedTitle = getUpdatedLabel(title)
     return (
       <View key={index} style={styles.TagItem}>
         <View style={styles.TagNameContainer}>
           <CustomImage source={getImage('tag_icon')} resizeMode="contain" style={styles.TagIcon} />
-          <Text style={styles.TagText}>{item.tag}</Text>
+          <Text style={styles.TagText}>{updatedTitle}</Text>
         </View>
         <View style={styles.ActionContainer}>
           <CustomTouchableOpacity

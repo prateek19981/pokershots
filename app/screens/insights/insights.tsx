@@ -67,14 +67,12 @@ export const InsightScreen = (props: InsightScreenProps) => {
   }, [tabName, navigation])
 
   const navigateToSearch = () => {
-    console.log('hello')
-
     navigation.navigate(ScreensMap.SearchAndCompare.name)
   }
 
   return (
     <View style={styles.MainContainer}>
-      <ScreenHeader title={'Insights'} rightComponent={<CustomTouchableOpacity onPress={navigateToSearch}><SVGS.SearchIcon /></CustomTouchableOpacity>} />
+      <ScreenHeader title={'Insights'} rightComponent={<CustomTouchableOpacity style={styles.SearchIcon} onPress={navigateToSearch}><SVGS.SearchIcon width={24} height={24} /></CustomTouchableOpacity>} />
       <Tab.Navigator
         screenOptions={topTabBarScreenOptions}
         initialLayout={styles.InitialLayout}
