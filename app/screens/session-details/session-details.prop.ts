@@ -6,6 +6,7 @@ export const FILTERS = [
 ]
 
 export type HandRecord = {
+  handId: any
   _index: string
   _source: {
     hand_id: number

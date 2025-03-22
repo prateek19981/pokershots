@@ -62,7 +62,7 @@ export const HandInfo: React.FC<IHandInfo> = (props) => {
   }
 
   return (
-    <View style={styles.Container}>
+    <View style={styles.ContainerWeb}>
       <FloatingHelpButton marginBottom={100} />
       <HandInfoNavigator tagsDetails={tagsDetails} handInfoDetails={data?.[0]} />
       {showChatbot && (
