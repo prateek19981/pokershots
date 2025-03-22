@@ -7,6 +7,11 @@ export const styles = StyleSheet.create({
   MainContainer: {
     flex: 1
   },
+
+  SearchIcon: {
+    marginRight: 32
+  },
+
   TabBarLabelContainer: {
     width: screenWidth / 2,
     alignItems: 'center',
