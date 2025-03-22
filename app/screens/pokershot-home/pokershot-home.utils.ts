@@ -339,7 +339,7 @@ export const getCashInfoOverviewBoxDataCurrent = ({
     {
       type: 'info-box',
       title: CASH_INFO_BOX.HANDS_PLAYED,
-      value: data?.totalHands === '0' ? '-' : `${data?.totalHands}+`,
+      value: data?.totalHands === '0' ? '-' : `${data?.totalHands}`,
       width: '100%',
       height: '45%',
       isDecorator: data?.totalHands === '0' ? false : true,
@@ -430,7 +430,7 @@ export const getCashInfoOverviewBoxDataLast = ({
     {
       type: 'info-box',
       title: CASH_INFO_BOX.HANDS_PLAYED,
-      value: data?.totalHands === '0' ? '-' : `${data?.totalHands}+`,
+      value: data?.totalHands === '0' ? '-' : `${data?.totalHands}`,
       width: '100%',
       height: '45%',
       isDecorator: data?.totalHands === '0' ? false : true,
@@ -475,7 +475,7 @@ export const getCashInfoBoxData = (
   },
   {
     title: CASH_INFO_BOX.HANDS_PLAYED,
-    value: data?.totalHands === '0' ? '-' : `${data?.totalHands}+`,
+    value: data?.totalHands === '0' ? '-' : `${data?.totalHands}`,
     width,
     height,
     isDecorator: data?.totalHands === '0' ? false : true,
