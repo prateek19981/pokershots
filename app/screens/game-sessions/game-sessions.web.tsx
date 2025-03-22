@@ -9,7 +9,7 @@ import {
   HomeDetailCard,
   SessionListingCard,
   CustomFlashList,
-  CustomTouchableOpacity,
+  CustomTouchableOpacity
 } from '@poker-shots/components'
 import { create } from 'zustand'
 import { immer } from 'zustand/middleware/immer'
@@ -337,7 +337,7 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
           <FilterButtonsNew filters={adjustedFilters} filterDetails={filterDetails} showViewAll={false} applyFilter={applyFilter} />
         </View>
       </View>
-      <ScrollView>
+      <ScrollView contentContainerStyle={styles.gameSessionContainer}>
         {renderListHeaderComponents()}
         <CustomFlashList
           data={gameSessionData}

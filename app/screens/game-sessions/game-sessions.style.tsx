@@ -5,7 +5,6 @@ import { HEADER_HEIGHT } from '../../components/screen-header/screen-header.styl
 
 export const styles = StyleSheet.create({
   mainContainer: {
-    flex: 1,
     backgroundColor: colors.palette.white,
     height: '100%'
   },
@@ -211,5 +210,8 @@ export const styles = StyleSheet.create({
 
   sessionDetailsHeader: {
     paddingTop: 0
+  },
+  gameSessionContainer: {
+    flex: 1
   }
 })
