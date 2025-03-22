@@ -11,6 +11,11 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.screenBackgroundColorLow,
     flex: 1
   } as ViewStyle,
+  ContainerWeb: {
+    backgroundColor: colors.screenBackgroundColorLow,
+    flex: 1,
+    bottom: 50
+  } as ViewStyle,
 
   HandInfoFooter: {
     backgroundColor: colors.palette.white,
