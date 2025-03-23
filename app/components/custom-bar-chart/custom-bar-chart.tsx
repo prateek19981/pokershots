@@ -58,7 +58,6 @@ export const CustomBarChart = (props: CustomBarChartProps) => {
   const numberOfBars = datasets?.[0].data?.length
 
   const availableWidth = CHART_WIDTH - barCount * BAR_WIDTH
-  // Calculate dynamic spacing
   const dynamicSpacing = Math.min(MAX_BAR_SPACING, Math.max(MIN_BAR_SPACING, availableWidth / (barCount)))
 
   const maxValue = Math.max(...(datasets?.[0]?.data || []), 0) || 1
@@ -73,7 +72,6 @@ export const CustomBarChart = (props: CustomBarChartProps) => {
     ? chartHeight - (averagePositionPositive / 100) * chartHeight || 1 // For positive average
     : (averagePositionNegative / 100) * chartHeight || 1  // For negative average
 
-  // 70 height is added extra for chart description message at the bottom
   const handlePress = (index, leftPosition, value, type) => {
     if (type === 'mixed')
     {
@@ -94,10 +92,8 @@ export const CustomBarChart = (props: CustomBarChartProps) => {
       </View>
     )
 
-  // 70 height is added extra for chart description message at the bottom
   if (!numberOfBars)
     return (
-      // Extra (70) height added for bottom chart message area
       <View style={[styles.EmptyContainer, { height: chartHeight + 70 }]}>
         <Text style={styles.NoDataText}>No Data Available for this filter</Text>
       </View>
@@ -119,35 +115,64 @@ export const CustomBarChart = (props: CustomBarChartProps) => {
             <HorizontalGridLines {...props}/>
             <Svg height="1" width={chartWidth} style={{position: 'absolute', top: topCalc, height: '100%', width: '100%'}}>
               {
-                chartName !== 'numOfOpponents' ?         <Line
-                  x1="0"
-                  y1="5" // Start Y-position of the line
-                  x2={CHART_WIDTH}
-                  y2="5" // End Y-position of the line
-                  stroke={colors.palette.black80} // Line color
-                  strokeWidth="1" // Line thickness
-                  strokeDasharray="2,5" // Dash pattern (5px dashes, 5px gaps)
-                /> : average.map((item, index) => {
-                  if (index === average.length - 1) return <></>
-                  const x1 = index * (BAR_WIDTH + dynamicSpacing) + BAR_WIDTH / 2 + 30
-                  const x2 = (index + 1) * (BAR_WIDTH + dynamicSpacing) + BAR_WIDTH / 2 + 30
-
-                  // Y position based on the average value
-                  const y1 = item >= 0
-                    ? chartHeight - ((item / maxValue) * (chartHeight - CHART_BOTTOM_MARGIN)) + 15
-                    : (item / Math.abs(minValue)) * (chartHeight - CHART_BOTTOM_MARGIN) + 15
-                  const y2 = chartHeight - ((average[index + 1] / maxValue) * (chartHeight - CHART_BOTTOM_MARGIN)) + 15
-
-                  return <Line
-                    x1={x1}
-                    y1={y1}
-                    x2={x2}
-                    y2={y2}
-                    stroke={colors.palette.black80} // Line color
-                    strokeWidth="1" // Line thickness
-                    strokeDasharray="1,5" // Dash pattern (5px dashes, 5px gaps)
+                chartName !== 'numOfOpponents'
+                  ? <Line
+                    x1="0"
+                    y1="5"
+                    x2={CHART_WIDTH}
+                    y2="5"
+                    stroke={colors.palette.black80}
+                    strokeWidth="1"
+                    strokeDasharray="2,5"
                   />
-                })
+                  : (() => {
+                    let prevY2: number | null = null
+
+                    return average.map((item, index) => {
+                      if (index === average.length - 1) return null
+
+                      const x1 = index * (BAR_WIDTH + dynamicSpacing) + BAR_WIDTH / 2 + 30
+                      const x2 = (index + 1) * (BAR_WIDTH + dynamicSpacing) + BAR_WIDTH / 2 + 30
+
+                      const range = Math.abs(maxValue - minValue)
+                      const zeroPosition = chartHeight - ((0 - minValue) / range) * (chartHeight - CHART_BOTTOM_MARGIN)
+
+                      let y1
+                      if (prevY2 === null) {
+                        y1 = item >= 0
+                          ? chartHeight - ((item - minValue) / range) * (chartHeight - CHART_BOTTOM_MARGIN)
+                          : zeroPosition + ((Math.abs(item) / range) * (chartHeight - CHART_BOTTOM_MARGIN))
+                      } else {
+                        y1 = prevY2
+                      }
+                      console.log({y1})
+
+                      let y2
+                      if (average[index + 1] >= 0) {
+                        y2 = chartHeight - ((average[index + 1] - minValue) / range) * (chartHeight - CHART_BOTTOM_MARGIN)
+                      } else {
+                        console.log('curr', item)
+                        console.log('next', average[index + 1])
+                        y2 = zeroPosition + ((Math.abs(average[index + 1]) / range) * (chartHeight - CHART_BOTTOM_MARGIN))
+                        console.log({y2})
+                      }
+
+                      prevY2 = y2
+
+                      return (
+                        <Line
+                          key={index}
+                          x1={x1}
+                          y1={y1}
+                          x2={x2}
+                          y2={y2}
+                          stroke={colors.palette.black80}
+                          strokeWidth="1"
+                          strokeDasharray="1,5"
+                        />
+                      )
+                    })
+                  })()
               }
 
             </Svg>
@@ -180,7 +205,7 @@ export const CustomBarChart = (props: CustomBarChartProps) => {
                           backgroundColor: customChartConfig?.barColor || colors.palette.blue176,
                           left: index * (BAR_WIDTH + dynamicSpacing),
                           width: customChartConfig?.barWidth || BAR_WIDTH,
-                          height: `${value >= 0 ? (value / maxValue) * usableHeightPercentage : (value / minValue) * usableHeightPercentage }%` // Adjusted height percentage
+                          height: `${value >= 0 ? (value / maxValue) * usableHeightPercentage : (value / minValue) * usableHeightPercentage }%`
                         }
                       ]}
                     />
@@ -194,7 +219,7 @@ export const CustomBarChart = (props: CustomBarChartProps) => {
                       color: customChartConfig?.labelColor || colors.palette.grey909,
                       left: index * (BAR_WIDTH + dynamicSpacing),
                       width: dynamicSpacing,
-                      transform: [{ translateX: -dynamicSpacing / 2.4 + MIN_BAR_SPACING / 2 }] // To center the label
+                      transform: [{ translateX: -dynamicSpacing / 2.4 + MIN_BAR_SPACING / 2 }]
                     }
                   ]}
                 >
