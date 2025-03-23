@@ -221,10 +221,9 @@ export const RootRoutes = () => {
       await AppConfig.init({ authToken: token })
       setAppLoaded(true)
     }
-    // if ((Device.isWeb && token) || !Device.isWeb) {
-    //   initialise()
-    // }
-    initialise()
+    if ((Device.isWeb && token) || !Device.isWeb) {
+      initialise()
+    }
   }, [token])
 
   if (appLoaded) {

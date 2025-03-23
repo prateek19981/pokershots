@@ -17,9 +17,8 @@ export const styles = StyleSheet.create({
     flexWrap: 'wrap',
     alignSelf: 'center',
     justifyContent: 'center', // Align items horizontally
-    width: CARD_WIDTH * (Device.isWeb ? 5 : 8) + Device.horizontalScale(5) * 7,
-    height: CARD_HEIGHT * 2 + Device.horizontalScale(2) * 20,
-    marginBottom: 12 * Device.tableScale
+    width: '22%',
+    height: 150
   },
 
   StaticCardContainer: {
