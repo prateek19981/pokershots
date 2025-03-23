@@ -99,7 +99,7 @@ export const ProfitLossChart = ({
     return ''
   }, [startDate, endDate])
   const { data: profitLossData, isLoading } = useQuery<ProfitLossResponse>({
-    queryKey: [`cashgame-profit-loss-${startDate}-${endDate}-${type}-${isBB}-${sessionId}-${tournamentId}-${isEvChart}`],
+    queryKey: [`cashgame-profit-loss-${startDate}-${endDate}-${type}-${isBB}-${sessionId}-${tournamentId}-${isEvChart}-${isTournament}}`],
     queryFn: isTournament ? fetchProfitLossDataTournament : fetchProfitLossData,
     onSuccess: (data) => {
       console.log('ProfitLoss API Response:', { 
