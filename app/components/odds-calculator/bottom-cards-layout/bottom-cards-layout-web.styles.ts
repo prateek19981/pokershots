@@ -1,7 +1,7 @@
 import { colors, palette } from '@poker-shots/theme'
 import { Device } from '@poker-shots/utils'
 import { ImageStyle, StyleSheet, ViewStyle } from 'react-native'
-import { CARD_HEIGHT, CARD_WIDTH } from '../../../screens/odds-calculator'
+import { CARD_HEIGHT, CARD_WIDTH } from '../../../screens/odds-calculator/odds-calculator-web.styles'
 
 export const styles = StyleSheet.create({
   Container: {} as ViewStyle,

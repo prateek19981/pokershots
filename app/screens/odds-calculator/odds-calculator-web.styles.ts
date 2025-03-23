@@ -2,6 +2,9 @@ import { colors } from '@poker-shots/theme'
 import { StyleSheet } from 'react-native'
 import { Device } from '../../utils/device'
 
+export const CARD_WIDTH = 27
+export const CARD_HEIGHT = 41
+
 export const webStyles = StyleSheet.create({
   WebContainer: {
     flex: 1,
