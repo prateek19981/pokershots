@@ -111,10 +111,10 @@ export class Layout {
   }
 
   public static getPerimeterPoints(type: LayoutType, numberOfPoints: number, factor: number, isDesktop: boolean) {
-    const a1 = Layout.TABLE_PERIMETER[type].P[0] * factor * 0.5
-    const b1 = Layout.TABLE_PERIMETER[type].P[1] * factor * 0.5
-    const a2 = Layout.TABLE_PERIMETER[type].P[2] * factor * 0.5
-    const b2 = Layout.TABLE_PERIMETER[type].P[3] * factor * 0.5
+    const a1 = Layout.TABLE_PERIMETER[type].P[0] * factor * 0.4
+    const b1 = Layout.TABLE_PERIMETER[type].P[1] * factor * 0.4
+    const a2 = Layout.TABLE_PERIMETER[type].P[2] * factor * 0.4
+    const b2 = Layout.TABLE_PERIMETER[type].P[3] * factor * 0.4
     const distance = Layout.TABLE_PERIMETER[type].P[4] * factor
 
     // Swap X and Y for desktop layout (rotate 90 degrees)
@@ -123,7 +123,7 @@ export class Layout {
     //   ;[a2, b2] = [b2, a2]
     // }
 
-    const verticalOffset = distance / 2
+    const verticalOffset = distance / 2 - 40
     const topEllipse = Layout.getEllipseDimensions(a1, b1, 0, verticalOffset - b1)
     const bottomEllipse = Layout.getEllipseDimensions(a2, b2, 0, verticalOffset - b2)
     const lineLength = Math.round(Layout.getSegmentLength(a1, 0, a2, distance))
