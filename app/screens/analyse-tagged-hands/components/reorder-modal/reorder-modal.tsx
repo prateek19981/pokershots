@@ -188,7 +188,7 @@ export const ReorderModal = (props) => {
   const [isSaving, setIsSaving] = useState(false)
 
   function getUpdatedLabel(str) {
-    return str.length > 15 ? str.slice(0, 15) + '...' : str
+    return str.length > 12 ? str.slice(0, 12) + '...' : str
   }
 
   const renderItem = useCallback(({ item, index, drag }) => {

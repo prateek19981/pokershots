@@ -301,7 +301,7 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
     )
   const renderListHeaderComponents = () => (
     <View style={styles.ListHeaderContainer}>
-      <View style={[{paddingBottom: '32px'}, { $$css: true, _: classes.wrapper }]}>
+      <View style={{paddingBottom: '32px'}}>
         {HomeDetailComponent}
       </View>
       <ProfitLossChart
@@ -332,7 +332,7 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
   return (
     <View style={styles.mainContainer}>
       <WebHeader title={isTournament ? 'Tournament Sessions' : 'Cash Game Sessions'} />
-      <View style={[styles.container, { $$css: true, _: classes.wrapper }]}>
+      <View style={styles.container}>
         <View style={styles.FilterContainer}>
           <FilterButtonsNew filters={adjustedFilters} filterDetails={filterDetails} showViewAll={false} applyFilter={applyFilter} />
         </View>

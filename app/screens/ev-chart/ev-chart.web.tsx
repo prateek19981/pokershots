@@ -298,7 +298,7 @@ export const EvChartsScreen: React.FC<IEVChart> = ({ route }) => {
   return (
     <View style={styles.mainContainer}>
       <WebHeader title={'EV Chart'} />
-      <View style={[styles.container, { $$css: true, _: classes.wrapper }]}>
+      <View style={styles.container}>
         <View style={styles.FilterContainer}>
           <FilterButtonsNew filters={adjustedFilters} filterDetails={filterDetails} showViewAll={false} applyFilter={applyFilter} />
         </View>
