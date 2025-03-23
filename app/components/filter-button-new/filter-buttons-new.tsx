@@ -70,25 +70,25 @@ export const FilterButtonsNew: FunctionComponent<FilterButtonsProps> = (props) =
       })),
     [filters, filterDetails, isFocused]
   )
-  useEffect(() => {
-    // Identify which filter is the "current week" filter
-    const currentWeekFilter = filters.find(filter => filter.key === 'weekly') // Replace 'current_week' with your actual key
+  // useEffect(() => {
+  //   // Identify which filter is the "current week" filter
+  //   const currentWeekFilter = filters.find(filter => filter.key === 'weekly') // Replace 'current_week' with your actual key
 
-    if (currentWeekFilter) {
-      const newFilterState = {}
+  //   if (currentWeekFilter) {
+  //     const newFilterState = {}
 
-      // First set all to false
-      filters.forEach(filter => {
-        newFilterState[filter.key] = false
-      })
+  //     // First set all to false
+  //     filters.forEach(filter => {
+  //       newFilterState[filter.key] = false
+  //     })
 
-      // Then set current week to true
-      newFilterState[currentWeekFilter.key] = true
+  //     // Then set current week to true
+  //     newFilterState[currentWeekFilter.key] = true
 
-      // Apply the filter
-      applyFilter(newFilterState)
-    }
-  }, [filters, applyFilter, isFocused])
+  //     // Apply the filter
+  //     applyFilter(newFilterState)
+  //   }
+  // }, [filters, applyFilter, isFocused])
 
   const filterOrder = useMemo(() => filterValues.map((filter) => filter.order).join(''), [filterValues])
 
