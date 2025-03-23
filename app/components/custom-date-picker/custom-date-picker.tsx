@@ -61,6 +61,7 @@ export const useDateRangeStore = create<IDateRangeDetails>()(
       set((state) => {
         state.startDate = null
         state.endDate = null
+        state.displayedDate = moment()
       })
     }
   }))
