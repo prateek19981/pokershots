@@ -1,1 +1,1 @@
-export * from './community-cards'
+export { CommunityCards } from './community-cards'
