@@ -4,12 +4,14 @@ import { styles } from './odds-calculator.styles'
 import { webStyles } from './odds-calculator-web.styles.ts'
 import { BottomCardsLayout, CustomFastText, CustomImage, CustomTouchableOpacity } from '@poker-shots/components'
 import { getImage } from '@poker-shots/assets'
-import { PlayerCards } from './player-cards/player-cards.tsx'
+import { PlayerCards } from './player-cards'
 import { useGamePoints } from './layout/use-game-points.tsx'
 import { useTutorialStore } from '../../store/tutorial-store.ts'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { APIResult } from '@poker-shots/types'
 import { useSharedValue, withTiming } from 'react-native-reanimated'
+import { CommunityCards } from './community-cards'
+import { Api } from '@poker-shots/services'
 
 const PERIMETER_POINTS_COUNT = 100
 const NUMBER_OF_SEATS = 6
@@ -272,9 +274,16 @@ export const OddsCalculator = () => {
         showTutorialStat={showTutorialStat && showTutorial}
       />
       <CustomImage source={getImage('game_table_desktop')} style={webStyles.WebTableContainer} resizeMode="contain" pointerEvents="none" />
-      <CustomTouchableOpacity activeOpacity={0.6} style={styles.ResetButtonContainer} onPress={resetTable}>
+      <CustomTouchableOpacity activeOpacity={0.6} style={webStyles.ResetButtonContainer} onPress={resetTable}>
         <CustomFastText style={styles.ResetText}>Reset</CustomFastText>
       </CustomTouchableOpacity>
+      <CommunityCards
+        communityCards={communityCards}
+        selectedCommunityCardPosition={selectedCommunityCardPosition}
+        onEmptyCardSelect={handleEmptyCommunityCardSelect}
+        communityCardsRefs={communityCardsRefs}
+        showTutorial={showTutorial}
+      />
       <BottomCardsLayout
         onCardSelect={handleCardSelect}
         playerCards={playerCards}

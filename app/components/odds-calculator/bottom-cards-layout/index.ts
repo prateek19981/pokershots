@@ -1,1 +1,1 @@
-export * from './bottom-cards-layout'
+export { BottomCardsLayout } from './bottom-cards-layout'

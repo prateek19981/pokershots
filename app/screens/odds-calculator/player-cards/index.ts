@@ -1,1 +1,1 @@
-export * from './player-cards'
+export { PlayerCards } from './player-cards'
