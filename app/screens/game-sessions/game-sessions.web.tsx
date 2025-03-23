@@ -334,7 +334,7 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
       <WebHeader title={isTournament ? 'Tournament Sessions' : 'Cash Game Sessions'} />
       <View style={styles.container}>
         <View style={styles.FilterContainer}>
-          <FilterButtonsNew filters={adjustedFilters} filterDetails={filterDetails} showViewAll={false} applyFilter={applyFilter} />
+          <FilterButtonsNew multiSelectAllowed={false} filters={[...adjustedFilters]} filterDetails={filterDetails} showViewAll={false} applyFilter={applyFilter} />
         </View>
       </View>
       <ScrollView contentContainerStyle={styles.gameSessionContainer}>
