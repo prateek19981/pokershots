@@ -34,7 +34,7 @@ pipelines:
           deployment: staging
           oidc: true
           <<: *deploy
-    tags:
+  tags:
     # Tags with version-* will be  published
     version-*:
       - step:
