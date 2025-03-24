@@ -111,7 +111,6 @@ export const HandTaggingModal: React.FC<IHandTaggingModalProps> = (props: IHandT
           <View style={{ backgroundColor: colors.palette.white, width: '100%' }}>
             <View style={styles.ModalContent}>
               <View style={styles.ModalHeader}>
-                {/* <HandTaggingModalTagIcon width={24} height={24} /> */}
                 <Text style={styles.ModalTitle}>Add Hand to existing tags</Text>
               </View>
               <View style={styles.TagsContainer}>

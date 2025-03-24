@@ -231,7 +231,7 @@ export const AnalyseTaggedHands = () => {
   //TODO: [Chirayu] Icons have bg behind
   const ScreenHeaderRightComponent = () => (
     <CustomTouchableOpacity style={webStyles.EditIcon} onPress={onOpenReorderModal}>
-      <SVGS.EditIcon />
+      <SVGS.EditIcon  />
       <Text style={styles.EditIconText}>{'Edit/Reorder'}</Text>
     </CustomTouchableOpacity>
   )

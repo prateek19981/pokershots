@@ -198,7 +198,7 @@ export const ReorderModal = (props) => {
     return (
       <View key={index} style={styles.TagItem}>
         <View style={styles.TagNameContainer}>
-          <CustomImage source={getImage('tag_icon')} resizeMode="contain" style={styles.TagIcon} />
+          <CustomImage source={getImage(!isInternalTag ? 'tag_icon' : 'pb_logo')} resizeMode="contain" style={styles.TagIcon} />
           <Text style={styles.TagText}>{updatedTitle}</Text>
         </View>
         <View style={styles.ActionContainer}>

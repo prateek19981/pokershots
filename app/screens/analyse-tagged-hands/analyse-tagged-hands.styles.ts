@@ -77,7 +77,9 @@ export const styles = StyleSheet.create({
   },
 
   EditIconText: {
-    color: colors.palette.white
+    color: colors.palette.white,
+    fontSize: 12,
+    fontWeight: '500'
   },
 
   FlatListContainer: {

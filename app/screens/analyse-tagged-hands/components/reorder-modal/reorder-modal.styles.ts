@@ -32,7 +32,6 @@ export const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: colors.palette.greyE9E,
     borderRadius: 8,
-    marginLeft: 12,
     height: 48
   },
 
