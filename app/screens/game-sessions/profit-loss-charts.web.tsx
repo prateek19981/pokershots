@@ -153,7 +153,7 @@ export const ProfitLossChart = ({
       labelsLength: profitLossData?.labels?.length,
       isEmptyData
     })
-    const lineChartWidth =  700
+    const lineChartWidth =  900
     return isLoading
       ? (
         <ShimmerCardLoader />
