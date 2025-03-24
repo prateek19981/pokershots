@@ -81,6 +81,7 @@ export const webStyles = StyleSheet.create({
     padding: 16,
     display: 'flex',
     flexDirection: 'column',
+    gap: 8,
     cursor: 'pointer'
   } as ViewStyle
 
