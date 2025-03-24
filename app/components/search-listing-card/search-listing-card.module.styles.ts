@@ -31,8 +31,8 @@ export const styles = {
     marginRight: 16
   },
   TopRanks: {
-    width: 36,
-    height: 36,
+    width: 32,
+    height: 32,
     alignItems: 'center',
     justifyContent: 'center'
   },
@@ -52,8 +52,8 @@ export const styles = {
     width: 180
   },
   AvatarContainer: {
-    width: 48,
-    height: 48,
+    width: 32,
+    height: 32,
     borderRadius: 24,
     overflow: 'hidden',
     justifyContent: 'center',
@@ -68,18 +68,20 @@ export const styles = {
     marginLeft: 12
   },
   UserName: {
-    fontWeight: 'bold',
-    fontSize: 16,
-    color: '#333333'
+    fontWeight: '600',
+    fontSize: 12,
+    color: colors.palette.grey373
   },
   StateName: {
     width: 82,
     fontSize: 14,
-    color: '#666666'
+    color: colors.palette.greyA6A,
+    fontWeight: '400',
+    lineHeight: 14
   },
   SkillScore: {
-    fontWeight: 'bold',
-    fontSize: 18,
-    color: '#333333'
+    fontWeight: '600',
+    fontSize: 14,
+    color: colors.palette.blue67
   }
 }
