@@ -41,7 +41,15 @@ export const styles = StyleSheet.create({
     position: 'absolute',
     top: 0,
     left: 0,
-    right: 0
+    right: 0,
+    position: 'relative',
+    borderBottomWidth: 1,
+    borderBottomColor: 'rgba(0, 0, 0, 0.1)',
+    shadowColor: colors.palette.shadowColor,
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.05,
+    shadowRadius: 6,
+    elevation: 2 //
   } as ViewStyle,
 
   SummaryContainer: {
@@ -182,6 +190,7 @@ export const styles = StyleSheet.create({
   },
   container: {
     zIndex: 100
+
   },
   ListHeaderContainer: {
     marginTop: HEADER_HEIGHT + 9,

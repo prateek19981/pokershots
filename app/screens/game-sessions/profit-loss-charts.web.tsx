@@ -102,7 +102,7 @@ export const ProfitLossChart = ({
     queryKey: [`cashgame-profit-loss-${startDate}-${endDate}-${type}-${isBB}-${sessionId}-${tournamentId}-${isEvChart}-${isTournament}}`],
     queryFn: isTournament ? fetchProfitLossDataTournament : fetchProfitLossData,
     onSuccess: (data) => {
-      console.log('ProfitLoss API Response:', { 
+      console.log('ProfitLoss API Response:', {
         labels: data?.labels?.length,
         graphData: data?.graphData?.length,
         isLoading
@@ -146,8 +146,8 @@ export const ProfitLossChart = ({
     </View>
   )
   const ChartComponent = useMemo(() => {
-    console.log('ChartComponent Render:', { 
-      isLoading, 
+    console.log('ChartComponent Render:', {
+      isLoading,
       hasData: !!profitLossData,
       labelsLength: profitLossData?.labels?.length,
       isEmptyData

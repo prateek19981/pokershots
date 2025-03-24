@@ -1,4 +1,5 @@
 import BackIcon from './back-icon.svg.tsx'
+import ArrowRight from './arrow-right.svg.tsx'
 import CashGames from './cash-multiple.svg.tsx'
 import HandsPlayed from './hands-played.svg.tsx'
 import HeaderBackIcon from './header-back.svg.tsx'
@@ -81,5 +82,6 @@ export const SVGS = {
   PokerShots,
   Weboverview,
   WebDefaultIcon,
-  HeaderRightIcon
+  HeaderRightIcon,
+  ArrowRight
 }
