@@ -352,7 +352,7 @@ export const SessionDetails: React.FC = () => {
   return (
     <>
       <ScrollView style={styles.mainContainer}>
-        <WebHeader title={'Sessions Details'}/>
+        <WebHeader title={'Sessions Details'} shouldSHowBackButton={true}/>
         {HandsListingContainer}
         {ModalComponent}
       </ScrollView>

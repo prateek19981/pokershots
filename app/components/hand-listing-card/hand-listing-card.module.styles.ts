@@ -266,6 +266,10 @@ export const styles = StyleSheet.create({
     fontFamily: fonts.regular
   },
 
+  CloseCrossIcon: {
+    fontFamily: fonts.regular
+  },
+
   TagHolderSelected: {
     flexDirection: 'row',
     justifyContent: 'center',

@@ -41,7 +41,7 @@ import { buyInFilterValues } from '../../components/sorting-filter-modal/sorting
 import { FilterButton } from '@poker-shots/components'
 import { ScrollView } from 'react-native-gesture-handler'
 
-const INFO_BOX_WIDTH = '24%'
+const INFO_BOX_WIDTH = '23.5%'
 const INFO_BOX_HEIGHT = 98
 const useFilterStore = create<FilterStore>()(
   immer((set) => ({
@@ -294,14 +294,14 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
         showTimePlayed={false}
         infoBoxes={sessionsInfoBoxData}
         showHomeDetailsContainer={false}
-        customHomeDetailCardStyle={{...styles.Padding, ...{  marginTop: 80,
+        customHomeDetailCardStyle={{...styles.Padding, ...{  marginTop: 32,
           width: '100%' }}}
         isTournament={isTournament}
       />
     )
   const renderListHeaderComponents = () => (
     <View style={styles.ListHeaderContainer}>
-      <View style={{paddingBottom: '32px'}}>
+      <View>
         {HomeDetailComponent}
       </View>
       <ProfitLossChart
@@ -331,7 +331,7 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
 
   return (
     <View style={styles.mainContainer}>
-      <WebHeader title={isTournament ? 'Tournament Sessions' : 'Cash Game Sessions'} />
+      <WebHeader title={isTournament ? 'Tournament Sessions' : 'Cash Game Sessions'}  shouldSHowBackButton={true}/>
       <View style={styles.container}>
         <View style={styles.FilterContainer}>
           <FilterButtonsNew multiSelectAllowed={false} filters={[...adjustedFilters]} filterDetails={filterDetails} showViewAll={false} applyFilter={applyFilter} />

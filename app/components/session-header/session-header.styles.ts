@@ -7,7 +7,10 @@ export const styles = StyleSheet.create({
     width: '100%',
     paddingVertical: Device.verticalScale(4),
     backgroundColor: colors.palette.blueF4,
-    paddingHorizontal: Device.horizontalScale(12)
+    paddingHorizontal: Device.horizontalScale(12),
+    borderBottomWidth: 0.5, // Add this
+    borderBottomColor: colors.palette.greyD3D, // Adjust color as per your design
+    paddingBottom: 8 //
   } as ViewStyle,
 
   GameFormatContainer: {

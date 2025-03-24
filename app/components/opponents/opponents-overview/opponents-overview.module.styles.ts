@@ -23,7 +23,7 @@ export const webStyles = StyleSheet.create({
   Title: {
     fontSize: 16,
     fontWeight: '600',
-    marginHorizontal: 16,
+    marginRight: 16,
     marginTop: 24,
     marginBottom: 8
   }

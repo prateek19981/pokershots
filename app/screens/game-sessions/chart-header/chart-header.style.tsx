@@ -8,10 +8,13 @@ const TOGGLE_WIDTH = 60
 export const styles = StyleSheet.create({
   container: {
     padding: 16,
-    backgroundColor: colors.palette.white,
+    backgroundColor: colors.palette.white
+  },
+  extendedConatiner: {
     borderTopColor: colors.palette.grayBE4,
     borderTopWidth: 1
   },
+
   fullScreenContainer: {
     width: Device.screenHeight,
     marginTop: 32
@@ -104,7 +107,11 @@ export const styles = StyleSheet.create({
     color: colors.palette.black80
   },
   evChartCheckbox: {
-    padding: 0
+    padding: 0,
+    backgroundColor: colors.palette.transparent,
+    borderWidth: 0,
+    margin: 0,
+    paddingVertical: 8
   },
   InfoText: {
     fontFamily: fonts.medium,

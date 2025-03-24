@@ -9,7 +9,7 @@ export const webStyles = StyleSheet.create({
   },
 
   CustomInfoBoxContainerStyle: {
-    width: '24%',
+    width: '23.5%',
     marginRight: 16
   },
   CustomInfoBoxTitleStyle: {
@@ -47,6 +47,7 @@ export const webStyles = StyleSheet.create({
     width: '50%'
   },
   HandItemInfoContainer: {
+    marginTop: 88,
     width: '50%',
     position: 'relative',
     bottom: 47,

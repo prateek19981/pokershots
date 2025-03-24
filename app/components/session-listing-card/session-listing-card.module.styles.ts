@@ -23,7 +23,7 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     borderRadius: 2,
     width: Device.horizontalScale(30),
-    height: 20
+    height: 16
   } as ViewStyle,
 
   RankIconStyle: {
@@ -42,7 +42,8 @@ export const styles = StyleSheet.create({
   TopContainer: {
     paddingVertical: Device.verticalScale(4),
     paddingHorizontal: Device.horizontalScale(12),
-    position: 'relative'
+    position: 'relative',
+    height: 32
   } as ViewStyle,
 
   TopContainerGoldRank: {
@@ -178,7 +179,7 @@ export const styles = StyleSheet.create({
     fontSize: 16,
     fontWeight: '500',
     color: colors.palette.black80,
-    lineHeight: 11
+    lineHeight: 16
   } as TextStyle,
 
   GreenText: {
