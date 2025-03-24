@@ -8,6 +8,7 @@ import { useQuery } from '@tanstack/react-query'
 import { styles } from './qna-list.styles'
 import { APIResult } from '../../types/types'
 import Icon from '@expo/vector-icons/EvilIcons'
+import { getIsWeb } from '@poker-shots/utils'
 
 interface QnAListProps {
   tabName: string
@@ -23,6 +24,8 @@ export interface FAQItem {
 
 export const QnAList = (props: QnAListProps) => {
   const [activeSections, setActiveSections] = useState([])
+
+  const isWeb = getIsWeb()
 
   const fetchFAQnGlossary = async () => {
     const result = await Api.getFAQnGlossary({ filter: props.tabName || 'faq' })
@@ -86,7 +89,7 @@ export const QnAList = (props: QnAListProps) => {
 
   return (
     <ScrollView style={styles.Container}>
-      <View style={styles.FAQContainer}>
+      <View style={[styles.FAQContainer, isWeb && styles.EntendedFAQContainer]}>
         <Accordion
           sections={sections}
           activeSections={activeSections}
