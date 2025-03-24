@@ -1,6 +1,6 @@
 import { Api, AppConfig } from '@poker-shots/services'
 import { useQuery } from '@tanstack/react-query'
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { ProfitLossResponse } from './game-sessions.props'
 import { ButtonTypes, ProfitLossHeader } from './chart-header/chart-header'
 import { SVGS } from '@poker-shots/assets'
@@ -9,7 +9,7 @@ import React from 'react'
 import { Device } from '@poker-shots/utils'
 import moment from 'moment'
 import { styles } from './game-sessions.style'
-import { Text, View } from 'react-native'
+import { Dimensions, Text, View } from 'react-native'
 import { colors } from '@poker-shots/theme'
 import classes from './game-sessions.module.css'
 export const ProfitLossChart = ({
@@ -53,9 +53,10 @@ export const ProfitLossChart = ({
     }
   }
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     calculateWidth()
   }, [])
+
   const fetchProfitLossData = async (): Promise<ProfitLossResponse> => {
     const payload = {
       user_id: AppConfig.userId,
@@ -102,7 +103,7 @@ export const ProfitLossChart = ({
     queryKey: [`cashgame-profit-loss-${startDate}-${endDate}-${type}-${isBB}-${sessionId}-${tournamentId}-${isEvChart}-${isTournament}}`],
     queryFn: isTournament ? fetchProfitLossDataTournament : fetchProfitLossData,
     onSuccess: (data) => {
-      console.log('ProfitLoss API Response:', { 
+      console.log('ProfitLoss API Response:', {
         labels: data?.labels?.length,
         graphData: data?.graphData?.length,
         isLoading
@@ -146,13 +147,13 @@ export const ProfitLossChart = ({
     </View>
   )
   const ChartComponent = useMemo(() => {
-    console.log('ChartComponent Render:', { 
-      isLoading, 
+    console.log('ChartComponent Render:', {
+      isLoading,
       hasData: !!profitLossData,
       labelsLength: profitLossData?.labels?.length,
       isEmptyData
     })
-    const lineChartWidth = isExpanded ? Device.screenHeight : chartComponentWidth || Device.screenHeight - 330
+    const lineChartWidth =  500
     return isLoading
       ? (
         <ShimmerCardLoader />
