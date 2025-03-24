@@ -15,14 +15,14 @@
     border-left:1px solid rgba(4, 27, 103, 0.16);
     border-right:1px solid rgba(4, 27, 103, 0.16);
     height:100%;
-    padding:15px 8px;
+    padding:17px 8px;
     background-color: #FAFBFF;
 
 
 }
 
 .poy{
-    padding-left:16px;
+    padding-left:3px;
     padding-right: 8px;
 }
 
@@ -73,6 +73,7 @@
 
 .rightTitle
 {
+    margin-bottom: 10px;
 
 }
 

@@ -13,6 +13,7 @@ import {
 } from '@poker-shots/components'
 import { create } from 'zustand'
 import { immer } from 'zustand/middleware/immer'
+import WebHeader from '../../components/web-header'
 import {
   FILTERS,
   defaultFilterDetails,
@@ -300,7 +301,7 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
     )
   const renderListHeaderComponents = () => (
     <View style={styles.ListHeaderContainer}>
-      <View style={[{paddingBottom: '32px'}, { $$css: true, _: classes.wrapper }]}>
+      <View style={{paddingBottom: '32px'}}>
         {HomeDetailComponent}
       </View>
       <ProfitLossChart
@@ -330,13 +331,13 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
 
   return (
     <View style={styles.mainContainer}>
-      <ScreenHeader title={isTournament ? 'Tournament Sessions' : 'Cash Game Sessions'} />
-      <View style={[styles.container, { $$css: true, _: classes.wrapper }]}>
+      <WebHeader title={isTournament ? 'Tournament Sessions' : 'Cash Game Sessions'} />
+      <View style={styles.container}>
         <View style={styles.FilterContainer}>
-          <FilterButtonsNew filters={adjustedFilters} filterDetails={filterDetails} showViewAll={false} applyFilter={applyFilter} />
+          <FilterButtonsNew multiSelectAllowed={false} filters={[...adjustedFilters]} filterDetails={filterDetails} showViewAll={false} applyFilter={applyFilter} />
         </View>
       </View>
-      <ScrollView>
+      <ScrollView contentContainerStyle={styles.gameSessionContainer}>
         {renderListHeaderComponents()}
         <CustomFlashList
           data={gameSessionData}

@@ -1,4 +1,4 @@
-import React, { ReactElement, useCallback, useMemo, useState } from 'react'
+import React, { ReactElement, useCallback, useEffect, useMemo, useState } from 'react'
 import { View, Text } from 'react-native'
 import { styles } from './session-details.style'
 import { CustomFlashList, HandListingCard, CustomTouchableOpacity } from '@poker-shots/components'
@@ -22,6 +22,7 @@ import WebModal from '../../components/web-modal'
 import ReorderModal from '../analyse-tagged-hands/components/reorder-modal'
 import { HandTaggingModal } from '../../components/hand-listing-card/hand-tagging-modal/hand-listing-modal.web'
 import { TagCreationErrorModal } from '../../components/hand-listing-card/tag-creation-error-modal/tag-creation-error-modal.web'
+import { ScrollView } from 'react-native-gesture-handler'
 
 const HAND_SESSION_ITEM_HEIGHT = 178
 
@@ -100,6 +101,7 @@ export const SessionDetails: React.FC = () => {
   const isWeb = getIsWeb()
   type NavigationType = NativeStackNavigationProp<RootStackParamList, 'SessionDetails'>
   const navigation = useNavigation<NavigationType>()
+  const [isFirstSelected, setIsFirstSelected] = useState(true)
 
   const sessionData = JSON.parse(stringifiedSessionData) || {}
 
@@ -180,6 +182,7 @@ export const SessionDetails: React.FC = () => {
 
   const onClickHand = (data) => {
     setHandData(data)
+    setIsFirstSelected(false)
   }
 
   const fetchTournamentHandsList = async ({ pageParam }): Promise<HandDetailsResponse> => {
@@ -227,6 +230,12 @@ export const SessionDetails: React.FC = () => {
     return handsData
   }, [isTournament, tournamentHandsListPages, handsListPages])
 
+  useEffect(() => {
+    if (handsListData.length > 0 && Object.keys(handData).length === 0) {
+      setHandData(handsListData[0]._source)
+    }
+  }, [handsListData])
+
   const totalHandsCount = useMemo(() => {
     if (isTournament) {
       return tournamentHandsListPages?.pages?.[0]?.rec_count || ''
@@ -236,17 +245,22 @@ export const SessionDetails: React.FC = () => {
 
   const onHandItemPressed = useCallback(() => {
     // Navigate to hand info screen
+    console.log('hand item press')
   }, [])
 
-  const renderHandItem = useCallback(({ item }: { item: HandRecord }): React.ReactElement => {
+  const renderHandItem = useCallback(({ item, index }: { item: HandRecord }): React.ReactElement => {
+    console.log('inside render', index)
     if (!item) return <></>
     const handDataRecord = transformHandData(item)
+    console.log({handData})
+    console.log({item})
+    const isSelected = (isFirstSelected && index == 0) ? true : handData?.handId == item?._source?.hand_id
     return (
       <View style={styles.HandListItem}>
-        <HandListingCard data={handDataRecord} showHandPlayIcon={true} onItemPress={onHandItemPressed} onClickHandId={onClickHandId} isWeb={isWeb} onHandleHandClick={onClickHand} onBookmarkClick={onBookmarkClick} isTagBookmarked={isTagBookmarked} />
+        <HandListingCard data={handDataRecord} showHandPlayIcon={true} onItemPress={onHandItemPressed} onClickHandId={onClickHandId} isWeb={isWeb} onHandleHandClick={onClickHand} onBookmarkClick={onBookmarkClick} isTagBookmarked={isTagBookmarked} isSelected={isSelected} customSelectedCardArrow={{right: -2}} customSelectedCardArrowInner={{right: 1, transform: [{ scale: '1.47' }]}}/>
       </View>
     )
-  }, [])
+  }, [handData, isTagBookmarked, isWeb, onHandItemPressed])
 
   const ListHeader = ({ count }): ReactElement => (
     <View style={styles.WebHeaderContainer}>
@@ -327,6 +341,8 @@ export const SessionDetails: React.FC = () => {
           ListEmptyComponent={renderEmptyComponent}
           ListFooterComponent={renderFooterComponent}
           containerStyle={styles.HandItemContainer}
+          key={`hand-list-${handData?.hand_id}`}
+          extraData={[handData?.hand_id, isTagBookmarked]}
         />
         {((handData && Object.keys(handData).length !== 0)) && <View style={ styles.HandItemContainer}><HandInfo info={{handData: handData}} /></View>}
       </View>
@@ -335,11 +351,11 @@ export const SessionDetails: React.FC = () => {
 
   return (
     <>
-      <View style={styles.mainContainer}>
+      <ScrollView style={styles.mainContainer}>
         <WebHeader title={'Sessions Details'}/>
         {HandsListingContainer}
         {ModalComponent}
-      </View>
+      </ScrollView>
       <WebModal title='Edit/Reorder Tags' isOpen={isModalOpen} headerStyles={styles.ExtendedHeader} onClose={closeModal}>
         <ReorderModal data={tagsData} closeModal={closeModal} isFetching={isFetching}/>
       </WebModal>

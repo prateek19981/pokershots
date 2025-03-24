@@ -79,7 +79,7 @@ export const ProfitLossChart = ({
     const result = await Api.getProfitLossTournaments(payload)
     return result?.msg as ProfitLossResponse
   }
-  const getXTitle = (type) => {
+  const getXTitle = useMemo(() => (type) => {
     const handsCountTitleText = handsCount ? `Hands (${handsCount})` : ''
     if (isHands) {
       return handsCountTitleText
@@ -89,7 +89,7 @@ export const ProfitLossChart = ({
     } else {
       return handsCountTitleText
     }
-  }
+  }, [handsCount, isHands, sessionCount])
   const dateRange = useMemo(() => {
     if (startDate && endDate) {
       return `${moment(startDate)?.format('DD MMM')} - ${
@@ -99,9 +99,17 @@ export const ProfitLossChart = ({
     return ''
   }, [startDate, endDate])
   const { data: profitLossData, isLoading } = useQuery<ProfitLossResponse>({
-    queryKey: [`cashgame-profit-loss-${startDate}-${endDate}-${type}-${isBB}-${sessionId}-${tournamentId}-${isEvChart}`],
-    queryFn: isTournament ? fetchProfitLossDataTournament : fetchProfitLossData
+    queryKey: [`cashgame-profit-loss-${startDate}-${endDate}-${type}-${isBB}-${sessionId}-${tournamentId}-${isEvChart}-${isTournament}}`],
+    queryFn: isTournament ? fetchProfitLossDataTournament : fetchProfitLossData,
+    onSuccess: (data) => {
+      console.log('ProfitLoss API Response:', { 
+        labels: data?.labels?.length,
+        graphData: data?.graphData?.length,
+        isLoading
+      })
+    }
   })
+
   const isEmptyData = useMemo(() => profitLossData?.labels?.length === 0, [profitLossData])
   const average = useMemo(() => profitLossData?.avgProfitLoss, [profitLossData])
   const totalProfitLoss = useMemo(() => profitLossData?.formattedSumProfitLoss, [profitLossData])
@@ -127,7 +135,7 @@ export const ProfitLossChart = ({
         ],
       labels: profitLossData?.labels?.map((label) => `${label}`) ?? []
     }),
-    [profitLossData, isEvChartData, isEvChart]
+    [profitLossData, isEvChartData, isEvChart, sessionCount]
   )
 
   const ChartHeader = () => (
@@ -137,55 +145,58 @@ export const ProfitLossChart = ({
       </Text>
     </View>
   )
-  const ChartComponent = useMemo(
-    () =>
-    {
-      const lineChartWidth = isExpanded ? Device.screenHeight : chartComponentWidth || Device.screenHeight - 330
-      return (isLoading
-        ? (
-          <ShimmerCardLoader />
-        )
-        : (
-          <View style={[styles.ChartHeaderContainer, isExpanded && styles.verticalHeader,  isEvChartData ? styles.evChartHeaderContainer : { $$css: true, _: classes.HeaderContainer }]} ref={componentRef}>
-            <ProfitLossHeader
-              isShowTypeButton={isShowTypeButton}
-              isTournament={isTournament}
-              toggleBB={() => toggleBB((v) => !v)}
-              isBB={isBB}
-              type={type}
-              switchType={switchType}
-              dateRange={dateRange}
-              shouldShowHandsLabel={shouldShowHandsLabel}
-              isExpanded={isExpanded}
-              isEvChart={isEvChart}
-              setIsEvChart={setIsEvChart}
-              isEvChartData={isEvChartData}
-            />
-            {isEmptyData
-              ? (
-                <EmptyMessage />
-              )
-              : (
-                <CustomLineChart
-                  chartWidth={lineChartWidth}
-                  datasets={graphDataSet.datasets}
-                  labels={graphDataSet.labels}
-                  withShadow={true}
-                  yAxisSuffix={isBB ? 'BB' : '₹'}
-                  customChartStyle={styles.chartContainer}
-                  xTitle={getXTitle(type)}
-                  yTitle="y title"
-                  sessionCount={sessionCount}
-                  isLoading={isLoading}
-                  customHeader={ChartHeader}
-                  average={average}
-                  isExpanded={isExpanded}
-                  isEvChartData={isEvChartData}
-                />
-              )}
-          </View>
-        ))},
-    [isLoading, graphDataSet, isTournament, isBB, type, isEmptyData, isExpanded]
-  )
+  const ChartComponent = useMemo(() => {
+    console.log('ChartComponent Render:', { 
+      isLoading, 
+      hasData: !!profitLossData,
+      labelsLength: profitLossData?.labels?.length,
+      isEmptyData
+    })
+    const lineChartWidth = isExpanded ? Device.screenHeight : chartComponentWidth || Device.screenHeight - 330
+    return isLoading
+      ? (
+        <ShimmerCardLoader />
+      )
+      : (
+        <View style={[styles.ChartHeaderContainer, isExpanded && styles.verticalHeader,  isEvChartData ? styles.evChartHeaderContainer : { $$css: true, _: classes.HeaderContainer }]} ref={componentRef}>
+          <ProfitLossHeader
+            isShowTypeButton={isShowTypeButton}
+            isTournament={isTournament}
+            toggleBB={() => toggleBB((v) => !v)}
+            isBB={isBB}
+            type={type}
+            switchType={switchType}
+            dateRange={dateRange}
+            shouldShowHandsLabel={shouldShowHandsLabel}
+            isExpanded={isExpanded}
+            isEvChart={isEvChart}
+            setIsEvChart={setIsEvChart}
+            isEvChartData={isEvChartData}
+          />
+          {isEmptyData
+            ? (
+              <EmptyMessage />
+            )
+            : (
+              <CustomLineChart
+                chartWidth={lineChartWidth}
+                datasets={graphDataSet.datasets}
+                labels={graphDataSet.labels}
+                withShadow={true}
+                yAxisSuffix={isBB ? 'BB' : '₹'}
+                customChartStyle={styles.chartContainer}
+                xTitle={getXTitle(type)}
+                yTitle="y title"
+                sessionCount={sessionCount || handsCount}
+                isLoading={isLoading}
+                customHeader={ChartHeader}
+                average={average}
+                isExpanded={isExpanded}
+                isEvChartData={isEvChartData}
+              />
+            )}
+        </View>
+      )
+  }, [isLoading, graphDataSet, isTournament, isBB, type, isEmptyData, isExpanded, sessionCount, handsCount, isHands, getXTitle, chartComponentWidth, isEvChartData, isEvChart, shouldShowHandsLabel, dateRange, average])
   return <>{ChartComponent}</>
 }

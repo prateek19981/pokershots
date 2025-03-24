@@ -57,12 +57,14 @@ interface HandListingCardProps {
   onBookmarkClick?: any
   onClickHandId?: (handId: string) => void
   isSelected?: boolean
+  customSelectedCardArrow?: object
+  customSelectedCardArrowInner?: object
 }
 
 type NavigationType = NativeStackNavigationProp<RootStackParamList, 'HandInfoScreen'>
 
 export const HandListingCard = (props: HandListingCardProps): JSX.Element => {
-  const { data, showHandPlayIcon, onItemPress, onHandPlayPress, isWeb, onHandleHandClick = () => {}, onClickHandId = null, isTagBookmarked, onBookmarkClick, isSelected} = props
+  const { data, showHandPlayIcon, onItemPress, onHandPlayPress, isWeb, onHandleHandClick = () => {}, onClickHandId = null, isTagBookmarked, onBookmarkClick, isSelected, customSelectedCardArrow, customSelectedCardArrowInner} = props
   const {
     handId,
     startDateTime,
@@ -238,7 +240,7 @@ export const HandListingCard = (props: HandListingCardProps): JSX.Element => {
           {/* Replay Hand Section */}
           {showHandPlayIcon
             ? (
-              <CustomTouchableOpacity hitSlop={HAND_HISTORY_HIT_SLOP} style={styles.HandPlayButton} onPress={onHandPlayPressed}>
+              <CustomTouchableOpacity hitSlop={HAND_HISTORY_HIT_SLOP} style={styles.HandPlayButton}>
                 {fetchingReplayerData
                   ? (
                     <ActivityIndicator size={'small'} />
@@ -290,8 +292,8 @@ export const HandListingCard = (props: HandListingCardProps): JSX.Element => {
       />
       {isSelected && (
         <>
-          <View style={styles.SelectedCardArrow} />
-          <View style={styles.SelectedCardArrowInner} />
+          <View style={{...styles.SelectedCardArrow, ...customSelectedCardArrow}} id="arrow"/>
+          <View style={{...styles.SelectedCardArrowInner, ...customSelectedCardArrowInner}} />
         </>
       )}
     </>

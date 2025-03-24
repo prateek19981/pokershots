@@ -89,7 +89,7 @@ export const ProfitLossChart = ({
   }, [startDate, endDate])
 
   const { data: profitLossData, isLoading } = useQuery<ProfitLossResponse>({
-    queryKey: [`cashgame-profit-loss-${startDate}-${endDate}-${type}-${isBB}-${sessionId}-${tournamentId}-${isEvChart}`],
+    queryKey: [`cashgame-profit-loss-${startDate}-${endDate}-${type}-${isBB}-${sessionId}-${tournamentId}-${isEvChart}-${isTournament}`],
     queryFn: isTournament ? fetchProfitLossDataTournament : fetchProfitLossData
   })
 
@@ -176,7 +176,7 @@ export const ProfitLossChart = ({
             customChartStyle={styles.chartContainer}
             xTitle={getXTitle(type)}
             yTitle="y title"
-            sessionCount={sessionCount}
+            sessionCount={sessionCount || handsCount}
             isLoading={isLoading}
             customHeader={ChartHeader}
             average={average}

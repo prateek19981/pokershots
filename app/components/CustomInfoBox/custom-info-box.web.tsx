@@ -11,7 +11,7 @@ export interface InfoBoxItemInterface {
   value: string | number | null
   backgroundColor: string
   height?: number
-  width?: number
+  width?: string | number
   chipContent?: string | number | null
   isTopHand?: boolean
   customInfoBoxContainerStyle?: StyleProp<ViewStyle>
@@ -97,7 +97,7 @@ export const CustomInfoBox: FC<CustomInfoBoxProps> = (props) => {
                   isTopHand={infoBox?.isTopHand}
                   isDecorator={infoBox?.isDecorator}
                   height={infoBox?.height}
-                  width={330}
+                  width={'30%'}
                   backgroundColor={infoBox?.backgroundColor}
                   customInfoBoxContainerStyle={infoBox?.customInfoBoxContainerStyle}
                   customInfoBoxTitleStyle={infoBox?.customInfoBoxTitleStyle}
@@ -114,7 +114,7 @@ export const CustomInfoBox: FC<CustomInfoBoxProps> = (props) => {
                   isTopHand={infoBox?.isTopHand}
                   isDecorator={infoBox?.isDecorator}
                   height={infoBox?.height}
-                  width={330}
+                  width={'30%'}
                   backgroundColor={infoBox?.backgroundColor}
                   customInfoBoxContainerStyle={infoBox?.customInfoBoxContainerStyle}
                   customInfoBoxTitleStyle={infoBox?.customInfoBoxTitleStyle}

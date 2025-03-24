@@ -4,7 +4,7 @@ import { HEADER_HEIGHT } from '../../components/screen-header/screen-header.styl
 import { Device } from '../../utils/device'
 
 export const CARD_ASPECT_RATIO = 32 / 48
-export const CARD_WIDTH = 30 * Device.tableScale
+export const CARD_WIDTH = Device.isWeb ? 15 * Device.tableScale : 30 * Device.tableScale
 export const CARD_HEIGHT = CARD_WIDTH / CARD_ASPECT_RATIO
 const BOTTOM_CARDS_LAYOUT_HEIGHT =
   //    Cards layout height
@@ -29,10 +29,12 @@ export const styles = StyleSheet.create({
     marginTop: 16,
     alignItems: 'center'
   } as ViewStyle,
+
   SelectedCardStyle: {
     width: 100,
     height: 150
   } as ViewStyle,
+
   NoCardText: {
     fontSize: 16,
     color: '#888'

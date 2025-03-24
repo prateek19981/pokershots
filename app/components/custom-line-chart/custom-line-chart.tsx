@@ -84,20 +84,23 @@ const decorator = (chartWidth: number, chartHeight: number, datasets: any[], ave
 
 export const CustomLineChart = (props: CustomLineChartProps) => {
   const {
+    chartWidth = screenWidth,
     datasets = [],
     labels = [],
     withShadow = false,
-    chartWidth = screenWidth,
-    chartHeight = 220,
     yAxisSuffix = '',
-    yAxisLabel = '',
     customChartStyle = {},
-    customChartConfig = defaultChartConfig,
     xTitle = '',
-    average = 0,
+    yTitle = '',
+    sessionCount = 0,
+    isLoading = false,
     customHeader = null,
+    average = 0,
     isExpanded = false,
-    isEvChartData = false
+    isEvChartData = false,
+    customChartConfig = defaultChartConfig,
+    chartHeight = 220,
+    yAxisLabel = ''
   } = props
 
   const chartConfig = isEvChartData ? {...customChartConfig, propsForDots: {
@@ -106,7 +109,6 @@ export const CustomLineChart = (props: CustomLineChartProps) => {
     strokeWidth: 1
   }
   } : customChartConfig
-
   return (
     <View style={[styles.contentContainerStyle, isExpanded && {width: chartWidth}]}>
       {customHeader?.()}
@@ -129,7 +131,7 @@ export const CustomLineChart = (props: CustomLineChartProps) => {
           decorator={decorator(chartWidth, chartHeight, datasets, average)}
         />
       </ScrollView>
-      <Text style={[styles.textStyle, styles.containerStyles]}>{xTitle ? xTitle : <ActivityIndicator />}</Text>
+      <Text style={[styles.textStyle, styles.containerStyles]}>{sessionCount > 0 ? xTitle : <ActivityIndicator />}</Text>
     </View>
   )
 }

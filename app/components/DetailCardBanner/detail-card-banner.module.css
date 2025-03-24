@@ -8,3 +8,25 @@
     
 
 }
+
+.BannerContentContainer
+{
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    width:100%;
+    height:100%;
+    background-color: rgba(194, 114, 21, 0.04);
+    padding:0px;
+    margin:0
+
+}
+
+.BannerContent {
+    display: flex;
+    padding: 0px 16px;
+    flex-direction: column;
+    align-items: 'flex-start';
+    gap: 8px
+  }

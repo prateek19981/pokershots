@@ -26,13 +26,14 @@ export const DetailCardBanner: React.FC<IDetailCardBannerProps> = (props) => {
     customBannerTitleStyle,
     customBannerSubTitleStyle,
     customBannerImageStyle,
-    customBannerContainerHeight
+    customBannerContainerHeight = '45%',
+    customBannerContent = {}
   } = props
   return (
     <View style={[{ $$css: true, _: classes.BannerContainer }, {height: customBannerContainerHeight}]}>
       <Image source={getImage('banner_decorator')} style={styles.BannerDecoratorImage} />
-      <View style={styles.BannerContentContainer}>
-        <View style={styles.BannerContent}>
+      <View style={[styles.BannerContentContainer, { $$css: true, _: classes.BannerContentContainer }]}>
+        <View style={[styles.BannerContent, { $$css: true, _: classes.BannerContent }, customBannerContent]}>
           <View>
             <Text style={[styles.BannerTitle, customBannerTitleStyle]}>{bannerTitle}</Text>
             <Text style={[styles.BannerSubTitle, customBannerSubTitleStyle]}>{bannerSubTitle}</Text>

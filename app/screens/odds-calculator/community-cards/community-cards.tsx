@@ -2,10 +2,11 @@ import React, { useCallback, useEffect } from 'react'
 import { View } from 'react-native'
 import Animated, { interpolate, useAnimatedStyle } from 'react-native-reanimated'
 import { NUMBER_OF_COMMUNITY_CARDS, styles } from './community-cards.styles'
-import { CustomImage, CustomTouchableOpacity, CustomFastText, measureComponent } from '@poker-shots/components'
+import { CustomImage, CustomTouchableOpacity, CustomFastText } from '@poker-shots/components'
+import { measureComponent } from '../../../components/odds-calculator/bottom-cards-layout/bottom-cards-layout.tsx'
 import { getImage } from '../../../assets/images'
 import { Device } from '../../../utils/device'
-import { DelayedCardView } from '../player-cards'
+import { DelayedCardView } from '../player-cards/player-cards.tsx'
 
 interface CommunityCardProps {
   communityCards: string[]

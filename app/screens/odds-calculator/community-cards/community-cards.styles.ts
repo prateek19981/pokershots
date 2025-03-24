@@ -17,7 +17,7 @@ export const styles = StyleSheet.create({
   },
   CommunityCardsContainer: {
     position: 'absolute',
-    top: Device.tableHeight / 2.6 + HEADER_HEIGHT,
+    top: Device.isWeb ? Device.tableHeight / 4.4 : Device.tableHeight / 2.6 + HEADER_HEIGHT,
     alignSelf: 'center',
     justifyContent: 'center',
     flexDirection: 'row',

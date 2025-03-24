@@ -20,7 +20,7 @@ export const OverViewHeader = (props) => {
       <div id="img">
         <img src={profilePicture.uri} width={28} height={28}/>
       </div>
-      <div className={classes.rightTitle}>{username}</div>
+      <span className={classes.rightTitle}>{username}</span>
 
     </div>
   </div>}

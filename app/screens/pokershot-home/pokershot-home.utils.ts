@@ -129,7 +129,9 @@ export const getTournamentInfoOverviewBoxDataCurrent = ({
       customBannerSubTitleStyle,
       customBannerImageStyle,
       height: '100%',
-      showBanner: true
+      showBanner: true,
+      customBannerContainerHeight: '100%',
+      customBannerContent: {paddingHorizontal: 16, paddingVertical: 3}
     }
 
   ]

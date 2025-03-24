@@ -64,7 +64,7 @@ const InfoBoxItem = (props: InfoBoxItemInterface) => {
 
   const customStyles = { height, width, backgroundColor }
   return (
-    <View style={[webStyles.InfoBoxOverview, customStyles, customInfoBoxContainerStyle]}>
+    <View style={[webStyles.InfoBoxOverview, customStyles, customInfoBoxContainerStyle]} id="three">
       <View style={webStyles.Content}>
         <Text style={[webStyles.InfoBoxTitle, customInfoBoxTitleStyle]}>{title}</Text>
         {!!chipContent && (
@@ -107,6 +107,8 @@ const RenderItem = ({ item }) => {
           bannerSubTitle={item?.bannerSubTitle}
           bannerImage={getImage(item?.bannerImage)}
           showCheckoutButtonInBanner={item?.showCheckoutButtonInBanner}
+          customBannerContainerHeight={item?.customBannerContainerHeight}
+          customBannerContent={item?.customBannerContent}
         />)
     )
   }
@@ -115,7 +117,7 @@ const RenderItem = ({ item }) => {
 
 // Component to render a column of items
 const InfoBoxColumn = ({ columnItems }) => (
-  <View style={webStyles.InfoBoxColumn}>
+  <View style={webStyles.InfoBoxColumn} id="one">
     {columnItems.map((item, index) => (
       <RenderItem key={`item-${index}`} item={item} />
     ))}

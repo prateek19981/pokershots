@@ -82,7 +82,7 @@ export const CashComponentSection: React.FC<CashComponentSectionProps> = ({ sect
                   })
                 }
                 timePlayed={getTimePlayer(playerData)}
-                infoBoxes={getTournamentInfoOverviewBoxDataCurrent({data: playerData})}
+                infoBoxes={getTournamentInfoOverviewBoxDataCurrent({data: tournamentSummaryData})}
                 bannerTitle={TOURNAMENT_BANNER.title}
                 bannerSubTitle={TOURNAMENT_BANNER.subTitle}
                 bannerImage={getImage(TOURNAMENT_BANNER.image)}
@@ -125,7 +125,7 @@ export const CashComponentSection: React.FC<CashComponentSectionProps> = ({ sect
                 showBanner={true}
                 onPress={() =>
                   navigateToSessionDetails({
-                    isTournament: false,
+                    isTournament: true,
                     isLast: true
                   })
                 }
