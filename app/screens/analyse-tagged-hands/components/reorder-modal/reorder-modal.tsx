@@ -203,24 +203,32 @@ export const ReorderModal = (props) => {
         </View>
         <View style={styles.ActionContainer}>
           <CustomTouchableOpacity
-            style={[styles.ActionButton, isInternalTag && styles.DisabledSVG]}
+            style={styles.ActionButton}
             onPress={() => {
               setIsEditModalOpen(true)
               return handleTagUpdates(item, 'edit')
             }}
             disabled={isInternalTag}
           >
-            <CustomImage source={getImage('edit_icon')} resizeMode="contain" style={styles.TagIcon} />
+            {isInternalTag
+              ? <View style={styles.IconContainer}>
+                <SVGS.DisabledEditIcon />
+              </View>
+              : <CustomImage source={getImage('edit_icon')} resizeMode="contain" style={styles.TagIcon} />}
           </CustomTouchableOpacity>
           <CustomTouchableOpacity
-            style={[styles.ActionButton, isInternalTag && styles.DisabledSVG]}
+            style={styles.ActionButton}
             onPress={() => {
               setIsDeleteModalOpen(true)
               return handleTagUpdates(item, 'delete')
             }}
             disabled={isInternalTag}
           >
-            <CustomImage source={getImage('delete_icon')} resizeMode="contain" style={styles.TagIcon} />
+            {isInternalTag
+              ? <View style={styles.IconContainer}>
+                <SVGS.DisabledDeleteIcon />
+              </View>
+              : <CustomImage source={getImage('delete_icon')} resizeMode="contain" style={styles.TagIcon} />}
           </CustomTouchableOpacity>
           <CustomTouchableOpacity style={styles.DragButton} onPressIn={drag}>
             <SVGS.DragIcon />
