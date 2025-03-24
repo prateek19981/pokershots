@@ -42,7 +42,7 @@ export const webStyles = StyleSheet.create({
     marginBottom: 16
   },
   ListContainer: {
-    marginTop: 16
+    marginTop: 8
   },
   CompareHeader: {
     shadowColor: colors.palette.gray00,

@@ -8,7 +8,8 @@ export const webStyles = StyleSheet.create({
   CardContainer: {
     backgroundColor: colors.palette.white,
     borderRadius: 16,
-    padding: 16,
+    paddingHorizontal: 16,
+    paddingVertical: 8,
     flexDirection: 'column',
     width: '100%'
   },
@@ -17,8 +18,9 @@ export const webStyles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'flex-start',
     width: '100%',
-    marginBottom: 16,
-    position: 'relative'
+    marginBottom: 12,
+    position: 'relative',
+    height: 24
   },
   UserAvatar: {
     width: 28,
@@ -50,7 +52,8 @@ export const webStyles = StyleSheet.create({
     flexDirection: 'row',
     width: '100%',
     justifyContent: 'space-between',
-    alignItems: 'center'
+    alignItems: 'center',
+    height: 48
   },
   StatItem: {
     alignItems: 'center',
