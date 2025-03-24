@@ -246,42 +246,38 @@ export const ReorderModal = (props) => {
   }
 
   const hasChanged = JSON.stringify(prevData) !== JSON.stringify(draggableData)
-  if (isFetching){
-    return (
-      <ListShimmerCardLoader />
-    )
+  if (isFetching) {
+    return <ListShimmerCardLoader />
   }
   return (
     <View style={{ $$css: true, _: classes.reorderModalContainerWrapper }}>
-      {isWeb
-        ? (
-          <ScrollView>
-            <DraggableFlatList
-              data={draggableData || []}
-              renderItem={renderItem}
-              activationDistance={10}
-              onDragEnd={({ data }) => setDraggableData(data)}
-              keyExtractor={(item, index) => `${index}_${item.id}`}
-              contentContainerStyle={styles.TagContainer}
-              showsVerticalScrollIndicator={false}
-              ListEmptyComponent={EmptyView}
-            />
-          </ScrollView>
-        )
-        : (
-          <View>
-            <DraggableFlatList
-              data={draggableData || []}
-              renderItem={renderItem}
-              activationDistance={10}
-              onDragEnd={({ data }) => setDraggableData(data)}
-              keyExtractor={(item, index) => `${index}_${item.id}`}
-              contentContainerStyle={styles.TagContainer}
-              showsVerticalScrollIndicator={false}
-              ListEmptyComponent={EmptyView}
-            />
-          </View>
-        )}
+      {isWeb ? (
+        <ScrollView>
+          <DraggableFlatList
+            data={draggableData || []}
+            renderItem={renderItem}
+            activationDistance={10}
+            onDragEnd={({ data }) => setDraggableData(data)}
+            keyExtractor={(item, index) => `${index}_${item.id}`}
+            contentContainerStyle={styles.TagContainer}
+            showsVerticalScrollIndicator={false}
+            ListEmptyComponent={EmptyView}
+          />
+        </ScrollView>
+      ) : (
+        <View>
+          <DraggableFlatList
+            data={draggableData || []}
+            renderItem={renderItem}
+            activationDistance={10}
+            onDragEnd={({ data }) => setDraggableData(data)}
+            keyExtractor={(item, index) => `${index}_${item.id}`}
+            contentContainerStyle={styles.TagContainer}
+            showsVerticalScrollIndicator={false}
+            ListEmptyComponent={EmptyView}
+          />
+        </View>
+      )}
 
       <View style={styles.ButtonContainer}>
         <View style={styles.ModalButtonInnerContainer}>
