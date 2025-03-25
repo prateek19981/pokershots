@@ -14,6 +14,10 @@ export const styles = StyleSheet.create({
     marginTop: 16
   } as ViewStyle,
 
+  EntendedFAQContainer: {
+    marginHorizontal: 32
+  },
+
   SectionContainerStyle: {
     justifyContent: 'center'
   } as ViewStyle,
@@ -54,8 +58,8 @@ export const styles = StyleSheet.create({
   AnswerText: {
     marginLeft: 1,
     color: colors.palette.grey021,
-    fontSize: 13,
-    lineHeight: 18
+    fontSize: 14,
+    fontWeight: '400'
   } as TextStyle,
 
   LoaderContainer: {

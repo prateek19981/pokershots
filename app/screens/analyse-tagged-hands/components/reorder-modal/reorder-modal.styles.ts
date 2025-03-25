@@ -13,13 +13,18 @@ export const styles = StyleSheet.create({
     borderTopRightRadius: 16,
     paddingBottom: Device.insetBottom || 35
   },
+  IconContainer: {
+    borderWidth: 0.5, // Border thickness
+    borderColor: colors.palette.greyE9E, // Border color
+    borderRadius: 8, // Rounded corners
+    backgroundColor: 'rgba(255, 255, 255, 0.16)', // Transparent white background
+    padding: 4, // Adjust padding to match spacing
+    alignItems: 'center',
+    justifyContent: 'center'
+  },
 
   InnerTag: {
     fontWeight: '600'
-  },
-
-  DisabledSVG: {
-    opacity: 0.5
   },
 
   header: {
@@ -32,7 +37,6 @@ export const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: colors.palette.greyE9E,
     borderRadius: 8,
-    marginLeft: 12,
     height: 48
   },
 

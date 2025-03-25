@@ -1,4 +1,5 @@
 import BackIcon from './back-icon.svg.tsx'
+import ArrowRight from './arrow-right.svg.tsx'
 import CashGames from './cash-multiple.svg.tsx'
 import HandsPlayed from './hands-played.svg.tsx'
 import HeaderBackIcon from './header-back.svg.tsx'
@@ -39,6 +40,8 @@ import PokerShots from './pokershots-logo.svg.tsx'
 import Weboverview from './web-overview-icon.svg.tsx'
 import WebDefaultIcon from './web-default-menu-icon.svg.tsx'
 import HeaderRightIcon from './right-icon.svg.tsx'
+import DisabledDeleteIcon from './disabled-delete-icon.svg.tsx'
+import DisabledEditIcon from './disabled-edit-icon.svg.tsx'
 
 export const SVGS = {
   HeaderBackIcon,
@@ -81,5 +84,8 @@ export const SVGS = {
   PokerShots,
   Weboverview,
   WebDefaultIcon,
-  HeaderRightIcon
+  HeaderRightIcon,
+  ArrowRight,
+  DisabledDeleteIcon,
+  DisabledEditIcon
 }
