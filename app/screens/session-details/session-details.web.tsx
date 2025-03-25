@@ -169,7 +169,6 @@ export const SessionDetails: React.FC = () => {
       session_end_time: Date.now(),
       ...sortingParams
     })
-    setHandData(result?.msg[0]?.record?.[0]?._source)
     return result?.msg?.[0] as HandDetailsResponse
   }
 
@@ -217,7 +216,6 @@ export const SessionDetails: React.FC = () => {
       size: HANDS_PAGE_SIZE,
       ...sortingParams
     })
-    setHandData(result?.msg[0]?.record?.[0]?._source)
     return result?.msg?.[0] || []
   }
 
