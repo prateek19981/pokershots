@@ -54,7 +54,8 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
     padding: 16,
-    width: '50%'
+    width: '50%',
+    zIndex: 9999
   } as ViewStyle,
 
   HeaderTitle: {
@@ -117,6 +118,10 @@ export const styles = StyleSheet.create({
 
   LastItemContainer: {
     paddingBottom: 50
+  },
+
+  ListHeaderContainer: {
+    zIndex: 99999
   }
 
 })

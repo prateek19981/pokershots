@@ -1,4 +1,4 @@
-import React, { ReactElement, useCallback, useEffect, useMemo, useState } from 'react'
+import React, { ReactElement, useRef, useCallback, useEffect, useMemo, useState } from 'react'
 import { View, Text } from 'react-native'
 import { styles } from './session-details.style'
 import { CustomFlashList, HandListingCard, CustomTouchableOpacity } from '@poker-shots/components'
@@ -12,7 +12,7 @@ import { useSelectionModal } from './selection-modal'
 import { AntDesign } from '@expo/vector-icons'
 import { ScreensMap, RootStackParamList } from '@poker-shots/constants'
 import { NativeStackNavigationProp } from '@react-navigation/native-stack'
-import { ListShimmerCardLoader } from '@poker-shots/components'
+import { ListShimmerCardLoader, SortingModalButton } from '@poker-shots/components'
 import { ProfitLossChart } from '../game-sessions/profit-loss-charts'
 import WebHeader from '../../components/web-header'
 import { HandInfo } from '../hand-info'
@@ -23,6 +23,9 @@ import ReorderModal from '../analyse-tagged-hands/components/reorder-modal'
 import { HandTaggingModal } from '../../components/hand-listing-card/hand-tagging-modal/hand-listing-modal.web'
 import { TagCreationErrorModal } from '../../components/hand-listing-card/tag-creation-error-modal/tag-creation-error-modal.web'
 import { ScrollView } from 'react-native-gesture-handler'
+import { SortingFilterModal } from '../../components/sorting-filter-modal/sorting-filter-modal'
+import { SortingModal } from '../../components/sorting-modal-button/components/sorting-modal/sorting-modal.web'
+import { SORT_CATEGORIES, SORT_CATEGORY_LIST } from './session-details.prop'
 
 const HAND_SESSION_ITEM_HEIGHT = 178
 
@@ -57,29 +60,29 @@ const FILTER_MODAL_OPTIONS = [
 
 const getSortingParams = (selectedValue) => {
   switch (selectedValue) {
-    case 'LATEST_TO_OLDEST':
+    case 'Latest to oldest':
       return {
-        sortKey: 'hand_start_time',
+        sort_by: 'hand_start_time',
         order: 'desc'
       }
-    case 'OLDEST_TO_LATEST':
+    case 'Oldest to latest':
       return {
-        sortKey: 'hand_start_time',
+        sort_by: 'hand_start_time',
         order: 'asc'
       }
-    case 'WINNING_MIN_TO_MAX':
+    case 'Winnings: Min to Max':
       return {
-        sortKey: 'profit_loss',
+        sort_by: 'profit_loss',
         order: 'asc'
       }
-    case 'WINNING_MAX_TO_MIN':
+    case 'Winnings: Max to Min':
       return {
-        sortKey: 'profit_loss',
+        sort_by: 'profit_loss',
         order: 'desc'
       }
     default:
       return {
-        sortKey: 'hand_start_time',
+        sort_by: 'hand_start_time',
         order: 'desc'
       }
   }
@@ -95,6 +98,8 @@ export const SessionDetails: React.FC = () => {
   const [editingTag, setEditingTag] = useState(false)
   const [isModalOpen, setIsModalOpen] = useState(false)
   const [isTagBookmarked, setIsTagBookmarked] = useState(false)
+  const [isSortModalOpen, setIsSortModalOpen] = useState(false)
+  const [selectedSortCategory, setSelectedSortCategory] = useState<SORT_CATEGORIES>(SORT_CATEGORIES.LATEST_TO_OLDEST)
   const [handData, setHandData] = useState({})
   const [handId, setHandId] = useState()
   const [isTagCreationErrorModalVisible, setIsTagCreationErrorModalVisible] = useState(false)
@@ -104,6 +109,10 @@ export const SessionDetails: React.FC = () => {
   const [isFirstSelected, setIsFirstSelected] = useState(true)
 
   const sessionData = JSON.parse(stringifiedSessionData) || {}
+
+  const toggleSortModal = () => {
+    setIsSortModalOpen(!isSortModalOpen)
+  }
 
   const closeModal = () => {
     setIsModalOpen(false)
@@ -119,6 +128,19 @@ export const SessionDetails: React.FC = () => {
   const onUpdateIsEditingTag = () => {
     setEditingTag(false)
   }
+
+  const onOpenSortModal = () => {
+    setIsSortModalOpen(true)
+  }
+
+  const onCloseSortModal = () => {
+    setIsSortModalOpen(false)
+  }
+
+  const updateSelectedSortCategory = useRef((newSortCategory: SORT_CATEGORIES) => {
+    setSelectedSortCategory(newSortCategory)
+    onCloseSortModal()
+  }).current
 
   const onCloseIsTagCreationErrorModalVisible = () => {
     setIsTagCreationErrorModalVisible(false)
@@ -138,7 +160,7 @@ export const SessionDetails: React.FC = () => {
 
   // Hand List API call
   const fetchHandsList = async ({ pageParam }): Promise<HandDetailsResponse> => {
-    const sortingParams = getSortingParams(selectedValue)
+    const sortingParams = getSortingParams(selectedSortCategory)
     const result = await Api.getHandsList({
       user_id: AppConfig.userId,
       session_id: sessionData?.session_id,
@@ -156,7 +178,7 @@ export const SessionDetails: React.FC = () => {
     fetchNextPage,
     hasNextPage
   } = useInfiniteQuery({
-    queryKey: [`cashgame-hand-list-${sessionData?.session_id}`, selectedValue],
+    queryKey: [`cashgame-hand-list-${sessionData?.session_id}-${selectedSortCategory}`],
     queryFn: ({ pageParam = 0 }) => fetchHandsList({ pageParam }),
     getNextPageParam: (lastPage, allPages) => {
       const totalCount = lastPage?.rec_count
@@ -181,12 +203,12 @@ export const SessionDetails: React.FC = () => {
   })
 
   const onClickHand = (data) => {
-    setHandData(data)
+    setHandData({...data})
     setIsFirstSelected(false)
   }
 
   const fetchTournamentHandsList = async ({ pageParam }): Promise<HandDetailsResponse> => {
-    const sortingParams = getSortingParams(selectedValue)
+    const sortingParams = getSortingParams(selectedSortCategory)
     const result = await Api.getTournamentHandDetails({
       user_id: AppConfig.userId,
       tournament_id: sessionData?.tournament_id,
@@ -203,7 +225,7 @@ export const SessionDetails: React.FC = () => {
     fetchNextPage: fetchTournamentNextPage,
     hasNextPage: hasTournamentNextPage
   } = useInfiniteQuery({
-    queryKey: [`tournament-hand-list-${sessionData?.tournament_id}`, selectedValue],
+    queryKey: [`tournament-hand-list-${sessionData?.tournament_id}-${selectedSortCategory}`],
     queryFn: ({ pageParam = 0 }) => fetchTournamentHandsList({ pageParam }),
     getNextPageParam: (lastPage, allPages) => {
       const totalCount = lastPage?.rec_count
@@ -219,22 +241,37 @@ export const SessionDetails: React.FC = () => {
     if (isTournament) {
       const tournamentData = tournamentHandsListPages?.pages.flatMap((page) => page?.record) || []
       if ((handData && Object.keys(handData).length === 0) || !handData || tournamentData.length === 0){
-        setHandData(tournamentData?.[0]?._source)
+        setHandData(() => {
+          if (tournamentData?.[0]?._source) {
+            return {...tournamentData?.[0]?._source}
+          }
+          return undefined
+        })
       }
       return tournamentData
     }
     const handsData = handsListPages?.pages.flatMap((page) => page?.record) || []
     if ((handData && Object.keys(handData).length === 0) || !handData || handsData.length === 0){
-      setHandData(handsData?.[0]?._source)
+      setHandData(() => {
+        if (handsData?.[0]?._source) {
+          return {...handsData?.[0]?._source}
+        }
+        return undefined
+      })
     }
     return handsData
-  }, [isTournament, tournamentHandsListPages, handsListPages])
+  }, [isTournament, tournamentHandsListPages, handsListPages, handData])
 
   useEffect(() => {
     if (handsListData.length > 0 && Object.keys(handData).length === 0) {
-      setHandData(handsListData[0]._source)
+      setHandData(() => {
+        if (handsListData[0]._source) {
+          return {...handsListData[0]._source}
+        }
+        return undefined
+      })
     }
-  }, [handsListData])
+  }, [handsListData, handData])
 
   const totalHandsCount = useMemo(() => {
     if (isTournament) {
@@ -249,28 +286,34 @@ export const SessionDetails: React.FC = () => {
   }, [])
 
   const renderHandItem = useCallback(({ item, index }: { item: HandRecord }): React.ReactElement => {
-    console.log('inside render', index)
     if (!item) return <></>
     const handDataRecord = transformHandData(item)
-    console.log({handData})
-    console.log({item})
     const isSelected = (isFirstSelected && index == 0) ? true : handData?.handId == item?._source?.hand_id
     return (
       <View style={styles.HandListItem}>
         <HandListingCard data={handDataRecord} showHandPlayIcon={true} onItemPress={onHandItemPressed} onClickHandId={onClickHandId} isWeb={isWeb} onHandleHandClick={onClickHand} onBookmarkClick={onBookmarkClick} isTagBookmarked={isTagBookmarked} isSelected={isSelected} customSelectedCardArrow={{right: -2}} customSelectedCardArrowInner={{right: 1, transform: [{ scale: '1.47' }]}}/>
       </View>
     )
-  }, [handData, isTagBookmarked, isWeb, onHandItemPressed])
+  }, [handData, isTagBookmarked, isWeb, onHandItemPressed, isFirstSelected])
 
   const ListHeader = ({ count }): ReactElement => (
     <View style={styles.WebHeaderContainer}>
       <Text style={styles.HeaderTitle}>{`Hands ${count ? `(${count})` : ''}`}</Text>
-      <CustomTouchableOpacity onPress={openModal}>
+      {/* <CustomTouchableOpacity onPress={openModal}>
         <View style={styles.FilterButton}>
           <Text style={styles.FilterTitle}>{FILTER_MODAL_OPTIONS.find((el) => el.value === selectedValue)?.label}</Text>
           <AntDesign size={16} name="down" />
         </View>
-      </CustomTouchableOpacity>
+      </CustomTouchableOpacity> */}
+      <SortingModalButton selectedSortCategory={selectedSortCategory} onSortingModalShow={toggleSortModal} />
+      {isSortModalOpen &&
+          <SortingModal
+            sortCategoriesList={SORT_CATEGORY_LIST}
+            onOpenSortingModal={onOpenSortModal}
+            onCloseSortingModal={onCloseSortModal}
+            updateSelectedSortCategory={updateSelectedSortCategory}
+            selectedSortCategory={selectedSortCategory}
+          />}
     </View>
   )
 
@@ -290,7 +333,7 @@ export const SessionDetails: React.FC = () => {
         </View>
       )
     }
-  }, [])
+  }, [isTournamentHandsListLoading, isHandsListLoading])
 
   const renderFooterComponent = useCallback(() => {
     if (isHandsListLoading || isTournamentHandsListLoading) {
@@ -303,6 +346,7 @@ export const SessionDetails: React.FC = () => {
     navigation.navigate(ScreensMap.FullScreenChart.name, {sessionId: sessionData?.session_id, tournamentId: sessionData?.tournament_id, isHands: true, startDate: start_date, endDate: end_date, isTournament, handsCount: totalHandsCount || 0, setIsExpanded, shouldShowHandsLabel: true})
     setIsExpanded(value)
   }
+
 
   const renderListHeaderComponents = () => (
     <>
@@ -325,7 +369,7 @@ export const SessionDetails: React.FC = () => {
 
   const HandsListingContainer = (
     <>
-      <View>
+      <View style={styles.ListHeaderContainer}>
         {renderListHeaderComponents()}
       </View>
       <View style={styles.ItemContainer}>
@@ -344,7 +388,7 @@ export const SessionDetails: React.FC = () => {
           key={`hand-list-${handData?.hand_id}`}
           extraData={[handData?.hand_id, isTagBookmarked]}
         />
-        {((handData && Object.keys(handData).length !== 0)) && <View style={ styles.HandItemContainer}><HandInfo info={{handData: handData}} /></View>}
+        {((handData && Object.keys(handData).length !== 0)) && <View style={ styles.HandItemContainer}><HandInfo info={{handData: {...handData}}} /></View>}
       </View>
     </>
   )
@@ -354,7 +398,15 @@ export const SessionDetails: React.FC = () => {
       <ScrollView style={styles.mainContainer}>
         <WebHeader title={'Sessions Details'} shouldSHowBackButton={true}/>
         {HandsListingContainer}
-        {ModalComponent}
+        {/* {ModalComponent} */}
+        {/* {isSortModalOpen &&
+          <SortingModal
+            sortCategoriesList={SORT_CATEGORY_LIST}
+            onOpenSortingModal={onOpenSortModal}
+            onCloseSortingModal={onCloseSortModal}
+            updateSelectedSortCategory={updateSelectedSortCategory}
+            selectedSortCategory={selectedSortCategory}
+          /> */}
       </ScrollView>
       <WebModal title='Edit/Reorder Tags' isOpen={isModalOpen} headerStyles={styles.ExtendedHeader} onClose={closeModal}>
         <ReorderModal data={tagsData} closeModal={closeModal} isFetching={isFetching}/>
@@ -374,6 +426,7 @@ export const SessionDetails: React.FC = () => {
           onOpenReorderModal={onOpenReorderModal}
         />
       </WebModal>
+
     </>
   )
 }
