@@ -97,7 +97,7 @@ export const ProfitLossChart = ({
   const dateRange = useMemo(() => {
     if (startDate && endDate) {
       return `${moment(startDate)?.format('DD MMM')} - ${
-        moment(endDate).isSame(moment(), 'day') ? 'Today' : moment(endDate)?.format("DD MMM' YY")
+        moment(endDate).isSame(moment(), 'day') ? 'Today' : moment(endDate)?.format('DD MMM\' YY')
       }`
     }
     return ''
@@ -121,24 +121,24 @@ export const ProfitLossChart = ({
     () => ({
       datasets: !(isEvChartData || isEvChart)
         ? [
-            {
-              data: profitLossData?.graphData?.map((tophand) => parseInt(tophand)) ?? [],
-              color: (opacity = 1) => `rgba(0, 0, 255, ${opacity})`, // Blue Line
-              strokeWidth: 1
-            }
-          ]
+          {
+            data: profitLossData?.graphData?.map((tophand) => parseInt(tophand)) ?? [],
+            color: (opacity = 1) => `rgba(0, 0, 255, ${opacity})`, // Blue Line
+            strokeWidth: 1
+          }
+        ]
         : [
-            {
-              data: profitLossData?.avGraphData?.map((tophand) => parseInt(tophand)) ?? [],
-              color: (opacity = 1) => colors.palette.green65, // Green
-              strokeWidth: 1
-            },
-            {
-              data: profitLossData?.evGraphData?.map((tophand) => parseInt(tophand)) ?? [],
-              color: (opacity = 1) => colors.palette.redD5, // Red
-              strokeWidth: 1
-            }
-          ],
+          {
+            data: profitLossData?.avGraphData?.map((tophand) => parseInt(tophand)) ?? [],
+            color: (opacity = 1) => colors.palette.green65, // Green
+            strokeWidth: 1
+          },
+          {
+            data: profitLossData?.evGraphData?.map((tophand) => parseInt(tophand)) ?? [],
+            color: (opacity = 1) => colors.palette.redD5, // Red
+            strokeWidth: 1
+          }
+        ],
       labels: profitLossData?.labels?.map((label) => `${label}`) ?? []
     }),
     [profitLossData, isEvChartData, isEvChart, sessionCount]
@@ -158,60 +158,58 @@ export const ProfitLossChart = ({
     </View>
   )
   const ChartComponent = useMemo(() => {
-    console.log('ChartComponent Render:', {
-      isLoading,
-      hasData: !!profitLossData,
-      labelsLength: profitLossData?.labels?.length,
-      isEmptyData
-    })
     const lineChartWidth = 900
-    return isLoading ? (
-      <ShimmerCardLoader />
-    ) : (
-      <View
-        style={[
-          styles.ChartHeaderContainer,
-          isExpanded && styles.verticalHeader,
-          isEvChartData ? styles.evChartHeaderContainer : { $$css: true, _: classes.HeaderContainer }
-        ]}
-        ref={componentRef}
-      >
-        <ProfitLossHeader
-          isShowTypeButton={isShowTypeButton}
-          isTournament={isTournament}
-          toggleBB={() => toggleBB((v) => !v)}
-          isBB={isBB}
-          type={type}
-          switchType={switchType}
-          dateRange={dateRange}
-          shouldShowHandsLabel={shouldShowHandsLabel}
-          isExpanded={isExpanded}
-          isEvChart={isEvChart}
-          setIsEvChart={setIsEvChart}
-          isEvChartData={isEvChartData}
-        />
-        {isEmptyData ? (
-          <EmptyMessage />
-        ) : (
-          <CustomLineChart
-            chartWidth={lineChartWidth}
-            datasets={graphDataSet.datasets}
-            labels={graphDataSet.labels}
-            withShadow={true}
-            yAxisSuffix={isBB ? 'BB' : '₹'}
-            customChartStyle={styles.chartContainer}
-            xTitle={getXTitle(type)}
-            yTitle="y title"
-            sessionCount={sessionCount || handsCount}
-            isLoading={isLoading}
-            customHeader={ChartHeader}
-            average={average}
+    return isLoading
+      ? (
+        <ShimmerCardLoader />
+      )
+      : (
+        <View
+          style={[
+            styles.ChartHeaderContainer,
+            isExpanded && styles.verticalHeader,
+            isEvChartData ? styles.evChartHeaderContainer : { $$css: true, _: classes.HeaderContainer }
+          ]}
+          ref={componentRef}
+        >
+          <ProfitLossHeader
+            isShowTypeButton={isShowTypeButton}
+            isTournament={isTournament}
+            toggleBB={() => toggleBB((v) => !v)}
+            isBB={isBB}
+            type={type}
+            switchType={switchType}
+            dateRange={dateRange}
+            shouldShowHandsLabel={shouldShowHandsLabel}
             isExpanded={isExpanded}
+            isEvChart={isEvChart}
+            setIsEvChart={setIsEvChart}
             isEvChartData={isEvChartData}
           />
-        )}
-      </View>
-    )
+          {isEmptyData
+            ? (
+              <EmptyMessage />
+            )
+            : (
+              <CustomLineChart
+                chartWidth={lineChartWidth}
+                datasets={graphDataSet.datasets}
+                labels={graphDataSet.labels}
+                withShadow={true}
+                yAxisSuffix={isBB ? 'BB' : '₹'}
+                customChartStyle={styles.chartContainer}
+                xTitle={getXTitle(type)}
+                yTitle="y title"
+                sessionCount={sessionCount || handsCount}
+                isLoading={isLoading}
+                customHeader={ChartHeader}
+                average={average}
+                isExpanded={isExpanded}
+                isEvChartData={isEvChartData}
+              />
+            )}
+        </View>
+      )
   }, [
     isLoading,
     graphDataSet,
