@@ -32,7 +32,7 @@ definitions:
         name: Publish NPM package to the NPM registry
         oidc: true
         caches:
-            - node
+          - node
         script:
           - export AWS_REGION=$AWS_DEFAULT_REGION
           - echo $AWS_DEFAULT_REGION
@@ -41,7 +41,7 @@ definitions:
           - echo $BITBUCKET_STEP_OIDC_TOKEN > $(pwd)/web-identity-token
           - pipe: atlassian/npm-publish:1.1.0
             variables:
-                NPM_TOKEN: $NPM_TOKEN
+              NPM_TOKEN: $NPM_TOKEN
 
 pipelines:
   tags:
@@ -58,7 +58,6 @@ pipelines:
     Production-web:
       - step:
           deployment: production
-          oidc: true
           <<: *deploy
     Production-mobile:
       - step:

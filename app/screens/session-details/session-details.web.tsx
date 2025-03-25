@@ -197,13 +197,13 @@ export const SessionDetails: React.FC = () => {
     return result?.msg as AnalyzedTaggedHandsFilterResponse
   }
 
-  const { data: tagsData, isFetching} = useQuery<AnalyzedTaggedHandsFilterResponse>({
+  const { data: tagsData, isFetching } = useQuery<AnalyzedTaggedHandsFilterResponse>({
     queryKey: ['analyzed-tagged-hands-filters'],
     queryFn: fetchAnalyzedTaggedHandsFilters
   })
 
   const onClickHand = (data) => {
-    setHandData({...data})
+    setHandData({ ...data })
     setIsFirstSelected(false)
   }
 
@@ -237,13 +237,12 @@ export const SessionDetails: React.FC = () => {
   })
 
   const handsListData = useMemo(() => {
-
     if (isTournament) {
       const tournamentData = tournamentHandsListPages?.pages.flatMap((page) => page?.record) || []
-      if ((handData && Object.keys(handData).length === 0) || !handData || tournamentData.length === 0){
+      if ((handData && Object.keys(handData).length === 0) || !handData || tournamentData.length === 0) {
         setHandData(() => {
           if (tournamentData?.[0]?._source) {
-            return {...tournamentData?.[0]?._source}
+            return { ...tournamentData?.[0]?._source }
           }
           return undefined
         })
@@ -251,10 +250,10 @@ export const SessionDetails: React.FC = () => {
       return tournamentData
     }
     const handsData = handsListPages?.pages.flatMap((page) => page?.record) || []
-    if ((handData && Object.keys(handData).length === 0) || !handData || handsData.length === 0){
+    if ((handData && Object.keys(handData).length === 0) || !handData || handsData.length === 0) {
       setHandData(() => {
         if (handsData?.[0]?._source) {
-          return {...handsData?.[0]?._source}
+          return { ...handsData?.[0]?._source }
         }
         return undefined
       })
@@ -266,12 +265,18 @@ export const SessionDetails: React.FC = () => {
     if (handsListData.length > 0 && Object.keys(handData).length === 0) {
       setHandData(() => {
         if (handsListData[0]._source) {
-          return {...handsListData[0]._source}
+          return { ...handsListData[0]._source }
         }
         return undefined
       })
     }
   }, [handsListData, handData])
+
+  useEffect(() => {
+    if (handsListData.length > 0 && Object.keys(handData).length === 0) {
+      setHandData(handsListData[0]._source)
+    }
+  }, [handsListData])
 
   const totalHandsCount = useMemo(() => {
     if (isTournament) {
@@ -285,16 +290,31 @@ export const SessionDetails: React.FC = () => {
     console.log('hand item press')
   }, [])
 
-  const renderHandItem = useCallback(({ item, index }: { item: HandRecord }): React.ReactElement => {
-    if (!item) return <></>
-    const handDataRecord = transformHandData(item)
-    const isSelected = (isFirstSelected && index == 0) ? true : handData?.handId == item?._source?.hand_id
-    return (
-      <View style={styles.HandListItem}>
-        <HandListingCard data={handDataRecord} showHandPlayIcon={true} onItemPress={onHandItemPressed} onClickHandId={onClickHandId} isWeb={isWeb} onHandleHandClick={onClickHand} onBookmarkClick={onBookmarkClick} isTagBookmarked={isTagBookmarked} isSelected={isSelected} customSelectedCardArrow={{right: -2}} customSelectedCardArrowInner={{right: 1, transform: [{ scale: '1.47' }]}}/>
-      </View>
-    )
-  }, [handData, isTagBookmarked, isWeb, onHandItemPressed, isFirstSelected])
+  const renderHandItem = useCallback(
+    ({ item, index }: { item: HandRecord }): React.ReactElement => {
+      if (!item) return <></>
+      const handDataRecord = transformHandData(item)
+      const isSelected = isFirstSelected && index == 0 ? true : handData?.handId == item?._source?.hand_id
+      return (
+        <View style={styles.HandListItem}>
+          <HandListingCard
+            data={handDataRecord}
+            showHandPlayIcon={true}
+            onItemPress={onHandItemPressed}
+            onClickHandId={onClickHandId}
+            isWeb={isWeb}
+            onHandleHandClick={onClickHand}
+            onBookmarkClick={onBookmarkClick}
+            isTagBookmarked={isTagBookmarked}
+            isSelected={isSelected}
+            customSelectedCardArrow={{ right: -2 }}
+            customSelectedCardArrowInner={{ right: 1, transform: [{ scale: '1.47' }] }}
+          />
+        </View>
+      )
+    },
+    [handData, isTagBookmarked, isWeb, onHandItemPressed, isFirstSelected]
+  )
 
   const ListHeader = ({ count }): ReactElement => (
     <View style={styles.WebHeaderContainer}>
@@ -306,14 +326,15 @@ export const SessionDetails: React.FC = () => {
         </View>
       </CustomTouchableOpacity> */}
       <SortingModalButton selectedSortCategory={selectedSortCategory} onSortingModalShow={toggleSortModal} />
-      {isSortModalOpen &&
-          <SortingModal
-            sortCategoriesList={SORT_CATEGORY_LIST}
-            onOpenSortingModal={onOpenSortModal}
-            onCloseSortingModal={onCloseSortModal}
-            updateSelectedSortCategory={updateSelectedSortCategory}
-            selectedSortCategory={selectedSortCategory}
-          />}
+      {isSortModalOpen && (
+        <SortingModal
+          sortCategoriesList={SORT_CATEGORY_LIST}
+          onOpenSortingModal={onOpenSortModal}
+          onCloseSortingModal={onCloseSortModal}
+          updateSelectedSortCategory={updateSelectedSortCategory}
+          selectedSortCategory={selectedSortCategory}
+        />
+      )}
     </View>
   )
 
@@ -343,10 +364,19 @@ export const SessionDetails: React.FC = () => {
   }, [hasNextPage, isHandsListLoading, hasTournamentNextPage, isTournamentHandsListLoading])
 
   const onClickExpanded = (value) => {
-    navigation.navigate(ScreensMap.FullScreenChart.name, {sessionId: sessionData?.session_id, tournamentId: sessionData?.tournament_id, isHands: true, startDate: start_date, endDate: end_date, isTournament, handsCount: totalHandsCount || 0, setIsExpanded, shouldShowHandsLabel: true})
+    navigation.navigate(ScreensMap.FullScreenChart.name, {
+      sessionId: sessionData?.session_id,
+      tournamentId: sessionData?.tournament_id,
+      isHands: true,
+      startDate: start_date,
+      endDate: end_date,
+      isTournament,
+      handsCount: totalHandsCount || 0,
+      setIsExpanded,
+      shouldShowHandsLabel: true
+    })
     setIsExpanded(value)
   }
-
 
   const renderListHeaderComponents = () => (
     <>
@@ -369,9 +399,7 @@ export const SessionDetails: React.FC = () => {
 
   const HandsListingContainer = (
     <>
-      <View style={styles.ListHeaderContainer}>
-        {renderListHeaderComponents()}
-      </View>
+      <View style={styles.ListHeaderContainer}>{renderListHeaderComponents()}</View>
       <View style={styles.ItemContainer}>
         <CustomFlashList
           estimatedItemSize={HAND_SESSION_ITEM_HEIGHT}
@@ -388,7 +416,11 @@ export const SessionDetails: React.FC = () => {
           key={`hand-list-${handData?.hand_id}`}
           extraData={[handData?.hand_id, isTagBookmarked]}
         />
-        {((handData && Object.keys(handData).length !== 0)) && <View style={ styles.HandItemContainer}><HandInfo info={{handData: {...handData}}} /></View>}
+        {handData && Object.keys(handData).length !== 0 && (
+          <View style={styles.HandItemContainer}>
+            <HandInfo info={{ handData: { ...handData } }} />
+          </View>
+        )}
       </View>
     </>
   )
@@ -396,7 +428,7 @@ export const SessionDetails: React.FC = () => {
   return (
     <>
       <ScrollView style={styles.mainContainer}>
-        <WebHeader title={'Sessions Details'} shouldSHowBackButton={true}/>
+        <WebHeader title={'Sessions Details'} shouldSHowBackButton={true} />
         {HandsListingContainer}
         {/* {ModalComponent} */}
         {/* {isSortModalOpen &&
@@ -408,8 +440,8 @@ export const SessionDetails: React.FC = () => {
             selectedSortCategory={selectedSortCategory}
           /> */}
       </ScrollView>
-      <WebModal title='Edit/Reorder Tags' isOpen={isModalOpen} headerStyles={styles.ExtendedHeader} onClose={closeModal}>
-        <ReorderModal data={tagsData} closeModal={closeModal} isFetching={isFetching}/>
+      <WebModal title="Edit/Reorder Tags" isOpen={isModalOpen} headerStyles={styles.ExtendedHeader} onClose={closeModal}>
+        <ReorderModal data={tagsData} closeModal={closeModal} isFetching={isFetching} />
       </WebModal>
       <WebModal isOpen={editingTag} onClose={onUpdateIsEditingTag} headerStyles={styles.ExtendedHeader} shouldShowDeleteIcon={false}>
         <HandTaggingModal
@@ -426,7 +458,6 @@ export const SessionDetails: React.FC = () => {
           onOpenReorderModal={onOpenReorderModal}
         />
       </WebModal>
-
     </>
   )
 }

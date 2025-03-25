@@ -82,7 +82,7 @@ export const ProfitLossChart = ({
   const dateRange = useMemo(() => {
     if (startDate && endDate) {
       return `${moment(startDate)?.format('DD MMM')} - ${
-        moment(endDate).isSame(moment(), 'day') ? 'Today' : moment(endDate)?.format('DD MMM\' YY')
+        moment(endDate).isSame(moment(), 'day') ? 'Today' : moment(endDate)?.format("DD MMM' YY")
       }`
     }
     return ''
@@ -146,49 +146,45 @@ export const ProfitLossChart = ({
 
   const ChartComponent = useMemo(() => {
     const lineChartWidth = isExpanded ? Device.screenHeight : Device.screenWidth * Math.ceil(graphDataSet.labels.length / 10)
-    return isLoading
-      ? (
-        <ShimmerCardLoader />
-      )
-      : (
-        <View style={[styles.ChartHeaderContainer, isExpanded && styles.verticalHeader, isEvChartData && styles.evChartHeaderContainer]}>
-          <ProfitLossHeader
-            isShowTypeButton={isShowTypeButton}
-            isTournament={isTournament}
-            toggleBB={() => toggleBB((v) => !v)}
-            isBB={isBB}
-            type={type}
-            switchType={switchType}
-            dateRange={dateRange}
-            shouldShowHandsLabel={shouldShowHandsLabel}
+    return isLoading ? (
+      <ShimmerCardLoader />
+    ) : (
+      <View style={[styles.ChartHeaderContainer, isExpanded && styles.verticalHeader, isEvChartData && styles.evChartHeaderContainer]}>
+        <ProfitLossHeader
+          isShowTypeButton={isShowTypeButton}
+          isTournament={isTournament}
+          toggleBB={() => toggleBB((v) => !v)}
+          isBB={isBB}
+          type={type}
+          switchType={switchType}
+          dateRange={dateRange}
+          shouldShowHandsLabel={shouldShowHandsLabel}
+          isExpanded={isExpanded}
+          isEvChart={isEvChart}
+          setIsEvChart={setIsEvChart}
+          isEvChartData={isEvChartData}
+        />
+        {isEmptyData ? (
+          <EmptyMessage />
+        ) : (
+          <CustomLineChart
+            chartWidth={lineChartWidth}
+            datasets={graphDataSet.datasets}
+            labels={graphDataSet.labels}
+            withShadow={true}
+            yAxisSuffix={isBB ? 'BB' : '₹'}
+            customChartStyle={styles.chartContainer}
+            xTitle={getXTitle(type)}
+            yTitle="y title"
+            sessionCount={sessionCount || handsCount}
+            isLoading={isLoading}
+            customHeader={ChartHeader}
+            average={average}
             isExpanded={isExpanded}
-            isEvChart={isEvChart}
-            setIsEvChart={setIsEvChart}
-            isEvChartData={isEvChartData}
           />
-          {isEmptyData
-            ? (
-              <EmptyMessage />
-            )
-            : (
-              <CustomLineChart
-                chartWidth={lineChartWidth}
-                datasets={graphDataSet.datasets}
-                labels={graphDataSet.labels}
-                withShadow={true}
-                yAxisSuffix={isBB ? 'BB' : '₹'}
-                customChartStyle={styles.chartContainer}
-                xTitle={getXTitle(type)}
-                yTitle="y title"
-                sessionCount={sessionCount || handsCount}
-                isLoading={isLoading}
-                customHeader={ChartHeader}
-                average={average}
-                isExpanded={isExpanded}
-              />
-            )}
-        </View>
-      )
+        )}
+      </View>
+    )
   }, [isLoading, graphDataSet, isTournament, isBB, type, isEmptyData, isExpanded])
 
   return <>{ChartComponent}</>

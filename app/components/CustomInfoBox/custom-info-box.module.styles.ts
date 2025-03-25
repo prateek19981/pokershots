@@ -84,5 +84,4 @@ export const webStyles = StyleSheet.create({
     gap: 8,
     cursor: 'pointer'
   } as ViewStyle
-
 })
