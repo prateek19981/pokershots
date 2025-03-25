@@ -1,5 +1,5 @@
 import React, { memo, useCallback, JSX } from 'react'
-import { SearchListingProps } from '@poker-shots/utils'
+import { openCareerPageForWeb, SearchListingProps } from '@poker-shots/utils'
 import { View, Text, Image } from 'react-native'
 import { getAvatarIcon, getAvatarImage } from '@poker-shots/assets'
 import { ScreensMap } from '@poker-shots/constants'
@@ -28,13 +28,14 @@ const ListingCard = ({ data }: { data: SearchListingProps }): JSX.Element => {
   const imageUrl = getAvatarImage(getAvatarIcon(Number(avatarImg)))
 
   const navigateToGameCareer = () => {
-    if (!AppConfig.partnerName) {
-      navigation.navigate(ScreensMap.GameCareerMobile.name, {
-        userData: data
-      })
-    } else {
-      navigation.navigate(AppConfig.extraConfig?.careerScreenName, { userId: user_id, userName: username })
-    }
+    // if (!AppConfig.partnerName) {
+    //   navigation.navigate(ScreensMap.GameCareerMobile.name, {
+    //     userData: data
+    //   })
+    // } else {
+    //   navigation.navigate(AppConfig.extraConfig?.careerScreenName, { userId: user_id, userName: username })
+    // }
+    openCareerPageForWeb()
   }
 
   const renderRank = useCallback((rank) => {

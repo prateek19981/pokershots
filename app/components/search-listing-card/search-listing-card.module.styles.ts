@@ -18,14 +18,15 @@ export const styles = {
     shadowOpacity: 0.2,
     shadowRadius: 5,
     elevation: 6,
-    marginHorizontal: 1
+    marginHorizontal: 1,
+    cursor: 'pointer'
   },
   LeftSection: {
     width: '100%',
     flexDirection: 'row',
     alignItems: 'center',
     gap: 10,
-    justifyContent: 'space-between'
+    justifyContent: 'space-between',
   },
   RankSection: {
     marginRight: 16

@@ -1,5 +1,5 @@
 import { useNavigation } from '@react-navigation/native'
-import React from 'react'
+import React, { useCallback } from 'react'
 import { View, Text } from 'react-native'
 import { getAvatarIcon, getAvatarImage } from '../../../assets/images'
 import { ScreensMap } from '../../../constants/routes.constants'
@@ -9,6 +9,7 @@ import { CustomTouchableOpacity } from '../../custom-touchable-opacity'
 import {webStyles} from './player-stats-card.module.styles'
 import { Shadow } from 'react-native-shadow-2'
 import { colors } from '../../../theme/colors'
+import { openCareerPageForWeb } from '@poker-shots/utils'
 
 export interface PlayerStatsCardProps {
   cardInfo: any
@@ -30,6 +31,12 @@ export const PlayerStatsCard = (props: PlayerStatsCardProps) => {
     opponentUserId
   } = cardInfo || {}
 
+  const handleCareerClick = useCallback((e: any) => {
+    e.preventDefault()
+    e.stopPropagation()
+    openCareerPageForWeb()
+  }, [])
+
   const navigateToGameCareer = () => {
     if (!AppConfig.partnerName) {
       navigation.navigate(ScreensMap.GameCareerMobile.name, {
@@ -47,7 +54,7 @@ export const PlayerStatsCard = (props: PlayerStatsCardProps) => {
       distance={6}
       startColor={colors.palette.white55}
     >
-      <CustomTouchableOpacity activeOpacity={0.8} onPress={navigateToGameCareer} style={webStyles.CardContainer}>
+      <CustomTouchableOpacity activeOpacity={0.8} onPress={handleCareerClick} style={webStyles.CardContainer}>
         {/* Left Section: Avatar and Username */}
         <View style={webStyles.UserInfoContainer}>
           <CustomImage
