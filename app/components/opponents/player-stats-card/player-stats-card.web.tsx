@@ -38,6 +38,7 @@ export const PlayerStatsCard = (props: PlayerStatsCardProps) => {
   }, [])
 
   const navigateToGameCareer = () => {
+    
     if (!AppConfig.partnerName) {
       navigation.navigate(ScreensMap.GameCareerMobile.name, {
         userData: { user_id: opponentUserId }
