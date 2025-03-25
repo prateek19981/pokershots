@@ -109,7 +109,7 @@ export const getTournamentInfoOverviewBoxDataCurrent = ({
     {
       type: 'info-box',
       title: TOURNAMENT_INFO_BOX.FT_FINISH,
-      value: data?.roi_percentage,
+      value: data?.ft_finish_percentage,
       backgroundColor: colors.palette.purple6FF,
       width: '100%',
       height: '45%',
@@ -215,7 +215,7 @@ export const getTournamentInfoOverviewBoxDataLast = ({
     {
       type: 'info-box',
       title: TOURNAMENT_INFO_BOX.FT_FINISH,
-      value: data?.roi_percentage,
+      value: data?.ft_finish_percentage,
       backgroundColor: colors.palette.purple6FF,
       width: '100%',
       height: '45%',
@@ -281,7 +281,7 @@ export const getTournamentInfoBoxData = (
   },
   {
     title: TOURNAMENT_INFO_BOX.FT_FINISH,
-    value: data?.roi_percentage,
+    value: data?.ft_finish_percentage,
     backgroundColor: colors.palette.purple6FF,
     width,
     height,
