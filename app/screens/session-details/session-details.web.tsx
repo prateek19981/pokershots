@@ -401,7 +401,7 @@ export const SessionDetails: React.FC = () => {
 
   const HandsListingContainer = (
     <>
-      <View style={styles.ListHeaderContainer}>{renderListHeaderComponents()}</View>
+      {renderListHeaderComponents()}
       <View style={styles.ItemContainer}>
         <CustomFlashList
           estimatedItemSize={HAND_SESSION_ITEM_HEIGHT}
