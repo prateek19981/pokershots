@@ -16,7 +16,7 @@ definitions:
           - pwd
           - ls -l
           - npm install
-          - npm run build:test
+          - npm run build:prod
           - pipe: atlassian/aws-s3-deploy:0.5.0
             variables:
               AWS_OIDC_ROLE_ARN: $OIDC_ROLE_ARN
