@@ -23,7 +23,7 @@ interface IHandInfo {
 }
 
 export const HandInfo: React.FC<IHandInfo> = (props) => {
-  const { route = null, info = null } = props
+  const { route = null, info = null, selectedSortCategory } = props
   const { handData } = route?.params || info || {}
   const { showChatbot } = useChatbotStore()
 
@@ -41,7 +41,7 @@ export const HandInfo: React.FC<IHandInfo> = (props) => {
   }
 
   const { data, isLoading, isError } = useQuery<HandInfoDetailsResponse>({
-    queryKey: [`hand-info-details-${handData?.handId}`],
+    queryKey: [`hand-info-details-${handData?.handId}-${selectedSortCategory}`],
     queryFn: fetchHandInfoDetails
   })
 
