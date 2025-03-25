@@ -158,6 +158,10 @@ export const SessionDetails: React.FC = () => {
     setHandId(handId)
   }
 
+  useEffect(() => {
+    setIsFirstSelected(true)
+  }, [selectedSortCategory])
+
   // Hand List API call
   const fetchHandsList = async ({ pageParam }): Promise<HandDetailsResponse> => {
     const sortingParams = getSortingParams(selectedSortCategory)
@@ -418,7 +422,7 @@ export const SessionDetails: React.FC = () => {
         />
         {handData && Object.keys(handData).length !== 0 && (
           <View style={styles.HandItemContainer}>
-            <HandInfo info={{ handData: { ...handData } }} />
+            <HandInfo info={{ handData: { ...handData } }} selectedSortCategory={selectedSortCategory}/>
           </View>
         )}
       </View>
