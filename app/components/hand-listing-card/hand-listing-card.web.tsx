@@ -17,7 +17,7 @@ import { Api } from '../../services/api/api'
 import { useQuery } from '@tanstack/react-query'
 import { CustomTouchableOpacity } from '../custom-touchable-opacity'
 import * as Clipboard from 'expo-clipboard'
-import {getMaskedHandId} from './hand-listing-card.helper'
+import { getMaskedHandId } from './hand-listing-card.helper'
 
 const copyHandIdToClipboard = async (handId: string) => {
   Clipboard.setStringAsync(handId)
@@ -52,8 +52,9 @@ interface HandListingCardProps {
   onHandPlayPress?: () => void
   showHandPlayIcon: boolean
   isWeb?: boolean
+  isTournament?: boolean
   onHandleHandClick?: any
-  isTagBookmarked?: any
+  isTagBookmarked?: () => any
   onBookmarkClick?: any
   onClickHandId?: (handId: string) => void
   isSelected?: boolean
@@ -64,7 +65,21 @@ interface HandListingCardProps {
 type NavigationType = NativeStackNavigationProp<RootStackParamList, 'HandInfoScreen'>
 
 export const HandListingCard = (props: HandListingCardProps): JSX.Element => {
-  const { data, showHandPlayIcon, onItemPress, onHandPlayPress, isWeb, onHandleHandClick = () => {}, onClickHandId = null, isTagBookmarked, onBookmarkClick, isSelected, customSelectedCardArrow, customSelectedCardArrowInner} = props
+  const {
+    data,
+    showHandPlayIcon,
+    onItemPress,
+    onHandPlayPress,
+    isWeb,
+    isTournament,
+    onHandleHandClick = () => {},
+    onClickHandId = null,
+    isTagBookmarked,
+    onBookmarkClick,
+    isSelected,
+    customSelectedCardArrow,
+    customSelectedCardArrowInner
+  } = props
   const {
     handId,
     startDateTime,
@@ -101,7 +116,9 @@ export const HandListingCard = (props: HandListingCardProps): JSX.Element => {
   }
 
   useEffect(() => {
-    if (onClickHandId){onClickHandId(handId)}
+    if (onClickHandId) {
+      onClickHandId(handId)
+    }
   }, [handId])
 
   const onHandPlayPressed = useCallback(() => {
@@ -155,14 +172,14 @@ export const HandListingCard = (props: HandListingCardProps): JSX.Element => {
   }
 
   const navigateToHandInfo = () => {
-    if (!isWeb){
+    if (!isWeb) {
       navigation.navigate(ScreensMap.HandInfoScreen.name, { handData: data })
     }
     return onHandleHandClick(data)
   }
 
   const MainInfoComponent = (): JSX.Element => {
-    const  maskedHandId = getMaskedHandId(handId)
+    const maskedHandId = getMaskedHandId(handId)
     const isHandTaggedOrBookmarked = isHandTagged || isTagBookmarked
     const tagMarkedIcon = isHandTaggedOrBookmarked ? 'bookmarked_icon' : 'bookmark_icon'
 
@@ -238,20 +255,16 @@ export const HandListingCard = (props: HandListingCardProps): JSX.Element => {
           />
 
           {/* Replay Hand Section */}
-          {showHandPlayIcon
-            ? (
-              <CustomTouchableOpacity hitSlop={HAND_HISTORY_HIT_SLOP} style={styles.HandPlayButton}>
-                {fetchingReplayerData
-                  ? (
-                    <ActivityIndicator size={'small'} />
-                  )
-                  : (
-                    <CustomImage source={getImage('session_listing_play_icon')} resizeMode="contain" style={styles.ReplayButtonIcon} />
-                  )}
-                <Text style={styles.ReplayText}>Replay Hand</Text>
-              </CustomTouchableOpacity>
-            )
-            : null}
+          {showHandPlayIcon ? (
+            <CustomTouchableOpacity hitSlop={HAND_HISTORY_HIT_SLOP} style={styles.HandPlayButton}>
+              {fetchingReplayerData ? (
+                <ActivityIndicator size={'small'} />
+              ) : (
+                <CustomImage source={getImage('session_listing_play_icon')} resizeMode="contain" style={styles.ReplayButtonIcon} />
+              )}
+              <Text style={styles.ReplayText}>Replay Hand</Text>
+            </CustomTouchableOpacity>
+          ) : null}
         </View>
       </CustomTouchableOpacity>
     )
@@ -292,8 +305,8 @@ export const HandListingCard = (props: HandListingCardProps): JSX.Element => {
       />
       {isSelected && (
         <>
-          <View style={{...styles.SelectedCardArrow, ...customSelectedCardArrow}} id="arrow"/>
-          <View style={{...styles.SelectedCardArrowInner, ...customSelectedCardArrowInner}} />
+          <View style={{ ...styles.SelectedCardArrow, ...customSelectedCardArrow }} id="arrow" />
+          <View style={{ ...styles.SelectedCardArrowInner, ...customSelectedCardArrowInner }} />
         </>
       )}
     </>

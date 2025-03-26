@@ -18,18 +18,23 @@ interface IHandTaggingModalProps {
   onUpdateIsEditingTag?: () => void
   handId?: string
   onSaveBookmark?: any
+  isTournament?: boolean
   onUpdateIsTagCreationErrorModalVisible?: () => void
 }
 export const HandTaggingModal: React.FC<IHandTaggingModalProps> = (props: IHandTaggingModalProps) => {
   const queryClient = useQueryClient()
-  const {editingTag, onUpdateIsEditingTag, handId, onSaveBookmark, onUpdateIsTagCreationErrorModalVisible } = props
-
+  const { editingTag, onUpdateIsEditingTag, handId, isTournament, onSaveBookmark, onUpdateIsTagCreationErrorModalVisible } = props
   const [isInputFocussed, setIsInputFocussed] = useState(false)
 
   const [openInput, setOpenInput] = useState(false)
 
   const fetchUserTags = async (): Promise<TagsResponse> => {
-    const result = await Api.getUserTags({ user_id: AppConfig.userId, hand_id: handId, get_all_tags: true })
+    const result = await Api.getUserTags({
+      user_id: AppConfig.userId,
+      hand_id: handId,
+      get_all_tags: true,
+      hand_type: isTournament ? 'tour' : 'cash'
+    })
     return result?.msg as TagsResponse
   }
 
@@ -64,13 +69,14 @@ export const HandTaggingModal: React.FC<IHandTaggingModalProps> = (props: IHandT
     const payload = {
       user_id: AppConfig.userId,
       hand_id: handId,
+      hand_type: isTournament ? 'tour' : 'cash',
       added_tag_ids: selectedTags.map(getSelectedTagIds),
       ...(newTag && { created_tag: newTag })
     }
     const result = await Api.createUpdateUserTag(payload)
     onUpdateIsEditingTag()
     setNewTag('')
-    onSaveBookmark(selectedTags.length !== 0)
+    onSaveBookmark(handId, selectedTags.length !== 0)
     return result?.msg as SaveTagResponse
   }
 
@@ -99,8 +105,7 @@ export const HandTaggingModal: React.FC<IHandTaggingModalProps> = (props: IHandT
       setSelectedTags(updatedTags)
     }
   }
-  const hasSelectedTagsChanged =
-  JSON.stringify(prevTagsData) === JSON.stringify(selectedTags)
+  const hasSelectedTagsChanged = JSON.stringify(prevTagsData) === JSON.stringify(selectedTags)
   const isButtonDisabled = hasSelectedTagsChanged && newTag.length === 0
   return (
     <>
@@ -110,36 +115,29 @@ export const HandTaggingModal: React.FC<IHandTaggingModalProps> = (props: IHandT
             <View style={styles.ModalHeader}>
               <Text style={styles.ModalTitle}>Add Hand to existing tags</Text>
             </View>
-            <button
-              onClick={onUpdateIsEditingTag}
-              style={styles.closeButton}
-            >
+            <button onClick={onUpdateIsEditingTag} style={styles.closeButton}>
               <Entypo name="cross" size={20} style={styles.CloseCrossIcon} />
             </button>
           </View>
           <View style={styles.TagsContainer}>
-            {isLoading
-              ? (
-                <LoaderView />
-              )
-              : (
-                tagsData?.map((tag: Tag, id: number) => (
-                  <CustomTouchableOpacity onPress={() => onTagSelect(tag)} key={id}>
-                    {selectedTags.includes(tag)
-                      ? (
-                        <View style={styles.TagHolderSelected}>
-                          <Text style={styles.SelectedTagText}>{tag.tag}</Text>
-                          <Entypo name="cross" size={20} style={styles.CrossIcon} />
-                        </View>
-                      )
-                      : (
-                        <View style={styles.TagHolder}>
-                          <Text style={styles.TagText}>{tag.tag}</Text>
-                        </View>
-                      )}
-                  </CustomTouchableOpacity>
-                ))
-              )}
+            {isLoading ? (
+              <LoaderView />
+            ) : (
+              tagsData?.map((tag: Tag, id: number) => (
+                <CustomTouchableOpacity onPress={() => onTagSelect(tag)} key={id}>
+                  {selectedTags.includes(tag) ? (
+                    <View style={styles.TagHolderSelected}>
+                      <Text style={styles.SelectedTagText}>{tag.tag}</Text>
+                      <Entypo name="cross" size={20} style={styles.CrossIcon} />
+                    </View>
+                  ) : (
+                    <View style={styles.TagHolder}>
+                      <Text style={styles.TagText}>{tag.tag}</Text>
+                    </View>
+                  )}
+                </CustomTouchableOpacity>
+              ))
+            )}
           </View>
           <View style={styles.NewTagContainer}>
             <View style={styles.NewTagContainerHeader}>

@@ -95,6 +95,7 @@ export const SessionDetails: React.FC = () => {
   const route = useRoute() as SessionDetailsParams
   const { isTournament, sessionData: stringifiedSessionData, start_date, end_date } = route.params || {}
   const [isExpanded, setIsExpanded] = useState(false)
+  const [bookMarkedHandId, setBookMarkedHandId] = useState<string[]>([])
   const [editingTag, setEditingTag] = useState(false)
   const [isModalOpen, setIsModalOpen] = useState(false)
   const [isTagBookmarked, setIsTagBookmarked] = useState(false)
@@ -150,8 +151,9 @@ export const SessionDetails: React.FC = () => {
     setIsTagCreationErrorModalVisible(true)
   }
 
-  const handleSaveBookmark = (isBookMarked = false) => {
+  const handleSaveBookmark = (handId, isBookMarked = false) => {
     setIsTagBookmarked(isBookMarked)
+    setBookMarkedHandId([...bookMarkedHandId, handId])
   }
 
   const onClickHandId = (handId) => {
@@ -299,6 +301,7 @@ export const SessionDetails: React.FC = () => {
       if (!item) return <></>
       const handDataRecord = transformHandData(item)
       const isSelected = isFirstSelected && index == 0 ? true : handData?.handId == item?._source?.hand_id
+      const isHandBookmarked = bookMarkedHandId.includes(String(item?._source?.hand_id))
       return (
         <View style={styles.HandListItem}>
           <HandListingCard
@@ -309,7 +312,7 @@ export const SessionDetails: React.FC = () => {
             isWeb={isWeb}
             onHandleHandClick={onClickHand}
             onBookmarkClick={onBookmarkClick}
-            isTagBookmarked={isTagBookmarked}
+            isTagBookmarked={isHandBookmarked}
             isSelected={isSelected}
             customSelectedCardArrow={{ right: -2 }}
             customSelectedCardArrowInner={{ right: 1, transform: [{ scale: '1.47' }] }}
@@ -422,7 +425,7 @@ export const SessionDetails: React.FC = () => {
         />
         {handData && Object.keys(handData).length !== 0 && (
           <View style={styles.HandItemContainer}>
-            <HandInfo info={{ handData: { ...handData } }} selectedSortCategory={selectedSortCategory}/>
+            <HandInfo info={{ handData: { ...handData } }} selectedSortCategory={selectedSortCategory} />
           </View>
         )}
       </View>
@@ -452,6 +455,7 @@ export const SessionDetails: React.FC = () => {
           editingTag={editingTag}
           onUpdateIsTagCreationErrorModalVisible={onUpdateIsTagCreationErrorModalVisible}
           handId={handId}
+          isTournament={isTournament}
           onSaveBookmark={handleSaveBookmark}
           onUpdateIsEditingTag={onUpdateIsEditingTag}
         />

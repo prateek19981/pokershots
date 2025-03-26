@@ -19,7 +19,9 @@ import {
   SORT_CATEGORIES,
   AnalyzedTaggedHandsFilterResponse,
   AnalyzedTaggedHandsResponse,
-  getAnalyzedInfoBoxData
+  getAnalyzedInfoBoxData,
+  GAME_TYPES,
+  gameTypeList
 } from './analyse-tagged-hands.props'
 import { getImage, SVGS } from '@poker-shots/assets'
 import { SortingModal } from '../../components/sorting-modal-button/components'
@@ -79,6 +81,8 @@ const concatAllFilter = (filters) => [ALL_FILTER, ...filters]
 
 export const AnalyseTaggedHands = () => {
   const [selectedSortCategory, setSelectedSortCategory] = useState<SORT_CATEGORIES>(SORT_CATEGORIES.LATEST_TO_OLDEST)
+  const [selectedGameType, setSelectedGameType] = useState<GAME_TYPES>(GAME_TYPES.CASH_GAME)
+  const [isGameTypeModalOpen, setIsGameTypeModalOpen] = useState(false)
   const [selectedFilter, setSelectedFilter] = useState<string[]>([ALL_FILTER.name])
   const sortingModalRef = useRef(null)
   const navigation = useNavigation()
@@ -132,7 +136,11 @@ export const AnalyseTaggedHands = () => {
   const renderItem = useCallback(({ item, index }): React.ReactElement => {
     const isLastItem = index === getAnalyzedTaggedHandsData.length - 1
     if (!item) return <></>
-    return <View style={isLastItem ? { paddingBottom: 50 } : undefined}><HandListingCard data={item} showHandPlayIcon={true} isWeb={isWeb} /></View>
+    return (
+      <View style={isLastItem ? { paddingBottom: 50 } : undefined}>
+        <HandListingCard data={item} showHandPlayIcon={true} isWeb={isWeb} />
+      </View>
+    )
   }, [])
 
   const onSortingModalShow = useRef(() => {
@@ -143,6 +151,11 @@ export const AnalyseTaggedHands = () => {
 
   const updateSelectedSortCategory = useRef((newSortCategory: SORT_CATEGORIES) => {
     setSelectedSortCategory(newSortCategory)
+  }).current
+
+  const updateGameType = useRef((newGameType: GAME_TYPES) => {
+    setSelectedGameType(newGameType)
+    setIsGameTypeModalOpen(false)
   }).current
 
   const onEndReachedHandListing = () => {
@@ -161,7 +174,7 @@ export const AnalyseTaggedHands = () => {
   const ScreenHeaderRightComponent = () => (
     <CustomTouchableOpacity
       style={styles.EditIcon}
-      onPress={() => navigation.navigate(ScreensMap.EditDeleteTags.name, { data, isLoading, isFetching})}
+      onPress={() => navigation.navigate(ScreensMap.EditDeleteTags.name, { data, isLoading, isFetching })}
     >
       <SVGS.EditIcon />
       {isWeb && <Text style={styles.EditIconText}>{'Edit'}</Text>}
@@ -170,13 +183,11 @@ export const AnalyseTaggedHands = () => {
 
   const renderListHeaderComponent = () => (
     <>
-      {isHandsLoading
-        ? (
-          <ShimmerCardLoader />
-        )
-        : (
-          <CustomInfoBox infoBoxes={analyzedHandsInfoBoxData} customInfoBoxesContainerStyle={styles.InfoBoxContinerStyle} />
-        )}
+      {isHandsLoading ? (
+        <ShimmerCardLoader />
+      ) : (
+        <CustomInfoBox infoBoxes={analyzedHandsInfoBoxData} customInfoBoxesContainerStyle={styles.InfoBoxContinerStyle} />
+      )}
       <View style={styles.HandsAndSortButtonContainer}>
         <Text style={styles.HandsText}>{`${AnalyseTaggedHandsStatic.HandsText} (${totalHands})`}</Text>
         <SortingModalButton selectedSortCategory={selectedSortCategory} onSortingModalShow={onSortingModalShow} />
@@ -208,17 +219,28 @@ export const AnalyseTaggedHands = () => {
       <View style={styles.Container}>
         <ScreenHeader title={AnalyseTaggedHandsStatic.screenHeaderTitle} rightComponent={<ScreenHeaderRightComponent />} />
         <View style={styles.FilterContainer}>
-          {isLoading
-            ? (
-              <LoaderView />
-            )
-            : (
-              <FilterComponent
-                filterItems={transformAnalyzedTaggedHandsFilters}
-                activeFilter={selectedFilter[0]}
-                onSelect={(filter) => setSelectedFilter(filter)}
+          <View>
+            <SortingModalButton
+              selectedSortCategory={selectedGameType}
+              onSortingModalShow={() => setIsGameTypeModalOpen(!isGameTypeModalOpen)}
+            />
+            {isGameTypeModalOpen && (
+              <SortingModal
+                sortCategoriesList={gameTypeList}
+                selectedSortCategory={selectedGameType}
+                updateSelectedSortCategory={updateGameType}
               />
             )}
+          </View>
+          {isLoading ? (
+            <LoaderView />
+          ) : (
+            <FilterComponent
+              filterItems={transformAnalyzedTaggedHandsFilters}
+              activeFilter={selectedFilter[0]}
+              onSelect={(filter) => setSelectedFilter(filter)}
+            />
+          )}
         </View>
         <View>{renderListHeaderComponent()}</View>
         <CustomFlashList

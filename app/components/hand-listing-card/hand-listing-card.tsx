@@ -55,6 +55,7 @@ interface HandListingCardProps {
   onHandleHandClick?: any
   isTagBookmarked?: any
   onBookmarkClick?: any
+  isTournament?: boolean
   onClickHandId?: (handId: string) => void
   isSelected?: boolean
 }
@@ -62,7 +63,7 @@ interface HandListingCardProps {
 type NavigationType = NativeStackNavigationProp<RootStackParamList, 'HandInfoScreen'>
 
 export const HandListingCard = (props: HandListingCardProps): JSX.Element => {
-  const { data, showHandPlayIcon, isWeb, onHandleHandClick = () => {} } = props
+  const { data, showHandPlayIcon, isWeb, isTournament, onHandleHandClick = () => {} } = props
   const {
     handId,
     startDateTime,
@@ -297,6 +298,7 @@ export const HandListingCard = (props: HandListingCardProps): JSX.Element => {
         editingTag={editingTag}
         onUpdateIsEditingTag={onUpdateIsEditingTag}
         handId={handId}
+        isTournament={isTournament}
         onSaveBookmark={handleSaveBookmark}
       />
 

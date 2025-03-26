@@ -10,11 +10,12 @@ import DraggableFlatList from 'react-native-draggable-flatlist'
 import WebModal from '../../../../components/web-modal'
 import { Device } from '@poker-shots/utils'
 import classes from './reorder-modal.module.css'
+import { GAME_TYPES } from '../../analyse-tagged-hands.props'
 
 const isWeb = Device.isWeb
 
 export const ReorderModal = (props) => {
-  const { data, closeModal, isFetching = false } = props
+  const { data, closeModal, isFetching = false, selectedGameType } = props
 
   const [isEditModalOpen, setIsEditModalOpen] = useState(false)
   const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false)
@@ -49,7 +50,11 @@ export const ReorderModal = (props) => {
 
   const reorderUserTags = async (): Promise<EditTagResponse> => {
     const tagOrderIds = draggableData.map((tag) => tag?.tag_id)
-    const payload = { user_id: AppConfig.userId, tag_order: tagOrderIds }
+    const payload = {
+      user_id: AppConfig.userId,
+      tag_order: tagOrderIds,
+      hand_type: selectedGameType === GAME_TYPES.CASH_GAME ? 'cash' : 'tour'
+    }
     if (draggableData) {
       const result = await Api.reorderUserTags(payload)
       setPrevData(draggableData)
@@ -78,6 +83,7 @@ export const ReorderModal = (props) => {
       const result = await Api.editUserTag({
         user_id: AppConfig.userId,
         tag_id: tagState.editingTag.tag_id,
+        hand_type: selectedGameType === GAME_TYPES.CASH_GAME ? 'cash' : 'tour',
         tag_name: tagState.newTagName
       })
       return result?.msg as EditTagResponse
@@ -107,7 +113,8 @@ export const ReorderModal = (props) => {
       })
       const result = await Api.deleteUserTag({
         user_id: AppConfig.userId,
-        tag_id: tagState.deletingTag.tag_id
+        tag_id: tagState.deletingTag.tag_id,
+        hand_type: selectedGameType === GAME_TYPES.CASH_GAME ? 'cash' : 'tour'
       })
       return result?.msg as EditTagResponse
     }
@@ -210,11 +217,13 @@ export const ReorderModal = (props) => {
             }}
             disabled={isInternalTag}
           >
-            {isInternalTag
-              ? <View style={styles.IconContainer}>
+            {isInternalTag ? (
+              <View style={styles.IconContainer}>
                 <SVGS.DisabledEditIcon />
               </View>
-              : <CustomImage source={getImage('edit_icon')} resizeMode="contain" style={styles.TagIcon} />}
+            ) : (
+              <CustomImage source={getImage('edit_icon')} resizeMode="contain" style={styles.TagIcon} />
+            )}
           </CustomTouchableOpacity>
           <CustomTouchableOpacity
             style={styles.ActionButton}
@@ -224,11 +233,13 @@ export const ReorderModal = (props) => {
             }}
             disabled={isInternalTag}
           >
-            {isInternalTag
-              ? <View style={styles.IconContainer}>
+            {isInternalTag ? (
+              <View style={styles.IconContainer}>
                 <SVGS.DisabledDeleteIcon />
               </View>
-              : <CustomImage source={getImage('delete_icon')} resizeMode="contain" style={styles.TagIcon} />}
+            ) : (
+              <CustomImage source={getImage('delete_icon')} resizeMode="contain" style={styles.TagIcon} />
+            )}
           </CustomTouchableOpacity>
           <CustomTouchableOpacity style={styles.DragButton} onPressIn={drag}>
             <SVGS.DragIcon />

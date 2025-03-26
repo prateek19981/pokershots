@@ -18,12 +18,10 @@ interface ISortingModal {
   updateSelectedSortCategory: (newSortCategory) => void
 }
 
-export const SortingModal = ((props: ISortingModal, ref: Ref<SortingModalRef>) => {
-  const { sortCategoriesList, selectedSortCategory, updateSelectedSortCategory, onOpenSortingModal, onCloseSortingModal } = props
+export const SortingModal = (props: ISortingModal, ref: Ref<SortingModalRef>) => {
+  const { sortCategoriesList, selectedSortCategory, updateSelectedSortCategory } = props
   return (
-    <div
-      className={classes.ModalContainer}
-    >
+    <div className={classes.ModalContainer}>
       <ul className={classes.list}>
         {sortCategoriesList?.map((item, index: number) => (
           <li key={index} className={classes.listItem} onClick={() => updateSelectedSortCategory(item)}>
@@ -31,7 +29,6 @@ export const SortingModal = ((props: ISortingModal, ref: Ref<SortingModalRef>) =
           </li>
         ))}
       </ul>
-
     </div>
   )
-})
+}
