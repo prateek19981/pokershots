@@ -1,4 +1,5 @@
 import { colors } from '@poker-shots/theme'
+import { EmptyMessage } from '@poker-shots/components'
 import { Device } from '@poker-shots/utils'
 import React from 'react'
 import { ScrollView, Text, View } from 'react-native'
@@ -109,8 +110,9 @@ export const CustomLineChart = (props: CustomLineChartProps) => {
     strokeWidth: 1
   }
   } : customChartConfig
+
   return (
-    <View style={[styles.contentContainerStyle, isExpanded && {width: chartWidth}]}>
+    <View style={[styles.contentContainerStyle, isExpanded && { width: chartWidth }]}>
       {customHeader?.()}
       <ScrollView horizontal>
         <LineChart
@@ -131,7 +133,9 @@ export const CustomLineChart = (props: CustomLineChartProps) => {
           decorator={decorator(chartWidth, chartHeight, datasets, average)}
         />
       </ScrollView>
-      <Text style={[styles.textStyle, styles.containerStyles]}>{sessionCount > 0 ? xTitle : <ActivityIndicator />}</Text>
+      <Text style={[styles.textStyle, styles.containerStyles]}>
+        {sessionCount > 0 ? xTitle : <ActivityIndicator />}
+      </Text>
     </View>
   )
 }

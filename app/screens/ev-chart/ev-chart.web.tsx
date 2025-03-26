@@ -238,17 +238,19 @@ export const EvChartsScreen: React.FC<IEVChart> = ({ route }) => {
       .join(', ')
     setFilterType(selectedFilter)
   }, [filterDetails])
+
   const onSessionListItemPressed = useCallback(
-    (data) => () => {
+    (data, currentFilters) => () => {
       navigation.navigate(ScreensMap.SessionDetails.name, {
         isTournament,
         sessionData: JSON.stringify(data),
-        start_date: filters.startDate ?? filters.startDate,
-        end_date: filters.endDate ?? filters.endDate
+        start_date: currentFilters.startDate,
+        end_date: currentFilters.endDate
       })
     },
     []
   )
+
   const onEndReachedHandListing = () => {
     if (isTournament && hasNextTournamentPage && !isTournamentSessionsLoading) {
       fetchNextTournamentPage()
@@ -258,7 +260,7 @@ export const EvChartsScreen: React.FC<IEVChart> = ({ route }) => {
   }
   const renderItem = ({ item }: { item: SessionData }): React.ReactElement => (
     <View style={styles.ListComponent}>
-      {!!item && <SessionListingCard data={item} isTournament={isTournament} onItemPresss={onSessionListItemPressed(item)} />}
+      {!!item && <SessionListingCard data={item} isTournament={isTournament} onItemPresss={onSessionListItemPressed(item, filters)} />}
     </View>
   )
   const renderItemSeperator = (): React.ReactElement => <View style={styles.ItemSeperatorWeb} />
