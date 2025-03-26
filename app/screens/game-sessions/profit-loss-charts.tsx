@@ -108,12 +108,12 @@ export const ProfitLossChart = ({
 
     const evDataSet = [
       {
-        data: profitLossData?.avGraphData?.length > 0 ? profitLossData?.avGraphData?.map((tophand) => parseInt(tophand)) : [0, 0],
+        data: profitLossData?.avGraphData?.length > 0 ? profitLossData?.avGraphData?.map((tophand) => parseInt(tophand)) : [],
         color: (opacity = 1) => `rgba(22, 63, 101, ${opacity})`, // Green
         strokeWidth: 1
       },
       {
-        data: profitLossData?.evGraphData?.length > 0 ? profitLossData?.evGraphData?.map((tophand) => parseInt(tophand)) : [0, 0],
+        data: profitLossData?.evGraphData?.length > 0 ? profitLossData?.evGraphData?.map((tophand) => parseInt(tophand)) : [],
         color: (opacity = 1) => `rgba(213, 54, 73, ${opacity})`, // Red
         strokeWidth: 1
       }
@@ -144,6 +144,15 @@ export const ProfitLossChart = ({
     </View>
   )
 
+  const isValidDataset = (datasets) => {
+    if (isEvChartData || datasets.length > 1){
+      const avGraphData = datasets[0]?.data?.length === 0
+      const evGraphData = datasets[1]?.data?.length === 0
+      return !(avGraphData && evGraphData)
+    }
+    return true
+  }
+
   const ChartComponent = useMemo(() => {
     const lineChartWidth = isExpanded ? Device.screenHeight : Device.screenWidth * Math.ceil(graphDataSet.labels.length / 10)
     return isLoading
@@ -166,7 +175,7 @@ export const ProfitLossChart = ({
             setIsEvChart={setIsEvChart}
             isEvChartData={isEvChartData}
           />
-          {isEmptyData
+          {(isEmptyData || !isValidDataset(graphDataSet.datasets))
             ? (
               <EmptyMessage />
             )
