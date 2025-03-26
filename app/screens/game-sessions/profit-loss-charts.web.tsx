@@ -65,7 +65,7 @@ export const ProfitLossChart = ({
       ev_chart: isEvChart,
       graph_type: type,
       group_by: isBB ? 'bb' : 'amount',
-      ...(sessionId && { sessionId })
+      ...(sessionId && { session_id: sessionId })
     }
     const result = await Api.getProfitLoss(payload)
     return result?.msg as ProfitLossResponse
@@ -129,13 +129,13 @@ export const ProfitLossChart = ({
         ]
         : [
           {
-            data: profitLossData?.avGraphData?.map((tophand) => parseInt(tophand)) ?? [],
-            color: (opacity = 1) => colors.palette.green65, // Green
+            data: profitLossData?.avGraphData?.length > 0 ? profitLossData?.avGraphData?.map((tophand) => parseInt(tophand)) : [0, 0],
+            color: (opacity = 1) => `rgba(22, 63, 101, ${opacity})`, // Green
             strokeWidth: 1
           },
           {
-            data: profitLossData?.evGraphData?.map((tophand) => parseInt(tophand)) ?? [],
-            color: (opacity = 1) => colors.palette.redD5, // Red
+            data: profitLossData?.evGraphData?.length > 0 ? profitLossData?.evGraphData?.map((tophand) => parseInt(tophand)) : [0, 0],
+            color: (opacity = 1) => `rgba(213, 54, 73, ${opacity})`, // Red
             strokeWidth: 1
           }
         ],
