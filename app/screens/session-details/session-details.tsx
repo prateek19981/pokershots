@@ -97,7 +97,7 @@ export const SessionDetails: React.FC = () => {
       session_id: sessionData?.session_id,
       from: pageParam,
       size: HANDS_PAGE_SIZE,
-      session_end_time: Date.now(),
+      session_end_time: sessionData?.session_end_time || Date.now(),
       ...sortingParams
     })
     return result?.msg?.[0] as HandDetailsResponse
