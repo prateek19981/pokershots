@@ -145,16 +145,12 @@ export const CustomBarChart = (props: CustomBarChartProps) => {
                       } else {
                         y1 = prevY2
                       }
-                      console.log({y1})
 
                       let y2
                       if (average[index + 1] >= 0) {
                         y2 = chartHeight - ((average[index + 1] - minValue) / range) * (chartHeight - CHART_BOTTOM_MARGIN)
                       } else {
-                        console.log('curr', item)
-                        console.log('next', average[index + 1])
                         y2 = zeroPosition + ((Math.abs(average[index + 1]) / range) * (chartHeight - CHART_BOTTOM_MARGIN))
-                        console.log({y2})
                       }
 
                       prevY2 = y2
