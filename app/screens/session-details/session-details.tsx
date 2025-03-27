@@ -81,6 +81,7 @@ const HANDS_PAGE_SIZE = 10
 export const SessionDetails: React.FC = () => {
   const { selectedValue, ModalComponent, openModal } = useSelectionModal({ options: FILTER_MODAL_OPTIONS, title: 'Select to Sort' })
   const route = useRoute() as SessionDetailsParams
+  const [isEVchartClicked, setIsEVchartClicked] = useState(false)
   const { isTournament, sessionData: stringifiedSessionData, start_date, end_date } = route.params || {}
   const [isExpanded, setIsExpanded] = useState(false)
   const isWeb = getIsWeb()
@@ -212,7 +213,11 @@ export const SessionDetails: React.FC = () => {
     if ((!isHandsListLoading && hasNextPage) || (!isTournamentHandsListLoading && hasTournamentNextPage)) return <ListShimmerCardLoader />
   }, [hasNextPage, isHandsListLoading, hasTournamentNextPage, isTournamentHandsListLoading])
 
-  const onClickExpanded = (value) => {
+  const onClickShrink = (data) => {
+    setIsEVchartClicked(data)
+  }
+
+  const onClickExpanded = (value, isEvChart) => {
     navigation.navigate(ScreensMap.FullScreenChart.name, {
       sessionId: sessionData?.session_id,
       tournamentId: sessionData?.tournament_id,
@@ -222,7 +227,9 @@ export const SessionDetails: React.FC = () => {
       isTournament,
       handsCount: totalHandsCount || 0,
       setIsExpanded,
-      shouldShowHandsLabel: true
+      shouldShowHandsLabel: true,
+      isEVchartClicked: isEvChart,
+      onClickShrink
     })
     setIsExpanded(value)
   }
@@ -241,6 +248,7 @@ export const SessionDetails: React.FC = () => {
         endDate={end_date}
         isExpanded={false}
         onHandleExpand={onClickExpanded}
+        isEVchartClicked={isEVchartClicked}
       />
       <ListHeader count={totalHandsCount} />
     </>

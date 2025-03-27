@@ -23,7 +23,8 @@ export const ProfitLossChart = ({
   shouldShowHandsLabel,
   onHandleExpand,
   isExpanded,
-  isEvChartData
+  isEvChartData,
+  isEVchartClicked
 }: {
   startDate?: string
   endDate?: string
@@ -37,10 +38,11 @@ export const ProfitLossChart = ({
   onHandleExpand?: any
   isExpanded?: boolean
   isEvChartData?: boolean
+  isEVchartClicked?: boolean
 }) => {
   const [isBB, toggleBB] = useState(false)
   const [type, switchType] = useState<keyof typeof ButtonTypes>(ButtonTypes.sessions)
-  const [isEvChart, setIsEvChart] = useState(isEvChartData)
+  const [isEvChart, setIsEvChart] = useState(isEvChartData || isEVchartClicked)
 
   const isShowTypeButton = !sessionId
   const fetchProfitLossData = async (): Promise<ProfitLossResponse> => {
@@ -125,10 +127,6 @@ export const ProfitLossChart = ({
     }
   }, [profitLossData, isEvChart, isEvChartData])
 
-  const handleExpandIconClick = () => {
-    onHandleExpand(!isExpanded)
-  }
-
   const ChartHeader = () => (
     <View style={[styles.ChartHearderContainer, isExpanded ? styles.VerticalChartHearder : styles.HorizontalChartHeader]}>
       <Text style={styles.ChartHeaderText}>
@@ -136,7 +134,7 @@ export const ProfitLossChart = ({
       </Text>
       <CustomTouchableOpacity
         onPress={() => {
-          onHandleExpand(!isExpanded)
+          onHandleExpand(!isExpanded, isEvChart)
         }}
       >
         {!isExpanded ? <SVGS.ExpandIcon /> : <SVGS.ShrinkIcon />}
