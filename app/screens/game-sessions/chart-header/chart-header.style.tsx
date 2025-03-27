@@ -10,6 +10,9 @@ export const styles = StyleSheet.create({
     padding: 16,
     backgroundColor: colors.palette.white
   },
+  disabledEvChart: {
+    opacity: 0.2
+  },
   extendedConatiner: {
     borderTopColor: colors.palette.grayBE4,
     borderTopWidth: 1
@@ -91,7 +94,7 @@ export const styles = StyleSheet.create({
   activeButtonText: {
     fontSize: 10,
     color: colors.palette.blueC67,
-    fontWeight: '500'
+    fontWeight: '600'
   },
   disabledButtonText: {
     color: colors.palette.blue04,

@@ -117,6 +117,7 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
   const { isTournament, tournamentSummaryData, preFillFilters } = route?.params || {}
   const filterSortingDetails = useFilterSortingStore()
   const navigation = useNavigation<NavigationType>()
+  const [isEVchartClicked, setIsEVchartClicked] = useState(false)
   const { filters, setFilterType, playerData, isLoading } = usePokerShotSummaryFilter({
     defaultSelection: preFillFilters.filterType,
     defaultStartDate: preFillFilters.startDate,
@@ -125,9 +126,13 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
 
   const [isExpanded, setIsExpanded] = useState(false)
 
-  const onClickExpanded = (value) => {
-    navigation.navigate(ScreensMap.FullScreenChart.name, {startDate: filters.startDate, endDate: filters.endDate, isTournament, handsCount, totalSessionsCount, setIsExpanded})
+  const onClickExpanded = (value, isEvChart) => {
+    navigation.navigate(ScreensMap.FullScreenChart.name, {startDate: filters.startDate, endDate: filters.endDate, isTournament, handsCount, totalSessionsCount, setIsExpanded, isEVchartClicked: isEvChart, onClickShrink})
     setIsExpanded(value)
+  }
+
+  const onClickShrink = (data) => {
+    setIsEVchartClicked(data)
   }
 
   const sessionsInfoBoxData = isTournament
@@ -240,12 +245,12 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
   }, [filterDetails])
 
   const onSessionListItemPressed = useCallback(
-    (data) => () => {
+    (data, currentFilters) => () => {
       navigation.navigate(ScreensMap.SessionDetails.name, {
         isTournament,
         sessionData: JSON.stringify(data),
-        start_date: filters.startDate ?? preFillFilters.startDate,
-        end_date: filters.endDate ?? preFillFilters.endDate
+        start_date: currentFilters.startDate ?? preFillFilters.startDate,
+        end_date: currentFilters.endDate ?? preFillFilters.endDate
       })
     },
     []
@@ -279,7 +284,7 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
     const isLastItem = index === gameSessionData.length - 1
     return (
       <View style={isLastItem ? [styles.ListComponent, styles.LastItemContainer] : styles.ListComponent}>
-        {!!item && <SessionListingCard data={item} isTournament={isTournament} onItemPresss={onSessionListItemPressed(item)} />}
+        {!!item && <SessionListingCard data={item} isTournament={isTournament} onItemPresss={onSessionListItemPressed(item, filters)} />}
       </View>
     )}
 
@@ -308,6 +313,7 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
         shouldShowHandsLabel={false}
         onHandleExpand={onClickExpanded}
         isExpanded={false}
+        isEVchartClicked={isEVchartClicked}
       />
       <MyCustomHeader
         sessionCount={totalSessionsCount}

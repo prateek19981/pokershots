@@ -106,8 +106,10 @@ export const transformCardMapping = (cards: string[]): CardType[] => {
     SPADE: 'S'
   }
 
-  return cards?.map((card) => {
+  const transformedCards = cards?.map((card) => {
     const [suit, rank] = card.split('_')
     return (rank ? rank + mapping[suit] : '') as CardType // Append the mapped suit to the rank
   })
+
+  return transformedCards
 }

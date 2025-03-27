@@ -5,11 +5,12 @@ import { useNavigation } from '@react-navigation/native'
 import {styles} from './full-screen-chart-style'
 
 export const FullScreenChart = (props) => {
-  const {startDate, endDate, isTournament, handsCount, totalSessionsCount = 0, setIsExpanded, shouldShowHandsLabel = false, isHands = false, sessionId = '', tournamentId = '', isEvChartData = false} = props?.route?.params || {}
+  const {startDate, endDate, isTournament, handsCount, totalSessionsCount = 0, setIsExpanded, shouldShowHandsLabel = false, isHands = false, sessionId = '', tournamentId = '', isEvChartData = false, isEVchartClicked = false, onClickShrink} = props?.route?.params || {}
   const navigation = useNavigation()
 
-  const onClickExpand = () => {
+  const onClickExpand = (isExpanded, isEvChart) => {
     setIsExpanded(false)
+    onClickShrink(isEvChart)
     return navigation.goBack()
   }
 
@@ -28,6 +29,7 @@ export const FullScreenChart = (props) => {
         onHandleExpand={onClickExpand}
         isExpanded={true}
         isEvChartData={isEvChartData}
+        isEVchartClicked={isEVchartClicked}
       />
     </View>
   )}
