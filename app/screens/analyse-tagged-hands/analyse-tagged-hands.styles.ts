@@ -9,7 +9,10 @@ export const INFO_BOX_WIDTH = (Device.screenWidth - 48) / 2
 export const styles = StyleSheet.create({
   FilterContainer: {
     backgroundColor: colors.palette.white,
-    minHeight: 62
+    minHeight: 62,
+    flexDirection: 'row',
+    justifyContent: 'flex-start',
+    alignItems: 'center'
   } as ViewStyle,
 
   InfoBoxTitle: {

@@ -171,7 +171,7 @@ export const SessionDetails: React.FC = () => {
     const handData = transformHandData(item)
     return (
       <View style={isLastItem ? [styles.HandListItem, styles.LastItemContainer] : styles.HandListItem}>
-        <HandListingCard data={handData} showHandPlayIcon={true} isWeb={isWeb} />
+        <HandListingCard data={handData} showHandPlayIcon={true} isWeb={isWeb} isTournament={isTournament} />
       </View>
     )
   }, [])
