@@ -174,6 +174,7 @@ export const ProfitLossChart = ({
             isEvChart={isEvChart}
             setIsEvChart={setIsEvChart}
             isEvChartData={isEvChartData}
+            endDate={endDate}
           />
           {(isEmptyData || !isValidDataset(graphDataSet.datasets))
             ? (

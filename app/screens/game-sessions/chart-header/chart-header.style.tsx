@@ -10,6 +10,9 @@ export const styles = StyleSheet.create({
     padding: 16,
     backgroundColor: colors.palette.white
   },
+  disabledEvChart: {
+    opacity: 0.2
+  },
   extendedConatiner: {
     borderTopColor: colors.palette.grayBE4,
     borderTopWidth: 1

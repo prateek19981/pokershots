@@ -8,6 +8,7 @@ import { CheckBox } from '@rneui/base'
 import { Icon } from '@baazi-games/rn-icomoon'
 import { Tooltip } from '../../../components/tooltip'
 import { CustomTouchableOpacity, Switch } from '@poker-shots/components'
+import {shouldShowEVToggle} from './chart-header.helpers'
 
 export const ButtonTypes = {
   sessions: 'sessions',
@@ -27,14 +28,18 @@ interface IProfitLossHeader {
   isEvChart?: boolean
   setIsEvChart?: (value: boolean) => void
   isEvChartData?: boolean
+  endDate?: any
 }
 
 export const ProfitLossHeader = (props: IProfitLossHeader) => {
-  const { isTournament, toggleBB, isBB, type, switchType, isShowTypeButton, dateRange, isEvChartData, shouldShowHandsLabel, isExpanded, isEvChart, setIsEvChart } = props || {}
+  const { isTournament, toggleBB, isBB, type, switchType, isShowTypeButton, dateRange, isEvChartData, shouldShowHandsLabel, isExpanded, isEvChart, setIsEvChart, endDate } = props || {}
   const onChangeEvChart = () => {
     setIsEvChart?.(!isEvChart)
   }
+
   const isDark = false
+  const disableEvToggle = shouldShowEVToggle(endDate)
+
   return (
     <View style={[styles.container, !isEvChartData && styles.extendedConatiner, isExpanded && styles.fullScreenContainer]}>
       {/* Header Section */}
@@ -100,7 +105,7 @@ export const ProfitLossHeader = (props: IProfitLossHeader) => {
         {!isTournament && !isEvChartData
           ? (
             <View style={styles.evChartToggleContainer}>
-              <Text style={styles.evChartText}>EV Chart</Text>
+              <Text style={[styles.evChartText, disableEvToggle && styles.disabledEvChart]}>EV Chart</Text>
               <CheckBox
                 checkedIcon={<Icon name={'checkbox-checked'} size={20} color={isDark ? colors.palette.whiteEA : colors.palette.blue04} />}
                 uncheckedIcon={
@@ -109,6 +114,8 @@ export const ProfitLossHeader = (props: IProfitLossHeader) => {
                 checked={isEvChart || false}
                 onPress={onChangeEvChart}
                 containerStyle={styles.evChartCheckbox}
+                disabled={disableEvToggle}
+                disabledStyle={styles.disabledEvChart}
               />
             </View>
           )
