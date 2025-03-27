@@ -8,9 +8,9 @@ export const FullScreenChart = (props) => {
   const {startDate, endDate, isTournament, handsCount, totalSessionsCount = 0, setIsExpanded, shouldShowHandsLabel = false, isHands = false, sessionId = '', tournamentId = '', isEvChartData = false, isEVchartClicked = false, onClickShrink} = props?.route?.params || {}
   const navigation = useNavigation()
 
-  const onClickExpand = () => {
+  const onClickExpand = (isExpanded, isEvChart) => {
     setIsExpanded(false)
-    onClickShrink(isEVchartClicked)
+    onClickShrink(isEvChart)
     return navigation.goBack()
   }
 
