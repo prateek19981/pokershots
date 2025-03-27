@@ -1,6 +1,6 @@
 import { colors } from '@poker-shots/theme'
 import { StyleProp, TextStyle } from 'react-native'
-import {webStyles} from './analyse-tagged-hands.module.styles'
+import { webStyles } from './analyse-tagged-hands.module.styles'
 
 export const AnalyseTaggedHandsStatic = {
   HandsText: 'Hands',
@@ -29,6 +29,12 @@ export enum SORT_CATEGORIES {
   WINNINGS_MAX_TO_MIN = 'Winnings: Max to Min',
   WINNINGS_MIN_TO_MAX = 'Winnings: Min to Max'
 }
+
+export enum GAME_TYPES {
+  CASH_GAME = 'cashgame',
+  TOURNAMENT = 'tournament'
+}
+
 interface AnalyzedTaggedHandsFilter {
   tag: string
   tag_id: string
@@ -38,6 +44,8 @@ interface AnalyzedTaggedHandsFilter {
 export interface AnalyzedTaggedHandsFilterResponse {
   data: AnalyzedTaggedHandsFilter[]
 }
+
+export const gameTypeList = [GAME_TYPES.CASH_GAME, GAME_TYPES.TOURNAMENT]
 
 export interface AnalyzedTaggedHands {
   handId: string

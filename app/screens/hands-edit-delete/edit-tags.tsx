@@ -8,9 +8,10 @@ import { getImage, SVGS } from '@poker-shots/assets'
 import { styles } from './edit-tags.style'
 import DraggableFlatList from 'react-native-draggable-flatlist'
 import { useNavigation } from '@react-navigation/native'
+import { GAME_TYPES } from '../analyse-tagged-hands/analyse-tagged-hands.props'
 
 export const EditTagsScreen: React.FC = (props) => {
-  const { data, isFetching} = props?.route?.params || {}
+  const { data, isFetching, selectedGameType } = props?.route?.params || {}
 
   const queryClient = useQueryClient()
   const [tagState, setTagState] = useState({
@@ -44,7 +45,8 @@ export const EditTagsScreen: React.FC = (props) => {
       const result = await Api.editUserTag({
         user_id: AppConfig.userId,
         tag_id: tagState.editingTag.tag_id,
-        tag_name: tagState.newTagName
+        tag_name: tagState.newTagName,
+        hand_type: selectedGameType === GAME_TYPES.CASH_GAME ? 'cash' : 'tour'
       })
       handleTagStateUpdate({
         isEditingTagLoading: false,
@@ -73,7 +75,8 @@ export const EditTagsScreen: React.FC = (props) => {
       })
       const result = await Api.deleteUserTag({
         user_id: AppConfig.userId,
-        tag_id: tagState.deletingTag.tag_id
+        tag_id: tagState.deletingTag.tag_id,
+        hand_type: selectedGameType === GAME_TYPES.CASH_GAME ? 'cash' : 'tour'
       })
       handleTagStateUpdate({
         isDeletingTagLoading: false,
@@ -232,8 +235,9 @@ export const EditTagsScreen: React.FC = (props) => {
       <View style={styles.DraggableContainer}>
         <ScreenHeader title={'Edit/Reorder Tags'} />
         <View>
-          {isFetching
-            ? <LoaderView /> :
+          {isFetching ? (
+            <LoaderView />
+          ) : (
             <DraggableFlatList
               data={draggableData || []}
               renderItem={renderItem}
@@ -243,7 +247,8 @@ export const EditTagsScreen: React.FC = (props) => {
               contentContainerStyle={styles.TagContainer}
               showsVerticalScrollIndicator={false}
               ListEmptyComponent={EmptyView}
-            />}
+            />
+          )}
         </View>
       </View>
 

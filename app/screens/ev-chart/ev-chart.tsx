@@ -140,8 +140,8 @@ export const EvChartsScreen: React.FC<IEVChart> = ({ route }) => {
   const fetchTournamentSessions = async ({ pageParam }): Promise<TournamentSessionsData> => {
     const { order, gameType, sortKey, stakes } = filterSortingDetails.getRequestParams(isTournament)
     const result = await Api.getTournamentSessions({
-      start_date: filters.startDate ?? filters.startDate,
-      end_date: filters.endDate ?? filters.endDate,
+      start_date: filters.startDate,
+      end_date: filters.endDate,
       user_id: AppConfig.userId,
       from: 0,
       size: 10,
@@ -230,12 +230,12 @@ export const EvChartsScreen: React.FC<IEVChart> = ({ route }) => {
   }, [filterDetails])
 
   const onSessionListItemPressed = useCallback(
-    (data) => () => {
+    (data, currentFilters) => () => {
       navigation.navigate(ScreensMap.SessionDetails.name, {
         isTournament,
         sessionData: JSON.stringify(data),
-        start_date: filters.startDate ?? filters.startDate,
-        end_date: filters.endDate ?? filters.endDate
+        start_date: currentFilters.startDate,
+        end_date: currentFilters.endDate
       })
     },
     []
@@ -251,7 +251,7 @@ export const EvChartsScreen: React.FC<IEVChart> = ({ route }) => {
 
   const renderItem = ({ item }: { item: SessionData }): React.ReactElement => (
     <View style={styles.ListComponent}>
-      {!!item && <SessionListingCard data={item} isTournament={isTournament} onItemPresss={onSessionListItemPressed(item)} />}
+      {!!item && <SessionListingCard data={item} isTournament={isTournament} onItemPresss={onSessionListItemPressed(item, filters)} />}
     </View>
   )
 
@@ -299,32 +299,33 @@ export const EvChartsScreen: React.FC<IEVChart> = ({ route }) => {
     if ((!isSessionsLoading && hasNextPage) || (!isTournamentSessionsLoading && hasNextTournamentPage)) return <ListShimmerCardLoader />
   }, [hasNextPage, hasNextTournamentPage, isSessionsLoading, isTournamentSessionsLoading])
 
-  return (
-    <View style={styles.mainContainer}>
-      <ScreenHeader title={'EV Chart'} />
-      <View style={styles.container}>
-        <View style={styles.FilterContainer}>
-          <FilterButtonsNew filters={adjustedFilters} filterDetails={filterDetails} showViewAll={false} applyFilter={applyFilter} />
+  if (gameSessionData){
+    return (
+      <View style={styles.mainContainer}>
+        <ScreenHeader title={'EV Chart'} />
+        <View style={styles.container}>
+          <View style={styles.FilterContainer}>
+            <FilterButtonsNew filters={adjustedFilters} filterDetails={filterDetails} showViewAll={false} applyFilter={applyFilter} />
+          </View>
         </View>
+        <CustomFlashList
+          data={gameSessionData}
+          renderItem={renderItem}
+          estimatedItemSize={150}
+          keyExtractor={(_, index) => index.toString()}
+          ItemSeparatorComponent={renderItemSeperator}
+          onEndReached={onEndReachedHandListing}
+          contentContainerStyle={styles.FlatListContainer}
+          onEndReachedThreshold={0.5}
+          nestedScrollEnabled={true}
+          ListHeaderComponent={renderListHeaderComponents}
+          ListFooterComponent={renderFooterComponent}
+        />
+        <SortingFilterModal
+          isVisible={filterSortingDetails.isVisible}
+          filterDetails={filterSortingDetails}
+          onModalClose={filterSortingDetails.hideFilters}
+        />
       </View>
-      <CustomFlashList
-        data={gameSessionData}
-        renderItem={renderItem}
-        estimatedItemSize={150}
-        keyExtractor={(_, index) => index.toString()}
-        ItemSeparatorComponent={renderItemSeperator}
-        onEndReached={onEndReachedHandListing}
-        contentContainerStyle={styles.FlatListContainer}
-        onEndReachedThreshold={0.5}
-        nestedScrollEnabled={true}
-        ListHeaderComponent={renderListHeaderComponents}
-        ListFooterComponent={renderFooterComponent}
-      />
-      <SortingFilterModal
-        isVisible={filterSortingDetails.isVisible}
-        filterDetails={filterSortingDetails}
-        onModalClose={filterSortingDetails.hideFilters}
-      />
-    </View>
-  )
+    )}
 }

@@ -164,7 +164,7 @@ export const SessionHeader: FC<SessionListPropType> = (props): JSX.Element => {
             <View style={styles.AmountDetailsSection}>
               <View style={styles.AmountDetailTop}>
                 <Text style={styles.AmountText}>{data?.total_buyin || '-'}</Text>
-                <Text style={styles.BbText}>{`(${data?.big_blind || '-'}BB)`}</Text>
+                <Text style={styles.BbText}>{`(${data?.buyin_bb || '-'}BB)`}</Text>
               </View>
             </View>
           </View>

@@ -63,13 +63,16 @@ const MyCustomHeader = ({
   sessionCount,
   filterCount = 0,
   showFilters,
-  filterDetails
+  filterDetails,
+  resetFilters
 }: {
   sessionCount?: number
   filterCount?: number
   showFilters?: () => void
   filterDetails?: IFilterDetails
+  resetFilters?: () => void
 }): React.ReactElement => {
+
   const isFilterActive = filterCount > 0
   const [sortingFilterState, setSortingFilterState] = useState<SortingFilterType>(cloneDeep(filterDetails))
 
@@ -99,6 +102,11 @@ const MyCustomHeader = ({
       return newSortingFilterState
     })
   }, [])
+
+  useEffect(() => () => {
+    resetFilters?.()
+  }, [])
+
   return (
     <View style={(styles.HeaderContainer, { $$css: true, _: classes.flex })}>
       <Text style={styles.HeaderTitle}>{`Sessions (${sessionCount})`}</Text>
@@ -238,11 +246,11 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
     return baseFilters.map((filter) =>
       filter.key === 'custom'
         ? {
-            ...filter,
-            title: `${moment(preFillFilters.startDate)?.format("DD MMM' YY")} - ${
-              moment(preFillFilters.endDate).isSame(moment(), 'day') ? 'Today' : moment(preFillFilters.endDate)?.format("DD MMM' YY")
-            }`
-          }
+          ...filter,
+          title: `${moment(preFillFilters.startDate)?.format('DD MMM\' YY')} - ${
+            moment(preFillFilters.endDate).isSame(moment(), 'day') ? 'Today' : moment(preFillFilters.endDate)?.format('DD MMM\' YY')
+          }`
+        }
         : filter
     )
   }, [preFillFilters])
@@ -264,17 +272,19 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
       .join(', ')
     setFilterType(selectedFilter)
   }, [filterDetails])
+
   const onSessionListItemPressed = useCallback(
-    (data) => () => {
+    (data, currentFilters) => () => {
       navigation.navigate(ScreensMap.SessionDetails.name, {
         isTournament,
         sessionData: JSON.stringify(data),
-        start_date: filters.startDate ?? preFillFilters.startDate,
-        end_date: filters.endDate ?? preFillFilters.endDate
+        start_date: currentFilters.startDate ?? preFillFilters.startDate,
+        end_date: currentFilters.endDate ?? preFillFilters.endDate
       })
     },
     []
   )
+
   const onEndReachedHandListing = () => {
     if (isTournament && hasNextTournamentPage && !isTournamentSessionsLoading) {
       fetchNextTournamentPage()
@@ -284,7 +294,7 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
   }
   const renderItem = ({ item }: { item: SessionData }): React.ReactElement => (
     <View style={styles.ListComponent}>
-      {!!item && <SessionListingCard data={item} isTournament={isTournament} onItemPresss={onSessionListItemPressed(item)} />}
+      {!!item && <SessionListingCard data={item} isTournament={isTournament} onItemPresss={onSessionListItemPressed(item, filters)} />}
     </View>
   )
   const renderItemSeperator = (): React.ReactElement => <View style={styles.ItemSeperatorWeb} />
@@ -300,17 +310,19 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
     }
     return gameSessionsList?.pages?.[0]?.sessionCount || 0
   }, [isTournament, tournamentSessionsList, gameSessionsList])
-  const HomeDetailComponent = isLoading ? (
-    <ShimmerCardLoader />
-  ) : (
-    <HomeDetailCard
-      showTimePlayed={false}
-      infoBoxes={sessionsInfoBoxData}
-      showHomeDetailsContainer={false}
-      customHomeDetailCardStyle={{ ...styles.Padding, ...{ marginTop: 32, width: '100%' } }}
-      isTournament={isTournament}
-    />
-  )
+  const HomeDetailComponent = isLoading
+    ? (
+      <ShimmerCardLoader />
+    )
+    : (
+      <HomeDetailCard
+        showTimePlayed={false}
+        infoBoxes={sessionsInfoBoxData}
+        showHomeDetailsContainer={false}
+        customHomeDetailCardStyle={{ ...styles.Padding, ...{ marginTop: 32, width: '100%' } }}
+        isTournament={isTournament}
+      />
+    )
   const renderListHeaderComponents = () => (
     <View style={styles.ListHeaderContainer}>
       <View>{HomeDetailComponent}</View>
@@ -329,6 +341,7 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
         filterCount={filterSortingDetails?.numberOfFilters?.()}
         showFilters={filterSortingDetails.showFilters}
         filterDetails={filterSortingDetails}
+        resetFilters={filterSortingDetails?.resetFilter}
       />
     </View>
   )

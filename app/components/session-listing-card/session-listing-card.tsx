@@ -138,7 +138,9 @@ export const SessionListingCard: FC<SessionListPropType> = (props): JSX.Element 
               <View style={styles.AmountDetailsSection}>
                 <View style={styles.AmountDetailTop}>
                   <Text style={styles.AmountText}>{data?.total_buyin || '-'}</Text>
-                  {!isTournament ? <Text style={styles.BbText}>{`(${data?.big_blind || '-'}BB)`}</Text> : null}
+                  {!isTournament
+                    ? <Text style={styles.BbText}>{`(${data?.buyin_bb || '-'}BB)`}</Text>
+                    : null}
                 </View>
                 <Text style={styles.AmountTitleText}>Buy-In</Text>
               </View>
