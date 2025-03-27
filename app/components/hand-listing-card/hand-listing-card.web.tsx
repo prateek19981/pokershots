@@ -116,21 +116,6 @@ export const HandListingCard = (props: HandListingCardProps): JSX.Element => {
   }
 
   useEffect(() => {
-    if (onClickHandId) {
-      onClickHandId(handId)
-    }
-  }, [handId])
-
-  const onHandPlayPressed = useCallback(() => {
-    if (onHandPlayPress) {
-      onHandPlayPress()
-      return
-    }
-
-    setFetchingReplayerData(true)
-  }, [])
-
-  useEffect(() => {
     if (Object.keys(replayerData || {}).length) {
       // pass replayerInfo into hand replayer
       navigation.navigate('PokerTableReplayer', { handData: replayerData, isPokerShotsHandHistory: true, gameName: 'ring' })
@@ -194,7 +179,7 @@ export const HandListingCard = (props: HandListingCardProps): JSX.Element => {
           </View>
           <View style={styles.DateContainer}>
             <Text style={styles.Date}>{startDateTime}</Text>
-            <CustomTouchableOpacity onPress={onBookmarkClick}>
+            <CustomTouchableOpacity onPress={() => onBookmarkClick(handId)}>
               <CustomImage source={getImage(tagMarkedIcon)} style={styles.IconStyle} />
             </CustomTouchableOpacity>
           </View>

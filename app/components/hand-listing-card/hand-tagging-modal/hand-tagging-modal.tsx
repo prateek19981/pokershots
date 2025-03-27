@@ -124,7 +124,7 @@ export const HandTaggingModal: React.FC<IHandTaggingModalProps> = (props: IHandT
                   <LoaderView />
                 ) : (
                   tagsData?.map((tag: Tag, id: number) => (
-                    <CustomTouchableOpacity onPress={() => onTagSelect(tag)} key={id}>
+                    <CustomTouchableOpacity onPress={() => onTagSelect(tag)} key={id} disabled={tag?.is_internal}>
                       {selectedTags.includes(tag) ? (
                         <View style={styles.TagHolderSelected}>
                           <Text style={styles.SelectedTagText}>{tag.tag}</Text>

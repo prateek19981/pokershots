@@ -31,8 +31,8 @@ export enum SORT_CATEGORIES {
 }
 
 export enum GAME_TYPES {
-  CASH_GAME = 'Cash Game',
-  TOURNAMENT = 'Tournament'
+  CASH_GAME = 'cashgame',
+  TOURNAMENT = 'tournament'
 }
 
 interface AnalyzedTaggedHandsFilter {

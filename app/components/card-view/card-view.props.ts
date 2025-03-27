@@ -9,7 +9,6 @@ export interface CardViewProps {
   onLongPress?: (param?) => void
   speed?: number
   shadowRatio?: number
-  hideShadow?: boolean
   isShowAnimation?: boolean
   isTouchable?: boolean
   testID?: string

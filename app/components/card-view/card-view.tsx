@@ -61,14 +61,8 @@ const DefaultCardView = (props: CardViewProps) => {
   return <View style={[styles.ContainerWithShadow, style]} {...rest} />
 }
 
-const CardViewWithoutShadow = (props: CardViewProps) => {
-  const { style, ...rest } = props
-
-  return <View style={style} {...rest} />
-}
-
 export const CardView: React.FunctionComponent<CardViewProps> = memo((props) => {
-  const { isShowAnimation, isTouchable, hideShadow, ...rest } = props
+  const { isShowAnimation, isTouchable, ...rest } = props
 
   switch (true) {
     case isShowAnimation:
@@ -76,9 +70,6 @@ export const CardView: React.FunctionComponent<CardViewProps> = memo((props) => 
 
     case isTouchable:
       return <TouchableCardView {...rest} />
-
-    case hideShadow:
-      return <CardViewWithoutShadow {...rest} />
 
     default:
       return <DefaultCardView {...rest} />

@@ -1,7 +1,7 @@
 import React, { ReactElement, useRef, useCallback, useEffect, useMemo, useState } from 'react'
 import { View, Text } from 'react-native'
 import { styles } from './session-details.style'
-import { CustomFlashList, HandListingCard, CustomTouchableOpacity } from '@poker-shots/components'
+import { CustomFlashList, HandListingCard } from '@poker-shots/components'
 import { Api, AppConfig } from '@poker-shots/services'
 import { useInfiniteQuery, useQuery } from '@tanstack/react-query'
 import { HandDetailsResponse, HandRecord } from './session-details.prop'
@@ -9,7 +9,6 @@ import { useRoute } from '@react-navigation/native'
 import { useNavigation } from '@react-navigation/native'
 import { getIsWeb, transformCardMapping } from '@poker-shots/utils'
 import { useSelectionModal } from './selection-modal'
-import { AntDesign } from '@expo/vector-icons'
 import { ScreensMap, RootStackParamList } from '@poker-shots/constants'
 import { NativeStackNavigationProp } from '@react-navigation/native-stack'
 import { ListShimmerCardLoader, SortingModalButton } from '@poker-shots/components'
@@ -17,13 +16,12 @@ import { ProfitLossChart } from '../game-sessions/profit-loss-charts'
 import WebHeader from '../../components/web-header'
 import { HandInfo } from '../hand-info'
 import { SessionHeader } from '../../components/session-header'
-import { AnalyzedTaggedHandsFilterResponse } from '../analyse-tagged-hands/analyse-tagged-hands.props'
+import { AnalyzedTaggedHandsFilterResponse, GAME_TYPES } from '../analyse-tagged-hands/analyse-tagged-hands.props'
 import WebModal from '../../components/web-modal'
 import ReorderModal from '../analyse-tagged-hands/components/reorder-modal'
 import { HandTaggingModal } from '../../components/hand-listing-card/hand-tagging-modal/hand-listing-modal.web'
 import { TagCreationErrorModal } from '../../components/hand-listing-card/tag-creation-error-modal/tag-creation-error-modal.web'
 import { ScrollView } from 'react-native-gesture-handler'
-import { SortingFilterModal } from '../../components/sorting-filter-modal/sorting-filter-modal'
 import { SortingModal } from '../../components/sorting-modal-button/components/sorting-modal/sorting-modal.web'
 import { SORT_CATEGORIES, SORT_CATEGORY_LIST } from './session-details.prop'
 
@@ -95,20 +93,19 @@ export const SessionDetails: React.FC = () => {
   const route = useRoute() as SessionDetailsParams
   const { isTournament, sessionData: stringifiedSessionData, start_date, end_date } = route.params || {}
   const [isExpanded, setIsExpanded] = useState(false)
-  const [bookMarkedHandId, setBookMarkedHandId] = useState<string[]>([])
+  const [bookMarkedHandId, setBookMarkedHandId] = useState<string>('')
   const [editingTag, setEditingTag] = useState(false)
   const [isModalOpen, setIsModalOpen] = useState(false)
   const [isTagBookmarked, setIsTagBookmarked] = useState(false)
   const [isSortModalOpen, setIsSortModalOpen] = useState(false)
   const [selectedSortCategory, setSelectedSortCategory] = useState<SORT_CATEGORIES>(SORT_CATEGORIES.LATEST_TO_OLDEST)
   const [handData, setHandData] = useState({})
-  const [handId, setHandId] = useState()
+  const [handId, setHandId] = useState<string>('')
   const [isTagCreationErrorModalVisible, setIsTagCreationErrorModalVisible] = useState(false)
   const isWeb = getIsWeb()
   type NavigationType = NativeStackNavigationProp<RootStackParamList, 'SessionDetails'>
   const navigation = useNavigation<NavigationType>()
   const [isFirstSelected, setIsFirstSelected] = useState(true)
-
   const sessionData = JSON.parse(stringifiedSessionData) || {}
 
   const toggleSortModal = () => {
@@ -122,9 +119,11 @@ export const SessionDetails: React.FC = () => {
     setIsModalOpen(true)
   }
 
-  const onBookmarkClick = () => {
+  const onBookmarkClick = (hand_id: string) => {
+    setHandId(hand_id)
     setEditingTag(true)
   }
+  console.log({ handId })
 
   const onUpdateIsEditingTag = () => {
     setEditingTag(false)
@@ -153,7 +152,7 @@ export const SessionDetails: React.FC = () => {
 
   const handleSaveBookmark = (handId, isBookMarked = false) => {
     setIsTagBookmarked(isBookMarked)
-    setBookMarkedHandId([...bookMarkedHandId, handId])
+    setBookMarkedHandId(handId)
   }
 
   const onClickHandId = (handId) => {
@@ -198,7 +197,8 @@ export const SessionDetails: React.FC = () => {
 
   const fetchAnalyzedTaggedHandsFilters = async (): Promise<AnalyzedTaggedHandsFilterResponse> => {
     const payload = {
-      user_id: AppConfig.userId
+      user_id: AppConfig.userId,
+      hand_type: isTournament ? 'tour' : 'cash'
     }
     const result = await Api.getAnalyzedTaggedHandsFilters(payload)
     return result?.msg as AnalyzedTaggedHandsFilterResponse
@@ -302,7 +302,7 @@ export const SessionDetails: React.FC = () => {
       if (!item) return <></>
       const handDataRecord = transformHandData(item)
       const isSelected = isFirstSelected && index == 0 ? true : handData?.handId == item?._source?.hand_id
-      const isHandBookmarked = bookMarkedHandId.includes(String(item?._source?.hand_id))
+      const isHandBookmarked = bookMarkedHandId == String(item?._source?.hand_id)
       return (
         <View style={styles.HandListItem}>
           <HandListingCard
@@ -433,6 +433,8 @@ export const SessionDetails: React.FC = () => {
     </>
   )
 
+  const selectedGameType = isTournament ? GAME_TYPES.TOURNAMENT : GAME_TYPES.CASH_GAME
+
   return (
     <>
       <ScrollView style={styles.mainContainer}>
@@ -449,7 +451,7 @@ export const SessionDetails: React.FC = () => {
           /> */}
       </ScrollView>
       <WebModal title="Edit/Reorder Tags" isOpen={isModalOpen} headerStyles={styles.ExtendedHeader} onClose={closeModal}>
-        <ReorderModal data={tagsData} closeModal={closeModal} isFetching={isFetching} />
+        <ReorderModal data={tagsData} closeModal={closeModal} isFetching={isFetching} selectedGameType={selectedGameType} />
       </WebModal>
       <WebModal isOpen={editingTag} onClose={onUpdateIsEditingTag} headerStyles={styles.ExtendedHeader} shouldShowDeleteIcon={false}>
         <HandTaggingModal

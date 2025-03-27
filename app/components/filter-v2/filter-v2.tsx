@@ -23,7 +23,7 @@ type FilterComponentProps = {
 }
 
 const GAME_TYPE_OPTIONS = [
-  { key: 'cashgames', title: 'Cash Games', label: 'Cash Games' },
+  { key: 'cashgame', title: 'Cash Game', label: 'Cash Game' },
   { key: 'tournament', title: 'Tournament', label: 'Tournament' }
 ]
 
@@ -34,14 +34,11 @@ const GAME_TYPE_OPTIONS = [
 export const FilterComponent: React.FC<FilterComponentProps> = (props) => {
   const { filterItems, onSelect, fixedComponent, isMultipleSelect = false, activeFilter, containerStyle, onGameTypeChange } = props
   const [selectedFilters, setSelectedFilters] = useState<string[]>([])
-  const [gameTypeFilter, setGameTypeFilter] = useState({ cashgames: true, tournament: false })
-
+  const [gameTypeFilter, setGameTypeFilter] = useState({ cashgame: true, tournament: false })
   const handleGameTypeChange = (filter: any) => {
     setGameTypeFilter(filter)
-    if (onGameTypeChange) {
-      const selectedType = Object.keys(filter).find((key) => filter[key]) || 'cashgames'
-      onGameTypeChange(selectedType)
-    }
+    const selectedType = Object.keys(filter)[0]
+    onGameTypeChange && onGameTypeChange(selectedType)
   }
 
   const isSelected = (filter: { name: string; label: string }) => {
@@ -78,7 +75,7 @@ export const FilterComponent: React.FC<FilterComponentProps> = (props) => {
       <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.ScrollContainer}>
         <DropdownButton
           index={0}
-          displayTitle={gameTypeFilter.cashgames ? 'Cash Games' : 'Tournament'}
+          displayTitle={gameTypeFilter.tournament ? 'Tournament' : 'Cash Game'}
           dropDownData={GAME_TYPE_OPTIONS}
           filterDetails={gameTypeFilter}
           applyFilter={handleGameTypeChange}

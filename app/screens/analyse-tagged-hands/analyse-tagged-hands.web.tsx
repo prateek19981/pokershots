@@ -88,7 +88,7 @@ const concatAllFilter = (filters) => [ALL_FILTER, ...filters]
 
 export const AnalyseTaggedHands = () => {
   const [selectedSortCategory, setSelectedSortCategory] = useState<SORT_CATEGORIES>(SORT_CATEGORIES.LATEST_TO_OLDEST)
-  const [selectedGameType, setSelectedGameType] = useState<GAME_TYPES>(GAME_TYPES.CASH_GAME)
+  const [selectedGameType, setSelectedGameType] = useState('cashgame')
   const [selectedFilter, setSelectedFilter] = useState<string[]>([ALL_FILTER.name])
   const [handData, setHandData] = useState({})
   const [editingTag, setEditingTag] = useState(false)
@@ -96,7 +96,6 @@ export const AnalyseTaggedHands = () => {
   const sortingModalRef = useRef(null)
   const isWeb = getIsWeb()
   const [isModalOpen, setIsModalOpen] = useState(false)
-  const [isGameTypeModalOpen, setIsGameTypeModalOpen] = useState(false)
   const [handId, setHandId] = useState()
   const [isTagCreationErrorModalVisible, setIsTagCreationErrorModalVisible] = useState(false)
   const [isSortModalOpen, setIsSortModalOpen] = useState(false)
@@ -144,7 +143,8 @@ export const AnalyseTaggedHands = () => {
 
   const fetchAnalyzedTaggedHandsFilters = async (): Promise<AnalyzedTaggedHandsFilterResponse> => {
     const payload = {
-      user_id: AppConfig.userId
+      user_id: AppConfig.userId,
+      hand_type: selectedGameType === GAME_TYPES.CASH_GAME ? 'cash' : 'tour'
     }
     const result = await Api.getAnalyzedTaggedHandsFilters(payload)
     return result?.msg as AnalyzedTaggedHandsFilterResponse
@@ -165,7 +165,7 @@ export const AnalyseTaggedHands = () => {
   }
 
   const { data, isLoading, isError, isFetching } = useQuery<AnalyzedTaggedHandsFilterResponse>({
-    queryKey: ['analyzed-tagged-hands-filters'],
+    queryKey: [`analyzed-tagged-hands-filters-${selectedGameType}`],
     queryFn: fetchAnalyzedTaggedHandsFilters
   })
 
@@ -175,7 +175,7 @@ export const AnalyseTaggedHands = () => {
     fetchNextPage,
     hasNextPage
   } = useInfiniteQuery<AnalyzedTaggedHandsResponse>({
-    queryKey: [`analyzed-tagged-hands-${selectedFilter}-${selectedSortCategory}`],
+    queryKey: [`analyzed-tagged-hands-${selectedFilter}-${selectedSortCategory}-${selectedGameType}`],
     queryFn: ({ pageParam = 0 }) => fetchAnalyzedTaggedHands({ pageParam }),
     getNextPageParam: (lastPage) => lastPage?.nextOffset ?? undefined,
     initialPageParam: 0
@@ -222,10 +222,9 @@ export const AnalyseTaggedHands = () => {
     onCloseSortModal()
   }).current
 
-  const updateGameType = useRef((newGameType: GAME_TYPES) => {
+  const updateGameType = (newGameType) => {
     setSelectedGameType(newGameType)
-    setIsGameTypeModalOpen(false)
-  }).current
+  }
 
   const onEndReachedHandListing = () => {
     if (hasNextPage && !isHandsLoading) fetchNextPage()
@@ -294,27 +293,14 @@ export const AnalyseTaggedHands = () => {
       <View style={webStyles.Container}>
         <WebHeader title={AnalyseTaggedHandsStatic.screenHeaderTitle} rightComponent={<ScreenHeaderRightComponent />} />
         <View style={styles.FilterContainer}>
-          <View>
-            <SortingModalButton
-              selectedSortCategory={selectedGameType}
-              onSortingModalShow={() => setIsGameTypeModalOpen(!isGameTypeModalOpen)}
-            />
-            {isGameTypeModalOpen && (
-              <SortingModal
-                sortCategoriesList={gameTypeList}
-                selectedSortCategory={selectedGameType}
-                updateSelectedSortCategory={updateGameType}
-              />
-            )}
-          </View>
           {isLoading ? (
             <LoaderView />
           ) : (
             <FilterComponent
-              hideShadow={true}
               filterItems={transformAnalyzedTaggedHandsFilters}
               activeFilter={selectedFilter[0]}
               onSelect={(filter) => setSelectedFilter(filter)}
+              onGameTypeChange={updateGameType}
             />
           )}
         </View>

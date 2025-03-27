@@ -12,8 +12,7 @@ export const styles = StyleSheet.create({
     minHeight: 62,
     flexDirection: 'row',
     justifyContent: 'flex-start',
-    alignItems: 'center',
-    paddingHorizontal: 16
+    alignItems: 'center'
   } as ViewStyle,
 
   InfoBoxTitle: {
