@@ -28,7 +28,7 @@ interface AnimatedDropdownButtonProps {
 }
 
 const customProps = {
-  dropDownHeight: 130,
+  dropDownHeight: 'auto',
   dropDownWidth: 190
 }
 
@@ -91,8 +91,8 @@ export const DropdownButton = (props: AnimatedDropdownButtonProps) => {
       <View key={'button-' + index} style={[styles.ButtonBorder, styles.ButtonBorderNormal, styles.ButtonBorderSelected]}>
         {icon ? <CustomImage source={icon} style={[styles.FilterIconStyle, iconStyle]} /> : null}
         <Text style={styles.TableButtonTitleSelected}>{displayTitle}</Text>
-        <View style={{transform: [{rotate: isSelected ? '180deg' : '0deg'}]}}>
-          <SVGS.DownArrow/>
+        <View style={{ transform: [{ rotate: isSelected ? '180deg' : '0deg' }] }}>
+          <SVGS.DownArrow />
         </View>
       </View>
     </Tooltip>

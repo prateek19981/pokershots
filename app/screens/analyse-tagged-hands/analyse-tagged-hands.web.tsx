@@ -301,6 +301,7 @@ export const AnalyseTaggedHands = () => {
               activeFilter={selectedFilter[0]}
               onSelect={(filter) => setSelectedFilter(filter)}
               onGameTypeChange={updateGameType}
+              selectedGameType={selectedGameType}
             />
           )}
         </View>

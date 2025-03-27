@@ -19,6 +19,7 @@ type FilterComponentProps = {
   isMultipleSelect?: boolean
   activeFilter?: string
   containerStyle?: ViewStyle
+  selectedGameType?: string
   onGameTypeChange?: (type: string) => void
 }
 
@@ -32,11 +33,20 @@ const GAME_TYPE_OPTIONS = [
 // This component also support keeping a filter fixed for the first item just pass it as a fixedComponent
 
 export const FilterComponent: React.FC<FilterComponentProps> = (props) => {
-  const { filterItems, onSelect, fixedComponent, isMultipleSelect = false, activeFilter, containerStyle, onGameTypeChange } = props
+  const {
+    filterItems,
+    onSelect,
+    fixedComponent,
+    isMultipleSelect = false,
+    activeFilter,
+    selectedGameType,
+    containerStyle,
+    onGameTypeChange
+  } = props
+
   const [selectedFilters, setSelectedFilters] = useState<string[]>([])
-  const [gameTypeFilter, setGameTypeFilter] = useState({ cashgame: true, tournament: false })
+  const [gameTypeFilter, setGameTypeFilter] = useState('cashgame')
   const handleGameTypeChange = (filter: any) => {
-    setGameTypeFilter(filter)
     const selectedType = Object.keys(filter)[0]
     onGameTypeChange && onGameTypeChange(selectedType)
   }
@@ -75,7 +85,7 @@ export const FilterComponent: React.FC<FilterComponentProps> = (props) => {
       <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.ScrollContainer}>
         <DropdownButton
           index={0}
-          displayTitle={gameTypeFilter.tournament ? 'Tournament' : 'Cash Game'}
+          displayTitle={selectedGameType && selectedGameType === 'tournament' ? 'Tournament' : 'Cash Game'}
           dropDownData={GAME_TYPE_OPTIONS}
           filterDetails={gameTypeFilter}
           applyFilter={handleGameTypeChange}
