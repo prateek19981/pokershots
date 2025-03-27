@@ -66,7 +66,7 @@ const decorator = (chartWidth: number, chartHeight: number, datasets: any[], ave
   const maxY = Math.max(...datasets[0].data)
 
   // Map average value to chart Y-coordinate
-  const yPosition = ((maxY - average) / (maxY - minY)) * chartHeight
+  const yPosition = (minY === 0 && maxY === 0) ? 0 : ((maxY - average) / (maxY - minY)) * chartHeight
 
   return (
     <Svg height="100%" width="100%">
