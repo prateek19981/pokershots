@@ -94,7 +94,7 @@ export const styles = StyleSheet.create({
   activeButtonText: {
     fontSize: 10,
     color: colors.palette.blueC67,
-    fontWeight: '500'
+    fontWeight: '600'
   },
   disabledButtonText: {
     color: colors.palette.blue04,
