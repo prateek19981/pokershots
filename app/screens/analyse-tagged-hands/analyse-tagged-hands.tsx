@@ -30,6 +30,7 @@ import { Api, AppConfig } from '@poker-shots/services'
 import { getIsWeb } from '@poker-shots/utils'
 import { useNavigation } from '@react-navigation/native'
 import { ScreensMap } from '@poker-shots/constants'
+import { ScrollView } from 'react-native-gesture-handler'
 
 const PBLogoComponent = () => <CustomImage source={getImage('pb_logo')} style={styles.FilterItemImage} />
 
@@ -243,17 +244,21 @@ export const AnalyseTaggedHands = () => {
           )}
         </View>
         <View>{renderListHeaderComponent()}</View>
-        <CustomFlashList
-          estimatedItemSize={HAND_SESSION_ITEM_HEGHT}
-          data={getAnalyzedTaggedHandsData}
-          renderItem={renderItem}
-          onEndReached={onEndReachedHandListing}
-          onEndReachedThreshold={0.5}
-          keyExtractor={keyExtractor}
-          nestedScrollEnabled={true}
-          contentContainerStyle={styles.FlatListContainer}
-          ListFooterComponent={renderFooterComponent}
-        />
+        <ScrollView>
+          <CustomFlashList
+            estimatedItemSize={HAND_SESSION_ITEM_HEGHT}
+            data={getAnalyzedTaggedHandsData}
+            renderItem={renderItem}
+            onEndReached={onEndReachedHandListing}
+            onEndReachedThreshold={0.5}
+            keyExtractor={keyExtractor}
+            nestedScrollEnabled={true}
+            contentContainerStyle={styles.FlatListContainer}
+            ListFooterComponent={renderFooterComponent}
+          />
+
+        </ScrollView>
+
       </View>
       <SortingModal
         ref={sortingModalRef}

@@ -11,7 +11,7 @@ export const API_PATH = {
   GET_FAQ_GLOSSARY_PATH: '/v1/faqglossary',
   GET_POKER_SHOT_SUMMARY: '/cash/v1/overview',
   GET_PREFLOP_MODAL_DATA_PATH: '/gameplayguides/v2/whole-card-matrix',
-  GET_CASHGAME_SESSIONS: '/handhistory/v1/details',
+  GET_CASHGAME_SESSIONS: '/handhistory/v2/details',
   GET_OPPONENT_STATS: '/myperformance/v1/byopponents',
   GET_OPPONENT_OVERALL_STATS: '/myperformance/v1/byopponentsaggstats',
   GET_HAND_INFO_DETAILS: '/cashgame/v1/handdetails',

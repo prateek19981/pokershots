@@ -141,5 +141,8 @@ export const styles = StyleSheet.create({
     left: (TOGGLE_WIDTH / 1.6) * Device.tableScale,
     color: colors.palette.white,
     fontSize: 11
+  },
+  expandedBottomConatiner: {
+    marginRight: 48
   }
 })

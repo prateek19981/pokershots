@@ -35,7 +35,7 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    marginLeft: 37,
+    marginLeft: 32,
     borderTopLeftRadius: 8,
     borderBottomLeftRadius: 8
   },
@@ -65,7 +65,7 @@ export const styles = StyleSheet.create({
   menuItem: {
     flexDirection: 'row',
     alignItems: 'center',
-    marginLeft: 37
+    marginLeft: 32
   },
   expandedItem: {
     backgroundColor: colors.palette.blueF4
@@ -76,7 +76,7 @@ export const styles = StyleSheet.create({
   activeSubmenu: {
     borderTopLeftRadius: 8,
     borderBottomLeftRadius: 8,
-    marginLeft: 37,
+    marginLeft: 32,
     paddingLeft: 0,
     backgroundColor: colors.palette.blue04
   },
@@ -89,7 +89,7 @@ export const styles = StyleSheet.create({
   },
   activeItemText: {
     color: colors.palette.white,
-    fontWeight: '600'
+    fontWeight: '500'
   },
   icon: {
     width: 24,
@@ -114,11 +114,11 @@ export const styles = StyleSheet.create({
   },
   iconContainer: {
     padding: 8,
-    paddingLeft: 17
+    paddingLeft: 24
   },
   expandableSection: {
     marginLeft: 0,
-    paddingLeft: 37,
+    paddingLeft: 32,
     borderTopLeftRadius: 0,
     borderBottomLeftRadius: 0
   }
