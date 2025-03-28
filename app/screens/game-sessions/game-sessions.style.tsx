@@ -73,7 +73,8 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   LastItemContainer: {
-    paddingBottom: 50
+    marginBottom: 50,
+    paddingBottom: 100
   },
 
   HeaderContainer: {

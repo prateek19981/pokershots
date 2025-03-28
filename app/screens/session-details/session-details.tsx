@@ -82,7 +82,7 @@ export const SessionDetails: React.FC = () => {
   const { selectedValue, ModalComponent, openModal } = useSelectionModal({ options: FILTER_MODAL_OPTIONS, title: 'Select to Sort' })
   const route = useRoute() as SessionDetailsParams
   const [isEVchartClicked, setIsEVchartClicked] = useState(false)
-  const { isTournament, sessionData: stringifiedSessionData, start_date, end_date } = route.params || {}
+  const { isTournament, sessionData: stringifiedSessionData, start_date, end_date, sessionEndTime } = route.params || {}
   const [isExpanded, setIsExpanded] = useState(false)
   const isWeb = getIsWeb()
   type NavigationType = NativeStackNavigationProp<RootStackParamList, 'SessionDetails'>
@@ -170,7 +170,7 @@ export const SessionDetails: React.FC = () => {
 
     const handData = transformHandData(item)
     return (
-      <View style={isLastItem ? [styles.HandListItem, styles.LastItemContainer] : styles.HandListItem}>
+      <View style={[styles.HandListItem, isLastItem && styles.LastItemContainer]}>
         <HandListingCard data={handData} showHandPlayIcon={true} isWeb={isWeb} isTournament={isTournament} />
       </View>
     )
@@ -229,7 +229,8 @@ export const SessionDetails: React.FC = () => {
       setIsExpanded,
       shouldShowHandsLabel: true,
       isEVchartClicked: isEvChart,
-      onClickShrink
+      onClickShrink,
+      sessionEndTime
     })
     setIsExpanded(value)
   }
@@ -249,6 +250,7 @@ export const SessionDetails: React.FC = () => {
         isExpanded={false}
         onHandleExpand={onClickExpanded}
         isEVchartClicked={isEVchartClicked}
+        sessionEndTime={sessionEndTime}
       />
       <ListHeader count={totalHandsCount} />
     </>

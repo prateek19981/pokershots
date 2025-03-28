@@ -50,7 +50,7 @@ export const useSelectionModal = ({ options, title }: IUseModalProps) => {
                 <CheckBox
                   checked={selectedValue === option.value}
                   checkedIcon={<Icon name={'radio-checked'} size={20} color={colors.palette.blue04} />}
-                  uncheckedIcon={<Icon name={'radio-unchecked'} size={20} color={colors.palette.blue04} />}
+                  uncheckedIcon={<Icon name={'radio-unchecked'} size={20} color={colors.palette.gre7A7} />}
                   checkedColor={colors.palette.blue04}
                   onPress={() => onItemPress(option)}
                 />

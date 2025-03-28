@@ -37,7 +37,6 @@ export const ProfitLossHeader = (props: IProfitLossHeader) => {
     setIsEvChart?.(!isEvChart)
   }
 
-  const isDark = false
   const disableEvToggle = shouldShowEVToggle(endDate)
 
   return (
@@ -107,9 +106,9 @@ export const ProfitLossHeader = (props: IProfitLossHeader) => {
             <View style={styles.evChartToggleContainer}>
               <Text style={[styles.evChartText, disableEvToggle && styles.disabledEvChart]}>EV Chart</Text>
               <CheckBox
-                checkedIcon={<Icon name={'checkbox-checked'} size={20} color={isDark ? colors.palette.whiteEA : colors.palette.blue04} />}
+                checkedIcon={<Icon name={'checkbox-checked'} size={20} color={colors.palette.blue04} />}
                 uncheckedIcon={
-                  <Icon name={'checkbox-unchecked'} size={20} color={isDark ? colors.palette.whiteEA : colors.palette.blue04} />
+                  <Icon name={'checkbox-unchecked'} size={20} color={ colors.palette.gre7A7} />
                 }
                 checked={isEvChart || false}
                 onPress={onChangeEvChart}

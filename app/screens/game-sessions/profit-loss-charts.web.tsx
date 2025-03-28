@@ -24,7 +24,8 @@ export const ProfitLossChart = ({
   shouldShowHandsLabel,
   onHandleExpand,
   isExpanded,
-  isEvChartData
+  isEvChartData,
+  sessionEndTime
 }: {
   startDate?: string
   endDate?: string
@@ -38,6 +39,7 @@ export const ProfitLossChart = ({
   onHandleExpand?: any
   isExpanded?: boolean
   isEvChartData?: boolean
+  sessionEndTime?: number
 }) => {
   const [isBB, toggleBB] = useState(false)
   const [type, switchType] = useState<keyof typeof ButtonTypes>(ButtonTypes.sessions)
@@ -65,6 +67,7 @@ export const ProfitLossChart = ({
       ev_chart: isEvChart,
       graph_type: type,
       group_by: isBB ? 'bb' : 'amount',
+      session_end_time: sessionEndTime,
       ...(sessionId && { session_id: sessionId })
     }
     const result = await Api.getProfitLoss(payload)

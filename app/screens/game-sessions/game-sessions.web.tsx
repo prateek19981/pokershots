@@ -160,6 +160,7 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
     defaultStartDate: preFillFilters.startDate,
     defaultEndDate: preFillFilters.endDate
   })
+  const sessionEndTime = playerData?.sessionEndTime
   const [isExpanded, setIsExpanded] = useState(false)
   const onClickExpanded = (value) => {
     navigation.navigate(ScreensMap.FullScreenChart.name, {
@@ -168,7 +169,8 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
       isTournament,
       handsCount,
       totalSessionsCount,
-      setIsExpanded
+      setIsExpanded,
+      sessionEndTime
     })
     setIsExpanded(value)
   }
@@ -279,7 +281,8 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
         isTournament,
         sessionData: JSON.stringify(data),
         start_date: currentFilters.startDate ?? preFillFilters.startDate,
-        end_date: currentFilters.endDate ?? preFillFilters.endDate
+        end_date: currentFilters.endDate ?? preFillFilters.endDate,
+        sessionEndTime: sessionEndTime
       })
     },
     []
@@ -335,6 +338,7 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
         shouldShowHandsLabel={false}
         onHandleExpand={onClickExpanded}
         isExpanded={false}
+        sessionEndTime={sessionEndTime}
       />
       <MyCustomHeader
         sessionCount={totalSessionsCount}

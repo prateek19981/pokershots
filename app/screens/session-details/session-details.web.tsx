@@ -46,7 +46,7 @@ const transformHandData = (item: HandRecord) => ({
 })
 
 interface SessionDetailsParams {
-  params: { isTournament: boolean; sessionData: string; start_date: string; end_date: string }
+  params: { isTournament: boolean; sessionData: string; start_date: string; end_date: string;sessionEndTime?: number }
 }
 
 const FILTER_MODAL_OPTIONS = [
@@ -91,7 +91,7 @@ const HANDS_PAGE_SIZE = 10
 export const SessionDetails: React.FC = () => {
   const { selectedValue, ModalComponent, openModal } = useSelectionModal({ options: FILTER_MODAL_OPTIONS, title: 'Select to Sort' })
   const route = useRoute() as SessionDetailsParams
-  const { isTournament, sessionData: stringifiedSessionData, start_date, end_date } = route.params || {}
+  const { isTournament, sessionData: stringifiedSessionData, start_date, end_date, sessionEndTime } = route.params || {}
   const [isExpanded, setIsExpanded] = useState(false)
   const [bookMarkedHandId, setBookMarkedHandId] = useState<string>('')
   const [editingTag, setEditingTag] = useState(false)
@@ -381,7 +381,8 @@ export const SessionDetails: React.FC = () => {
       isTournament,
       handsCount: totalHandsCount || 0,
       setIsExpanded,
-      shouldShowHandsLabel: true
+      shouldShowHandsLabel: true,
+      sessionEndTime
     })
     setIsExpanded(value)
   }
@@ -400,6 +401,7 @@ export const SessionDetails: React.FC = () => {
         endDate={end_date}
         isExpanded={false}
         onHandleExpand={onClickExpanded}
+        sessionEndTime={sessionEndTime}
       />
       <ListHeader count={totalHandsCount} />
     </>
