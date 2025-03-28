@@ -31,6 +31,7 @@ interface IHomeDetailCardProps {
   customBannerImageStyle?: StyleProp<ImageStyle>
   customHomeDetailCardStyle?: StyleProp<ViewStyle>
   isWeb?: boolean
+  boxContainerStyle?: StyleProp<ViewStyle>
 }
 
 export const HomeDetailCard: React.FC<IHomeDetailCardProps> = ({
@@ -53,7 +54,8 @@ export const HomeDetailCard: React.FC<IHomeDetailCardProps> = ({
   customBannerSubTitleStyle,
   customBannerImageStyle,
   customHomeDetailCardStyle,
-  isWeb
+  isWeb,
+  boxContainerStyle
 }) => {
   const styles = makeStyles(shadow)
   const TimePlayedComponent = useMemo(() => {
@@ -102,7 +104,7 @@ export const HomeDetailCard: React.FC<IHomeDetailCardProps> = ({
             <View style={styles.detailCardHeader}>{TimePlayedComponent}</View>
           </>
         )}
-        <CustomInfoBox infoBoxes={infoBoxes} />
+        <CustomInfoBox infoBoxes={infoBoxes} boxContainerStyle={boxContainerStyle} />
         {!!showBanner && (
           <DetailCardBanner
             bannerTitle={bannerTitle}

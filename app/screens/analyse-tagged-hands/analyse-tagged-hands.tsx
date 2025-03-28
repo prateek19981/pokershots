@@ -177,17 +177,18 @@ export const AnalyseTaggedHands = () => {
       onPress={() => navigation.navigate(ScreensMap.EditDeleteTags.name, { data, isLoading, isFetching, selectedGameType })}
     >
       <SVGS.EditIcon />
-      {isWeb && <Text style={styles.EditIconText}>{'Edit'}</Text>}
     </CustomTouchableOpacity>
   )
 
   const renderListHeaderComponent = () => (
     <>
-      {isHandsLoading ? (
-        <ShimmerCardLoader />
-      ) : (
-        <CustomInfoBox infoBoxes={analyzedHandsInfoBoxData} customInfoBoxesContainerStyle={styles.InfoBoxContinerStyle} />
-      )}
+      {isHandsLoading
+        ? (
+          <ShimmerCardLoader />
+        )
+        : (
+          <CustomInfoBox infoBoxes={analyzedHandsInfoBoxData} customInfoBoxesContainerStyle={styles.InfoBoxContinerStyle} />
+        )}
       <View style={styles.HandsAndSortButtonContainer}>
         <Text style={styles.HandsText}>{`${AnalyseTaggedHandsStatic.HandsText} (${totalHands})`}</Text>
         <SortingModalButton selectedSortCategory={selectedSortCategory} onSortingModalShow={onSortingModalShow} />
@@ -219,16 +220,18 @@ export const AnalyseTaggedHands = () => {
       <View style={styles.Container}>
         <ScreenHeader title={AnalyseTaggedHandsStatic.screenHeaderTitle} rightComponent={<ScreenHeaderRightComponent />} />
         <View style={styles.FilterContainer}>
-          {isLoading ? (
-            <LoaderView />
-          ) : (
-            <FilterComponent
-              filterItems={transformAnalyzedTaggedHandsFilters}
-              activeFilter={selectedFilter[0]}
-              onSelect={(filter) => setSelectedFilter(filter)}
-              onGameTypeChange={updateGameType}
-            />
-          )}
+          {isLoading
+            ? (
+              <LoaderView />
+            )
+            : (
+              <FilterComponent
+                filterItems={transformAnalyzedTaggedHandsFilters}
+                activeFilter={selectedFilter[0]}
+                onSelect={(filter) => setSelectedFilter(filter)}
+                onGameTypeChange={updateGameType}
+              />
+            )}
         </View>
         <View>{renderListHeaderComponent()}</View>
         <ScrollView>

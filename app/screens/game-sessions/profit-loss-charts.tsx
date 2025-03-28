@@ -98,6 +98,7 @@ export const ProfitLossChart = ({
   const isEmptyData = useMemo(() => profitLossData?.labels?.length === 0, [profitLossData])
   const average = useMemo(() => profitLossData?.avgProfitLoss, [profitLossData])
   const totalProfitLoss = useMemo(() => profitLossData?.formattedSumProfitLoss, [profitLossData])
+  const isWinning = totalProfitLoss > 0
 
   const graphDataSet = useMemo(() => {
     const nonEvDataSet = [
@@ -130,7 +131,7 @@ export const ProfitLossChart = ({
   const ChartHeader = () => (
     <View style={[styles.ChartHearderContainer, isExpanded ? styles.VerticalChartHearder : styles.HorizontalChartHeader]}>
       <Text style={styles.ChartHeaderText}>
-        Profit & Loss: <Text style={styles.ChartHeaderSubText}>{totalProfitLoss}</Text>
+        Profit & Loss: <Text style={isWinning ? styles.ChartHeaderSubTextWin : styles.ChartHeaderSubTextLoss}>{totalProfitLoss}</Text>
       </Text>
       <CustomTouchableOpacity
         onPress={() => {

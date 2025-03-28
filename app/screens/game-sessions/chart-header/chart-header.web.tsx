@@ -115,6 +115,7 @@ export const ProfitLossHeader = (props: IProfitLossHeader) => {
                 containerStyle={styles.evChartCheckbox}
                 disabled={disableEvToggle}
                 disabledStyle={styles.disabledEvChart}
+                wrapperStyle={styles.wrapperStyle}
               />
             </View>
           )

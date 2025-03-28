@@ -298,6 +298,7 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
         infoBoxes={sessionsInfoBoxData}
         showHomeDetailsContainer={false}
         customHomeDetailCardStyle={styles.Padding}
+        boxContainerStyle={{flex: 1}}
       />
     )
 

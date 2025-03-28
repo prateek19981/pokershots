@@ -178,10 +178,16 @@ export const styles = StyleSheet.create({
     marginVertical: 18
   },
 
-  ChartHeaderSubText: {
+  ChartHeaderSubTextWin: {
     fontSize: 12,
     fontWeight: '600',
     color: colors.palette.green0F
+  },
+
+  ChartHeaderSubTextLoss: {
+    fontSize: 12,
+    fontWeight: '600',
+    color: colors.palette.redD5
   },
 
   Width: {

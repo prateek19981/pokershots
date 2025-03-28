@@ -114,7 +114,11 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.transparent,
     borderWidth: 0,
     margin: 0,
-    paddingVertical: 8
+    paddingVertical: 8,
+    marginRight: 0
+  },
+  wrapperStyle: {
+    marginRight: 0
   },
   InfoText: {
     fontFamily: fonts.medium,
