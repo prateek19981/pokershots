@@ -10,6 +10,7 @@ import { Device } from '@poker-shots/utils'
 import moment from 'moment'
 import { styles } from './game-sessions.style'
 import { Text, View } from 'react-native'
+import { colors } from '@poker-shots/theme'
 
 export const ProfitLossChart = ({
   startDate,
@@ -107,7 +108,7 @@ export const ProfitLossChart = ({
     const nonEvDataSet = [
       {
         data: profitLossData?.graphData?.map((tophand) => parseInt(tophand)) ?? [],
-        color: (opacity = 1) => `rgba(0, 0, 255, ${opacity})`, // Blue Line
+        color: (opacity = 1) => colors.palette.blue04, // Blue Line
         strokeWidth: 1
       }
     ]
@@ -115,12 +116,12 @@ export const ProfitLossChart = ({
     const evDataSet = [
       {
         data: profitLossData?.avGraphData?.length > 0 ? profitLossData?.avGraphData?.map((tophand) => parseInt(tophand)) : [],
-        color: (opacity = 1) => `rgba(22, 63, 101, ${opacity})`, // Green
+        color: (opacity = 1) => colors.palette.blue04, // Green
         strokeWidth: 1
       },
       {
         data: profitLossData?.evGraphData?.length > 0 ? profitLossData?.evGraphData?.map((tophand) => parseInt(tophand)) : [],
-        color: (opacity = 1) => `rgba(213, 54, 73, ${opacity})`, // Red
+        color: (opacity = 1) => colors.palette.green22, // Red
         strokeWidth: 1
       }
     ]
