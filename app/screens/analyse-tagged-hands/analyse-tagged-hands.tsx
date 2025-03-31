@@ -138,7 +138,7 @@ export const AnalyseTaggedHands = () => {
     const isLastItem = index === getAnalyzedTaggedHandsData.length - 1
     if (!item) return <></>
     return (
-      <View style={isLastItem ? { paddingBottom: 50 } : undefined}>
+      <View style={isLastItem ? styles.LastItemContainer : undefined}>
         <HandListingCard data={item} showHandPlayIcon={true} isWeb={isWeb} />
       </View>
     )
@@ -231,19 +231,17 @@ export const AnalyseTaggedHands = () => {
           )}
         </View>
         <View>{renderListHeaderComponent()}</View>
-        <ScrollView>
-          <CustomFlashList
-            estimatedItemSize={HAND_SESSION_ITEM_HEGHT}
-            data={getAnalyzedTaggedHandsData}
-            renderItem={renderItem}
-            onEndReached={onEndReachedHandListing}
-            onEndReachedThreshold={0.5}
-            keyExtractor={keyExtractor}
-            nestedScrollEnabled={true}
-            contentContainerStyle={styles.FlatListContainer}
-            ListFooterComponent={renderFooterComponent}
-          />
-        </ScrollView>
+        <CustomFlashList
+          estimatedItemSize={HAND_SESSION_ITEM_HEGHT}
+          data={getAnalyzedTaggedHandsData}
+          renderItem={renderItem}
+          onEndReached={onEndReachedHandListing}
+          onEndReachedThreshold={0.5}
+          keyExtractor={keyExtractor}
+          nestedScrollEnabled={true}
+          contentContainerStyle={styles.FlatListContainer}
+          ListFooterComponent={renderFooterComponent}
+        />
       </View>
       <SortingModal
         ref={sortingModalRef}
