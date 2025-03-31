@@ -151,5 +151,10 @@ export const styles = StyleSheet.create({
   },
   expandedBottomConatiner: {
     marginRight: 48
+  },
+  rightContainer: {
+    flexDirection: 'row',
+    gap: 16,
+    marginRight: 48
   }
 })

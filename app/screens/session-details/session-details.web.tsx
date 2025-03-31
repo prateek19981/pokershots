@@ -99,7 +99,7 @@ export const SessionDetails: React.FC = () => {
   const [isModalOpen, setIsModalOpen] = useState(false)
   const [isTagBookmarked, setIsTagBookmarked] = useState(false)
   const [isSortModalOpen, setIsSortModalOpen] = useState(false)
-  const [selectedSortCategory, setSelectedSortCategory] = useState<SORT_CATEGORIES>(SORT_CATEGORIES.LATEST_TO_OLDEST)
+  const [selectedSortCategory, setSelectedSortCategory] = useState<SORT_CATEGORIES>(SORT_CATEGORIES.OLDEST_TO_LATEST)
   const [handData, setHandData] = useState({})
   const [handId, setHandId] = useState<string>('')
   const [isTagCreationErrorModalVisible, setIsTagCreationErrorModalVisible] = useState(false)

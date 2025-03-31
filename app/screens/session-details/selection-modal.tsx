@@ -14,7 +14,7 @@ interface IUseModalProps {
 }
 
 export const useSelectionModal = ({ options, title }: IUseModalProps) => {
-  const [selectedValue, setFilters] = useState(options?.[0]?.value || '')
+  const [selectedValue, setFilters] = useState(options?.[1]?.value || '')
   const modalRef = useRef<SwipeModalRef | null>()
 
   const onBackdropPress = () => {
