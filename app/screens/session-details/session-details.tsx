@@ -32,11 +32,12 @@ const transformHandData = (item: HandRecord) => ({
   bombAnte: item._source?.bomb_ante,
   isHandTagged: item._source?.is_hand_tagged,
   isBombPot: item._source?.is_bomb_pod,
-  is_tournament: item._source?.is_tournament
+  is_tournament: item._source?.is_tournament,
+  profit_loss_bb: item._source?.profit_loss_bb
 })
 
 interface SessionDetailsParams {
-  params: { isTournament: boolean; sessionData: string; start_date: string; end_date: string }
+  params: { isTournament: boolean; sessionData: string; start_date: string; end_date: string;sessionEndTime?: number }
 }
 
 const FILTER_MODAL_OPTIONS = [
@@ -251,6 +252,7 @@ export const SessionDetails: React.FC = () => {
         onHandleExpand={onClickExpanded}
         isEVchartClicked={isEVchartClicked}
         sessionEndTime={sessionEndTime}
+        graphType="hands"
       />
       <ListHeader count={totalHandsCount} />
     </>

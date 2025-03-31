@@ -26,7 +26,8 @@ export const ProfitLossChart = ({
   isExpanded,
   isEvChartData,
   isEVchartClicked,
-  sessionEndTime
+  sessionEndTime,
+  graphType
 }: {
   startDate?: string
   endDate?: string
@@ -42,6 +43,7 @@ export const ProfitLossChart = ({
   isEvChartData?: boolean
   isEVchartClicked?: boolean
   sessionEndTime?: number
+  graphType?: string
 }) => {
   const [isBB, toggleBB] = useState(false)
   const [type, switchType] = useState<keyof typeof ButtonTypes>(ButtonTypes.sessions)
@@ -53,12 +55,13 @@ export const ProfitLossChart = ({
       user_id: AppConfig.userId,
       start_date: startDate,
       end_date: endDate,
-      graph_type: type,
+      graph_type: graphType || type,
       group_by: isBB ? 'bb' : 'amount',
       ev_chart: isEvChart,
       session_end_time: sessionEndTime,
       ...(sessionId && { session_id: sessionId })
     }
+
     const result = await Api.getProfitLoss(payload)
     return result?.msg as ProfitLossResponse
   }

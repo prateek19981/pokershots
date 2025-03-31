@@ -42,7 +42,8 @@ const transformHandData = (item: HandRecord) => ({
   bombAnte: item._source?.bomb_ante,
   isHandTagged: item._source?.is_hand_tagged,
   isBombPot: item._source?.is_bomb_pod,
-  is_tournament: item._source?.is_tournament
+  is_tournament: item._source?.is_tournament,
+  profit_loss_bb: item._source?.profit_loss_bb
 })
 
 interface SessionDetailsParams {
@@ -123,7 +124,6 @@ export const SessionDetails: React.FC = () => {
     setHandId(hand_id)
     setEditingTag(true)
   }
-  console.log({ handId })
 
   const onUpdateIsEditingTag = () => {
     setEditingTag(false)
@@ -402,6 +402,7 @@ export const SessionDetails: React.FC = () => {
         isExpanded={false}
         onHandleExpand={onClickExpanded}
         sessionEndTime={sessionEndTime}
+        graphType="hands"
       />
       <ListHeader count={totalHandsCount} />
     </>

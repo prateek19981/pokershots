@@ -246,13 +246,13 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
   }, [filterDetails])
 
   const onSessionListItemPressed = useCallback(
-    (data, currentFilters) => () => {
+    (data, currentFilters, endTime) => () => {
       navigation.navigate(ScreensMap.SessionDetails.name, {
         isTournament,
         sessionData: JSON.stringify(data),
         start_date: currentFilters.startDate ?? preFillFilters.startDate,
         end_date: currentFilters.endDate ?? preFillFilters.endDate,
-        sessionEndTime: sessionEndTime
+        sessionEndTime: endTime
       })
     },
     []
@@ -287,7 +287,7 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
 
     return (
       <View style={[styles.ListComponent, isLastItem && styles.LastItemContainer]}>
-        {!!item && <SessionListingCard data={item} isTournament={isTournament} onItemPresss={onSessionListItemPressed(item, filters)} />}
+        {!!item && <SessionListingCard data={item} isTournament={isTournament} onItemPresss={onSessionListItemPressed(item, filters, sessionEndTime)} />}
       </View>
     )}
 
