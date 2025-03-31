@@ -49,6 +49,7 @@ interface HandListingCardProps {
     bombAnte: number
     isBombPot: boolean
     isHandTagged: boolean
+    profit_loss_bb?: number
   }
   showHandPlayIcon: boolean
   isWeb?: boolean
@@ -77,7 +78,8 @@ export const HandListingCard = (props: HandListingCardProps): JSX.Element => {
     megaSplashDropped,
     bombAnte,
     isBombPot,
-    isHandTagged
+    isHandTagged,
+    profit_loss_bb
   } = data
 
   const navigation = useNavigation<NavigationType>()
@@ -232,7 +234,7 @@ export const HandListingCard = (props: HandListingCardProps): JSX.Element => {
           <VerticalItemInfo
             icon={<IconComponent isWinningAmountZero={isWinningAmountZero} isWinning={isWinning} />}
             information={`${convertNumberToCommasKLC(winLoss, true)}`}
-            subInformation={`(${getFormattedGameBalance(winLoss, bigBlind, true)})`}
+            subInformation={`(${profit_loss_bb}BB)`}
             label="Profit/Loss"
             primaryColor={isWinningAmountZero ? colors.palette.black212 : isWinning ? colors.palette.green0F : colors.palette.redD5}
             secondaryColor={isWinningAmountZero ? colors.palette.gold32 : isWinning ? colors.palette.green16 : colors.palette.red1606}

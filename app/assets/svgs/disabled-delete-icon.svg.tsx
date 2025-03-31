@@ -9,7 +9,6 @@ const DisabledDeleteIcon: React.FC<IconProps> = ({ width = 24, height = 24, fill
     viewBox="0 0 24 24"
     fill="none"
   >
-    <rect width={24} height={24} fill="white" fillOpacity={0.16} />
     <Path
       d="M9 17V10"
       stroke={fill}

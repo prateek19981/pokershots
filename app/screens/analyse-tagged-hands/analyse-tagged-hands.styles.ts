@@ -84,6 +84,10 @@ export const styles = StyleSheet.create({
     fontSize: 12,
     fontWeight: '500'
   },
+  LastItemContainer: {
+    marginBottom: 50,
+    paddingBottom: 100
+  },
 
   FlatListContainer: {
     paddingHorizontal: 16

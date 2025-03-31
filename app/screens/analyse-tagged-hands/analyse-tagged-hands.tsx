@@ -80,7 +80,7 @@ const getSortingParams = (selectedValue) => {
 const concatAllFilter = (filters) => [ALL_FILTER, ...filters]
 
 export const AnalyseTaggedHands = () => {
-  const [selectedSortCategory, setSelectedSortCategory] = useState<SORT_CATEGORIES>(SORT_CATEGORIES.LATEST_TO_OLDEST)
+  const [selectedSortCategory, setSelectedSortCategory] = useState<SORT_CATEGORIES>(SORT_CATEGORIES.OLDEST_TO_LATEST)
   const [selectedGameType, setSelectedGameType] = useState('cashgame')
   const [selectedFilter, setSelectedFilter] = useState<string[]>([ALL_FILTER.name])
   const sortingModalRef = useRef(null)
@@ -110,7 +110,7 @@ export const AnalyseTaggedHands = () => {
     return result?.msg as AnalyzedTaggedHandsResponse
   }
 
-  const { data, isLoading, isFetching } = useQuery<AnalyzedTaggedHandsFilterResponse>({
+  const { data, isLoading, isFetching, refetch } = useQuery<AnalyzedTaggedHandsFilterResponse>({
     queryKey: [`analyzed-tagged-hands-filters-${selectedGameType}`],
     queryFn: fetchAnalyzedTaggedHandsFilters
   })
@@ -138,7 +138,7 @@ export const AnalyseTaggedHands = () => {
     const isLastItem = index === getAnalyzedTaggedHandsData.length - 1
     if (!item) return <></>
     return (
-      <View style={isLastItem ? { paddingBottom: 50 } : undefined}>
+      <View style={isLastItem ? styles.LastItemContainer : undefined}>
         <HandListingCard data={item} showHandPlayIcon={true} isWeb={isWeb} />
       </View>
     )
@@ -177,7 +177,6 @@ export const AnalyseTaggedHands = () => {
       onPress={() => navigation.navigate(ScreensMap.EditDeleteTags.name, { data, isLoading, isFetching, selectedGameType })}
     >
       <SVGS.EditIcon />
-      {isWeb && <Text style={styles.EditIconText}>{'Edit'}</Text>}
     </CustomTouchableOpacity>
   )
 
@@ -227,23 +226,22 @@ export const AnalyseTaggedHands = () => {
               activeFilter={selectedFilter[0]}
               onSelect={(filter) => setSelectedFilter(filter)}
               onGameTypeChange={updateGameType}
+              selectedGameType={selectedGameType}
             />
           )}
         </View>
         <View>{renderListHeaderComponent()}</View>
-        <ScrollView>
-          <CustomFlashList
-            estimatedItemSize={HAND_SESSION_ITEM_HEGHT}
-            data={getAnalyzedTaggedHandsData}
-            renderItem={renderItem}
-            onEndReached={onEndReachedHandListing}
-            onEndReachedThreshold={0.5}
-            keyExtractor={keyExtractor}
-            nestedScrollEnabled={true}
-            contentContainerStyle={styles.FlatListContainer}
-            ListFooterComponent={renderFooterComponent}
-          />
-        </ScrollView>
+        <CustomFlashList
+          estimatedItemSize={HAND_SESSION_ITEM_HEGHT}
+          data={getAnalyzedTaggedHandsData}
+          renderItem={renderItem}
+          onEndReached={onEndReachedHandListing}
+          onEndReachedThreshold={0.5}
+          keyExtractor={keyExtractor}
+          nestedScrollEnabled={true}
+          contentContainerStyle={styles.FlatListContainer}
+          ListFooterComponent={renderFooterComponent}
+        />
       </View>
       <SortingModal
         ref={sortingModalRef}

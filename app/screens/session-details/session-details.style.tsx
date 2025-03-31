@@ -117,7 +117,8 @@ export const styles = StyleSheet.create({
   },
 
   LastItemContainer: {
-    paddingBottom: 50
+    marginBottom: 50,
+    paddingBottom: 100
   },
 
   ListHeaderContainer: {
