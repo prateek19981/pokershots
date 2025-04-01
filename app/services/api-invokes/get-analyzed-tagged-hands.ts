@@ -39,7 +39,8 @@ export class GetAnalyzedTaggedHands implements BaseApiHandler {
           megaSplashDropped: item?.is_mega_splash || false,
           bombAnte: item?.ante || 0,
           isBombPot: item?.is_bombpot || false,
-          isHandTagged: item?.is_hand_tagged || false
+          isHandTagged: item?.is_hand_tagged || false,
+          profit_loss_bb: item?.profit_loss_bb || 0
         }))
 
         const filteredAggregatedData = {
