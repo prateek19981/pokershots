@@ -35,7 +35,6 @@ type NavigationType = NativeStackNavigationProp<RootStackParamList, 'GameSession
 export const CashComponentSection: React.FC<CashComponentSectionProps> = ({ sections, isTournament = false }) => {
   const { filters, setFilterType, toggleDateSelector, playerData, tournamentSummaryData, isLoading, isError, refetch } =
     usePokerShotSummaryFilter()
-
   const {
     filters: lastSectionFilter,
     playerData: lastWeekPlayerData,
@@ -55,7 +54,7 @@ export const CashComponentSection: React.FC<CashComponentSectionProps> = ({ sect
         : filters
     })
 
-  const navigateToHandInfoScreen = (data) => {
+  const navigateToHandInfo = (data) => {
     navigation.navigate(ScreensMap.HandInfoScreen.name, { handData: data })
   }
 
@@ -106,8 +105,13 @@ export const CashComponentSection: React.FC<CashComponentSectionProps> = ({ sect
                 showTimePlayed={true}
                 showBanner={playerData?.supremeHandVisible}
                 onPress={() =>
-                  navigateToHandInfoScreen(playerData?.supremeHandBannerData)
+                  navigateToSessionDetails({
+                    isTournament: false
+                  })
                 }
+                onPressBanner={() => {
+                  navigateToHandInfo(playerData?.supremeHandBannerData)
+                }}
                 timePlayed={getTimePlayer(playerData)}
                 infoBoxes={getCashInfoBoxData(playerData)}
                 bannerTitle={CURRENT_CARD_BANNER.title}
@@ -153,8 +157,14 @@ export const CashComponentSection: React.FC<CashComponentSectionProps> = ({ sect
                 showTimePlayed={true}
                 showBanner={playerData?.megaSplashVisible}
                 onPress={() =>
-                  navigateToHandInfoScreen(playerData?.megaSplashBannerData)
+                  navigateToSessionDetails({
+                    isTournament: false,
+                    isLast: true
+                  })
                 }
+                onPressBanner={() => {
+                  navigateToHandInfo(playerData?.megaSplashBannerData)
+                }}
                 timePlayed={getTimePlayer(lastWeekPlayerData)}
                 infoBoxes={getCashInfoBoxData(lastWeekPlayerData)}
                 bannerTitle={LAST_CARD_BANNER.title}
