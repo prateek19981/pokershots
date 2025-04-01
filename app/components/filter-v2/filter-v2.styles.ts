@@ -12,7 +12,10 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
     gap: 8,
     alignItems: 'center',
-    paddingLeft: 16,
+    paddingLeft: 8,
     paddingRight: 8
-  } as ViewStyle
+  } as ViewStyle,
+  DropDownContainer: {
+    paddingLeft: 16
+  }
 })
