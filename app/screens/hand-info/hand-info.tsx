@@ -38,9 +38,9 @@ export const HandInfo: React.FC<IHandInfo> = (props) => {
 
   const fetchHandInfoDetails = async (): Promise<HandInfoDetailsResponse> => {
     const result = await Api.getHandInfoDetails({
-      hand_id: handData?.handId,
+      hand_id: handData?.handId || handData?.hand_id,
       user_id: AppConfig?.userId,
-      big_blind: handData?.bigBlind
+      big_blind: handData?.bigBlind || handData?.big_blind
     })
     return result?.msg as HandInfoDetailsResponse
   }

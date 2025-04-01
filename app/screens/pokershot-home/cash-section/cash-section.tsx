@@ -35,6 +35,7 @@ type NavigationType = NativeStackNavigationProp<RootStackParamList, 'GameSession
 export const CashComponentSection: React.FC<CashComponentSectionProps> = ({ sections, isTournament = false }) => {
   const { filters, setFilterType, toggleDateSelector, playerData, tournamentSummaryData, isLoading, isError, refetch } =
     usePokerShotSummaryFilter()
+
   const {
     filters: lastSectionFilter,
     playerData: lastWeekPlayerData,
@@ -53,6 +54,10 @@ export const CashComponentSection: React.FC<CashComponentSectionProps> = ({ sect
         ? { ...filters, filterType: filters.filterType === ToggleConstants.weekly ? 'last_week' : 'last_month' }
         : filters
     })
+
+  const navigateToHandInfoScreen = (data) => {
+    navigation.navigate(ScreensMap.HandInfoScreen.name, { handData: data })
+  }
 
   const getDateRangeLabel = useCallback((data) => {
     if (data.startDate && data.endDate) {
@@ -101,9 +106,7 @@ export const CashComponentSection: React.FC<CashComponentSectionProps> = ({ sect
                 showTimePlayed={true}
                 showBanner={playerData?.supremeHandVisible}
                 onPress={() =>
-                  navigateToSessionDetails({
-                    isTournament: false
-                  })
+                  navigateToHandInfoScreen(playerData?.supremeHandBannerData)
                 }
                 timePlayed={getTimePlayer(playerData)}
                 infoBoxes={getCashInfoBoxData(playerData)}
@@ -150,10 +153,7 @@ export const CashComponentSection: React.FC<CashComponentSectionProps> = ({ sect
                 showTimePlayed={true}
                 showBanner={playerData?.megaSplashVisible}
                 onPress={() =>
-                  navigateToSessionDetails({
-                    isTournament: false,
-                    isLast: true
-                  })
+                  navigateToHandInfoScreen(playerData?.megaSplashBannerData)
                 }
                 timePlayed={getTimePlayer(lastWeekPlayerData)}
                 infoBoxes={getCashInfoBoxData(lastWeekPlayerData)}
