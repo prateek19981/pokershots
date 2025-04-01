@@ -17,11 +17,8 @@ import { Api } from '../../services/api/api'
 import { useQuery } from '@tanstack/react-query'
 import { CustomTouchableOpacity } from '../custom-touchable-opacity'
 import * as Clipboard from 'expo-clipboard'
-import {getMaskedHandId} from './hand-listing-card.helper'
-
-const copyHandIdToClipboard = async (handId: string) => {
-  Clipboard.setStringAsync(handId)
-}
+import { getMaskedHandId } from './hand-listing-card.helper'
+import { createGAEvent, GA_EVENT_NAMES } from '../../utils/ga-events'
 
 const CARD_DIMENSIONS = {
   cardHeight: 30,
@@ -59,12 +56,27 @@ interface HandListingCardProps {
   isSelected?: boolean
   customSelectedCardArrow?: object
   customSelectedCardArrowInner?: object
+  screenName?: string
 }
 
 type NavigationType = NativeStackNavigationProp<RootStackParamList, 'HandInfoScreen'>
 
 export const HandListingCard = (props: HandListingCardProps): JSX.Element => {
-  const { data, showHandPlayIcon, onItemPress, onHandPlayPress, isWeb, onHandleHandClick = () => {}, onClickHandId = null, isTagBookmarked, onBookmarkClick, isSelected, customSelectedCardArrow, customSelectedCardArrowInner} = props
+  const {
+    data,
+    showHandPlayIcon,
+    onItemPress,
+    onHandPlayPress,
+    isWeb,
+    onHandleHandClick = () => {},
+    onClickHandId = null,
+    isTagBookmarked,
+    onBookmarkClick,
+    isSelected,
+    customSelectedCardArrow,
+    customSelectedCardArrowInner,
+    screenName = ''
+  } = props
   const {
     handId,
     startDateTime,
@@ -89,6 +101,12 @@ export const HandListingCard = (props: HandListingCardProps): JSX.Element => {
   const isWinning = +winLoss > 0
   const isWinningAmountZero = +winLoss === 0
 
+  const copyHandIdToClipboard = async (handId: string) => {
+    Clipboard.setStringAsync(handId)
+    Clipboard.setStringAsync(handId)
+    createGAEvent(GA_EVENT_NAMES.HAND_ID_COPY_CLICKED, { screenName })
+  }
+
   const fetchHandReplayerData = async () => {
     const result = await Api.getReplayerInfo({
       hand_id: data.handId,
@@ -101,7 +119,9 @@ export const HandListingCard = (props: HandListingCardProps): JSX.Element => {
   }
 
   useEffect(() => {
-    if (onClickHandId){onClickHandId(handId)}
+    if (onClickHandId) {
+      onClickHandId(handId)
+    }
   }, [handId])
 
   const onHandPlayPressed = useCallback(() => {
@@ -155,14 +175,14 @@ export const HandListingCard = (props: HandListingCardProps): JSX.Element => {
   }
 
   const navigateToHandInfo = () => {
-    if (!isWeb){
+    if (!isWeb) {
       navigation.navigate(ScreensMap.HandInfoScreen.name, { handData: data })
     }
     return onHandleHandClick(data)
   }
 
   const MainInfoComponent = (): JSX.Element => {
-    const  maskedHandId = getMaskedHandId(handId)
+    const maskedHandId = getMaskedHandId(handId)
     const isHandTaggedOrBookmarked = isHandTagged || isTagBookmarked
     const tagMarkedIcon = isHandTaggedOrBookmarked ? 'bookmarked_icon' : 'bookmark_icon'
 
@@ -238,20 +258,16 @@ export const HandListingCard = (props: HandListingCardProps): JSX.Element => {
           />
 
           {/* Replay Hand Section */}
-          {showHandPlayIcon
-            ? (
-              <CustomTouchableOpacity hitSlop={HAND_HISTORY_HIT_SLOP} style={styles.HandPlayButton}>
-                {fetchingReplayerData
-                  ? (
-                    <ActivityIndicator size={'small'} />
-                  )
-                  : (
-                    <CustomImage source={getImage('session_listing_play_icon')} resizeMode="contain" style={styles.ReplayButtonIcon} />
-                  )}
-                <Text style={styles.ReplayText}>Replay Hand</Text>
-              </CustomTouchableOpacity>
-            )
-            : null}
+          {showHandPlayIcon ? (
+            <CustomTouchableOpacity hitSlop={HAND_HISTORY_HIT_SLOP} style={styles.HandPlayButton}>
+              {fetchingReplayerData ? (
+                <ActivityIndicator size={'small'} />
+              ) : (
+                <CustomImage source={getImage('session_listing_play_icon')} resizeMode="contain" style={styles.ReplayButtonIcon} />
+              )}
+              <Text style={styles.ReplayText}>Replay Hand</Text>
+            </CustomTouchableOpacity>
+          ) : null}
         </View>
       </CustomTouchableOpacity>
     )
@@ -292,8 +308,8 @@ export const HandListingCard = (props: HandListingCardProps): JSX.Element => {
       />
       {isSelected && (
         <>
-          <View style={{...styles.SelectedCardArrow, ...customSelectedCardArrow}} id="arrow"/>
-          <View style={{...styles.SelectedCardArrowInner, ...customSelectedCardArrowInner}} />
+          <View style={{ ...styles.SelectedCardArrow, ...customSelectedCardArrow }} id="arrow" />
+          <View style={{ ...styles.SelectedCardArrowInner, ...customSelectedCardArrowInner }} />
         </>
       )}
     </>

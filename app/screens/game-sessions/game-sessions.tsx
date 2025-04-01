@@ -37,6 +37,7 @@ import { Device } from '@poker-shots/utils'
 import { Shadow } from 'react-native-shadow-2'
 import { HEADER_HEIGHT } from '../../components/screen-header/screen-header.styles'
 import { colors } from '@poker-shots/theme'
+import { createGAEvent, GA_EVENT_NAMES, GA_FILTER_NAME, GA_SCREEN_NAMES } from '../../utils/ga-events'
 
 const INFO_BOX_WIDTH = (Device.screenWidth - 48) / 2
 const INFO_BOX_HEIGHT = 85
@@ -126,7 +127,14 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
   const [isExpanded, setIsExpanded] = useState(false)
 
   const onClickExpanded = (value) => {
-    navigation.navigate(ScreensMap.FullScreenChart.name, {startDate: filters.startDate, endDate: filters.endDate, isTournament, handsCount, totalSessionsCount, setIsExpanded})
+    navigation.navigate(ScreensMap.FullScreenChart.name, {
+      startDate: filters.startDate,
+      endDate: filters.endDate,
+      isTournament,
+      handsCount,
+      totalSessionsCount,
+      setIsExpanded
+    })
     setIsExpanded(value)
   }
 
@@ -161,7 +169,7 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
       order
     })
 
-    return result?.msg as TournamentSessionsData || []
+    return (result?.msg as TournamentSessionsData) || []
   }
 
   const {
@@ -241,6 +249,9 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
 
   const onSessionListItemPressed = useCallback(
     (data) => () => {
+      createGAEvent(GA_EVENT_NAMES.SESSION_CARD_CLICKED, {
+        screenName: isTournament ? GA_SCREEN_NAMES.TOURNAMENTS : GA_SCREEN_NAMES.CASH_GAME
+      })
       navigation.navigate(ScreensMap.SessionDetails.name, {
         isTournament,
         sessionData: JSON.stringify(data),
@@ -281,20 +292,19 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
       <View style={isLastItem ? [styles.ListComponent, styles.LastItemContainer] : styles.ListComponent}>
         {!!item && <SessionListingCard data={item} isTournament={isTournament} onItemPresss={onSessionListItemPressed(item)} />}
       </View>
-    )}
+    )
+  }
 
-  const HomeDetailComponent = isLoading
-    ? (
-      <ShimmerCardLoader />
-    )
-    : (
-      <HomeDetailCard
-        showTimePlayed={false}
-        infoBoxes={sessionsInfoBoxData}
-        showHomeDetailsContainer={false}
-        customHomeDetailCardStyle={styles.Padding}
-      />
-    )
+  const HomeDetailComponent = isLoading ? (
+    <ShimmerCardLoader />
+  ) : (
+    <HomeDetailCard
+      showTimePlayed={false}
+      infoBoxes={sessionsInfoBoxData}
+      showHomeDetailsContainer={false}
+      customHomeDetailCardStyle={styles.Padding}
+    />
+  )
 
   const renderListHeaderComponents = () => (
     <View style={styles.ListHeaderContainer}>
@@ -337,7 +347,14 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
           style={styles.Width}
         >
           <View style={styles.FilterContainer}>
-            <FilterButtonsNew filters={adjustedFilters} filterDetails={filterDetails} showViewAll={false} applyFilter={applyFilter} />
+            <FilterButtonsNew
+              filters={adjustedFilters}
+              filterDetails={filterDetails}
+              showViewAll={false}
+              applyFilter={applyFilter}
+              filterName={GA_FILTER_NAME.PERIOD}
+              screenName={isTournament ? GA_SCREEN_NAMES.TOURNAMENTS : GA_SCREEN_NAMES.CASH_GAME}
+            />
           </View>
         </Shadow>
       </View>

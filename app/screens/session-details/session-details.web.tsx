@@ -23,6 +23,7 @@ import ReorderModal from '../analyse-tagged-hands/components/reorder-modal'
 import { HandTaggingModal } from '../../components/hand-listing-card/hand-tagging-modal/hand-listing-modal.web'
 import { TagCreationErrorModal } from '../../components/hand-listing-card/tag-creation-error-modal/tag-creation-error-modal.web'
 import { ScrollView } from 'react-native-gesture-handler'
+import { createGAEvent, GA_EVENT_NAMES, GA_SCREEN_NAMES } from '../../utils/ga-events'
 
 const HAND_SESSION_ITEM_HEIGHT = 178
 
@@ -105,15 +106,19 @@ export const SessionDetails: React.FC = () => {
 
   const sessionData = JSON.parse(stringifiedSessionData) || {}
 
+  const screenName = isTournament ? GA_SCREEN_NAMES.TOURNAMENTS_SESSION_DETAILS : GA_SCREEN_NAMES.CASH_GAME_SESSION_DETAILS
+
   const closeModal = () => {
     setIsModalOpen(false)
   }
   const onOpenReorderModal = () => {
     setIsModalOpen(true)
+    createGAEvent(GA_EVENT_NAMES.EDIT_REORDER_BUTTON_CLICKED, { screenName })
   }
 
   const onBookmarkClick = () => {
     setEditingTag(true)
+    createGAEvent(GA_EVENT_NAMES.BOOKMARK_HAND_BUTTON_CLICKED, { screenName })
   }
 
   const onUpdateIsEditingTag = () => {
@@ -175,7 +180,7 @@ export const SessionDetails: React.FC = () => {
     return result?.msg as AnalyzedTaggedHandsFilterResponse
   }
 
-  const { data: tagsData, isFetching} = useQuery<AnalyzedTaggedHandsFilterResponse>({
+  const { data: tagsData, isFetching } = useQuery<AnalyzedTaggedHandsFilterResponse>({
     queryKey: ['analyzed-tagged-hands-filters'],
     queryFn: fetchAnalyzedTaggedHandsFilters
   })
@@ -183,6 +188,7 @@ export const SessionDetails: React.FC = () => {
   const onClickHand = (data) => {
     setHandData(data)
     setIsFirstSelected(false)
+    createGAEvent(GA_EVENT_NAMES.HAND_CARD_CLICKED, { screenName })
   }
 
   const fetchTournamentHandsList = async ({ pageParam }): Promise<HandDetailsResponse> => {
@@ -215,16 +221,15 @@ export const SessionDetails: React.FC = () => {
   })
 
   const handsListData = useMemo(() => {
-
     if (isTournament) {
       const tournamentData = tournamentHandsListPages?.pages.flatMap((page) => page?.record) || []
-      if ((handData && Object.keys(handData).length === 0) || !handData || tournamentData.length === 0){
+      if ((handData && Object.keys(handData).length === 0) || !handData || tournamentData.length === 0) {
         setHandData(tournamentData?.[0]?._source)
       }
       return tournamentData
     }
     const handsData = handsListPages?.pages.flatMap((page) => page?.record) || []
-    if ((handData && Object.keys(handData).length === 0) || !handData || handsData.length === 0){
+    if ((handData && Object.keys(handData).length === 0) || !handData || handsData.length === 0) {
       setHandData(handsData?.[0]?._source)
     }
     return handsData
@@ -248,19 +253,35 @@ export const SessionDetails: React.FC = () => {
     console.log('hand item press')
   }, [])
 
-  const renderHandItem = useCallback(({ item, index }: { item: HandRecord }): React.ReactElement => {
-    console.log('inside render', index)
-    if (!item) return <></>
-    const handDataRecord = transformHandData(item)
-    console.log({handData})
-    console.log({item})
-    const isSelected = (isFirstSelected && index == 0) ? true : handData?.handId == item?._source?.hand_id
-    return (
-      <View style={styles.HandListItem}>
-        <HandListingCard data={handDataRecord} showHandPlayIcon={true} onItemPress={onHandItemPressed} onClickHandId={onClickHandId} isWeb={isWeb} onHandleHandClick={onClickHand} onBookmarkClick={onBookmarkClick} isTagBookmarked={isTagBookmarked} isSelected={isSelected} customSelectedCardArrow={{right: -2}} customSelectedCardArrowInner={{right: 1, transform: [{ scale: '1.47' }]}}/>
-      </View>
-    )
-  }, [handData, isTagBookmarked, isWeb, onHandItemPressed])
+  const renderHandItem = useCallback(
+    ({ item, index }: { item: HandRecord }): React.ReactElement => {
+      console.log('inside render', index)
+      if (!item) return <></>
+      const handDataRecord = transformHandData(item)
+      console.log({ handData })
+      console.log({ item })
+      const isSelected = isFirstSelected && index == 0 ? true : handData?.handId == item?._source?.hand_id
+      return (
+        <View style={styles.HandListItem}>
+          <HandListingCard
+            data={handDataRecord}
+            showHandPlayIcon={true}
+            onItemPress={onHandItemPressed}
+            onClickHandId={onClickHandId}
+            isWeb={isWeb}
+            onHandleHandClick={onClickHand}
+            onBookmarkClick={onBookmarkClick}
+            isTagBookmarked={isTagBookmarked}
+            isSelected={isSelected}
+            customSelectedCardArrow={{ right: -2 }}
+            customSelectedCardArrowInner={{ right: 1, transform: [{ scale: '1.47' }] }}
+            screenName={screenName}
+          />
+        </View>
+      )
+    },
+    [handData, isTagBookmarked, isWeb, onHandItemPressed]
+  )
 
   const ListHeader = ({ count }): ReactElement => (
     <View style={styles.WebHeaderContainer}>
@@ -300,7 +321,17 @@ export const SessionDetails: React.FC = () => {
   }, [hasNextPage, isHandsListLoading, hasTournamentNextPage, isTournamentHandsListLoading])
 
   const onClickExpanded = (value) => {
-    navigation.navigate(ScreensMap.FullScreenChart.name, {sessionId: sessionData?.session_id, tournamentId: sessionData?.tournament_id, isHands: true, startDate: start_date, endDate: end_date, isTournament, handsCount: totalHandsCount || 0, setIsExpanded, shouldShowHandsLabel: true})
+    navigation.navigate(ScreensMap.FullScreenChart.name, {
+      sessionId: sessionData?.session_id,
+      tournamentId: sessionData?.tournament_id,
+      isHands: true,
+      startDate: start_date,
+      endDate: end_date,
+      isTournament,
+      handsCount: totalHandsCount || 0,
+      setIsExpanded,
+      shouldShowHandsLabel: true
+    })
     setIsExpanded(value)
   }
 
@@ -318,6 +349,7 @@ export const SessionDetails: React.FC = () => {
         endDate={end_date}
         isExpanded={false}
         onHandleExpand={onClickExpanded}
+        screenName={isTournament ? GA_SCREEN_NAMES.TOURNAMENTS_SESSION_DETAILS : GA_SCREEN_NAMES.CASH_GAME_SESSION_DETAILS}
       />
       <ListHeader count={totalHandsCount} />
     </>
@@ -325,9 +357,7 @@ export const SessionDetails: React.FC = () => {
 
   const HandsListingContainer = (
     <>
-      <View>
-        {renderListHeaderComponents()}
-      </View>
+      <View>{renderListHeaderComponents()}</View>
       <View style={styles.ItemContainer}>
         <CustomFlashList
           estimatedItemSize={HAND_SESSION_ITEM_HEIGHT}
@@ -344,7 +374,11 @@ export const SessionDetails: React.FC = () => {
           key={`hand-list-${handData?.hand_id}`}
           extraData={[handData?.hand_id, isTagBookmarked]}
         />
-        {((handData && Object.keys(handData).length !== 0)) && <View style={ styles.HandItemContainer}><HandInfo info={{handData: handData}} /></View>}
+        {handData && Object.keys(handData).length !== 0 && (
+          <View style={styles.HandItemContainer}>
+            <HandInfo info={{ handData: handData }} screenName={screenName} />
+          </View>
+        )}
       </View>
     </>
   )
@@ -352,12 +386,12 @@ export const SessionDetails: React.FC = () => {
   return (
     <>
       <ScrollView style={styles.mainContainer}>
-        <WebHeader title={'Sessions Details'}/>
+        <WebHeader title={'Sessions Details'} />
         {HandsListingContainer}
         {ModalComponent}
       </ScrollView>
-      <WebModal title='Edit/Reorder Tags' isOpen={isModalOpen} headerStyles={styles.ExtendedHeader} onClose={closeModal}>
-        <ReorderModal data={tagsData} closeModal={closeModal} isFetching={isFetching}/>
+      <WebModal title="Edit/Reorder Tags" isOpen={isModalOpen} headerStyles={styles.ExtendedHeader} onClose={closeModal}>
+        <ReorderModal data={tagsData} closeModal={closeModal} isFetching={isFetching} />
       </WebModal>
       <WebModal isOpen={editingTag} onClose={onUpdateIsEditingTag} headerStyles={styles.ExtendedHeader} shouldShowDeleteIcon={false}>
         <HandTaggingModal

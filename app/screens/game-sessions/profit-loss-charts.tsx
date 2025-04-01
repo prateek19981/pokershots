@@ -10,6 +10,7 @@ import { Device } from '@poker-shots/utils'
 import moment from 'moment'
 import { styles } from './game-sessions.style'
 import { Text, View } from 'react-native'
+import { createGAEvent, GA_EVENT_NAMES, GA_FILTER_NAME, GA_SCREEN_NAMES } from '../../utils/ga-events'
 
 export const ProfitLossChart = ({
   startDate,
@@ -23,7 +24,9 @@ export const ProfitLossChart = ({
   shouldShowHandsLabel,
   onHandleExpand,
   isExpanded,
-  isEvChartData
+  isEvChartData,
+  screenName = '',
+  filterName = ''
 }: {
   startDate?: string
   endDate?: string
@@ -37,6 +40,8 @@ export const ProfitLossChart = ({
   onHandleExpand?: any
   isExpanded?: boolean
   isEvChartData?: boolean
+  screenName?: string
+  filterName?: string
 }) => {
   const [isBB, toggleBB] = useState(false)
   const [type, switchType] = useState<keyof typeof ButtonTypes>(ButtonTypes.sessions)
@@ -137,12 +142,43 @@ export const ProfitLossChart = ({
       <CustomTouchableOpacity
         onPress={() => {
           onHandleExpand(!isExpanded)
+           createGAEvent(GA_EVENT_NAMES.EXPAND_EV_CHART_BUTTON_CLICKED, {
+             filterValue: !isExpanded,
+             screenName: screenName || (isTournament ? GA_SCREEN_NAMES.TOURNAMENTS : GA_SCREEN_NAMES.CASH_GAME)
+           })
         }}
       >
         {!isExpanded ? <SVGS.ExpandIcon /> : <SVGS.ShrinkIcon />}
       </CustomTouchableOpacity>
     </View>
   )
+
+  const onSwitchChart = (value) => {
+    switchType(value)
+    createGAEvent(GA_EVENT_NAMES.BUTTON_CLICKED, {
+      filterName: filterName || GA_FILTER_NAME.PROFIT_LOSS_FILTER,
+      filterValue: value,
+      screenName: screenName || (isTournament ? GA_SCREEN_NAMES.TOURNAMENTS : GA_SCREEN_NAMES.CASH_GAME)
+    })
+  }
+
+  const onBBToggle = () => {
+    toggleBB((v) => !v)
+    createGAEvent(GA_EVENT_NAMES.BB_RS_TOGGLE_CLICKED, {
+      filterName: GA_FILTER_NAME.BB_RS_TOGGLE,
+      filterValue: isBB,
+      screenName: screenName || (isTournament ? GA_SCREEN_NAMES.TOURNAMENTS : GA_SCREEN_NAMES.CASH_GAME)
+    })
+  }
+
+  const onEVChartClick = (value) => {
+    setIsEvChart(value)
+    createGAEvent(GA_EVENT_NAMES.EV_CHART_SHOW_CLICKED, {
+      filterName: GA_FILTER_NAME.EV_CHART_SHOW,
+      filterValue: value,
+      screenName: screenName || (isTournament ? GA_SCREEN_NAMES.TOURNAMENTS : GA_SCREEN_NAMES.CASH_GAME)
+    })
+  }
 
   const ChartComponent = useMemo(() => {
     const lineChartWidth = isExpanded ? Device.screenHeight : Device.screenWidth * Math.ceil(graphDataSet.labels.length / 10)
@@ -153,15 +189,15 @@ export const ProfitLossChart = ({
         <ProfitLossHeader
           isShowTypeButton={isShowTypeButton}
           isTournament={isTournament}
-          toggleBB={() => toggleBB((v) => !v)}
+          toggleBB={onBBToggle}
           isBB={isBB}
           type={type}
-          switchType={switchType}
+          switchType={(v) => onSwitchChart(v)}
           dateRange={dateRange}
           shouldShowHandsLabel={shouldShowHandsLabel}
           isExpanded={isExpanded}
           isEvChart={isEvChart}
-          setIsEvChart={setIsEvChart}
+          setIsEvChart={onEVChartClick}
           isEvChartData={isEvChartData}
         />
         {isEmptyData ? (

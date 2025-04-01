@@ -8,7 +8,8 @@ import { rankImageMap } from '../tournament-score'
 import { useNavigation } from '@react-navigation/native'
 import { colors } from '@poker-shots/theme'
 import { StackNavigationProps } from '../../navigation/app-navigator.props'
-import {styles} from './search-listing-card.module.styles'
+import { styles } from './search-listing-card.module.styles'
+import { createGAEvent, GA_EVENT_NAMES, GA_FILTER_NAME, GA_SCREEN_NAMES } from '../../utils/ga-events'
 
 const AVATAR_GRADIENT_COLORS = [colors.palette.black1616, colors.palette.white, colors.palette.black1616]
 const defaultImage = getAvatarImage(getAvatarIcon(290))
@@ -31,6 +32,10 @@ const ListingCard = ({ data }: { data: SearchListingProps }): JSX.Element => {
     if (!AppConfig.partnerName) {
       navigation.navigate(ScreensMap.GameCareerMobile.name, {
         userData: data
+      })
+      createGAEvent(GA_EVENT_NAMES.CARD_CLICKED, {
+        cardName: GA_FILTER_NAME.YOUR_OPPONENT_CARD,
+        screenName: GA_SCREEN_NAMES.SEARCH_OPPONENTS
       })
     } else {
       navigation.navigate(AppConfig.extraConfig?.careerScreenName, { userId: user_id, userName: username })
@@ -94,11 +99,7 @@ const ListingCard = ({ data }: { data: SearchListingProps }): JSX.Element => {
   }
 
   return (
-    <CustomTouchableOpacity
-      style={styles.Container}
-      key={user_id}
-      onPress={navigateToGameCareer}
-    >
+    <CustomTouchableOpacity style={styles.Container} key={user_id} onPress={navigateToGameCareer}>
       <View style={styles.LeftSection}>
         <View style={styles.RankSection}>{renderRank(skillScoreRank)}</View>
         <View style={styles.AvatarSection}>

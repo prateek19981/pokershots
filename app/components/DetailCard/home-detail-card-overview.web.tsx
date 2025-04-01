@@ -7,6 +7,7 @@ import { InfoBoxItemInterface } from '../CustomInfoBox/custom-info-box'
 import { CustomInfoBoxOverview } from '../CustomInfoBox/custom-info-box-overview.web'
 import { SVGS } from '@poker-shots/assets'
 import classes from './home-detail-card.module.css'
+import { createGAEvent, GA_EVENT_NAMES, GA_SCREEN_NAMES } from '../../utils/ga-events'
 
 interface IHomeDetailCardProps {
   period?: string
@@ -33,6 +34,7 @@ interface IHomeDetailCardProps {
   customHomeDetailCardStyle?: StyleProp<ViewStyle>
   isWeb?: boolean
   isTournament?: boolean
+  isLast?: boolean
 }
 
 export const HomeDetailCardOverview: React.FC<IHomeDetailCardProps> = ({
@@ -56,7 +58,8 @@ export const HomeDetailCardOverview: React.FC<IHomeDetailCardProps> = ({
   customBannerImageStyle,
   customHomeDetailCardStyle,
   isWeb,
-  isTournament
+  isTournament,
+  isLast
 }) => {
   const styles = makeStyles(shadow)
   const TimePlayedComponent = useMemo(() => {
@@ -89,9 +92,26 @@ export const HomeDetailCardOverview: React.FC<IHomeDetailCardProps> = ({
     )
   }, [timePlayed])
 
+  const handlePress = () => {
+    if (onPress) {
+      onPress()
+      createGAEvent(GA_EVENT_NAMES.CARD_CLICKED, {
+        sessionName: isLast ? 'LAST_WEEK' : 'CURRENT_WEEK',
+        screenName: isTournament ? GA_SCREEN_NAMES.TOURNAMENTS : GA_SCREEN_NAMES.CASH_GAME
+      })
+    }
+  }
+
   return (
-    <TouchableWithoutFeedback onPress={onPress}>
-      <View style={[styles.detailsContainer, !showHomeDetailsContainer && styles.containerWithoutStyles, customHomeDetailCardStyle, { $$css: true, _: classes.detailsContainerOverview }]}>
+    <TouchableWithoutFeedback onPress={handlePress}>
+      <View
+        style={[
+          styles.detailsContainer,
+          !showHomeDetailsContainer && styles.containerWithoutStyles,
+          customHomeDetailCardStyle,
+          { $$css: true, _: classes.detailsContainerOverview }
+        ]}
+      >
         {showTimePlayed && !isTournament && (
           <>
             <View style={styles.detailCardHeader}>

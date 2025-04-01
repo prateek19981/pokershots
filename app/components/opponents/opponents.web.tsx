@@ -5,8 +5,9 @@ import { View, ActivityIndicator, Text } from 'react-native'
 import { useQuery } from '@tanstack/react-query'
 import { webStyles } from './opponents.module.styles'
 import { OpponentsOverview } from './opponents-overview/opponents-overview'
-import {PlayerStatsCard} from './player-stats-card/player-stats-card'
+import { PlayerStatsCard } from './player-stats-card/player-stats-card'
 import WebSwitch from '../webSwitch'
+import { createGAEvent, GA_EVENT_NAMES, GA_FILTER_NAME, GA_SCREEN_NAMES } from '../../utils/ga-events'
 
 export const Opponents = () => {
   const [toggleValue, setToggleValue] = useState(true)
@@ -50,13 +51,20 @@ export const Opponents = () => {
 
   const { msg: opponentOverallStatsData } = opponentOverallStats || {}
 
+  const onToggleClick = (toggleValue) => {
+    setToggleValue(toggleValue)
+    createGAEvent(GA_EVENT_NAMES.WINNER_LOOSER_TOGGLE_CLICKED, {
+      filterName: GA_FILTER_NAME.WINNER_LOOSER_TOGGLE,
+      filterValue: toggleValue ? 'looser' : 'winner',
+      screenName: GA_SCREEN_NAMES.OPPONENTS
+    })
+  }
+
   const renderToggleComponent = useCallback(
     () => (
       <View style={webStyles.ToggleContainer}>
-        <Text style={webStyles.ToggleDescText}>
-          Compare with Top 10 {toggleValue ? 'Winners' : 'Winners'} vs Me
-        </Text>
-        <WebSwitch value={toggleValue} toggleTextValue={toggleValue ? 'Loosers' : 'Winners'} onValueChange={setToggleValue}/>
+        <Text style={webStyles.ToggleDescText}>Compare with Top 10 {toggleValue ? 'Winners' : 'Winners'} vs Me</Text>
+        <WebSwitch value={toggleValue} toggleTextValue={toggleValue ? 'Loosers' : 'Winners'} onValueChange={onToggleClick} />
       </View>
     ),
     [toggleValue, webStyles]
@@ -88,24 +96,16 @@ export const Opponents = () => {
 
   const listHeaderComponent = () => (
     <View>
-      <OpponentsOverview
-        info={opponentOverallStatsData}
-        listTitle={ `Your Opponents (${opponentCount})`}
-        opponentCount={opponentCount}
-      />
+      <OpponentsOverview info={opponentOverallStatsData} listTitle={`Your Opponents (${opponentCount})`} opponentCount={opponentCount} />
     </View>
   )
 
   return (
     <View style={webStyles.Container}>
-      <View style={webStyles.CompareHeader}>
-        {renderToggleComponent()}
-      </View>
+      <View style={webStyles.CompareHeader}>{renderToggleComponent()}</View>
       <View>
         {listHeaderComponent()}
-        <View style={webStyles.ListContainer}>
-          {chartData?.length && chartData.map((item, index) => renderComponent({ item, index }))}
-        </View>
+        <View style={webStyles.ListContainer}>{chartData?.length && chartData.map((item, index) => renderComponent({ item, index }))}</View>
       </View>
     </View>
   )

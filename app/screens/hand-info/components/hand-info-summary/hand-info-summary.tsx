@@ -168,22 +168,18 @@ export const HandInfoSummary: React.FC<SummaryProps> = (props: SummaryProps) => 
     </View>
   )
 
-  return isSummaryScreen
-    ? (
-      <>
-        {displayTags
-          ? (
-            <View style={styles.TagsParentContainer}>
-              <Tags tagsDetails={tagsDetails} containerStyle={styles.TagsConatainer} />
-            </View>
-          )
-          : null}
-        <ScrollView contentContainerStyle={[styles.FullFlex, containerStyle, displayTags && styles.SpaceStyle]} style={styles.Container}>
-          {doubleDeckerCardComponent}
-        </ScrollView>
-      </>
-    )
-    : (
-      <View>{doubleDeckerCardComponent}</View>
-    )
+  return isSummaryScreen ? (
+    <>
+      {displayTags ? (
+        <View style={styles.TagsParentContainer}>
+          <Tags tagsDetails={tagsDetails} containerStyle={styles.TagsConatainer} />
+        </View>
+      ) : null}
+      <ScrollView contentContainerStyle={[styles.FullFlex, containerStyle, displayTags && styles.SpaceStyle]} style={styles.Container}>
+        {doubleDeckerCardComponent}
+      </ScrollView>
+    </>
+  ) : (
+    <View>{doubleDeckerCardComponent}</View>
+  )
 }

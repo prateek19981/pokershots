@@ -20,10 +20,7 @@ import { CustomTouchableOpacity } from '../custom-touchable-opacity'
 import * as Clipboard from 'expo-clipboard'
 import { TagCreationErrorModal } from './tag-creation-error-modal/tag-creation-error-modal'
 import { getMaskedHandId } from './hand-listing-card.helper'
-
-const copyHandIdToClipboard = async (handId: string) => {
-  Clipboard.setStringAsync(handId)
-}
+import { createGAEvent, GA_EVENT_NAMES, GA_SCREEN_NAMES } from '../../utils/ga-events'
 
 const CARD_DIMENSIONS = {
   cardHeight: 30,
@@ -57,12 +54,13 @@ interface HandListingCardProps {
   onBookmarkClick?: any
   onClickHandId?: (handId: string) => void
   isSelected?: boolean
+  screenName?: string
 }
 
 type NavigationType = NativeStackNavigationProp<RootStackParamList, 'HandInfoScreen'>
 
 export const HandListingCard = (props: HandListingCardProps): JSX.Element => {
-  const { data, showHandPlayIcon, isWeb, onHandleHandClick = () => {} } = props
+  const { data, showHandPlayIcon, isWeb, onHandleHandClick = () => {}, screenName = '' } = props
   const {
     handId,
     startDateTime,
@@ -89,6 +87,11 @@ export const HandListingCard = (props: HandListingCardProps): JSX.Element => {
   // const tripleBoardCards: CardType[] = doubleBoardCards.length || tableRitCards.length ? ['5H', 'TC', '2C', '8S', '9H'] : []
   const isWinning = winLoss[0] && winLoss[0] !== '-'
   const isWinningAmountZero = +winLoss === 0
+
+  const copyHandIdToClipboard = async (handId: string) => {
+    Clipboard.setStringAsync(handId)
+    createGAEvent(GA_EVENT_NAMES.HAND_ID_COPY_CLICKED, { screenName })
+  }
 
   const fetchHandReplayerData = async () => {
     const result = await Api.getReplayerInfo({
@@ -148,6 +151,7 @@ export const HandListingCard = (props: HandListingCardProps): JSX.Element => {
 
   const onBookmarkClick = () => {
     setEditingTag(true)
+    createGAEvent(GA_EVENT_NAMES.BOOKMARK_HAND_BUTTON_CLICKED, { screenName })
   }
 
   const handleSaveBookmark = (isBookMarked = false) => {
@@ -156,7 +160,8 @@ export const HandListingCard = (props: HandListingCardProps): JSX.Element => {
 
   const navigateToHandInfo = () => {
     if (!isWeb) {
-      navigation.navigate(ScreensMap.HandInfoScreen.name, { handData: data })
+      navigation.navigate(ScreensMap.HandInfoScreen.name, { handData: data, screenName })
+      createGAEvent(GA_EVENT_NAMES.HAND_CARD_CLICKED, { screenName })
     }
     return onHandleHandClick(data)
   }

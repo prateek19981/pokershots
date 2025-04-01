@@ -14,6 +14,7 @@ import { ScreensMap, RootStackParamList } from '@poker-shots/constants'
 import { NativeStackNavigationProp } from '@react-navigation/native-stack'
 import { ListShimmerCardLoader } from '@poker-shots/components'
 import { ProfitLossChart } from '../game-sessions/profit-loss-charts'
+import { GA_SCREEN_NAMES } from '../../utils/ga-events'
 
 const HAND_SESSION_ITEM_HEIGHT = 178
 
@@ -89,6 +90,8 @@ export const SessionDetails: React.FC = () => {
 
   const sessionData = JSON.parse(stringifiedSessionData) || {}
 
+  const screenName = isTournament ? GA_SCREEN_NAMES.TOURNAMENTS_SESSION_DETAILS : GA_SCREEN_NAMES.CASH_GAME_SESSION_DETAILS
+  
   // Hand List API call
   const fetchHandsList = async ({ pageParam }): Promise<HandDetailsResponse> => {
     const sortingParams = getSortingParams(selectedValue)
@@ -170,7 +173,7 @@ export const SessionDetails: React.FC = () => {
     const handData = transformHandData(item)
     return (
       <View style={isLastItem ? [styles.HandListItem, styles.LastItemContainer] : styles.HandListItem}>
-        <HandListingCard data={handData} showHandPlayIcon={true} isWeb={isWeb} />
+        <HandListingCard data={handData} showHandPlayIcon={true} isWeb={isWeb} screenName={screenName} />
       </View>
     )
   }, [])
@@ -241,6 +244,7 @@ export const SessionDetails: React.FC = () => {
         endDate={end_date}
         isExpanded={false}
         onHandleExpand={onClickExpanded}
+        screenName={isTournament ? GA_SCREEN_NAMES.TOURNAMENTS_SESSION_DETAILS : GA_SCREEN_NAMES.CASH_GAME_SESSION_DETAILS}
       />
       <ListHeader count={totalHandsCount} />
     </>

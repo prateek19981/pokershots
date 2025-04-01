@@ -14,22 +14,24 @@ import { useNavigation } from '@react-navigation/native'
 import { ScreensMap } from '../../constants/routes.constants'
 import { CHAT_TYPE } from '../ask-baazi/constants'
 import { TagCreationErrorModal } from '../../components/hand-listing-card/tag-creation-error-modal/tag-creation-error-modal'
+import { createGAEvent, GA_EVENT_NAMES } from '../../utils/ga-events'
 
 interface IHandInfo {
   route?: {
     params: {
       handData?: any
+      screenName?: string
     }
   }
   info?: {
     handData?: any
   }
+  screenName?: string
 }
 
 export const HandInfo: React.FC<IHandInfo> = (props) => {
-
-  const {route = null, info = null} = props
-  const { handData} = route?.params || info || {}
+  const { route = null, info = null, screenName = '' } = props
+  const { handData } = route?.params || info || {}
 
   const [replayerData, setReplayerData] = useState({})
   const [fetchingReplayerData, setFetchingReplayerData] = useState(false)
@@ -117,6 +119,7 @@ export const HandInfo: React.FC<IHandInfo> = (props) => {
   }
 
   const onAskBaaziBtnPress = () => {
+    createGAEvent(GA_EVENT_NAMES.ASK_BAAZI_BUTTON_CLICKED, { screenName: screenName || route?.params?.screenName })
     navigation.navigate(ScreensMap.AskBaaziScreen.name, {
       query: {
         data: 'analyse hand',
@@ -133,7 +136,7 @@ export const HandInfo: React.FC<IHandInfo> = (props) => {
   return (
     <View style={styles.Container}>
       <ScreenHeader title={'Hand Info'} rightComponent={<ScreenHeaderRightComponent />} />
-      <HandInfoNavigator tagsDetails={tagsDetails} handInfoDetails={data?.[0]} />
+      <HandInfoNavigator tagsDetails={tagsDetails} handInfoDetails={data?.[0]} screenName={screenName || route?.params?.screenName} />
       {/** Footer */}
       <View style={styles.HandInfoFooter}>
         <CustomTouchableOpacity style={styles.Button} onPress={onAskBaaziBtnPress}>
@@ -141,17 +144,21 @@ export const HandInfo: React.FC<IHandInfo> = (props) => {
           <Text style={styles.AskBaaziTitle}>Ask Baazi</Text>
         </CustomTouchableOpacity>
         <CustomTouchableOpacity style={[styles.Button, styles.ReplayHandButtonContainer]} onPress={handleHandReplay}>
-          {fetchingReplayerData
-            ? (
-              <ActivityIndicator size={'small'} />
-            )
-            : (
-              <Icon name={'play-circle'} size={20} color={colors.palette.white} />
-            )}
+          {fetchingReplayerData ? (
+            <ActivityIndicator size={'small'} />
+          ) : (
+            <Icon name={'play-circle'} size={20} color={colors.palette.white} />
+          )}
           <Text style={styles.ReplayHandTitle}>Replay Hand</Text>
         </CustomTouchableOpacity>
       </View>
-      <HandTaggingModal editingTag={editingTag} onUpdateIsEditingTag={onUpdateIsEditingTag} handId={handData?.handId} onSaveBookmark={() => {}} onUpdateIsTagCreationErrorModalVisible={onUpdateIsTagCreationErrorModalVisible} />
+      <HandTaggingModal
+        editingTag={editingTag}
+        onUpdateIsEditingTag={onUpdateIsEditingTag}
+        handId={handData?.handId}
+        onSaveBookmark={() => {}}
+        onUpdateIsTagCreationErrorModalVisible={onUpdateIsTagCreationErrorModalVisible}
+      />
       <TagCreationErrorModal
         onUpdateIsTagCreationErrorModalVisible={onUpdateIsTagCreationErrorModalVisible}
         isTagCreationErrorModalVisible={isTagCreationErrorModalVisible}

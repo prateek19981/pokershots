@@ -31,10 +31,11 @@ import { ScreensMap } from '@poker-shots/constants'
 import WebHeader from '../../components/web-header'
 import { webStyles } from './analyse-tagged-hands.module.styles'
 import { HandInfo } from '../hand-info'
-import ReorderModal  from './components/reorder-modal'
+import ReorderModal from './components/reorder-modal'
 import WebModal from '../../components/web-modal'
 import { HandTaggingModal } from '../../components/hand-listing-card/hand-tagging-modal/hand-listing-modal.web'
 import { TagCreationErrorModal } from '../../components/hand-listing-card/tag-creation-error-modal/tag-creation-error-modal.web'
+import { createGAEvent, GA_EVENT_NAMES, GA_FILTER_NAME, GA_SCREEN_NAMES } from '../../utils/ga-events'
 
 const PBLogoComponent = () => <CustomImage source={getImage('pb_logo')} style={styles.FilterItemImage} />
 
@@ -102,6 +103,9 @@ export const AnalyseTaggedHands = () => {
   }
   const onOpenReorderModal = () => {
     setIsModalOpen(true)
+    createGAEvent(GA_EVENT_NAMES.EDIT_REORDER_BUTTON_CLICKED, {
+      screenName: GA_SCREEN_NAMES.ANALYSE_TAGGED_HANDS
+    })
   }
   const onUpdateIsEditingTag = () => {
     setEditingTag(false)
@@ -115,6 +119,9 @@ export const AnalyseTaggedHands = () => {
   }
 
   const toggleSortModal = () => {
+    createGAEvent(GA_EVENT_NAMES.SORT_BUTTON_CLICKED, {
+      screenName: GA_SCREEN_NAMES.ANALYSE_TAGGED_HANDS
+    })
     setIsSortModalOpen(!isSortModalOpen)
   }
 
@@ -123,6 +130,9 @@ export const AnalyseTaggedHands = () => {
   }
 
   const onBookmarkClick = () => {
+    createGAEvent(GA_EVENT_NAMES.BOOKMARK_HAND_BUTTON_CLICKED, {
+      screenName: GA_SCREEN_NAMES.ANALYSE_TAGGED_HANDS
+    })
     setEditingTag(true)
   }
 
@@ -176,43 +186,51 @@ export const AnalyseTaggedHands = () => {
     initialPageParam: 0
   })
 
-  const getAnalyzedTaggedHandsData = useMemo(
-    () => {
-      const analyzedTaggedHands = analyzedTaggedHandsList?.pages.flatMap((page) => page?.records) || []
-      if (!handData || Object.keys(handData).length === 0 || analyzedTaggedHands.length === 0) {
-        setHandData(analyzedTaggedHands?.[0])
-      }
-      return analyzedTaggedHands
-    },
-    [analyzedTaggedHandsList, handData]
-  )
+  const getAnalyzedTaggedHandsData = useMemo(() => {
+    const analyzedTaggedHands = analyzedTaggedHandsList?.pages.flatMap((page) => page?.records) || []
+    if (!handData || Object.keys(handData).length === 0 || analyzedTaggedHands.length === 0) {
+      setHandData(analyzedTaggedHands?.[0])
+    }
+    return analyzedTaggedHands
+  }, [analyzedTaggedHandsList, handData])
 
   const totalHands = getAnalyzedTaggedHandsData.length
 
   const onClickHand = (data) => {
     setHandData(data)
+    createGAEvent(GA_EVENT_NAMES.HAND_CARD_CLICKED, {
+      screenName: GA_SCREEN_NAMES.ANALYSE_TAGGED_HANDS
+    })
   }
 
-  const renderItem = useCallback(({ item }): React.ReactElement => {
-    if (!item) return <></>
-    const isSelected = handData?.handId === item?.handId
-    return (
-      <HandListingCard
-        data={item}
-        showHandPlayIcon={true}
-        onClickHandId={onClickHandId}
-        isWeb={isWeb}
-        onHandleHandClick={onClickHand}
-        onBookmarkClick={onBookmarkClick}
-        isTagBookmarked={isTagBookmarked}
-        isSelected={isSelected}
-      />
-    )
-  }, [handData, isWeb, onClickHandId, onClickHand, onBookmarkClick, isTagBookmarked])
+  const renderItem = useCallback(
+    ({ item }): React.ReactElement => {
+      if (!item) return <></>
+      const isSelected = handData?.handId === item?.handId
+      return (
+        <HandListingCard
+          data={item}
+          showHandPlayIcon={true}
+          onClickHandId={onClickHandId}
+          isWeb={isWeb}
+          onHandleHandClick={onClickHand}
+          onBookmarkClick={onBookmarkClick}
+          isTagBookmarked={isTagBookmarked}
+          isSelected={isSelected}
+          screenName={GA_SCREEN_NAMES.ANALYSE_TAGGED_HANDS}
+        />
+      )
+    },
+    [handData, isWeb, onClickHandId, onClickHand, onBookmarkClick, isTagBookmarked]
+  )
 
   const keyExtractor = (item): string => item?.handId || ''
 
   const updateSelectedSortCategory = useRef((newSortCategory: SORT_CATEGORIES) => {
+    createGAEvent(GA_EVENT_NAMES.SORT_ITEM_SELECTED, {
+      filterValue: newSortCategory,
+      screenName: GA_SCREEN_NAMES.ANALYSE_TAGGED_HANDS
+    })
     setSelectedSortCategory(newSortCategory)
   }).current
 
@@ -238,26 +256,25 @@ export const AnalyseTaggedHands = () => {
 
   const renderListHeaderComponent = () => (
     <>
-      {isHandsLoading
-        ? (
-          <ShimmerCardLoader />
-        )
-        : (
-          <View style={webStyles.InfoBoxContinerStyle}>
-            <CustomInfoBox infoBoxes={analyzedHandsInfoBoxData} customInfoBoxesContainerStyle={styles.InfoBoxContinerStyle} />
-          </View>
-        )}
+      {isHandsLoading ? (
+        <ShimmerCardLoader />
+      ) : (
+        <View style={webStyles.InfoBoxContinerStyle}>
+          <CustomInfoBox infoBoxes={analyzedHandsInfoBoxData} customInfoBoxesContainerStyle={styles.InfoBoxContinerStyle} />
+        </View>
+      )}
       <View style={webStyles.HandsAndSortButtonContainer}>
         <Text style={styles.HandsText}>{`${AnalyseTaggedHandsStatic.HandsText} (${totalHands})`}</Text>
         <SortingModalButton selectedSortCategory={selectedSortCategory} onSortingModalShow={toggleSortModal} />
-        {isSortModalOpen && <SortingModal
-          sortCategoriesList={sortCategoriesList}
-          selectedSortCategory={selectedSortCategory}
-          updateSelectedSortCategory={updateSelectedSortCategory}
-          onOpenSortingModal={onOpenSortModal}
-          onCloseSortingModal={onCloseSortModal}
-
-        />}
+        {isSortModalOpen && (
+          <SortingModal
+            sortCategoriesList={sortCategoriesList}
+            selectedSortCategory={selectedSortCategory}
+            updateSelectedSortCategory={updateSelectedSortCategory}
+            onOpenSortingModal={onOpenSortModal}
+            onCloseSortingModal={onCloseSortModal}
+          />
+        )}
       </View>
     </>
   )
@@ -281,22 +298,25 @@ export const AnalyseTaggedHands = () => {
     return concatAllFilter(filters)
   }, [data])
 
+  const onFilterChange = (filter: string[]) => {
+    createGAEvent(GA_EVENT_NAMES.BUTTON_CLICKED, {
+      filterName: GA_FILTER_NAME.ANALYSE_TAGGED_HANDS_FILTER,
+      filterValue: filter.join(', '),
+      screenName: GA_SCREEN_NAMES.ANALYSE_TAGGED_HANDS
+    })
+    setSelectedFilter(filter)
+  }
+
   return (
     <>
       <View style={webStyles.Container}>
-        <WebHeader title={AnalyseTaggedHandsStatic.screenHeaderTitle} rightComponent={<ScreenHeaderRightComponent />}/>
+        <WebHeader title={AnalyseTaggedHandsStatic.screenHeaderTitle} rightComponent={<ScreenHeaderRightComponent />} />
         <View style={styles.FilterContainer}>
-          {isLoading
-            ? (
-              <LoaderView />
-            )
-            : (
-              <FilterComponent
-                filterItems={transformAnalyzedTaggedHandsFilters}
-                activeFilter={selectedFilter[0]}
-                onSelect={(filter) => setSelectedFilter(filter)}
-              />
-            )}
+          {isLoading ? (
+            <LoaderView />
+          ) : (
+            <FilterComponent filterItems={transformAnalyzedTaggedHandsFilters} activeFilter={selectedFilter[0]} onSelect={onFilterChange} />
+          )}
         </View>
 
         {renderListHeaderComponent()}
@@ -313,11 +333,15 @@ export const AnalyseTaggedHands = () => {
             ListFooterComponent={renderFooterComponent}
             containerStyle={webStyles.HandItemContainer}
           />
-          {handData && <View style={ webStyles.HandItemInfoContainer}><HandInfo info={{handData: handData}} /></View>}
+          {handData && (
+            <View style={webStyles.HandItemInfoContainer}>
+              <HandInfo info={{ handData: handData }} screenName={GA_SCREEN_NAMES.ANALYSE_TAGGED_HANDS} />
+            </View>
+          )}
         </View>
       </View>
-      <WebModal title='Edit/Reorder Tags' isOpen={isModalOpen} headerStyles={webStyles.ExtendedHeader} onClose={closeModal}>
-        <ReorderModal data={data} closeModal={closeModal} isFetching={isFetching}/>
+      <WebModal title="Edit/Reorder Tags" isOpen={isModalOpen} headerStyles={webStyles.ExtendedHeader} onClose={closeModal}>
+        <ReorderModal data={data} closeModal={closeModal} isFetching={isFetching} />
       </WebModal>
       <WebModal isOpen={editingTag} onClose={onUpdateIsEditingTag} headerStyles={webStyles.ExtendedHeader} shouldShowDeleteIcon={false}>
         <HandTaggingModal

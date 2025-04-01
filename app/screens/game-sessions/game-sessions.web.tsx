@@ -29,7 +29,7 @@ import { SessionData } from '../EVChartsScreen'
 import { RootStackParamList, ScreensMap } from '@poker-shots/constants'
 import { useNavigation } from '@react-navigation/native'
 import { NativeStackNavigationProp } from '@react-navigation/native-stack'
-import  {SortingFilterModal}  from '../../components/sorting-filter-modal/sorting-filter-modal'
+import { SortingFilterModal } from '../../components/sorting-filter-modal/sorting-filter-modal'
 import { IFilterStoreType, useFilterSortingStore, SortingFilterType } from '../../store/filter-sorting-store'
 import { ListShimmerCardLoader, ShimmerCardLoader } from '@poker-shots/components'
 import { getTournamentInfoBoxData, getCashInfoBoxData, getTournamentInfoDetailsBoxData } from '../pokershot-home'
@@ -40,6 +40,7 @@ import { gameTypeFilterValues } from '../../components/sorting-filter-modal/sort
 import { buyInFilterValues } from '../../components/sorting-filter-modal/sorting-filter-modal.presets'
 import { FilterButton } from '@poker-shots/components'
 import { ScrollView } from 'react-native-gesture-handler'
+import { createGAEvent, GA_EVENT_NAMES, GA_FILTER_NAME, GA_SCREEN_NAMES } from '../../utils/ga-events'
 
 const INFO_BOX_WIDTH = '24%'
 const INFO_BOX_HEIGHT = 98
@@ -63,12 +64,14 @@ const MyCustomHeader = ({
   sessionCount,
   filterCount = 0,
   showFilters,
-  filterDetails
+  filterDetails,
+  isTournament = false
 }: {
   sessionCount?: number
   filterCount?: number
   showFilters?: () => void
   filterDetails?: IFilterDetails
+  isTournament?: boolean
 }): React.ReactElement => {
   const isFilterActive = filterCount > 0
   const [sortingFilterState, setSortingFilterState] = useState<SortingFilterType>(cloneDeep(filterDetails))
@@ -78,12 +81,9 @@ const MyCustomHeader = ({
     for (const key in sortingFilterState) {
       if (typeof sortingFilterState[key] === 'boolean' && sortingFilterState[key]) {
         activeFilters.push(key)
-
       }
-
     }
     return activeFilters
-
   }, [sortingFilterState])
   const iscurrentFilterActive = (key) => activeFilters.includes(key)
   const updateValue = useCallback((filterName: string, value: boolean | string, key: string) => {
@@ -103,16 +103,32 @@ const MyCustomHeader = ({
     })
   }, [])
   return (
-    <View style={styles.HeaderContainer, { $$css: true, _: classes.flex }}>
+    <View style={(styles.HeaderContainer, { $$css: true, _: classes.flex })}>
       <Text style={styles.HeaderTitle}>{`Sessions (${sessionCount})`}</Text>
-      <View style={{ $$css: true, _: classes.filterContainer }} >
-        {
-          [...gameTypeFilterValues, ...buyInFilterValues].map((filterValue) => <FilterButton  customTitleStyle={{ $$css: true, _: iscurrentFilterActive(filterValue.key) ? classes.activeFilter : classes.inActiveFilter }} customButtonContainer= { { $$css: true, _: iscurrentFilterActive(filterValue.key) ? classes.activeFilterConatiner : classes.inActiveFilterContainer}} onPress={() => {updateValue('', !sortingFilterState[filterValue.key], filterValue.key)}} title={filterValue.title} iconPosition={'right'}><Text>{filterValue.title}</Text></FilterButton>)
-        }
-        <SortingFilterModal/>
-
+      <View style={{ $$css: true, _: classes.filterContainer }}>
+        {[...gameTypeFilterValues, ...buyInFilterValues].map((filterValue) => (
+          <FilterButton
+            customTitleStyle={{ $$css: true, _: iscurrentFilterActive(filterValue.key) ? classes.activeFilter : classes.inActiveFilter }}
+            customButtonContainer={{
+              $$css: true,
+              _: iscurrentFilterActive(filterValue.key) ? classes.activeFilterConatiner : classes.inActiveFilterContainer
+            }}
+            onPress={() => {
+              updateValue('', !sortingFilterState[filterValue.key], filterValue.key)
+              createGAEvent(GA_EVENT_NAMES.BUTTON_CLICKED, {
+                filterName: GA_FILTER_NAME.GAME_TYPE_FILTER,
+                filterValue: filterValue.key,
+                screenName: isTournament ? GA_SCREEN_NAMES.TOURNAMENTS : GA_SCREEN_NAMES.CASH_GAME
+              })
+            }}
+            title={filterValue.title}
+            iconPosition={'right'}
+          >
+            <Text>{filterValue.title}</Text>
+          </FilterButton>
+        ))}
+        <SortingFilterModal />
       </View>
-
     </View>
   )
 }
@@ -146,7 +162,14 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
   })
   const [isExpanded, setIsExpanded] = useState(false)
   const onClickExpanded = (value) => {
-    navigation.navigate(ScreensMap.FullScreenChart.name, {startDate: filters.startDate, endDate: filters.endDate, isTournament, handsCount, totalSessionsCount, setIsExpanded})
+    navigation.navigate(ScreensMap.FullScreenChart.name, {
+      startDate: filters.startDate,
+      endDate: filters.endDate,
+      isTournament,
+      handsCount,
+      totalSessionsCount,
+      setIsExpanded
+    })
     setIsExpanded(value)
   }
   const sessionsInfoBoxData = isTournament
@@ -251,6 +274,9 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
   }, [filterDetails])
   const onSessionListItemPressed = useCallback(
     (data) => () => {
+      createGAEvent(GA_EVENT_NAMES.SESSION_CARD_CLICKED, {
+        screenName: isTournament ? GA_SCREEN_NAMES.TOURNAMENTS : GA_SCREEN_NAMES.CASH_GAME
+      })
       navigation.navigate(ScreensMap.SessionDetails.name, {
         isTournament,
         sessionData: JSON.stringify(data),
@@ -285,25 +311,20 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
     }
     return gameSessionsList?.pages?.[0]?.sessionCount || 0
   }, [isTournament, tournamentSessionsList, gameSessionsList])
-  const HomeDetailComponent = isLoading
-    ? (
-      <ShimmerCardLoader />
-    )
-    : (
-      <HomeDetailCard
-        showTimePlayed={false}
-        infoBoxes={sessionsInfoBoxData}
-        showHomeDetailsContainer={false}
-        customHomeDetailCardStyle={{...styles.Padding, ...{  marginTop: 80,
-          width: '100%' }}}
-        isTournament={isTournament}
-      />
-    )
+  const HomeDetailComponent = isLoading ? (
+    <ShimmerCardLoader />
+  ) : (
+    <HomeDetailCard
+      showTimePlayed={false}
+      infoBoxes={sessionsInfoBoxData}
+      showHomeDetailsContainer={false}
+      customHomeDetailCardStyle={{ ...styles.Padding, ...{ marginTop: 80, width: '100%' } }}
+      isTournament={isTournament}
+    />
+  )
   const renderListHeaderComponents = () => (
     <View style={styles.ListHeaderContainer}>
-      <View style={{paddingBottom: '32px'}}>
-        {HomeDetailComponent}
-      </View>
+      <View style={{ paddingBottom: '32px' }}>{HomeDetailComponent}</View>
       <ProfitLossChart
         startDate={filters.startDate}
         endDate={filters.endDate}
@@ -319,6 +340,7 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
         filterCount={filterSortingDetails?.numberOfFilters?.()}
         showFilters={filterSortingDetails.showFilters}
         filterDetails={filterSortingDetails}
+        isTournament={isTournament}
       />
     </View>
   )
@@ -334,7 +356,15 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
       <WebHeader title={isTournament ? 'Tournament Sessions' : 'Cash Game Sessions'} />
       <View style={styles.container}>
         <View style={styles.FilterContainer}>
-          <FilterButtonsNew multiSelectAllowed={false} filters={[...adjustedFilters]} filterDetails={filterDetails} showViewAll={false} applyFilter={applyFilter} />
+          <FilterButtonsNew
+            applyFilter={applyFilter}
+            filterDetails={filterDetails}
+            filterName={GA_FILTER_NAME.PERIOD}
+            filters={[...adjustedFilters]}
+            multiSelectAllowed={false}
+            screenName={isTournament ? GA_SCREEN_NAMES.TOURNAMENTS : GA_SCREEN_NAMES.CASH_GAME}
+            showViewAll={false}
+          />
         </View>
       </View>
       <ScrollView contentContainerStyle={styles.gameSessionContainer}>
@@ -351,9 +381,7 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
           nestedScrollEnabled={true}
           ListFooterComponent={renderFooterComponent}
         />
-
       </ScrollView>
-
     </View>
   )
 }

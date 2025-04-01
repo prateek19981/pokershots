@@ -11,7 +11,8 @@ import { immer } from 'zustand/middleware/immer'
 import { DURATION_DROPDOWN_OPTIONS, FILTERS, filterTitle } from '../performance-analysis.constants'
 import { CustomTouchableOpacity } from '@poker-shots/components'
 import { SVGS } from '@poker-shots/assets'
-import {SECTIONS_VS_INFO} from '../../../constants/info.constants'
+import { SECTIONS_VS_INFO } from '../../../constants/info.constants'
+import { createGAEvent, GA_EVENT_NAMES, GA_FILTER_NAME, GA_SCREEN_NAMES } from '../../../utils/ga-events'
 
 export interface ChartSectionProps {
   data: DataProps
@@ -155,36 +156,35 @@ export const ChartSection = memo((props: ChartSectionProps) => {
     if (dropdownFilter[chartName].six_months) return '6 Months'
     return '1 Year'
   }, [dropdownFilter[chartName]])
-  const isOpponentChart = () =>
-    chartName === 'numOfOpponents'
+  const isOpponentChart = () => chartName === 'numOfOpponents'
 
   const handleDropdownFilterChange = (filter) => {
     applyDropdownFilter(chartName, filter)
+    createGAEvent(GA_EVENT_NAMES.BUTTON_CLICKED, {
+      cardName: chartName,
+      filterName: GA_FILTER_NAME.PERIOD,
+      filterValue: filter,
+      screenName: GA_SCREEN_NAMES.PERFORMANCE_ANALYSIS
+    })
   }
 
   const handleFilterChange = (filter) => {
     applyFilter(chartName, filter)
   }
 
-  const getFilteredAverage = () =>
-  {
+  const getFilteredAverage = () => {
     const averageObj = {
       session_winning_percentage: isOpponentChart() ? averageSessionPercentageOpponents : averageSessionPercentage,
       hand_winning_percentage: isOpponentChart() ? averageSessionPercentageOpponents : averageWinningHands,
       winrate: isOpponentChart() ? averageWinRateOpponents : averageWinRate
-
     }
     let filter = ''
-    for (const key in filterDetails[chartName])
-    {
-      if (filterDetails[chartName][key])
-      {
+    for (const key in filterDetails[chartName]) {
+      if (filterDetails[chartName][key]) {
         filter = key
       }
-
     }
     return averageObj[filter]
-
   }
   const renderToolTip = () => (
     <View style={styles.ToolTipContentContainer}>
@@ -208,23 +208,24 @@ export const ChartSection = memo((props: ChartSectionProps) => {
               popover={renderToolTip()}
               closeOnlyOnBackdropPress={true}
               width={160}
+              onOpen={() => {
+                createGAEvent(GA_EVENT_NAMES.TOOLTIP_CLICKED, {
+                  cardName: chartName,
+                  screenName: GA_SCREEN_NAMES.PERFORMANCE_ANALYSIS
+                })
+              }}
             >
               <Feather name="info" size={14} color={colors.palette.grey147} style={styles.InfoIcon} />
             </Tooltip>
           </View>
-          {shouldShowReorderButton &&
-            <CustomTouchableOpacity
-              key={'reorderButton'}
-              onPress={handleReorderModalShow}
-            >
+          {shouldShowReorderButton && (
+            <CustomTouchableOpacity key={'reorderButton'} onPress={handleReorderModalShow}>
               <View style={styles.ReorderContainer}>
                 <SVGS.ReorderIcon />
-                <Text style={styles.ReorderText}>
-                  Reorder
-                </Text>
+                <Text style={styles.ReorderText}>Reorder</Text>
               </View>
             </CustomTouchableOpacity>
-          }
+          )}
         </View>
         <View style={styles.DropDownButtonContainer}>
           <DropdownButton
@@ -237,51 +238,47 @@ export const ChartSection = memo((props: ChartSectionProps) => {
           />
           <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.ContentContainer}>
             <View style={styles.FilterContainer}>
-
               <FilterButtonsNew
                 filters={FILTERS}
                 filterDetails={filterDetails[chartName]}
                 showViewAll={false}
                 applyFilter={handleFilterChange}
+                screenName={GA_SCREEN_NAMES.PERFORMANCE_ANALYSIS}
+                filterName={title}
               />
             </View>
           </ScrollView>
-
         </View>
         <View style={styles.ChartContainer}>
           {chartTitle ? <Text style={styles.ChartTitle}>{filteredChartTitle}</Text> : null}
-          {horizontalChart
-            ? (
-              <CustomHorizontalBarChart
-                datasets={datasets}
-                labels={labels}
-                customChartConfig={customChartConfig}
-                showLegends
-                legendConfig={legendConfig}
-                isLoadingChart={isLoading}
-              />
-            )
-            : (
-              <CustomBarChart
-                datasets={filteredDatasets}
-                labels={labels}
-                customChartConfig={customChartConfig}
-                showLegends
-                legendConfig={legendConfig}
-                isLoadingChart={isLoading}
-                average={getFilteredAverage()}
-                chartName={chartName}
-              />
-            )}
-          {filteredChartDesc || (horizontalChart && chartDesc)
-            ? (
-              <View
-                style={[styles.FooterContainer, { backgroundColor: chartDescBackground ? chartDescBackground : colors.palette.orange678 }]}
-              >
-                <Text style={styles.FooterText}>{horizontalChart ? chartDesc : filteredChartDesc}</Text>
-              </View>
-            )
-            : null}
+          {horizontalChart ? (
+            <CustomHorizontalBarChart
+              datasets={datasets}
+              labels={labels}
+              customChartConfig={customChartConfig}
+              showLegends
+              legendConfig={legendConfig}
+              isLoadingChart={isLoading}
+            />
+          ) : (
+            <CustomBarChart
+              datasets={filteredDatasets}
+              labels={labels}
+              customChartConfig={customChartConfig}
+              showLegends
+              legendConfig={legendConfig}
+              isLoadingChart={isLoading}
+              average={getFilteredAverage()}
+              chartName={chartName}
+            />
+          )}
+          {filteredChartDesc || (horizontalChart && chartDesc) ? (
+            <View
+              style={[styles.FooterContainer, { backgroundColor: chartDescBackground ? chartDescBackground : colors.palette.orange678 }]}
+            >
+              <Text style={styles.FooterText}>{horizontalChart ? chartDesc : filteredChartDesc}</Text>
+            </View>
+          ) : null}
         </View>
       </View>
     </View>

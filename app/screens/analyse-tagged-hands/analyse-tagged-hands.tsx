@@ -28,6 +28,7 @@ import { Api, AppConfig } from '@poker-shots/services'
 import { getIsWeb } from '@poker-shots/utils'
 import { useNavigation } from '@react-navigation/native'
 import { ScreensMap } from '@poker-shots/constants'
+import { createGAEvent, GA_EVENT_NAMES, GA_FILTER_NAME, GA_SCREEN_NAMES } from '../../utils/ga-events'
 
 const PBLogoComponent = () => <CustomImage source={getImage('pb_logo')} style={styles.FilterItemImage} />
 
@@ -132,11 +133,18 @@ export const AnalyseTaggedHands = () => {
   const renderItem = useCallback(({ item, index }): React.ReactElement => {
     const isLastItem = index === getAnalyzedTaggedHandsData.length - 1
     if (!item) return <></>
-    return <View style={isLastItem ? { paddingBottom: 50 } : undefined}><HandListingCard data={item} showHandPlayIcon={true} isWeb={isWeb} /></View>
+    return (
+      <View style={isLastItem ? { paddingBottom: 50 } : undefined}>
+        <HandListingCard data={item} showHandPlayIcon={true} isWeb={isWeb} screenName={GA_SCREEN_NAMES.ANALYSE_TAGGED_HANDS} />
+      </View>
+    )
   }, [])
 
   const onSortingModalShow = useRef(() => {
     sortingModalRef.current?.show()
+    createGAEvent(GA_EVENT_NAMES.SORT_BUTTON_CLICKED, {
+      screenName: GA_SCREEN_NAMES.ANALYSE_TAGGED_HANDS
+    })
   }).current
 
   const keyExtractor = (item): string => item?.handId || ''
@@ -161,7 +169,7 @@ export const AnalyseTaggedHands = () => {
   const ScreenHeaderRightComponent = () => (
     <CustomTouchableOpacity
       style={styles.EditIcon}
-      onPress={() => navigation.navigate(ScreensMap.EditDeleteTags.name, { data, isLoading, isFetching})}
+      onPress={() => navigation.navigate(ScreensMap.EditDeleteTags.name, { data, isLoading, isFetching })}
     >
       <SVGS.EditIcon />
       {isWeb && <Text style={styles.EditIconText}>{'Edit'}</Text>}
@@ -170,13 +178,11 @@ export const AnalyseTaggedHands = () => {
 
   const renderListHeaderComponent = () => (
     <>
-      {isHandsLoading
-        ? (
-          <ShimmerCardLoader />
-        )
-        : (
-          <CustomInfoBox infoBoxes={analyzedHandsInfoBoxData} customInfoBoxesContainerStyle={styles.InfoBoxContinerStyle} />
-        )}
+      {isHandsLoading ? (
+        <ShimmerCardLoader />
+      ) : (
+        <CustomInfoBox infoBoxes={analyzedHandsInfoBoxData} customInfoBoxesContainerStyle={styles.InfoBoxContinerStyle} />
+      )}
       <View style={styles.HandsAndSortButtonContainer}>
         <Text style={styles.HandsText}>{`${AnalyseTaggedHandsStatic.HandsText} (${totalHands})`}</Text>
         <SortingModalButton selectedSortCategory={selectedSortCategory} onSortingModalShow={onSortingModalShow} />
@@ -203,22 +209,25 @@ export const AnalyseTaggedHands = () => {
     return concatAllFilter(filters)
   }, [data])
 
+  const onFilterChange = (filter: string[]) => {
+    createGAEvent(GA_EVENT_NAMES.BUTTON_CLICKED, {
+      filterName: GA_FILTER_NAME.ANALYSE_TAGGED_HANDS_FILTER,
+      filterValue: filter.join(', '),
+      screenName: GA_SCREEN_NAMES.ANALYSE_TAGGED_HANDS
+    })
+    setSelectedFilter(filter)
+  }
+
   return (
     <>
       <View style={styles.Container}>
         <ScreenHeader title={AnalyseTaggedHandsStatic.screenHeaderTitle} rightComponent={<ScreenHeaderRightComponent />} />
         <View style={styles.FilterContainer}>
-          {isLoading
-            ? (
-              <LoaderView />
-            )
-            : (
-              <FilterComponent
-                filterItems={transformAnalyzedTaggedHandsFilters}
-                activeFilter={selectedFilter[0]}
-                onSelect={(filter) => setSelectedFilter(filter)}
-              />
-            )}
+          {isLoading ? (
+            <LoaderView />
+          ) : (
+            <FilterComponent filterItems={transformAnalyzedTaggedHandsFilters} activeFilter={selectedFilter[0]} onSelect={onFilterChange} />
+          )}
         </View>
         <View>{renderListHeaderComponent()}</View>
         <CustomFlashList

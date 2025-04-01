@@ -5,6 +5,7 @@ import { LoadProgress, TagsDetailsItem } from '@poker-shots/components'
 import { styles, getTopTabBarScreenOptions } from './hand-info-navigator.styles'
 import { Text, View } from 'react-native'
 import { fonts } from '@poker-shots/theme'
+import { createGAEvent, GA_EVENT_NAMES } from '../../utils/ga-events'
 
 const Tab = createMaterialTopTabNavigator()
 
@@ -19,10 +20,11 @@ interface HandInfoNavigatorProps {
   tableId?: any
   isLoading?: boolean
   tagsDetails?: Array<TagsDetailsItem>
+  screenName?: string
 }
 
 export const HandInfoNavigator = (props: HandInfoNavigatorProps) => {
-  const { isLoading = false } = props
+  const { isLoading = false, screenName = '' } = props
   const topTabBarScreenOptions = getTopTabBarScreenOptions(false, tabs, fonts)
 
   return (
@@ -37,6 +39,11 @@ export const HandInfoNavigator = (props: HandInfoNavigatorProps) => {
                 <Text style={focused ? styles.TabBarLabelFocused : styles.TabBarLabelNotFocused}>{name}</Text>
               </View>
             )
+          }}
+          listeners={{
+            tabPress: (e) => {
+              createGAEvent(GA_EVENT_NAMES.HAND_ID_INFO_TAB_CLICKED, { tabValue: name, screenName })
+            }
           }}
         >
           {() => (isLoading ? <LoadProgress absoluteCenter={true} /> : <Screen {...props} />)}

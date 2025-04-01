@@ -1,0 +1,83 @@
+import { Platform } from 'react-native'
+
+export const createGAEvent = (eventName: string, eventParams: any) => {
+  const gaEventData = {
+    type: 'GA_EVENT',
+    eventName,
+    eventParams: {
+      ...eventParams,
+      timestamp: new Date().toISOString(),
+      platform: Platform.OS
+    }
+  }
+  console.log('# : createGAEvent ::', gaEventData)
+}
+
+// Common event names
+export const GA_EVENT_NAMES = {
+  ACCORDION_CLICKED: 'ps_accordion_clicked',
+  ADD_COMMUNITY_CARD_CLICKED: 'ps_add_comunity_card',
+  ADD_PLAYER_CARD_CLICKED: 'ps_add_player_card',
+  ASK_BAAZI_BUTTON_CLICKED: 'ps_ask_baazi_button_clicked',
+  BB_RS_TOGGLE_CLICKED: 'bb_rs_toggle_clicked',
+  BOOKMARK_HAND_BUTTON_CLICKED: 'ps_bookmark_hand_button_clicked',
+  BOTTOM_NAVIGATION_ITEM_CLICKED: 'ps_bottom_navigation_clicked',
+  BUTTON_CLICKED: 'ps_button_clicked',
+  CARD_CLICKED: 'ps_card_clicked',
+  CASH_GAMES_TOURNAMENT_TAB: 'ps_cash_games_tournament_tab',
+  CUSTOM_DATE_CLICKED: 'ps_custom_date_clicked',
+  EDIT_REORDER_BUTTON_CLICKED: 'ps_edit_reorder_button_clicked',
+  EV_CHART_SHOW_CLICKED: 'ev_chart_show_clicked',
+  EXPAND_EV_CHART_BUTTON_CLICKED: 'ps_expand_ev_chart',
+  FAQ_TAB_CLICKED: 'ps_faqs_tab_clicked',
+  HAND_CARD_CLICKED: 'ps_hand_card_clicked',
+  HAND_ID_COPY_CLICKED: 'ps_hand_id_copy_clicked',
+  HAND_ID_INFO_TAB_CLICKED: 'ps_hand_id_info_tab_clicked',
+  PLAYER_CARD_CLICKED: 'ps_player_card',
+  SESSION_CARD_CLICKED: 'ps_session_card_clicked',
+  SIDEBAR_ITEM_CLICKED: 'ps_sidebar_item_clicked',
+  SIDEBAR_SUBMENU_ITEM_CLICKED: 'ps_sidebar_submenu_item_clicked',
+  SORT_BUTTON_CLICKED: 'ps_sort_button_clicked',
+  SORT_ITEM_SELECTED: 'ps_sort_item_selected',
+  TAB_CLICKED: 'ps_tab_clicked',
+  TOOLTIP_CLICKED: 'ps_tooltip_clicked',
+  WEEK_MONTH_TOGGLE_CLICKED: 'ps_week_month_toggle',
+  WINNER_LOOSER_TOGGLE_CLICKED: 'ps_winner_looser_toggle'
+} as const
+
+// Common screen names
+export const GA_SCREEN_NAMES = {
+  ANALYSE_TAGGED_HANDS: 'Analyse Tagged Hands',
+  CASH_GAME_SESSION_DETAILS: 'CashGame Session Details',
+  CASH_GAME: 'CashGame',
+  DATE_SELECTION: 'DateSelection',
+  EV_CHART: 'EV Chart',
+  FAQ: "FAQ's",
+  INSIGHTS: 'Insights',
+  ODDS_CALCULATOR: 'Odds Calculator',
+  OPPONENTS_GAME_CAREER: 'Opponents Game Career',
+  OPPONENTS: 'Opponents',
+  OVERVIEW: 'Overview',
+  PERFORMANCE_ANALYSIS: 'Performance Analysis',
+  PREFLOP_RANGE: 'Preflop Ranges',
+  SEARCH_OPPONENTS: 'Search Opponents',
+  TOURNAMENTS_SESSION_DETAILS: 'Tournaments Session Details',
+  TOURNAMENTS: 'Tournaments'
+} as const
+
+export const GA_FILTER_NAME = {
+  ALL_IN_EXPECTED_VALUE: 'all_in_expected_value',
+  ANALYSE_TAGGED_HANDS_FILTER: 'analyse_tagged_hands_filter',
+  BB_RS_TOGGLE: 'bb_rs_toggle',
+  CASH_GAMES_TOURNAMENT_TAB: 'cash_games_tournament_tab',
+  EV_CHART_SHOW: 'ev_chart_show',
+  GAME_TYPE_FILTER: 'Game_Type_filter',
+  OPPONENTS_CAREER_TAB: 'opponents_career_tab',
+  PERIOD: 'period',
+  PREFLOP_RANGE_MODAL: 'preflop_range_modal',
+  PREFLOP_RANGE: 'preflop_range',
+  PROFIT_LOSS_FILTER: 'ps_profit_loss_filter',
+  WEEK_MONTH_TOGGLE: 'week_month_toggle',
+  WINNER_LOOSER_TOGGLE: 'winner_looser_toggle',
+  YOUR_OPPONENT_CARD: 'your_opponent_card'
+}

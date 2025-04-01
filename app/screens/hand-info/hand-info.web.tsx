@@ -20,10 +20,11 @@ interface IHandInfo {
   info?: {
     handData?: any
   }
+  screenName?: string
 }
 
 export const HandInfo: React.FC<IHandInfo> = (props) => {
-  const { route = null, info = null } = props
+  const { route = null, info = null, screenName = '' } = props
   const { handData } = route?.params || info || {}
   const { showChatbot } = useChatbotStore()
 
@@ -63,8 +64,8 @@ export const HandInfo: React.FC<IHandInfo> = (props) => {
 
   return (
     <View style={styles.ContainerWeb}>
-      <FloatingHelpButton marginBottom={100} />
-      <HandInfoNavigator tagsDetails={tagsDetails} handInfoDetails={data?.[0]} />
+      <FloatingHelpButton marginBottom={100} screenName={screenName} />
+      <HandInfoNavigator tagsDetails={tagsDetails} handInfoDetails={data?.[0]} screenName={screenName} />
       {showChatbot && (
         <View style={styles.Chatbot}>
           <AskBaaziScreen askQuery={askQuery} />
