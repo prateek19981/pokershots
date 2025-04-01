@@ -11,7 +11,7 @@ export const FullScreenChart = (props) => {
   const onClickExpand = (isExpanded, isEvChart) => {
     setIsExpanded(false)
     onClickShrink(isEvChart)
-    return navigation.goBack()
+    navigation.goBack()
   }
 
   return (

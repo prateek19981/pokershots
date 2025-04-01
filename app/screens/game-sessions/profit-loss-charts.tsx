@@ -145,7 +145,9 @@ export const ProfitLossChart = ({
           onHandleExpand(!isExpanded, isEvChart)
         }}
       >
-        {!isExpanded ? <SVGS.ExpandIcon /> : <SVGS.ShrinkIcon />}
+        <View style={styles.IconContainer}>
+          {!isExpanded ? <SVGS.ExpandIcon /> : <SVGS.ShrinkIcon />}
+        </View>
       </CustomTouchableOpacity>
     </View>
   )

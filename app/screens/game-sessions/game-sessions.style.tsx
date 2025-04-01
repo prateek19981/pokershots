@@ -190,7 +190,10 @@ export const styles = StyleSheet.create({
     fontWeight: '600',
     color: colors.palette.redD5
   },
-
+  IconContainer: {
+    width: 32,
+    height: 32
+  },
   Width: {
     width: '100%'
   },
