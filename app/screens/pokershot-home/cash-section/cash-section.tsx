@@ -100,12 +100,15 @@ export const CashComponentSection: React.FC<CashComponentSectionProps> = ({ sect
           ) : (
             <HomeDetailCard
               showTimePlayed={true}
-              showBanner={true}
+              showBanner={playerData?.supremeHandVisible}
               onPress={() =>
                 navigateToSessionDetails({
                   isTournament: false
                 })
               }
+              onPressBanner={() => {
+                navigateToHandInfo(playerData?.supremeHandBannerData)
+              }}
               timePlayed={getTimePlayer(playerData)}
               infoBoxes={getCashInfoBoxData(playerData)}
               bannerTitle={CURRENT_CARD_BANNER.title}
@@ -149,13 +152,16 @@ export const CashComponentSection: React.FC<CashComponentSectionProps> = ({ sect
           ) : (
             <HomeDetailCard
               showTimePlayed={true}
-              showBanner={true}
+              showBanner={playerData?.megaSplashVisible}
               onPress={() =>
                 navigateToSessionDetails({
                   isTournament: false,
                   isLast: true
                 })
               }
+              onPressBanner={() => {
+                navigateToHandInfo(playerData?.megaSplashBannerData)
+              }}
               timePlayed={getTimePlayer(lastWeekPlayerData)}
               infoBoxes={getCashInfoBoxData(lastWeekPlayerData)}
               bannerTitle={LAST_CARD_BANNER.title}
