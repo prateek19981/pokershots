@@ -42,11 +42,12 @@ const transformHandData = (item: HandRecord) => ({
   bombAnte: item._source?.bomb_ante,
   isHandTagged: item._source?.is_hand_tagged,
   isBombPot: item._source?.is_bomb_pod,
-  is_tournament: item._source?.is_tournament
+  is_tournament: item._source?.is_tournament,
+  profit_loss_bb: item._source?.profit_loss_bb
 })
 
 interface SessionDetailsParams {
-  params: { isTournament: boolean; sessionData: string; start_date: string; end_date: string }
+  params: { isTournament: boolean; sessionData: string; start_date: string; end_date: string;sessionEndTime?: number }
 }
 
 const FILTER_MODAL_OPTIONS = [
@@ -91,14 +92,14 @@ const HANDS_PAGE_SIZE = 10
 export const SessionDetails: React.FC = () => {
   const { selectedValue, ModalComponent, openModal } = useSelectionModal({ options: FILTER_MODAL_OPTIONS, title: 'Select to Sort' })
   const route = useRoute() as SessionDetailsParams
-  const { isTournament, sessionData: stringifiedSessionData, start_date, end_date } = route.params || {}
+  const { isTournament, sessionData: stringifiedSessionData, start_date, end_date, sessionEndTime } = route.params || {}
   const [isExpanded, setIsExpanded] = useState(false)
   const [bookMarkedHandId, setBookMarkedHandId] = useState<string>('')
   const [editingTag, setEditingTag] = useState(false)
   const [isModalOpen, setIsModalOpen] = useState(false)
   const [isTagBookmarked, setIsTagBookmarked] = useState(false)
   const [isSortModalOpen, setIsSortModalOpen] = useState(false)
-  const [selectedSortCategory, setSelectedSortCategory] = useState<SORT_CATEGORIES>(SORT_CATEGORIES.LATEST_TO_OLDEST)
+  const [selectedSortCategory, setSelectedSortCategory] = useState<SORT_CATEGORIES>(SORT_CATEGORIES.OLDEST_TO_LATEST)
   const [handData, setHandData] = useState({})
   const [handId, setHandId] = useState<string>('')
   const [isTagCreationErrorModalVisible, setIsTagCreationErrorModalVisible] = useState(false)
@@ -123,7 +124,6 @@ export const SessionDetails: React.FC = () => {
     setHandId(hand_id)
     setEditingTag(true)
   }
-  console.log({ handId })
 
   const onUpdateIsEditingTag = () => {
     setEditingTag(false)
@@ -381,7 +381,8 @@ export const SessionDetails: React.FC = () => {
       isTournament,
       handsCount: totalHandsCount || 0,
       setIsExpanded,
-      shouldShowHandsLabel: true
+      shouldShowHandsLabel: true,
+      sessionEndTime
     })
     setIsExpanded(value)
   }
@@ -400,6 +401,8 @@ export const SessionDetails: React.FC = () => {
         endDate={end_date}
         isExpanded={false}
         onHandleExpand={onClickExpanded}
+        sessionEndTime={sessionEndTime}
+        graphType="hands"
       />
       <ListHeader count={totalHandsCount} />
     </>

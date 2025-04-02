@@ -63,6 +63,7 @@ export interface AnalyzedTaggedHands {
   ante: number
   isBombPot: boolean
   isHandTagged: boolean
+  profit_loss_bb: number
 }
 
 export interface AggregatedData {
@@ -105,10 +106,9 @@ export const getAnalyzedInfoBoxData = (
   },
   {
     title: ANALYZED_INFO_BOX.WINNING_AMOUNT,
-    value: data?.win_amount,
+    value: Math.round(data?.win_amount),
     width: isWeb ? '' : width,
     height: isWeb ? 96 : height,
-    isTopHand: true,
     backgroundColor: colors.palette.green9B0,
     customInfoBoxTitleStyle: isWeb ? webStyles.CustomInfoBoxTitleStyle : customInfoBoxTitleStyle,
     customInfoBoxValueStyle: isWeb ? webStyles.CustomInfoBoxValueStyle : customInfoBoxValueStyle,

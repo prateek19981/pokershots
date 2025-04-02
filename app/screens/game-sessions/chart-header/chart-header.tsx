@@ -37,7 +37,6 @@ export const ProfitLossHeader = (props: IProfitLossHeader) => {
     setIsEvChart?.(!isEvChart)
   }
 
-  const isDark = false
   const disableEvToggle = shouldShowEVToggle(endDate)
 
   return (
@@ -63,7 +62,7 @@ export const ProfitLossHeader = (props: IProfitLossHeader) => {
           </View>
           <Text style={styles.subtitle}>{dateRange}</Text>
         </View>
-        {!isTournament && !isEvChartData && (
+        {!isTournament && !isEvChartData && !isExpanded && (
           <View style={[styles.switchContainer, isExpanded && styles.fullScreenSwitchContainer]}>
             <Switch
               value={isBB}
@@ -76,10 +75,38 @@ export const ProfitLossHeader = (props: IProfitLossHeader) => {
             />
           </View>
         )}
+        {!isTournament && !isEvChartData && isExpanded && <View style={styles.rightContainer}>
+          <View style={styles.switchContainer}>
+            <Switch
+              value={isBB}
+              activeTrackColor={colors.palette.blue235}
+              inActiveTrackColor={colors.palette.blue235}
+              onValueChange={toggleBB}
+              style={styles.ToggleStyle}
+              toggleTextValue={isBB ? 'BB' : '₹'}
+              toggleTextStyle={isBB ? styles.ToggleTextONStyle : styles.ToggleTextOFFStyle}
+            />
+          </View>
+          <View style={styles.evChartToggleContainer}>
+            <Text style={[styles.evChartText, disableEvToggle && styles.disabledEvChart]}>EV Chart</Text>
+            <CheckBox
+              checkedIcon={<Icon name={'checkbox-checked'} size={20} color={colors.palette.blue04} />}
+              uncheckedIcon={
+                <Icon name={'checkbox-unchecked'} size={20} color={ colors.palette.gre7A7} />
+              }
+              checked={isEvChart || false}
+              onPress={onChangeEvChart}
+              containerStyle={styles.evChartCheckbox}
+              disabled={disableEvToggle}
+              disabledStyle={styles.disabledEvChart}
+              wrapperStyle={styles.wrapperStyle}
+            />
+          </View>
+        </View>}
       </View>
 
       {/* Toggle Buttons and EV Chart Option */}
-      <View style={[styles.bottomSection, !(!isTournament && isShowTypeButton) && styles.extendedBottomSection, isExpanded && styles.expandedBottomConatiner]}>
+      {!isExpanded && <View style={[styles.bottomSection, !(!isTournament && isShowTypeButton) && styles.extendedBottomSection, isExpanded && styles.expandedBottomConatiner]}>
         {!isTournament && isShowTypeButton
           ? (
             <View style={styles.buttonGroupContainer}>
@@ -107,20 +134,21 @@ export const ProfitLossHeader = (props: IProfitLossHeader) => {
             <View style={styles.evChartToggleContainer}>
               <Text style={[styles.evChartText, disableEvToggle && styles.disabledEvChart]}>EV Chart</Text>
               <CheckBox
-                checkedIcon={<Icon name={'checkbox-checked'} size={20} color={isDark ? colors.palette.whiteEA : colors.palette.blue04} />}
+                checkedIcon={<Icon name={'checkbox-checked'} size={20} color={colors.palette.blue04} />}
                 uncheckedIcon={
-                  <Icon name={'checkbox-unchecked'} size={20} color={isDark ? colors.palette.whiteEA : colors.palette.blue04} />
+                  <Icon name={'checkbox-unchecked'} size={20} color={ colors.palette.gre7A7} />
                 }
                 checked={isEvChart || false}
                 onPress={onChangeEvChart}
                 containerStyle={styles.evChartCheckbox}
                 disabled={disableEvToggle}
                 disabledStyle={styles.disabledEvChart}
+                wrapperStyle={styles.wrapperStyle}
               />
             </View>
           )
           : null}
-      </View>
+      </View>}
     </View>
   )
 }

@@ -61,8 +61,8 @@ export const CashComponentSection: React.FC<CashComponentSectionProps> = ({ sect
 
   const getDateRangeLabel = useCallback((data) => {
     if (data.startDate && data.endDate) {
-      return `${moment(data.startDate)?.format("DD MMM' YY")} - ${
-        moment(data.endDate).isSame(moment(), 'day') ? 'Today' : moment(data.endDate)?.format("DD MMM' YY")
+      return `${moment(data.startDate)?.format('DD MMM\' YY')} - ${
+        moment(data.endDate).isSame(moment(), 'day') ? 'Today' : moment(data.endDate)?.format('DD MMM\' YY')
       }`
     }
     return null
@@ -81,39 +81,41 @@ export const CashComponentSection: React.FC<CashComponentSectionProps> = ({ sect
             selectedOption={filters.filterType}
             dateRangeLabel={getDateRangeLabel(filters)}
           />
-          {isTournament ? (
-            <HomeDetailCardOverview
-              showTimePlayed={true}
-              showBanner={true}
-              onPress={() =>
-                navigateToSessionDetails({
-                  isTournament: true
-                })
-              }
-              timePlayed={getTimePlayer(playerData)}
-              infoBoxes={getTournamentInfoOverviewBoxDataCurrent({ data: tournamentSummaryData })}
-              bannerTitle={TOURNAMENT_BANNER.title}
-              bannerSubTitle={TOURNAMENT_BANNER.subTitle}
-              bannerImage={getImage(TOURNAMENT_BANNER.image)}
-              isTournament={isTournament}
-            />
-          ) : (
-            <HomeDetailCardOverview
-              showTimePlayed={true}
-              showBanner={true}
-              onPress={() => {
-                navigateToSessionDetails({
-                  isTournament: false
-                })
-              }}
-              timePlayed={getTimePlayer(playerData)}
-              infoBoxes={getCashInfoOverviewBoxDataCurrent({ data: playerData })}
-              bannerTitle={TOURNAMENT_BANNER.title}
-              bannerSubTitle={TOURNAMENT_BANNER.subTitle}
-              bannerImage={getImage(TOURNAMENT_BANNER.image)}
-              isTournament={isTournament}
-            />
-          )}
+          {isTournament
+            ? (
+              <HomeDetailCardOverview
+                showTimePlayed={true}
+                showBanner={true}
+                onPress={() =>
+                  navigateToSessionDetails({
+                    isTournament: true
+                  })
+                }
+                timePlayed={getTimePlayer(playerData)}
+                infoBoxes={getTournamentInfoOverviewBoxDataCurrent({ data: tournamentSummaryData })}
+                bannerTitle={TOURNAMENT_BANNER.title}
+                bannerSubTitle={TOURNAMENT_BANNER.subTitle}
+                bannerImage={getImage(TOURNAMENT_BANNER.image)}
+                isTournament={isTournament}
+              />
+            )
+            : (
+              <HomeDetailCardOverview
+                showTimePlayed={true}
+                showBanner={playerData?.supremeHandVisible}
+                onPress={() => {
+                  navigateToSessionDetails({
+                    isTournament: false
+                  })
+                }}
+                timePlayed={getTimePlayer(playerData)}
+                infoBoxes={getCashInfoOverviewBoxDataCurrent({ data: playerData, shouldShowBanner: playerData?.supremeHandVisible})}
+                bannerTitle={CURRENT_CARD_BANNER.title}
+                bannerSubTitle={CURRENT_CARD_BANNER.subTitle}
+                bannerImage={getImage(CURRENT_CARD_BANNER.image)}
+                isTournament={isTournament}
+              />
+            )}
         </View>
       )
     }
@@ -125,43 +127,45 @@ export const CashComponentSection: React.FC<CashComponentSectionProps> = ({ sect
       return (
         <View style={styles.SummaryContainer}>
           <DateSelection isLast={true} selectedOption={filters.filterType} dateRangeLabel={getDateRangeLabel(lastSectionFilter)} />
-          {isTournament ? (
-            <HomeDetailCardOverview
-              showTimePlayed={true}
-              showBanner={true}
-              onPress={() =>
-                navigateToSessionDetails({
-                  isTournament: true,
-                  isLast: true
-                })
-              }
-              timePlayed={getTimePlayer(lastWeekPlayerData)}
-              bannerTitle={LAST_CARD_BANNER.title}
-              bannerSubTitle={LAST_CARD_BANNER.subTitle}
-              bannerImage={getImage('mega_splash')}
-              showCheckoutButtonInBanner={true}
-              infoBoxes={getTournamentInfoOverviewBoxDataLast({ data: lastWeekTournamentSummaryData })}
-              isTournament={isTournament}
-            />
-          ) : (
-            <HomeDetailCardOverview
-              showTimePlayed={true}
-              showBanner={true}
-              onPress={() =>
-                navigateToSessionDetails({
-                  isTournament: false,
-                  isLast: true
-                })
-              }
-              timePlayed={getTimePlayer(lastWeekPlayerData)}
-              bannerTitle={LAST_CARD_BANNER.title}
-              bannerSubTitle={LAST_CARD_BANNER.subTitle}
-              bannerImage={getImage('mega_splash')}
-              showCheckoutButtonInBanner={true}
-              infoBoxes={getCashInfoOverviewBoxDataLast({ data: lastWeekPlayerData })}
-              isTournament={isTournament}
-            />
-          )}
+          {isTournament
+            ? (
+              <HomeDetailCardOverview
+                showTimePlayed={true}
+                showBanner={true}
+                onPress={() =>
+                  navigateToSessionDetails({
+                    isTournament: true,
+                    isLast: true
+                  })
+                }
+                timePlayed={getTimePlayer(lastWeekPlayerData)}
+                bannerTitle={LAST_CARD_BANNER.title}
+                bannerSubTitle={LAST_CARD_BANNER.subTitle}
+                bannerImage={getImage('mega_splash')}
+                showCheckoutButtonInBanner={true}
+                infoBoxes={getTournamentInfoOverviewBoxDataLast({ data: lastWeekTournamentSummaryData })}
+                isTournament={isTournament}
+              />
+            )
+            : (
+              <HomeDetailCardOverview
+                showTimePlayed={true}
+                showBanner={playerData?.megaSplashVisible}
+                onPress={() =>
+                  navigateToSessionDetails({
+                    isTournament: false,
+                    isLast: true
+                  })
+                }
+                timePlayed={getTimePlayer(lastWeekPlayerData)}
+                bannerTitle={LAST_CARD_BANNER.title}
+                bannerSubTitle={LAST_CARD_BANNER.subTitle}
+                bannerImage={getImage('mega_splash')}
+                showCheckoutButtonInBanner={true}
+                infoBoxes={getCashInfoOverviewBoxDataLast({ data: lastWeekPlayerData })}
+                isTournament={isTournament}
+              />
+            )}
           <View style={styles.EmptyView} />
         </View>
       )

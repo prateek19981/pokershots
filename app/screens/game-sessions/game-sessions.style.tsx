@@ -73,7 +73,8 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   LastItemContainer: {
-    paddingBottom: 50
+    marginBottom: 50,
+    paddingBottom: 100
   },
 
   HeaderContainer: {
@@ -178,12 +179,21 @@ export const styles = StyleSheet.create({
     marginVertical: 18
   },
 
-  ChartHeaderSubText: {
+  ChartHeaderSubTextWin: {
     fontSize: 12,
     fontWeight: '600',
     color: colors.palette.green0F
   },
 
+  ChartHeaderSubTextLoss: {
+    fontSize: 12,
+    fontWeight: '600',
+    color: colors.palette.redD5
+  },
+  IconContainer: {
+    width: 32,
+    height: 32
+  },
   Width: {
     width: '100%'
   },

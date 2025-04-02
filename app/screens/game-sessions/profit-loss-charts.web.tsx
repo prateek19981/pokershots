@@ -24,7 +24,9 @@ export const ProfitLossChart = ({
   shouldShowHandsLabel,
   onHandleExpand,
   isExpanded,
-  isEvChartData
+  isEvChartData,
+  sessionEndTime,
+  graphType
 }: {
   startDate?: string
   endDate?: string
@@ -38,6 +40,8 @@ export const ProfitLossChart = ({
   onHandleExpand?: any
   isExpanded?: boolean
   isEvChartData?: boolean
+  sessionEndTime?: number
+  graphType?: string
 }) => {
   const [isBB, toggleBB] = useState(false)
   const [type, switchType] = useState<keyof typeof ButtonTypes>(ButtonTypes.sessions)
@@ -63,8 +67,9 @@ export const ProfitLossChart = ({
       start_date: startDate,
       end_date: endDate,
       ev_chart: isEvChart,
-      graph_type: type,
+      graph_type: graphType || type,
       group_by: isBB ? 'bb' : 'amount',
+      session_end_time: sessionEndTime,
       ...(sessionId && { session_id: sessionId })
     }
     const result = await Api.getProfitLoss(payload)
@@ -126,25 +131,26 @@ export const ProfitLossChart = ({
   const isEmptyData = useMemo(() => profitLossData?.labels?.length === 0, [profitLossData])
   const average = useMemo(() => profitLossData?.avgProfitLoss, [profitLossData])
   const totalProfitLoss = useMemo(() => profitLossData?.formattedSumProfitLoss, [profitLossData])
+  const isWinning = totalProfitLoss > 0
   const graphDataSet = useMemo(
     () => ({
       datasets: !(isEvChartData || isEvChart)
         ? [
           {
             data: profitLossData?.graphData?.map((tophand) => parseInt(tophand)) ?? [],
-            color: (opacity = 1) => `rgba(0, 0, 255, ${opacity})`, // Blue Line
+            color: (opacity = 1) => colors.palette.blue04, // Blue Line
             strokeWidth: 1
           }
         ]
         : [
           {
             data: profitLossData?.avGraphData?.length > 0 ? profitLossData?.avGraphData?.map((tophand) => parseInt(tophand)) : [],
-            color: (opacity = 1) => `rgba(22, 63, 101, ${opacity})`, // Green
+            color: (opacity = 1) => colors.palette.blue04, // Green
             strokeWidth: 1
           },
           {
             data: profitLossData?.evGraphData?.length > 0 ? profitLossData?.evGraphData?.map((tophand) => parseInt(tophand)) : [],
-            color: (opacity = 1) => `rgba(213, 54, 73, ${opacity})`, // Red
+            color: (opacity = 1) => colors.palette.green22, // Red
             strokeWidth: 1
           }
         ],
@@ -162,7 +168,7 @@ export const ProfitLossChart = ({
       ]}
     >
       <Text style={styles.ChartHeaderText}>
-        Profit & Loss: <Text style={styles.ChartHeaderSubText}>{totalProfitLoss}</Text>
+        Profit & Loss: <Text style={isWinning ? styles.ChartHeaderSubTextWin : styles.ChartHeaderSubTextLoss}>{totalProfitLoss}</Text>
       </Text>
     </View>
   )

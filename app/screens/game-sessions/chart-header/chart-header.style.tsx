@@ -114,7 +114,11 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.transparent,
     borderWidth: 0,
     margin: 0,
-    paddingVertical: 8
+    paddingVertical: 8,
+    marginRight: 0
+  },
+  wrapperStyle: {
+    marginRight: 0
   },
   InfoText: {
     fontFamily: fonts.medium,
@@ -146,6 +150,11 @@ export const styles = StyleSheet.create({
     fontSize: 11
   },
   expandedBottomConatiner: {
+    marginRight: 48
+  },
+  rightContainer: {
+    flexDirection: 'row',
+    gap: 16,
     marginRight: 48
   }
 })

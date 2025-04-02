@@ -112,32 +112,36 @@ export const HandTaggingModal: React.FC<IHandTaggingModalProps> = (props: IHandT
 
   return (
     <Modal visible={!!editingTag} animationType="slide" transparent onRequestClose={handleCancelEdit}>
-      <KeyboardAvoidingView style={styles.ModalContainer} behavior={Platform.OS === 'ios' ? 'padding' : 'height'}>
+      <KeyboardAvoidingView style={styles.ModalContainer} behavior={'padding'}>
         <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
-          <View style={{ backgroundColor: colors.palette.white, width: '100%' }}>
+          <View style={styles.ModalContentContainer}>
             <View style={styles.ModalContent}>
               <View style={styles.ModalHeader}>
                 <Text style={styles.ModalTitle}>Add Hand to existing tags</Text>
               </View>
               <View style={styles.TagsContainer}>
-                {isLoading ? (
-                  <LoaderView />
-                ) : (
-                  tagsData?.map((tag: Tag, id: number) => (
-                    <CustomTouchableOpacity onPress={() => onTagSelect(tag)} key={id} disabled={tag?.is_internal}>
-                      {selectedTags.includes(tag) ? (
-                        <View style={styles.TagHolderSelected}>
-                          <Text style={styles.SelectedTagText}>{tag.tag}</Text>
-                          <Entypo name="cross" size={16} style={styles.CrossIcon} />
-                        </View>
-                      ) : (
-                        <View style={styles.TagHolder}>
-                          <Text style={styles.TagText}>{tag.tag}</Text>
-                        </View>
-                      )}
-                    </CustomTouchableOpacity>
-                  ))
-                )}
+                {isLoading
+                  ? (
+                    <LoaderView />
+                  )
+                  : (
+                    tagsData?.map((tag: Tag, id: number) => (
+                      <CustomTouchableOpacity onPress={() => onTagSelect(tag)} key={id} disabled={tag?.is_internal}>
+                        {selectedTags.includes(tag)
+                          ? (
+                            <View style={styles.TagHolderSelected}>
+                              <Text style={styles.SelectedTagText}>{tag.tag}</Text>
+                              <Entypo name="cross" size={16} style={styles.CrossIcon} />
+                            </View>
+                          )
+                          : (
+                            <View style={styles.TagHolder}>
+                              <Text style={styles.TagText}>{tag.tag}</Text>
+                            </View>
+                          )}
+                      </CustomTouchableOpacity>
+                    ))
+                  )}
               </View>
               <View style={styles.NewTagContainer}>
                 <View style={styles.NewTagContainerHeader}>

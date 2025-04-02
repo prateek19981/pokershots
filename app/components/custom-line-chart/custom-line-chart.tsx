@@ -134,7 +134,7 @@ export const CustomLineChart = (props: CustomLineChartProps) => {
         />
       </ScrollView>
       <Text style={[styles.textStyle, styles.containerStyles]}>
-        {sessionCount > 0 ? xTitle : <ActivityIndicator />}
+        {sessionCount >= 0 ? xTitle : <ActivityIndicator />}
       </Text>
     </View>
   )

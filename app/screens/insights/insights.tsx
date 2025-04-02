@@ -72,7 +72,7 @@ export const InsightScreen = (props: InsightScreenProps) => {
 
   return (
     <View style={styles.MainContainer}>
-      <ScreenHeader title={'Insights'} rightComponent={<CustomTouchableOpacity style={styles.SearchIcon} onPress={navigateToSearch}><SVGS.SearchIcon width={24} height={24} /></CustomTouchableOpacity>} />
+      <ScreenHeader title={'Insights'} rightComponent={<CustomTouchableOpacity onPress={navigateToSearch}><SVGS.SearchIcon width={24} height={24} /></CustomTouchableOpacity>} />
       <Tab.Navigator
         screenOptions={topTabBarScreenOptions}
         initialLayout={styles.InitialLayout}
