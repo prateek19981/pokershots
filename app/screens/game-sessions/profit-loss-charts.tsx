@@ -10,6 +10,7 @@ import { Device } from '@poker-shots/utils'
 import moment from 'moment'
 import { styles } from './game-sessions.style'
 import { Text, View } from 'react-native'
+import { colors } from '@poker-shots/theme'
 import { createGAEvent, GA_EVENT_NAMES, GA_FILTER_NAME, GA_SCREEN_NAMES } from '../../utils/ga-events'
 
 export const ProfitLossChart = ({
@@ -25,6 +26,9 @@ export const ProfitLossChart = ({
   onHandleExpand,
   isExpanded,
   isEvChartData,
+  isEVchartClicked,
+  sessionEndTime,
+  graphType,
   screenName = '',
   filterName = ''
 }: {
@@ -40,12 +44,15 @@ export const ProfitLossChart = ({
   onHandleExpand?: any
   isExpanded?: boolean
   isEvChartData?: boolean
+  isEVchartClicked?: boolean
+  sessionEndTime?: number
+  graphType?: string
   screenName?: string
   filterName?: string
 }) => {
   const [isBB, toggleBB] = useState(false)
   const [type, switchType] = useState<keyof typeof ButtonTypes>(ButtonTypes.sessions)
-  const [isEvChart, setIsEvChart] = useState(isEvChartData)
+  const [isEvChart, setIsEvChart] = useState(isEvChartData || isEVchartClicked)
 
   const isShowTypeButton = !sessionId
   const fetchProfitLossData = async (): Promise<ProfitLossResponse> => {
@@ -53,11 +60,13 @@ export const ProfitLossChart = ({
       user_id: AppConfig.userId,
       start_date: startDate,
       end_date: endDate,
-      graph_type: type,
+      graph_type: graphType || type,
       group_by: isBB ? 'bb' : 'amount',
       ev_chart: isEvChart,
-      ...(sessionId && { sessionId })
+      session_end_time: sessionEndTime,
+      ...(sessionId && { session_id: sessionId })
     }
+
     const result = await Api.getProfitLoss(payload)
     return result?.msg as ProfitLossResponse
   }
@@ -101,57 +110,63 @@ export const ProfitLossChart = ({
   const isEmptyData = useMemo(() => profitLossData?.labels?.length === 0, [profitLossData])
   const average = useMemo(() => profitLossData?.avgProfitLoss, [profitLossData])
   const totalProfitLoss = useMemo(() => profitLossData?.formattedSumProfitLoss, [profitLossData])
+  const isWinning = totalProfitLoss > 0
 
   const graphDataSet = useMemo(() => {
     const nonEvDataSet = [
       {
         data: profitLossData?.graphData?.map((tophand) => parseInt(tophand)) ?? [],
-        color: (opacity = 1) => `rgba(0, 0, 255, ${opacity})`, // Blue Line
+        color: (opacity = 1) => colors.palette.blue04, // Blue Line
         strokeWidth: 1
       }
     ]
 
     const evDataSet = [
       {
-        data: profitLossData?.avGraphData?.map((tophand) => parseInt(tophand)) ?? [],
-        color: (opacity = 1) => `rgba(22, 63, 101, ${opacity})`, // Green
+        data: profitLossData?.avGraphData?.length > 0 ? profitLossData?.avGraphData?.map((tophand) => parseInt(tophand)) : [],
+        color: (opacity = 1) => colors.palette.blue04, // Green
         strokeWidth: 1
       },
       {
-        data: profitLossData?.evGraphData?.map((tophand) => parseInt(tophand)) ?? [],
-        color: (opacity = 1) => `rgba(213, 54, 73, ${opacity})`, // Red
+        data: profitLossData?.evGraphData?.length > 0 ? profitLossData?.evGraphData?.map((tophand) => parseInt(tophand)) : [],
+        color: (opacity = 1) => colors.palette.green22, // Red
         strokeWidth: 1
       }
     ]
 
     return {
       datasets: !(isEvChartData || isEvChart) ? nonEvDataSet : evDataSet,
-      labels: profitLossData?.labels?.map((label) => `${label}`) ?? []
+      labels: profitLossData?.labels?.map((label) => `${label}`) ?? [0]
     }
   }, [profitLossData, isEvChart, isEvChartData])
-
-  const handleExpandIconClick = () => {
-    onHandleExpand(!isExpanded)
-  }
 
   const ChartHeader = () => (
     <View style={[styles.ChartHearderContainer, isExpanded ? styles.VerticalChartHearder : styles.HorizontalChartHeader]}>
       <Text style={styles.ChartHeaderText}>
-        Profit & Loss: <Text style={styles.ChartHeaderSubText}>{totalProfitLoss}</Text>
+        Profit & Loss: <Text style={isWinning ? styles.ChartHeaderSubTextWin : styles.ChartHeaderSubTextLoss}>{totalProfitLoss}</Text>
       </Text>
       <CustomTouchableOpacity
         onPress={() => {
-          onHandleExpand(!isExpanded)
-           createGAEvent(GA_EVENT_NAMES.EXPAND_EV_CHART_BUTTON_CLICKED, {
-             filterValue: !isExpanded,
-             screenName: screenName || (isTournament ? GA_SCREEN_NAMES.TOURNAMENTS : GA_SCREEN_NAMES.CASH_GAME)
-           })
+          onHandleExpand(!isExpanded, isEvChart)
+          createGAEvent(GA_EVENT_NAMES.EXPAND_EV_CHART_BUTTON_CLICKED, {
+            filterValue: !isExpanded,
+            screenName: screenName || (isTournament ? GA_SCREEN_NAMES.TOURNAMENTS : GA_SCREEN_NAMES.CASH_GAME)
+          })
         }}
       >
-        {!isExpanded ? <SVGS.ExpandIcon /> : <SVGS.ShrinkIcon />}
+        <View style={styles.IconContainer}>{!isExpanded ? <SVGS.ExpandIcon /> : <SVGS.ShrinkIcon />}</View>
       </CustomTouchableOpacity>
     </View>
   )
+
+  const isValidDataset = (datasets) => {
+    if (isEvChartData || datasets.length > 1) {
+      const avGraphData = datasets[0]?.data?.length === 0
+      const evGraphData = datasets[1]?.data?.length === 0
+      return !(avGraphData && evGraphData)
+    }
+    return true
+  }
 
   const onSwitchChart = (value) => {
     switchType(value)
@@ -161,7 +176,6 @@ export const ProfitLossChart = ({
       screenName: screenName || (isTournament ? GA_SCREEN_NAMES.TOURNAMENTS : GA_SCREEN_NAMES.CASH_GAME)
     })
   }
-
   const onBBToggle = () => {
     toggleBB((v) => !v)
     createGAEvent(GA_EVENT_NAMES.BB_RS_TOGGLE_CLICKED, {
@@ -170,7 +184,6 @@ export const ProfitLossChart = ({
       screenName: screenName || (isTournament ? GA_SCREEN_NAMES.TOURNAMENTS : GA_SCREEN_NAMES.CASH_GAME)
     })
   }
-
   const onEVChartClick = (value) => {
     setIsEvChart(value)
     createGAEvent(GA_EVENT_NAMES.EV_CHART_SHOW_CLICKED, {
@@ -199,8 +212,9 @@ export const ProfitLossChart = ({
           isEvChart={isEvChart}
           setIsEvChart={onEVChartClick}
           isEvChartData={isEvChartData}
+          endDate={endDate}
         />
-        {isEmptyData ? (
+        {isEmptyData || !isValidDataset(graphDataSet.datasets) ? (
           <EmptyMessage />
         ) : (
           <CustomLineChart

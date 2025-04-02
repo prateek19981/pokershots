@@ -1,9 +1,16 @@
 import { formatNumber } from '@baazi-games/js-common-utils'
 
+function convertToFloat(str) {
+  if (str.includes('.')) {
+    return str // Keep the original format if it's a decimal
+  }
+  return Number(str) // Convert to a number if it's a whole number
+}
+
 export const getCommaSeparatedAmount = (text): string => {
   if (!text) return ''
   const transformedString = String(text).split(',').join('')
-  const strToNum = parseInt(transformedString)
+  const strToNum = convertToFloat(transformedString)
   const num = isNaN(strToNum) ? 0 : strToNum
   if (num > 0) {
     return formatNumber(num)

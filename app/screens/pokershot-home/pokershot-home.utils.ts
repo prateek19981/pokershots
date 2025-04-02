@@ -109,7 +109,7 @@ export const getTournamentInfoOverviewBoxDataCurrent = ({
     {
       type: 'info-box',
       title: TOURNAMENT_INFO_BOX.FT_FINISH,
-      value: data?.roi_percentage,
+      value: data?.ft_finish_percentage,
       backgroundColor: colors.palette.purple6FF,
       width: '100%',
       height: '45%',
@@ -215,7 +215,7 @@ export const getTournamentInfoOverviewBoxDataLast = ({
     {
       type: 'info-box',
       title: TOURNAMENT_INFO_BOX.FT_FINISH,
-      value: data?.roi_percentage,
+      value: data?.ft_finish_percentage,
       backgroundColor: colors.palette.purple6FF,
       width: '100%',
       height: '45%',
@@ -281,7 +281,7 @@ export const getTournamentInfoBoxData = (
   },
   {
     title: TOURNAMENT_INFO_BOX.FT_FINISH,
-    value: data?.roi_percentage,
+    value: data?.ft_finish_percentage,
     backgroundColor: colors.palette.purple6FF,
     width,
     height,
@@ -341,7 +341,7 @@ export const getCashInfoOverviewBoxDataCurrent = ({
     {
       type: 'info-box',
       title: CASH_INFO_BOX.HANDS_PLAYED,
-      value: data?.totalHands === '0' ? '-' : `${data?.totalHands}+`,
+      value: data?.totalHands === '0' ? '-' : `${data?.totalHands}`,
       width: '100%',
       height: '45%',
       isDecorator: data?.totalHands === '0' ? false : true,
@@ -432,7 +432,7 @@ export const getCashInfoOverviewBoxDataLast = ({
     {
       type: 'info-box',
       title: CASH_INFO_BOX.HANDS_PLAYED,
-      value: data?.totalHands === '0' ? '-' : `${data?.totalHands}+`,
+      value: data?.totalHands === '0' ? '-' : `${data?.totalHands}`,
       width: '100%',
       height: '45%',
       isDecorator: data?.totalHands === '0' ? false : true,
@@ -477,7 +477,7 @@ export const getCashInfoBoxData = (
   },
   {
     title: CASH_INFO_BOX.HANDS_PLAYED,
-    value: data?.totalHands === '0' ? '-' : `${data?.totalHands}+`,
+    value: data?.totalHands === '0' ? '-' : `${data?.totalHands}`,
     width,
     height,
     isDecorator: data?.totalHands === '0' ? false : true,

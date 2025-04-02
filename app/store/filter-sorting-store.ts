@@ -11,7 +11,7 @@ export const TOURNEY_STATUS = {
 
 export const defaultFilterValues = {
   isVisible: false,
-  sortBy: SortByEnum.TIME_DESCENDING,
+  sortBy: SortByEnum.TIME_ASCENDING,
 
   gameTypeTexas: false,
   gameTypeSixPlo: false,
@@ -190,6 +190,7 @@ export const useFilterSortingStore = create<IFilterStoreType>((set, get) => ({
     if (gameType.length == 0) {
       gameType.push('all')
     }
+
     return { sortKey, order, gameType, stakes }
   }
 }))

@@ -46,12 +46,14 @@ interface HandListingCardProps {
     bombAnte: number
     isBombPot: boolean
     isHandTagged: boolean
+    profit_loss_bb?: number
   }
   showHandPlayIcon: boolean
   isWeb?: boolean
   onHandleHandClick?: any
   isTagBookmarked?: any
   onBookmarkClick?: any
+  isTournament?: boolean
   onClickHandId?: (handId: string) => void
   isSelected?: boolean
   screenName?: string
@@ -60,7 +62,7 @@ interface HandListingCardProps {
 type NavigationType = NativeStackNavigationProp<RootStackParamList, 'HandInfoScreen'>
 
 export const HandListingCard = (props: HandListingCardProps): JSX.Element => {
-  const { data, showHandPlayIcon, isWeb, onHandleHandClick = () => {}, screenName = '' } = props
+  const { data, showHandPlayIcon, isWeb, onHandleHandClick = () => {}, isTournament, screenName = '' } = props
   const {
     handId,
     startDateTime,
@@ -74,7 +76,8 @@ export const HandListingCard = (props: HandListingCardProps): JSX.Element => {
     megaSplashDropped,
     bombAnte,
     isBombPot,
-    isHandTagged
+    isHandTagged,
+    profit_loss_bb
   } = data
 
   const navigation = useNavigation<NavigationType>()
@@ -85,7 +88,7 @@ export const HandListingCard = (props: HandListingCardProps): JSX.Element => {
   const [isTagCreationErrorModalVisible, setIsTagCreationErrorModalVisible] = useState(false)
 
   // const tripleBoardCards: CardType[] = doubleBoardCards.length || tableRitCards.length ? ['5H', 'TC', '2C', '8S', '9H'] : []
-  const isWinning = winLoss[0] && winLoss[0] !== '-'
+  const isWinning = +winLoss > 0
   const isWinningAmountZero = +winLoss === 0
 
   const copyHandIdToClipboard = async (handId: string) => {
@@ -236,7 +239,7 @@ export const HandListingCard = (props: HandListingCardProps): JSX.Element => {
           <VerticalItemInfo
             icon={<IconComponent isWinningAmountZero={isWinningAmountZero} isWinning={isWinning} />}
             information={`${convertNumberToCommasKLC(winLoss, true)}`}
-            subInformation={`(${getFormattedGameBalance(winLoss, bigBlind, true)})`}
+            subInformation={`(${profit_loss_bb}BB)`}
             label="Profit/Loss"
             primaryColor={isWinningAmountZero ? colors.palette.black212 : isWinning ? colors.palette.green0F : colors.palette.redD5}
             secondaryColor={isWinningAmountZero ? colors.palette.gold32 : isWinning ? colors.palette.green16 : colors.palette.red1606}
@@ -302,6 +305,7 @@ export const HandListingCard = (props: HandListingCardProps): JSX.Element => {
         editingTag={editingTag}
         onUpdateIsEditingTag={onUpdateIsEditingTag}
         handId={handId}
+        isTournament={isTournament}
         onSaveBookmark={handleSaveBookmark}
       />
 

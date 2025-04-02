@@ -52,12 +52,14 @@ const MyCustomHeader = ({
   sessionCount,
   filterCount = 0,
   showFilters,
-  filterDetails
+  filterDetails,
+  resetFilters
 }: {
   sessionCount?: number
   filterCount?: number
   showFilters?: () => void
   filterDetails?: IFilterDetails
+  resetFilters?: () => void
 }): React.ReactElement => {
   const [sortingFilterState, setSortingFilterState] = useState<SortingFilterType>(cloneDeep(filterDetails))
 
@@ -87,6 +89,14 @@ const MyCustomHeader = ({
       return newSortingFilterState
     })
   }, [])
+
+  useEffect(
+    () => () => {
+      resetFilters?.()
+    },
+    []
+  )
+
   return (
     <View style={(styles.HeaderContainer, { $$css: true, _: classes.flex })}>
       <Text style={styles.HeaderTitle}>{`Sessions (${sessionCount})`}</Text>
@@ -135,6 +145,7 @@ export const EvChartsScreen: React.FC<IEVChart> = ({ route }) => {
   const navigation = useNavigation<NavigationType>()
 
   const { filters, setFilterType, playerData, isLoading } = usePokerShotSummaryFilter()
+  const sessionEndTime = playerData?.sessionEndTime
 
   const [isExpanded, setIsExpanded] = useState(false)
   const onClickExpanded = (value) => {
@@ -144,7 +155,8 @@ export const EvChartsScreen: React.FC<IEVChart> = ({ route }) => {
       isTournament,
       handsCount,
       totalSessionsCount,
-      setIsExpanded
+      setIsExpanded,
+      sessionEndTime
     })
     setIsExpanded(value)
   }
@@ -218,11 +230,11 @@ export const EvChartsScreen: React.FC<IEVChart> = ({ route }) => {
     return baseFilters.map((filter) =>
       filter.key === 'custom'
         ? {
-          ...filter,
-          title: `${moment(filters.startDate)?.format('DD MMM\' YY')} - ${
-            moment(filters.endDate).isSame(moment(), 'day') ? 'Today' : moment(filters.endDate)?.format('DD MMM\' YY')
-          }`
-        }
+            ...filter,
+            title: `${moment(filters.startDate)?.format("DD MMM' YY")} - ${
+              moment(filters.endDate).isSame(moment(), 'day') ? 'Today' : moment(filters.endDate)?.format("DD MMM' YY")
+            }`
+          }
         : filter
     )
   }, [filters])
@@ -243,17 +255,19 @@ export const EvChartsScreen: React.FC<IEVChart> = ({ route }) => {
       .join(', ')
     setFilterType(selectedFilter)
   }, [filterDetails])
+
   const onSessionListItemPressed = useCallback(
-    (data) => () => {
+    (data, currentFilters) => () => {
       navigation.navigate(ScreensMap.SessionDetails.name, {
         isTournament,
         sessionData: JSON.stringify(data),
-        start_date: filters.startDate ?? filters.startDate,
-        end_date: filters.endDate ?? filters.endDate
+        start_date: currentFilters.startDate,
+        end_date: currentFilters.endDate
       })
     },
     []
   )
+
   const onEndReachedHandListing = () => {
     if (isTournament && hasNextTournamentPage && !isTournamentSessionsLoading) {
       fetchNextTournamentPage()
@@ -263,7 +277,7 @@ export const EvChartsScreen: React.FC<IEVChart> = ({ route }) => {
   }
   const renderItem = ({ item }: { item: SessionData }): React.ReactElement => (
     <View style={styles.ListComponent}>
-      {!!item && <SessionListingCard data={item} isTournament={isTournament} onItemPresss={onSessionListItemPressed(item)} />}
+      {!!item && <SessionListingCard data={item} isTournament={isTournament} onItemPresss={onSessionListItemPressed(item, filters)} />}
     </View>
   )
   const renderItemSeperator = (): React.ReactElement => <View style={styles.ItemSeperatorWeb} />
@@ -292,6 +306,7 @@ export const EvChartsScreen: React.FC<IEVChart> = ({ route }) => {
         onHandleExpand={onClickExpanded}
         isExpanded={false}
         isEvChartData={true}
+        sessionEndTime={sessionEndTime}
         screenName={GA_SCREEN_NAMES.EV_CHART}
         filterName={GA_FILTER_NAME.ALL_IN_EXPECTED_VALUE}
       />
@@ -300,6 +315,7 @@ export const EvChartsScreen: React.FC<IEVChart> = ({ route }) => {
         filterCount={filterSortingDetails?.numberOfFilters?.()}
         showFilters={filterSortingDetails.showFilters}
         filterDetails={filterSortingDetails}
+        resetFilters={filterSortingDetails?.resetFilter}
       />
     </View>
   )
@@ -338,7 +354,6 @@ export const EvChartsScreen: React.FC<IEVChart> = ({ route }) => {
           nestedScrollEnabled={true}
           ListFooterComponent={renderFooterComponent}
         />
-
       </ScrollView>
     </View>
   )

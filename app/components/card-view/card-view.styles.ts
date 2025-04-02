@@ -15,7 +15,6 @@ export const styles = StyleSheet.create({
   ContainerWithShadow: {
     borderRadius: 6,
     backgroundColor: colors.cardViewBackgroundColor,
-
     shadowColor: colors.shadowColor,
     shadowOffset: {
       width: 0,

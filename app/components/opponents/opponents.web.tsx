@@ -95,9 +95,7 @@ export const Opponents = () => {
   )
 
   const listHeaderComponent = () => (
-    <View>
-      <OpponentsOverview info={opponentOverallStatsData} listTitle={`Your Opponents (${opponentCount})`} opponentCount={opponentCount} />
-    </View>
+    <OpponentsOverview info={opponentOverallStatsData} listTitle={`Your Opponents (${opponentCount})`} opponentCount={opponentCount} />
   )
 
   return (

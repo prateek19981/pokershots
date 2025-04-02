@@ -62,13 +62,6 @@ export const getTopTabBarScreenOptions = (isDark: boolean, tabs, fonts) => {
       tabBarStyle: {
         height: TAB_BAR_DEFAULT_HEIGHT,
         backgroundColor: colors.tabBarBackgroundColor,
-        shadowColor: colors.palette.shadowColor,
-        shadowOffset: {
-          width: 0,
-          height: 1
-        },
-        shadowOpacity: 0.25,
-        shadowRadius: 3.84,
         elevation: 4.5
       }
     }

@@ -234,15 +234,21 @@ export const RootRoutes = () => {
   }, [])
 
   useEffect(() => {
+    let authToken = ''
+    if (Device.isWeb) {
+      const params = new URLSearchParams(window.location.search)
+      authToken = params.get('authToken') || ''
+    }
+
     const initialise = async () => {
       await initIcons()
-      await AppConfig.init({ authToken: token })
+      await AppConfig.init({ authToken: authToken })
       setAppLoaded(true)
     }
-    if ((Device.isWeb && token) || !Device.isWeb) {
+    if (authToken || !Device.isWeb) {
       initialise()
     }
-  }, [token])
+  }, [])
 
   if (appLoaded) {
     return (

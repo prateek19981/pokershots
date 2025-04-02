@@ -29,7 +29,7 @@ export const styles = StyleSheet.create({
 
   CustomContainer: {
     marginRight: 16,
-    width: '24%'
+    width: '23.5%'
   },
   HomeDetailsContainer: { flex: 1 },
 
@@ -40,7 +40,15 @@ export const styles = StyleSheet.create({
     position: 'absolute',
     top: 0,
     left: 0,
-    right: 0
+    right: 0,
+    position: 'relative',
+    borderBottomWidth: 1,
+    borderBottomColor: 'rgba(0, 0, 0, 0.1)',
+    shadowColor: colors.palette.shadowColor,
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.05,
+    shadowRadius: 6,
+    elevation: 2 //
   } as ViewStyle,
 
   SummaryContainer: {
@@ -65,7 +73,8 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   LastItemContainer: {
-    paddingBottom: 50
+    marginBottom: 50,
+    paddingBottom: 100
   },
 
   HeaderContainer: {
@@ -170,12 +179,21 @@ export const styles = StyleSheet.create({
     marginVertical: 18
   },
 
-  ChartHeaderSubText: {
+  ChartHeaderSubTextWin: {
     fontSize: 12,
     fontWeight: '600',
     color: colors.palette.green0F
   },
 
+  ChartHeaderSubTextLoss: {
+    fontSize: 12,
+    fontWeight: '600',
+    color: colors.palette.redD5
+  },
+  IconContainer: {
+    width: 32,
+    height: 32
+  },
   Width: {
     width: '100%'
   },
@@ -187,7 +205,6 @@ export const styles = StyleSheet.create({
     zIndex: 100
   },
   ListHeaderContainer: {
-    marginTop: HEADER_HEIGHT + 9,
     position: 'relative',
     zIndex: 9999
   },
@@ -201,7 +218,7 @@ export const styles = StyleSheet.create({
     paddingVertical: 16
   },
   evChartHeaderContainer: {
-    paddingTop: 68,
+    paddingTop: 0,
     backgroundColor: colors.palette.white
   },
   WebChartHeaderContainer: {

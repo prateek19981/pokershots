@@ -222,6 +222,13 @@ export const styles = StyleSheet.create({
     borderTopRightRadius: 16
   },
 
+  ModalContentContainer: {
+    borderTopLeftRadius: 16,
+    borderTopRightRadius: 16,
+    backgroundColor: colors.palette.white,
+    width: '100%'
+  },
+
   ModalTitle: {
     fontSize: 18,
     fontWeight: 'bold'

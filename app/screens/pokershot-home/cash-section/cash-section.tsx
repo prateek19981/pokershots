@@ -1,4 +1,4 @@
-import React, { useCallback } from 'react'
+import React, { useCallback, useEffect } from 'react'
 import { View, FlatList } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { HomeDetailCard, NetworkError } from '@poker-shots/components'
@@ -40,7 +40,6 @@ export const CashComponentSection: React.FC<CashComponentSectionProps> = ({ sect
     tournamentSummaryData: lastWeekTournamentSummaryData,
     isLoading: isLastLoading
   } = usePokerShotSummaryFilter({ defaultSelection: getLastWeekSelection(filters.filterType), isTournament: isTournament })
-
   const navigation = useNavigation<NavigationType>()
 
   const getTimePlayer = useCallback((data) => data?.formattedTimePlayed, [])
@@ -54,10 +53,14 @@ export const CashComponentSection: React.FC<CashComponentSectionProps> = ({ sect
         : filters
     })
 
+  const navigateToHandInfo = (data) => {
+    navigation.navigate(ScreensMap.HandInfoScreen.name, { handData: data })
+  }
+
   const getDateRangeLabel = useCallback((data) => {
     if (data.startDate && data.endDate) {
-      return `${moment(data.startDate)?.format('DD MMM\' YY')} - ${
-        moment(data.endDate).isSame(moment(), 'day') ? 'Today' : moment(data.endDate)?.format('DD MMM\' YY')
+      return `${moment(data.startDate)?.format("DD MMM' YY")} - ${
+        moment(data.endDate).isSame(moment(), 'day') ? 'Today' : moment(data.endDate)?.format("DD MMM' YY")
       }`
     }
     return null
@@ -93,7 +96,6 @@ export const CashComponentSection: React.FC<CashComponentSectionProps> = ({ sect
               customBannerTitleStyle={styles.TournamentBannerTitle}
               customBannerSubTitleStyle={styles.TournamentBannerSubTitle}
               customBannerImageStyle={styles.TournamentBannerImage}
-              isTournament={isTournament}
             />
           ) : (
             <HomeDetailCard
@@ -110,7 +112,6 @@ export const CashComponentSection: React.FC<CashComponentSectionProps> = ({ sect
               bannerSubTitle={CURRENT_CARD_BANNER.subTitle}
               bannerImage={getImage(CURRENT_CARD_BANNER.image)}
               showCheckoutButtonInBanner={true}
-              isTournament={isTournament}
             />
           )}
         </View>

@@ -19,7 +19,8 @@ import {
   SORT_CATEGORIES,
   AnalyzedTaggedHandsFilterResponse,
   AnalyzedTaggedHandsResponse,
-  getAnalyzedInfoBoxData
+  getAnalyzedInfoBoxData,
+  GAME_TYPES
 } from './analyse-tagged-hands.props'
 import { getImage, SVGS } from '@poker-shots/assets'
 import { SortingModal } from '../../components/sorting-modal-button/components'
@@ -29,6 +30,7 @@ import { getIsWeb } from '@poker-shots/utils'
 import { useNavigation } from '@react-navigation/native'
 import { ScreensMap } from '@poker-shots/constants'
 import { createGAEvent, GA_EVENT_NAMES, GA_FILTER_NAME, GA_SCREEN_NAMES } from '../../utils/ga-events'
+import { ScrollView } from 'react-native-gesture-handler'
 
 const PBLogoComponent = () => <CustomImage source={getImage('pb_logo')} style={styles.FilterItemImage} />
 
@@ -79,7 +81,8 @@ const getSortingParams = (selectedValue) => {
 const concatAllFilter = (filters) => [ALL_FILTER, ...filters]
 
 export const AnalyseTaggedHands = () => {
-  const [selectedSortCategory, setSelectedSortCategory] = useState<SORT_CATEGORIES>(SORT_CATEGORIES.LATEST_TO_OLDEST)
+  const [selectedSortCategory, setSelectedSortCategory] = useState<SORT_CATEGORIES>(SORT_CATEGORIES.OLDEST_TO_LATEST)
+  const [selectedGameType, setSelectedGameType] = useState('cashgame')
   const [selectedFilter, setSelectedFilter] = useState<string[]>([ALL_FILTER.name])
   const sortingModalRef = useRef(null)
   const navigation = useNavigation()
@@ -87,7 +90,8 @@ export const AnalyseTaggedHands = () => {
 
   const fetchAnalyzedTaggedHandsFilters = async (): Promise<AnalyzedTaggedHandsFilterResponse> => {
     const payload = {
-      user_id: AppConfig.userId
+      user_id: AppConfig.userId,
+      hand_type: selectedGameType === GAME_TYPES.CASH_GAME ? 'cash' : 'tour'
     }
     const result = await Api.getAnalyzedTaggedHandsFilters(payload)
     return result?.msg as AnalyzedTaggedHandsFilterResponse
@@ -99,6 +103,7 @@ export const AnalyseTaggedHands = () => {
       user_id: AppConfig.userId,
       // filter to be converted to dynamic value when api support enabled
       filter: selectedFilter[0],
+      hand_type: selectedGameType === GAME_TYPES.CASH_GAME ? 'cash' : 'tour',
       offset: pageParam,
       ...sortingParams
     }
@@ -106,8 +111,8 @@ export const AnalyseTaggedHands = () => {
     return result?.msg as AnalyzedTaggedHandsResponse
   }
 
-  const { data, isLoading, isFetching } = useQuery<AnalyzedTaggedHandsFilterResponse>({
-    queryKey: ['analyzed-tagged-hands-filters'],
+  const { data, isLoading, isFetching, refetch } = useQuery<AnalyzedTaggedHandsFilterResponse>({
+    queryKey: [`analyzed-tagged-hands-filters-${selectedGameType}`],
     queryFn: fetchAnalyzedTaggedHandsFilters
   })
 
@@ -117,7 +122,7 @@ export const AnalyseTaggedHands = () => {
     fetchNextPage,
     hasNextPage
   } = useInfiniteQuery<AnalyzedTaggedHandsResponse>({
-    queryKey: [`analyzed-tagged-hands-${selectedFilter}-${selectedSortCategory}`],
+    queryKey: [`analyzed-tagged-hands-${selectedFilter}-${selectedSortCategory}-${selectedGameType}`],
     queryFn: ({ pageParam = 0 }) => fetchAnalyzedTaggedHands({ pageParam }),
     getNextPageParam: (lastPage) => lastPage?.nextOffset ?? undefined,
     initialPageParam: 0
@@ -134,7 +139,7 @@ export const AnalyseTaggedHands = () => {
     const isLastItem = index === getAnalyzedTaggedHandsData.length - 1
     if (!item) return <></>
     return (
-      <View style={isLastItem ? { paddingBottom: 50 } : undefined}>
+      <View style={isLastItem ? styles.LastItemContainer : undefined}>
         <HandListingCard data={item} showHandPlayIcon={true} isWeb={isWeb} screenName={GA_SCREEN_NAMES.ANALYSE_TAGGED_HANDS} />
       </View>
     )
@@ -153,6 +158,10 @@ export const AnalyseTaggedHands = () => {
     setSelectedSortCategory(newSortCategory)
   }).current
 
+  const updateGameType = (newGameType) => {
+    setSelectedGameType(newGameType)
+  }
+
   const onEndReachedHandListing = () => {
     if (hasNextPage && !isHandsLoading) fetchNextPage()
   }
@@ -169,10 +178,9 @@ export const AnalyseTaggedHands = () => {
   const ScreenHeaderRightComponent = () => (
     <CustomTouchableOpacity
       style={styles.EditIcon}
-      onPress={() => navigation.navigate(ScreensMap.EditDeleteTags.name, { data, isLoading, isFetching })}
+      onPress={() => navigation.navigate(ScreensMap.EditDeleteTags.name, { data, isLoading, isFetching, selectedGameType })}
     >
       <SVGS.EditIcon />
-      {isWeb && <Text style={styles.EditIconText}>{'Edit'}</Text>}
     </CustomTouchableOpacity>
   )
 
@@ -226,7 +234,13 @@ export const AnalyseTaggedHands = () => {
           {isLoading ? (
             <LoaderView />
           ) : (
-            <FilterComponent filterItems={transformAnalyzedTaggedHandsFilters} activeFilter={selectedFilter[0]} onSelect={onFilterChange} />
+            <FilterComponent
+              filterItems={transformAnalyzedTaggedHandsFilters}
+              activeFilter={selectedFilter[0]}
+              onSelect={onFilterChange}
+              onGameTypeChange={updateGameType}
+              selectedGameType={selectedGameType}
+            />
           )}
         </View>
         <View>{renderListHeaderComponent()}</View>

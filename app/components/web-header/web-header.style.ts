@@ -7,8 +7,7 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     alignItems: 'center',
     backgroundColor: colors.palette.blue67,
-    paddingLeft: 32,
-    fontFamily: 'Inter'
+    paddingLeft: 32
   },
   performanceTitle: {
     marginHorizontal: 32,
@@ -16,6 +15,12 @@ const styles = StyleSheet.create({
     fontWeight: '500',
     fontStyle: 'normal',
     color: colors.palette.white
+  },
+  LeftHeader: {
+    display: 'flex',
+    flexDirection: 'row',
+    alignItems: 'center', // Aligns items vertically in the center
+    gap: 12 // Provides spacing between the back arrow and the title
   }
 })
 

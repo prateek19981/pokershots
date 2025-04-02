@@ -42,7 +42,7 @@ import { FilterButton } from '@poker-shots/components'
 import { ScrollView } from 'react-native-gesture-handler'
 import { createGAEvent, GA_EVENT_NAMES, GA_FILTER_NAME, GA_SCREEN_NAMES } from '../../utils/ga-events'
 
-const INFO_BOX_WIDTH = '24%'
+const INFO_BOX_WIDTH = '23.5%'
 const INFO_BOX_HEIGHT = 98
 const useFilterStore = create<FilterStore>()(
   immer((set) => ({
@@ -65,12 +65,14 @@ const MyCustomHeader = ({
   filterCount = 0,
   showFilters,
   filterDetails,
+  resetFilters,
   isTournament = false
 }: {
   sessionCount?: number
   filterCount?: number
   showFilters?: () => void
   filterDetails?: IFilterDetails
+  resetFilters?: () => void
   isTournament?: boolean
 }): React.ReactElement => {
   const isFilterActive = filterCount > 0
@@ -102,6 +104,14 @@ const MyCustomHeader = ({
       return newSortingFilterState
     })
   }, [])
+
+  useEffect(
+    () => () => {
+      resetFilters?.()
+    },
+    []
+  )
+
   return (
     <View style={(styles.HeaderContainer, { $$css: true, _: classes.flex })}>
       <Text style={styles.HeaderTitle}>{`Sessions (${sessionCount})`}</Text>
@@ -160,6 +170,7 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
     defaultStartDate: preFillFilters.startDate,
     defaultEndDate: preFillFilters.endDate
   })
+  const sessionEndTime = playerData?.sessionEndTime
   const [isExpanded, setIsExpanded] = useState(false)
   const onClickExpanded = (value) => {
     navigation.navigate(ScreensMap.FullScreenChart.name, {
@@ -168,7 +179,8 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
       isTournament,
       handsCount,
       totalSessionsCount,
-      setIsExpanded
+      setIsExpanded,
+      sessionEndTime
     })
     setIsExpanded(value)
   }
@@ -246,11 +258,11 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
     return baseFilters.map((filter) =>
       filter.key === 'custom'
         ? {
-          ...filter,
-          title: `${moment(preFillFilters.startDate)?.format('DD MMM\' YY')} - ${
-            moment(preFillFilters.endDate).isSame(moment(), 'day') ? 'Today' : moment(preFillFilters.endDate)?.format('DD MMM\' YY')
-          }`
-        }
+            ...filter,
+            title: `${moment(preFillFilters.startDate)?.format("DD MMM' YY")} - ${
+              moment(preFillFilters.endDate).isSame(moment(), 'day') ? 'Today' : moment(preFillFilters.endDate)?.format("DD MMM' YY")
+            }`
+          }
         : filter
     )
   }, [preFillFilters])
@@ -272,20 +284,23 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
       .join(', ')
     setFilterType(selectedFilter)
   }, [filterDetails])
+
   const onSessionListItemPressed = useCallback(
-    (data) => () => {
+    (data, currentFilters, endTime) => () => {
       createGAEvent(GA_EVENT_NAMES.SESSION_CARD_CLICKED, {
         screenName: isTournament ? GA_SCREEN_NAMES.TOURNAMENTS : GA_SCREEN_NAMES.CASH_GAME
       })
       navigation.navigate(ScreensMap.SessionDetails.name, {
         isTournament,
         sessionData: JSON.stringify(data),
-        start_date: filters.startDate ?? preFillFilters.startDate,
-        end_date: filters.endDate ?? preFillFilters.endDate
+        start_date: currentFilters.startDate ?? preFillFilters.startDate,
+        end_date: currentFilters.endDate ?? preFillFilters.endDate,
+        sessionEndTime: endTime
       })
     },
     []
   )
+
   const onEndReachedHandListing = () => {
     if (isTournament && hasNextTournamentPage && !isTournamentSessionsLoading) {
       fetchNextTournamentPage()
@@ -295,7 +310,13 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
   }
   const renderItem = ({ item }: { item: SessionData }): React.ReactElement => (
     <View style={styles.ListComponent}>
-      {!!item && <SessionListingCard data={item} isTournament={isTournament} onItemPresss={onSessionListItemPressed(item)} />}
+      {!!item && (
+        <SessionListingCard
+          data={item}
+          isTournament={isTournament}
+          onItemPresss={onSessionListItemPressed(item, filters, sessionEndTime)}
+        />
+      )}
     </View>
   )
   const renderItemSeperator = (): React.ReactElement => <View style={styles.ItemSeperatorWeb} />
@@ -318,13 +339,13 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
       showTimePlayed={false}
       infoBoxes={sessionsInfoBoxData}
       showHomeDetailsContainer={false}
-      customHomeDetailCardStyle={{ ...styles.Padding, ...{ marginTop: 80, width: '100%' } }}
+      customHomeDetailCardStyle={{ ...styles.Padding, ...{ marginTop: 32, width: '100%' } }}
       isTournament={isTournament}
     />
   )
   const renderListHeaderComponents = () => (
     <View style={styles.ListHeaderContainer}>
-      <View style={{ paddingBottom: '32px' }}>{HomeDetailComponent}</View>
+      <View>{HomeDetailComponent}</View>
       <ProfitLossChart
         startDate={filters.startDate}
         endDate={filters.endDate}
@@ -334,6 +355,7 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
         shouldShowHandsLabel={false}
         onHandleExpand={onClickExpanded}
         isExpanded={false}
+        sessionEndTime={sessionEndTime}
       />
       <MyCustomHeader
         sessionCount={totalSessionsCount}
@@ -341,6 +363,7 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
         showFilters={filterSortingDetails.showFilters}
         filterDetails={filterSortingDetails}
         isTournament={isTournament}
+        resetFilters={filterSortingDetails?.resetFilter}
       />
     </View>
   )
@@ -353,17 +376,16 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
 
   return (
     <View style={styles.mainContainer}>
-      <WebHeader title={isTournament ? 'Tournament Sessions' : 'Cash Game Sessions'} />
+      <WebHeader title={isTournament ? 'Tournament Sessions' : 'Cash Game Sessions'} shouldSHowBackButton={true} />
       <View style={styles.container}>
         <View style={styles.FilterContainer}>
           <FilterButtonsNew
-            applyFilter={applyFilter}
-            filterDetails={filterDetails}
-            filterName={GA_FILTER_NAME.PERIOD}
-            filters={[...adjustedFilters]}
             multiSelectAllowed={false}
-            screenName={isTournament ? GA_SCREEN_NAMES.TOURNAMENTS : GA_SCREEN_NAMES.CASH_GAME}
+            filters={[...adjustedFilters]}
+            filterDetails={filterDetails}
             showViewAll={false}
+            applyFilter={applyFilter}
+            screenName={isTournament ? GA_SCREEN_NAMES.TOURNAMENTS : GA_SCREEN_NAMES.CASH_GAME}
           />
         </View>
       </View>

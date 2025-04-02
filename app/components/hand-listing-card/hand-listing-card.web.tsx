@@ -20,6 +20,10 @@ import * as Clipboard from 'expo-clipboard'
 import { getMaskedHandId } from './hand-listing-card.helper'
 import { createGAEvent, GA_EVENT_NAMES } from '../../utils/ga-events'
 
+const copyHandIdToClipboard = async (handId: string) => {
+  Clipboard.setStringAsync(handId)
+}
+
 const CARD_DIMENSIONS = {
   cardHeight: 30,
   cardWidth: 20,
@@ -44,13 +48,15 @@ interface HandListingCardProps {
     bombAnte: number
     isBombPot: boolean
     isHandTagged: boolean
+    profit_loss_bb: number
   }
   onItemPress?: () => void
   onHandPlayPress?: () => void
   showHandPlayIcon: boolean
   isWeb?: boolean
+  isTournament?: boolean
   onHandleHandClick?: any
-  isTagBookmarked?: any
+  isTagBookmarked?: () => any
   onBookmarkClick?: any
   onClickHandId?: (handId: string) => void
   isSelected?: boolean
@@ -68,6 +74,7 @@ export const HandListingCard = (props: HandListingCardProps): JSX.Element => {
     onItemPress,
     onHandPlayPress,
     isWeb,
+    isTournament,
     onHandleHandClick = () => {},
     onClickHandId = null,
     isTagBookmarked,
@@ -90,7 +97,8 @@ export const HandListingCard = (props: HandListingCardProps): JSX.Element => {
     megaSplashDropped,
     bombAnte,
     isBombPot,
-    isHandTagged
+    isHandTagged,
+    profit_loss_bb
   } = data
 
   const navigation = useNavigation<NavigationType>()
@@ -117,21 +125,6 @@ export const HandListingCard = (props: HandListingCardProps): JSX.Element => {
     setReplayerData(result?.msg)
     return result
   }
-
-  useEffect(() => {
-    if (onClickHandId) {
-      onClickHandId(handId)
-    }
-  }, [handId])
-
-  const onHandPlayPressed = useCallback(() => {
-    if (onHandPlayPress) {
-      onHandPlayPress()
-      return
-    }
-
-    setFetchingReplayerData(true)
-  }, [])
 
   useEffect(() => {
     if (Object.keys(replayerData || {}).length) {
@@ -197,7 +190,7 @@ export const HandListingCard = (props: HandListingCardProps): JSX.Element => {
           </View>
           <View style={styles.DateContainer}>
             <Text style={styles.Date}>{startDateTime}</Text>
-            <CustomTouchableOpacity onPress={onBookmarkClick}>
+            <CustomTouchableOpacity onPress={() => onBookmarkClick(handId)}>
               <CustomImage source={getImage(tagMarkedIcon)} style={styles.IconStyle} />
             </CustomTouchableOpacity>
           </View>
@@ -251,7 +244,7 @@ export const HandListingCard = (props: HandListingCardProps): JSX.Element => {
           <VerticalItemInfo
             icon={<IconComponent isWinningAmountZero={isWinningAmountZero} isWinning={isWinning} />}
             information={`${convertNumberToCommasKLC(winLoss, true)}`}
-            subInformation={`(${getFormattedGameBalance(winLoss, bigBlind, true)})`}
+            subInformation={`(${profit_loss_bb}BB)`}
             label="Profit/Loss"
             primaryColor={isWinningAmountZero ? colors.palette.black212 : isWinning ? colors.palette.green0F : colors.palette.redD5}
             secondaryColor={isWinningAmountZero ? colors.palette.gold32 : isWinning ? colors.palette.green16 : colors.palette.red1606}

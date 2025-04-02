@@ -8,6 +8,7 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
     padding: 16,
+    paddingLeft: 8,
     backgroundColor: colors.palette.white
   },
   dateInfo: {

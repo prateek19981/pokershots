@@ -5,7 +5,7 @@ import { styles } from './preflop-range-chart.styles'
 import { FilterType, chartTable } from './preflop-range-chart.props'
 import { IFilterDetails } from '../../preflop-range.props'
 import { CustomTouchableOpacity } from '@poker-shots/components'
-import { Device } from '@poker-shots/utils'
+import { Device, getIsWeb } from '@poker-shots/utils'
 
 interface PreflopRangeChart {
   isModalVisible?: boolean
@@ -13,7 +13,7 @@ interface PreflopRangeChart {
   onItemPress: (...args) => void
 }
 const isWeb = Device.isWeb
-const screenWidth = isWeb &&  window?.innerWidth - 32 || 51
+const screenWidth = (isWeb && window?.innerWidth - 32) || 51
 
 interface PreflopChartCellProps {
   cell: { label: string; filterType: FilterType }
@@ -83,7 +83,7 @@ export const PreflopRangeChart = memo((props: PreflopRangeChart) => {
     }
   }
   useEffect(() => {
-    calculateScreenHeight()
+    getIsWeb() && calculateScreenHeight()
   }, [])
 
   const currentActiveFilter = useMemo((): FilterType => {

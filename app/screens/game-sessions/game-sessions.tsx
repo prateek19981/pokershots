@@ -118,24 +118,33 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
   const { isTournament, tournamentSummaryData, preFillFilters } = route?.params || {}
   const filterSortingDetails = useFilterSortingStore()
   const navigation = useNavigation<NavigationType>()
+  const [isEVchartClicked, setIsEVchartClicked] = useState(false)
   const { filters, setFilterType, playerData, isLoading } = usePokerShotSummaryFilter({
     defaultSelection: preFillFilters.filterType,
     defaultStartDate: preFillFilters.startDate,
     defaultEndDate: preFillFilters.endDate
   })
+  const sessionEndTime = playerData?.sessionEndTime
 
   const [isExpanded, setIsExpanded] = useState(false)
 
-  const onClickExpanded = (value) => {
+  const onClickExpanded = (value, isEvChart) => {
     navigation.navigate(ScreensMap.FullScreenChart.name, {
       startDate: filters.startDate,
       endDate: filters.endDate,
       isTournament,
       handsCount,
       totalSessionsCount,
-      setIsExpanded
+      setIsExpanded,
+      isEVchartClicked: isEvChart,
+      onClickShrink,
+      sessionEndTime
     })
     setIsExpanded(value)
+  }
+
+  const onClickShrink = (data) => {
+    setIsEVchartClicked(data)
   }
 
   const sessionsInfoBoxData = isTournament
@@ -219,11 +228,11 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
     return baseFilters.map((filter) =>
       filter.key === 'custom'
         ? {
-          ...filter,
-          title: `${moment(preFillFilters.startDate)?.format('DD MMM\' YY')} - ${
-            moment(preFillFilters.endDate).isSame(moment(), 'day') ? 'Today' : moment(preFillFilters.endDate)?.format('DD MMM\' YY')
-          }`
-        }
+            ...filter,
+            title: `${moment(preFillFilters.startDate)?.format("DD MMM' YY")} - ${
+              moment(preFillFilters.endDate).isSame(moment(), 'day') ? 'Today' : moment(preFillFilters.endDate)?.format("DD MMM' YY")
+            }`
+          }
         : filter
     )
   }, [preFillFilters])
@@ -248,15 +257,16 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
   }, [filterDetails])
 
   const onSessionListItemPressed = useCallback(
-    (data) => () => {
+    (data, currentFilters, endTime) => () => {
       createGAEvent(GA_EVENT_NAMES.SESSION_CARD_CLICKED, {
         screenName: isTournament ? GA_SCREEN_NAMES.TOURNAMENTS : GA_SCREEN_NAMES.CASH_GAME
       })
       navigation.navigate(ScreensMap.SessionDetails.name, {
         isTournament,
         sessionData: JSON.stringify(data),
-        start_date: filters.startDate ?? preFillFilters.startDate,
-        end_date: filters.endDate ?? preFillFilters.endDate
+        start_date: currentFilters.startDate ?? preFillFilters.startDate,
+        end_date: currentFilters.endDate ?? preFillFilters.endDate,
+        sessionEndTime: endTime
       })
     },
     []
@@ -288,9 +298,16 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
 
   const renderItem = ({ item, index }: { item: SessionData; index: number }): React.ReactElement => {
     const isLastItem = index === gameSessionData.length - 1
+
     return (
-      <View style={isLastItem ? [styles.ListComponent, styles.LastItemContainer] : styles.ListComponent}>
-        {!!item && <SessionListingCard data={item} isTournament={isTournament} onItemPresss={onSessionListItemPressed(item)} />}
+      <View style={[styles.ListComponent, isLastItem && styles.LastItemContainer]}>
+        {!!item && (
+          <SessionListingCard
+            data={item}
+            isTournament={isTournament}
+            onItemPresss={onSessionListItemPressed(item, filters, sessionEndTime)}
+          />
+        )}
       </View>
     )
   }
@@ -303,6 +320,7 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
       infoBoxes={sessionsInfoBoxData}
       showHomeDetailsContainer={false}
       customHomeDetailCardStyle={styles.Padding}
+      boxContainerStyle={{ flex: 1 }}
     />
   )
 
@@ -318,6 +336,8 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
         shouldShowHandsLabel={false}
         onHandleExpand={onClickExpanded}
         isExpanded={false}
+        isEVchartClicked={isEVchartClicked}
+        sessionEndTime={sessionEndTime}
       />
       <MyCustomHeader
         sessionCount={totalSessionsCount}

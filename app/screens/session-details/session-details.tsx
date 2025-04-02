@@ -22,8 +22,8 @@ const transformHandData = (item: HandRecord) => ({
   sessionId: item._source.session_id,
   handId: String(item._source?.hand_id),
   startDateTime: item._source?.hand_start_time,
-  playerCards: item._source?.player_cards,
-  tableCards: item._source?.community_cards,
+  playerCards: transformCardMapping(item._source?.player_cards),
+  tableCards: transformCardMapping(item._source?.community_cards),
   tableRitCards: [],
   doubleBoardCards: [],
   winLoss: item._source?.profit_loss,
@@ -33,11 +33,12 @@ const transformHandData = (item: HandRecord) => ({
   bombAnte: item._source?.bomb_ante,
   isHandTagged: item._source?.is_hand_tagged,
   isBombPot: item._source?.is_bomb_pod,
-  is_tournament: item._source?.is_tournament
+  is_tournament: item._source?.is_tournament,
+  profit_loss_bb: item._source?.profit_loss_bb
 })
 
 interface SessionDetailsParams {
-  params: { isTournament: boolean; sessionData: string; start_date: string; end_date: string }
+  params: { isTournament: boolean; sessionData: string; start_date: string; end_date: string; sessionEndTime?: number }
 }
 
 const FILTER_MODAL_OPTIONS = [
@@ -82,7 +83,8 @@ const HANDS_PAGE_SIZE = 10
 export const SessionDetails: React.FC = () => {
   const { selectedValue, ModalComponent, openModal } = useSelectionModal({ options: FILTER_MODAL_OPTIONS, title: 'Select to Sort' })
   const route = useRoute() as SessionDetailsParams
-  const { isTournament, sessionData: stringifiedSessionData, start_date, end_date } = route.params || {}
+  const [isEVchartClicked, setIsEVchartClicked] = useState(false)
+  const { isTournament, sessionData: stringifiedSessionData, start_date, end_date, sessionEndTime } = route.params || {}
   const [isExpanded, setIsExpanded] = useState(false)
   const isWeb = getIsWeb()
   type NavigationType = NativeStackNavigationProp<RootStackParamList, 'SessionDetails'>
@@ -91,7 +93,7 @@ export const SessionDetails: React.FC = () => {
   const sessionData = JSON.parse(stringifiedSessionData) || {}
 
   const screenName = isTournament ? GA_SCREEN_NAMES.TOURNAMENTS_SESSION_DETAILS : GA_SCREEN_NAMES.CASH_GAME_SESSION_DETAILS
-  
+
   // Hand List API call
   const fetchHandsList = async ({ pageParam }): Promise<HandDetailsResponse> => {
     const sortingParams = getSortingParams(selectedValue)
@@ -100,7 +102,7 @@ export const SessionDetails: React.FC = () => {
       session_id: sessionData?.session_id,
       from: pageParam,
       size: HANDS_PAGE_SIZE,
-      session_end_time: Date.now(),
+      session_end_time: sessionData?.session_end_time || Date.now(),
       ...sortingParams
     })
     return result?.msg?.[0] as HandDetailsResponse
@@ -172,8 +174,8 @@ export const SessionDetails: React.FC = () => {
 
     const handData = transformHandData(item)
     return (
-      <View style={isLastItem ? [styles.HandListItem, styles.LastItemContainer] : styles.HandListItem}>
-        <HandListingCard data={handData} showHandPlayIcon={true} isWeb={isWeb} screenName={screenName} />
+      <View style={[styles.HandListItem, isLastItem && styles.LastItemContainer]}>
+        <HandListingCard data={handData} showHandPlayIcon={true} isWeb={isWeb} isTournament={isTournament} screenName={screenName} />
       </View>
     )
   }, [])
@@ -215,7 +217,11 @@ export const SessionDetails: React.FC = () => {
     if ((!isHandsListLoading && hasNextPage) || (!isTournamentHandsListLoading && hasTournamentNextPage)) return <ListShimmerCardLoader />
   }, [hasNextPage, isHandsListLoading, hasTournamentNextPage, isTournamentHandsListLoading])
 
-  const onClickExpanded = (value) => {
+  const onClickShrink = (data) => {
+    setIsEVchartClicked(data)
+  }
+
+  const onClickExpanded = (value, isEvChart) => {
     navigation.navigate(ScreensMap.FullScreenChart.name, {
       sessionId: sessionData?.session_id,
       tournamentId: sessionData?.tournament_id,
@@ -225,7 +231,10 @@ export const SessionDetails: React.FC = () => {
       isTournament,
       handsCount: totalHandsCount || 0,
       setIsExpanded,
-      shouldShowHandsLabel: true
+      shouldShowHandsLabel: true,
+      isEVchartClicked: isEvChart,
+      onClickShrink,
+      sessionEndTime
     })
     setIsExpanded(value)
   }
@@ -244,6 +253,9 @@ export const SessionDetails: React.FC = () => {
         endDate={end_date}
         isExpanded={false}
         onHandleExpand={onClickExpanded}
+        isEVchartClicked={isEVchartClicked}
+        sessionEndTime={sessionEndTime}
+        graphType="hands"
         screenName={isTournament ? GA_SCREEN_NAMES.TOURNAMENTS_SESSION_DETAILS : GA_SCREEN_NAMES.CASH_GAME_SESSION_DETAILS}
       />
       <ListHeader count={totalHandsCount} />

@@ -10,11 +10,12 @@ import DraggableFlatList from 'react-native-draggable-flatlist'
 import WebModal from '../../../../components/web-modal'
 import { Device } from '@poker-shots/utils'
 import classes from './reorder-modal.module.css'
+import { GAME_TYPES } from '../../analyse-tagged-hands.props'
 
 const isWeb = Device.isWeb
 
 export const ReorderModal = (props) => {
-  const { data, closeModal, isFetching = false } = props
+  const { data, closeModal, isFetching = false, selectedGameType } = props
 
   const [isEditModalOpen, setIsEditModalOpen] = useState(false)
   const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false)
@@ -49,7 +50,11 @@ export const ReorderModal = (props) => {
 
   const reorderUserTags = async (): Promise<EditTagResponse> => {
     const tagOrderIds = draggableData.map((tag) => tag?.tag_id)
-    const payload = { user_id: AppConfig.userId, tag_order: tagOrderIds }
+    const payload = {
+      user_id: AppConfig.userId,
+      tag_order: tagOrderIds,
+      hand_type: selectedGameType === GAME_TYPES.CASH_GAME ? 'cash' : 'tour'
+    }
     if (draggableData) {
       const result = await Api.reorderUserTags(payload)
       setPrevData(draggableData)
@@ -78,6 +83,7 @@ export const ReorderModal = (props) => {
       const result = await Api.editUserTag({
         user_id: AppConfig.userId,
         tag_id: tagState.editingTag.tag_id,
+        hand_type: selectedGameType === GAME_TYPES.CASH_GAME ? 'cash' : 'tour',
         tag_name: tagState.newTagName
       })
       return result?.msg as EditTagResponse
@@ -107,7 +113,8 @@ export const ReorderModal = (props) => {
       })
       const result = await Api.deleteUserTag({
         user_id: AppConfig.userId,
-        tag_id: tagState.deletingTag.tag_id
+        tag_id: tagState.deletingTag.tag_id,
+        hand_type: selectedGameType === GAME_TYPES.CASH_GAME ? 'cash' : 'tour'
       })
       return result?.msg as EditTagResponse
     }
@@ -198,29 +205,41 @@ export const ReorderModal = (props) => {
     return (
       <View key={index} style={styles.TagItem}>
         <View style={styles.TagNameContainer}>
-          <CustomImage source={getImage('tag_icon')} resizeMode="contain" style={styles.TagIcon} />
+          <CustomImage source={getImage(!isInternalTag ? 'tag_icon' : 'pb_logo')} resizeMode="contain" style={styles.TagIcon} />
           <Text style={styles.TagText}>{updatedTitle}</Text>
         </View>
         <View style={styles.ActionContainer}>
           <CustomTouchableOpacity
-            style={[styles.ActionButton, isInternalTag && styles.DisabledSVG]}
+            style={styles.ActionButton}
             onPress={() => {
               setIsEditModalOpen(true)
               return handleTagUpdates(item, 'edit')
             }}
             disabled={isInternalTag}
           >
-            <CustomImage source={getImage('edit_icon')} resizeMode="contain" style={styles.TagIcon} />
+            {isInternalTag ? (
+              <View style={styles.IconContainer}>
+                <SVGS.DisabledEditIcon />
+              </View>
+            ) : (
+              <CustomImage source={getImage('edit_icon')} resizeMode="contain" style={styles.TagIcon} />
+            )}
           </CustomTouchableOpacity>
           <CustomTouchableOpacity
-            style={[styles.ActionButton, isInternalTag && styles.DisabledSVG]}
+            style={styles.ActionButton}
             onPress={() => {
               setIsDeleteModalOpen(true)
               return handleTagUpdates(item, 'delete')
             }}
             disabled={isInternalTag}
           >
-            <CustomImage source={getImage('delete_icon')} resizeMode="contain" style={styles.TagIcon} />
+            {isInternalTag ? (
+              <View style={styles.IconContainer}>
+                <SVGS.DisabledDeleteIcon />
+              </View>
+            ) : (
+              <CustomImage source={getImage('delete_icon')} resizeMode="contain" style={styles.TagIcon} />
+            )}
           </CustomTouchableOpacity>
           <CustomTouchableOpacity style={styles.DragButton} onPressIn={drag}>
             <SVGS.DragIcon />
@@ -246,42 +265,38 @@ export const ReorderModal = (props) => {
   }
 
   const hasChanged = JSON.stringify(prevData) !== JSON.stringify(draggableData)
-  if (isFetching){
-    return (
-      <ListShimmerCardLoader />
-    )
+  if (isFetching) {
+    return <ListShimmerCardLoader />
   }
   return (
     <View style={{ $$css: true, _: classes.reorderModalContainerWrapper }}>
-      {isWeb
-        ? (
-          <ScrollView>
-            <DraggableFlatList
-              data={draggableData || []}
-              renderItem={renderItem}
-              activationDistance={10}
-              onDragEnd={({ data }) => setDraggableData(data)}
-              keyExtractor={(item, index) => `${index}_${item.id}`}
-              contentContainerStyle={styles.TagContainer}
-              showsVerticalScrollIndicator={false}
-              ListEmptyComponent={EmptyView}
-            />
-          </ScrollView>
-        )
-        : (
-          <View>
-            <DraggableFlatList
-              data={draggableData || []}
-              renderItem={renderItem}
-              activationDistance={10}
-              onDragEnd={({ data }) => setDraggableData(data)}
-              keyExtractor={(item, index) => `${index}_${item.id}`}
-              contentContainerStyle={styles.TagContainer}
-              showsVerticalScrollIndicator={false}
-              ListEmptyComponent={EmptyView}
-            />
-          </View>
-        )}
+      {isWeb ? (
+        <ScrollView>
+          <DraggableFlatList
+            data={draggableData || []}
+            renderItem={renderItem}
+            activationDistance={10}
+            onDragEnd={({ data }) => setDraggableData(data)}
+            keyExtractor={(item, index) => `${index}_${item.id}`}
+            contentContainerStyle={styles.TagContainer}
+            showsVerticalScrollIndicator={false}
+            ListEmptyComponent={EmptyView}
+          />
+        </ScrollView>
+      ) : (
+        <View>
+          <DraggableFlatList
+            data={draggableData || []}
+            renderItem={renderItem}
+            activationDistance={10}
+            onDragEnd={({ data }) => setDraggableData(data)}
+            keyExtractor={(item, index) => `${index}_${item.id}`}
+            contentContainerStyle={styles.TagContainer}
+            showsVerticalScrollIndicator={false}
+            ListEmptyComponent={EmptyView}
+          />
+        </View>
+      )}
 
       <View style={styles.ButtonContainer}>
         <View style={styles.ModalButtonInnerContainer}>

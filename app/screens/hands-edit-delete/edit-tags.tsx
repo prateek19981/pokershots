@@ -1,16 +1,17 @@
-import { CustomImage, CustomTouchableOpacity, EmptyMessage, LoaderView, ScreenHeader } from '@poker-shots/components'
+import { CustomImage, CustomTouchableOpacity, EmptyMessage, ListShimmerCardLoader, LoaderView, ScreenHeader } from '@poker-shots/components'
 import React, { useCallback, useEffect, useState } from 'react'
 import { View, Text, TextInput, Modal, KeyboardAvoidingView, Platform } from 'react-native'
 import { EditTagResponse, Tag } from './edit-tags.props'
 import { Api, AppConfig } from '@poker-shots/services'
-import { useMutation, useQueryClient } from '@tanstack/react-query'
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { getImage, SVGS } from '@poker-shots/assets'
 import { styles } from './edit-tags.style'
 import DraggableFlatList from 'react-native-draggable-flatlist'
 import { useNavigation } from '@react-navigation/native'
+import { AnalyzedTaggedHandsFilterResponse, GAME_TYPES } from '../analyse-tagged-hands/analyse-tagged-hands.props'
 
 export const EditTagsScreen: React.FC = (props) => {
-  const { data, isFetching} = props?.route?.params || {}
+  const { data, selectedGameType } = props?.route?.params || {}
 
   const queryClient = useQueryClient()
   const [tagState, setTagState] = useState({
@@ -21,8 +22,27 @@ export const EditTagsScreen: React.FC = (props) => {
     isDeletingTagLoading: false
   })
 
-  const [draggableData, setDraggableData] = useState(data || [])
-  const [prevData, setPrevData] = useState(data || [])
+  const fetchAnalyzedTaggedHandsFilters = async (): Promise<AnalyzedTaggedHandsFilterResponse> => {
+    const payload = {
+      user_id: AppConfig.userId,
+      hand_type: selectedGameType === GAME_TYPES.CASH_GAME ? 'cash' : 'tour'
+    }
+    const result = await Api.getAnalyzedTaggedHandsFilters(payload)
+    return result?.msg as AnalyzedTaggedHandsFilterResponse
+  }
+
+  const {
+    data: filtersData,
+    isLoading,
+    isFetching,
+    refetch
+  } = useQuery<AnalyzedTaggedHandsFilterResponse>({
+    queryKey: [`analyzed-tagged-hands-filters-${selectedGameType}`],
+    queryFn: fetchAnalyzedTaggedHandsFilters
+  })
+
+  const [draggableData, setDraggableData] = useState(filtersData || [])
+  const [prevData, setPrevData] = useState(filtersData || [])
   const navigation = useNavigation()
 
   const handleTagStateUpdate = (updates: Partial<typeof tagState>) => {
@@ -32,9 +52,9 @@ export const EditTagsScreen: React.FC = (props) => {
   const platformBehaviour = Platform.OS === 'ios' ? 'padding' : 'height'
 
   useEffect(() => {
-    setDraggableData(data || [])
-    setPrevData(data || [])
-  }, [data])
+    setDraggableData(filtersData || [])
+    setPrevData(filtersData || [])
+  }, [filtersData])
 
   const editUserTag = async (): Promise<EditTagResponse> => {
     if (tagState.editingTag) {
@@ -44,7 +64,8 @@ export const EditTagsScreen: React.FC = (props) => {
       const result = await Api.editUserTag({
         user_id: AppConfig.userId,
         tag_id: tagState.editingTag.tag_id,
-        tag_name: tagState.newTagName
+        tag_name: tagState.newTagName,
+        hand_type: selectedGameType === GAME_TYPES.CASH_GAME ? 'cash' : 'tour'
       })
       handleTagStateUpdate({
         isEditingTagLoading: false,
@@ -73,7 +94,8 @@ export const EditTagsScreen: React.FC = (props) => {
       })
       const result = await Api.deleteUserTag({
         user_id: AppConfig.userId,
-        tag_id: tagState.deletingTag.tag_id
+        tag_id: tagState.deletingTag.tag_id,
+        hand_type: selectedGameType === GAME_TYPES.CASH_GAME ? 'cash' : 'tour'
       })
       handleTagStateUpdate({
         isDeletingTagLoading: false,
@@ -106,6 +128,7 @@ export const EditTagsScreen: React.FC = (props) => {
     onSuccess: () => {
       // Refetch the 'get-user-tags' query after the mutation succeeds
       queryClient.invalidateQueries(['get-user-tags'])
+      navigation.goBack()
     }
   })
 
@@ -193,14 +216,26 @@ export const EditTagsScreen: React.FC = (props) => {
             onPress={() => handleTagUpdates(item, 'edit')}
             disabled={isInternalTag}
           >
-            <CustomImage source={getImage('edit_icon')} resizeMode="contain" style={styles.UpdateIcon} />
+            {isInternalTag ? (
+              <View style={styles.IconContainer}>
+                <SVGS.DisabledEditIcon />
+              </View>
+            ) : (
+              <CustomImage source={getImage('edit_icon')} resizeMode="contain" style={styles.UpdateIcon} />
+            )}
           </CustomTouchableOpacity>
           <CustomTouchableOpacity
             style={[styles.ActionButton, isInternalTag && styles.DisabledSVG]}
             onPress={() => handleTagUpdates(item, 'delete')}
             disabled={isInternalTag}
           >
-            <CustomImage source={getImage('delete_icon')} resizeMode="contain" style={styles.UpdateIcon} />
+            {isInternalTag ? (
+              <View style={styles.IconContainer}>
+                <SVGS.DisabledDeleteIcon />
+              </View>
+            ) : (
+              <CustomImage source={getImage('delete_icon')} resizeMode="contain" style={styles.UpdateIcon} />
+            )}
           </CustomTouchableOpacity>
           <CustomTouchableOpacity style={styles.DragButton} onPressIn={drag}>
             <SVGS.DragIcon />
@@ -226,24 +261,24 @@ export const EditTagsScreen: React.FC = (props) => {
   }
 
   const hasChanged = JSON.stringify(prevData) !== JSON.stringify(draggableData)
-
+  if (isFetching) {
+    return <ListShimmerCardLoader />
+  }
   return (
     <View style={styles.Container}>
       <View style={styles.DraggableContainer}>
         <ScreenHeader title={'Edit/Reorder Tags'} />
         <View>
-          {isFetching
-            ? <LoaderView /> :
-            <DraggableFlatList
-              data={draggableData || []}
-              renderItem={renderItem}
-              activationDistance={10}
-              onDragEnd={({ data }) => setDraggableData(data)}
-              keyExtractor={(item, index) => `${index}_${item.id}`}
-              contentContainerStyle={styles.TagContainer}
-              showsVerticalScrollIndicator={false}
-              ListEmptyComponent={EmptyView}
-            />}
+          <DraggableFlatList
+            data={draggableData || []}
+            renderItem={renderItem}
+            activationDistance={10}
+            onDragEnd={({ data }) => setDraggableData(data)}
+            keyExtractor={(item, index) => `${index}_${item.id}`}
+            contentContainerStyle={styles.TagContainer}
+            showsVerticalScrollIndicator={false}
+            ListEmptyComponent={EmptyView}
+          />
         </View>
       </View>
 

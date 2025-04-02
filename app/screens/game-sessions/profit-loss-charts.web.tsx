@@ -1,6 +1,6 @@
 import { Api, AppConfig } from '@poker-shots/services'
 import { useQuery } from '@tanstack/react-query'
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { ProfitLossResponse } from './game-sessions.props'
 import { ButtonTypes, ProfitLossHeader } from './chart-header/chart-header'
 import { SVGS } from '@poker-shots/assets'
@@ -9,7 +9,7 @@ import React from 'react'
 import { Device } from '@poker-shots/utils'
 import moment from 'moment'
 import { styles } from './game-sessions.style'
-import { Text, View } from 'react-native'
+import { Dimensions, Text, View } from 'react-native'
 import { colors } from '@poker-shots/theme'
 import classes from './game-sessions.module.css'
 import { createGAEvent, GA_EVENT_NAMES, GA_FILTER_NAME, GA_SCREEN_NAMES } from '../../utils/ga-events'
@@ -26,6 +26,8 @@ export const ProfitLossChart = ({
   onHandleExpand,
   isExpanded,
   isEvChartData,
+  sessionEndTime,
+  graphType,
   screenName = '',
   filterName = ''
 }: {
@@ -41,6 +43,8 @@ export const ProfitLossChart = ({
   onHandleExpand?: any
   isExpanded?: boolean
   isEvChartData?: boolean
+  sessionEndTime?: number
+  graphType?: string
   screenName?: string
   filterName?: string
 }) => {
@@ -58,18 +62,20 @@ export const ProfitLossChart = ({
     }
   }
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     calculateWidth()
   }, [])
+
   const fetchProfitLossData = async (): Promise<ProfitLossResponse> => {
     const payload = {
       user_id: AppConfig.userId,
       start_date: startDate,
       end_date: endDate,
       ev_chart: isEvChart,
-      graph_type: type,
+      graph_type: graphType || type,
       group_by: isBB ? 'bb' : 'amount',
-      ...(sessionId && { sessionId })
+      session_end_time: sessionEndTime,
+      ...(sessionId && { session_id: sessionId })
     }
     const result = await Api.getProfitLoss(payload)
     return result?.msg as ProfitLossResponse
@@ -101,7 +107,7 @@ export const ProfitLossChart = ({
   const dateRange = useMemo(() => {
     if (startDate && endDate) {
       return `${moment(startDate)?.format('DD MMM')} - ${
-        moment(endDate).isSame(moment(), 'day') ? 'Today' : moment(endDate)?.format('DD MMM\' YY')
+        moment(endDate).isSame(moment(), 'day') ? 'Today' : moment(endDate)?.format("DD MMM' YY")
       }`
     }
     return ''
@@ -118,28 +124,38 @@ export const ProfitLossChart = ({
     }
   })
 
+  const isValidDataset = (datasets) => {
+    if (isEvChartData || datasets.length > 1) {
+      const avGraphData = datasets[0]?.data?.length === 0
+      const evGraphData = datasets[1]?.data?.length === 0
+      return !(avGraphData && evGraphData)
+    }
+    return true
+  }
+
   const isEmptyData = useMemo(() => profitLossData?.labels?.length === 0, [profitLossData])
   const average = useMemo(() => profitLossData?.avgProfitLoss, [profitLossData])
   const totalProfitLoss = useMemo(() => profitLossData?.formattedSumProfitLoss, [profitLossData])
+  const isWinning = totalProfitLoss > 0
   const graphDataSet = useMemo(
     () => ({
       datasets: !(isEvChartData || isEvChart)
         ? [
             {
               data: profitLossData?.graphData?.map((tophand) => parseInt(tophand)) ?? [],
-              color: (opacity = 1) => `rgba(0, 0, 255, ${opacity})`, // Blue Line
+              color: (opacity = 1) => colors.palette.blue04, // Blue Line
               strokeWidth: 1
             }
           ]
         : [
             {
-              data: profitLossData?.avGraphData?.map((tophand) => parseInt(tophand)) ?? [],
-              color: (opacity = 1) => colors.palette.green65, // Green
+              data: profitLossData?.avGraphData?.length > 0 ? profitLossData?.avGraphData?.map((tophand) => parseInt(tophand)) : [],
+              color: (opacity = 1) => colors.palette.blue04, // Green
               strokeWidth: 1
             },
             {
-              data: profitLossData?.evGraphData?.map((tophand) => parseInt(tophand)) ?? [],
-              color: (opacity = 1) => colors.palette.redD5, // Red
+              data: profitLossData?.evGraphData?.length > 0 ? profitLossData?.evGraphData?.map((tophand) => parseInt(tophand)) : [],
+              color: (opacity = 1) => colors.palette.green22, // Red
               strokeWidth: 1
             }
           ],
@@ -157,7 +173,7 @@ export const ProfitLossChart = ({
       ]}
     >
       <Text style={styles.ChartHeaderText}>
-        Profit & Loss: <Text style={styles.ChartHeaderSubText}>{totalProfitLoss}</Text>
+        Profit & Loss: <Text style={isWinning ? styles.ChartHeaderSubTextWin : styles.ChartHeaderSubTextLoss}>{totalProfitLoss}</Text>
       </Text>
     </View>
   )
@@ -190,13 +206,7 @@ export const ProfitLossChart = ({
   }
 
   const ChartComponent = useMemo(() => {
-    console.log('ChartComponent Render:', {
-      isLoading,
-      hasData: !!profitLossData,
-      labelsLength: profitLossData?.labels?.length,
-      isEmptyData
-    })
-    const lineChartWidth = isExpanded ? Device.screenHeight : chartComponentWidth || Device.screenHeight - 330
+    const lineChartWidth = 900
     return isLoading ? (
       <ShimmerCardLoader />
     ) : (
@@ -221,8 +231,9 @@ export const ProfitLossChart = ({
           isEvChart={isEvChart}
           setIsEvChart={onEVChartClick}
           isEvChartData={isEvChartData}
+          endDate={endDate}
         />
-        {isEmptyData ? (
+        {isEmptyData || !isValidDataset(graphDataSet.datasets) ? (
           <EmptyMessage />
         ) : (
           <CustomLineChart

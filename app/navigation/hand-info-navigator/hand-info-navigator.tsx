@@ -4,8 +4,8 @@ import { HandInfoDetails, HandInfoSummary } from '../../screens/hand-info/compon
 import { LoadProgress, TagsDetailsItem } from '@poker-shots/components'
 import { styles, getTopTabBarScreenOptions } from './hand-info-navigator.styles'
 import { Text, View } from 'react-native'
-import { fonts } from '@poker-shots/theme'
 import { createGAEvent, GA_EVENT_NAMES } from '../../utils/ga-events'
+import { colors, fonts } from '@poker-shots/theme'
 
 const Tab = createMaterialTopTabNavigator()
 
@@ -38,7 +38,10 @@ export const HandInfoNavigator = (props: HandInfoNavigatorProps) => {
               <View style={styles.TabBarViewStyle}>
                 <Text style={focused ? styles.TabBarLabelFocused : styles.TabBarLabelNotFocused}>{name}</Text>
               </View>
-            )
+            ),
+            tabBarIndicatorStyle: {
+              backgroundColor: colors.palette.blue67
+            }
           }}
           listeners={{
             tabPress: (e) => {

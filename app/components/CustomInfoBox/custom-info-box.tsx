@@ -19,11 +19,13 @@ export interface InfoBoxItemInterface {
   customInfoBoxValueStyle?: StyleProp<TextStyle>
   isDecorator?: boolean
   valueStyling?: any
+  boxContainerStyle?: StyleProp<TextStyle>
 }
 
 interface CustomInfoBoxProps {
   infoBoxes: Array<InfoBoxItemInterface>
   customInfoBoxesContainerStyle?: StyleProp<ViewStyle>
+  boxContainerStyle?: StyleProp<ViewStyle>
 }
 
 const InfoBoxItem = (props: InfoBoxItemInterface) => {
@@ -39,7 +41,8 @@ const InfoBoxItem = (props: InfoBoxItemInterface) => {
     customInfoBoxValueStyle,
     isTopHand = false,
     isDecorator = false,
-    valueStyling
+    valueStyling,
+    boxContainerStyle
   } = props
 
   const cards: Array<any> = []
@@ -62,7 +65,7 @@ const InfoBoxItem = (props: InfoBoxItemInterface) => {
 
   const customStyles = { height, width, backgroundColor }
   return (
-    <View style={[styles.InfoBox, customStyles, customInfoBoxContainerStyle]}>
+    <View style={[styles.InfoBox, customStyles, customInfoBoxContainerStyle, boxContainerStyle]}>
       <View style={styles.Content}>
         <Text style={[styles.InfoBoxTitle, customInfoBoxTitleStyle]}>{title}</Text>
         {!!chipContent && (
@@ -80,7 +83,7 @@ const InfoBoxItem = (props: InfoBoxItemInterface) => {
 }
 
 export const CustomInfoBox: FC<CustomInfoBoxProps> = (props) => {
-  const { infoBoxes, customInfoBoxesContainerStyle = {} } = props
+  const { infoBoxes, customInfoBoxesContainerStyle = {}, boxContainerStyle = {} } = props
 
   const infoBoxesRows = useMemo(
     () =>
@@ -112,6 +115,7 @@ export const CustomInfoBox: FC<CustomInfoBoxProps> = (props) => {
               customInfoBoxContainerStyle={infoBox?.customInfoBoxContainerStyle}
               customInfoBoxTitleStyle={infoBox?.customInfoBoxTitleStyle}
               customInfoBoxValueStyle={infoBox?.customInfoBoxValueStyle}
+              boxContainerStyle={boxContainerStyle}
             />
           ))}
         </View>
