@@ -10,7 +10,7 @@ export const ChatBotHeader = () => {
   const { showChatbot, setShowChatbot } = useChatbotStore()
   return (
     <View style={styles.HeaderContainer}>
-      <Text style={styles.HeaderTitle}>Ask Baazi</Text>
+      <Text style={styles.HeaderTitle}>Sensei</Text>
       <CustomTouchableOpacity onPress={() => setShowChatbot(!showChatbot)}>
         <SVGS.DownArrow
           width={16}

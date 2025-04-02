@@ -19,6 +19,7 @@ import Markdown from 'react-native-markdown-display'
 import { API_TOKEN } from '../../config/token.ts'
 import { coreEnv } from '../../config/env.prod.ts'
 import { API_PATH } from '@poker-shots/constants'
+import { getIsWeb } from '@poker-shots/utils'
 interface Props {
   route?: ObjectType
   askQuery?: ObjectType
@@ -63,11 +64,14 @@ interface Props {
 export const AskBaaziScreen: React.FC<Props> = ({ route, askQuery }) => {
   const navigation = useNavigation()
   const { messages, handleSend } = useChatComs()
-  const {messages: msg, isConnected, setMessages, isLoading } = useWebSocket()
+  const {messages: msg, setMessages, isLoading } = useWebSocket()
   const { renderChat, processUserResponse } = useChatAdapter()
+  console.log({askQuery})
   const { query } = route?.params ?? {}
-  const {user_id} = query.intentParams
-  const {hand_id} = query.intentParams
+  const {user_id} = getIsWeb() ? askQuery?.intentParams : query.intentParams
+  const {hand_id} = getIsWeb() ? askQuery?.intentParams : query.intentParams
+  console.log({user_id})
+  console.log({hand_id})
   const scrollViewRef = useRef(null)
   const [showCursor, setShowCursor] = useState(false)
   const timeoutRef = useRef<NodeJS.Timeout | null>(null)
@@ -81,14 +85,6 @@ export const AskBaaziScreen: React.FC<Props> = ({ route, askQuery }) => {
       })
 
       console.log('Streaming completed', streamResponse)
-      //setMessages([])
-
-      // Reset the timeout after a successful API call
-      // if (timeoutRef.current) clearTimeout(timeoutRef.current)
-      // timeoutRef.current = setTimeout(() => {
-      //   console.log('No messages received in 30 seconds, closing connection')
-      //   cleanupConnection()
-      // }, 30000) // Increased timeout to 30 seconds
 
     } catch (error) {
       console.error('Error in analysis:', error)
@@ -130,7 +126,7 @@ export const AskBaaziScreen: React.FC<Props> = ({ route, askQuery }) => {
 
   return (
     <View style={styles.Container}>
-      {!Device.isWeb && <ScreenHeader title="Ask Baazi" rightComponent={headerRightComponent} />}
+      {!Device.isWeb && <ScreenHeader title="Sensei" rightComponent={headerRightComponent} />}
       {/* Chat history */}
       {Device.isWeb && <ChatBotHeader />}
       <ScrollView style={{flex: 1}} ref={scrollViewRef} onContentSizeChange={() => scrollViewRef.current?.scrollToEnd({ animated: true })}
