@@ -203,6 +203,7 @@ export const ProfitLossChart = ({
                 customHeader={ChartHeader}
                 average={average}
                 isExpanded={isExpanded}
+                isEvChartData={isEvChartData}
               />
             )}
         </View>

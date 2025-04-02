@@ -81,6 +81,9 @@ const HANDS_PAGE_SIZE = 10
 
 export const SessionDetails: React.FC = () => {
   const { selectedValue, ModalComponent, openModal } = useSelectionModal({ options: FILTER_MODAL_OPTIONS, title: 'Select to Sort' })
+
+  const isFilterChanged = JSON.stringify(selectedValue) !== JSON.stringify('OLDEST_TO_LATEST')
+
   const route = useRoute() as SessionDetailsParams
   const [isEVchartClicked, setIsEVchartClicked] = useState(false)
   const { isTournament, sessionData: stringifiedSessionData, start_date, end_date, sessionEndTime } = route.params || {}
@@ -181,8 +184,8 @@ export const SessionDetails: React.FC = () => {
     <View style={styles.HeaderContainer}>
       <Text style={styles.HeaderTitle}>{`Hands ${count ? `(${count})` : ''}`}</Text>
       <CustomTouchableOpacity onPress={openModal}>
-        <View style={styles.FilterButton}>
-          <Text style={styles.FilterTitle}>{FILTER_MODAL_OPTIONS.find((el) => el.value === selectedValue)?.label}</Text>
+        <View style={[styles.FilterButton, isFilterChanged && styles.ActiveFilterButton]}>
+          <Text style={[styles.FilterTitle, isFilterChanged && styles.ActiveFilterText]}>{FILTER_MODAL_OPTIONS.find((el) => el.value === selectedValue)?.label}</Text>
           <AntDesign size={16} name="down" />
         </View>
       </CustomTouchableOpacity>

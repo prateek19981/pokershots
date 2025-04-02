@@ -85,6 +85,8 @@ export const AnalyseTaggedHands = () => {
   const [selectedFilter, setSelectedFilter] = useState<string[]>([ALL_FILTER.name])
   const sortingModalRef = useRef(null)
   const navigation = useNavigation()
+
+  const isFilterChanged = JSON.stringify(selectedSortCategory) !== JSON.stringify('Oldest to latest')
   const isWeb = getIsWeb()
 
   const fetchAnalyzedTaggedHandsFilters = async (): Promise<AnalyzedTaggedHandsFilterResponse> => {
@@ -182,14 +184,16 @@ export const AnalyseTaggedHands = () => {
 
   const renderListHeaderComponent = () => (
     <>
-      {isHandsLoading ? (
-        <ShimmerCardLoader />
-      ) : (
-        <CustomInfoBox infoBoxes={analyzedHandsInfoBoxData} customInfoBoxesContainerStyle={styles.InfoBoxContinerStyle} />
-      )}
+      {isHandsLoading
+        ? (
+          <ShimmerCardLoader />
+        )
+        : (
+          <CustomInfoBox infoBoxes={analyzedHandsInfoBoxData} customInfoBoxesContainerStyle={styles.InfoBoxContinerStyle} />
+        )}
       <View style={styles.HandsAndSortButtonContainer}>
         <Text style={styles.HandsText}>{`${AnalyseTaggedHandsStatic.HandsText} (${totalHands})`}</Text>
-        <SortingModalButton selectedSortCategory={selectedSortCategory} onSortingModalShow={onSortingModalShow} />
+        <SortingModalButton selectedSortCategory={selectedSortCategory} onSortingModalShow={onSortingModalShow} isFilterChanged={isFilterChanged} />
       </View>
     </>
   )
@@ -218,17 +222,19 @@ export const AnalyseTaggedHands = () => {
       <View style={styles.Container}>
         <ScreenHeader title={AnalyseTaggedHandsStatic.screenHeaderTitle} rightComponent={<ScreenHeaderRightComponent />} />
         <View style={styles.FilterContainer}>
-          {isLoading ? (
-            <LoaderView />
-          ) : (
-            <FilterComponent
-              filterItems={transformAnalyzedTaggedHandsFilters}
-              activeFilter={selectedFilter[0]}
-              onSelect={(filter) => setSelectedFilter(filter)}
-              onGameTypeChange={updateGameType}
-              selectedGameType={selectedGameType}
-            />
-          )}
+          {isLoading
+            ? (
+              <LoaderView />
+            )
+            : (
+              <FilterComponent
+                filterItems={transformAnalyzedTaggedHandsFilters}
+                activeFilter={selectedFilter[0]}
+                onSelect={(filter) => setSelectedFilter(filter)}
+                onGameTypeChange={updateGameType}
+                selectedGameType={selectedGameType}
+              />
+            )}
         </View>
         <View>{renderListHeaderComponent()}</View>
         <CustomFlashList

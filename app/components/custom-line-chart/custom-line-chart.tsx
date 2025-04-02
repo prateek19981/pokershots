@@ -129,7 +129,6 @@ export const CustomLineChart = (props: CustomLineChartProps) => {
           withShadow={withShadow}
           withVerticalLines={false}
           style={customChartStyle}
-          getDotColor={() => colors.palette.blue04}
           decorator={decorator(chartWidth, chartHeight, datasets, average)}
         />
       </ScrollView>

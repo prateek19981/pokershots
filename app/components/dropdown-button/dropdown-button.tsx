@@ -29,7 +29,7 @@ interface AnimatedDropdownButtonProps {
 
 const customProps = {
   dropDownHeight: 'auto',
-  dropDownWidth: 190
+  dropDownWidth: 160
 }
 
 export const DropdownButton = (props: AnimatedDropdownButtonProps) => {
@@ -60,12 +60,15 @@ export const DropdownButton = (props: AnimatedDropdownButtonProps) => {
   const renderPopover = () => (
     <View style={styles.DropDownContentContainer}>
       {dropDownData.map(({ key, title, label }, index) => {
-        const isSelected = form[key]
+        const isSelectedOption = form[key] || form === key
+        const isFirstOption = index === 0
+        const isLastOption = dropDownData.length - 1 === index
+
         return (
           <CustomTouchableOpacity
             key={`key-${index}`}
-            style={styles.DropDownItem}
-            onPress={() => onPressApplyFilter(true, isSelected, key)}
+            style={[styles.DropDownItem, isSelectedOption && styles.selectedContainer, isFirstOption && styles.selectedTopContainer, isLastOption && styles.selectedBottomContainer]}
+            onPress={() => onPressApplyFilter(true, isSelectedOption, key)}
           >
             <Text style={styles.SelectionTitle}>{title}</Text>
           </CustomTouchableOpacity>
@@ -79,7 +82,7 @@ export const DropdownButton = (props: AnimatedDropdownButtonProps) => {
       ref={tooltipRef}
       skipAndroidStatusBar={true}
       containerStyle={styles.DropDownContainer}
-      backgroundColor={colors.palette.blue04}
+      backgroundColor='#FFF'
       overlayColor={colors.palette.transparent}
       popover={renderPopover()}
       closeOnlyOnBackdropPress={true}

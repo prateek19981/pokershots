@@ -8,14 +8,15 @@ import { CustomTouchableOpacity } from '../custom-touchable-opacity'
 interface ISortingModalButton {
   selectedSortCategory: any
   onSortingModalShow: () => void
+  isFilterChanged?: boolean
 }
 
 export const SortingModalButton = (props: ISortingModalButton) => {
-  const { selectedSortCategory, onSortingModalShow } = props
+  const { selectedSortCategory, onSortingModalShow, isFilterChanged = false } = props
 
   return (
-    <CustomTouchableOpacity style={styles.Container} onPress={onSortingModalShow}>
-      <Text style={styles.ButtonText}>{selectedSortCategory}</Text>
+    <CustomTouchableOpacity style={[styles.Container, isFilterChanged && styles.ActiveContainer]} onPress={onSortingModalShow}>
+      <Text style={[styles.ButtonText, isFilterChanged && styles.ActiveButtontext]}>{selectedSortCategory}</Text>
       <Icon name={'table-arrow-down'} size={12} />
     </CustomTouchableOpacity>
   )
