@@ -23,8 +23,6 @@ interface WebSocketProviderProps {
   children: React.ReactNode
 }
 
-
-
 export const WebSocketProvider: React.FC<WebSocketProviderProps> = ({
   token,
   channel,
@@ -39,6 +37,7 @@ export const WebSocketProvider: React.FC<WebSocketProviderProps> = ({
   const centrifugeClientRef = useRef<Centrifuge | null>(null)
   const subscriptionRef = useRef<Subscription | null>(null)
   const timeoutRef = useRef<NodeJS.Timeout | null>(null)
+  const [isLoading, setIsLoading] = useState(true)
 
   // Function to clean up WebSocket connection
   const cleanupConnection = () => {
@@ -80,6 +79,8 @@ export const WebSocketProvider: React.FC<WebSocketProviderProps> = ({
     subscription.on('publication', (ctx) => {
       if (ctx.data?.content) {
         //setMessages((prev) => [...prev, ctx.data.content])
+        console.log('published___', ctx.data)
+        setIsLoading(true)
         msgRef.current += ctx.data.content
 
         // Reset the timeout each time a message is received
@@ -90,8 +91,9 @@ export const WebSocketProvider: React.FC<WebSocketProviderProps> = ({
         setTimeout( () => {
           const msg = msgRef.current
           msgRef.current = ''
-          setMessages((prevMessages) => [...prevMessages, ...msg]) // Keep last 10 messages
-        }, 10)
+          setMessages((prevMessages) => { setIsLoading(false); return [...prevMessages, ...msg]})
+
+        }, 5)
 
       }
     })
@@ -128,7 +130,7 @@ export const WebSocketProvider: React.FC<WebSocketProviderProps> = ({
   // }, [])
 
   return (
-    <WebSocketContext.Provider value={{ messages, isConnected }}>
+    <WebSocketContext.Provider value={{ messages, isConnected, setMessages, isLoading }}>
       {children}
     </WebSocketContext.Provider>
   )
