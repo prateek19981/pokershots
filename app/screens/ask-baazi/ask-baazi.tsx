@@ -16,6 +16,9 @@ import { useRef } from 'react'
 import axios from 'axios'
 import AnimatedCursor from 'react-animated-cursor'
 import Markdown from 'react-native-markdown-display'
+import { API_TOKEN } from '../../config/token.ts'
+import { coreEnv } from '../../config/env.prod.ts'
+import { API_PATH } from '@poker-shots/constants'
 interface Props {
   route?: ObjectType
   askQuery?: ObjectType
@@ -63,20 +66,18 @@ export const AskBaaziScreen: React.FC<Props> = ({ route, askQuery }) => {
   const {messages: msg, isConnected, setMessages, isLoading } = useWebSocket()
   const { renderChat, processUserResponse } = useChatAdapter()
   const { query } = route?.params ?? {}
+  const {user_id} = query.intentParams
+  const {hand_id} = query.intentParams
   const scrollViewRef = useRef(null)
   const [showCursor, setShowCursor] = useState(false)
   const timeoutRef = useRef<NodeJS.Timeout | null>(null)
   console.log('prateek', msg)
   const handleStreamRequest = async () => {
-    const token = 'eyJhbGciOiJSUzI1NiIsImtpZCI6ImE5ZGRjYTc2YzEyMzMyNmI5ZTJlODJkOGFjNDg0MWU1MzMyMmI3NmEiLCJ0eXAiOiJKV1QifQ.eyJuYW1lIjoic21vb3RoRW50cnk5OTIwIiwiY3N0X3VpZCI6IjQ5MTE5OTUiLCJjc3RfcGFydG5lcl9pZCI6MTAwMDEsImNzdF9zZiI6NCwiY3N0X2F1dGhfdHlwZSI6ImxvZ2luIiwiY3N0X2RfaWQiOiJjMTJiZjYwYzdiMmYwMTZiMTQyOTE0ZGVmNWM5YjQ4ZDI4MTExY2RkYjRjOTNhZDYzOTRkOTUzOTE0ZTExYTE0IiwiY3N0X3VuYW1lIjoic21vb3RoRW50cnk5OTIwIiwiY3N0X2ZuYW1lIjoiQWlzaHdhcnlhIiwiY3N0X2xuYW1lIjoiR3VwdGEiLCJpc3MiOiJodHRwczovL3NlY3VyZXRva2VuLmdvb2dsZS5jb20vcG9rZXJiYWF6aS0yOWY2YiIsImF1ZCI6InBva2VyYmFhemktMjlmNmIiLCJhdXRoX3RpbWUiOjE3NDM0OTI1MTcsInVzZXJfaWQiOiI0OTExOTk1Iiwic3ViIjoiNDkxMTk5NSIsImlhdCI6MTc0MzU3MzQ2MywiZXhwIjoxNzQzNTc3MDYzLCJlbWFpbCI6ImFpc2h3YXJ5YS5ndXB0YTA0MDQ5NUBnbWFpbC5jb20iLCJlbWFpbF92ZXJpZmllZCI6dHJ1ZSwicGhvbmVfbnVtYmVyIjoiKzkxOTg3MTIxNzIwNSIsImZpcmViYXNlIjp7ImlkZW50aXRpZXMiOnsiZW1haWwiOlsiYWlzaHdhcnlhLmd1cHRhMDQwNDk1QGdtYWlsLmNvbSJdLCJwaG9uZSI6WyIrOTE5ODcxMjE3MjA1Il19LCJzaWduX2luX3Byb3ZpZGVyIjoiY3VzdG9tIn19.oems_NGGyqh-XcTrDqD5F4miZKA4y7AY5VUmJIq7tu9XY2pmuHqS3zhcpp-GNElvsAW8hjadZEkFdl39_y98d-qj1xkprWRaEDYteRDpXc4oHvp6mMQabQ0b82O5AD1ZBxdlHmNstjjTyzcFd5TFyw3f3nZGQV_DZygKRIFTz7cj2AkKrXBvZxqL3yiYxYXH3VTtt5YKB9oe7bwrfywHkFDL9OMjtkCmOgBE9RthiVwJiqSprmxmDwFAyC9SnAuFhcON980wIxj_RGp0aadK8HixNMQZZUgjBWHg_F7pClIuqiQARrOPgyABOiMxkm13FQXQk48keDW1n66LhIB2JA'
     try {
-      console.log('Streaming API call initiated', token)
-      const userId = '4911995'
-      const handId = '19762980343'
-
-      const streamResponse = await axios.get('https://psa.pokerbaazi.com/ps/v1/ask-baazi/stream-request', {
-        headers: { Authorization: `Bearer ${token}` },
-        params: { user_id: userId, hand_id: handId, model_type: 'bedrock' }
+      console.log('Streaming API call initiated', `${coreEnv.API_BASE_URL}${API_PATH.GET_STREAM_DATA}`)
+      const streamResponse = await axios.get(`${coreEnv.API_BASE_URL}${API_PATH.GET_STREAM_DATA}`, {
+        headers: { Authorization: `Bearer ${API_TOKEN}` },
+        params: { user_id, hand_id, model_type: 'bedrock' }
       })
 
       console.log('Streaming completed', streamResponse)
@@ -134,12 +135,7 @@ export const AskBaaziScreen: React.FC<Props> = ({ route, askQuery }) => {
       {Device.isWeb && <ChatBotHeader />}
       <ScrollView style={{flex: 1}} ref={scrollViewRef} onContentSizeChange={() => scrollViewRef.current?.scrollToEnd({ animated: true })}
       >
-        {/* {msg.map((messageLetter, index) => ( */}
-        {/* <TypingEffect text={msg.join('')} /> */}
         {renderChat({type: 'TEXT', data: msg.join(''), sender: 'test', isLoading})}
-        {/* <Text><Markdown>{msg.join('')}</Markdown></Text> */}
-        {/* // <Text style={{fontSize: 16, fontWeight: 'bold', }} key={index}>{messageLetter}</Text> */}
-        {/* ))} */}
       </ScrollView>
       {/* Chat Input */}
       <View style={styles.InputContainer}><CustomTouchableOpacity activeOpacity={0.5} style={styles.BackButtonContainer} onPress={goBack}><BackIcon /><Text style={styles.BackButtonText}>{TRANSLATIONS.ASK_BAAZI.back_to_menu}</Text></CustomTouchableOpacity><Text style={styles.InfoText}>{TRANSLATIONS.ASK_BAAZI.ask_bazzi_warning}</Text></View></View>

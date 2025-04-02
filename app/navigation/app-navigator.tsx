@@ -18,6 +18,8 @@ import { Device } from '@poker-shots/utils'
 import { SVGS } from '../assets/svgs'
 import Sidebar from './sidebar'
 import { useChatbotStore } from '../store/chatbot-store'
+import { WebSocketProvider } from '../components/web-socket-provider/WebSocketProvider'
+import { API_TOKEN } from '../config/token'
 
 // Bottom Tab Navigator
 const Tab = createBottomTabNavigator()
@@ -214,9 +216,9 @@ export const RootRoutes = () => {
       window.removeEventListener('message', handleAuthTokenEvent)
     }
   }, [])
+  let authToken = ''
 
   useEffect(() => {
-    let authToken = ''
     if (Device.isWeb) {
       const params = new URLSearchParams(window.location.search)
       authToken = params.get('authToken') || ''
@@ -236,14 +238,18 @@ export const RootRoutes = () => {
     return (
       <QueryClientProvider client={queryClient}>
         <GestureHandlerRootView style={styles.rootContainer}>
-          <NavigationContainer
-            linking={{
-              prefixes: ['http://localhost:8081', 'myapp://'], // Customize prefixes as per your app's URL
-              config: WebRoutesConfig
-            }}
-          >
-            <AppNavigator initPokerStack />
-          </NavigationContainer>
+          <WebSocketProvider token={API_TOKEN} modelType={'bedrock'}>
+            <NavigationContainer
+              linking={{
+                prefixes: ['http://localhost:8081', 'myapp://'], // Customize prefixes as per your app's URL
+                config: WebRoutesConfig
+              }}
+            >
+              <AppNavigator initPokerStack webToken={authToken}/>
+            </NavigationContainer>
+
+          </WebSocketProvider>
+
         </GestureHandlerRootView>
       </QueryClientProvider>
     )

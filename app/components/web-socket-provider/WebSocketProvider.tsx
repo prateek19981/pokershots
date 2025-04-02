@@ -3,6 +3,8 @@ import { Centrifuge, Subscription } from 'centrifuge'
 import axios from 'axios'
 import { measure } from 'react-native-reanimated'
 import { Text } from 'react-native-svg'
+import { WEBSOCKET_URL } from '@poker-shots/constants'
+import { AppConfig } from '@poker-shots/services'
 
 // Define WebSocket context data type
 interface WebSocketContextType {
@@ -16,19 +18,12 @@ const WebSocketContext = createContext<WebSocketContextType | undefined>(undefin
 // Define Props for WebSocketProvider
 interface WebSocketProviderProps {
   token: string
-  channel: string
-  userId: string
-  handId: string
   modelType: string
   children: React.ReactNode
 }
 
 export const WebSocketProvider: React.FC<WebSocketProviderProps> = ({
   token,
-  channel,
-  userId,
-  handId,
-  modelType,
   children
 }) => {
   const [messages, setMessages] = useState<string[]>([])
@@ -37,7 +32,19 @@ export const WebSocketProvider: React.FC<WebSocketProviderProps> = ({
   const centrifugeClientRef = useRef<Centrifuge | null>(null)
   const subscriptionRef = useRef<Subscription | null>(null)
   const timeoutRef = useRef<NodeJS.Timeout | null>(null)
-  const [isLoading, setIsLoading] = useState(true)
+  const [isLoadingMessages, setIsLoadingMessages] = useState(true)
+  const channelRef = useRef()
+  console.log('channel', channelRef.current)
+  console.log('token', token)
+
+  useEffect(() => {
+    if (AppConfig?.userId)
+    {
+      channelRef.current = `common:testgpt#${AppConfig.userId}`
+
+    }
+
+  }, [AppConfig.userId])
 
   // Function to clean up WebSocket connection
   const cleanupConnection = () => {
@@ -65,22 +72,22 @@ export const WebSocketProvider: React.FC<WebSocketProviderProps> = ({
 
   // WebSocket logic
   useEffect(() => {
-    if (!token || !channel) return
+    if (!token || !channelRef.current) return
 
     cleanupConnection()
 
-    const centrifuge = new Centrifuge('wss://centrifugo.pokerbaazi.com/connection/websocket')
+    const centrifuge = new Centrifuge(WEBSOCKET_URL)
     centrifugeClientRef.current = centrifuge
     centrifuge.setToken(token)
 
-    const subscription = centrifuge.newSubscription(channel)
+    const subscription = centrifuge.newSubscription(channelRef.current)
     subscriptionRef.current = subscription
 
     subscription.on('publication', (ctx) => {
       if (ctx.data?.content) {
         //setMessages((prev) => [...prev, ctx.data.content])
         console.log('published___', ctx.data)
-        setIsLoading(true)
+        setIsLoadingMessages(true)
         msgRef.current += ctx.data.content
 
         // Reset the timeout each time a message is received
@@ -91,7 +98,7 @@ export const WebSocketProvider: React.FC<WebSocketProviderProps> = ({
         setTimeout( () => {
           const msg = msgRef.current
           msgRef.current = ''
-          setMessages((prevMessages) => { setIsLoading(false); return [...prevMessages, ...msg]})
+          setMessages((prevMessages) => { setIsLoadingMessages(false); return [...prevMessages, ...msg]})
 
         }, 5)
 
@@ -123,14 +130,10 @@ export const WebSocketProvider: React.FC<WebSocketProviderProps> = ({
     centrifuge.connect()
 
     return cleanupConnection
-  }, [token, channel])
-
-  // useEffect(() => {
-  //   handleStreamRequest()
-  // }, [])
+  }, [token, channelRef.current])
 
   return (
-    <WebSocketContext.Provider value={{ messages, isConnected, setMessages, isLoading }}>
+    <WebSocketContext.Provider value={{ messages, isConnected, setMessages, isLoadingMessages }}>
       {children}
     </WebSocketContext.Provider>
   )
