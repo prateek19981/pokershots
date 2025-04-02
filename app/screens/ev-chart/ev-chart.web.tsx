@@ -30,7 +30,7 @@ import { buyInFilterValues } from '../../components/sorting-filter-modal/sorting
 import { FilterButton } from '@poker-shots/components'
 import { ScrollView } from 'react-native-gesture-handler'
 import WebHeader from '../../components/web-header'
-import { GA_SCREEN_NAMES, GA_FILTER_NAME } from '../../utils/ga-events'
+import { GA_SCREEN_NAMES, GA_FILTER_NAME, createGAEvent, GA_EVENT_NAMES } from '../../utils/ga-events'
 
 const useFilterStore = create<FilterStore>()(
   immer((set) => ({
@@ -110,6 +110,11 @@ const MyCustomHeader = ({
             }}
             onPress={() => {
               updateValue('', !sortingFilterState[filterValue.key], filterValue.key)
+              createGAEvent(GA_EVENT_NAMES.BUTTON_CLICKED, {
+                filterName: GA_FILTER_NAME.MINI_GAME_TYPE_FILTER,
+                filterValue: filterValue.key,
+                screenName: GA_SCREEN_NAMES.EV_CHART
+              })
             }}
             title={filterValue.title}
             iconPosition={'right'}
@@ -258,6 +263,7 @@ export const EvChartsScreen: React.FC<IEVChart> = ({ route }) => {
 
   const onSessionListItemPressed = useCallback(
     (data, currentFilters) => () => {
+      createGAEvent(GA_EVENT_NAMES.SESSION_CARD_CLICKED, { screenName: GA_SCREEN_NAMES.EV_CHART })
       navigation.navigate(ScreensMap.SessionDetails.name, {
         isTournament,
         sessionData: JSON.stringify(data),

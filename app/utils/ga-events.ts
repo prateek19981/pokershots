@@ -10,7 +10,9 @@ export const createGAEvent = (eventName: string, eventParams: any) => {
       platform: Platform.OS
     }
   }
-  console.log('# : createGAEvent ::', gaEventData)
+
+  window.parent.postMessage(gaEventData)
+  // console.log('# : createGAEvent ::', gaEventData)
 }
 
 // Common event names
@@ -30,10 +32,12 @@ export const GA_EVENT_NAMES = {
   EV_CHART_SHOW_CLICKED: 'ev_chart_show_clicked',
   EXPAND_EV_CHART_BUTTON_CLICKED: 'ps_expand_ev_chart',
   FAQ_TAB_CLICKED: 'ps_faqs_tab_clicked',
+  FILTER_BUTTON_CLICKED: 'ps_filter_button_clicked',
   HAND_CARD_CLICKED: 'ps_hand_card_clicked',
   HAND_ID_COPY_CLICKED: 'ps_hand_id_copy_clicked',
   HAND_ID_INFO_TAB_CLICKED: 'ps_hand_id_info_tab_clicked',
   PLAYER_CARD_CLICKED: 'ps_player_card',
+  RESET_BUTTON_CLICKED: 'ps_reset_button_clicked',
   SESSION_CARD_CLICKED: 'ps_session_card_clicked',
   SIDEBAR_ITEM_CLICKED: 'ps_sidebar_item_clicked',
   SIDEBAR_SUBMENU_ITEM_CLICKED: 'ps_sidebar_submenu_item_clicked',
@@ -72,6 +76,7 @@ export const GA_FILTER_NAME = {
   CASH_GAMES_TOURNAMENT_TAB: 'cash_games_tournament_tab',
   EV_CHART_SHOW: 'ev_chart_show',
   GAME_TYPE_FILTER: 'Game_Type_filter',
+  MINI_GAME_TYPE_FILTER: 'Mini_Game_Type_filter',
   OPPONENTS_CAREER_TAB: 'opponents_career_tab',
   PERIOD: 'period',
   PREFLOP_RANGE_MODAL: 'preflop_range_modal',

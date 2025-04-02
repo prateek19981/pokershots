@@ -69,10 +69,20 @@ const MyCustomHeader = ({
   showFilters?: () => void
 }): React.ReactElement => {
   const isFilterActive = filterCount > 0
+
+  const onPressFilterButton = () => {
+    if (showFilters) {
+      showFilters()
+      createGAEvent(GA_EVENT_NAMES.FILTER_BUTTON_CLICKED, {
+        screenName: GA_SCREEN_NAMES.CASH_GAME
+      })
+    }
+  }
+
   return (
     <View style={styles.HeaderContainer}>
       <Text style={styles.HeaderTitle}>{`Sessions (${sessionCount})`}</Text>
-      <CustomTouchableOpacity onPress={showFilters}>
+      <CustomTouchableOpacity onPress={onPressFilterButton}>
         <View style={[styles.FilterButton, isFilterActive && styles.ActiveFilterButton]}>
           <SimpleLineIcons
             name="equalizer"

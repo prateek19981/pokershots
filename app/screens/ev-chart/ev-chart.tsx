@@ -36,7 +36,7 @@ import moment from 'moment'
 import { Device } from '@poker-shots/utils'
 import { Shadow } from 'react-native-shadow-2'
 import { colors } from '@poker-shots/theme'
-import { GA_FILTER_NAME, GA_SCREEN_NAMES } from '../../utils/ga-events'
+import { createGAEvent, GA_EVENT_NAMES, GA_FILTER_NAME, GA_SCREEN_NAMES } from '../../utils/ga-events'
 
 const INFO_BOX_WIDTH = (Device.screenWidth - 48) / 2
 const INFO_BOX_HEIGHT = 85
@@ -68,10 +68,18 @@ const MyCustomHeader = ({
   showFilters?: () => void
 }): React.ReactElement => {
   const isFilterActive = filterCount > 0
+
+  const onPressFilterButton = () => {
+    if (showFilters) {
+      showFilters()
+      createGAEvent(GA_EVENT_NAMES.FILTER_BUTTON_CLICKED, { screenName: GA_SCREEN_NAMES.EV_CHART })
+    }
+  }
+
   return (
     <View style={styles.HeaderContainer}>
       <Text style={styles.HeaderTitle}>{`Sessions (${sessionCount})`}</Text>
-      <CustomTouchableOpacity onPress={showFilters}>
+      <CustomTouchableOpacity onPress={onPressFilterButton}>
         <View style={[styles.FilterButton, isFilterActive && styles.ActiveFilterButton]}>
           <SimpleLineIcons
             name="equalizer"
@@ -242,6 +250,7 @@ export const EvChartsScreen: React.FC<IEVChart> = ({ route }) => {
 
   const onSessionListItemPressed = useCallback(
     (data, currentFilters) => () => {
+      createGAEvent(GA_EVENT_NAMES.SESSION_CARD_CLICKED, { screenName: GA_SCREEN_NAMES.EV_CHART })
       navigation.navigate(ScreensMap.SessionDetails.name, {
         isTournament,
         sessionData: JSON.stringify(data),
