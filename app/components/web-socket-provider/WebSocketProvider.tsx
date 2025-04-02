@@ -68,8 +68,6 @@ export const WebSocketProvider: React.FC<WebSocketProviderProps> = ({
     setIsConnected(false)
   }
 
-  // Function to handle the axios streaming call
-
   // WebSocket logic
   useEffect(() => {
     if (!token || !channelRef.current) return
@@ -90,11 +88,6 @@ export const WebSocketProvider: React.FC<WebSocketProviderProps> = ({
         setIsLoadingMessages(true)
         msgRef.current += ctx.data.content
 
-        // Reset the timeout each time a message is received
-        // if (timeoutRef.current) clearTimeout(timeoutRef.current){
-        //   timeoutRef.current = setTimeout(cleanupConnection, 30000)
-
-        // }
         setTimeout( () => {
           const msg = msgRef.current
           msgRef.current = ''
@@ -139,7 +132,6 @@ export const WebSocketProvider: React.FC<WebSocketProviderProps> = ({
   )
 }
 
-// Custom hook to use WebSocket context
 export const useWebSocket = (): WebSocketContextType => {
   const context = useContext(WebSocketContext)
   if (!context) {
