@@ -1,11 +1,14 @@
+import AnimatedCursor from 'react-animated-cursor'
 import MessageBubble from '../components/MessageBubble'
 import { OptionCard, OptionItem } from '../components/OptionCard'
 import { CHAT_TYPE } from '../constants'
 import Markdown from 'react-native-markdown-display'
+import ChatLoading from '../../hand-info/components/chat-loading'
+import { useEffect, useState } from 'react'
 
 export const useChatAdapter = () => {
-  const renderChat = (chatItemData, onChatPress) => {
-    const { type, data, sender } = chatItemData ?? {}
+  const renderChat = (chatItemData, onChatPress = () => {}) => {
+    const { type, data, sender, isLoading } = chatItemData ?? {}
     switch (type) {
       case CHAT_TYPE.OPTIONS_CARD:
         return (<MessageBubble>
@@ -15,7 +18,7 @@ export const useChatAdapter = () => {
         </MessageBubble>)
       case CHAT_TYPE.TEXT:
         return <MessageBubble sender={sender}>
-          <Markdown>{data}</Markdown></MessageBubble>
+          <Markdown>{data}</Markdown>{isLoading &&  <ChatLoading/>}</MessageBubble>
       case CHAT_TYPE.PLAIN_TEXT:
         return <MessageBubble text={data} sender={sender} />
       default:

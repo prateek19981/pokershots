@@ -10,6 +10,7 @@ import { HandInfoDetailsResponse } from '../../types/hand-info-details.type'
 import { FloatingHelpButton } from '../../navigation/app-navigator'
 import { useChatbotStore } from '../../store/chatbot-store'
 import { AskBaaziScreen } from '../ask-baazi'
+import { WebSocketProvider } from '../../components/web-socket-provider/WebSocketProvider'
 
 interface IHandInfo {
   route?: {
@@ -55,7 +56,7 @@ export const HandInfo: React.FC<IHandInfo> = (props) => {
     data: 'analyse hand',
     intent: 'analyze_hand',
     intentParams: {
-      hand_id: handData?.hand_id,
+      hand_id: handData?.handId,
       user_id: AppConfig.userId
     },
     type: CHAT_TYPE.TEXT

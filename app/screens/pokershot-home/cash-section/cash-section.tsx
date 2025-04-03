@@ -54,6 +54,10 @@ export const CashComponentSection: React.FC<CashComponentSectionProps> = ({ sect
         : filters
     })
 
+  const navigateToHandInfo = (data) => {
+    navigation.navigate(ScreensMap.HandInfoScreen.name, { handData: data })
+  }
+
   const getDateRangeLabel = useCallback((data) => {
     if (data.startDate && data.endDate) {
       return `${moment(data.startDate)?.format('DD MMM\' YY')} - ${
@@ -105,6 +109,9 @@ export const CashComponentSection: React.FC<CashComponentSectionProps> = ({ sect
                     isTournament: false
                   })
                 }
+                onPressBanner={() => {
+                  navigateToHandInfo(playerData?.supremeHandBannerData)
+                }}
                 timePlayed={getTimePlayer(playerData)}
                 infoBoxes={getCashInfoBoxData(playerData)}
                 bannerTitle={CURRENT_CARD_BANNER.title}
@@ -155,6 +162,9 @@ export const CashComponentSection: React.FC<CashComponentSectionProps> = ({ sect
                     isLast: true
                   })
                 }
+                onPressBanner={() => {
+                  navigateToHandInfo(playerData?.megaSplashBannerData)
+                }}
                 timePlayed={getTimePlayer(lastWeekPlayerData)}
                 infoBoxes={getCashInfoBoxData(lastWeekPlayerData)}
                 bannerTitle={LAST_CARD_BANNER.title}

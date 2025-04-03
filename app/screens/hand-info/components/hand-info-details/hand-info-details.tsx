@@ -138,7 +138,7 @@ interface DetailProps {
 
 export const HandInfoDetails = (props: DetailProps) => {
   const { tagsDetails = [], handInfoDetails } = props
-  const { big_blind } = handInfoDetails
+  const { big_blind } = handInfoDetails || {}
 
   const flop = {
     tableCards: handInfoDetails?.details?.flop.board_cards,

@@ -11,6 +11,8 @@ import { PokerShotsHomeNavigator } from '../../navigation/pokershots-home-naviga
 import { Section } from './pokershot-home.utils'
 import { getIsWeb } from '@poker-shots/utils'
 import OverViewHeader from '../../components/overview-header'
+import { WebSocketProvider } from '../../components/web-socket-provider/WebSocketProvider'
+import { API_TOKEN } from '../../config/token'
 
 interface PokerShotsHomeProps {
   route: any
@@ -82,12 +84,19 @@ export const PokerShotHome: FC<PokerShotsHomeProps> = (props) => {
       component: () => <CashComponentSection sections={sections} isTournament={true} />
     }
   ]
+  console.log({userDetails})
+  console.log('userId', AppConfig.userId)
+  const channel = `common:testgpt#${AppConfig.userId}`
 
   return (
     <>
       <View style={styles.container}>
         {!getIsWeb() && <ProfileHeader userDetails={userDetails} />}
-        <PokerShotsHomeNavigator tabs={tabs} tabName={tabName} />
+        <WebSocketProvider token={API_TOKEN} channel={channel} modelType='bedrock'>
+          <PokerShotsHomeNavigator tabs={tabs} tabName={tabName} />
+
+        </WebSocketProvider>
+
         {getIsWeb() && <OverViewHeader userDetails={userDetails} />}
       </View>
     </>

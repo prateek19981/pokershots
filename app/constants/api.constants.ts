@@ -40,7 +40,8 @@ export const API_PATH = {
   GET_TOURNAMENT_HAND_DETAIL: '/tournament/v1/tournamenthanddetails',
   GET_ODDS: '/tools/v1/poker-odds',
   GET_ANALYZED_TAGGED_HANDS_FILTERS: 'v1/analyze-tag-hands/filters',
-  GET_ANALYZED_TAGGED_HANDS: 'v1/analyze-tag-hands'
+  GET_ANALYZED_TAGGED_HANDS: 'v1/analyze-tag-hands',
+  GET_STREAM_DATA: '/v1/ask-baazi/stream-request'
 }
 
 // Axios config
@@ -58,6 +59,8 @@ export const API_CONFIG = {
     'Accept': 'application/json'
   }
 }
+
+export const WEBSOCKET_URL = 'wss://centrifugo.pokerbaazi.com/connection/websocket'
 
 export const MAX_RETRY = 2
 

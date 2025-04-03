@@ -184,14 +184,14 @@ export const EditTagsScreen: React.FC = (props) => {
     if (deletingCount === 1) {
       return (
         <Text style={styles.ModalBody}>
-          Removing <Text style={styles.InnerTag}>{`"${deletingTagName}"`}</Text> will permanently delete {deletingCount} hand from the list.
+          Removing <Text style={styles.InnerTag}>{`"${deletingTagName}"`}</Text> will permanently delete {deletingCount} tagged hand from the list.
           Do you want to continue?
         </Text>
       )
     }
     return (
       <Text style={styles.ModalBody}>
-        Removing <Text style={styles.InnerTag}>{`"${deletingTagName}"`}</Text> will permanently delete all {deletingCount} hands from the
+        Removing <Text style={styles.InnerTag}>{`"${deletingTagName}"`}</Text> will permanently delete all {deletingCount} tagged hand(s) from the
         list. Do you want to continue?
       </Text>
     )
@@ -216,26 +216,30 @@ export const EditTagsScreen: React.FC = (props) => {
             onPress={() => handleTagUpdates(item, 'edit')}
             disabled={isInternalTag}
           >
-            {isInternalTag ? (
-              <View style={styles.IconContainer}>
-                <SVGS.DisabledEditIcon />
-              </View>
-            ) : (
-              <CustomImage source={getImage('edit_icon')} resizeMode="contain" style={styles.UpdateIcon} />
-            )}
+            {isInternalTag
+              ? (
+                <View style={styles.IconContainer}>
+                  <SVGS.DisabledEditIcon />
+                </View>
+              )
+              : (
+                <CustomImage source={getImage('edit_icon')} resizeMode="contain" style={styles.UpdateIcon} />
+              )}
           </CustomTouchableOpacity>
           <CustomTouchableOpacity
             style={[styles.ActionButton, isInternalTag && styles.DisabledSVG]}
             onPress={() => handleTagUpdates(item, 'delete')}
             disabled={isInternalTag}
           >
-            {isInternalTag ? (
-              <View style={styles.IconContainer}>
-                <SVGS.DisabledDeleteIcon />
-              </View>
-            ) : (
-              <CustomImage source={getImage('delete_icon')} resizeMode="contain" style={styles.UpdateIcon} />
-            )}
+            {isInternalTag
+              ? (
+                <View style={styles.IconContainer}>
+                  <SVGS.DisabledDeleteIcon />
+                </View>
+              )
+              : (
+                <CustomImage source={getImage('delete_icon')} resizeMode="contain" style={styles.UpdateIcon} />
+              )}
           </CustomTouchableOpacity>
           <CustomTouchableOpacity style={styles.DragButton} onPressIn={drag}>
             <SVGS.DragIcon />

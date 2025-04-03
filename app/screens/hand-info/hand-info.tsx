@@ -35,12 +35,11 @@ export const HandInfo: React.FC<IHandInfo> = (props) => {
   const [fetchingReplayerData, setFetchingReplayerData] = useState(false)
   const [editingTag, setEditingTag] = useState(false)
   const [isTagCreationErrorModalVisible, setIsTagCreationErrorModalVisible] = useState(false)
-
   const fetchHandInfoDetails = async (): Promise<HandInfoDetailsResponse> => {
     const result = await Api.getHandInfoDetails({
-      hand_id: handData?.handId,
+      hand_id: handData?.handId || handData?.hand_id,
       user_id: AppConfig?.userId,
-      big_blind: handData?.bigBlind
+      big_blind: handData?.bigBlind || handData?.big_blind
     })
     return result?.msg as HandInfoDetailsResponse
   }
@@ -138,7 +137,7 @@ export const HandInfo: React.FC<IHandInfo> = (props) => {
       <View style={styles.HandInfoFooter}>
         <CustomTouchableOpacity style={styles.Button} onPress={onAskBaaziBtnPress}>
           <SVGS.RobotIcon fill={colors.palette.lightblue} height={24} width={24} />
-          <Text style={styles.AskBaaziTitle}>Ask Baazi</Text>
+          <Text style={styles.AskBaaziTitle}>Sensei</Text>
         </CustomTouchableOpacity>
         <CustomTouchableOpacity style={[styles.Button, styles.ReplayHandButtonContainer]} onPress={handleHandReplay}>
           {fetchingReplayerData

@@ -63,6 +63,7 @@ export interface AnalyzedTaggedHands {
   ante: number
   isBombPot: boolean
   isHandTagged: boolean
+  profit_loss_bb: number
 }
 
 export interface AggregatedData {

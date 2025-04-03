@@ -129,12 +129,11 @@ export const CustomLineChart = (props: CustomLineChartProps) => {
           withShadow={withShadow}
           withVerticalLines={false}
           style={customChartStyle}
-          getDotColor={() => colors.palette.blue04}
           decorator={decorator(chartWidth, chartHeight, datasets, average)}
         />
       </ScrollView>
       <Text style={[styles.textStyle, styles.containerStyles]}>
-        {sessionCount > 0 ? xTitle : <ActivityIndicator />}
+        {sessionCount >= 0 ? xTitle : <ActivityIndicator />}
       </Text>
     </View>
   )

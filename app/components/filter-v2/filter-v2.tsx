@@ -1,5 +1,5 @@
 import React, { useState, useCallback } from 'react'
-import { ScrollView, ViewStyle } from 'react-native'
+import { ScrollView, View, ViewStyle } from 'react-native'
 import { styles } from './filter-v2.styles'
 import { FilterItem } from '../filter-item/filter-item'
 import { CardView, DropdownButton } from '@poker-shots/components'
@@ -45,7 +45,6 @@ export const FilterComponent: React.FC<FilterComponentProps> = (props) => {
   } = props
 
   const [selectedFilters, setSelectedFilters] = useState<string[]>([])
-  const [gameTypeFilter, setGameTypeFilter] = useState('cashgame')
   const handleGameTypeChange = (filter: any) => {
     const selectedType = Object.keys(filter)[0]
     onGameTypeChange && onGameTypeChange(selectedType)
@@ -81,15 +80,17 @@ export const FilterComponent: React.FC<FilterComponentProps> = (props) => {
   return (
     <CardView style={[styles.Container, containerStyle]}>
       {!!fixedComponent && fixedComponent}
-
-      <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.ScrollContainer}>
+      <View style={styles.DropDownContainer}>
         <DropdownButton
           index={0}
           displayTitle={selectedGameType && selectedGameType === 'tournament' ? 'Tournament' : 'Cash Game'}
           dropDownData={GAME_TYPE_OPTIONS}
-          filterDetails={gameTypeFilter}
+          filterDetails={selectedGameType}
           applyFilter={handleGameTypeChange}
         />
+      </View>
+
+      <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.ScrollContainer}>
         {filterItems?.map((filter: FilterOptions) => (
           <FilterItem
             key={filter.name}

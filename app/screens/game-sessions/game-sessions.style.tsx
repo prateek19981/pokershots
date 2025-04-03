@@ -78,7 +78,9 @@ export const styles = StyleSheet.create({
   },
 
   HeaderContainer: {
+
     padding: Device.verticalScale(8),
+    paddingHorizontal: 16,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
@@ -146,7 +148,7 @@ export const styles = StyleSheet.create({
   ActiveFilterLabel: {
     color: colors.palette.blue04,
     fontSize: 16,
-    fontWeight: '700'
+    fontWeight: '400'
   },
 
   FilterLabel: {
@@ -190,7 +192,10 @@ export const styles = StyleSheet.create({
     fontWeight: '600',
     color: colors.palette.redD5
   },
-
+  IconContainer: {
+    width: 32,
+    height: 32
+  },
   Width: {
     width: '100%'
   },
