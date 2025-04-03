@@ -3,11 +3,14 @@ import classes from './overview-header.module.css'
 import { TriangleView } from '../profile-header'
 import {HEADER} from './overview-header.constants'
 import { openCareerPageForWeb } from '@poker-shots/utils'
+import { fonts } from '@poker-shots/theme'
+import { View } from 'react-native'
+
 export const OverViewHeader = (props) => {
   const {userDetails} = props
   const {profilePicture, skillScore, skillScoreRank, username, scoreDiff, rankDiff} = userDetails
   return <div className={classes.headerContainer}>
-    <div id="left" style={{fontFamily: 'Inter'}}className={classes.left} onClick={openCareerPageForWeb}>
+    <View id="left" style={[{ $$css: true, _: classes.left }, {fontFamily: fonts.regular}]} onClick={openCareerPageForWeb}>
       <div className={classes.poy}>
         <div className={classes.poyTitle}>{HEADER.POY_POINTS}<span className={classes.Value}>{skillScore}</span> <TriangleView changeValue={scoreDiff} /></div>
 
@@ -19,7 +22,7 @@ export const OverViewHeader = (props) => {
         </div>
       </div>
 
-    </div>
+    </View>
     <div id="right" className={classes.right}>
       <div id="img">
         <img src={profilePicture.uri} width={28} height={28}/>
