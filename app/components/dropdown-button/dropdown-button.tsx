@@ -25,6 +25,7 @@ interface AnimatedDropdownButtonProps {
   filterDetails: any
   isGraphQL?: boolean
   applyFilter?: (filter: { [key: string]: any }) => void
+  selectedType?: any
 }
 
 const customProps = {
@@ -41,7 +42,8 @@ export const DropdownButton = (props: AnimatedDropdownButtonProps) => {
     icon = '',
     iconStyle,
     filterDetails = {},
-    applyFilter = null
+    applyFilter = null,
+    selectedType
   } = props
   const [form, setForm] = useState<any>(cloneDeep(filterDetails))
   const [isSelected, setIsSelected] = useState(false)
@@ -60,7 +62,7 @@ export const DropdownButton = (props: AnimatedDropdownButtonProps) => {
   const renderPopover = () => (
     <View style={styles.DropDownContentContainer}>
       {dropDownData.map(({ key, title, label }, index) => {
-        const isSelectedOption = form[key] || form === key
+        const isSelectedOption = form[key] || selectedType === key
         const isFirstOption = index === 0
         const isLastOption = dropDownData.length - 1 === index
 
