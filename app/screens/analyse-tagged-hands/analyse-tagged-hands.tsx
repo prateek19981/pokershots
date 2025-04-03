@@ -141,7 +141,7 @@ export const AnalyseTaggedHands = () => {
     if (!item) return <></>
     return (
       <View style={isLastItem ? styles.LastItemContainer : undefined}>
-        <HandListingCard data={item} showHandPlayIcon={true} isWeb={isWeb} />
+        <HandListingCard data={item} showHandPlayIcon={true} isWeb={isWeb} selectedGameType={selectedGameType} />
       </View>
     )
   }, [])

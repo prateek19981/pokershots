@@ -111,7 +111,9 @@ export const EditTagsScreen: React.FC = (props) => {
 
   const reorderUserTags = async (): Promise<EditTagResponse> => {
     const tagOrderIds = draggableData.map((tag) => tag?.tag_id)
-    const payload = { user_id: AppConfig.userId, tag_order: tagOrderIds }
+    const payload = { user_id: AppConfig.userId,
+      tag_order: tagOrderIds,
+      hand_type: selectedGameType === GAME_TYPES.CASH_GAME ? 'cash' : 'tour' }
     if (draggableData) {
       const result = await Api.reorderUserTags(payload)
       setPrevData(draggableData)
@@ -217,11 +219,7 @@ export const EditTagsScreen: React.FC = (props) => {
             disabled={isInternalTag}
           >
             {isInternalTag
-              ? (
-                <View style={styles.IconContainer}>
-                  <SVGS.DisabledEditIcon />
-                </View>
-              )
+              ? null
               : (
                 <CustomImage source={getImage('edit_icon')} resizeMode="contain" style={styles.UpdateIcon} />
               )}
@@ -231,15 +229,11 @@ export const EditTagsScreen: React.FC = (props) => {
             onPress={() => handleTagUpdates(item, 'delete')}
             disabled={isInternalTag}
           >
-            {isInternalTag
+            {!isInternalTag
               ? (
-                <View style={styles.IconContainer}>
-                  <SVGS.DisabledDeleteIcon />
-                </View>
-              )
-              : (
                 <CustomImage source={getImage('delete_icon')} resizeMode="contain" style={styles.UpdateIcon} />
-              )}
+              )
+              : null}
           </CustomTouchableOpacity>
           <CustomTouchableOpacity style={styles.DragButton} onPressIn={drag}>
             <SVGS.DragIcon />
@@ -268,6 +262,7 @@ export const EditTagsScreen: React.FC = (props) => {
   if (isFetching) {
     return <ListShimmerCardLoader />
   }
+
   return (
     <View style={styles.Container}>
       <View style={styles.DraggableContainer}>

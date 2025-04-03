@@ -297,6 +297,8 @@ export const SessionDetails: React.FC = () => {
     console.log('hand item press')
   }, [])
 
+  const selectedGameType = isTournament ? GAME_TYPES.TOURNAMENT : GAME_TYPES.CASH_GAME
+
   const renderHandItem = useCallback(
     ({ item, index }: { item: HandRecord }): React.ReactElement => {
       if (!item) return <></>
@@ -317,6 +319,7 @@ export const SessionDetails: React.FC = () => {
             isSelected={isSelected}
             customSelectedCardArrow={{ right: -2 }}
             customSelectedCardArrowInner={{ right: 1, transform: [{ scale: '1.47' }] }}
+            selectedGameType={selectedGameType}
           />
         </View>
       )
@@ -429,14 +432,12 @@ export const SessionDetails: React.FC = () => {
         />
         {handData && Object.keys(handData).length !== 0 && (
           <View style={styles.HandItemContainer}>
-            <HandInfo info={{ handData: { ...handData } }} selectedSortCategory={selectedSortCategory} />
+            <HandInfo info={{ handData: { ...handData }, selectedGameType }} selectedSortCategory={selectedSortCategory} />
           </View>
         )}
       </View>
     </>
   )
-
-  const selectedGameType = isTournament ? GAME_TYPES.TOURNAMENT : GAME_TYPES.CASH_GAME
 
   return (
     <>
@@ -470,6 +471,7 @@ export const SessionDetails: React.FC = () => {
         <TagCreationErrorModal
           onCloseIsTagCreationErrorModalVisible={onCloseIsTagCreationErrorModalVisible}
           onOpenReorderModal={onOpenReorderModal}
+          selectedGameType={selectedGameType}
         />
       </WebModal>
     </>
