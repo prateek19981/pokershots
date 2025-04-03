@@ -63,14 +63,24 @@ export const useDateRangeStore = create<IDateRangeDetails>()(
         state.endDate = null
         state.displayedDate = moment()
       })
+    },
+    setStartDateAndRemoveEndDate: (startDate) => {
+      set((state) => {
+        state.startDate = startDate
+        state.endDate = null
+      })
     }
   }))
 )
 
 export const DateRangeSelector = () => {
-  const { startDate, endDate, isOpen, closeDateSelector, displayedDate, applyFilter, resetDate } = useDateRangeStore()
+  const { startDate, setStartDateAndRemoveEndDate, endDate, isOpen, closeDateSelector, displayedDate, applyFilter, resetDate } = useDateRangeStore()
   const onDateChange = (range) => {
-    applyFilter(range)
+    if (startDate && endDate && range.startDate) {
+      setStartDateAndRemoveEndDate(range.startDate)
+    } else {
+      applyFilter(range)
+    }
   }
 
   const onOverlayPress = () => {
