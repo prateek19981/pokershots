@@ -14,7 +14,7 @@ export const styles = StyleSheet.create({
   },
   container: {
     paddingHorizontal: 36,
-    paddingTop: 32,
+    paddingTop: 16,
     paddingBottom: 24,
     flexDirection: 'row',
     alignItems: 'center',
@@ -70,9 +70,11 @@ export const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     backgroundColor: colors.palette.grey08,
-    transform: [{
-      rotate: '180deg'
-    }],
+    transform: [
+      {
+        rotate: '180deg'
+      }
+    ],
     borderRadius: 100,
     marginLeft: 8
   },
