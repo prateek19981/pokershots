@@ -30,6 +30,7 @@ const Sidebar: React.FC = () => {
   })
   const [selectedItem, setSelectedItem] = useState<string>(DEFAULT_SCREEN.title)
   const [selectedSection, setSelectedSection] = useState<string>(DEFAULT_SCREEN.section)
+  const [currentExpandedIndex, setCurrentExpandedIndex] = useState(0)
 
   useEffect(() => {
     if (DEFAULT_SCREEN.navigationParams) {
@@ -37,8 +38,9 @@ const Sidebar: React.FC = () => {
     }
   }, [])
 
-  const handlePress = (section: string) => {
+  const handlePress = (section: string, currIndex: number) => {
     setExpanded((prev) => ({ ...prev, [section]: !prev[section] }))
+    setCurrentExpandedIndex(currIndex)
   }
 
   const handleNavigation = (item: SidebarItem, section: string) => {
@@ -55,7 +57,7 @@ const Sidebar: React.FC = () => {
           <Text style={styles.logoText}>PokerShots</Text>
         </View>
 
-        {SIDEBAR_MENU_ITEMS.map((section: SidebarSection) => {
+        {SIDEBAR_MENU_ITEMS.map((section: SidebarSection, index) => {
           const { isExpandable, isExpanded, isSectionActive, isExpandedSectionItemSelected } = getSectionState(
             section,
             expanded,
@@ -68,7 +70,7 @@ const Sidebar: React.FC = () => {
               <TouchableOpacity
                 style={getSectionStyles({ isExpandable, isExpanded, isSectionActive })}
                 onPress={() =>
-                  isExpandable ? handlePress(section.section) : section.navigationParams && handleNavigation(section, section.section)
+                  isExpandable ? handlePress(section.section, index) : section.navigationParams && handleNavigation(section, section.section)
                 }
               >
                 <View style={styles.textContainer}>
@@ -96,7 +98,7 @@ const Sidebar: React.FC = () => {
                 )}
               </TouchableOpacity>
 
-              {isExpanded && (
+              {isExpanded && currentExpandedIndex === index && (
                 <View style={styles.submenuContainer}>
                   {section.items?.map((item) => (
                     <TouchableOpacity
