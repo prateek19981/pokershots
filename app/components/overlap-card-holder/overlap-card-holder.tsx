@@ -141,8 +141,9 @@ export const OverlapCardHolder = (props: OverlapCardHolderProps): JSX.Element =>
 
   if (cards[0]?.length <= 0) {
     if (noCardVisible) {
+      const backCardsWidth = 92
       const backCards = renderBackCards(cardWidth, cardHeight, cardOverlapLeftMargin, backCardType, cardDeckAlignment)
-      return <View style={[styles.CardsContainer, { height: cardComponentHeight, width: totalCardWidth }, style]}>{backCards}</View>
+      return <View style={[styles.CardsContainer, { height: cardComponentHeight, width: backCardsWidth }, style]}>{backCards}</View>
     } else {
       return (
         <View style={[styles.OverlapCardHolderContainer, { height: cardHeight }]}>

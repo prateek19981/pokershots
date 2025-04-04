@@ -209,10 +209,11 @@ export const AnalyseTaggedHands = () => {
           onBookmarkClick={onBookmarkClick}
           isTagBookmarked={isTagBookmarked}
           isSelected={isSelected}
+          selectedGameType={selectedGameType}
         />
       )
     },
-    [handData, isWeb, onClickHandId, onClickHand, onBookmarkClick, isTagBookmarked]
+    [handData, isWeb, onClickHandId, onClickHand, onBookmarkClick, isTagBookmarked, selectedGameType]
   )
 
   const keyExtractor = (item): string => item?.handId || ''
@@ -326,7 +327,7 @@ export const AnalyseTaggedHands = () => {
           />
           {handData && (
             <View style={webStyles.HandItemInfoContainer}>
-              <HandInfo info={{ handData: handData }} />
+              <HandInfo info={{ handData: handData, selectedGameType}} />
             </View>
           )}
         </View>
@@ -348,6 +349,7 @@ export const AnalyseTaggedHands = () => {
         <TagCreationErrorModal
           onCloseIsTagCreationErrorModalVisible={onCloseIsTagCreationErrorModalVisible}
           onOpenReorderModal={onOpenReorderModal}
+          selectedGameType={selectedGameType}
         />
       </WebModal>
     </>
