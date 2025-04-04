@@ -4,6 +4,7 @@ import { SwipeModal, SwipeModalRef } from '@baazi-games/rn-components-swipe-moda
 import { Icon } from '@baazi-games/rn-icomoon'
 import { colors } from '@poker-shots/theme'
 import classes from './sorting-modal.module.css'
+import { fonts } from '@poker-shots/theme'
 
 import { styles } from './sorting-modal.styles'
 
@@ -24,9 +25,9 @@ export const SortingModal = (props: ISortingModal, ref: Ref<SortingModalRef>) =>
     <div className={classes.ModalContainer}>
       <ul className={classes.list}>
         {sortCategoriesList?.map((item, index: number) => (
-          <li key={index} className={classes.listItem} onClick={() => updateSelectedSortCategory(item)}>
-            <span className={classes.SortingItemText}>{item}</span>
-          </li>
+          <View key={index} style={{ $$css: true, _: classes.listItem }} onClick={() => updateSelectedSortCategory(item)}>
+            <Text style={{fontFamily: fonts.regular}}>{item}</Text>
+          </View>
         ))}
       </ul>
     </div>
