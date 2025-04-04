@@ -42,6 +42,9 @@ import WebDefaultIcon from './web-default-menu-icon.svg.tsx'
 import HeaderRightIcon from './right-icon.svg.tsx'
 import DisabledDeleteIcon from './disabled-delete-icon.svg.tsx'
 import DisabledEditIcon from './disabled-edit-icon.svg.tsx'
+import InsightsIcon from './insights-icon.svg.tsx'
+import StudyZone from './study-zone.svg.tsx'
+import Faq from './faqs.svg.tsx'
 
 export const SVGS = {
   HeaderBackIcon,
@@ -87,5 +90,8 @@ export const SVGS = {
   HeaderRightIcon,
   ArrowRight,
   DisabledDeleteIcon,
-  DisabledEditIcon
+  DisabledEditIcon,
+  InsightsIcon,
+  StudyZone,
+  Faq
 }

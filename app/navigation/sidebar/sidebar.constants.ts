@@ -28,7 +28,7 @@ export const SIDEBAR_MENU_ITEMS: SidebarSection[] = [
   DEFAULT_SCREEN,
   {
     section: 'Insights',
-    IconComponent: SVGS.WebDefaultIcon,
+    IconComponent: SVGS.InsightsIcon,
     items: [
       {
         title: 'Opponents',
@@ -49,7 +49,7 @@ export const SIDEBAR_MENU_ITEMS: SidebarSection[] = [
   },
   {
     section: 'Study Zone',
-    IconComponent: SVGS.WebDefaultIcon,
+    IconComponent: SVGS.StudyZone,
     items: [
       { title: 'EV Chart', IconComponent: SVGS.EvChartIcon, navigationParams: { screen: 'EvChartsScreen' } },
       {
@@ -71,7 +71,7 @@ export const SIDEBAR_MENU_ITEMS: SidebarSection[] = [
   },
   {
     section: 'FAQ’s',
-    IconComponent: SVGS.WebDefaultIcon,
+    IconComponent: SVGS.Faq,
     navigationParams: { screen: 'FAQScreen', params: { tabName: 'faq' } }
   }
 ]
