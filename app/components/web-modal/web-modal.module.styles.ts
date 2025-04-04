@@ -1,3 +1,4 @@
+import { fonts } from '@poker-shots/theme/fonts'
 import { palette } from '../../theme/palette'
 export const styles = {
   modalOverlay: {
@@ -10,7 +11,8 @@ export const styles = {
     display: 'flex',
     justifyContent: 'center',
     alignItems: 'center',
-    zIndex: 1000
+    zIndex: 1000,
+    fontFamily: fonts.regular
   },
   modalContainer: {
     width: 360,
