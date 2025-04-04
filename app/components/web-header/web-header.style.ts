@@ -1,5 +1,6 @@
 import { StyleSheet } from 'react-native'
 import { colors } from '@poker-shots/theme'
+import {fonts} from '@poker-shots/theme/fonts'
 
 const styles = StyleSheet.create({
   PerformanceHeader: {
@@ -7,7 +8,8 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     alignItems: 'center',
     backgroundColor: colors.palette.blue67,
-    paddingLeft: 32
+    paddingLeft: 32,
+    fontFamily: fonts.regular
   },
   performanceTitle: {
     marginHorizontal: 32,
