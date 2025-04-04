@@ -105,4 +105,5 @@ export type ProfitLossResponse = {
   formattedSumProfitLoss: number
   avGraphData: number[]
   evGraphData: number[]
+  YAxisLabels: number[]
 }

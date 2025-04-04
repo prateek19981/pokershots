@@ -335,6 +335,12 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
     if ((!isSessionsLoading && hasNextPage) || (!isTournamentSessionsLoading && hasNextTournamentPage)) return <ListShimmerCardLoader />
   }, [hasNextPage, hasNextTournamentPage, isSessionsLoading, isTournamentSessionsLoading])
 
+  const handleFilterClick = (filter) => {
+    if (!filterSortingDetails.isVisible) {
+      applyFilter(filter)
+    }
+  }
+
   return (
     <View style={styles.mainContainer}>
       <ScreenHeader title={isTournament ? 'Tournament Sessions' : 'Cash Game Sessions'} />
@@ -347,8 +353,16 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
           radius={8}
           style={styles.Width}
         >
-          <View style={styles.FilterContainer}>
-            <FilterButtonsNew filters={adjustedFilters} filterDetails={filterDetails} showViewAll={false} applyFilter={applyFilter} />
+          <View style={[
+            styles.FilterContainer,
+            filterSortingDetails.isVisible && styles.DisabledFilterContainer // Add a styles for disabled state
+          ]}>
+            <FilterButtonsNew
+              filters={adjustedFilters}
+              filterDetails={filterDetails}
+              showViewAll={false}
+              applyFilter={handleFilterClick}
+            />
           </View>
         </Shadow>
       </View>

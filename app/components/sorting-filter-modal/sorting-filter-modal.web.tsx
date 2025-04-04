@@ -5,6 +5,7 @@ import { useFilterSortingStore } from '../../store/filter-sorting-store'
 import { useState } from 'react'
 import deepClone from 'lodash/cloneDeep'
 import { Icon } from '@baazi-games/rn-icomoon'
+import {fonts} from '@poker-shots/theme/fonts'
 
 export const SortingFilterModal = () => {
   const filterSortingDetails = useFilterSortingStore()
@@ -41,7 +42,7 @@ export const SortingFilterModal = () => {
     { showModal && <div className={classes.modalContainer} >
       <ul className={classes.list}>
         {
-          sortByValues.map((value, index) => <li key={index} className={classes.listItem} onClick={() => updateFilter(value.value)}><Text style={{ $$css: true, _: classes.filterDropDownText }}>{value.label}</Text></li>)
+          sortByValues.map((value, index) => <li key={index} className={classes.listItem} onClick={() => updateFilter(value.value)}><Text style={[{ $$css: true, _: classes.filterDropDownText }, {fontFamily: fonts.regular}]}>{value.label}</Text></li>)
         }
       </ul>
     </div>}

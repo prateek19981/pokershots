@@ -19,17 +19,19 @@ interface IHandInfo {
   route?: {
     params: {
       handData?: any
+      selectedGameType?: string
     }
   }
   info?: {
     handData?: any
+    selectedGameType?: string
   }
 }
 
 export const HandInfo: React.FC<IHandInfo> = (props) => {
 
   const {route = null, info = null} = props
-  const { handData} = route?.params || info || {}
+  const { handData, selectedGameType} = route?.params || info || {}
 
   const [replayerData, setReplayerData] = useState({})
   const [fetchingReplayerData, setFetchingReplayerData] = useState(false)
@@ -154,6 +156,7 @@ export const HandInfo: React.FC<IHandInfo> = (props) => {
       <TagCreationErrorModal
         onUpdateIsTagCreationErrorModalVisible={onUpdateIsTagCreationErrorModalVisible}
         isTagCreationErrorModalVisible={isTagCreationErrorModalVisible}
+        selectedGameType={selectedGameType}
       />
     </View>
   )

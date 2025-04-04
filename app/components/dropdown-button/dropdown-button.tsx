@@ -29,7 +29,7 @@ interface AnimatedDropdownButtonProps {
 }
 
 const customProps = {
-  dropDownHeight: 'auto',
+  dropDownHeight: 200,
   dropDownWidth: 160
 }
 
@@ -83,15 +83,15 @@ export const DropdownButton = (props: AnimatedDropdownButtonProps) => {
     <Tooltip
       ref={tooltipRef}
       skipAndroidStatusBar={true}
-      containerStyle={styles.DropDownContainer}
+      height={customProps.dropDownHeight}
+      width={customProps.dropDownWidth}
       backgroundColor='#FFF'
+      containerStyle={styles.DropDownContainer}
       overlayColor={colors.palette.transparent}
       popover={renderPopover()}
       closeOnlyOnBackdropPress={true}
-      height={customProps.dropDownHeight}
-      width={customProps.dropDownWidth}
-      onOpen={() => setIsSelected(true)}
       onClose={() => setIsSelected(false)}
+      onOpen={() => setIsSelected(true)}
     >
       <View key={'button-' + index} style={[styles.ButtonBorder, styles.ButtonBorderNormal, styles.ButtonBorderSelected]}>
         {icon ? <CustomImage source={icon} style={[styles.FilterIconStyle, iconStyle]} /> : null}

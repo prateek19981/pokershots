@@ -204,6 +204,7 @@ export const ChartSection = memo((props: ChartSectionProps) => {
               skipAndroidStatusBar={true}
               containerStyle={styles.DropDownContainer}
               backgroundColor={colors.palette.white}
+              pointerColor={colors.palette.white}
               overlayColor={colors.palette.transparent}
               popover={renderToolTip()}
               closeOnlyOnBackdropPress={true}
