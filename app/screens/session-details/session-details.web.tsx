@@ -404,6 +404,7 @@ export const SessionDetails: React.FC = () => {
         sessionEndTime={sessionEndTime}
         graphType="hands"
       />
+      <View style={{width: '100%', borderWidth: 0.5, height: 0.1, borderColor: '#E9E9E9'}} />
       <ListHeader count={totalHandsCount} />
     </>
   )
