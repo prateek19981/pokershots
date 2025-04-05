@@ -56,7 +56,8 @@ export const HomeDetailCardOverview: React.FC<IHomeDetailCardProps> = ({
   customBannerImageStyle,
   customHomeDetailCardStyle,
   isWeb,
-  isTournament
+  isTournament,
+  onBannerPress = () => {}
 }) => {
   const styles = makeStyles(shadow)
   const TimePlayedComponent = useMemo(() => {
@@ -90,19 +91,17 @@ export const HomeDetailCardOverview: React.FC<IHomeDetailCardProps> = ({
   }, [timePlayed])
 
   return (
-    <TouchableWithoutFeedback onPress={onPress}>
-      <View style={[styles.detailsContainer, !showHomeDetailsContainer && styles.containerWithoutStyles, customHomeDetailCardStyle, { $$css: true, _: classes.detailsContainerOverview }]}>
-        {showTimePlayed && !isTournament && (
-          <>
-            <View style={styles.detailCardHeader}>
-              <Text style={styles.detailCardHeaderTitle}>Time Played</Text>
-              <SVGS.HeaderBackIcon height={20} width={20} style={styles.backIcon} />
-            </View>
-            <View style={styles.detailCardHeader}>{TimePlayedComponent}</View>
-          </>
-        )}
-        <CustomInfoBoxOverview infoBoxes={infoBoxes} />
-      </View>
-    </TouchableWithoutFeedback>
+    <View style={[styles.detailsContainer, !showHomeDetailsContainer && styles.containerWithoutStyles, customHomeDetailCardStyle, { $$css: true, _: classes.detailsContainerOverview }]}>
+      {showTimePlayed && !isTournament && (
+        <>
+          <View style={styles.detailCardHeader}>
+            <Text style={styles.detailCardHeaderTitle}>Time Played</Text>
+            <SVGS.HeaderBackIcon height={20} width={20} style={styles.backIcon} />
+          </View>
+          <View style={styles.detailCardHeader}>{TimePlayedComponent}</View>
+        </>
+      )}
+      <CustomInfoBoxOverview infoBoxes={infoBoxes} onPress={onPress} onBannerPress={onBannerPress} />
+    </View>
   )
 }
