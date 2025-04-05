@@ -120,5 +120,8 @@ export const styles = StyleSheet.create({
     paddingLeft: 32,
     borderTopLeftRadius: 0,
     borderBottomLeftRadius: 0
+  },
+  menuItemsContainer: {
+    gap: 24
   }
 })
