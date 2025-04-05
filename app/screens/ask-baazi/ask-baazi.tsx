@@ -64,7 +64,7 @@ interface Props {
 export const AskBaaziScreen: React.FC<Props> = ({ route, askQuery }) => {
   const navigation = useNavigation()
   const { messages, handleSend } = useChatComs()
-  const {messages: msg, setMessages, isLoading } = useWebSocket()
+  const {messages: msg, setMessages, isLoading, isConnected } = useWebSocket()
   const { renderChat, processUserResponse } = useChatAdapter()
   console.log({askQuery})
   const { query } = route?.params ?? {}
@@ -133,7 +133,7 @@ export const AskBaaziScreen: React.FC<Props> = ({ route, askQuery }) => {
       {Device.isWeb && <ChatBotHeader />}
       <ScrollView style={{flex: 1}} ref={scrollViewRef} onContentSizeChange={() => scrollViewRef.current?.scrollToEnd({ animated: true })}
       >
-        {renderChat({type: 'TEXT', data: msg.join(''), sender: 'test', isLoading})}
+        {renderChat({type: 'TEXT', data: msg.join(''), sender: 'test', isLoading, isConnected})}
       </ScrollView>
       {/* Chat Input */}
       <View style={styles.InputContainer}><CustomTouchableOpacity activeOpacity={0.5} style={styles.BackButtonContainer} onPress={goBack}><BackIcon /><Text style={styles.BackButtonText}>{TRANSLATIONS.ASK_BAAZI.back_to_menu}</Text></CustomTouchableOpacity><Text style={styles.InfoText}>{TRANSLATIONS.ASK_BAAZI.ask_bazzi_warning}</Text></View></View>

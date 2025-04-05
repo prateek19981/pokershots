@@ -5,9 +5,10 @@ import { CHAT_TYPE } from '../constants'
 import Markdown from 'react-native-markdown-display'
 import ChatLoading from '../../hand-info/components/chat-loading'
 import { useEffect, useState } from 'react'
+import { Text } from 'react-native-svg'
 
 export const useChatAdapter = () => {
-  const renderChat = (chatItemData, onChatPress = () => {}) => {
+  const renderChat = (chatItemData, onChatPress = () => {}, isConnected) => {
     const { type, data, sender, isLoading } = chatItemData ?? {}
     switch (type) {
       case CHAT_TYPE.OPTIONS_CARD:
@@ -18,7 +19,11 @@ export const useChatAdapter = () => {
         </MessageBubble>)
       case CHAT_TYPE.TEXT:
         return <MessageBubble sender={sender}>
-          <Markdown>{data}</Markdown>{isLoading &&  <ChatLoading/>}</MessageBubble>
+          <>
+            <Markdown>{data}</Markdown>{isConnected ?  <Text>connected</Text> : <Text>disconnected</Text>}
+          </>
+
+        </MessageBubble>
       case CHAT_TYPE.PLAIN_TEXT:
         return <MessageBubble text={data} sender={sender} />
       default:
