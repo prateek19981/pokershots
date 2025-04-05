@@ -36,17 +36,17 @@ export const WebSocketProvider: React.FC<WebSocketProviderProps> = ({
   const timeoutRef = useRef<NodeJS.Timeout | null>(null)
   const [isLoadingMessages, setIsLoadingMessages] = useState(true)
   const channelRef = useRef()
-  const token = getIsWeb() ? (localStorage.getItem('authToken') || API_TOKEN) : API_TOKEN
+  const token = getIsWeb() ? (localStorage.getItem('authToken')) : API_TOKEN
   console.log('token in provider', token)
 
   useEffect(() => {
     if (userData?.user_id)
     {
-      channelRef.current = `common:testgpt#${userData?.user_id}`
+      channelRef.current = `common:testgpt#${userData.user_id}`
 
     }
 
-  }, [userData?.user_id])
+  }, [userData])
 
   // Function to clean up WebSocket connection
   const cleanupConnection = () => {
