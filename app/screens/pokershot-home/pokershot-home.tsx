@@ -85,8 +85,8 @@ export const PokerShotHome: FC<PokerShotsHomeProps> = (props) => {
     }
   ]
   console.log({userDetails})
-  console.log('userId', AppConfig.userId)
-  const channel = `common:testgpt#${AppConfig.userId}`
+  console.log('userId', data?.user_id)
+  const channel = `common:testgpt#${data?.user_id}`
   const token = getIsWeb() ? (localStorage.getItem('authToken') || API_TOKEN) : API_TOKEN
 
   return (
