@@ -203,6 +203,7 @@ export const RootRoutes = () => {
 
   const handleAuthTokenEvent = (event) => {
     if (event.data !== 'undefined' && event.data.authToken) {
+      localStorage.setItem('authToken', event.data.authToken)
       setToken(event.data.authToken)
     }
   }
