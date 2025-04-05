@@ -30,6 +30,13 @@ const Sidebar: React.FC = () => {
   })
   const [selectedItem, setSelectedItem] = useState<string>(DEFAULT_SCREEN.title)
   const [selectedSection, setSelectedSection] = useState<string>(DEFAULT_SCREEN.section)
+  const [isInBackdrop, setIsInBackdrop] = useState<string>(false)
+
+  useEffect(() => {
+    window.updateIsInSidebarBackdrop = (backDropCondition) => {
+      setIsInBackdrop(backDropCondition)
+    }
+  }, [])
 
   useEffect(() => {
     if (DEFAULT_SCREEN.navigationParams) {
@@ -48,7 +55,7 @@ const Sidebar: React.FC = () => {
   }
 
   return (
-    <View style={styles.sidebarContainer}>
+    <View style={[styles.sidebarContainer, isInBackdrop ? {zIndex: 0} : {zIndex: 9999}]}>
       <ScrollView contentContainerStyle={styles.scrollContent}>
         <View style={styles.logoContainer}>
           <SVGS.PokerShots style={styles.logo} />
