@@ -96,7 +96,7 @@ const Sidebar: React.FC = () => {
                 )}
               </TouchableOpacity>
 
-              {isExpanded && currentExpandedIndex === index && (
+              {isExpanded && (
                 <View style={styles.submenuContainer}>
                   {section.items?.map((item) => (
                     <TouchableOpacity
