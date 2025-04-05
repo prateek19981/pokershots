@@ -101,7 +101,7 @@ export const HomeDetailCardOverview: React.FC<IHomeDetailCardProps> = ({
           <View style={styles.detailCardHeader}>{TimePlayedComponent}</View>
         </>
       )}
-      <CustomInfoBoxOverview infoBoxes={infoBoxes} onPress={onPress} onBannerPress={onBannerPress} />
+      <CustomInfoBoxOverview infoBoxes={infoBoxes} onPress={onPress} onBannerPress={onBannerPress} isTournament={isTournament}/>
     </View>
   )
 }

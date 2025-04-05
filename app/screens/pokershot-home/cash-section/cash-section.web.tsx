@@ -118,8 +118,9 @@ export const CashComponentSection: React.FC<CashComponentSectionProps> = ({ sect
                 bannerTitle={CURRENT_CARD_BANNER.title}
                 bannerSubTitle={CURRENT_CARD_BANNER.subTitle}
                 bannerImage={getImage(CURRENT_CARD_BANNER.image)}
-                isTournament={isTournament}
                 onBannerPress={handleBannerPress}
+                isTournament={isTournament}
+
               />
             )}
         </View>
