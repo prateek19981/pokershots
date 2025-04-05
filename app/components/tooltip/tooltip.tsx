@@ -220,6 +220,7 @@ export const Tooltip: FC<TooltipProps> = memo(
       }
 
       const tooltipStyle = getTooltipStyle()
+
       if (tooltipStyle) {
         return (
           <View>
