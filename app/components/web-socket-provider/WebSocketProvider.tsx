@@ -5,6 +5,8 @@ import { measure } from 'react-native-reanimated'
 import { Text } from 'react-native-svg'
 import { WEBSOCKET_URL } from '@poker-shots/constants'
 import { AppConfig } from '@poker-shots/services'
+import { getIsWeb } from '@poker-shots/utils'
+import { API_TOKEN } from '../../config/token'
 
 // Define WebSocket context data type
 interface WebSocketContextType {
@@ -23,7 +25,7 @@ interface WebSocketProviderProps {
 }
 
 export const WebSocketProvider: React.FC<WebSocketProviderProps> = ({
-  token,
+  userData,
   children
 }) => {
   const [messages, setMessages] = useState<string[]>([])
@@ -34,17 +36,17 @@ export const WebSocketProvider: React.FC<WebSocketProviderProps> = ({
   const timeoutRef = useRef<NodeJS.Timeout | null>(null)
   const [isLoadingMessages, setIsLoadingMessages] = useState(true)
   const channelRef = useRef()
-  console.log('channel', channelRef.current)
-  console.log('token', token)
+  const token = getIsWeb() ? (localStorage.getItem('authToken')) : API_TOKEN
+  console.log('token in provider', token)
 
   useEffect(() => {
-    if (AppConfig?.userId)
+    if (userData?.user_id)
     {
-      channelRef.current = `common:testgpt#${AppConfig.userId}`
+      channelRef.current = `common:testgpt#${userData.user_id}`
 
     }
 
-  }, [AppConfig.userId])
+  }, [userData])
 
   // Function to clean up WebSocket connection
   const cleanupConnection = () => {
@@ -70,8 +72,11 @@ export const WebSocketProvider: React.FC<WebSocketProviderProps> = ({
 
   // WebSocket logic
   useEffect(() => {
-    if (!token || !channelRef.current) return
+    if (!token || !channelRef.current) {
+      console.log('No token or channel')
+      return
 
+    }
     cleanupConnection()
 
     const centrifuge = new Centrifuge(WEBSOCKET_URL)

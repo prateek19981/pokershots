@@ -203,6 +203,7 @@ export const RootRoutes = () => {
 
   const handleAuthTokenEvent = (event) => {
     if (event.data !== 'undefined' && event.data.authToken) {
+      localStorage.setItem('authToken', event.data.authToken)
       setToken(event.data.authToken)
     }
   }
@@ -222,6 +223,7 @@ export const RootRoutes = () => {
     if (Device.isWeb) {
       const params = new URLSearchParams(window.location.search)
       authToken = params.get('authToken') || ''
+      localStorage.setItem('authToken', authToken)
     }
 
     const initialise = async () => {

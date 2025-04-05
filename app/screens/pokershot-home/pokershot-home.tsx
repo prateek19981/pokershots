@@ -44,7 +44,8 @@ export const PokerShotHome: FC<PokerShotsHomeProps> = (props) => {
       skillScore: Math.floor(data?.user_skill_score?.skill_score ?? 0),
       skillScoreRank: Math.floor(data?.user_skill_score?.skill_score_rank ?? 0),
       scoreDiff: data?.user_skill_score?.score_diff || 0,
-      rankDiff: data?.user_skill_score?.rank_diff || 0
+      rankDiff: data?.user_skill_score?.rank_diff || 0,
+      user_id: data?.user_id
     }),
     [data]
   )
@@ -85,14 +86,15 @@ export const PokerShotHome: FC<PokerShotsHomeProps> = (props) => {
     }
   ]
   console.log({userDetails})
-  console.log('userId', AppConfig.userId)
-  const channel = `common:testgpt#${AppConfig.userId}`
+  console.log('userId', data?.user_id)
+  const channel = `common:testgpt#${data?.user_id}`
+  const token = getIsWeb() ? (localStorage.getItem('authToken') || API_TOKEN) : API_TOKEN
 
   return (
     <>
       <View style={styles.container}>
         {!getIsWeb() && <ProfileHeader userDetails={userDetails} />}
-        <WebSocketProvider token={API_TOKEN} channel={channel} modelType='bedrock'>
+        <WebSocketProvider channel={channel} modelType='bedrock' userData={{...userDetails}}>
           <PokerShotsHomeNavigator tabs={tabs} tabName={tabName} />
 
         </WebSocketProvider>
