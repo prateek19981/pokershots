@@ -101,12 +101,15 @@ export const AnalyseTaggedHands = () => {
   const [isSortModalOpen, setIsSortModalOpen] = useState(false)
 
   const closeModal = () => {
+    window.updateIsInSidebarBackdrop(false)
     setIsModalOpen(false)
   }
   const onOpenReorderModal = () => {
+    window.updateIsInSidebarBackdrop(true)
     setIsModalOpen(true)
   }
   const onUpdateIsEditingTag = () => {
+    window.updateIsInSidebarBackdrop(false)
     setEditingTag(false)
   }
   const onOpenSortModal = () => {
@@ -126,6 +129,7 @@ export const AnalyseTaggedHands = () => {
   }
 
   const onBookmarkClick = () => {
+    window.updateIsInSidebarBackdrop(true)
     setEditingTag(true)
   }
 
