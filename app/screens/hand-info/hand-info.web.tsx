@@ -56,7 +56,7 @@ export const HandInfo: React.FC<IHandInfo> = (props) => {
     data: 'analyse hand',
     intent: 'analyze_hand',
     intentParams: {
-      hand_id: handData?.handId,
+      hand_id: handData?.handId || handData?.hand_id,
       user_id: AppConfig.userId
     },
     type: CHAT_TYPE.TEXT
