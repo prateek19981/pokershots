@@ -37,3 +37,12 @@
     border-radius: 100px;
     padding:10
   }
+
+  .BannerContentContainerTournament
+  {
+    display:flex;
+    flex-direction: column;
+    height:100%;
+    width:100%;
+    background-color: rgba(194, 114, 21, 0.04);
+  }
