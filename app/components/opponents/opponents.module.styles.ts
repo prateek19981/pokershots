@@ -1,5 +1,6 @@
 import { StyleSheet } from 'react-native'
 import { colors } from '@poker-shots/theme'
+import { fonts } from '@poker-shots/theme'
 
 export const webStyles = StyleSheet.create({
   Container: {
@@ -12,12 +13,16 @@ export const webStyles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    marginBottom: 16
+    backgroundColor: colors.palette.white,
+    flex: 1,
+    paddingHorizontal: 32,
+    paddingVertical: 17.5
   },
   ToggleDescText: {
     fontSize: 17,
     fontWeight: '500',
-    color: colors.palette.grey909
+    color: colors.palette.grey909,
+    fontFamily: fonts.regular
   },
   ToggleStyle: {
     width: 100
@@ -49,8 +54,7 @@ export const webStyles = StyleSheet.create({
     shadowOffset: { width: 0, height: 4 },
     shadowOpacity: 0.2,
     shadowRadius: 4,
-    elevation: 4,
-    marginBottom: 16
+    elevation: 4
   }
 
 })

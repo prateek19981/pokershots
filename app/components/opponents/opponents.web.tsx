@@ -5,7 +5,7 @@ import { View, ActivityIndicator, Text } from 'react-native'
 import { useQuery } from '@tanstack/react-query'
 import { webStyles } from './opponents.module.styles'
 import { OpponentsOverview } from './opponents-overview/opponents-overview'
-import {PlayerStatsCard} from './player-stats-card/player-stats-card'
+import { PlayerStatsCard } from './player-stats-card/player-stats-card'
 import WebSwitch from '../webSwitch'
 
 export const Opponents = () => {
@@ -53,10 +53,8 @@ export const Opponents = () => {
   const renderToggleComponent = useCallback(
     () => (
       <View style={webStyles.ToggleContainer}>
-        <Text style={webStyles.ToggleDescText}>
-          Compare with Top 10 {toggleValue ? 'Winners' : 'Winners'} vs Me
-        </Text>
-        <WebSwitch value={toggleValue} toggleTextValue={toggleValue ? 'Loosers' : 'Winners'} onValueChange={setToggleValue}/>
+        <Text style={webStyles.ToggleDescText}>Compare with Top 10 {toggleValue ? 'Winners' : 'Winners'} vs Me</Text>
+        <WebSwitch value={toggleValue} toggleTextValue={toggleValue ? 'Loosers' : 'Winners'} onValueChange={setToggleValue} />
       </View>
     ),
     [toggleValue, webStyles]
@@ -87,24 +85,20 @@ export const Opponents = () => {
   )
 
   const listHeaderComponent = () => (
-    <OpponentsOverview
-      info={opponentOverallStatsData}
-      listTitle={ `Your Opponents (${opponentCount})`}
-      opponentCount={opponentCount}
-    />
+    <OpponentsOverview info={opponentOverallStatsData} listTitle={`Your Opponents (${opponentCount})`} opponentCount={opponentCount} />
   )
 
   return (
-    <View style={webStyles.Container}>
-      <View style={webStyles.CompareHeader}>
-        {renderToggleComponent()}
-      </View>
-      <View>
-        {listHeaderComponent()}
-        <View style={webStyles.ListContainer}>
-          {chartData?.length && chartData.map((item, index) => renderComponent({ item, index }))}
+    <>
+      <View style={webStyles.CompareHeader}>{renderToggleComponent()}</View>
+      <View style={webStyles.Container}>
+        <View>
+          {listHeaderComponent()}
+          <View style={webStyles.ListContainer}>
+            {chartData?.length && chartData.map((item, index) => renderComponent({ item, index }))}
+          </View>
         </View>
       </View>
-    </View>
+    </>
   )
 }
