@@ -71,7 +71,11 @@ export const WebSocketProvider: React.FC<WebSocketProviderProps> = ({
 
   // WebSocket logic
   useEffect(() => {
-    if (!token || !channelRef.current) return
+    if (!token || !channelRef.current) {
+      console.log('No token or channel')
+      return
+
+    }
 
     cleanupConnection()
 
