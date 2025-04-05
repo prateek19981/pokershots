@@ -222,6 +222,7 @@ export const RootRoutes = () => {
     if (Device.isWeb) {
       const params = new URLSearchParams(window.location.search)
       authToken = params.get('authToken') || ''
+      localStorage.setItem('authToken', authToken)
     }
 
     const initialise = async () => {
