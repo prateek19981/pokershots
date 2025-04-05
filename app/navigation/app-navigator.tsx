@@ -233,7 +233,9 @@ export const RootRoutes = () => {
     }
     if (authToken || !Device.isWeb) {
       initialise()
+
     }
+
   }, [])
 
   if (appLoaded) {

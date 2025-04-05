@@ -66,12 +66,12 @@ export const AskBaaziScreen: React.FC<Props> = ({ route, askQuery }) => {
   const { messages, handleSend } = useChatComs()
   const {messages: msg, setMessages, isLoading, isConnected } = useWebSocket()
   const { renderChat, processUserResponse } = useChatAdapter()
-  console.log({askQuery})
+  console.log({ askQuery })
   const { query } = route?.params ?? {}
-  const {user_id} = getIsWeb() ? askQuery?.intentParams : query.intentParams
-  const {hand_id} = getIsWeb() ? askQuery?.intentParams : query.intentParams
-  console.log({user_id})
-  console.log({hand_id})
+  const { user_id } = getIsWeb() ? askQuery?.intentParams : query.intentParams
+  const { hand_id } = getIsWeb() ? askQuery?.intentParams : query.intentParams
+  console.log({ user_id })
+  console.log({ hand_id })
   const scrollViewRef = useRef(null)
   const [showCursor, setShowCursor] = useState(false)
   const timeoutRef = useRef<NodeJS.Timeout | null>(null)
@@ -87,7 +87,6 @@ export const AskBaaziScreen: React.FC<Props> = ({ route, askQuery }) => {
       })
 
       console.log('Streaming completed', streamResponse)
-
     } catch (error) {
       console.error('Error in analysis:', error)
     }
@@ -123,7 +122,12 @@ export const AskBaaziScreen: React.FC<Props> = ({ route, askQuery }) => {
   }, [])
 
   const headerRightComponent = (
-    <CustomTouchableOpacity onPress={openFaqScreen}><View style={styles.FaqBackground}><AntDesign name="questioncircleo" style={styles.FaqIcon} size={16} /><Text style={styles.FaqText}>FAQs</Text></View></CustomTouchableOpacity>
+    <CustomTouchableOpacity onPress={openFaqScreen}>
+      <View style={styles.FaqBackground}>
+        <AntDesign name="questioncircleo" style={styles.FaqIcon} size={16} />
+        <Text style={styles.FaqText}>FAQs</Text>
+      </View>
+    </CustomTouchableOpacity>
   )
 
   return (
@@ -131,11 +135,21 @@ export const AskBaaziScreen: React.FC<Props> = ({ route, askQuery }) => {
       {!Device.isWeb && <ScreenHeader title="Sensei" rightComponent={headerRightComponent} />}
       {/* Chat history */}
       {Device.isWeb && <ChatBotHeader />}
-      <ScrollView style={{flex: 1}} ref={scrollViewRef} onContentSizeChange={() => scrollViewRef.current?.scrollToEnd({ animated: true })}
+      <ScrollView
+        style={{ flex: 1 }}
+        ref={scrollViewRef}
+        onContentSizeChange={() => scrollViewRef.current?.scrollToEnd({ animated: true })}
       >
         {renderChat({type: 'TEXT', data: msg.join(''), sender: 'test', isLoading, isConnected})}
       </ScrollView>
       {/* Chat Input */}
-      <View style={styles.InputContainer}><CustomTouchableOpacity activeOpacity={0.5} style={styles.BackButtonContainer} onPress={goBack}><BackIcon /><Text style={styles.BackButtonText}>{TRANSLATIONS.ASK_BAAZI.back_to_menu}</Text></CustomTouchableOpacity><Text style={styles.InfoText}>{TRANSLATIONS.ASK_BAAZI.ask_bazzi_warning}</Text></View></View>
+      <View style={styles.InputContainer}>
+        <CustomTouchableOpacity activeOpacity={0.5} style={styles.BackButtonContainer} onPress={goBack}>
+          <BackIcon />
+          <Text style={styles.BackButtonText}>{TRANSLATIONS.ASK_BAAZI.back_to_menu}</Text>
+        </CustomTouchableOpacity>
+        <Text style={styles.InfoText}>{TRANSLATIONS.ASK_BAAZI.ask_bazzi_warning}</Text>
+      </View>
+    </View>
   )
 }
