@@ -56,6 +56,7 @@ export const ProfitLossHeader = (props: IProfitLossHeader) => {
               overlayColor={colors.palette.transparent}
               popover={<Text style={styles.InfoText}>Play at least 5 games to get your skill score</Text>}
               direction={'down'}
+              isExpanded={isExpanded}
             >
               <MaterialIcon name="information-outline" size={16} color={colors.palette.grey909} />
             </Tooltip>
