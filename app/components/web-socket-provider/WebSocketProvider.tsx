@@ -24,6 +24,7 @@ interface WebSocketProviderProps {
 
 export const WebSocketProvider: React.FC<WebSocketProviderProps> = ({
   token,
+  data,
   children
 }) => {
   const [messages, setMessages] = useState<string[]>([])
@@ -38,13 +39,13 @@ export const WebSocketProvider: React.FC<WebSocketProviderProps> = ({
   console.log('token', token)
 
   useEffect(() => {
-    if (AppConfig?.userId)
+    if (data.user_id)
     {
-      channelRef.current = `common:testgpt#${AppConfig.userId}`
+      channelRef.current = `common:testgpt#${data.user_id}`
 
     }
 
-  }, [AppConfig.userId])
+  }, [data.user_id])
 
   // Function to clean up WebSocket connection
   const cleanupConnection = () => {
