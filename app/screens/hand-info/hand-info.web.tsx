@@ -16,10 +16,12 @@ interface IHandInfo {
   route?: {
     params: {
       handData?: any
+      selectedGameType?: any
     }
   }
   info?: {
     handData?: any
+    selectedGameType?: any
   }
 }
 

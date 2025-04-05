@@ -101,12 +101,15 @@ export const AnalyseTaggedHands = () => {
   const [isSortModalOpen, setIsSortModalOpen] = useState(false)
 
   const closeModal = () => {
+    window.updateIsInSidebarBackdrop(false)
     setIsModalOpen(false)
   }
   const onOpenReorderModal = () => {
+    window.updateIsInSidebarBackdrop(true)
     setIsModalOpen(true)
   }
   const onUpdateIsEditingTag = () => {
+    window.updateIsInSidebarBackdrop(false)
     setEditingTag(false)
   }
   const onOpenSortModal = () => {
@@ -126,6 +129,7 @@ export const AnalyseTaggedHands = () => {
   }
 
   const onBookmarkClick = () => {
+    window.updateIsInSidebarBackdrop(true)
     setEditingTag(true)
   }
 
@@ -209,10 +213,11 @@ export const AnalyseTaggedHands = () => {
           onBookmarkClick={onBookmarkClick}
           isTagBookmarked={isTagBookmarked}
           isSelected={isSelected}
+          selectedGameType={selectedGameType}
         />
       )
     },
-    [handData, isWeb, onClickHandId, onClickHand, onBookmarkClick, isTagBookmarked]
+    [handData, isWeb, onClickHandId, onClickHand, onBookmarkClick, isTagBookmarked, selectedGameType]
   )
 
   const keyExtractor = (item): string => item?.handId || ''
@@ -326,7 +331,7 @@ export const AnalyseTaggedHands = () => {
           />
           {handData && (
             <View style={webStyles.HandItemInfoContainer}>
-              <HandInfo info={{ handData: handData }} />
+              <HandInfo info={{ handData: handData, selectedGameType}} />
             </View>
           )}
         </View>
@@ -348,6 +353,7 @@ export const AnalyseTaggedHands = () => {
         <TagCreationErrorModal
           onCloseIsTagCreationErrorModalVisible={onCloseIsTagCreationErrorModalVisible}
           onOpenReorderModal={onOpenReorderModal}
+          selectedGameType={selectedGameType}
         />
       </WebModal>
     </>

@@ -30,6 +30,13 @@ const Sidebar: React.FC = () => {
   })
   const [selectedItem, setSelectedItem] = useState<string>(DEFAULT_SCREEN.title)
   const [selectedSection, setSelectedSection] = useState<string>(DEFAULT_SCREEN.section)
+  const [isInBackdrop, setIsInBackdrop] = useState<string>(false)
+
+  useEffect(() => {
+    window.updateIsInSidebarBackdrop = (backDropCondition) => {
+      setIsInBackdrop(backDropCondition)
+    }
+  }, [])
 
   useEffect(() => {
     if (DEFAULT_SCREEN.navigationParams) {
@@ -37,7 +44,7 @@ const Sidebar: React.FC = () => {
     }
   }, [])
 
-  const handlePress = (section: string) => {
+  const handlePress = (section: string, currIndex: number) => {
     setExpanded((prev) => ({ ...prev, [section]: !prev[section] }))
   }
 
@@ -48,14 +55,14 @@ const Sidebar: React.FC = () => {
   }
 
   return (
-    <View style={styles.sidebarContainer}>
+    <View style={[styles.sidebarContainer, isInBackdrop ? {zIndex: 0} : {zIndex: 9999}]}>
       <ScrollView contentContainerStyle={styles.scrollContent}>
         <View style={styles.logoContainer}>
           <SVGS.PokerShots style={styles.logo} />
           <Text style={styles.logoText}>PokerShots</Text>
         </View>
 
-        {SIDEBAR_MENU_ITEMS.map((section: SidebarSection) => {
+        {SIDEBAR_MENU_ITEMS.map((section: SidebarSection, index) => {
           const { isExpandable, isExpanded, isSectionActive, isExpandedSectionItemSelected } = getSectionState(
             section,
             expanded,
@@ -68,7 +75,7 @@ const Sidebar: React.FC = () => {
               <TouchableOpacity
                 style={getSectionStyles({ isExpandable, isExpanded, isSectionActive })}
                 onPress={() =>
-                  isExpandable ? handlePress(section.section) : section.navigationParams && handleNavigation(section, section.section)
+                  isExpandable ? handlePress(section.section, index) : section.navigationParams && handleNavigation(section, section.section)
                 }
               >
                 <View style={styles.textContainer}>

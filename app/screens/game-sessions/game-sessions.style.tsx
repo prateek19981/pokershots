@@ -16,6 +16,11 @@ export const styles = StyleSheet.create({
     position: 'relative',
     top: 74
   },
+  DisabledFilterContainer: {
+    opacity: 0.5,
+    pointerEvents: 'none', // This helps visually indicate it's disabled
+    position: 'relative'
+  },
 
   InfoBoxTitle: {
     fontSize: 12,

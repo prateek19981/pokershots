@@ -250,6 +250,7 @@ export const HandInfoDetails = (props: DetailProps) => {
         onSelect={onPressFilter}
         activeFilter={activeFilter}
         containerStyle={styles.FilterContainerBox}
+        shouldShowGameTypeDropdown={false}
       />
       <FlatList
         ref={flatListRef}

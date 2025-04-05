@@ -131,7 +131,7 @@ export const ProfitLossChart = ({
   const isEmptyData = useMemo(() => profitLossData?.labels?.length === 0, [profitLossData])
   const average = useMemo(() => profitLossData?.avgProfitLoss, [profitLossData])
   const totalProfitLoss = useMemo(() => profitLossData?.formattedSumProfitLoss, [profitLossData])
-  const isWinning = totalProfitLoss > 0
+  const isWinning = totalProfitLoss > 0 || parseInt(totalProfitLoss, 10) > 0
   const graphDataSet = useMemo(
     () => ({
       datasets: !(isEvChartData || isEvChart)
@@ -154,7 +154,8 @@ export const ProfitLossChart = ({
             strokeWidth: 1
           }
         ],
-      labels: profitLossData?.labels?.map((label) => `${label}`) ?? []
+      labels: profitLossData?.labels?.map((label) => `${label}`) ?? [],
+      YAxisLabels: profitLossData?.YAxisLabels ?? [0]
     }),
     [profitLossData, isEvChartData, isEvChart, sessionCount]
   )
@@ -222,6 +223,7 @@ export const ProfitLossChart = ({
                 average={average}
                 isExpanded={isExpanded}
                 isEvChartData={isEvChartData}
+                YAxisLabels={graphDataSet?.YAxisLabels}
               />
             )}
         </View>

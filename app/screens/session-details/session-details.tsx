@@ -14,6 +14,7 @@ import { ScreensMap, RootStackParamList } from '@poker-shots/constants'
 import { NativeStackNavigationProp } from '@react-navigation/native-stack'
 import { ListShimmerCardLoader } from '@poker-shots/components'
 import { ProfitLossChart } from '../game-sessions/profit-loss-charts'
+import { GAME_TYPES } from '../analyse-tagged-hands/analyse-tagged-hands.props'
 
 const HAND_SESSION_ITEM_HEIGHT = 178
 
@@ -168,6 +169,8 @@ export const SessionDetails: React.FC = () => {
     return handsListPages?.pages?.[0]?.rec_count || ''
   }, [isTournament, tournamentHandsListPages, handsListPages])
 
+  const selectedGameType = isTournament ? GAME_TYPES.TOURNAMENT : GAME_TYPES.CASH_GAME
+
   const renderHandItem = useCallback(({ item, index }: { item: HandRecord; index: number }): React.ReactElement => {
     const isLastItem = index === handsListData.length - 1
     if (!item) return <></>
@@ -175,7 +178,7 @@ export const SessionDetails: React.FC = () => {
     const handData = transformHandData(item)
     return (
       <View style={[styles.HandListItem, isLastItem && styles.LastItemContainer]}>
-        <HandListingCard data={handData} showHandPlayIcon={true} isWeb={isWeb} isTournament={isTournament} />
+        <HandListingCard data={handData} showHandPlayIcon={true} isWeb={isWeb} isTournament={isTournament} selectedGameType={selectedGameType} />
       </View>
     )
   }, [])

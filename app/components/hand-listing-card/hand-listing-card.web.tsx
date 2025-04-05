@@ -61,6 +61,7 @@ interface HandListingCardProps {
   isSelected?: boolean
   customSelectedCardArrow?: object
   customSelectedCardArrowInner?: object
+  selectedGameType?: string
 }
 
 type NavigationType = NativeStackNavigationProp<RootStackParamList, 'HandInfoScreen'>
@@ -79,7 +80,8 @@ export const HandListingCard = (props: HandListingCardProps): JSX.Element => {
     onBookmarkClick,
     isSelected,
     customSelectedCardArrow,
-    customSelectedCardArrowInner
+    customSelectedCardArrowInner,
+    selectedGameType
   } = props
   const {
     handId,
@@ -160,7 +162,7 @@ export const HandListingCard = (props: HandListingCardProps): JSX.Element => {
 
   const navigateToHandInfo = () => {
     if (!isWeb) {
-      navigation.navigate(ScreensMap.HandInfoScreen.name, { handData: data })
+      navigation.navigate(ScreensMap.HandInfoScreen.name, { handData: data, selectedGameType })
     }
     return onHandleHandClick(data)
   }

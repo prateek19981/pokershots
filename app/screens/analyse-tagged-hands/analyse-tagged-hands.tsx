@@ -136,12 +136,12 @@ export const AnalyseTaggedHands = () => {
 
   const totalHands = getAnalyzedTaggedHandsData.length
 
-  const renderItem = useCallback(({ item, index }): React.ReactElement => {
-    const isLastItem = index === getAnalyzedTaggedHandsData.length - 1
+  const renderItem = useCallback((tagsData) => ({ item, index }): React.ReactElement => {
+    const isLastItem = index === tagsData.length - 1
     if (!item) return <></>
     return (
-      <View style={isLastItem ? styles.LastItemContainer : undefined}>
-        <HandListingCard data={item} showHandPlayIcon={true} isWeb={isWeb} />
+      <View style={(isLastItem) ? styles.LastItemContainer : undefined}>
+        <HandListingCard data={item} showHandPlayIcon={true} isWeb={isWeb} selectedGameType={selectedGameType} />
       </View>
     )
   }, [])
@@ -240,7 +240,7 @@ export const AnalyseTaggedHands = () => {
         <CustomFlashList
           estimatedItemSize={HAND_SESSION_ITEM_HEGHT}
           data={getAnalyzedTaggedHandsData}
-          renderItem={renderItem}
+          renderItem={renderItem(getAnalyzedTaggedHandsData)}
           onEndReached={onEndReachedHandListing}
           onEndReachedThreshold={0.5}
           keyExtractor={keyExtractor}

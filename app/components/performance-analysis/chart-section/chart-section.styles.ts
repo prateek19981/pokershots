@@ -1,5 +1,5 @@
 import { StyleSheet } from 'react-native'
-import { colors } from '../../../theme'
+import { colors, fonts } from '@poker-shots/theme'
 import { getShadowStyle } from '../../custom-shadowed-view/custom-shadowed-view.styles'
 
 export const styles = StyleSheet.create({
@@ -110,9 +110,11 @@ export const styles = StyleSheet.create({
     alignItems: 'flex-start'
   },
   ToolTipContent: {
+    fontFamily: fonts.medium,
+    fontWeight: '500',
     fontSize: 12,
     color: colors.palette.black212,
-    fontWeight: '500',
+    padding: 0,
     lineHeight: 18
   },
   DropDownButtonContainer: {flexDirection: 'row', alignItems: 'center', marginHorizontal: 16}
