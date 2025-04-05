@@ -30,7 +30,6 @@ const Sidebar: React.FC = () => {
   })
   const [selectedItem, setSelectedItem] = useState<string>(DEFAULT_SCREEN.title)
   const [selectedSection, setSelectedSection] = useState<string>(DEFAULT_SCREEN.section)
-  const [currentExpandedIndex, setCurrentExpandedIndex] = useState(0)
 
   useEffect(() => {
     if (DEFAULT_SCREEN.navigationParams) {
@@ -40,7 +39,6 @@ const Sidebar: React.FC = () => {
 
   const handlePress = (section: string, currIndex: number) => {
     setExpanded((prev) => ({ ...prev, [section]: !prev[section] }))
-    setCurrentExpandedIndex(currIndex)
   }
 
   const handleNavigation = (item: SidebarItem, section: string) => {
@@ -98,7 +96,7 @@ const Sidebar: React.FC = () => {
                 )}
               </TouchableOpacity>
 
-              {isExpanded && currentExpandedIndex === index && (
+              {isExpanded && (
                 <View style={styles.submenuContainer}>
                   {section.items?.map((item) => (
                     <TouchableOpacity
