@@ -76,7 +76,7 @@ export const AskBaaziScreen: React.FC<Props> = ({ route, askQuery }) => {
   const [showCursor, setShowCursor] = useState(false)
   const timeoutRef = useRef<NodeJS.Timeout | null>(null)
   console.log('prateek', msg)
-  const token = getIsWeb() ? localStorage.getItem('authToken') || API_TOKEN : API_TOKEN
+  const token = getIsWeb() ? localStorage.getItem('authToken') || API_TOKEN
   const handleStreamRequest = async () => {
     try {
       console.log('Streaming API call initiated', `${coreEnv.API_BASE_URL}${API_PATH.GET_STREAM_DATA}`)
