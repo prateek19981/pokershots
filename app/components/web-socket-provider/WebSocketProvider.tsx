@@ -42,7 +42,7 @@ export const WebSocketProvider: React.FC<WebSocketProviderProps> = ({
   useEffect(() => {
     if (userData?.user_id)
     {
-      channelRef.current = `common:testgpt#${userData.user_id}`
+      channelRef.current = 'common:testgpt#3972195'
 
     }
 
