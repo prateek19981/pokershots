@@ -83,6 +83,7 @@ export const styles = StyleSheet.create({
     fontSize: 12,
     fontWeight: '500',
     color: colors.palette.blue04,
-    marginRight: 2
+    marginRight: 2,
+    fontFamily: fonts.normal
   }
 })
