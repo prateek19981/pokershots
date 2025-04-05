@@ -87,12 +87,13 @@ export const PokerShotHome: FC<PokerShotsHomeProps> = (props) => {
   console.log({userDetails})
   console.log('userId', AppConfig.userId)
   const channel = `common:testgpt#${AppConfig.userId}`
+  const token = getIsWeb() ? (localStorage.getItem('authToken') || API_TOKEN) : API_TOKEN
 
   return (
     <>
       <View style={styles.container}>
         {!getIsWeb() && <ProfileHeader userDetails={userDetails} />}
-        <WebSocketProvider token={API_TOKEN} channel={channel} modelType='bedrock'>
+        <WebSocketProvider token={token} channel={channel} modelType='bedrock'>
           <PokerShotsHomeNavigator tabs={tabs} tabName={tabName} />
 
         </WebSocketProvider>
