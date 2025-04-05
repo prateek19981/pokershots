@@ -30,7 +30,8 @@ export const webStyles = StyleSheet.create({
   } as ViewStyle,
   Cards: {
     flexDirection: 'row',
-    justifyContent: 'flex-start'
+    justifyContent: 'flex-start',
+    marginTop: 28
   } as ViewStyle,
   InfoBox: {
     flexDirection: 'column',
