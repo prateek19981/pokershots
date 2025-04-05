@@ -169,7 +169,7 @@ export const Tooltip: FC<TooltipProps> = memo(
               zIndex: Device.isAndroid ? 0 : 10,
               top: pastMiddleLine ? yOffset - 13 : yOffset + elementHeight - 2,
               [I18nManager.isRTL ? 'right' : 'left']: xOffset + getElementVisibleWidth(elementWidth, xOffset, Device.screenWidth) / 2 - 7.5
-            }, isExpanded && styles.ExpandIconStyle]}
+            }, isExpanded && styles.ExpandIconArrowStyle]}
           >
             <Triangle style={[{ borderBottomColor: pointerColor || backgroundColor }, styles.BorderColor]} isDown={pastMiddleLine} />
           </View>

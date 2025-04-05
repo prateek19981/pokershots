@@ -53,5 +53,8 @@ export const styles = StyleSheet.create({
   },
   ExpandIconStyle: {
     transform: [{ rotate: '90deg' }]
+  },
+  ExpandIconArrowStyle: {
+    transform: [{ rotate: '270deg' }]
   }
 })
