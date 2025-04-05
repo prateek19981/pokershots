@@ -5,6 +5,8 @@ import { measure } from 'react-native-reanimated'
 import { Text } from 'react-native-svg'
 import { WEBSOCKET_URL } from '@poker-shots/constants'
 import { AppConfig } from '@poker-shots/services'
+import { getIsWeb } from '@poker-shots/utils'
+import { API_TOKEN } from '../../config/token'
 
 // Define WebSocket context data type
 interface WebSocketContextType {
@@ -23,7 +25,6 @@ interface WebSocketProviderProps {
 }
 
 export const WebSocketProvider: React.FC<WebSocketProviderProps> = ({
-  token,
   userData,
   children
 }) => {
@@ -35,8 +36,8 @@ export const WebSocketProvider: React.FC<WebSocketProviderProps> = ({
   const timeoutRef = useRef<NodeJS.Timeout | null>(null)
   const [isLoadingMessages, setIsLoadingMessages] = useState(true)
   const channelRef = useRef()
-  console.log('channel', channelRef.current)
-  console.log('token', token)
+  const token = getIsWeb() ? (localStorage.getItem('authToken') || API_TOKEN) : API_TOKEN
+  console.log('token in provider', token)
 
   useEffect(() => {
     if (userData?.user_id)
@@ -76,7 +77,6 @@ export const WebSocketProvider: React.FC<WebSocketProviderProps> = ({
       return
 
     }
-
     cleanupConnection()
 
     const centrifuge = new Centrifuge(WEBSOCKET_URL)
