@@ -80,7 +80,7 @@ export const CashComponentSection: React.FC<CashComponentSectionProps> = ({ sect
         return <ShimmerCardLoader />
       }
       return (
-        <View style={[styles.SummaryContainer, { $$css: true, _: classes.CurrentComp }]}>
+        <View style={[styles.SummaryContainer, { $$css: true, _: filters.filterType == ToggleConstants.custom && classes.fullHeight }]} id="summ-container">
           <DateSelection
             setSelectedOption={setFilterType}
             openDateSelector={toggleDateSelector}
