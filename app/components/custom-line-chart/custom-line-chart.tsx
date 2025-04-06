@@ -7,6 +7,7 @@ import { LineChart } from 'react-native-chart-kit'
 import { styles } from './custom-line-chart.styles'
 import { ActivityIndicator } from 'react-native'
 import { Svg, Line } from 'react-native-svg'
+import {fonts} from '@poker-shots/theme/fonts'
 
 const screenWidth = Device.screenWidth
 
@@ -55,6 +56,11 @@ const defaultChartConfig = {
     r: '2.5', // Adjust this to make dots smaller (e.g., '4' for larger dots)
     stroke: colors.palette.white,
     strokeWidth: 1
+  },
+  propsForLabels: {
+    fontFamily: fonts.regular,
+    fontSize: 8
+
   },
   fillShadowGradientOpacity: 0.05, // Opacity for the shaded area
   fillShadowGradientFrom: colors.palette.blue04, // Start color of the shaded area
