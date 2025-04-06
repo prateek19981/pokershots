@@ -1,6 +1,7 @@
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { fonts, colors, palette } from '@poker-shots/theme'
 import { Device } from '@poker-shots/utils'
+import { getIsWeb } from '@poker-shots/utils'
 
 const TAB_WIDTH = Device.screenWidth / 2
 const TAB_INDICATOR_WIDTH = 80
@@ -14,7 +15,7 @@ export const styles = StyleSheet.create({
   ContainerWeb: {
     backgroundColor: colors.screenBackgroundColorLow,
     flex: 1,
-    bottom: 50
+    bottom: getIsWeb() ? 0 : 50
   } as ViewStyle,
 
   HandInfoFooter: {
