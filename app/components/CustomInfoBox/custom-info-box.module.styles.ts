@@ -1,5 +1,6 @@
 import { StyleSheet, TextStyle, ViewStyle, ImageStyle } from 'react-native'
 import { colors } from '@poker-shots/theme'
+import { relative } from 'path'
 
 const CARD_WIDTH = 20
 const CARD_HEIGHT = 30
@@ -31,7 +32,7 @@ export const webStyles = StyleSheet.create({
   Cards: {
     flexDirection: 'row',
     justifyContent: 'flex-start',
-    marginTop: 28
+    marginTop: 'auto'
   } as ViewStyle,
   InfoBox: {
     flexDirection: 'column',
@@ -82,7 +83,8 @@ export const webStyles = StyleSheet.create({
     padding: 16,
     display: 'flex',
     flexDirection: 'column',
+    justifyContent: 'space-between',
     gap: 8,
     cursor: 'pointer'
-  } as ViewStyle
+  } as ViewStyle as ViewStyle
 })

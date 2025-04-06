@@ -73,17 +73,32 @@ export const SearchAndCompare = (): JSX.Element => {
   }
 
   const renderSearchComponent = (): JSX.Element => (
-    <div
-      className={styles.searchContainer}
-      onClick={() => searchInputRef.current?.focus()}
-    >
+    <div className={styles.searchContainer} onClick={() => searchInputRef.current?.focus()}>
       <div className={styles.searchIcon}><SVGS.SearchIcon /></div>
       <input
         ref={searchInputRef}
         className={styles.searchInput}
+        type='text'
+        value={searchValue}
         placeholder="Search by username..."
-        onChange={(e) => debouncedSearch(e.target.value)}
+        onChange={(e) => {
+          const text = e.target.value
+          setSearchValue(text)
+          debouncedSearch(text)
+        }}
       />
+      {searchValue && (
+        <button
+          className={styles.clearButton}
+          onClick={() => {
+            setSearchValue('')
+            debouncedSearch('')
+            searchInputRef.current?.focus()
+          }}
+        >
+          ×
+        </button>
+      )}
     </div>
   )
 
