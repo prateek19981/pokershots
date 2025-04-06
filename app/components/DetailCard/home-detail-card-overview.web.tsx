@@ -7,6 +7,7 @@ import { InfoBoxItemInterface } from '../CustomInfoBox/custom-info-box'
 import { CustomInfoBoxOverview } from '../CustomInfoBox/custom-info-box-overview.web'
 import { SVGS } from '@poker-shots/assets'
 import classes from './home-detail-card.module.css'
+import { CustomTouchableOpacity } from '../custom-touchable-opacity'
 
 interface IHomeDetailCardProps {
   period?: string
@@ -57,7 +58,8 @@ export const HomeDetailCardOverview: React.FC<IHomeDetailCardProps> = ({
   customHomeDetailCardStyle,
   isWeb,
   isTournament,
-  onBannerPress = () => {}
+  onBannerPress = () => {},
+  navigatePress = () => {}
 }) => {
   const styles = makeStyles(shadow)
   const TimePlayedComponent = useMemo(() => {
@@ -96,7 +98,10 @@ export const HomeDetailCardOverview: React.FC<IHomeDetailCardProps> = ({
         <>
           <View style={styles.detailCardHeader}>
             <Text style={styles.detailCardHeaderTitle}>Time Played</Text>
-            <SVGS.HeaderBackIcon height={20} width={20} style={styles.backIcon} />
+            <CustomTouchableOpacity onPress={navigatePress}>
+              <SVGS.HeaderBackIcon height={20} width={20} style={styles.backIcon}/>
+            </CustomTouchableOpacity>
+
           </View>
           <View style={styles.detailCardHeader}>{TimePlayedComponent}</View>
         </>

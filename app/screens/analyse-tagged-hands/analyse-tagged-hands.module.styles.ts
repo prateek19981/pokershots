@@ -47,7 +47,7 @@ export const webStyles = StyleSheet.create({
     width: '50%'
   },
   HandItemInfoContainer: {
-    marginTop: 88,
+    marginTop: 46,
     width: '50%',
     position: 'relative',
     bottom: 47,
