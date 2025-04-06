@@ -56,7 +56,7 @@ export const styles = StyleSheet.create({
     backgroundColor: palette.transparent
   },
   helpButton: {
-    position: 'absolute',
+    position: Device.isWeb ? 'fixed' : 'absolute',
     bottom: Device.isWeb ? 20 : 0, // Position above the tab bar
     right: Device.isWeb ? '2%' : '8%', // Position on the right,
     flexDirection: 'row',
