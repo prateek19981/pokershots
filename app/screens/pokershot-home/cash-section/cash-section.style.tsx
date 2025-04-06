@@ -5,7 +5,9 @@ import { Device } from '@poker-shots/utils'
 export const styles = StyleSheet.create({
   SummaryContainer: {
     backgroundColor: colors.palette.white,
-    width: '100%'
+    width: '100%',
+    height: '100%',
+    flex: 1
   } as ViewStyle,
 
   TournamentBannerImage: {

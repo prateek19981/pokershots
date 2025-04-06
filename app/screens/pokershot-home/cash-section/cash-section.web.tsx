@@ -11,6 +11,7 @@ import { getImage } from '@poker-shots/assets'
 import { CashComponentSectionProps, CURRENT_CARD_BANNER, TOURNAMENT_BANNER, LAST_CARD_BANNER } from './cash-section-props'
 import { NativeStackNavigationProp } from '@react-navigation/native-stack'
 import { ShimmerCardLoader } from '../../../components/shimmer-cards'
+import classes from './cash-section.module.css'
 import {
   Section,
   getTournamentInfoBoxData,
@@ -79,7 +80,7 @@ export const CashComponentSection: React.FC<CashComponentSectionProps> = ({ sect
         return <ShimmerCardLoader />
       }
       return (
-        <View style={styles.SummaryContainer}>
+        <View style={[styles.SummaryContainer, { $$css: true, _: classes.CurrentComp }]}>
           <DateSelection
             setSelectedOption={setFilterType}
             openDateSelector={toggleDateSelector}
@@ -102,6 +103,7 @@ export const CashComponentSection: React.FC<CashComponentSectionProps> = ({ sect
                 bannerSubTitle={TOURNAMENT_BANNER.subTitle}
                 bannerImage={getImage(TOURNAMENT_BANNER.image)}
                 isTournament={isTournament}
+                navigatePress={navigateToSessionDetails}
               />
             )
             : (
@@ -120,6 +122,7 @@ export const CashComponentSection: React.FC<CashComponentSectionProps> = ({ sect
                 bannerImage={getImage(CURRENT_CARD_BANNER.image)}
                 onBannerPress={handleBannerPress}
                 isTournament={isTournament}
+                navigatePress={navigateToSessionDetails}
 
               />
             )}
@@ -152,6 +155,7 @@ export const CashComponentSection: React.FC<CashComponentSectionProps> = ({ sect
                 showCheckoutButtonInBanner={true}
                 infoBoxes={getTournamentInfoOverviewBoxDataLast({ data: lastWeekTournamentSummaryData })}
                 isTournament={isTournament}
+                navigatePress={navigateToSessionDetails}
               />
             )
             : (
@@ -171,6 +175,7 @@ export const CashComponentSection: React.FC<CashComponentSectionProps> = ({ sect
                 showCheckoutButtonInBanner={true}
                 infoBoxes={getCashInfoOverviewBoxDataLast({ data: lastWeekPlayerData })}
                 isTournament={isTournament}
+                navigatePress={navigateToSessionDetails}
               />
             )}
           <View style={styles.EmptyView} />
@@ -186,8 +191,14 @@ export const CashComponentSection: React.FC<CashComponentSectionProps> = ({ sect
   }
 
   return (
-    <View style={styles.SectionContainer}>
-      <FlatList data={sections} renderItem={renderSection} keyExtractor={(item, index) => `${index}_${item.label}`} />
+    <View style={[styles.SectionContainer, { $$css: true, _: classes.SectionContainer }]}>
+      <FlatList
+        data={sections}
+        renderItem={renderSection}
+        keyExtractor={(item, index) => `${index}_${item.label}`}
+        contentContainerStyle={sections.length === 1 ? { flex: 1, height: '100%' } : null}
+        style={{ flex: 1, height: '100%' }}
+      />
     </View>
   )
 }

@@ -15,7 +15,8 @@ export const styles = StyleSheet.create({
   ContainerWeb: {
     backgroundColor: colors.screenBackgroundColorLow,
     flex: 1,
-    bottom: getIsWeb() ? 0 : 50
+    bottom: getIsWeb() ? 47 : 50,
+    position: 'relative'
   } as ViewStyle,
 
   HandInfoFooter: {

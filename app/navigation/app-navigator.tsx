@@ -68,7 +68,7 @@ export const FloatingHelpButton = ({ marginBottom }) => {
       <View style={styles.helpButtonIcon}>
         <SVGS.RobotIcon width={24} height={24} />
       </View>
-      {Device.isWeb && <Text style={styles.helpButtonText}>Ask Baazi</Text>}
+      {Device.isWeb && <Text style={styles.helpButtonText}>Sensei</Text>}
     </CustomTouchableOpacity>
   )
 }
