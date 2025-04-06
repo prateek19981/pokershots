@@ -21,12 +21,12 @@ function InsightsIcon(props) {
       fill="none"
       {...props}
     >
-      <Circle cx={4.18487} cy={6.87433} r={1.68487} stroke="#646668" />
+      <Circle cx={4.18487} cy={6.87433} r={1.68487} stroke={color} />
       <Path
         d="M13.685 9.562a1.685 1.685 0 11-3.37 0 1.685 1.685 0 013.37 0z"
         stroke={color}
       />
-      <Circle cx={19.8165} cy={4.18487} r={1.68487} stroke="#646668" />
+      <Circle cx={19.8165} cy={4.18487} r={1.68487} stroke={color} />
       <Path
         d="M6 7l4 2M13.891 8.598l4.244-3.11"
         stroke={color}
