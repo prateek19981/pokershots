@@ -26,6 +26,7 @@ interface AnimatedDropdownButtonProps {
   isGraphQL?: boolean
   applyFilter?: (filter: { [key: string]: any }) => void
   selectedType?: any
+  CustomHeight?: any
 }
 
 const customProps = {
@@ -43,7 +44,8 @@ export const DropdownButton = (props: AnimatedDropdownButtonProps) => {
     iconStyle,
     filterDetails = {},
     applyFilter = null,
-    selectedType
+    selectedType,
+    CustomHeight = 'auto'
   } = props
   const [form, setForm] = useState<any>(cloneDeep(filterDetails))
   const [isSelected, setIsSelected] = useState(false)
@@ -83,7 +85,7 @@ export const DropdownButton = (props: AnimatedDropdownButtonProps) => {
     <Tooltip
       ref={tooltipRef}
       skipAndroidStatusBar={true}
-      height={customProps.dropDownHeight}
+      height={CustomHeight || customProps.dropDownHeight}
       width={customProps.dropDownWidth}
       backgroundColor='#FFF'
       containerStyle={styles.DropDownContainer}

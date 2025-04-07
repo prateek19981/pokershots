@@ -142,7 +142,7 @@ export const styles = StyleSheet.create({
     position: 'absolute',
     top: 6,
     left: 18,
-    borderRadius: 10
+    borderRadius: 12
   },
 
   FilterCountText: {
