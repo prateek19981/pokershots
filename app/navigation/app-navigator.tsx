@@ -20,6 +20,7 @@ import Sidebar from './sidebar'
 import { useChatbotStore } from '../store/chatbot-store'
 import { WebSocketProvider } from '../components/web-socket-provider/WebSocketProvider'
 import { API_TOKEN } from '../config/token'
+import { jwtDecode } from 'jwt-decode'
 
 // Bottom Tab Navigator
 const Tab = createBottomTabNavigator()
@@ -68,7 +69,7 @@ export const FloatingHelpButton = ({ marginBottom }) => {
       <View style={styles.helpButtonIcon}>
         <SVGS.RobotIcon width={24} height={24} />
       </View>
-      {Device.isWeb && <Text style={styles.helpButtonText}>Ask Baazi</Text>}
+      {Device.isWeb && <Text style={styles.helpButtonText}>Sensei</Text>}
     </CustomTouchableOpacity>
   )
 }
@@ -199,10 +200,14 @@ export const AppNavigator = ({ initPokerStack }: { initPokerStack: boolean }) =>
 export const RootRoutes = () => {
   const [appLoaded, setAppLoaded] = useState(false)
   const [token, setToken] = useState('')
+  const [userId, setUserId] = useState('')
+  console.log({userId})
   useFonts(fontSources)
 
   const handleAuthTokenEvent = (event) => {
+    console.log('inside event', event)
     if (event.data !== 'undefined' && event.data.authToken) {
+      console.log('event.data.authToken', event.data.authToken)
       localStorage.setItem('authToken', event.data.authToken)
       setToken(event.data.authToken)
     }
@@ -220,10 +225,22 @@ export const RootRoutes = () => {
   let authToken = ''
 
   useEffect(() => {
+    console.log('insdie useeffetc')
+    if (token)
+    {
+      const decoded = jwtDecode(token)
+      console.log('decoded', decoded)
+      setUserId(decoded.user_id)
+
+    }
+  }, [token])
+
+  useEffect(() => {
     if (Device.isWeb) {
       const params = new URLSearchParams(window.location.search)
       authToken = params.get('authToken') || ''
       localStorage.setItem('authToken', authToken)
+      setToken(authToken)
     }
 
     const initialise = async () => {
@@ -242,7 +259,7 @@ export const RootRoutes = () => {
     return (
       <QueryClientProvider client={queryClient}>
         <GestureHandlerRootView style={styles.rootContainer}>
-          <WebSocketProvider token={API_TOKEN} modelType={'bedrock'}>
+          <WebSocketProvider userId={userId}>
             <NavigationContainer
               linking={{
                 prefixes: ['http://localhost:8081', 'myapp://'], // Customize prefixes as per your app's URL

@@ -9,6 +9,7 @@ import { colors } from '../../theme'
 import { uuid } from 'expo-modules-core'
 import { CustomTouchableOpacity } from '../custom-touchable-opacity'
 import { SVGS } from '@poker-shots/assets'
+import { getIsWeb } from '@poker-shots/utils'
 
 interface DropdownData {
   key: string
@@ -26,10 +27,11 @@ interface AnimatedDropdownButtonProps {
   isGraphQL?: boolean
   applyFilter?: (filter: { [key: string]: any }) => void
   selectedType?: any
+  CustomHeight?: any
 }
 
 const customProps = {
-  dropDownHeight: 200,
+  dropDownHeight: getIsWeb() ? 100 : 200,
   dropDownWidth: 160
 }
 
@@ -43,7 +45,8 @@ export const DropdownButton = (props: AnimatedDropdownButtonProps) => {
     iconStyle,
     filterDetails = {},
     applyFilter = null,
-    selectedType
+    selectedType,
+    CustomHeight = 'auto'
   } = props
   const [form, setForm] = useState<any>(cloneDeep(filterDetails))
   const [isSelected, setIsSelected] = useState(false)
@@ -83,7 +86,7 @@ export const DropdownButton = (props: AnimatedDropdownButtonProps) => {
     <Tooltip
       ref={tooltipRef}
       skipAndroidStatusBar={true}
-      height={customProps.dropDownHeight}
+      height={CustomHeight || customProps.dropDownHeight}
       width={customProps.dropDownWidth}
       backgroundColor='#FFF'
       containerStyle={styles.DropDownContainer}

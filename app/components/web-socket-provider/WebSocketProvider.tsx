@@ -24,10 +24,8 @@ interface WebSocketProviderProps {
   children: React.ReactNode
 }
 
-export const WebSocketProvider: React.FC<WebSocketProviderProps> = ({
-  userData,
-  children
-}) => {
+let isChannelCreated = false
+export const WebSocketProvider: React.FC<WebSocketProviderProps> = ({ userId = '', children }) => {
   const [messages, setMessages] = useState<string[]>([])
   const msgRef = useRef('')
   const [isConnected, setIsConnected] = useState<boolean>(false)
@@ -36,17 +34,14 @@ export const WebSocketProvider: React.FC<WebSocketProviderProps> = ({
   const timeoutRef = useRef<NodeJS.Timeout | null>(null)
   const [isLoadingMessages, setIsLoadingMessages] = useState(true)
   const channelRef = useRef()
-  const token = getIsWeb() ? (localStorage.getItem('authToken')) : API_TOKEN
+  const token = getIsWeb() ? localStorage.getItem('authToken') : API_TOKEN
   console.log('token in provider', token)
 
   useEffect(() => {
-    if (userData?.user_id)
-    {
-      channelRef.current = `common:testgpt#${userData.user_id}`
-
+    if (userId) {
+      channelRef.current = `common:testgpt#${userId}`
     }
-
-  }, [userData])
+  }, [userId])
 
   // Function to clean up WebSocket connection
   const cleanupConnection = () => {
@@ -72,12 +67,11 @@ export const WebSocketProvider: React.FC<WebSocketProviderProps> = ({
 
   // WebSocket logic
   useEffect(() => {
-    if (!token || !channelRef.current) {
-      console.log('No token or channel')
+    if (!token || !channelRef.current || isChannelCreated) {
       return
-
     }
-    cleanupConnection()
+    // cleanupConnection()
+    isChannelCreated = true
 
     const centrifuge = new Centrifuge(WEBSOCKET_URL)
     centrifugeClientRef.current = centrifuge
@@ -93,13 +87,14 @@ export const WebSocketProvider: React.FC<WebSocketProviderProps> = ({
         setIsLoadingMessages(true)
         msgRef.current += ctx.data.content
 
-        setTimeout( () => {
+        setTimeout(() => {
           const msg = msgRef.current
           msgRef.current = ''
-          setMessages((prevMessages) => { setIsLoadingMessages(false); return [...prevMessages, ...msg]})
-
+          setMessages((prevMessages) => {
+            setIsLoadingMessages(false)
+            return [...prevMessages, ...msg]
+          })
         }, 5)
-
       }
     })
 
@@ -107,7 +102,7 @@ export const WebSocketProvider: React.FC<WebSocketProviderProps> = ({
       console.error('Subscription error:', err)
     })
 
-    subscription.subscribe()
+    subscriptionRef.current.subscribe()
 
     centrifuge.on('connected', () => {
       console.log('Connected to Centrifuge')
@@ -127,14 +122,10 @@ export const WebSocketProvider: React.FC<WebSocketProviderProps> = ({
 
     centrifuge.connect()
 
-    return cleanupConnection
-  }, [token, channelRef.current])
+    // return cleanupConnection
+  }, [token, channelRef.current, userId])
 
-  return (
-    <WebSocketContext.Provider value={{ messages, isConnected, setMessages, isLoadingMessages }}>
-      {children}
-    </WebSocketContext.Provider>
-  )
+  return <WebSocketContext.Provider value={{ messages, isConnected, setMessages, isLoadingMessages }}>{children}</WebSocketContext.Provider>
 }
 
 export const useWebSocket = (): WebSocketContextType => {

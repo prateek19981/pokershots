@@ -64,7 +64,7 @@ interface Props {
 export const AskBaaziScreen: React.FC<Props> = ({ route, askQuery }) => {
   const navigation = useNavigation()
   const { messages, handleSend } = useChatComs()
-  const { messages: msg, setMessages, isLoading } = useWebSocket()
+  const { messages: msg, setMessages, isLoading, isConnected } = useWebSocket()
   const { renderChat, processUserResponse } = useChatAdapter()
   console.log({ askQuery })
   const { query } = route?.params ?? {}
@@ -76,7 +76,7 @@ export const AskBaaziScreen: React.FC<Props> = ({ route, askQuery }) => {
   const [showCursor, setShowCursor] = useState(false)
   const timeoutRef = useRef<NodeJS.Timeout | null>(null)
   console.log('prateek', msg)
-  const token = getIsWeb() ? (localStorage.getItem('authToken') || API_TOKEN) : API_TOKEN
+  const token = getIsWeb() ? localStorage.getItem('authToken') || API_TOKEN : API_TOKEN
 
   const handleStreamRequest = async () => {
     try {
@@ -140,7 +140,7 @@ export const AskBaaziScreen: React.FC<Props> = ({ route, askQuery }) => {
         ref={scrollViewRef}
         onContentSizeChange={() => scrollViewRef.current?.scrollToEnd({ animated: true })}
       >
-        {renderChat({ type: 'TEXT', data: msg.join(''), sender: 'test', isLoading })}
+        {renderChat({ type: 'TEXT', data: msg.join(''), sender: 'test', isLoading, isConnected })}
       </ScrollView>
       {/* Chat Input */}
       <View style={styles.InputContainer}>

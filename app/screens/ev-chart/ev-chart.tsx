@@ -118,9 +118,14 @@ export const EvChartsScreen: React.FC<IEVChart> = ({ route }) => {
   const { filters, setFilterType, playerData, isLoading } = usePokerShotSummaryFilter()
   const sessionEndTime = playerData?.sessionEndTime
   const [isExpanded, setIsExpanded] = useState(false)
+  const [isEVchartClicked, setIsEVchartClicked] = useState(false)
+
+  const onClickShrink = (data) => {
+    setIsEVchartClicked(data)
+  }
 
   const onClickExpanded = (value) => {
-    navigation.navigate(ScreensMap.FullScreenChart.name, {startDate: filters.startDate, endDate: filters.endDate, isTournament, handsCount, totalSessionsCount, setIsExpanded, isEvChartData: true, sessionEndTime})
+    navigation.navigate(ScreensMap.FullScreenChart.name, {startDate: filters.startDate, endDate: filters.endDate, isTournament, handsCount, isEVchartClicked, totalSessionsCount, setIsExpanded, isEvChartData: true, onClickShrink, sessionEndTime})
     setIsExpanded(value)
   }
 
@@ -285,6 +290,7 @@ export const EvChartsScreen: React.FC<IEVChart> = ({ route }) => {
         isExpanded={false}
         isEvChartData={true}
         sessionEndTime={sessionEndTime}
+        isEVchartClicked={isEVchartClicked}
       />
       <MyCustomHeader
         sessionCount={totalSessionsCount}

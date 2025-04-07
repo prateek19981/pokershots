@@ -5,7 +5,6 @@ import { getImage } from '@poker-shots/assets'
 import { transformCardMapping, Device } from '@poker-shots/utils'
 import { CustomImage, CustomTouchableOpacity } from '@poker-shots/components'
 import { webStyles } from './custom-info-box.module.styles'
-// Import your Banner component - update this import to match your actual component
 import { DetailCardBanner } from '../DetailCardBanner/detail-card-banner'
 export interface InfoBoxItemInterface {
   title: string
@@ -24,7 +23,7 @@ export interface InfoBoxItemInterface {
 }
 
 interface CustomInfoBoxProps {
-  infoBoxes: Array<any> // Allows nested structure
+  infoBoxes: Array<any>
   customInfoBoxesContainerStyle?: StyleProp<ViewStyle>
 }
 
@@ -60,10 +59,11 @@ const InfoBoxItem = (props: InfoBoxItemInterface) => {
         <IconCard deckType={'classic'} key={`key${i}`} cardType={renderCards[i]} style={[webStyles.CardIcon, { marginRight, left }]} />
       )
     }
-    return <View style={webStyles.Cards}>{cards}</View>
+    return <View style={[webStyles.Cards, { alignSelf: 'flex-end' }]}>{cards}</View>
   }
 
   const customStyles = { height, width, backgroundColor }
+  // In InfoBoxItem component, modify the return statement
   return (
     <CustomTouchableOpacity style={[webStyles.InfoBoxOverview, customStyles, customInfoBoxContainerStyle]} id="three" onPress={onPress}>
       <View style={webStyles.Content}>
@@ -74,7 +74,7 @@ const InfoBoxItem = (props: InfoBoxItemInterface) => {
           </View>
         )}
       </View>
-      <View style={webStyles.Content}>
+      <View style={[webStyles.Content, { flex: 1 }]}>
         {isTopHand ? renderDeck() : <Text style={[webStyles.Value, valueStyling, customInfoBoxValueStyle]}>{value || '-'}</Text>}
         {isDecorator && <CustomImage source={getImage('info_box_decorator')} style={webStyles.InfoBoxDecorator} />}
       </View>
@@ -113,9 +113,7 @@ const RenderItem = ({ item, onPress = () => {}, onPressBanner = () => {}, isTour
           customBannerContent={item?.customBannerContent}
           onPressBanner={onPressBanner}
           isTournament={isTournament}
-
         />
-
       )
     )
   }
@@ -126,7 +124,7 @@ const RenderItem = ({ item, onPress = () => {}, onPressBanner = () => {}, isTour
 const InfoBoxColumn = ({ columnItems, onPress, onPressBanner, isTournament = false }) => (
   <View style={webStyles.InfoBoxColumn} id="one">
     {columnItems.map((item, index) => (
-      <RenderItem key={`item-${index}`} item={item} onPress={onPress} onPressBanner={onPressBanner} isTournament={isTournament}/>
+      <RenderItem key={`item-${index}`} item={item} onPress={onPress} onPressBanner={onPressBanner} isTournament={isTournament} />
     ))}
   </View>
 )
@@ -137,7 +135,13 @@ export const CustomInfoBoxOverview: FC<CustomInfoBoxProps> = (props) => {
   return (
     <View style={[webStyles.infoBoxesOverview, customInfoBoxesContainerStyle]} id="info-boxes-container">
       {infoBoxes.map((column, colIndex) => (
-        <InfoBoxColumn key={`column-${colIndex}`} columnItems={column} onPress={onPress} onPressBanner={onBannerPress} isTournament={isTournament}/>
+        <InfoBoxColumn
+          key={`column-${colIndex}`}
+          columnItems={column}
+          onPress={onPress}
+          onPressBanner={onBannerPress}
+          isTournament={isTournament}
+        />
       ))}
     </View>
   )

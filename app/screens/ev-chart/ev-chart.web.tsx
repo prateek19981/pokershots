@@ -140,8 +140,14 @@ export const EvChartsScreen: React.FC<IEVChart> = ({ route }) => {
   const sessionEndTime = playerData?.sessionEndTime
 
   const [isExpanded, setIsExpanded] = useState(false)
+  const [isEVchartClicked, setIsEVchartClicked] = useState(false)
+
+  const onClickShrink = (data) => {
+    setIsEVchartClicked(data)
+  }
+
   const onClickExpanded = (value) => {
-    navigation.navigate(ScreensMap.FullScreenChart.name, {startDate: filters.startDate, endDate: filters.endDate, isTournament, handsCount, totalSessionsCount, setIsExpanded, sessionEndTime})
+    navigation.navigate(ScreensMap.FullScreenChart.name, {startDate: filters.startDate, endDate: filters.endDate, isTournament, handsCount, totalSessionsCount, isEVchartClicked, onClickShrink, setIsExpanded, sessionEndTime})
     setIsExpanded(value)
   }
   const filterParams = useMemo(() => getFilterParams(filterSortingDetails, isTournament), [filterSortingDetails])
@@ -291,6 +297,7 @@ export const EvChartsScreen: React.FC<IEVChart> = ({ route }) => {
         isExpanded={false}
         isEvChartData={true}
         sessionEndTime={sessionEndTime}
+        isEVchartClicked={isEVchartClicked}
       />
       <MyCustomHeader
         sessionCount={totalSessionsCount}

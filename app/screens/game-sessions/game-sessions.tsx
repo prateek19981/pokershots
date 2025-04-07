@@ -118,6 +118,7 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
   const filterSortingDetails = useFilterSortingStore()
   const navigation = useNavigation<NavigationType>()
   const [isEVchartClicked, setIsEVchartClicked] = useState(false)
+  const [isDataLoading, setIsDataLoading] = useState(false)
   const { filters, setFilterType, playerData, isLoading } = usePokerShotSummaryFilter({
     defaultSelection: preFillFilters.filterType,
     defaultStartDate: preFillFilters.startDate,
@@ -282,11 +283,10 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
     return gameSessionsList?.pages?.[0]?.sessionCount || 0
   }, [isTournament, tournamentSessionsList, gameSessionsList])
 
-  const renderItem = ({ item, index }: { item: SessionData; index: number }): React.ReactElement => {
-    const isLastItem = index === gameSessionData.length - 1
-
+  const renderItem = (data, isDataFetching) => ({ item, index }: { item: SessionData; index: number }): React.ReactElement => {
+    const isLastItem = index === data.length - 1
     return (
-      <View style={[styles.ListComponent, isLastItem && styles.LastItemContainer]}>
+      <View style={[styles.ListComponent, (isLastItem && !isDataFetching) && styles.LastItemContainer]}>
         {!!item && <SessionListingCard data={item} isTournament={isTournament} onItemPresss={onSessionListItemPressed(item, filters, sessionEndTime)} />}
       </View>
     )}
@@ -330,9 +330,15 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
 
   const renderFooterComponent = useCallback(() => {
     if (isSessionsLoading || isTournamentSessionsLoading) {
+      setIsDataLoading(true)
       return <ListShimmerCardLoader />
     }
-    if ((!isSessionsLoading && hasNextPage) || (!isTournamentSessionsLoading && hasNextTournamentPage)) return <ListShimmerCardLoader />
+    if ((!isSessionsLoading && hasNextPage) || (!isTournamentSessionsLoading && hasNextTournamentPage)) {
+      setIsDataLoading(true)
+      return <ListShimmerCardLoader />}
+    if ((!isSessionsLoading && !hasNextPage) || (!isTournamentSessionsLoading && !hasNextTournamentPage)){
+      setIsDataLoading(false)
+    }
   }, [hasNextPage, hasNextTournamentPage, isSessionsLoading, isTournamentSessionsLoading])
 
   const handleFilterClick = (filter) => {
@@ -368,7 +374,7 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
       </View>
       <CustomFlashList
         data={gameSessionData}
-        renderItem={renderItem}
+        renderItem={renderItem(gameSessionData, isDataLoading)}
         estimatedItemSize={150}
         keyExtractor={(_, index) => index.toString()}
         ItemSeparatorComponent={renderItemSeperator}

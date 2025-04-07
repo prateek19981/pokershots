@@ -3,16 +3,17 @@ import { colors, fonts } from '@poker-shots/theme'
 
 export const styles = StyleSheet.create({
   Container: {
-    backgroundColor: colors.palette.greyF2,
+    backgroundColor: 'rgb(246, 248, 255)',
     borderRadius: 8,
     borderWidth: 1,
-    borderColor: colors.palette.greyBDB,
+    borderColor: 'rgb(4, 27, 103)',
     flexDirection: 'row',
     paddingVertical: 8,
     paddingHorizontal: 12,
     justifyContent: 'center',
     alignItems: 'center',
-    gap: 6
+    gap: 6,
+    color: 'rgb(4, 27, 103)'
   } as ViewStyle,
 
   ActiveContainer: {

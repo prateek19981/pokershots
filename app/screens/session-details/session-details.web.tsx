@@ -385,7 +385,8 @@ export const SessionDetails: React.FC = () => {
       handsCount: totalHandsCount || 0,
       setIsExpanded,
       shouldShowHandsLabel: true,
-      sessionEndTime
+      sessionEndTime,
+      graphType: 'hands'
     })
     setIsExpanded(value)
   }
