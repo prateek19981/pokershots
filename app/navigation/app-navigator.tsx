@@ -241,17 +241,14 @@ export const RootRoutes = () => {
     return (
       <QueryClientProvider client={queryClient}>
         <GestureHandlerRootView style={styles.rootContainer}>
-          <WebSocketProvider token={API_TOKEN} modelType={'bedrock'}>
-            <NavigationContainer
-              linking={{
-                prefixes: ['http://localhost:8081', 'myapp://'], // Customize prefixes as per your app's URL
-                config: WebRoutesConfig
-              }}
-            >
-              <AppNavigator initPokerStack webToken={authToken}/>
-            </NavigationContainer>
-
-          </WebSocketProvider>
+          <NavigationContainer
+            linking={{
+              prefixes: ['http://localhost:8081', 'myapp://'], // Customize prefixes as per your app's URL
+              config: WebRoutesConfig
+            }}
+          >
+            <AppNavigator initPokerStack webToken={authToken}/>
+          </NavigationContainer>
 
         </GestureHandlerRootView>
       </QueryClientProvider>
