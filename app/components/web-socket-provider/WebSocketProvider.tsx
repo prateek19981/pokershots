@@ -24,8 +24,9 @@ interface WebSocketProviderProps {
   children: React.ReactNode
 }
 
+let isChannelCreated = false
 export const WebSocketProvider: React.FC<WebSocketProviderProps> = ({
-  userData,
+  userData = {},
   children
 }) => {
   const [messages, setMessages] = useState<string[]>([])
@@ -37,6 +38,7 @@ export const WebSocketProvider: React.FC<WebSocketProviderProps> = ({
   const [isLoadingMessages, setIsLoadingMessages] = useState(true)
   const channelRef = useRef()
   const token = getIsWeb() ? (localStorage.getItem('authToken')) : API_TOKEN
+
   console.log('token in provider', token)
 
   useEffect(() => {
@@ -72,12 +74,12 @@ export const WebSocketProvider: React.FC<WebSocketProviderProps> = ({
 
   // WebSocket logic
   useEffect(() => {
-    if (!token || !channelRef.current) {
-      console.log('No token or channel')
+    if (!token || !channelRef.current || isChannelCreated) {
       return
 
     }
     cleanupConnection()
+    isChannelCreated = true
 
     const centrifuge = new Centrifuge(WEBSOCKET_URL)
     centrifugeClientRef.current = centrifuge
