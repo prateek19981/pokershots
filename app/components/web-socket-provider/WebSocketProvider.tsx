@@ -25,10 +25,7 @@ interface WebSocketProviderProps {
 }
 
 let isChannelCreated = false
-export const WebSocketProvider: React.FC<WebSocketProviderProps> = ({
-  userData = {},
-  children
-}) => {
+export const WebSocketProvider: React.FC<WebSocketProviderProps> = ({ userData = {}, children }) => {
   const [messages, setMessages] = useState<string[]>([])
   const msgRef = useRef('')
   const [isConnected, setIsConnected] = useState<boolean>(false)
@@ -37,17 +34,13 @@ export const WebSocketProvider: React.FC<WebSocketProviderProps> = ({
   const timeoutRef = useRef<NodeJS.Timeout | null>(null)
   const [isLoadingMessages, setIsLoadingMessages] = useState(true)
   const channelRef = useRef()
-  const token = getIsWeb() ? (localStorage.getItem('authToken')) : API_TOKEN
-
+  const token = getIsWeb() ? localStorage.getItem('authToken') : API_TOKEN
   console.log('token in provider', token)
 
   useEffect(() => {
-    if (userData?.user_id)
-    {
+    if (userData?.user_id) {
       channelRef.current = `common:testgpt#${userData?.user_id}`
-
     }
-
   }, [userData])
 
   // Function to clean up WebSocket connection
@@ -76,7 +69,6 @@ export const WebSocketProvider: React.FC<WebSocketProviderProps> = ({
   useEffect(() => {
     if (!token || !channelRef.current || isChannelCreated) {
       return
-
     }
     cleanupConnection()
     isChannelCreated = true
@@ -95,13 +87,14 @@ export const WebSocketProvider: React.FC<WebSocketProviderProps> = ({
         setIsLoadingMessages(true)
         msgRef.current += ctx.data.content
 
-        setTimeout( () => {
+        setTimeout(() => {
           const msg = msgRef.current
           msgRef.current = ''
-          setMessages((prevMessages) => { setIsLoadingMessages(false); return [...prevMessages, ...msg]})
-
+          setMessages((prevMessages) => {
+            setIsLoadingMessages(false)
+            return [...prevMessages, ...msg]
+          })
         }, 5)
-
       }
     })
 
@@ -132,11 +125,7 @@ export const WebSocketProvider: React.FC<WebSocketProviderProps> = ({
     return cleanupConnection
   }, [token, channelRef.current, userData])
 
-  return (
-    <WebSocketContext.Provider value={{ messages, isConnected, setMessages, isLoadingMessages }}>
-      {children}
-    </WebSocketContext.Provider>
-  )
+  return <WebSocketContext.Provider value={{ messages, isConnected, setMessages, isLoadingMessages }}>{children}</WebSocketContext.Provider>
 }
 
 export const useWebSocket = (): WebSocketContextType => {

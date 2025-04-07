@@ -91,7 +91,6 @@ export const PokerShotHome: FC<PokerShotsHomeProps> = (props) => {
         {!getIsWeb() && <ProfileHeader userDetails={userDetails} />}
         <WebSocketProvider userData={userDetails}>
           <PokerShotsHomeNavigator tabs={tabs} tabName={tabName} />
-
         </WebSocketProvider>
 
         {getIsWeb() && <OverViewHeader userDetails={userDetails} />}
