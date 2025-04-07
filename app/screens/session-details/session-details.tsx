@@ -89,6 +89,7 @@ export const SessionDetails: React.FC = () => {
   const [isEVchartClicked, setIsEVchartClicked] = useState(false)
   const { isTournament, sessionData: stringifiedSessionData, start_date, end_date, sessionEndTime } = route.params || {}
   const [isExpanded, setIsExpanded] = useState(false)
+  const [isDataLoading, setIsDataLoading] = useState(false)
   const isWeb = getIsWeb()
   type NavigationType = NativeStackNavigationProp<RootStackParamList, 'SessionDetails'>
   const navigation = useNavigation<NavigationType>()
@@ -171,13 +172,14 @@ export const SessionDetails: React.FC = () => {
 
   const selectedGameType = isTournament ? GAME_TYPES.TOURNAMENT : GAME_TYPES.CASH_GAME
 
-  const renderHandItem = useCallback(({ item, index }: { item: HandRecord; index: number }): React.ReactElement => {
-    const isLastItem = index === handsListData.length - 1
+  const renderHandItem = useCallback((data, isDataFetching) => ({ item, index }: { item: HandRecord; index: number }): React.ReactElement => {
+    const isLastItem = index === data.length - 1
+
     if (!item) return <></>
 
     const handData = transformHandData(item)
     return (
-      <View style={[styles.HandListItem, isLastItem && styles.LastItemContainer]}>
+      <View style={[styles.HandListItem, (isLastItem && !isDataFetching) && styles.LastItemContainer]}>
         <HandListingCard data={handData} showHandPlayIcon={true} isWeb={isWeb} isTournament={isTournament} selectedGameType={selectedGameType} />
       </View>
     )
@@ -215,9 +217,16 @@ export const SessionDetails: React.FC = () => {
 
   const renderFooterComponent = useCallback(() => {
     if (isHandsListLoading || isTournamentHandsListLoading) {
+      setIsDataLoading(true)
       return <ListShimmerCardLoader />
     }
-    if ((!isHandsListLoading && hasNextPage) || (!isTournamentHandsListLoading && hasTournamentNextPage)) return <ListShimmerCardLoader />
+    if ((!isHandsListLoading && hasNextPage) || (!isTournamentHandsListLoading && hasTournamentNextPage)) {
+      setIsDataLoading(true)
+      return <ListShimmerCardLoader />
+    }
+    if ((!isHandsListLoading && !hasNextPage) || (!isTournamentHandsListLoading && !hasTournamentNextPage)) {
+      setIsDataLoading(false)
+    }
   }, [hasNextPage, isHandsListLoading, hasTournamentNextPage, isTournamentHandsListLoading])
 
   const onClickShrink = (data) => {
@@ -269,7 +278,7 @@ export const SessionDetails: React.FC = () => {
     <CustomFlashList
       estimatedItemSize={HAND_SESSION_ITEM_HEIGHT}
       data={handsListData}
-      renderItem={renderHandItem}
+      renderItem={renderHandItem(handsListData, isDataLoading)}
       onEndReached={onEndReachedHandListing}
       onEndReachedThreshold={0.5}
       keyExtractor={(item, index): string => `${item?._index}_${index}`}

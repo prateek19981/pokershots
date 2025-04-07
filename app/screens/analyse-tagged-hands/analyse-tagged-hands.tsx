@@ -83,6 +83,7 @@ export const AnalyseTaggedHands = () => {
   const [selectedSortCategory, setSelectedSortCategory] = useState<SORT_CATEGORIES>(SORT_CATEGORIES.OLDEST_TO_LATEST)
   const [selectedGameType, setSelectedGameType] = useState('cashgame')
   const [selectedFilter, setSelectedFilter] = useState<string[]>([ALL_FILTER.name])
+  const [isDataLoading, setIsDataLoading] = useState(false)
   const sortingModalRef = useRef(null)
   const navigation = useNavigation()
 
@@ -136,11 +137,11 @@ export const AnalyseTaggedHands = () => {
 
   const totalHands = getAnalyzedTaggedHandsData.length
 
-  const renderItem = useCallback((tagsData) => ({ item, index }): React.ReactElement => {
+  const renderItem = useCallback((tagsData, isTagsDataLoading) => ({ item, index }): React.ReactElement => {
     const isLastItem = index === tagsData.length - 1
     if (!item) return <></>
     return (
-      <View style={(isLastItem) ? styles.LastItemContainer : undefined}>
+      <View style={(isLastItem && !isTagsDataLoading) ? styles.LastItemContainer : undefined}>
         <HandListingCard data={item} showHandPlayIcon={true} isWeb={isWeb} selectedGameType={selectedGameType} />
       </View>
     )
@@ -200,9 +201,16 @@ export const AnalyseTaggedHands = () => {
 
   const renderFooterComponent = useCallback(() => {
     if (isHandsLoading) {
+      setIsDataLoading(true)
       return <ListShimmerCardLoader />
     }
-    if (!isHandsLoading && hasNextPage) return <ListShimmerCardLoader />
+    if (!isHandsLoading && hasNextPage) {
+      setIsDataLoading(true)
+      return <ListShimmerCardLoader />
+    }
+    if (!isHandsLoading && !hasNextPage) {
+      setIsDataLoading(false)
+    }
   }, [hasNextPage, isHandsLoading])
 
   const transformAnalyzedTaggedHandsFilters = useMemo(() => {
@@ -240,7 +248,7 @@ export const AnalyseTaggedHands = () => {
         <CustomFlashList
           estimatedItemSize={HAND_SESSION_ITEM_HEGHT}
           data={getAnalyzedTaggedHandsData}
-          renderItem={renderItem(getAnalyzedTaggedHandsData)}
+          renderItem={renderItem(getAnalyzedTaggedHandsData, isDataLoading)}
           onEndReached={onEndReachedHandListing}
           onEndReachedThreshold={0.5}
           keyExtractor={keyExtractor}

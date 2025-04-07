@@ -123,7 +123,7 @@ export const WebSocketProvider: React.FC<WebSocketProviderProps> = ({ userData =
     centrifuge.connect()
 
     return cleanupConnection
-  }, [token, channelRef.current, userData])
+  }, [token, channelRef.current, userId])
 
   return <WebSocketContext.Provider value={{ messages, isConnected, setMessages, isLoadingMessages }}>{children}</WebSocketContext.Provider>
 }
