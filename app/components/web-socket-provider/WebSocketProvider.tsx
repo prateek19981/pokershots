@@ -25,7 +25,7 @@ interface WebSocketProviderProps {
 }
 
 let isChannelCreated = false
-export const WebSocketProvider: React.FC<WebSocketProviderProps> = ({ userData = {}, children }) => {
+export const WebSocketProvider: React.FC<WebSocketProviderProps> = ({ userId = '', children }) => {
   const [messages, setMessages] = useState<string[]>([])
   const msgRef = useRef('')
   const [isConnected, setIsConnected] = useState<boolean>(false)
@@ -38,10 +38,10 @@ export const WebSocketProvider: React.FC<WebSocketProviderProps> = ({ userData =
   console.log('token in provider', token)
 
   useEffect(() => {
-    if (userData?.user_id) {
-      channelRef.current = `common:testgpt#${userData?.user_id}`
+    if (userId) {
+      channelRef.current = `common:testgpt#${userId}`
     }
-  }, [userData])
+  }, [userId])
 
   // Function to clean up WebSocket connection
   const cleanupConnection = () => {
