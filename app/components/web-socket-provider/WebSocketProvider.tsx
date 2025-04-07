@@ -70,7 +70,7 @@ export const WebSocketProvider: React.FC<WebSocketProviderProps> = ({ userId = '
     if (!token || !channelRef.current || isChannelCreated) {
       return
     }
-    cleanupConnection()
+    // cleanupConnection()
     isChannelCreated = true
 
     const centrifuge = new Centrifuge(WEBSOCKET_URL)
@@ -122,7 +122,7 @@ export const WebSocketProvider: React.FC<WebSocketProviderProps> = ({ userId = '
 
     centrifuge.connect()
 
-    return cleanupConnection
+    // return cleanupConnection
   }, [token, channelRef.current, userId])
 
   return <WebSocketContext.Provider value={{ messages, isConnected, setMessages, isLoadingMessages }}>{children}</WebSocketContext.Provider>
