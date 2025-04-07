@@ -15,6 +15,7 @@ interface IDetailCardBannerProps {
   customBannerTitleStyle?: StyleProp<TextStyle>
   customBannerSubTitleStyle?: StyleProp<TextStyle>
   customBannerImageStyle?: StyleProp<ImageStyle>
+  onPressBanner?: () => void
 }
 export const DetailCardBanner: React.FC<IDetailCardBannerProps> = (props) => {
   const {
@@ -25,7 +26,8 @@ export const DetailCardBanner: React.FC<IDetailCardBannerProps> = (props) => {
     customBannerTitleStyle,
     customBannerSubTitleStyle,
     customBannerImageStyle,
-    customBannerContainerHeight
+    customBannerContainerHeight,
+    onPressBanner
   } = props
   return (
     <View style={styles.BannerContainer}>
@@ -37,7 +39,7 @@ export const DetailCardBanner: React.FC<IDetailCardBannerProps> = (props) => {
             <Text style={[styles.BannerSubTitle, customBannerSubTitleStyle]}>{bannerSubTitle}</Text>
           </View>
           {showCheckoutButtonInBanner && (
-            <CustomTouchableOpacity style={styles.BannerButton}>
+            <CustomTouchableOpacity style={styles.BannerButton} onPress={onPressBanner}>
               <Text style={styles.ButtonText}>Checkout</Text>
               <View style={styles.Navigate}>
                 <Icon name={'chevron-right'} size={20} style={styles.CheckoutIcon} color={colors.palette.blue04} />
