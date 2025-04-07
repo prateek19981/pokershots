@@ -235,7 +235,6 @@ export const RootRoutes = () => {
       initialise()
 
     }
-
   }, [])
 
   if (appLoaded) {
