@@ -103,6 +103,8 @@
     border-radius: 150px;
     padding:3px;
     cursor: pointer;
+    width: fit-content;
+    height: fit-content;
 }
 
 .arrowContainer{

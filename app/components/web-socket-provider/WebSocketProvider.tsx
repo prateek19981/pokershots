@@ -24,8 +24,9 @@ interface WebSocketProviderProps {
   children: React.ReactNode
 }
 
+let isChannelCreated = false
 export const WebSocketProvider: React.FC<WebSocketProviderProps> = ({
-  userData,
+  userId = '',
   children
 }) => {
   const [messages, setMessages] = useState<string[]>([])
@@ -37,16 +38,18 @@ export const WebSocketProvider: React.FC<WebSocketProviderProps> = ({
   const [isLoadingMessages, setIsLoadingMessages] = useState(true)
   const channelRef = useRef()
   const token = getIsWeb() ? (localStorage.getItem('authToken')) : API_TOKEN
+
   console.log('token in provider', token)
 
   useEffect(() => {
-    if (userData?.user_id)
+    if (userId)
     {
-      channelRef.current = 'common:testgpt#3972195'
+      console.log('userid in websocket', userId)
+      channelRef.current = `common:testgpt#${userId}`
 
     }
 
-  }, [userData])
+  }, [userId])
 
   // Function to clean up WebSocket connection
   const cleanupConnection = () => {
@@ -72,12 +75,12 @@ export const WebSocketProvider: React.FC<WebSocketProviderProps> = ({
 
   // WebSocket logic
   useEffect(() => {
-    if (!token || !channelRef.current) {
-      console.log('No token or channel')
+    if (!token || !channelRef.current || isChannelCreated) {
       return
 
     }
     cleanupConnection()
+    isChannelCreated = true
 
     const centrifuge = new Centrifuge(WEBSOCKET_URL)
     centrifugeClientRef.current = centrifuge
@@ -107,7 +110,7 @@ export const WebSocketProvider: React.FC<WebSocketProviderProps> = ({
       console.error('Subscription error:', err)
     })
 
-    subscription.subscribe()
+    subscriptionRef.current.subscribe()
 
     centrifuge.on('connected', () => {
       console.log('Connected to Centrifuge')
@@ -128,7 +131,7 @@ export const WebSocketProvider: React.FC<WebSocketProviderProps> = ({
     centrifuge.connect()
 
     return cleanupConnection
-  }, [token, channelRef.current])
+  }, [token, channelRef.current, userId])
 
   return (
     <WebSocketContext.Provider value={{ messages, isConnected, setMessages, isLoadingMessages }}>

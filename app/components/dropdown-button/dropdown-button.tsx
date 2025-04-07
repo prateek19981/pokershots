@@ -9,6 +9,7 @@ import { colors } from '../../theme'
 import { uuid } from 'expo-modules-core'
 import { CustomTouchableOpacity } from '../custom-touchable-opacity'
 import { SVGS } from '@poker-shots/assets'
+import { getIsWeb } from '@poker-shots/utils'
 
 interface DropdownData {
   key: string
@@ -29,7 +30,7 @@ interface AnimatedDropdownButtonProps {
 }
 
 const customProps = {
-  dropDownHeight: 200,
+  dropDownHeight: getIsWeb() ? 100 : 200,
   dropDownWidth: 160
 }
 
