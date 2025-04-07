@@ -55,7 +55,7 @@ export const Opponents = () => {
     () => (
       <View style={styles.ToggleContainer}>
         <Text style={styles.ToggleDescText}>
-          Compare with Top 10 {toggleValue ? 'Winners' : 'Winners'} vs Me
+          Compare with Top 10 {toggleValue ? 'Loosers' : 'Winners'} vs Me
         </Text>
         <Switch
           value={toggleValue}
