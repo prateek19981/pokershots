@@ -121,6 +121,7 @@ export const HomeDetailCard: React.FC<IHomeDetailCardProps> = ({
             customBannerTitleStyle={customBannerTitleStyle}
             customBannerSubTitleStyle={customBannerSubTitleStyle}
             customBannerImageStyle={customBannerImageStyle}
+            onPressBanner={onPressBanner}
           />
         </CustomTouchableOpacity>
       )}
