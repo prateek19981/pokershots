@@ -237,7 +237,8 @@ export const SessionDetails: React.FC = () => {
       shouldShowHandsLabel: true,
       isEVchartClicked: isEvChart,
       onClickShrink,
-      sessionEndTime
+      sessionEndTime,
+      graphType: 'hands'
     })
     setIsExpanded(value)
   }
