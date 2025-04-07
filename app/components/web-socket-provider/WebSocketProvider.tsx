@@ -42,7 +42,7 @@ export const WebSocketProvider: React.FC<WebSocketProviderProps> = ({
   useEffect(() => {
     if (userData?.user_id)
     {
-      channelRef.current = 'common:testgpt#3972195'
+      channelRef.current = `common:testgpt#${userData?.user_id}`
 
     }
 
@@ -107,7 +107,7 @@ export const WebSocketProvider: React.FC<WebSocketProviderProps> = ({
       console.error('Subscription error:', err)
     })
 
-    subscription.subscribe()
+    subscriptionRef.current.subscribe()
 
     centrifuge.on('connected', () => {
       console.log('Connected to Centrifuge')
@@ -128,7 +128,7 @@ export const WebSocketProvider: React.FC<WebSocketProviderProps> = ({
     centrifuge.connect()
 
     return cleanupConnection
-  }, [token, channelRef.current])
+  }, [token, channelRef.current, userData])
 
   return (
     <WebSocketContext.Provider value={{ messages, isConnected, setMessages, isLoadingMessages }}>
