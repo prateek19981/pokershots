@@ -1,3 +1,4 @@
+import { getIsWeb } from './../../utils/common'
 import { StyleSheet, ViewStyle, TextStyle } from 'react-native'
 import { colors } from '@poker-shots/theme'
 import { Device } from '@poker-shots/utils'
@@ -27,18 +28,24 @@ export const styles = StyleSheet.create({
   TabRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'center' // Center horizontally if needed
+    justifyContent: 'center', // Center horizontally if needed
+    paddingTop: getIsWeb() ? 20 : 0,
+    marginTop: getIsWeb() ? 11 : 0
   } as ViewStyle,
 
   TabText: {
     fontSize: 14,
+    lineHeight: 18,
     marginLeft: 4,
-    fontWeight: 'bold',
-    color: colors.palette.greyB0B
+    fontWeight: '600',
+    color: colors.palette.greyB0B,
+    width: 100
   } as TextStyle,
 
   ActiveTabText: {
-    color: colors.palette.blue04
+    color: colors.palette.blue04,
+    fontWeight: '900',
+    lineHeight: 20
   } as TextStyle,
 
   ActiveIndicator: {

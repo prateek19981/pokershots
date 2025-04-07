@@ -6,9 +6,10 @@ import { Device } from '@poker-shots/utils'
 import { colors } from '@poker-shots/theme'
 import { useNavigation } from '@react-navigation/native'
 import { makeTopTabBarScreenOptions } from '../navigator-styles'
+import { getIsWeb } from '@poker-shots/utils'
 
 const Tab = createMaterialTopTabNavigator()
-const TAB_BAR_DEFAULT_HEIGHT = 46
+const TAB_BAR_DEFAULT_HEIGHT = getIsWeb() ? 77 : 46
 
 const tabOptions = (colors, isDark) =>
   makeTopTabBarScreenOptions(colors, isDark, false, 2, TAB_BAR_DEFAULT_HEIGHT, {

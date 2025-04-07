@@ -16,25 +16,32 @@ import { CHAT_TYPE } from '../ask-baazi/constants'
 import { TagCreationErrorModal } from '../../components/hand-listing-card/tag-creation-error-modal/tag-creation-error-modal'
 
 interface IHandInfo {
-  route: {
+  route?: {
     params: {
       handData?: any
+      selectedGameType?: string
     }
+  }
+  info?: {
+    handData?: any
+    selectedGameType?: string
   }
 }
 
-export const HandInfo: React.FC<IHandInfo> = ({ route }) => {
-  const { handData } = route?.params || {}
+export const HandInfo: React.FC<IHandInfo> = (props) => {
+
+  const {route = null, info = null} = props
+  const { handData, selectedGameType} = route?.params || info || {}
+
   const [replayerData, setReplayerData] = useState({})
   const [fetchingReplayerData, setFetchingReplayerData] = useState(false)
   const [editingTag, setEditingTag] = useState(false)
   const [isTagCreationErrorModalVisible, setIsTagCreationErrorModalVisible] = useState(false)
-
   const fetchHandInfoDetails = async (): Promise<HandInfoDetailsResponse> => {
     const result = await Api.getHandInfoDetails({
-      hand_id: handData.handId,
-      user_id: AppConfig.userId,
-      big_blind: handData.bigBlind
+      hand_id: handData?.handId || handData?.hand_id,
+      user_id: AppConfig?.userId,
+      big_blind: handData?.bigBlind || handData?.big_blind
     })
     return result?.msg as HandInfoDetailsResponse
   }
@@ -49,9 +56,9 @@ export const HandInfo: React.FC<IHandInfo> = ({ route }) => {
   const fetchHandReplayerData = async () => {
     if (handData?.handId && handData?.sessionId) {
       const result = await Api.getReplayerInfo({
-        hand_id: handData.handId,
+        hand_id: handData?.handId,
         game_type: 'zoompoker',
-        session_id: handData.sessionId
+        session_id: handData?.sessionId
       })
 
       setReplayerData(result?.msg)
@@ -61,14 +68,14 @@ export const HandInfo: React.FC<IHandInfo> = ({ route }) => {
   }
 
   const { data, isLoading, isError } = useQuery<HandInfoDetailsResponse>({
-    queryKey: [`hand-info-details-${handData.handId}`],
+    queryKey: [`hand-info-details-${handData?.handId}`],
     queryFn: fetchHandInfoDetails
   })
 
   const tagsDetails: Array<TagsDetailsItem> = data?.[0]?.user_tag || []
 
   const { data: handReplayerData, error: errorInHandReplayerData } = useQuery({
-    queryKey: [`replayer-${handData.handId}-${handData.sessionId}`],
+    queryKey: [`replayer-${handData?.handId}-${handData?.sessionId}`],
     queryFn: fetchHandReplayerData,
     enabled: fetchingReplayerData
   })
@@ -116,7 +123,7 @@ export const HandInfo: React.FC<IHandInfo> = ({ route }) => {
         data: 'analyse hand',
         intent: 'analyze_hand',
         intentParams: {
-          hand_id: handData.handId,
+          hand_id: handData?.handId,
           user_id: AppConfig.userId
         },
         type: CHAT_TYPE.TEXT
@@ -128,12 +135,11 @@ export const HandInfo: React.FC<IHandInfo> = ({ route }) => {
     <View style={styles.Container}>
       <ScreenHeader title={'Hand Info'} rightComponent={<ScreenHeaderRightComponent />} />
       <HandInfoNavigator tagsDetails={tagsDetails} handInfoDetails={data?.[0]} />
-
       {/** Footer */}
       <View style={styles.HandInfoFooter}>
         <CustomTouchableOpacity style={styles.Button} onPress={onAskBaaziBtnPress}>
           <SVGS.RobotIcon fill={colors.palette.lightblue} height={24} width={24} />
-          <Text style={styles.AskBaaziTitle}>Ask Baazi</Text>
+          <Text style={styles.AskBaaziTitle}>Sensei</Text>
         </CustomTouchableOpacity>
         <CustomTouchableOpacity style={[styles.Button, styles.ReplayHandButtonContainer]} onPress={handleHandReplay}>
           {fetchingReplayerData
@@ -146,10 +152,11 @@ export const HandInfo: React.FC<IHandInfo> = ({ route }) => {
           <Text style={styles.ReplayHandTitle}>Replay Hand</Text>
         </CustomTouchableOpacity>
       </View>
-      <HandTaggingModal editingTag={editingTag} onUpdateIsEditingTag={onUpdateIsEditingTag} handId={handData.handId} onSaveBookmark={() => {}} onUpdateIsTagCreationErrorModalVisible={onUpdateIsTagCreationErrorModalVisible} />
+      <HandTaggingModal editingTag={editingTag} onUpdateIsEditingTag={onUpdateIsEditingTag} handId={handData?.handId} onSaveBookmark={() => {}} onUpdateIsTagCreationErrorModalVisible={onUpdateIsTagCreationErrorModalVisible} />
       <TagCreationErrorModal
         onUpdateIsTagCreationErrorModalVisible={onUpdateIsTagCreationErrorModalVisible}
         isTagCreationErrorModalVisible={isTagCreationErrorModalVisible}
+        selectedGameType={selectedGameType}
       />
     </View>
   )

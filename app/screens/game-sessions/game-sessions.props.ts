@@ -40,6 +40,7 @@ export interface CashgameSessionsData {
 export interface Records {
   minigames_type_id: string
   session_start_time: string
+  session_end_time: string
   big_blind: number
   small_blind: number
   total_buyin: string
@@ -102,4 +103,7 @@ export type ProfitLossResponse = {
   graphData: number[] // Array of number values representing graph data
   avgProfitLoss: number
   formattedSumProfitLoss: number
+  avGraphData: number[]
+  evGraphData: number[]
+  YAxisLabels: number[]
 }

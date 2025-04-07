@@ -1,4 +1,5 @@
 import BackIcon from './back-icon.svg.tsx'
+import ArrowRight from './arrow-right.svg.tsx'
 import CashGames from './cash-multiple.svg.tsx'
 import HandsPlayed from './hands-played.svg.tsx'
 import HeaderBackIcon from './header-back.svg.tsx'
@@ -35,6 +36,15 @@ import ExpandIcon from './expend-icon.svg.tsx'
 import ShrinkIcon from './shink-icon.svg.tsx'
 import DragIcon from './drag-icon.svg.tsx'
 import ReorderIcon from './reorder-icon.svg.tsx'
+import PokerShots from './pokershots-logo.svg.tsx'
+import Weboverview from './web-overview-icon.svg.tsx'
+import WebDefaultIcon from './web-default-menu-icon.svg.tsx'
+import HeaderRightIcon from './right-icon.svg.tsx'
+import DisabledDeleteIcon from './disabled-delete-icon.svg.tsx'
+import DisabledEditIcon from './disabled-edit-icon.svg.tsx'
+import InsightsIcon from './insights-icon.svg.tsx'
+import StudyZone from './study-zone.svg.tsx'
+import Faq from './faqs.svg.tsx'
 
 export const SVGS = {
   HeaderBackIcon,
@@ -73,5 +83,15 @@ export const SVGS = {
   ExpandIcon,
   ShrinkIcon,
   ReorderIcon,
-  DragIcon
+  DragIcon,
+  PokerShots,
+  Weboverview,
+  WebDefaultIcon,
+  HeaderRightIcon,
+  ArrowRight,
+  DisabledDeleteIcon,
+  DisabledEditIcon,
+  InsightsIcon,
+  StudyZone,
+  Faq
 }

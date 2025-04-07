@@ -1,6 +1,7 @@
 import React, { memo, useCallback } from 'react'
-import { View, Text, ScrollView, Button } from 'react-native'
+import { View, Text, ScrollView } from 'react-native'
 import { styles } from './chart-section.styles'
+import { webStyles } from './chart-section.module.styles'
 import Feather from '@expo/vector-icons/Feather'
 import { colors } from '../../../theme/colors'
 import { CustomBarChart, LegendConfigInterface } from '../../custom-bar-chart'
@@ -9,7 +10,6 @@ import { create } from 'zustand'
 import { immer } from 'zustand/middleware/immer'
 import { DURATION_DROPDOWN_OPTIONS, FILTERS, filterTitle } from '../performance-analysis.constants'
 import { CustomTouchableOpacity } from '@poker-shots/components'
-import { Icon } from '@baazi-games/rn-icomoon'
 import { SVGS } from '@poker-shots/assets'
 import {SECTIONS_VS_INFO} from '../../../constants/info.constants'
 
@@ -19,7 +19,7 @@ export interface ChartSectionProps {
   chartName: string
   isLoading?: boolean
   shouldShowReorderButton?: boolean
-  handleReorderModalShow: () => void
+  handleReorderModalShow?: () => void
 }
 
 export interface DataProps {
@@ -32,6 +32,7 @@ export interface DataProps {
   labels: string[]
   legendConfig?: LegendConfigInterface[]
   chartDescBackground?: string
+  average?: number
 }
 
 export interface IFilterDetails {
@@ -111,6 +112,11 @@ export const useChartsFilterStore = create<ChartsFilterStore>()(
 export const ChartSection = memo((props: ChartSectionProps) => {
   const { data, horizontalChart = false, isLoading = true, chartName, shouldShowReorderButton, handleReorderModalShow } = props
   const { filterDetails, applyFilter, dropdownFilter, applyDropdownFilter } = useChartsFilterStore()
+  const averageWinningHands = data?.datasets.average?.avg_hands_won
+  const averageSessionPercentage = data?.datasets.average?.avg_session_winning_percentage
+  const averageWinRate = data?.datasets.average?.avg_win_rate
+  const averageSessionPercentageOpponents = data?.datasets?.avg_session_winning_percentage
+  const averageWinRateOpponents = data?.datasets?.avg_win_rate
   const {
     title = 'Statistics',
     subText = '',
@@ -149,6 +155,8 @@ export const ChartSection = memo((props: ChartSectionProps) => {
     if (dropdownFilter[chartName].six_months) return '6 Months'
     return '1 Year'
   }, [dropdownFilter[chartName]])
+  const isOpponentChart = () =>
+    chartName === 'numOfOpponents'
 
   const handleDropdownFilterChange = (filter) => {
     applyDropdownFilter(chartName, filter)
@@ -156,6 +164,27 @@ export const ChartSection = memo((props: ChartSectionProps) => {
 
   const handleFilterChange = (filter) => {
     applyFilter(chartName, filter)
+  }
+
+  const getFilteredAverage = () =>
+  {
+    const averageObj = {
+      session_winning_percentage: isOpponentChart() ? averageSessionPercentageOpponents : averageSessionPercentage,
+      hand_winning_percentage: isOpponentChart() ? averageSessionPercentageOpponents : averageWinningHands,
+      winrate: isOpponentChart() ? averageWinRateOpponents : averageWinRate
+
+    }
+    let filter = ''
+    for (const key in filterDetails[chartName])
+    {
+      if (filterDetails[chartName][key])
+      {
+        filter = key
+      }
+
+    }
+    return averageObj[filter]
+
   }
   const renderToolTip = () => (
     <View style={styles.ToolTipContentContainer}>
@@ -175,6 +204,7 @@ export const ChartSection = memo((props: ChartSectionProps) => {
               skipAndroidStatusBar={true}
               containerStyle={styles.DropDownContainer}
               backgroundColor={colors.palette.white}
+              pointerColor={colors.palette.white}
               overlayColor={colors.palette.transparent}
               popover={renderToolTip()}
               closeOnlyOnBackdropPress={true}
@@ -240,6 +270,8 @@ export const ChartSection = memo((props: ChartSectionProps) => {
                 showLegends
                 legendConfig={legendConfig}
                 isLoadingChart={isLoading}
+                average={getFilteredAverage()}
+                chartName={chartName}
               />
             )}
           {filteredChartDesc || (horizontalChart && chartDesc)

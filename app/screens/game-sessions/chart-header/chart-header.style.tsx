@@ -8,10 +8,16 @@ const TOGGLE_WIDTH = 60
 export const styles = StyleSheet.create({
   container: {
     padding: 16,
-    backgroundColor: colors.palette.white,
+    backgroundColor: colors.palette.white
+  },
+  disabledEvChart: {
+    opacity: 0.2
+  },
+  extendedConatiner: {
     borderTopColor: colors.palette.grayBE4,
     borderTopWidth: 1
   },
+
   fullScreenContainer: {
     width: Device.screenHeight,
     marginTop: 32
@@ -52,7 +58,11 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
+    display: 'flex',
     gap: 20
+  },
+  extendedBottomSection: {
+    justifyContent: 'flex-end'
   },
   buttonGroupContainer: {
     flex: 1,
@@ -84,7 +94,7 @@ export const styles = StyleSheet.create({
   activeButtonText: {
     fontSize: 10,
     color: colors.palette.blueC67,
-    fontWeight: '500'
+    fontWeight: '600'
   },
   disabledButtonText: {
     color: colors.palette.blue04,
@@ -100,7 +110,15 @@ export const styles = StyleSheet.create({
     color: colors.palette.black80
   },
   evChartCheckbox: {
-    padding: 0
+    padding: 0,
+    backgroundColor: colors.palette.transparent,
+    borderWidth: 0,
+    margin: 0,
+    paddingVertical: 8,
+    marginRight: 0
+  },
+  wrapperStyle: {
+    marginRight: 0
   },
   InfoText: {
     fontFamily: fonts.medium,
@@ -130,5 +148,13 @@ export const styles = StyleSheet.create({
     left: (TOGGLE_WIDTH / 1.6) * Device.tableScale,
     color: colors.palette.white,
     fontSize: 11
+  },
+  expandedBottomConatiner: {
+    marginRight: 48
+  },
+  rightContainer: {
+    flexDirection: 'row',
+    gap: 16,
+    marginRight: 48
   }
 })

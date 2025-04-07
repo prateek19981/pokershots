@@ -6,6 +6,7 @@ export const FILTERS = [
 ]
 
 export type HandRecord = {
+  handId: any
   _index: string
   _source: {
     hand_id: number
@@ -31,3 +32,17 @@ export type HandDetailsResponse = {
   rec_count: number
   record: HandRecord[]
 }
+
+export enum SORT_CATEGORIES {
+  LATEST_TO_OLDEST = 'Latest to oldest',
+  OLDEST_TO_LATEST = 'Oldest to latest',
+  WINNINGS_MAX_TO_MIN = 'Winnings: Max to Min',
+  WINNINGS_MIN_TO_MAX = 'Winnings: Min to Max'
+}
+
+export const SORT_CATEGORY_LIST = [
+  SORT_CATEGORIES.LATEST_TO_OLDEST,
+  SORT_CATEGORIES.OLDEST_TO_LATEST,
+  SORT_CATEGORIES.WINNINGS_MAX_TO_MIN,
+  SORT_CATEGORIES.WINNINGS_MIN_TO_MAX
+]

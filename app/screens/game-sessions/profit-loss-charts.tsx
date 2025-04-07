@@ -23,7 +23,11 @@ export const ProfitLossChart = ({
   isHands,
   shouldShowHandsLabel,
   onHandleExpand,
-  isExpanded
+  isExpanded,
+  isEvChartData,
+  isEVchartClicked,
+  sessionEndTime,
+  graphType
 }: {
   startDate?: string
   endDate?: string
@@ -36,19 +40,28 @@ export const ProfitLossChart = ({
   shouldShowHandsLabel?: boolean
   onHandleExpand?: any
   isExpanded?: boolean
+  isEvChartData?: boolean
+  isEVchartClicked?: boolean
+  sessionEndTime?: number
+  graphType?: string
 }) => {
   const [isBB, toggleBB] = useState(false)
   const [type, switchType] = useState<keyof typeof ButtonTypes>(ButtonTypes.sessions)
+  const [isEvChart, setIsEvChart] = useState(isEvChartData || isEVchartClicked)
 
   const isShowTypeButton = !sessionId
-
   const fetchProfitLossData = async (): Promise<ProfitLossResponse> => {
     const payload = {
       user_id: AppConfig.userId,
       start_date: startDate,
       end_date: endDate,
-      group_by: isBB ? 'bb' : 'amount'
+      graph_type: graphType || type,
+      group_by: isBB ? 'bb' : 'amount',
+      ev_chart: isEvChart,
+      session_end_time: sessionEndTime,
+      ...(sessionId && { session_id: sessionId })
     }
+
     const result = await Api.getProfitLoss(payload)
     return result?.msg as ProfitLossResponse
   }
@@ -85,7 +98,7 @@ export const ProfitLossChart = ({
   }, [startDate, endDate])
 
   const { data: profitLossData, isLoading } = useQuery<ProfitLossResponse>({
-    queryKey: [`cashgame-profit-loss-${startDate}-${endDate}-${type}-${isBB}-${sessionId}-${tournamentId}`],
+    queryKey: [`cashgame-profit-loss-${startDate}-${endDate}-${type}-${isBB}-${sessionId}-${tournamentId}-${isEvChart}-${isTournament}`],
     queryFn: isTournament ? fetchProfitLossDataTournament : fetchProfitLossData
   })
 
@@ -93,79 +106,112 @@ export const ProfitLossChart = ({
   const average = useMemo(() => profitLossData?.avgProfitLoss, [profitLossData])
   const totalProfitLoss = useMemo(() => profitLossData?.formattedSumProfitLoss, [profitLossData])
 
-  const graphDataSet = useMemo(
-    () => ({
-      datasets: [
-        {
-          data: profitLossData?.graphData?.map((tophand) => parseInt(tophand)) ?? [],
-          color: (opacity = 1) => `rgba(0, 0, 255, ${opacity})`, // Blue Line
-          strokeWidth: 1
-        }
-      ],
-      labels: profitLossData?.labels?.map((label) => `${label}`) ?? []
-    }),
-    [profitLossData]
-  )
+  const isWinning = totalProfitLoss > 0 || parseInt(totalProfitLoss, 10) > 0
+
+  const graphDataSet = useMemo(() => {
+    const nonEvDataSet = [
+      {
+        data: profitLossData?.graphData?.map((tophand) => parseInt(tophand)) ?? [],
+        color: (opacity = 1) => colors.palette.blue04, // Blue Line
+        strokeWidth: 1
+      }
+    ]
+
+    const evDataSet = [
+      {
+        data: profitLossData?.avGraphData?.length > 0 ? profitLossData?.avGraphData?.map((tophand) => parseInt(tophand)) : [],
+        color: (opacity = 1) => colors.palette.blue04, // Green
+        strokeWidth: 1
+      },
+      {
+        data: profitLossData?.evGraphData?.length > 0 ? profitLossData?.evGraphData?.map((tophand) => parseInt(tophand)) : [],
+        color: (opacity = 1) => colors.palette.green22, // Red
+        strokeWidth: 1
+      }
+    ]
+
+    return {
+      datasets: !(isEvChartData || isEvChart) ? nonEvDataSet : evDataSet,
+      labels: profitLossData?.labels?.map((label) => `${label}`) ?? [0],
+      YAxisLabels: profitLossData?.YAxisLabels ?? [0]
+    }
+  }, [profitLossData, isEvChart, isEvChartData])
 
   const ChartHeader = () => (
     <View style={[styles.ChartHearderContainer, isExpanded ? styles.VerticalChartHearder : styles.HorizontalChartHeader]}>
       <Text style={styles.ChartHeaderText}>
-        Profit & Loss: <Text style={styles.ChartHeaderSubText}>{totalProfitLoss}</Text>
+        Profit & Loss: <Text style={isWinning ? styles.ChartHeaderSubTextWin : styles.ChartHeaderSubTextLoss}>{totalProfitLoss}</Text>
       </Text>
-      <CustomTouchableOpacity onPress={() => {
-        onHandleExpand(!isExpanded)
-      }}>
-        {!isExpanded ? <SVGS.ExpandIcon /> : <SVGS.ShrinkIcon/>}
+      <CustomTouchableOpacity
+        onPress={() => {
+          onHandleExpand(!isExpanded, isEvChart)
+        }}
+      >
+        <View style={styles.IconContainer}>
+          {!isExpanded ? <SVGS.ExpandIcon /> : <SVGS.ShrinkIcon />}
+        </View>
       </CustomTouchableOpacity>
     </View>
   )
 
-  const ChartComponent = useMemo(
-    () =>
-    {
-      const lineChartWidth = isExpanded ? Device.screenHeight : Device.screenWidth * Math.ceil(graphDataSet.labels.length / 10)
-      return (isLoading
-        ? (
-          <ShimmerCardLoader />
-        )
-        : (
-          <View style={[styles.ChartHeaderContainer, isExpanded && styles.verticalHeader]}>
-            <ProfitLossHeader
-              isShowTypeButton={isShowTypeButton}
-              isTournament={isTournament}
-              toggleBB={() => toggleBB((v) => !v)}
-              isBB={isBB}
-              type={type}
-              switchType={switchType}
-              dateRange={dateRange}
-              shouldShowHandsLabel={shouldShowHandsLabel}
-              isExpanded={isExpanded}
-            />
-            {isEmptyData
-              ? (
-                <EmptyMessage />
-              )
-              : (
-                <CustomLineChart
-                  chartWidth={lineChartWidth}
-                  datasets={graphDataSet.datasets}
-                  labels={graphDataSet.labels}
-                  withShadow={true}
-                  yAxisSuffix={isBB ? 'BB' : '₹'}
-                  customChartStyle={styles.chartContainer}
-                  xTitle={getXTitle(type)}
-                  yTitle="y title"
-                  sessionCount={sessionCount}
-                  isLoading={isLoading}
-                  customHeader={ChartHeader}
-                  average={average}
-                  isExpanded={isExpanded}
-                />
-              )}
-          </View>
-        ))},
-    [isLoading, graphDataSet, isTournament, isBB, type, isEmptyData, isExpanded]
-  )
+  const isValidDataset = (datasets) => {
+    if (isEvChartData || datasets.length > 1){
+      const avGraphData = datasets[0]?.data?.length === 0
+      const evGraphData = datasets[1]?.data?.length === 0
+      return !(avGraphData && evGraphData)
+    }
+    return true
+  }
+
+  const ChartComponent = useMemo(() => {
+    const lineChartWidth = isExpanded ? Device.screenHeight : Device.screenWidth * Math.ceil(graphDataSet.labels.length / 10)
+    return isLoading
+      ? (
+        <ShimmerCardLoader />
+      )
+      : (
+        <View style={[styles.ChartHeaderContainer, isExpanded && styles.verticalHeader, isEvChartData && styles.evChartHeaderContainer]}>
+          <ProfitLossHeader
+            isShowTypeButton={isShowTypeButton}
+            isTournament={isTournament}
+            toggleBB={() => toggleBB((v) => !v)}
+            isBB={isBB}
+            type={type}
+            switchType={switchType}
+            dateRange={dateRange}
+            shouldShowHandsLabel={shouldShowHandsLabel}
+            isExpanded={isExpanded}
+            isEvChart={isEvChart}
+            setIsEvChart={setIsEvChart}
+            isEvChartData={isEvChartData}
+            endDate={endDate}
+          />
+          {(isEmptyData || !isValidDataset(graphDataSet.datasets))
+            ? (
+              <EmptyMessage />
+            )
+            : (
+              <CustomLineChart
+                chartWidth={lineChartWidth}
+                datasets={graphDataSet.datasets}
+                labels={graphDataSet.labels}
+                withShadow={true}
+                yAxisSuffix={isBB ? 'BB' : '₹'}
+                customChartStyle={styles.chartContainer}
+                xTitle={getXTitle(type)}
+                yTitle="y title"
+                sessionCount={sessionCount || handsCount}
+                isLoading={isLoading}
+                customHeader={ChartHeader}
+                average={average}
+                isExpanded={isExpanded}
+                isEvChartData={isEvChartData}
+                YAxisLabels={graphDataSet?.YAxisLabels}
+              />
+            )}
+        </View>
+      )
+  }, [isLoading, graphDataSet, isTournament, isBB, type, isEmptyData, isExpanded])
 
   return <>{ChartComponent}</>
 }

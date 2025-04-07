@@ -45,12 +45,34 @@ export const styles = StyleSheet.create({
     top: 0,
     justifyContent: 'flex-end'
   },
-  RoundedBar: {
+  RoundedBarPositive: {
     position: 'absolute',
     bottom: 25,
     marginLeft: 25,
     borderTopLeftRadius: 8,
     borderTopRightRadius: 8
+  },
+  RoundedBarMixedPositive: {
+    position: 'absolute',
+    bottom: 25,
+    marginLeft: 25,
+    borderTopLeftRadius: 8,
+    borderTopRightRadius: 8
+  },
+  RoundedBarMixedNegative: {
+    position: 'absolute',
+    marginLeft: 25,
+    top: 0,
+    borderTopLeftRadius: 8,
+    borderTopRightRadius: 8,
+    transform: [{rotate: '180deg'}]
+  },
+  RoundedBarNegative: {
+    position: 'absolute',
+    top: 0,
+    marginLeft: 25,
+    borderBottomLeftRadius: 8,
+    borderBottomRightRadius: 8
   },
   LegendTitle: {
     fontSize: 11,
@@ -96,5 +118,33 @@ export const styles = StyleSheet.create({
     fontSize: 8,
     fontWeight: '400',
     textAlign: 'center'
+  },
+  tooltipContainer: {
+    position: 'absolute',
+    backgroundColor: '#D3D3D4',
+    padding: 6,
+    borderRadius: 6,
+    top: 0,
+    left: 0,
+    transform: [{ translateX: -10 }, { translateY: -30 }],
+    zIndex: 10,
+    borderColor: colors.palette.grayBE,
+    borderWidth: 0.5,
+    shadowColor: 'rgba(0,0,0,0.08)',
+    shadowOffset: { width: 2, height: 2 },
+    shadowOpacity: 0.9,
+    shadowRadius: 5
+  },
+  tooltipText: {
+    color: colors.palette.gre7A7,
+    fontSize: 12,
+    fontWeight: 'bold'
+  },
+  averageLine: {
+    borderTopWidth: 2, // Or any color you want for the average line
+    position: 'absolute',
+    borderStyle: 'dashed',
+    borderTopColor: colors.palette.angry,
+    borderRadius: 1
   }
 })

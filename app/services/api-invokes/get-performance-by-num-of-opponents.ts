@@ -27,7 +27,10 @@ export class GetPerformanceByNumOfOpponents implements BaseApiHandler {
         const datasets = {
           hand_winning_percentage: [],
           session_winning_percentage: [],
-          winrate: []
+          winrate: [],
+          avg_hand_winning_percentage: [],
+          avg_session_winning_percentage: [],
+          avg_win_rate: []
         }
         const labels = []
         const chartMessage = {
@@ -46,6 +49,9 @@ export class GetPerformanceByNumOfOpponents implements BaseApiHandler {
             datasets.hand_winning_percentage.push(data.hand_winning_percentage)
             datasets.session_winning_percentage.push(data.session_winning_percentage)
             datasets.winrate.push(data.winrate)
+            datasets.avg_hand_winning_percentage.push(data.avg_hand_winning_percentage)
+            datasets.avg_session_winning_percentage.push(data.avg_session_winning_percentage)
+            datasets.avg_win_rate.push(data.avg_win_rate)
             labels.push(label)
           }
         })

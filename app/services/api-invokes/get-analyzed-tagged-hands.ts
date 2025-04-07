@@ -26,6 +26,7 @@ export class GetAnalyzedTaggedHands implements BaseApiHandler {
         const response = res.response.data
         const filteredRecords = response?.records?.map((item) => ({
           handId: item?.hand_id || '',
+          sessionId: item?.session_id || '',
           startDateTime: item?.hand_start_time || '',
           playerCards: transformCardMapping(item?.player_cards) || [],
           tableCards: transformCardMapping(item?.community_cards) || [],
@@ -38,7 +39,8 @@ export class GetAnalyzedTaggedHands implements BaseApiHandler {
           megaSplashDropped: item?.is_mega_splash || false,
           bombAnte: item?.ante || 0,
           isBombPot: item?.is_bombpot || false,
-          isHandTagged: item?.is_hand_tagged || false
+          isHandTagged: item?.is_hand_tagged || false,
+          profit_loss_bb: item?.profit_loss_bb || 0
         }))
 
         const filteredAggregatedData = {

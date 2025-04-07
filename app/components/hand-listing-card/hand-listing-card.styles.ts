@@ -222,6 +222,13 @@ export const styles = StyleSheet.create({
     borderTopRightRadius: 16
   },
 
+  ModalContentContainer: {
+    borderTopLeftRadius: 16,
+    borderTopRightRadius: 16,
+    backgroundColor: colors.palette.white,
+    width: '100%'
+  },
+
   ModalTitle: {
     fontSize: 18,
     fontWeight: 'bold'
@@ -251,12 +258,12 @@ export const styles = StyleSheet.create({
 
   SelectedTagText: {
     fontSize: 12,
+    fontWeight: '500',
     color: colors.palette.blue04
   },
 
   CrossIcon: {
-    color: colors.palette.blue04,
-    fontFamily: fonts.regular
+    color: colors.palette.blue04
   },
 
   TagHolderSelected: {

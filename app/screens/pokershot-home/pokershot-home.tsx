@@ -9,6 +9,10 @@ import { Api, AppConfig } from '@poker-shots/services'
 import { UserData } from '@poker-shots/types'
 import { PokerShotsHomeNavigator } from '../../navigation/pokershots-home-navigator/pokershots-home-navigator'
 import { Section } from './pokershot-home.utils'
+import { getIsWeb } from '@poker-shots/utils'
+import OverViewHeader from '../../components/overview-header'
+import { WebSocketProvider } from '../../components/web-socket-provider/WebSocketProvider'
+import { API_TOKEN } from '../../config/token'
 
 interface PokerShotsHomeProps {
   route: any
@@ -40,7 +44,8 @@ export const PokerShotHome: FC<PokerShotsHomeProps> = (props) => {
       skillScore: Math.floor(data?.user_skill_score?.skill_score ?? 0),
       skillScoreRank: Math.floor(data?.user_skill_score?.skill_score_rank ?? 0),
       scoreDiff: data?.user_skill_score?.score_diff || 0,
-      rankDiff: data?.user_skill_score?.rank_diff || 0
+      rankDiff: data?.user_skill_score?.rank_diff || 0,
+      user_id: data?.user_id
     }),
     [data]
   )
@@ -80,12 +85,21 @@ export const PokerShotHome: FC<PokerShotsHomeProps> = (props) => {
       component: () => <CashComponentSection sections={sections} isTournament={true} />
     }
   ]
+  console.log({userDetails})
+  console.log('userId', data?.user_id)
+  const channel = `common:testgpt#${data?.user_id}`
+  const token = getIsWeb() ? (localStorage.getItem('authToken') || API_TOKEN) : API_TOKEN
 
   return (
     <>
       <View style={styles.container}>
-        <ProfileHeader userDetails={userDetails} />
-        <PokerShotsHomeNavigator tabs={tabs} tabName={tabName} />
+        {!getIsWeb() && <ProfileHeader userDetails={userDetails} />}
+        <WebSocketProvider channel={channel} modelType='bedrock' userData={{...userDetails}}>
+          <PokerShotsHomeNavigator tabs={tabs} tabName={tabName} />
+
+        </WebSocketProvider>
+
+        {getIsWeb() && <OverViewHeader userDetails={userDetails} />}
       </View>
     </>
   )

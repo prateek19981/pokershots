@@ -1,0 +1,204 @@
+import React, { useCallback, useEffect } from 'react'
+import { View, FlatList } from 'react-native'
+import { useNavigation } from '@react-navigation/native'
+import { HomeDetailCard, NetworkError } from '@poker-shots/components'
+import { DateSelection } from '../date-selection/data-selection'
+import { RootStackParamList, ScreensMap } from '@poker-shots/constants'
+import { styles } from './cash-section.style'
+import moment from 'moment'
+import { ToggleConstants, usePokerShotSummaryFilter } from './use-poker-shot-summary-filter'
+import { getImage } from '@poker-shots/assets'
+import { CashComponentSectionProps, CURRENT_CARD_BANNER, TOURNAMENT_BANNER, LAST_CARD_BANNER } from './cash-section-props'
+import { NativeStackNavigationProp } from '@react-navigation/native-stack'
+import { ShimmerCardLoader } from '../../../components/shimmer-cards'
+import classes from './cash-section.module.css'
+import {
+  Section,
+  getTournamentInfoBoxData,
+  getCashInfoBoxData,
+  getCashInfoOverviewBoxDataCurrent,
+  getCashInfoOverviewBoxDataLast,
+  getTournamentInfoOverviewBoxDataCurrent,
+  getTournamentInfoOverviewBoxDataLast
+} from '../pokershot-home.utils'
+import { HomeDetailCardOverview } from '../../../components/DetailCard/home-detail-card-overview.web'
+import { useOverviewStore } from '../../../store/overview-store'
+
+const getLastWeekSelection = (filterType) => {
+  if (filterType === ToggleConstants.weekly) {
+    return ToggleConstants.last_week
+  } else if (filterType === ToggleConstants.monthly) {
+    return ToggleConstants.last_month
+  } else {
+    return ToggleConstants.last_week
+  }
+}
+
+type NavigationType = NativeStackNavigationProp<RootStackParamList, 'GameSessions'>
+
+export const CashComponentSection: React.FC<CashComponentSectionProps> = ({ sections, isTournament = false }) => {
+  const { filters, setFilterType, toggleDateSelector, playerData, tournamentSummaryData, isLoading, isError, refetch } =
+    usePokerShotSummaryFilter()
+
+  const {
+    filters: lastSectionFilter,
+    playerData: lastWeekPlayerData,
+    tournamentSummaryData: lastWeekTournamentSummaryData,
+    isLoading: isLastLoading
+  } = usePokerShotSummaryFilter({ defaultSelection: getLastWeekSelection(filters.filterType), isTournament: isTournament })
+
+  const navigation = useNavigation<NavigationType>()
+
+  const getTimePlayer = useCallback((data) => data?.formattedTimePlayed, [])
+
+  const handleBannerPress = () => {
+    console.log({playerData})
+    navigation.navigate(ScreensMap.HandInfoScreen.name, { handData: playerData?.supremeHandBannerData })
+  }
+
+  const navigateToSessionDetails = ({ isTournament, isLast }: { isTournament: boolean; isLast?: boolean }) =>
+    navigation.navigate(ScreensMap.GameSessions.name, {
+      isTournament,
+      tournamentSummaryData,
+      preFillFilters: isLast
+        ? { ...filters, filterType: filters.filterType === ToggleConstants.weekly ? 'last_week' : 'last_month' }
+        : filters
+    })
+
+  const getDateRangeLabel = useCallback((data) => {
+    if (data.startDate && data.endDate) {
+      return `${moment(data.startDate)?.format('DD MMM\' YY')} - ${
+        moment(data.endDate).isSame(moment(), 'day') ? 'Today' : moment(data.endDate)?.format('DD MMM\' YY')
+      }`
+    }
+    return null
+  }, [])
+
+  const renderSection = ({ item }: { item: Section }) => {
+    if (item.type === 'CURRENT_COMPONENT') {
+      if (isLoading) {
+        return <ShimmerCardLoader />
+      }
+      return (
+        <View style={[styles.SummaryContainer, { $$css: true, _: filters.filterType == ToggleConstants.custom && classes.fullHeight }]} id="summ-container">
+          <DateSelection
+            setSelectedOption={setFilterType}
+            openDateSelector={toggleDateSelector}
+            selectedOption={filters.filterType}
+            dateRangeLabel={getDateRangeLabel(filters)}
+          />
+          {isTournament
+            ? (
+              <HomeDetailCardOverview
+                showTimePlayed={true}
+                showBanner={true}
+                onPress={() =>
+                  navigateToSessionDetails({
+                    isTournament: true
+                  })
+                }
+                timePlayed={getTimePlayer(playerData)}
+                infoBoxes={getTournamentInfoOverviewBoxDataCurrent({ data: tournamentSummaryData })}
+                bannerTitle={TOURNAMENT_BANNER.title}
+                bannerSubTitle={TOURNAMENT_BANNER.subTitle}
+                bannerImage={getImage(TOURNAMENT_BANNER.image)}
+                isTournament={isTournament}
+                navigatePress={navigateToSessionDetails}
+              />
+            )
+            : (
+              <HomeDetailCardOverview
+                showTimePlayed={true}
+                showBanner={playerData?.supremeHandVisible}
+                onPress={() => {
+                  navigateToSessionDetails({
+                    isTournament: false
+                  })
+                }}
+                timePlayed={getTimePlayer(playerData)}
+                infoBoxes={getCashInfoOverviewBoxDataCurrent({ data: playerData, shouldShowBanner: playerData?.supremeHandVisible})}
+                bannerTitle={CURRENT_CARD_BANNER.title}
+                bannerSubTitle={CURRENT_CARD_BANNER.subTitle}
+                bannerImage={getImage(CURRENT_CARD_BANNER.image)}
+                onBannerPress={handleBannerPress}
+                isTournament={isTournament}
+                navigatePress={navigateToSessionDetails}
+
+              />
+            )}
+        </View>
+      )
+    }
+
+    if (item.type === 'LAST_COMPONENT' && filters.filterType != ToggleConstants.custom) {
+      if (isLastLoading) {
+        return <ShimmerCardLoader />
+      }
+      return (
+        <View style={styles.SummaryContainer}>
+          <DateSelection isLast={true} selectedOption={filters.filterType} dateRangeLabel={getDateRangeLabel(lastSectionFilter)} />
+          {isTournament
+            ? (
+              <HomeDetailCardOverview
+                showTimePlayed={true}
+                showBanner={true}
+                onPress={() =>
+                  navigateToSessionDetails({
+                    isTournament: true,
+                    isLast: true
+                  })
+                }
+                timePlayed={getTimePlayer(lastWeekPlayerData)}
+                bannerTitle={LAST_CARD_BANNER.title}
+                bannerSubTitle={LAST_CARD_BANNER.subTitle}
+                bannerImage={getImage('mega_splash')}
+                showCheckoutButtonInBanner={true}
+                infoBoxes={getTournamentInfoOverviewBoxDataLast({ data: lastWeekTournamentSummaryData })}
+                isTournament={isTournament}
+                navigatePress={navigateToSessionDetails}
+              />
+            )
+            : (
+              <HomeDetailCardOverview
+                showTimePlayed={true}
+                showBanner={playerData?.megaSplashVisible}
+                onPress={() =>
+                  navigateToSessionDetails({
+                    isTournament: false,
+                    isLast: true
+                  })
+                }
+                timePlayed={getTimePlayer(lastWeekPlayerData)}
+                bannerTitle={LAST_CARD_BANNER.title}
+                bannerSubTitle={LAST_CARD_BANNER.subTitle}
+                bannerImage={getImage('mega_splash')}
+                showCheckoutButtonInBanner={true}
+                infoBoxes={getCashInfoOverviewBoxDataLast({ data: lastWeekPlayerData })}
+                isTournament={isTournament}
+                navigatePress={navigateToSessionDetails}
+              />
+            )}
+          <View style={styles.EmptyView} />
+        </View>
+      )
+    }
+
+    return null
+  }
+
+  if (isError) {
+    return <NetworkError onRetry={refetch} />
+  }
+
+  return (
+    <View style={[styles.SectionContainer, { $$css: true, _: classes.SectionContainer }]}>
+      <FlatList
+        data={sections}
+        renderItem={renderSection}
+        keyExtractor={(item, index) => `${index}_${item.label}`}
+        contentContainerStyle={sections.length === 1 ? { flex: 1, height: '100%' } : null}
+        style={{ flex: 1, height: '100%' }}
+      />
+    </View>
+  )
+}

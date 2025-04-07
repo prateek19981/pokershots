@@ -3,6 +3,7 @@
  *
  */
 
+import { Device } from '@poker-shots/utils'
 /**
  *
  * @param fn The function which needs to be debounced
@@ -17,3 +18,14 @@ export const debounce = <T extends (...args: any[]) => void>(fn: T, delay: numbe
     timer = setTimeout(() => fn(...args), delay)
   }
 }
+
+export const getIsWeb = (): boolean => Device.isWeb
+
+export const openCareerPageForWeb = () => window.parent.postMessage(
+  {
+    type: 'OPEN_EXT_WINDOW',
+    eventName: 'CAREER_DETAILS',
+    eventParams: { tabIndex: 2, subTabKey: 'poy25' }
+  },
+  '*'
+)

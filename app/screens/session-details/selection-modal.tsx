@@ -14,7 +14,7 @@ interface IUseModalProps {
 }
 
 export const useSelectionModal = ({ options, title }: IUseModalProps) => {
-  const [selectedValue, setFilters] = useState(options?.[0]?.value || '')
+  const [selectedValue, setFilters] = useState(options?.[1]?.value || '')
   const modalRef = useRef<SwipeModalRef | null>()
 
   const onBackdropPress = () => {
@@ -50,7 +50,7 @@ export const useSelectionModal = ({ options, title }: IUseModalProps) => {
                 <CheckBox
                   checked={selectedValue === option.value}
                   checkedIcon={<Icon name={'radio-checked'} size={20} color={colors.palette.blue04} />}
-                  uncheckedIcon={<Icon name={'radio-unchecked'} size={20} color={colors.palette.blue04} />}
+                  uncheckedIcon={<Icon name={'radio-unchecked'} size={20} color={colors.palette.gre7A7} />}
                   checkedColor={colors.palette.blue04}
                   onPress={() => onItemPress(option)}
                 />

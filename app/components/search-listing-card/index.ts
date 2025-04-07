@@ -1,1 +1,1 @@
-export * from './search-listing-card'
+export { SearchListingCard } from './search-listing-card'

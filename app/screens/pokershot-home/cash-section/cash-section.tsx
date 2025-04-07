@@ -1,4 +1,4 @@
-import React, { useCallback } from 'react'
+import React, { useCallback, useEffect } from 'react'
 import { View, FlatList } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { HomeDetailCard, NetworkError } from '@poker-shots/components'
@@ -11,7 +11,14 @@ import { getImage } from '@poker-shots/assets'
 import { CashComponentSectionProps, CURRENT_CARD_BANNER, TOURNAMENT_BANNER, LAST_CARD_BANNER } from './cash-section-props'
 import { NativeStackNavigationProp } from '@react-navigation/native-stack'
 import { ShimmerCardLoader } from '../../../components/shimmer-cards'
-import { Section, getTournamentInfoBoxData, getCashInfoBoxData } from '../pokershot-home.utils'
+import {
+  Section,
+  getTournamentInfoBoxData,
+  getCashInfoBoxData,
+  getCashInfoOverviewBoxDataCurrent,
+  getCashInfoOverviewBoxDataLast
+} from '../pokershot-home.utils'
+import { useOverviewStore } from '../../../store/overview-store'
 
 const getLastWeekSelection = (filterType) => {
   if (filterType === ToggleConstants.weekly) {
@@ -34,7 +41,6 @@ export const CashComponentSection: React.FC<CashComponentSectionProps> = ({ sect
     tournamentSummaryData: lastWeekTournamentSummaryData,
     isLoading: isLastLoading
   } = usePokerShotSummaryFilter({ defaultSelection: getLastWeekSelection(filters.filterType), isTournament: isTournament })
-
   const navigation = useNavigation<NavigationType>()
 
   const getTimePlayer = useCallback((data) => data?.formattedTimePlayed, [])
@@ -47,6 +53,10 @@ export const CashComponentSection: React.FC<CashComponentSectionProps> = ({ sect
         ? { ...filters, filterType: filters.filterType === ToggleConstants.weekly ? 'last_week' : 'last_month' }
         : filters
     })
+
+  const navigateToHandInfo = (data) => {
+    navigation.navigate(ScreensMap.HandInfoScreen.name, { handData: data })
+  }
 
   const getDateRangeLabel = useCallback((data) => {
     if (data.startDate && data.endDate) {
@@ -93,12 +103,15 @@ export const CashComponentSection: React.FC<CashComponentSectionProps> = ({ sect
             : (
               <HomeDetailCard
                 showTimePlayed={true}
-                showBanner={true}
+                showBanner={playerData?.supremeHandVisible}
                 onPress={() =>
                   navigateToSessionDetails({
                     isTournament: false
                   })
                 }
+                onPressBanner={() => {
+                  navigateToHandInfo(playerData?.supremeHandBannerData)
+                }}
                 timePlayed={getTimePlayer(playerData)}
                 infoBoxes={getCashInfoBoxData(playerData)}
                 bannerTitle={CURRENT_CARD_BANNER.title}
@@ -133,7 +146,7 @@ export const CashComponentSection: React.FC<CashComponentSectionProps> = ({ sect
                 infoBoxes={getTournamentInfoBoxData(lastWeekTournamentSummaryData)}
                 bannerTitle={TOURNAMENT_BANNER.title}
                 bannerSubTitle={TOURNAMENT_BANNER.subTitle}
-                bannerImage={getImage(TOURNAMENT_BANNER.image)}
+                bannerImage={getImage(CURRENT_CARD_BANNER.image)}
                 customBannerTitleStyle={styles.TournamentBannerTitle}
                 customBannerSubTitleStyle={styles.TournamentBannerSubTitle}
                 customBannerImageStyle={styles.TournamentBannerImage}
@@ -142,13 +155,16 @@ export const CashComponentSection: React.FC<CashComponentSectionProps> = ({ sect
             : (
               <HomeDetailCard
                 showTimePlayed={true}
-                showBanner={true}
+                showBanner={playerData?.megaSplashVisible}
                 onPress={() =>
                   navigateToSessionDetails({
                     isTournament: false,
                     isLast: true
                   })
                 }
+                onPressBanner={() => {
+                  navigateToHandInfo(playerData?.megaSplashBannerData)
+                }}
                 timePlayed={getTimePlayer(lastWeekPlayerData)}
                 infoBoxes={getCashInfoBoxData(lastWeekPlayerData)}
                 bannerTitle={LAST_CARD_BANNER.title}

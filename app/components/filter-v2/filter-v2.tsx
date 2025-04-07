@@ -1,8 +1,8 @@
 import React, { useState, useCallback } from 'react'
-import { ScrollView, ViewStyle } from 'react-native'
+import { ScrollView, View, ViewStyle } from 'react-native'
 import { styles } from './filter-v2.styles'
 import { FilterItem } from '../filter-item/filter-item'
-import { CardView } from '@poker-shots/components'
+import { CardView, DropdownButton } from '@poker-shots/components'
 
 export interface FilterOptions {
   name: string
@@ -19,15 +19,39 @@ type FilterComponentProps = {
   isMultipleSelect?: boolean
   activeFilter?: string
   containerStyle?: ViewStyle
+  selectedGameType?: string
+  onGameTypeChange?: (type: string) => void
+  shouldShowGameTypeDropdown?: boolean
 }
+
+const GAME_TYPE_OPTIONS = [
+  { key: 'cashgame', title: 'Cash Game', label: 'Cash Game' },
+  { key: 'tournament', title: 'Tournament', label: 'Tournament' }
+]
 
 // Supports both single and multiple support in multiple support array is traversed while
 // in single select the selected item is always kept at the 0th index so direct access is used
 // This component also support keeping a filter fixed for the first item just pass it as a fixedComponent
 
 export const FilterComponent: React.FC<FilterComponentProps> = (props) => {
-  const { filterItems, onSelect, fixedComponent, isMultipleSelect = false, activeFilter, containerStyle } = props
+  const {
+    filterItems,
+    onSelect,
+    fixedComponent,
+    isMultipleSelect = false,
+    activeFilter,
+    selectedGameType,
+    containerStyle,
+    onGameTypeChange,
+    shouldShowGameTypeDropdown = true
+  } = props
+
   const [selectedFilters, setSelectedFilters] = useState<string[]>([])
+  const [gameTypeFilter, setGameTypeFilter] = useState('cashgame')
+  const handleGameTypeChange = (filter: any) => {
+    const selectedType = Object.keys(filter)[0]
+    onGameTypeChange && onGameTypeChange(selectedType)
+  }
 
   const isSelected = (filter: { name: string; label: string }) => {
     if (activeFilter) {
@@ -59,6 +83,17 @@ export const FilterComponent: React.FC<FilterComponentProps> = (props) => {
   return (
     <CardView style={[styles.Container, containerStyle]}>
       {!!fixedComponent && fixedComponent}
+      {shouldShowGameTypeDropdown && <View style={styles.DropDownContainer}>
+        <DropdownButton
+          index={0}
+          displayTitle={selectedGameType && selectedGameType === 'tournament' ? 'Tournament' : 'Cash Game'}
+          dropDownData={GAME_TYPE_OPTIONS}
+          filterDetails={gameTypeFilter}
+          applyFilter={handleGameTypeChange}
+          selectedType={selectedGameType}
+        />
+      </View>}
+
       <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.ScrollContainer}>
         {filterItems?.map((filter: FilterOptions) => (
           <FilterItem

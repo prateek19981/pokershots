@@ -9,9 +9,29 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.white
   },
 
+  ActiveFilterText: {
+    color: colors.palette.blue67,
+    fontWeight: '500'
+  },
+
   SessionContainer: {
     backgroundColor: colors.screenBackgroundColorHigh,
     padding: 16
+  },
+
+  HandItemContainer: {
+    width: '50%',
+    height: 600
+  },
+
+  ExtendedHeader: {
+    padding: 16,
+    paddingBottom: 0
+  },
+
+  ItemContainer: {
+    flexDirection: 'row',
+    flex: 1
   },
 
   SummaryContainer: {
@@ -34,6 +54,15 @@ export const styles = StyleSheet.create({
     padding: 16
   } as ViewStyle,
 
+  WebHeaderContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    padding: 16,
+    width: '50%',
+    zIndex: 9999
+  } as ViewStyle,
+
   HeaderTitle: {
     fontSize: 16,
     fontWeight: '700',
@@ -51,6 +80,18 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.greyF2,
     borderRadius: 8,
     borderColor: colors.palette.greyBDB
+  },
+
+  ActiveFilterButton: {
+    height: 32,
+    paddingHorizontal: 10,
+    justifyContent: 'center',
+    alignItems: 'center',
+    flexDirection: 'row',
+    borderWidth: 1,
+    backgroundColor: colors.palette.blueF4,
+    borderRadius: 8,
+    borderColor: colors.palette.blueC67
   },
 
   FilterTitle: {
@@ -90,6 +131,15 @@ export const styles = StyleSheet.create({
 
   HandListItem: {
     paddingHorizontal: 16
+  },
+
+  LastItemContainer: {
+    marginBottom: 50,
+    paddingBottom: 100
+  },
+
+  ListHeaderContainer: {
+    zIndex: 99999
   }
 
 })

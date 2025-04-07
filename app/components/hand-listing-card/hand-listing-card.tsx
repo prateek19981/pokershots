@@ -19,7 +19,7 @@ import { useQuery } from '@tanstack/react-query'
 import { CustomTouchableOpacity } from '../custom-touchable-opacity'
 import * as Clipboard from 'expo-clipboard'
 import { TagCreationErrorModal } from './tag-creation-error-modal/tag-creation-error-modal'
-import {getMaskedHandId} from './hand-listing-card.helper'
+import { getMaskedHandId } from './hand-listing-card.helper'
 
 const copyHandIdToClipboard = async (handId: string) => {
   Clipboard.setStringAsync(handId)
@@ -42,23 +42,30 @@ interface HandListingCardProps {
     tableCards: CardType[]
     tableRitCards: CardType[]
     doubleBoardCards: CardType[]
-    winLoss: number
+    winLoss: string
     bigBlind: number
     splashAmount: number
     megaSplashDropped: boolean
     bombAnte: number
     isBombPot: boolean
     isHandTagged: boolean
+    profit_loss_bb?: number
   }
-  onItemPress?: () => void
-  onHandPlayPress?: () => void
   showHandPlayIcon: boolean
+  isWeb?: boolean
+  onHandleHandClick?: any
+  isTagBookmarked?: any
+  onBookmarkClick?: any
+  isTournament?: boolean
+  onClickHandId?: (handId: string) => void
+  isSelected?: boolean
+  selectedGameType?: string
 }
 
 type NavigationType = NativeStackNavigationProp<RootStackParamList, 'HandInfoScreen'>
 
 export const HandListingCard = (props: HandListingCardProps): JSX.Element => {
-  const { data, showHandPlayIcon, onItemPress, onHandPlayPress } = props
+  const { data, showHandPlayIcon, isWeb, isTournament, onHandleHandClick = () => {}, selectedGameType } = props
   const {
     handId,
     startDateTime,
@@ -72,7 +79,8 @@ export const HandListingCard = (props: HandListingCardProps): JSX.Element => {
     megaSplashDropped,
     bombAnte,
     isBombPot,
-    isHandTagged
+    isHandTagged,
+    profit_loss_bb
   } = data
 
   const navigation = useNavigation<NavigationType>()
@@ -97,14 +105,9 @@ export const HandListingCard = (props: HandListingCardProps): JSX.Element => {
     return result
   }
 
-  const onHandPlayPressed = useCallback(() => {
-    if (onHandPlayPress) {
-      onHandPlayPress()
-      return
-    }
-
+  const onHandPlayPressed = () => {
     setFetchingReplayerData(true)
-  }, [])
+  }
 
   useEffect(() => {
     if (Object.keys(replayerData || {}).length) {
@@ -156,11 +159,14 @@ export const HandListingCard = (props: HandListingCardProps): JSX.Element => {
   }
 
   const navigateToHandInfo = () => {
-    navigation.navigate(ScreensMap.HandInfoScreen.name, { handData: data })
+    if (!isWeb) {
+      navigation.navigate(ScreensMap.HandInfoScreen.name, { handData: data, selectedGameType })
+    }
+    return onHandleHandClick(data)
   }
 
   const MainInfoComponent = (): JSX.Element => {
-    const  maskedHandId = getMaskedHandId(handId)
+    const maskedHandId = getMaskedHandId(handId)
     const isHandTaggedOrBookmarked = isHandTagged || isTagBookmarked
     const tagMarkedIcon = isHandTaggedOrBookmarked ? 'bookmarked_icon' : 'bookmark_icon'
 
@@ -229,7 +235,7 @@ export const HandListingCard = (props: HandListingCardProps): JSX.Element => {
           <VerticalItemInfo
             icon={<IconComponent isWinningAmountZero={isWinningAmountZero} isWinning={isWinning} />}
             information={`${convertNumberToCommasKLC(winLoss, true)}`}
-            subInformation={`(${getFormattedGameBalance(winLoss, bigBlind, true)})`}
+            subInformation={`(${profit_loss_bb}BB)`}
             label="Profit/Loss"
             primaryColor={isWinningAmountZero ? colors.palette.black212 : isWinning ? colors.palette.green0F : colors.palette.redD5}
             secondaryColor={isWinningAmountZero ? colors.palette.gold32 : isWinning ? colors.palette.green16 : colors.palette.red1606}
@@ -290,7 +296,7 @@ export const HandListingCard = (props: HandListingCardProps): JSX.Element => {
         topContainerComponent={<HeaderComponent />}
         mainInfoComponent={<MainInfoComponent />}
         customStyles={styles.CustomStyles}
-        onPress={onItemPress}
+        onPress={navigateToHandInfo}
         mainInfoStyles={styles.MainInfo}
       />
 
@@ -299,12 +305,14 @@ export const HandListingCard = (props: HandListingCardProps): JSX.Element => {
         editingTag={editingTag}
         onUpdateIsEditingTag={onUpdateIsEditingTag}
         handId={handId}
+        isTournament={isTournament}
         onSaveBookmark={handleSaveBookmark}
       />
 
       <TagCreationErrorModal
         onUpdateIsTagCreationErrorModalVisible={onUpdateIsTagCreationErrorModalVisible}
         isTagCreationErrorModalVisible={isTagCreationErrorModalVisible}
+        selectedGameType={selectedGameType}
       />
     </>
   )

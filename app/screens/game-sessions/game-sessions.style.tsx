@@ -5,16 +5,21 @@ import { HEADER_HEIGHT } from '../../components/screen-header/screen-header.styl
 
 export const styles = StyleSheet.create({
   mainContainer: {
-    flex: 1,
-    backgroundColor: colors.palette.white
+    backgroundColor: colors.palette.white,
+    height: '100%'
   },
   chartContainer: {
-    backgroundColor: colors.palette.backgroundBlue
+    backgroundColor: colors.palette.grayF9
   },
   FlatListContainer: {
-    paddingBottom: 150,
+    paddingBottom: 40,
     position: 'relative',
     top: 74
+  },
+  DisabledFilterContainer: {
+    opacity: 0.5,
+    pointerEvents: 'none', // This helps visually indicate it's disabled
+    position: 'relative'
   },
 
   InfoBoxTitle: {
@@ -27,6 +32,10 @@ export const styles = StyleSheet.create({
     fontWeight: '800'
   } as TextStyle,
 
+  CustomContainer: {
+    marginRight: 16,
+    width: '23.5%'
+  },
   HomeDetailsContainer: { flex: 1 },
 
   FilterContainer: {
@@ -36,7 +45,15 @@ export const styles = StyleSheet.create({
     position: 'absolute',
     top: 0,
     left: 0,
-    right: 0
+    right: 0,
+    position: 'relative',
+    borderBottomWidth: 1,
+    borderBottomColor: 'rgba(0, 0, 0, 0.1)',
+    shadowColor: colors.palette.shadowColor,
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.05,
+    shadowRadius: 6,
+    elevation: 2 //
   } as ViewStyle,
 
   SummaryContainer: {
@@ -52,17 +69,30 @@ export const styles = StyleSheet.create({
     height: Device.verticalScale(20)
   } as ViewStyle,
 
+  ItemSeperatorWeb: {
+    height: Device.verticalScale(8)
+  } as ViewStyle,
+
   ListComponent: {
     paddingHorizontal: 16
   } as ViewStyle,
 
+  LastItemContainer: {
+    marginBottom: 50,
+    paddingBottom: 100
+  },
+
   HeaderContainer: {
+
     padding: Device.verticalScale(8),
+    paddingHorizontal: 16,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
     borderTopWidth: 1,
-    borderTopColor: colors.palette.greyE9E
+    borderTopColor: colors.palette.greyE9E,
+    position: 'relative',
+    zIndex: 999
   } as ViewStyle,
 
   HeaderTitle: {
@@ -123,7 +153,7 @@ export const styles = StyleSheet.create({
   ActiveFilterLabel: {
     color: colors.palette.blue04,
     fontSize: 16,
-    fontWeight: '700'
+    fontWeight: '400'
   },
 
   FilterLabel: {
@@ -156,12 +186,21 @@ export const styles = StyleSheet.create({
     marginVertical: 18
   },
 
-  ChartHeaderSubText: {
+  ChartHeaderSubTextWin: {
     fontSize: 12,
     fontWeight: '600',
     color: colors.palette.green0F
   },
 
+  ChartHeaderSubTextLoss: {
+    fontSize: 12,
+    fontWeight: '600',
+    color: colors.palette.redD5
+  },
+  IconContainer: {
+    width: 32,
+    height: 32
+  },
   Width: {
     width: '100%'
   },
@@ -173,7 +212,8 @@ export const styles = StyleSheet.create({
     zIndex: 100
   },
   ListHeaderContainer: {
-    marginTop: HEADER_HEIGHT + 9
+    position: 'relative',
+    zIndex: 9999
   },
   ExpendedIcon: {
     height: 20,
@@ -184,7 +224,22 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.grayF9,
     paddingVertical: 16
   },
+  evChartHeaderContainer: {
+    paddingTop: 0,
+    backgroundColor: colors.palette.white
+  },
+  WebChartHeaderContainer: {
+    justifyContent: 'flex-start',
+    backgroundColor: colors.palette.grayF9
+  },
   verticalHeader: {
     width: Device.screenHeight
+  },
+
+  sessionDetailsHeader: {
+    paddingTop: 0
+  },
+  gameSessionContainer: {
+    flex: 1
   }
 })

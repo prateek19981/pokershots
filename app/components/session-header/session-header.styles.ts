@@ -1,0 +1,192 @@
+import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
+import { colors, fonts } from '@poker-shots/theme'
+import { Device } from '@poker-shots/utils'
+
+export const styles = StyleSheet.create({
+  Container: {
+    width: '100%',
+    paddingVertical: Device.verticalScale(4),
+    backgroundColor: colors.palette.blueF4,
+    paddingHorizontal: Device.horizontalScale(12),
+    borderBottomWidth: 0.5, // Add this
+    borderBottomColor: colors.palette.greyD3D, // Adjust color as per your design
+    paddingBottom: 8 //
+  } as ViewStyle,
+
+  GameFormatContainer: {
+    justifyContent: 'center',
+    alignItems: 'center',
+    width: Device.horizontalScale(30),
+    height: 20
+  } as ViewStyle,
+
+  RankIconStyle: {
+    position: 'absolute',
+    right: 0,
+    top: -20
+  }as ViewStyle,
+
+  GameFormatText: {
+    fontSize: 10,
+    color: colors.palette.white,
+    fontWeight: '500',
+    textTransform: 'uppercase'
+  } as TextStyle,
+
+  TopContainer: {
+    paddingVertical: Device.horizontalScale(10),
+    paddingHorizontal: Device.horizontalScale(15),
+    position: 'relative'
+  } as ViewStyle,
+
+  TopContainerGoldRank: {
+    backgroundColor: colors.palette.yellowFBA9,
+    borderColor: colors.palette.yellowFBA9
+  } as ViewStyle,
+
+  TopContainerSilverRank: {
+    backgroundColor: colors.palette.greyE9E,
+    borderColor: colors.palette.greyE9E
+  } as ViewStyle,
+
+  TopContainerBronzeRank: {
+    backgroundColor: colors.palette.redAE34,
+    borderColor: colors.palette.redAE34
+  } as ViewStyle,
+
+  RankContainer: {
+    flexDirection: 'row'
+  },
+
+  BottomContainer: {
+  } as ViewStyle,
+
+  BottomContainerGoldRank: {
+    borderColor: colors.palette.yellowF7
+  } as ViewStyle,
+
+  BottomContainerSilverRank: {
+    borderColor: colors.palette.grayBE
+  } as ViewStyle,
+
+  BottomContainerBronzeRank: {
+    borderColor: colors.palette.orange43
+  } as ViewStyle,
+
+  Line: {
+    height: 1,
+    borderWidth: 1,
+    borderStyle: 'dashed',
+    borderColor: colors.palette.gray,
+    marginVertical: 10
+  } as ViewStyle,
+
+  TicketsIconContainer: {
+    backgroundColor: colors.palette.gold32,
+    padding: 4
+  } as ViewStyle,
+
+  TicketText: {
+    fontSize: 14,
+    fontWeight: '600',
+    lineHeight: 14,
+    color: colors.palette.orange
+  } as ViewStyle,
+
+  GameDetailsContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: 4
+  } as ViewStyle,
+
+  CardItem: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 2
+  } as ViewStyle,
+
+  Icon: {
+    width: 20,
+    height: 20
+  } as ImageStyle,
+
+  Value: {
+    fontSize: 11,
+    fontWeight: '500',
+    lineHeight: 16
+  } as TextStyle,
+
+  DisplayText: {
+    fontSize: 10,
+    color: colors.palette.gre7A7,
+    fontWeight: '500',
+    lineHeight: 16
+  } as TextStyle,
+
+  SessionDate: {
+    fontSize: 12,
+    color: colors.palette.gre7A7
+  } as TextStyle,
+
+  PnlContainer: {
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    flexDirection: 'row',
+    marginTop: 8
+  } as ViewStyle,
+
+  AmountBlockContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8
+  } as ViewStyle,
+
+  AmountSectionIcon: {
+    width: 24,
+    height: 24
+  } as ImageStyle,
+
+  AmountDetailsSection: {
+    flexDirection: 'column'
+  } as ViewStyle,
+  AmountDetailTop: {
+    flexDirection: 'row',
+    alignItems: 'center'
+  } as ViewStyle,
+
+  AmountText: {
+    fontSize: 16,
+    fontWeight: '700',
+    color: colors.palette.black212,
+    lineHeight: 14
+  } as TextStyle,
+
+  BbText: {
+    fontSize: 16,
+    fontWeight: '500',
+    color: colors.palette.black80,
+    lineHeight: 11
+  } as TextStyle,
+
+  GreenText: {
+    color: colors.palette.green0F
+  } as TextStyle,
+
+  RedText: {
+    color: colors.palette.redD5
+  } as TextStyle,
+
+  AmountTitleText: {
+    fontSize: 9,
+    fontWeight: '400',
+    color: colors.palette.greyA6A,
+    lineHeight: 9
+  } as TextStyle,
+
+  TournamentHeaderText: {
+    fontSize: 12,
+    fontFamily: fonts.regular,
+    color: colors.palette.black212
+  } as TextStyle
+})

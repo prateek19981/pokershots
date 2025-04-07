@@ -40,7 +40,10 @@ export const MORE_INFO_MODAL_CONFIG = [
   {
     section: 'Study Zone',
     items: [
-      { title: 'EV Chart', iconName: 'bar-chart', navigationParams: null, IconComponent: SVGS.EvChartIcon },
+      { title: 'EV Chart',
+        iconName: 'bar-chart',
+        navigationParams: { screen: 'EvChartsScreen'},
+        IconComponent: SVGS.EvChartIcon },
       {
         title: 'Pre-Flop Ranges',
         IconComponent: SVGS.PreflopIcon,

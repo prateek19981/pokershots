@@ -1,8 +1,10 @@
+import { blue } from './../../../../../node_modules/react-native-reanimated/src/reanimated2/Colors'
 import { colors, fonts } from '@poker-shots/theme'
 import { Device } from '@poker-shots/utils'
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 
 const MODAL_HEIGHT = Device.screenHeight * 0.45
+const isWeb = Device.isWeb
 
 export const styles = StyleSheet.create({
   ModalContainer: {
@@ -18,6 +20,11 @@ export const styles = StyleSheet.create({
     paddingVertical: 9
   } as ViewStyle,
 
+  ContainerWeb: {
+    height: 330,
+    backgroundColor: colors.palette.white
+  } as ViewStyle,
+
   HeaderText: {
     fontSize: 14,
     fontFamily: fonts.semibold,
@@ -29,15 +36,36 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.white
   } as ViewStyle,
 
+  CustomModalOverlay: {
+    width: '100%',
+    justifySelf: 'flex-end'
+  },
+
+  CustomModlaContainer: {
+    width: 'auto'
+  },
+
   FilterContainer: {
     flexGrow: 0,
-    marginTop: 12
+    marginTop: isWeb ? 0 : 12
   } as ViewStyle,
 
   PreflopActionsContainer: {
     marginVertical: 16,
     paddingHorizontal: 16
   } as ViewStyle,
+
+  PreflopActionsContainerWeb: {
+    marginVertical: 4,
+    paddingHorizontal: 16,
+    marginTop: 16
+
+  },
+
+  WebFilterContainer: {
+    marginTop: 8
+
+  },
 
   PreflopActionsHeading: {
     fontSize: 14,
@@ -88,6 +116,10 @@ export const styles = StyleSheet.create({
     borderRadius: 20
   } as ViewStyle,
 
+  PreflopActionSubTextContainerWeb: {
+    marginBottom: 16
+
+  } as ViewStyle,
   PreflopActionSubText: {
     fontSize: 10,
     fontFamily: fonts.regular,
@@ -110,5 +142,21 @@ export const styles = StyleSheet.create({
 
   TitleStyle: {
     fontSize: 10
+  },
+  customheaderWebStyles: {
+    backgroundColor: colors.palette.blue04,
+    justifyContent: 'center',
+    paddingTop: 9,
+    paddingBottom: 4
+
+  },
+  customHeaderTitleStyles: {
+    color: colors.palette.white,
+    marginLeft: 'auto',
+    height: 32,
+    display: 'flex',
+    alignItems: 'center',
+    fontSize: 16
   }
+
 })

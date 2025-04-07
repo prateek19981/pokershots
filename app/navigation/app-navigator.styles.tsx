@@ -3,7 +3,7 @@ import { palette } from '../theme'
 import { Device } from '../utils/device'
 
 export const styles = StyleSheet.create({
-  rootContainer: { flex: 1 },
+  rootContainer: { flex: 1, flexDirection: 'row' },
   tabBarStyle: {
     position: 'absolute',
     justifyContent: 'center',
@@ -57,20 +57,40 @@ export const styles = StyleSheet.create({
   },
   helpButton: {
     position: 'absolute',
-    bottom: 0, // Position above the tab bar
-    right: '8%', // Position on the right
-    width: 40 * Device.tableScale,
-    height: 40 * Device.tableScale,
-    backgroundColor: palette.blueAFF,
-    borderRadius: 30,
+    bottom: Device.isWeb ? 20 : 0, // Position above the tab bar
+    right: Device.isWeb ? '2%' : '8%', // Position on the right,
+    flexDirection: 'row',
     justifyContent: 'center',
     alignItems: 'center',
+    gap: Device.isWeb ? 8 : 0,
+    paddingHorizontal: Device.isWeb ? 16 : 0,
+    backgroundColor: Device.isWeb ? palette.white : 'transparent',
+    paddingVertical: Device.isWeb ? 8 : 0,
+    borderRadius: Device.isWeb ? 80 : 0,
     elevation: 10,
     shadowColor: palette.shadowColor,
     shadowOpacity: 0.2,
     shadowRadius: 5,
-    shadowOffset: { width: 0, height: 5 }
+    zIndex: 999,
+    shadowOffset: { width: 0, height: 5 },
+    marginRight: 10
   },
+
+  helpButtonIcon: {
+    backgroundColor: palette.blueAFF,
+    width: 40,
+    height: 40,
+    justifyContent: 'center',
+    alignItems: 'center',
+    borderRadius: 30
+  },
+
+  helpButtonText: {
+    color: palette.blueAFF,
+    fontSize: 14,
+    fontWeight: '600'
+  },
+
   TabBarLabelActiveStyle: {
     fontSize: 12,
     fontWeight: '600'
@@ -81,5 +101,12 @@ export const styles = StyleSheet.create({
   },
   TabBarRemovalStyle: {
     display: 'none'
+  },
+  webContainer: {
+    flexDirection: 'row'
+  },
+  mainContainer: {
+    flex: 1,
+    flexDirection: 'row'
   }
 })

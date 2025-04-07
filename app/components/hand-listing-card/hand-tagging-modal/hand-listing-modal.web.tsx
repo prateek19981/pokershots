@@ -1,0 +1,180 @@
+import React, { useState, useEffect } from 'react'
+import { styles } from '../hand-listing-card.module.styles.ts'
+import { LoaderView } from '@poker-shots/components'
+import { Text, View, TextInput } from 'react-native'
+import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
+import { Tag, TagsResponse } from '../hand-listing.props'
+import { Api, AppConfig } from '@poker-shots/services'
+import { SaveTagResponse } from './hand-tagging-modal.props'
+import { CustomTouchableOpacity } from '../../custom-touchable-opacity'
+import Entypo from '@expo/vector-icons/Entypo'
+import AddHandTagIcon from '../../../assets/svgs/add-hand-tag-icon.svg.tsx'
+import { colors } from '@poker-shots/theme'
+import HandTaggingModalTagIcon from '../../../assets/svgs/hand-tagged-modal-tag-icon.svg.tsx'
+import { getSelectedTagIds } from './hand-listing-modal-helpers.ts'
+
+interface IHandTaggingModalProps {
+  editingTag?: boolean
+  onUpdateIsEditingTag?: () => void
+  handId?: string
+  onSaveBookmark?: any
+  isTournament?: boolean
+  onUpdateIsTagCreationErrorModalVisible?: () => void
+}
+export const HandTaggingModal: React.FC<IHandTaggingModalProps> = (props: IHandTaggingModalProps) => {
+  const queryClient = useQueryClient()
+  const { editingTag, onUpdateIsEditingTag, handId, isTournament, onSaveBookmark, onUpdateIsTagCreationErrorModalVisible } = props
+  const [isInputFocussed, setIsInputFocussed] = useState(false)
+
+  const [openInput, setOpenInput] = useState(false)
+
+  const fetchUserTags = async (): Promise<TagsResponse> => {
+    const result = await Api.getUserTags({
+      user_id: AppConfig.userId,
+      hand_id: handId,
+      get_all_tags: true,
+      hand_type: isTournament ? 'tour' : 'cash'
+    })
+    return result?.msg as TagsResponse
+  }
+
+  const { data: tagsData, isLoading } = useQuery<TagsResponse>({
+    queryKey: [`get-user-tags-${handId}`],
+    queryFn: fetchUserTags,
+    enabled: editingTag
+  })
+
+  const [selectedTags, setSelectedTags] = useState([] as Tag[])
+  const [prevTagsData, setPreTagsData] = useState([] as Tag[])
+  const [newTag, setNewTag] = useState('')
+
+  useEffect(() => {
+    if (tagsData?.length) {
+      const filteredData = tagsData?.filter((t) => t?.is_selected)
+      setSelectedTags(filteredData)
+      setPreTagsData(filteredData)
+    }
+  }, [tagsData])
+
+  const handleOpenInput = () => {
+    setOpenInput(true)
+  }
+
+  const handleCancelEdit = () => {
+    onUpdateIsEditingTag()
+    setNewTag('')
+  }
+
+  const saveHandTags = async (): Promise<SaveTagResponse> => {
+    const payload = {
+      user_id: AppConfig.userId,
+      hand_id: handId,
+      hand_type: isTournament ? 'tour' : 'cash',
+      added_tag_ids: selectedTags.map(getSelectedTagIds),
+      ...(newTag && { created_tag: newTag })
+    }
+    const result = await Api.createUpdateUserTag(payload)
+    onUpdateIsEditingTag()
+    setNewTag('')
+    onSaveBookmark(handId, selectedTags.length !== 0)
+    return result?.msg as SaveTagResponse
+  }
+
+  const saveTagMutation = useMutation<SaveTagResponse, Error, void>({
+    mutationFn: saveHandTags,
+    onSuccess: () => {
+      // Refetch the 'get-user-tags' query after the mutation succeeds
+      queryClient.invalidateQueries(['get-user-tags'])
+    },
+    onError: () => {
+      onUpdateIsTagCreationErrorModalVisible()
+      onUpdateIsEditingTag()
+    }
+  })
+
+  const handleSaveTag = () => {
+    saveTagMutation.mutate()
+  }
+
+  const onTagSelect = (tag: Tag) => {
+    if (selectedTags.includes(tag)) {
+      const updatedTags = selectedTags.filter((t) => t.tag_id !== tag.tag_id)
+      setSelectedTags(updatedTags)
+    } else {
+      const updatedTags = [...selectedTags, tag]
+      setSelectedTags(updatedTags)
+    }
+  }
+  const hasSelectedTagsChanged = JSON.stringify(prevTagsData) === JSON.stringify(selectedTags)
+  const isButtonDisabled = hasSelectedTagsChanged && newTag.length === 0
+  return (
+    <>
+      <View style={{ backgroundColor: colors.palette.white, width: '100%' }}>
+        <View style={styles.ModalContent}>
+          <View style={styles.ModalHeaderConatiner}>
+            <View style={styles.ModalHeader}>
+              <Text style={styles.ModalTitle}>Add Hand to existing tags</Text>
+            </View>
+            <button onClick={onUpdateIsEditingTag} style={styles.closeButton}>
+              <Entypo name="cross" size={20} style={styles.CloseCrossIcon} />
+            </button>
+          </View>
+          <View style={styles.TagsContainer}>
+            {isLoading ? (
+              <LoaderView />
+            ) : (
+              tagsData?.map((tag: Tag, id: number) => (
+                <CustomTouchableOpacity onPress={() => onTagSelect(tag)} key={id} disabled={tag?.is_internal}>
+                  {selectedTags.includes(tag) ? (
+                    <View style={styles.TagHolderSelected}>
+                      <Text style={styles.SelectedTagText}>{tag.tag}</Text>
+                      <Entypo name="cross" size={20} style={styles.CrossIcon} />
+                    </View>
+                  ) : (
+                    <View style={styles.TagHolder}>
+                      <Text style={styles.TagText}>{tag.tag}</Text>
+                    </View>
+                  )}
+                </CustomTouchableOpacity>
+              ))
+            )}
+          </View>
+          <View style={styles.NewTagContainer}>
+            <View style={styles.NewTagContainerHeader}>
+              <CustomTouchableOpacity onPress={handleOpenInput} style={styles.touchableContainer}>
+                <Text style={styles.NewTagHeading}>Create New Tag</Text>
+                {!openInput && <AddHandTagIcon height={24} width={24} />}
+              </CustomTouchableOpacity>
+            </View>
+            {openInput && (
+              <TextInput
+                style={[styles.ModalInput, isInputFocussed && styles.ModalInputFocused]}
+                maxLength={30}
+                value={newTag}
+                onChangeText={(text) => {
+                  setNewTag(text)
+                }}
+                onFocus={() => setIsInputFocussed(true)}
+                onBlur={() => setIsInputFocussed(false)}
+                placeholder="Enter your tag name"
+                placeholderTextColor="rgba(100, 102, 104, 0.4)"
+              />
+            )}
+          </View>
+        </View>
+        <View style={styles.ModalButtonContainer}>
+          <CustomTouchableOpacity style={styles.EditModal} onPress={handleCancelEdit}>
+            <Text style={styles.BtnCancel}>Cancel</Text>
+          </CustomTouchableOpacity>
+          <CustomTouchableOpacity
+            style={isButtonDisabled ? styles.disabledModalButton : styles.ModalButton}
+            onPress={handleSaveTag}
+            disabled={isButtonDisabled}
+          >
+            <Text style={isButtonDisabled ? styles.disabledModalButtonText : styles.ModalButtonText}>Save</Text>
+          </CustomTouchableOpacity>
+        </View>
+      </View>
+    </>
+  )
+}

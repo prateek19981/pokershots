@@ -1,13 +1,15 @@
 import React, { useEffect } from 'react'
-import { View, Dimensions, Text } from 'react-native'
+import { View, Dimensions, Text} from 'react-native'
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
 import { colors } from '../../theme'
+import { ScreensMap } from '@poker-shots/constants'
 import { makeTopTabBarScreenOptions } from '../../navigation/navigator-styles'
 import { INSIGHTS_TABS } from '../../constants'
 import { styles } from './insights.styles'
 import { ScreenHeader } from '../../components/screen-header'
-import { Opponents, PerformanceAnalysis } from '../../components'
+import { CustomTouchableOpacity, Opponents, PerformanceAnalysis } from '../../components'
 import { useNavigation } from '@react-navigation/native'
+import { SVGS } from '@poker-shots/assets'
 
 const screenWidth = Dimensions.get('screen').width
 const Tab = createMaterialTopTabNavigator()
@@ -39,6 +41,7 @@ const TabBarLabel = ({ focused, tabLabel }) => (
 export const InsightScreen = (props: InsightScreenProps) => {
   const topTabBarScreenOptions = tabOptions(colors, false)
   const { tabName } = props.route?.params || {}
+
   const navigation = useNavigation()
 
   const TABS = [
@@ -63,9 +66,13 @@ export const InsightScreen = (props: InsightScreenProps) => {
     }
   }, [tabName, navigation])
 
+  const navigateToSearch = () => {
+    navigation.navigate(ScreensMap.SearchAndCompare.name)
+  }
+
   return (
     <View style={styles.MainContainer}>
-      <ScreenHeader title={'Insights'} />
+      <ScreenHeader title={'Insights'} rightComponent={<CustomTouchableOpacity onPress={navigateToSearch}><SVGS.SearchIcon width={24} height={24} /></CustomTouchableOpacity>} />
       <Tab.Navigator
         screenOptions={topTabBarScreenOptions}
         initialLayout={styles.InitialLayout}
@@ -74,7 +81,7 @@ export const InsightScreen = (props: InsightScreenProps) => {
         }}
         initialRouteName={tabName || INSIGHTS_TABS.performanceAnalysis.name} // Use tabName or default to the first tab
       >
-        {TABS.map(({ name, initialProps, component: Screen, options }) => (
+        {TABS.map(({ name, initialProps, component: Screen, options  }) => (
           <Tab.Screen
             key={name}
             name={name}

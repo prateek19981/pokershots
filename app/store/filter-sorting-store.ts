@@ -11,7 +11,7 @@ export const TOURNEY_STATUS = {
 
 export const defaultFilterValues = {
   isVisible: false,
-  sortBy: SortByEnum.TIME_DESCENDING,
+  sortBy: SortByEnum.TIME_ASCENDING,
 
   gameTypeTexas: false,
   gameTypeSixPlo: false,
@@ -56,6 +56,7 @@ export interface IFilterStoreType extends IFilterStateType {
   applyFilter: (filterData: { [key: string]: any }) => void
   numberOfFilters: () => number
   formatCounter: () => number
+  sortCounter: () => number
   stakeCounter: () => number
   getRequestParams: (isTournament: boolean) => { sortKey: string; order: string; gameType: string[]; stakes: string[] }
 }
@@ -126,9 +127,15 @@ export const useFilterSortingStore = create<IFilterStoreType>((set, get) => ({
       gameTypeSuperHoldem].filter(Boolean).length
   },
 
+  sortCounter: () => {
+    const {sortBy} = get()
+    const isSortBychanged = JSON.stringify(defaultFilterValues?.sortBy) !== JSON.stringify(sortBy)
+    return isSortBychanged ? 1 : 0
+  },
+
   numberOfFilters: () => {
-    const { stakeCounter, formatCounter } = get()
-    return stakeCounter() + formatCounter()
+    const { stakeCounter, formatCounter, sortCounter } = get()
+    return stakeCounter() + formatCounter() + sortCounter()
   },
 
   // Actions
@@ -190,6 +197,7 @@ export const useFilterSortingStore = create<IFilterStoreType>((set, get) => ({
     if (gameType.length == 0) {
       gameType.push('all')
     }
+
     return { sortKey, order, gameType, stakes }
   }
 }))

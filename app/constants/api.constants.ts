@@ -11,14 +11,14 @@ export const API_PATH = {
   GET_FAQ_GLOSSARY_PATH: '/v1/faqglossary',
   GET_POKER_SHOT_SUMMARY: '/cash/v1/overview',
   GET_PREFLOP_MODAL_DATA_PATH: '/gameplayguides/v2/whole-card-matrix',
-  GET_CASHGAME_SESSIONS: '/handhistory/v1/details',
+  GET_CASHGAME_SESSIONS: '/handhistory/v2/details',
   GET_OPPONENT_STATS: '/myperformance/v1/byopponents',
   GET_OPPONENT_OVERALL_STATS: '/myperformance/v1/byopponentsaggstats',
   GET_HAND_INFO_DETAILS: '/cashgame/v1/handdetails',
   GET_TOP_HANDS: '/cashgame/v1/top-hands',
   GET_PROFIT_LOSS: '/v1/profit-loss/graph',
   GET_PROFIT_LOSS_TOURNAMENT: '/v1/tournament/profit-loss/graph',
-  GET_HANDS_HISTORY: '/cashgame/v2/handhistory',
+  GET_HANDS_HISTORY: '/cashgame/v3/handhistory',
   TOURNAMENT_DATA: '/v2/tournament/winner-details',
   SEARCH_AND_COMPARE: '/v2/leaderboard/skill-score/search',
   GET_PERFORMANCE_BY_DEVICE: '/myperformance/v2/byenv/bydevice',
@@ -40,7 +40,8 @@ export const API_PATH = {
   GET_TOURNAMENT_HAND_DETAIL: '/tournament/v1/tournamenthanddetails',
   GET_ODDS: '/tools/v1/poker-odds',
   GET_ANALYZED_TAGGED_HANDS_FILTERS: 'v1/analyze-tag-hands/filters',
-  GET_ANALYZED_TAGGED_HANDS: 'v1/analyze-tag-hands'
+  GET_ANALYZED_TAGGED_HANDS: 'v1/analyze-tag-hands',
+  GET_STREAM_DATA: '/v1/ask-baazi/stream-request'
 }
 
 // Axios config
@@ -58,6 +59,8 @@ export const API_CONFIG = {
     'Accept': 'application/json'
   }
 }
+
+export const WEBSOCKET_URL = 'wss://centrifugo.pokerbaazi.com/connection/websocket'
 
 export const MAX_RETRY = 2
 

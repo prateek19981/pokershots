@@ -4,6 +4,7 @@ import { styles } from './performance-analysis.styles'
 import { useQueries } from '@tanstack/react-query'
 import { Api, AppConfig } from '@poker-shots/services'
 import { ChartSection, useChartsFilterStore } from './chart-section'
+import AsyncStorage from '@react-native-async-storage/async-storage'
 import {
   DEVICE_COMPARISON,
   DURATION_FILTER_VALUES,
@@ -12,23 +13,45 @@ import {
   TIME_OF_DAY,
   FILTERS_VS_KEYS
 } from './performance-analysis.constants'
-import DraggableFlatList from 'react-native-draggable-flatlist'
 import { colors } from '../../theme/colors'
 import { GestureHandlerRootView } from 'react-native-gesture-handler'
 import { CustomFlashList } from '@poker-shots/components'
 import { ReorderModal } from './../reorder-modal'
+import { getIsWeb } from '../../utils/common'
+
+const STORAGE_KEY = 'graphOrder'
 
 interface ChartsDataInterface {
   key: string
   data: any
   isLoading: boolean
   chartName: string
+  horizontalChart?: boolean
 }
 
 export const PerformanceAnalysis = () => {
   const { filterDetails, dropdownFilter } = useChartsFilterStore()
+  const fetchGraphOrderData = async () => {
+    try {
+      return await AsyncStorage.getItem(STORAGE_KEY) || ''
+    } catch (error) {
+      console.error('Error fetching graph order:', error)
+      return ''
+    }
+  }
   const [data, setData] = useState<ChartsDataInterface[]>([])
   const reorderModalRef = useRef(null)
+
+  useEffect(() => {
+    const fetchData = async () => {
+      const result = await fetchGraphOrderData()
+      if (result) {
+        setData(JSON.parse(result))
+      }
+    }
+    fetchData()
+  }, [])
+  const isWeb = getIsWeb()
 
   const getTimeDuration = useCallback(
     (chartName: string) => {
@@ -70,19 +93,19 @@ export const PerformanceAnalysis = () => {
   const results = useQueries({
     queries: [
       {
-        queryKey: ['device', getTimeDuration('deviceComparison'), filterDetails.deviceComparison], // Include the filter duration
+        queryKey: ['device', getTimeDuration('deviceComparison'), filterDetails.deviceComparison],
         queryFn: getPerformanceByDevice
       },
       {
-        queryKey: ['numOfOpponents', getTimeDuration('numOfOpponents')], // Filter duration for Opponents
+        queryKey: ['numOfOpponents', getTimeDuration('numOfOpponents')],
         queryFn: getPerformanceByNumOfOpponents
       },
       {
-        queryKey: ['timeOfDay', getTimeDuration('timeOfDay')], // Filter duration for Time of Day
+        queryKey: ['timeOfDay', getTimeDuration('timeOfDay')],
         queryFn: getPerformanceByTime
       },
       {
-        queryKey: ['sessionLength', getTimeDuration('sessionLength')], // Filter duration for Session Length
+        queryKey: ['sessionLength', getTimeDuration('sessionLength')],
         queryFn: getPerformanceBySession
       }
     ]
@@ -93,6 +116,7 @@ export const PerformanceAnalysis = () => {
   const { data: sessionData, isLoading: loadingSessionData, error: errorInSessionData } = sessionLengthStats || {}
   const { data: durationStats, isLoading: loadingDurationStats, error: errorInDurationStats } = timeOfDayStats || {}
   const { data: numOfOpponentStats, isLoading: loadingNumOfOpponentStats, error: errorInNumOfOpponentStats } = numOfOpponentsStats || {}
+
   const getChartsData = useCallback(
     () => [
       {
@@ -134,7 +158,8 @@ export const PerformanceAnalysis = () => {
           ...DEVICE_COMPARISON,
           datasets: deviceData?.msg?.datasets || {},
           labels: deviceData?.msg?.labels || [],
-          chartDesc: deviceData?.msg?.chartMessage
+          chartDesc: deviceData?.msg?.chartMessage,
+          average: deviceData?.msg?.average
         },
         horizontalChart: true,
         isLoading: loadingDeviceData && !errorInDeviceData,
@@ -184,13 +209,18 @@ export const PerformanceAnalysis = () => {
     reorderModalRef.current?.show()
   }
 
-  const handleApplyReorder = (data) => {
-    setData(data)
+  const handleApplyReorder = async (data) => {
+    try {
+      await AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(data))
+      setData(data)
+    } catch (error) {
+      console.error('Error saving graph order:', error)
+    }
   }
 
   const renderItem = ({ item, index }) => {
-    const shouldShowReorderButton = index === 0
-    return (<>
+    const shouldShowReorderButton = index === 0 && !isWeb
+    return (
       <ChartSection
         data={item.data || {}}
         isLoading={item.isLoading || false}
@@ -199,23 +229,24 @@ export const PerformanceAnalysis = () => {
         shouldShowReorderButton={shouldShowReorderButton}
         handleReorderModalShow={handleReorderModalShow}
       />
-    </>)
+    )
   }
 
   return (
     <GestureHandlerRootView style={styles.MainContainer}>
-      <CustomFlashList
-        data={data}
-        keyExtractor={(item) => item.key}
-        renderItem={renderItem}
-        contentContainerStyle={styles.ContentContainer}
-      />
-
-      <ReorderModal
-        ref={reorderModalRef}
-        chartsList={data}
-        handleApplyReorder={handleApplyReorder}
-      />
+      <>
+        <CustomFlashList
+          data={data}
+          keyExtractor={(item) => item.key}
+          renderItem={renderItem}
+          contentContainerStyle={styles.ContentContainer}
+        />
+        <ReorderModal
+          ref={reorderModalRef}
+          chartsList={data}
+          handleApplyReorder={handleApplyReorder}
+        />
+      </>
     </GestureHandlerRootView>
   )
 }

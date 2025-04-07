@@ -7,13 +7,14 @@ import { useInfiniteQuery } from '@tanstack/react-query'
 import { HandDetailsResponse, HandRecord } from './session-details.prop'
 import { useRoute } from '@react-navigation/native'
 import { useNavigation } from '@react-navigation/native'
-import { transformCardMapping } from '@poker-shots/utils'
+import { getIsWeb, transformCardMapping } from '@poker-shots/utils'
 import { useSelectionModal } from './selection-modal'
 import { AntDesign } from '@expo/vector-icons'
 import { ScreensMap, RootStackParamList } from '@poker-shots/constants'
 import { NativeStackNavigationProp } from '@react-navigation/native-stack'
 import { ListShimmerCardLoader } from '@poker-shots/components'
 import { ProfitLossChart } from '../game-sessions/profit-loss-charts'
+import { GAME_TYPES } from '../analyse-tagged-hands/analyse-tagged-hands.props'
 
 const HAND_SESSION_ITEM_HEIGHT = 178
 
@@ -32,11 +33,12 @@ const transformHandData = (item: HandRecord) => ({
   bombAnte: item._source?.bomb_ante,
   isHandTagged: item._source?.is_hand_tagged,
   isBombPot: item._source?.is_bomb_pod,
-  is_tournament: item._source?.is_tournament
+  is_tournament: item._source?.is_tournament,
+  profit_loss_bb: item._source?.profit_loss_bb
 })
 
 interface SessionDetailsParams {
-  params: { isTournament: boolean; sessionData: string; start_date: string; end_date: string }
+  params: { isTournament: boolean; sessionData: string; start_date: string; end_date: string;sessionEndTime?: number }
 }
 
 const FILTER_MODAL_OPTIONS = [
@@ -80,9 +82,14 @@ const HANDS_PAGE_SIZE = 10
 
 export const SessionDetails: React.FC = () => {
   const { selectedValue, ModalComponent, openModal } = useSelectionModal({ options: FILTER_MODAL_OPTIONS, title: 'Select to Sort' })
+
+  const isFilterChanged = JSON.stringify(selectedValue) !== JSON.stringify('OLDEST_TO_LATEST')
+
   const route = useRoute() as SessionDetailsParams
-  const { isTournament, sessionData: stringifiedSessionData, start_date, end_date } = route.params || {}
+  const [isEVchartClicked, setIsEVchartClicked] = useState(false)
+  const { isTournament, sessionData: stringifiedSessionData, start_date, end_date, sessionEndTime } = route.params || {}
   const [isExpanded, setIsExpanded] = useState(false)
+  const isWeb = getIsWeb()
   type NavigationType = NativeStackNavigationProp<RootStackParamList, 'SessionDetails'>
   const navigation = useNavigation<NavigationType>()
 
@@ -96,6 +103,7 @@ export const SessionDetails: React.FC = () => {
       session_id: sessionData?.session_id,
       from: pageParam,
       size: HANDS_PAGE_SIZE,
+      session_end_time: sessionData?.session_end_time || Date.now(),
       ...sortingParams
     })
     return result?.msg?.[0] as HandDetailsResponse
@@ -161,17 +169,16 @@ export const SessionDetails: React.FC = () => {
     return handsListPages?.pages?.[0]?.rec_count || ''
   }, [isTournament, tournamentHandsListPages, handsListPages])
 
-  const onHandItemPressed = useCallback(() => {
-    // Navigate to hand info screen
-  }, [])
+  const selectedGameType = isTournament ? GAME_TYPES.TOURNAMENT : GAME_TYPES.CASH_GAME
 
-  const renderHandItem = useCallback(({ item }: { item: HandRecord }): React.ReactElement => {
+  const renderHandItem = useCallback(({ item, index }: { item: HandRecord; index: number }): React.ReactElement => {
+    const isLastItem = index === handsListData.length - 1
     if (!item) return <></>
 
     const handData = transformHandData(item)
     return (
-      <View style={styles.HandListItem}>
-        <HandListingCard data={handData} showHandPlayIcon={true} onItemPress={onHandItemPressed} />
+      <View style={[styles.HandListItem, isLastItem && styles.LastItemContainer]}>
+        <HandListingCard data={handData} showHandPlayIcon={true} isWeb={isWeb} isTournament={isTournament} selectedGameType={selectedGameType} />
       </View>
     )
   }, [])
@@ -180,8 +187,8 @@ export const SessionDetails: React.FC = () => {
     <View style={styles.HeaderContainer}>
       <Text style={styles.HeaderTitle}>{`Hands ${count ? `(${count})` : ''}`}</Text>
       <CustomTouchableOpacity onPress={openModal}>
-        <View style={styles.FilterButton}>
-          <Text style={styles.FilterTitle}>{FILTER_MODAL_OPTIONS.find((el) => el.value === selectedValue)?.label}</Text>
+        <View style={[styles.FilterButton, isFilterChanged && styles.ActiveFilterButton]}>
+          <Text style={[styles.FilterTitle, isFilterChanged && styles.ActiveFilterText]}>{FILTER_MODAL_OPTIONS.find((el) => el.value === selectedValue)?.label}</Text>
           <AntDesign size={16} name="down" />
         </View>
       </CustomTouchableOpacity>
@@ -213,8 +220,25 @@ export const SessionDetails: React.FC = () => {
     if ((!isHandsListLoading && hasNextPage) || (!isTournamentHandsListLoading && hasTournamentNextPage)) return <ListShimmerCardLoader />
   }, [hasNextPage, isHandsListLoading, hasTournamentNextPage, isTournamentHandsListLoading])
 
-  const onClickExpanded = (value) => {
-    navigation.navigate(ScreensMap.FullScreenChart.name, {sessionId: sessionData?.session_id, tournamentId: sessionData?.tournament_id, isHands: true, startDate: start_date, endDate: end_date, isTournament, handsCount: totalHandsCount || 0, setIsExpanded, shouldShowHandsLabel: true})
+  const onClickShrink = (data) => {
+    setIsEVchartClicked(data)
+  }
+
+  const onClickExpanded = (value, isEvChart) => {
+    navigation.navigate(ScreensMap.FullScreenChart.name, {
+      sessionId: sessionData?.session_id,
+      tournamentId: sessionData?.tournament_id,
+      isHands: true,
+      startDate: start_date,
+      endDate: end_date,
+      isTournament,
+      handsCount: totalHandsCount || 0,
+      setIsExpanded,
+      shouldShowHandsLabel: true,
+      isEVchartClicked: isEvChart,
+      onClickShrink,
+      sessionEndTime
+    })
     setIsExpanded(value)
   }
 
@@ -232,6 +256,9 @@ export const SessionDetails: React.FC = () => {
         endDate={end_date}
         isExpanded={false}
         onHandleExpand={onClickExpanded}
+        isEVchartClicked={isEVchartClicked}
+        sessionEndTime={sessionEndTime}
+        graphType="hands"
       />
       <ListHeader count={totalHandsCount} />
     </>

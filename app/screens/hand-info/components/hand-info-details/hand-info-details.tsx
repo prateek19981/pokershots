@@ -138,7 +138,7 @@ interface DetailProps {
 
 export const HandInfoDetails = (props: DetailProps) => {
   const { tagsDetails = [], handInfoDetails } = props
-  const { big_blind } = handInfoDetails
+  const { big_blind } = handInfoDetails || {}
 
   const flop = {
     tableCards: handInfoDetails?.details?.flop.board_cards,
@@ -250,6 +250,7 @@ export const HandInfoDetails = (props: DetailProps) => {
         onSelect={onPressFilter}
         activeFilter={activeFilter}
         containerStyle={styles.FilterContainerBox}
+        shouldShowGameTypeDropdown={false}
       />
       <FlatList
         ref={flatListRef}

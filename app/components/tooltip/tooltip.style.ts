@@ -1,3 +1,4 @@
+import { getIsWeb } from '@poker-shots/utils'
 import { StyleSheet, ViewStyle } from 'react-native'
 import { colors } from '../../theme'
 import { getShadowStyle } from '../custom-shadowed-view/custom-shadowed-view.styles'
@@ -11,7 +12,7 @@ export const styles = StyleSheet.create({
   Triangle: {
     width: 0,
     height: 0,
-    backgroundColor: colors.palette.transparent,
+    backgroundColor: getIsWeb() ? '#EAEAEA' : colors.palette.transparent,
     borderStyle: 'solid',
     borderLeftWidth: 8,
     borderRightWidth: 8,
@@ -49,5 +50,13 @@ export const styles = StyleSheet.create({
   BorderColor: {
     ...getShadowStyle(4),
     elevation: 25
+  },
+  ExpandIconStyle: {
+    transform: [{ rotate: '90deg' }]
+  },
+  ExpandIconArrowStyle: {
+    transform: [{ rotate: '90deg' }],
+    top: 103,
+    left: 335
   }
 })

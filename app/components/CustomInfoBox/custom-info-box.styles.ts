@@ -1,5 +1,5 @@
 import { StyleSheet, TextStyle, ViewStyle, ImageStyle } from 'react-native'
-import { colors, fonts } from '@poker-shots/theme'
+import { colors } from '@poker-shots/theme'
 
 const CARD_WIDTH = 20
 const CARD_HEIGHT = 30

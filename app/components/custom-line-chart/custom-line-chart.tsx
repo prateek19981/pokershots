@@ -1,4 +1,5 @@
 import { colors } from '@poker-shots/theme'
+import { EmptyMessage } from '@poker-shots/components'
 import { Device } from '@poker-shots/utils'
 import React from 'react'
 import { ScrollView, Text, View } from 'react-native'
@@ -6,6 +7,7 @@ import { LineChart } from 'react-native-chart-kit'
 import { styles } from './custom-line-chart.styles'
 import { ActivityIndicator } from 'react-native'
 import { Svg, Line } from 'react-native-svg'
+import {fonts} from '@poker-shots/theme/fonts'
 
 const screenWidth = Device.screenWidth
 
@@ -31,6 +33,7 @@ interface CustomLineChartProps {
   isLoading?: boolean
   customHeader?: () => React.JSX.Element
   average?: number
+  isEvChartData?: boolean
   isExpanded?: boolean
 }
 
@@ -54,6 +57,11 @@ const defaultChartConfig = {
     stroke: colors.palette.white,
     strokeWidth: 1
   },
+  propsForLabels: {
+    fontFamily: fonts.regular,
+    fontSize: 8
+
+  },
   fillShadowGradientOpacity: 0.05, // Opacity for the shaded area
   fillShadowGradientFrom: colors.palette.blue04, // Start color of the shaded area
   fillShadowGradientTo: colors.palette.white00
@@ -64,7 +72,7 @@ const decorator = (chartWidth: number, chartHeight: number, datasets: any[], ave
   const maxY = Math.max(...datasets[0].data)
 
   // Map average value to chart Y-coordinate
-  const yPosition = ((maxY - average) / (maxY - minY)) * chartHeight
+  const yPosition = (minY === 0 && maxY === 0) ? 0 : ((maxY - average) / (maxY - minY)) * chartHeight
 
   return (
     <Svg height="100%" width="100%">
@@ -83,22 +91,34 @@ const decorator = (chartWidth: number, chartHeight: number, datasets: any[], ave
 
 export const CustomLineChart = (props: CustomLineChartProps) => {
   const {
+    chartWidth = screenWidth,
     datasets = [],
     labels = [],
     withShadow = false,
-    chartWidth = screenWidth,
-    chartHeight = 220,
     yAxisSuffix = '',
-    yAxisLabel = '',
     customChartStyle = {},
-    customChartConfig = defaultChartConfig,
     xTitle = '',
-    average = 0,
+    yTitle = '',
+    sessionCount = 0,
+    isLoading = false,
     customHeader = null,
-    isExpanded = false
+    average = 0,
+    isExpanded = false,
+    isEvChartData = false,
+    customChartConfig = defaultChartConfig,
+    chartHeight = 220,
+    yAxisLabel = ''
   } = props
+
+  const chartConfig = isEvChartData ? {...customChartConfig, propsForDots: {
+    r: '0', // Adjust this to make dots smaller (e.g., '4' for larger dots)
+    stroke: colors.palette.white,
+    strokeWidth: 1
+  }
+  } : customChartConfig
+
   return (
-    <View style={[styles.contentContainerStyle, isExpanded && {width: chartWidth}]}>
+    <View style={[styles.contentContainerStyle, isExpanded && { width: chartWidth }]}>
       {customHeader?.()}
       <ScrollView horizontal>
         <LineChart
@@ -111,15 +131,16 @@ export const CustomLineChart = (props: CustomLineChartProps) => {
           yAxisLabel={yAxisLabel}
           yAxisSuffix={yAxisSuffix}
           yAxisInterval={1}
-          chartConfig={customChartConfig}
+          chartConfig={chartConfig}
           withShadow={withShadow}
           withVerticalLines={false}
           style={customChartStyle}
-          getDotColor={() => colors.palette.blue04}
           decorator={decorator(chartWidth, chartHeight, datasets, average)}
         />
       </ScrollView>
-      <Text style={[styles.textStyle, styles.containerStyles]}>{xTitle ? xTitle : <ActivityIndicator />}</Text>
+      <Text style={[styles.textStyle, styles.containerStyles]}>
+        {sessionCount >= 0 ? xTitle : <ActivityIndicator />}
+      </Text>
     </View>
   )
 }

@@ -2,10 +2,13 @@ import React from 'react'
 import { View } from 'react-native'
 import { Text } from '@rneui/base'
 import { styles } from './chart-header.style'
-import { MaterialCommunityIcons as Icon } from '@expo/vector-icons'
+import { MaterialCommunityIcons as MaterialIcon } from '@expo/vector-icons'
 import { colors } from '@poker-shots/theme'
+import { CheckBox } from '@rneui/base'
+import { Icon } from '@baazi-games/rn-icomoon'
 import { Tooltip } from '../../../components/tooltip'
 import { CustomTouchableOpacity, Switch } from '@poker-shots/components'
+import {shouldShowEVToggle} from './chart-header.helpers'
 
 export const ButtonTypes = {
   sessions: 'sessions',
@@ -22,18 +25,27 @@ interface IProfitLossHeader {
   dateRange: string
   shouldShowHandsLabel?: boolean
   isExpanded?: boolean
+  isEvChart?: boolean
+  setIsEvChart?: (value: boolean) => void
+  isEvChartData?: boolean
+  endDate?: any
 }
 
 export const ProfitLossHeader = (props: IProfitLossHeader) => {
-  const { isTournament, toggleBB, isBB, type, switchType, isShowTypeButton, dateRange, shouldShowHandsLabel, isExpanded} = props || {}
+  const { isTournament, toggleBB, isBB, type, switchType, isShowTypeButton, dateRange, isEvChartData, shouldShowHandsLabel, isExpanded, isEvChart, setIsEvChart, endDate } = props || {}
+  const onChangeEvChart = () => {
+    setIsEvChart?.(!isEvChart)
+  }
+
+  const disableEvToggle = shouldShowEVToggle(endDate)
 
   return (
-    <View style={[styles.container, isExpanded && styles.fullScreenContainer]}>
+    <View style={[styles.container, !isEvChartData && styles.extendedConatiner, isExpanded && styles.fullScreenContainer]}>
       {/* Header Section */}
       <View style={styles.header}>
         <View>
           <View style={styles.row}>
-            <Text style={styles.title}>{shouldShowHandsLabel ? 'Profit/Loss (Hands wise)' : 'Profit/Loss'}</Text>
+            <Text style={styles.title}>{isEvChartData ? 'All-in Expected Value' : shouldShowHandsLabel ? 'Profit/Loss (Hands wise)' : 'Profit/Loss'}</Text>
             <Tooltip
               skipAndroidStatusBar={true}
               pointerColor={colors.palette.white}
@@ -44,13 +56,14 @@ export const ProfitLossHeader = (props: IProfitLossHeader) => {
               overlayColor={colors.palette.transparent}
               popover={<Text style={styles.InfoText}>Play at least 5 games to get your skill score</Text>}
               direction={'down'}
+              isExpanded={isExpanded}
             >
-              <Icon name="information-outline" size={16} color={colors.palette.grey909} />
+              <MaterialIcon name="information-outline" size={16} color={colors.palette.grey909} />
             </Tooltip>
           </View>
           <Text style={styles.subtitle}>{dateRange}</Text>
         </View>
-        {!isTournament && (
+        {!isTournament && !isEvChartData && !isExpanded && (
           <View style={[styles.switchContainer, isExpanded && styles.fullScreenSwitchContainer]}>
             <Switch
               value={isBB}
@@ -63,10 +76,38 @@ export const ProfitLossHeader = (props: IProfitLossHeader) => {
             />
           </View>
         )}
+        {!isTournament && !isEvChartData && isExpanded && <View style={styles.rightContainer}>
+          <View style={styles.switchContainer}>
+            <Switch
+              value={isBB}
+              activeTrackColor={colors.palette.blue235}
+              inActiveTrackColor={colors.palette.blue235}
+              onValueChange={toggleBB}
+              style={styles.ToggleStyle}
+              toggleTextValue={isBB ? 'BB' : '₹'}
+              toggleTextStyle={isBB ? styles.ToggleTextONStyle : styles.ToggleTextOFFStyle}
+            />
+          </View>
+          <View style={styles.evChartToggleContainer}>
+            <Text style={[styles.evChartText, disableEvToggle && styles.disabledEvChart]}>EV Chart</Text>
+            <CheckBox
+              checkedIcon={<Icon name={'checkbox-checked'} size={20} color={colors.palette.blue04} />}
+              uncheckedIcon={
+                <Icon name={'checkbox-unchecked'} size={20} color={ colors.palette.gre7A7} />
+              }
+              checked={isEvChart || false}
+              onPress={onChangeEvChart}
+              containerStyle={styles.evChartCheckbox}
+              disabled={disableEvToggle}
+              disabledStyle={styles.disabledEvChart}
+              wrapperStyle={styles.wrapperStyle}
+            />
+          </View>
+        </View>}
       </View>
 
       {/* Toggle Buttons and EV Chart Option */}
-      <View style={styles.bottomSection}>
+      {!isExpanded && <View style={[styles.bottomSection, !(!isTournament && isShowTypeButton) && styles.extendedBottomSection, isExpanded && styles.expandedBottomConatiner]}>
         {!isTournament && isShowTypeButton
           ? (
             <View style={styles.buttonGroupContainer}>
@@ -89,13 +130,26 @@ export const ProfitLossHeader = (props: IProfitLossHeader) => {
             </View>
           )
           : null}
-        {/* {!isTournament ? (
-          <View style={styles.evChartToggleContainer}>
-            <Text style={styles.evChartText}>EV Chart</Text>
-            <CheckBox checked={isEVChartEnabled} onPress={enableEVChart} containerStyle={styles.evChartCheckbox} />
-          </View>
-        ) : null} */}
-      </View>
+        {!isTournament && !isEvChartData
+          ? (
+            <View style={styles.evChartToggleContainer}>
+              <Text style={[styles.evChartText, disableEvToggle && styles.disabledEvChart]}>EV Chart</Text>
+              <CheckBox
+                checkedIcon={<Icon name={'checkbox-checked'} size={20} color={colors.palette.blue06} />}
+                uncheckedIcon={
+                  <Icon name={'checkbox-unchecked'} size={20} color={ colors.palette.gre7A7} />
+                }
+                checked={isEvChart || false}
+                onPress={onChangeEvChart}
+                containerStyle={styles.evChartCheckbox}
+                disabled={disableEvToggle}
+                disabledStyle={styles.disabledEvChart}
+                wrapperStyle={styles.wrapperStyle}
+              />
+            </View>
+          )
+          : null}
+      </View>}
     </View>
   )
 }

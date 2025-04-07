@@ -1,10 +1,11 @@
 import moment, { Moment } from 'moment'
-import React from 'react'
+import React, { useEffect } from 'react'
 import { StyleSheet, View } from 'react-native'
 import DateRangePicker from 'react-native-daterange-picker'
 import { create } from 'zustand'
 import { immer } from 'zustand/middleware/immer'
 import { colors } from '../../theme/colors'
+import { WritableDraft } from 'immer'
 
 interface IDateRangeDetails {
   startDate: Moment | null
@@ -61,16 +62,31 @@ export const useDateRangeStore = create<IDateRangeDetails>()(
       set((state) => {
         state.startDate = null
         state.endDate = null
+        state.displayedDate = moment()
+      })
+    },
+    setStartDateAndRemoveEndDate: (startDate: WritableDraft<moment.Moment> | null) => {
+      set((state) => {
+        state.startDate = startDate
+        state.endDate = null
       })
     }
   }))
 )
 
 export const DateRangeSelector = () => {
-  const { startDate, endDate, isOpen, closeDateSelector, displayedDate, applyFilter } = useDateRangeStore()
+  const { startDate, setStartDateAndRemoveEndDate, endDate, isOpen, closeDateSelector, displayedDate, applyFilter, resetDate } = useDateRangeStore()
+  const onDateChange = (range: Partial<IDateRangeDetails>) => {
+    if (startDate && endDate && range.startDate) {
+      setStartDateAndRemoveEndDate(range.startDate)
+    } else {
+      applyFilter(range)
+    }
+  }
 
-  const onDateChange = (range) => {
-    applyFilter(range)
+  const onOverlayPress = () => {
+    closeDateSelector()
+    resetDate()
   }
 
   return (
@@ -85,6 +101,7 @@ export const DateRangeSelector = () => {
         maxDate={getMaxMin30Days().currentDate}
         minDate={getMaxMin30Days().pastDate}
         onBackdropPress={closeDateSelector}
+        onOverlayPress={onOverlayPress}
         buttonStyle={styles.ButtonStyle}
         buttonTextStyle={styles.ButtonTextStyle}
       />

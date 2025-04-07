@@ -26,7 +26,9 @@ export class GetPerformanceBySession implements BaseApiHandler {
         const datasets = {
           hand_winning_percentage: [],
           session_winning_percentage: [],
-          winrate: []
+          winrate: [],
+          average_session_winning_percentage: '',
+          average: ''
         }
         const labels = []
         const chartMessage = {
@@ -38,6 +40,7 @@ export class GetPerformanceBySession implements BaseApiHandler {
         const graphData = response[0]?.sessionLengthResponseData?.graphData || {}
         const messageData = response[0]?.sessionLengthResponseData?.bestSessionLength || {}
         const sessionLengthLabels = response[0]?.sessionLengthResponseData?.sessionLengthLabels || []
+        const average = response[0]?.sessionLengthResponseData?.avgGraphLineData
 
         sessionLengthLabels.forEach((label) => {
           const data = graphData[label]
@@ -45,6 +48,8 @@ export class GetPerformanceBySession implements BaseApiHandler {
             datasets.hand_winning_percentage.push(data.hand_winning_percentage)
             datasets.session_winning_percentage.push(data.session_winning_percentage)
             datasets.winrate.push(data.winrate)
+            datasets.average_session_winning_percentage = graphData.average
+            datasets.average = average
             labels.push(label)
           }
         })

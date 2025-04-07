@@ -1,1 +1,1 @@
-export * from './analyse-tagged-hands'
+export {AnalyseTaggedHands} from './analyse-tagged-hands'

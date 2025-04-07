@@ -1,1 +1,1 @@
-export * from './hand-info'
+export {HandInfo} from './hand-info'

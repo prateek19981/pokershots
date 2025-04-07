@@ -4,7 +4,7 @@ import { createBottomTabNavigator } from '@react-navigation/bottom-tabs'
 import { createNativeStackNavigator } from '@react-navigation/native-stack'
 import { ScreensMap, WebRoutesConfig } from '../constants/routes.constants'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
-import { View, Text } from 'react-native'
+import { View, Text, Platform } from 'react-native'
 import { Ionicons } from '@expo/vector-icons'
 import { styles } from './app-navigator.styles'
 import { fontSources, palette } from '../theme'
@@ -16,6 +16,10 @@ import { CustomTouchableOpacity, DateRangeSelector, MoreInfoModal, useFilterStor
 import { StackParamList } from './app-navigator.props'
 import { Device } from '@poker-shots/utils'
 import { SVGS } from '../assets/svgs'
+import Sidebar from './sidebar'
+import { useChatbotStore } from '../store/chatbot-store'
+import { WebSocketProvider } from '../components/web-socket-provider/WebSocketProvider'
+import { API_TOKEN } from '../config/token'
 
 // Bottom Tab Navigator
 const Tab = createBottomTabNavigator()
@@ -50,12 +54,21 @@ const tabBarButton = (props) => (
   />
 )
 
-const FloatingHelpButton = ({ marginBottom }) => {
+export const FloatingHelpButton = ({ marginBottom }) => {
   const navigation = useNavigation()
+  const { showChatbot, setShowChatbot } = useChatbotStore()
 
   return (
-    <CustomTouchableOpacity style={[styles.helpButton, marginBottom]} onPress={() => navigation.navigate(ScreensMap.AskBaaziScreen.name)}>
-      <SVGS.RobotIcon width={24} height={24} />
+    <CustomTouchableOpacity
+      style={[styles.helpButton, marginBottom]}
+      onPress={() => {
+        Device.isWeb ? setShowChatbot(!showChatbot) : navigation.navigate(ScreensMap.AskBaaziScreen.name)
+      }}
+    >
+      <View style={styles.helpButtonIcon}>
+        <SVGS.RobotIcon width={24} height={24} />
+      </View>
+      {Device.isWeb && <Text style={styles.helpButtonText}>Sensei</Text>}
     </CustomTouchableOpacity>
   )
 }
@@ -64,6 +77,7 @@ const EmptyComponent = () => null
 
 const TabNavigator = () => {
   const { showMoreFilterModal, setShowMoreFilterModal } = useFilterStore()
+  // const { showChatbot } = useChatbotStore()
 
   const marginBottom = {
     bottom: Device.isAndroid ? 24 : 20
@@ -115,7 +129,12 @@ const TabNavigator = () => {
           }}
         />
       </Tab.Navigator>
-      <FloatingHelpButton marginBottom={marginBottom} />
+      {/* <FloatingHelpButton marginBottom={marginBottom} /> */}
+      {/* {Device.isWeb && showChatbot && (
+        <View style={styles.Chatbot}>
+          <AskBaaziScreen />
+        </View>
+      )} */}
     </>
   )
 }
@@ -131,6 +150,7 @@ const queryClient = new QueryClient({
 
 export const getPokerShotStack = (PokerStack): JSX.Element => (
   <>
+    <PokerStack.Screen name={ScreensMap.PokerShotHome.name} component={ScreensMap.PokerShotHome.component} />
     <PokerStack.Screen name={ScreensMap.EvChartsScreen.name} component={ScreensMap.EvChartsScreen.component} />
     <PokerStack.Screen name={ScreensMap.ChartsScreen.name} component={ScreensMap.ChartsScreen.component} />
     <PokerStack.Screen name={ScreensMap.GameSessions.name} component={ScreensMap.GameSessions.component} />
@@ -150,43 +170,90 @@ export const getPokerShotStack = (PokerStack): JSX.Element => (
 )
 
 // Navigator used by parent app
-export const AppNavigator = ({ initPokerStack }: { initPokerStack: boolean }) => (
-  <View style={styles.rootContainer}>
-    <DateRangeSelector />
-    <Stack.Navigator screenOptions={{ headerShown: false }}>
-      <Stack.Screen name="PokerShotMain" component={TabNavigator} />
-      {initPokerStack && getPokerShotStack(Stack)}
-    </Stack.Navigator>
-    <MoreInfoModal />
-  </View>
-)
+export const AppNavigator = ({ initPokerStack }: { initPokerStack: boolean }) => {
+  const navigation = useNavigation()
+  const { showChatbot } = useChatbotStore()
+
+  return (
+    <View style={[styles.rootContainer, Platform.OS === 'web' && styles.webContainer]}>
+      <View style={styles.mainContainer}>
+        {Platform.OS === 'web' && <Sidebar />}
+        {/* {Platform.OS === 'web' && !showChatbot && <FloatingHelpButton marginBottom={100} />} */}
+        {/* {Device.isWeb && showChatbot && (
+          <View style={styles.Chatbot}>
+            <AskBaaziScreen />
+          </View>
+        )} */}
+        <DateRangeSelector />
+        <Stack.Navigator screenOptions={{ headerShown: false }}>
+          {Platform.OS !== 'web' && <Stack.Screen name="PokerShotMain" component={TabNavigator} />}
+          {initPokerStack && getPokerShotStack(Stack)}
+        </Stack.Navigator>
+        {Platform.OS !== 'web' && <MoreInfoModal />}
+      </View>
+    </View>
+  )
+}
 
 // App Entry Point
 export const RootRoutes = () => {
   const [appLoaded, setAppLoaded] = useState(false)
+  const [token, setToken] = useState('')
   useFonts(fontSources)
 
+  const handleAuthTokenEvent = (event) => {
+    if (event.data !== 'undefined' && event.data.authToken) {
+      localStorage.setItem('authToken', event.data.authToken)
+      setToken(event.data.authToken)
+    }
+  }
+
   useEffect(() => {
+    if (Device.isWeb) {
+      window.addEventListener('message', handleAuthTokenEvent)
+    }
+
+    return () => {
+      window.removeEventListener('message', handleAuthTokenEvent)
+    }
+  }, [])
+  let authToken = ''
+
+  useEffect(() => {
+    if (Device.isWeb) {
+      const params = new URLSearchParams(window.location.search)
+      authToken = params.get('authToken') || ''
+      localStorage.setItem('authToken', authToken)
+    }
+
     const initialise = async () => {
       await initIcons()
-      await AppConfig.init({})
+      await AppConfig.init({ authToken: authToken })
       setAppLoaded(true)
     }
-    initialise()
+    if (authToken || !Device.isWeb) {
+      initialise()
+
+    }
+
   }, [])
 
   if (appLoaded) {
     return (
       <QueryClientProvider client={queryClient}>
         <GestureHandlerRootView style={styles.rootContainer}>
-          <NavigationContainer
-            linking={{
-              prefixes: ['http://localhost:8081', 'myapp://'], // Customize prefixes as per your app's URL
-              config: WebRoutesConfig
-            }}
-          >
-            <AppNavigator initPokerStack />
-          </NavigationContainer>
+          <WebSocketProvider token={API_TOKEN} modelType={'bedrock'}>
+            <NavigationContainer
+              linking={{
+                prefixes: ['http://localhost:8081', 'myapp://'], // Customize prefixes as per your app's URL
+                config: WebRoutesConfig
+              }}
+            >
+              <AppNavigator initPokerStack webToken={authToken}/>
+            </NavigationContainer>
+
+          </WebSocketProvider>
+
         </GestureHandlerRootView>
       </QueryClientProvider>
     )

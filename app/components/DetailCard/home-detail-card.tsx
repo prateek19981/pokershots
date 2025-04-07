@@ -3,8 +3,10 @@ import { Text, TouchableWithoutFeedback, View, StyleProp, TextStyle, ImageStyle,
 import { makeStyles } from './home-detail-card.style'
 import { DetailCardBanner } from '../DetailCardBanner'
 import { CustomImageSource } from '../custom-image'
-import { CustomInfoBox, InfoBoxItemInterface } from '../CustomInfoBox'
+import { CustomInfoBox } from '../CustomInfoBox'
+import {InfoBoxItemInterface} from '../CustomInfoBox/custom-info-box'
 import { SVGS } from '@poker-shots/assets'
+import { CustomTouchableOpacity } from '../custom-touchable-opacity'
 
 interface IHomeDetailCardProps {
   period?: string
@@ -29,6 +31,9 @@ interface IHomeDetailCardProps {
   customBannerSubTitleStyle?: StyleProp<TextStyle>
   customBannerImageStyle?: StyleProp<ImageStyle>
   customHomeDetailCardStyle?: StyleProp<ViewStyle>
+  isWeb?: boolean
+  boxContainerStyle?: StyleProp<ViewStyle>
+  onPressBanner?: () => void
 }
 
 export const HomeDetailCard: React.FC<IHomeDetailCardProps> = ({
@@ -50,7 +55,10 @@ export const HomeDetailCard: React.FC<IHomeDetailCardProps> = ({
   customBannerTitleStyle,
   customBannerSubTitleStyle,
   customBannerImageStyle,
-  customHomeDetailCardStyle
+  customHomeDetailCardStyle,
+  isWeb,
+  boxContainerStyle,
+  onPressBanner
 }) => {
   const styles = makeStyles(shadow)
   const TimePlayedComponent = useMemo(() => {
@@ -69,31 +77,42 @@ export const HomeDetailCard: React.FC<IHomeDetailCardProps> = ({
     }
     return (
       <View style={styles.TimePlayedContainer}>
-        {components.length ? (
-          components.map((component, index) => <View key={index}>{component}</View>)
-        ) : (
-          <>
-            <Text style={styles.TimePlayed}>0</Text>
-            <Text style={styles.TimePlayedSufix}>m</Text>
-          </>
-        )}
+        {components.length
+          ? (
+            components.map((component, index) => <View key={index}>{component}</View>)
+          )
+          : (
+            <>
+              <Text style={styles.TimePlayed}>0</Text>
+              <Text style={styles.TimePlayedSufix}>m</Text>
+            </>
+          )}
       </View>
     )
   }, [timePlayed])
+
+  if (isWeb){
+    return ( <CustomInfoBox infoBoxes={infoBoxes} />)
+  }
+
   return (
-    <TouchableWithoutFeedback onPress={onPress}>
-      <View style={[styles.detailsContainer, !showHomeDetailsContainer && styles.containerWithoutStyles, customHomeDetailCardStyle]}>
-        {showTimePlayed && (
-          <>
-            <View style={styles.detailCardHeader}>
-              <Text style={styles.detailCardHeaderTitle}>Time Played</Text>
-              <SVGS.HeaderBackIcon height={20} width={20} style={styles.backIcon} />
-            </View>
-            <View style={styles.detailCardHeader}>{TimePlayedComponent}</View>
-          </>
-        )}
-        <CustomInfoBox infoBoxes={infoBoxes} />
-        {!!showBanner && (
+    <View style={[styles.detailsContainer, !showHomeDetailsContainer && styles.containerWithoutStyles, customHomeDetailCardStyle]}>
+      <TouchableWithoutFeedback onPress={onPress}>
+        <View>
+          {showTimePlayed && (
+            <>
+              <View style={styles.detailCardHeader}>
+                <Text style={styles.detailCardHeaderTitle}>Time Played</Text>
+                <SVGS.HeaderBackIcon height={20} width={20} style={styles.backIcon} />
+              </View>
+              <View style={styles.detailCardHeader}>{TimePlayedComponent}</View>
+            </>
+          )}
+          <CustomInfoBox infoBoxes={infoBoxes} boxContainerStyle={boxContainerStyle} />
+        </View>
+      </TouchableWithoutFeedback>
+      {!!showBanner && (
+        <CustomTouchableOpacity onPress={onPressBanner}>
           <DetailCardBanner
             bannerTitle={bannerTitle}
             bannerSubTitle={bannerSubTitle}
@@ -103,8 +122,8 @@ export const HomeDetailCard: React.FC<IHomeDetailCardProps> = ({
             customBannerSubTitleStyle={customBannerSubTitleStyle}
             customBannerImageStyle={customBannerImageStyle}
           />
-        )}
-      </View>
-    </TouchableWithoutFeedback>
+        </CustomTouchableOpacity>
+      )}
+    </View>
   )
 }

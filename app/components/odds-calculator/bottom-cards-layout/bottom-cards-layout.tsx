@@ -112,8 +112,8 @@ const CardItem = memo(({ playerCards, communityCards, card, handleCardPress, get
         if (changes[String(params.value.seatId)] && changes[String(params.value.seatId)]?.newValue == card) {
           const isSecondCard = changes[String(params.value.seatId)].isSecond
           const layout = (await measureComponent(selfRef)) || {}
-          const left = Device.tableWidth / 2.36
-          const top = Device.tableHeight / 2 + Device.tableShift / 2.6
+          const left = Device.tableWidth / 2.4
+          const top = Device.tableHeight / 2 + Device.tableShift / 1.6
           const moveX = coords.translateX - layout.pageX + left + (isSecondCard ? CARD_WIDTH : 0)
           const moveY = coords.translateY - layout.pageY + top - CARD_HEIGHT / 2.4 - (Device.isAndroid ? Device.statusBarHeight : 0)
           animateCard(moveX, moveY)

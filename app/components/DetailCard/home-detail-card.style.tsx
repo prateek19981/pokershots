@@ -6,8 +6,6 @@ export const makeStyles = (shadow) =>
   StyleSheet.create({
     detailsContainer: {
       flex: 1,
-      gap: 4,
-      justifyContent: 'space-between',
       backgroundColor: colors.palette.white,
       borderRadius: 16,
       marginHorizontal: 16,
@@ -16,16 +14,16 @@ export const makeStyles = (shadow) =>
       ...Platform.select({
         ios: shadow
           ? {
-              shadowColor: colors.palette.grey3E3,
-              shadowOffset: { width: 0, height: 0 },
-              shadowOpacity: 1,
-              shadowRadius: 6
-            }
+            shadowColor: colors.palette.grey3E3,
+            shadowOffset: { width: 0, height: 0 },
+            shadowOpacity: 1,
+            shadowRadius: 6
+          }
           : {},
         android: shadow
           ? {
-              elevation: 10 // Fine-tune the elevation for desired shadow depth
-            }
+            elevation: 10 // Fine-tune the elevation for desired shadow depth
+          }
           : {}
       })
     } as ViewStyle,
@@ -70,5 +68,11 @@ export const makeStyles = (shadow) =>
 
     ChildBox: {
       marginTop: 8
-    } as ViewStyle
+    } as ViewStyle,
+    customInfoBoxesContainerStyle: {
+      display: 'flex',
+      flexWrap: 'wrap',
+      width: '100%'
+
+    }
   })

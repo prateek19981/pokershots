@@ -1,0 +1,78 @@
+import React from 'react'
+import { View } from 'react-native'
+import { styles } from './hand-info.styles'
+import { LoaderView, TagsDetailsItem } from '@poker-shots/components'
+import { HandInfoNavigator } from '../../navigation/hand-info-navigator'
+import { Api, AppConfig } from '@poker-shots/services'
+import { useQuery } from '@tanstack/react-query'
+import { CHAT_TYPE } from '../ask-baazi/constants'
+import { HandInfoDetailsResponse } from '../../types/hand-info-details.type'
+import { FloatingHelpButton } from '../../navigation/app-navigator'
+import { useChatbotStore } from '../../store/chatbot-store'
+import { AskBaaziScreen } from '../ask-baazi'
+import { WebSocketProvider } from '../../components/web-socket-provider/WebSocketProvider'
+
+interface IHandInfo {
+  route?: {
+    params: {
+      handData?: any
+      selectedGameType?: any
+    }
+  }
+  info?: {
+    handData?: any
+    selectedGameType?: any
+  }
+}
+
+export const HandInfo: React.FC<IHandInfo> = (props) => {
+  const { route = null, info = null, selectedSortCategory } = props
+  const { handData } = route?.params || info || {}
+  const { showChatbot } = useChatbotStore()
+
+  const fetchHandInfoDetails = async (): Promise<HandInfoDetailsResponse> => {
+    const bigBlind = handData?.bigBlind || handData?.big_blind
+    const handId = handData?.handId || handData?.hand_id
+    if (bigBlind && handId) {
+      const result = await Api.getHandInfoDetails({
+        hand_id: handId,
+        user_id: AppConfig?.userId,
+        big_blind: bigBlind
+      })
+      return result?.msg as HandInfoDetailsResponse
+    }
+  }
+
+  const { data, isLoading, isError } = useQuery<HandInfoDetailsResponse>({
+    queryKey: [`hand-info-details-${handData?.handId}-${selectedSortCategory}`],
+    queryFn: fetchHandInfoDetails
+  })
+
+  const tagsDetails: Array<TagsDetailsItem> = data?.[0]?.user_tag || []
+
+  if (isLoading) {
+    return <LoaderView />
+  }
+
+  const askQuery = {
+    data: 'analyse hand',
+    intent: 'analyze_hand',
+    intentParams: {
+      hand_id: handData?.handId || handData?.hand_id,
+      user_id: AppConfig.userId
+    },
+    type: CHAT_TYPE.TEXT
+  }
+
+  return (
+    <View style={styles.ContainerWeb}>
+      <FloatingHelpButton marginBottom={100} />
+      <HandInfoNavigator tagsDetails={tagsDetails} handInfoDetails={data?.[0]} />
+      {showChatbot && (
+        <View style={styles.Chatbot}>
+          <AskBaaziScreen askQuery={askQuery} />
+        </View>
+      )}
+    </View>
+  )
+}

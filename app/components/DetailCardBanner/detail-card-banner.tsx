@@ -24,7 +24,8 @@ export const DetailCardBanner: React.FC<IDetailCardBannerProps> = (props) => {
     showCheckoutButtonInBanner = false,
     customBannerTitleStyle,
     customBannerSubTitleStyle,
-    customBannerImageStyle
+    customBannerImageStyle,
+    customBannerContainerHeight
   } = props
   return (
     <View style={styles.BannerContainer}>

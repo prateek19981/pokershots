@@ -1,0 +1,174 @@
+import React, { FC, JSX } from 'react'
+import { Text, View, ViewStyle } from 'react-native'
+import { styles } from './session-listing-card.module.styles'
+import { GameVariantColorPresets, GameVariants } from '../../constants/game.constants'
+import Svg, { Line } from 'react-native-svg'
+import { colors } from '@poker-shots/theme'
+import { CustomImage } from '../custom-image'
+import { SessionData } from '@poker-shots/screens'
+import { palette } from '@poker-shots/theme'
+import { getImage } from '@poker-shots/assets'
+import { CustomTouchableOpacity } from '../custom-touchable-opacity'
+import { SVGS } from '@poker-shots/assets'
+import Icon from '@expo/vector-icons/EvilIcons'
+
+const RANK_TO_CONTAINER = {
+  'RANK_TO_HEADER_STYLE': {
+    1: { backgroundColor: colors.palette.yellowFBA9 },
+    2: { backgroundColor: colors.palette.greyE9E },
+    3: { backgroundColor: colors.palette.redAE34 }
+  },
+  'RANK_TO_CONTAINER_STYLE': {
+    1: { borderColor: colors.palette.yellowF7 },
+    2: { borderColor: colors.palette.grayBE },
+    3: { borderColor: colors.palette.orange43 }
+  },
+  'RANK_TO_ICON': {
+    1: <SVGS.FirstRankIcon style={styles.RankIconStyle}/>,
+    2: <SVGS.SecondRankIcon style={styles.RankIconStyle}/>,
+    3: <SVGS.ThirdRankIcon style={styles.RankIconStyle}/>
+  }
+}
+
+const getHeaderStyle = (rank: number) => RANK_TO_CONTAINER.RANK_TO_HEADER_STYLE[rank] || { backgroundColor: colors.palette.greyF2 }
+
+const getInformationContainerStyle = (rank: number) => RANK_TO_CONTAINER.RANK_TO_CONTAINER_STYLE[rank] || { borderColor: colors.palette.greyE9E }
+
+const getRankIcon = (rank: number) => RANK_TO_CONTAINER.RANK_TO_ICON[rank] || <></>
+
+const getAmountBlockIcon = (isPnl, isTournament, amount_won) => {
+  if (isTournament) {
+    if (Number(amount_won) === 1) {
+      return <View style={styles.TicketsIconContainer}>
+        <SVGS.TicketsIcon />
+      </View>
+    } else if (Number(amount_won) === 0) {
+      return <View>
+        <SVGS.NoProfitNoLossTournamentIcon />
+      </View>
+    }
+  }
+  return isPnl
+    ? (
+      <CustomImage source={getImage('session_listing_profit')} resizeMode="contain" style={styles.AmountSectionIcon} />
+    )
+    : (
+      <CustomImage source={getImage('session_listing_loss')} resizeMode="contain" style={styles.AmountSectionIcon} />
+    )
+}
+
+interface TournamentSessionData {
+  user_id: number
+  tournament_start_time: string
+  tournament_name: string
+  tournament_id: number
+  total_buyin: string
+  profit_loss: string
+  rank: number
+  minigames_type_id: number
+}
+
+interface SessionListPropType {
+  data: SessionData | TournamentSessionData
+  isTournament: boolean
+  onItemPresss?: () => void
+}
+
+export const SessionListingCard: FC<SessionListPropType> = (props): JSX.Element => {
+  const { data, isTournament, onItemPresss } = props
+
+  const isPnl = isTournament ? !data?.profit_loss?.includes('-') : !data?.win_amount?.includes('-')
+
+  return (
+    <CustomTouchableOpacity onPress={onItemPresss}>
+      <View style={[styles.Container, isTournament && getHeaderStyle(data?.rank)]}>
+        <View style={styles.TopContainer}>
+          {isTournament
+            ? (
+              <View>
+                {getRankIcon(data.rank)}
+                <Text style={styles.TournamentHeaderText}>{data?.tournament_name || ''}</Text>
+              </View>
+            )
+            : (
+              <View
+                style={[
+                  styles.GameFormatContainer,
+                  { backgroundColor: GameVariantColorPresets[data?.minigames_type_id || '1'].backgroundColor }
+                ]}
+              >
+                <Text style={styles.GameFormatText}>{GameVariants[data?.minigames_type_id || '1']}</Text>
+              </View>
+            )}
+        </View>
+        <View style={[styles.BottomContainer, isTournament && getInformationContainerStyle(data.rank)]}>
+          <View style={styles.GameDetailsContainer}>
+            {isTournament
+              ? (
+                <View style={styles.CardItem}>
+                  <SVGS.RankIcon width={24} height={24} />
+                  <Text style={styles.Value}>{data?.rank || '-'}</Text>
+                  <Text style={styles.DisplayText}> Rank</Text>
+                </View>
+              )
+              : (
+                <>
+                  <View style={styles.CardItem}>
+                    <CustomImage source={getImage('session_listing_games_chip')} resizeMode="contain" style={styles.Icon} />
+                    <Text style={styles.Value}>{`${data?.small_blind || '-'}/${data?.big_blind || '-'}`}</Text>
+                  </View>
+                  <View style={styles.CardItem}>
+                    <CustomImage source={getImage('session_listing_card_deck')} resizeMode="contain" style={styles.Icon} />
+                    <Text style={styles.Value}>{data?.number_of_hands || '-'}</Text>
+                  </View>
+                </>
+              )}
+            <View style={styles.AmountBlockContainer}>
+              <CustomImage source={getImage('session_listing_amount')} resizeMode="contain" style={styles.AmountSectionIcon} />
+              <View style={styles.AmountDetailsSection}>
+                <View style={styles.AmountDetailTop}>
+                  <Text style={styles.AmountText}>{data?.total_buyin || '-'}</Text>
+                  {!isTournament ? <Text style={styles.BbText}>{`(${data?.buyin_bb || '-'}BB)`}</Text> : null}
+                </View>
+              </View>
+            </View>
+            <View style={styles.AmountBlockContainer}>
+              {getAmountBlockIcon(isPnl, isTournament, data.amount_won)}
+              <View style={styles.AmountDetailsSection}>
+                <View style={styles.AmountDetailTop}>
+                  <Text
+                    style={[
+                      styles.AmountText,
+                      isTournament && Number(data.amount_won) === 0 ? styles.BlackText // Add condition for black color
+                        : isPnl
+                          ? styles.GreenText
+                          : styles.RedText
+                    ]}
+                  >
+                    {isTournament && Number(data.amount_won) === 0
+                      ? '0' // Show "0" if amount_won is zero
+                      : isTournament && Number(data.amount_won) !== 1
+                        ? data?.amount_won || '-'
+                        : data?.win_amount || '-'
+                    }
+                  </Text>
+
+                  {isTournament && Number(data.amount_won) === 1 &&
+                    <Text style={styles.TicketText}>Ticket</Text>
+                  }
+                  {!isTournament
+                    ? (
+                      <Text style={[styles.BbText, isPnl ? styles.GreenText : styles.RedText]}>{`(${data?.profit_loss_bb || '-'}BB)`}</Text>
+                    )
+                    : null}
+                </View>
+              </View>
+            </View>
+            <Text style={styles.SessionDate}>{isTournament ? data?.tournament_start_time || '-' : data?.session_start_time || '-'}</Text>
+            <Icon name={'chevron-right'} size={34} color={palette.grey9901} />
+          </View>
+        </View>
+      </View>
+    </CustomTouchableOpacity>
+  )
+}
