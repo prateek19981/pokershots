@@ -9,8 +9,8 @@ import { Text } from 'react-native-svg'
 import { LoaderView } from '@poker-shots/components'
 
 export const useChatAdapter = () => {
-  const renderChat = (chatItemData, onChatPress = () => {}, isConnected) => {
-    const { type, data, sender, isLoading } = chatItemData ?? {}
+  const renderChat = (chatItemData, onChatPress = () => {}, isConnected, isLoadingMessages = true) => {
+    const { type, data, sender } = chatItemData ?? {}
     switch (type) {
       case CHAT_TYPE.OPTIONS_CARD:
         return (<MessageBubble>
@@ -21,7 +21,7 @@ export const useChatAdapter = () => {
       case CHAT_TYPE.TEXT:
         return <MessageBubble sender={sender}>
           <>
-            {!data || isLoading && <LoaderView />}
+            {!data || isLoadingMessages && <LoaderView />}
             <Markdown>{data}</Markdown>
           </>
 
