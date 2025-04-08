@@ -121,7 +121,7 @@ export const WebSocketProvider: React.FC<WebSocketProviderProps> = ({ userId = '
     setIsLoadingMessages(false)
 
     // return cleanupConnection
-  }, [token, channelRef.current, userId])
+  }, [token, channelRef.current, userId, isLoadingMessages])
 
   return <WebSocketContext.Provider value={{ messages, isConnected, setMessages, isLoadingMessages }}>{children}</WebSocketContext.Provider>
 }
