@@ -65,7 +65,7 @@ export const AskBaaziScreen: React.FC<Props> = ({ route, askQuery }) => {
   const navigation = useNavigation()
   const { messages, handleSend } = useChatComs()
   const { messages: msg, isConnected, setMessages, isLoadingMessages } = useWebSocket()
-  const { renderChat, processUserResponse } = useChatAdapter()
+  const { renderChat } = useChatAdapter()
   console.log({ askQuery })
   const { query } = route?.params ?? {}
   const { user_id } = getIsWeb() ? askQuery?.intentParams : query.intentParams
