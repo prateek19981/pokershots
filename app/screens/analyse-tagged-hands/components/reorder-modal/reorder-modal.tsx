@@ -19,6 +19,7 @@ export const ReorderModal = (props) => {
 
   const [isEditModalOpen, setIsEditModalOpen] = useState(false)
   const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false)
+  const [isInputFocussed, setIsInputFocussed] = useState(false)
 
   const queryClient = useQueryClient()
   const [tagState, setTagState] = useState({
@@ -317,10 +318,12 @@ export const ReorderModal = (props) => {
         <WebModal title="Edit your tag" isOpen={isEditModalOpen} headerStyles={styles.EditExtendedHeader} onClose={onCloseEditModal}>
           <View style={styles.ModalContent}>
             <TextInput
-              style={styles.ModalInput}
+              style={[styles.ModalInput, isInputFocussed && { $$css: true, _: classes.modalInputFocused }]}
               value={newTagName}
               onChangeText={(text) => handleTagStateUpdate({ newTagName: text })}
               placeholder="Tag name"
+              onFocus={() => setIsInputFocussed(true)}
+              onBlur={() => setIsInputFocussed(false)}
             />
             <View style={styles.ModalButtonContainer}>
               <CustomTouchableOpacity style={styles.EditModal} onPress={onCloseEditModal}>
