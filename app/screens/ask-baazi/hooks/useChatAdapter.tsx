@@ -1,4 +1,3 @@
-import AnimatedCursor from 'react-animated-cursor'
 import MessageBubble from '../components/MessageBubble'
 import { OptionCard, OptionItem } from '../components/OptionCard'
 import { CHAT_TYPE } from '../constants'
@@ -7,6 +6,7 @@ import ChatLoading from '../../hand-info/components/chat-loading'
 import { useEffect, useState } from 'react'
 import { Text } from 'react-native-svg'
 import { LoaderView } from '@poker-shots/components'
+import PulsatingDot from '../../hand-info/components/chat-loading/chat-loading'
 
 export const useChatAdapter = () => {
   const renderChat = (chatItemData, onChatPress = () => {}) => {
@@ -23,6 +23,7 @@ export const useChatAdapter = () => {
           <>
             {!data && <LoaderView />}
             <Markdown>{data}</Markdown>
+            <PulsatingDot />
           </>
 
         </MessageBubble>
