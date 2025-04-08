@@ -84,16 +84,13 @@ export const WebSocketProvider: React.FC<WebSocketProviderProps> = ({ userId = '
       if (ctx.data?.content) {
         //setMessages((prev) => [...prev, ctx.data.content])
         console.log('published___', ctx.data)
-        setIsLoadingMessages(true)
+        setIsLoadingMessages(false)
         msgRef.current += ctx.data.content
 
         setTimeout(() => {
           const msg = msgRef.current
           msgRef.current = ''
-          setMessages((prevMessages) => {
-            setIsLoadingMessages(false)
-            return [...prevMessages, ...msg]
-          })
+          setMessages((prevMessages) => [...prevMessages, ...msg])
         }, 5)
       }
     })
