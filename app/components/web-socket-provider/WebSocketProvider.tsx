@@ -67,7 +67,6 @@ export const WebSocketProvider: React.FC<WebSocketProviderProps> = ({ userId = '
 
   // WebSocket logic
   useEffect(() => {
-    setIsLoadingMessages(true)
     if (!token || !channelRef.current || isChannelCreated) {
       return
     }
@@ -91,6 +90,7 @@ export const WebSocketProvider: React.FC<WebSocketProviderProps> = ({ userId = '
           const msg = msgRef.current
           msgRef.current = ''
           setMessages((prevMessages) => [...prevMessages, ...msg])
+          setIsLoadingMessages(false)
         }, 5)
       }
     })
@@ -118,10 +118,9 @@ export const WebSocketProvider: React.FC<WebSocketProviderProps> = ({ userId = '
     })
 
     centrifuge.connect()
-    setIsLoadingMessages(false)
 
     // return cleanupConnection
-  }, [token, channelRef.current, userId, isLoadingMessages])
+  }, [token, channelRef.current, userId])
 
   return <WebSocketContext.Provider value={{ messages, isConnected, setMessages, isLoadingMessages }}>{children}</WebSocketContext.Provider>
 }

@@ -21,7 +21,7 @@ export const useChatAdapter = () => {
       case CHAT_TYPE.TEXT:
         return <MessageBubble sender={sender}>
           <>
-            {!data || isLoadingMessages && <LoaderView />}
+            {!data && <LoaderView />}
             <Markdown>{data}</Markdown>
           </>
 
