@@ -42,7 +42,7 @@ export const HandInfo: React.FC<IHandInfo> = (props) => {
   }
 
   const { data, isLoading, isError } = useQuery<HandInfoDetailsResponse>({
-    queryKey: [`hand-info-details-${handData?.handId}-${selectedSortCategory}`],
+    queryKey: [`hand-info-details-${handData?.handId || handData?.hand_id}-${selectedSortCategory}`],
     queryFn: fetchHandInfoDetails
   })
 
