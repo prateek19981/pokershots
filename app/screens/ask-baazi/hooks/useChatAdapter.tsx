@@ -6,6 +6,7 @@ import Markdown from 'react-native-markdown-display'
 import ChatLoading from '../../hand-info/components/chat-loading'
 import { useEffect, useState } from 'react'
 import { Text } from 'react-native-svg'
+import { LoaderView } from '@poker-shots/components'
 
 export const useChatAdapter = () => {
   const renderChat = (chatItemData, onChatPress = () => {}, isConnected) => {
@@ -20,7 +21,8 @@ export const useChatAdapter = () => {
       case CHAT_TYPE.TEXT:
         return <MessageBubble sender={sender}>
           <>
-            <Markdown>{data}</Markdown>{isConnected ?  <Text>connected</Text> : <Text>disconnected</Text>}
+            {!data || isLoading && <LoaderView />}
+            <Markdown>{data}</Markdown>
           </>
 
         </MessageBubble>
