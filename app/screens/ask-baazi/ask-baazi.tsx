@@ -64,8 +64,8 @@ interface Props {
 export const AskBaaziScreen: React.FC<Props> = ({ route, askQuery }) => {
   const navigation = useNavigation()
   const { messages, handleSend } = useChatComs()
-  const { messages: msg, setMessages, isLoading, isConnected } = useWebSocket()
-  const { renderChat, processUserResponse } = useChatAdapter()
+  const { messages: msg, isConnected, setMessages, isLoadingMessages } = useWebSocket()
+  const { renderChat } = useChatAdapter()
   console.log({ askQuery })
   const { query } = route?.params ?? {}
   const { user_id } = getIsWeb() ? askQuery?.intentParams : query.intentParams
@@ -140,7 +140,7 @@ export const AskBaaziScreen: React.FC<Props> = ({ route, askQuery }) => {
         ref={scrollViewRef}
         onContentSizeChange={() => scrollViewRef.current?.scrollToEnd({ animated: true })}
       >
-        {renderChat({ type: 'TEXT', data: msg.join(''), sender: 'test', isLoading, isConnected })}
+        {renderChat({ type: 'TEXT', data: msg.join(''), sender: 'test' })}
       </ScrollView>
       {/* Chat Input */}
       <View style={styles.InputContainer}>

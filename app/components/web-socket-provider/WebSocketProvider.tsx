@@ -7,6 +7,7 @@ import { WEBSOCKET_URL } from '@poker-shots/constants'
 import { AppConfig } from '@poker-shots/services'
 import { getIsWeb } from '@poker-shots/utils'
 import { API_TOKEN } from '../../config/token'
+import PulsatingDot from '../../screens/hand-info/components/chat-loading/chat-loading'
 
 // Define WebSocket context data type
 interface WebSocketContextType {
@@ -84,16 +85,13 @@ export const WebSocketProvider: React.FC<WebSocketProviderProps> = ({ userId = '
       if (ctx.data?.content) {
         //setMessages((prev) => [...prev, ctx.data.content])
         console.log('published___', ctx.data)
-        setIsLoadingMessages(true)
         msgRef.current += ctx.data.content
 
         setTimeout(() => {
           const msg = msgRef.current
           msgRef.current = ''
-          setMessages((prevMessages) => {
-            setIsLoadingMessages(false)
-            return [...prevMessages, ...msg]
-          })
+          setMessages((prevMessages) => [...prevMessages, ...msg])
+          setIsLoadingMessages(false)
         }, 5)
       }
     })

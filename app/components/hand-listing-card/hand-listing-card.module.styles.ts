@@ -9,7 +9,7 @@ export const styles = StyleSheet.create({
     alignItems: 'center'
   } as ViewStyle,
   ModalInputFocused: {
-    borderColor: colors.palette.blue04
+    borderColor: colors.palette.blue67
   } as ViewStyle,
   ModalHeaderConatiner: {
     justifyContent: 'space-between',
@@ -300,8 +300,7 @@ export const styles = StyleSheet.create({
     borderColor: colors.palette.greyCC,
     padding: 12,
     marginBottom: 8,
-    borderRadius: 8,
-    color: colors.palette.blue04
+    borderRadius: 8
   },
 
   ModalButtonContainer: {

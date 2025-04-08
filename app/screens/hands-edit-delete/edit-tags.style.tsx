@@ -7,6 +7,11 @@ export const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: colors.palette.white
   },
+
+  ModalInputFocused: {
+    borderColor: colors.palette.blue67
+  },
+
   DragContainer: {
     backgroundColor: colors.palette.white,
     borderTopLeftRadius: 16,
