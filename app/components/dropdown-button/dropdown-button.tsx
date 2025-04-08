@@ -46,7 +46,7 @@ export const DropdownButton = (props: AnimatedDropdownButtonProps) => {
     filterDetails = {},
     applyFilter = null,
     selectedType,
-    CustomHeight = 'auto'
+    CustomHeight
   } = props
   const [form, setForm] = useState<any>(cloneDeep(filterDetails))
   const [isSelected, setIsSelected] = useState(false)
