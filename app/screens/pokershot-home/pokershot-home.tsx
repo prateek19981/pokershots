@@ -12,7 +12,6 @@ import { Section } from './pokershot-home.utils'
 import { getIsWeb } from '@poker-shots/utils'
 import OverViewHeader from '../../components/overview-header'
 import { WebSocketProvider } from '../../components/web-socket-provider/WebSocketProvider'
-import { API_TOKEN } from '../../config/token'
 
 interface PokerShotsHomeProps {
   route: any
@@ -85,18 +84,13 @@ export const PokerShotHome: FC<PokerShotsHomeProps> = (props) => {
       component: () => <CashComponentSection sections={sections} isTournament={true} />
     }
   ]
-  console.log({userDetails})
-  console.log('userId', data?.user_id)
-  const channel = `common:testgpt#${data?.user_id}`
-  const token = getIsWeb() ? (localStorage.getItem('authToken') || API_TOKEN) : API_TOKEN
 
   return (
     <>
       <View style={styles.container}>
         {!getIsWeb() && <ProfileHeader userDetails={userDetails} />}
-        <WebSocketProvider channel={channel} modelType='bedrock' userData={{...userDetails}}>
+        <WebSocketProvider userData={userDetails}>
           <PokerShotsHomeNavigator tabs={tabs} tabName={tabName} />
-
         </WebSocketProvider>
 
         {getIsWeb() && <OverViewHeader userDetails={userDetails} />}

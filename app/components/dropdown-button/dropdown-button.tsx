@@ -27,6 +27,7 @@ interface AnimatedDropdownButtonProps {
   isGraphQL?: boolean
   applyFilter?: (filter: { [key: string]: any }) => void
   selectedType?: any
+  CustomHeight?: any
 }
 
 const customProps = {
@@ -44,7 +45,8 @@ export const DropdownButton = (props: AnimatedDropdownButtonProps) => {
     iconStyle,
     filterDetails = {},
     applyFilter = null,
-    selectedType
+    selectedType,
+    CustomHeight
   } = props
   const [form, setForm] = useState<any>(cloneDeep(filterDetails))
   const [isSelected, setIsSelected] = useState(false)
@@ -70,7 +72,12 @@ export const DropdownButton = (props: AnimatedDropdownButtonProps) => {
         return (
           <CustomTouchableOpacity
             key={`key-${index}`}
-            style={[styles.DropDownItem, isSelectedOption && styles.selectedContainer, isFirstOption && styles.selectedTopContainer, isLastOption && styles.selectedBottomContainer]}
+            style={[
+              styles.DropDownItem,
+              isSelectedOption && styles.selectedContainer,
+              isFirstOption && styles.selectedTopContainer,
+              isLastOption && styles.selectedBottomContainer
+            ]}
             onPress={() => onPressApplyFilter(true, isSelectedOption, key)}
           >
             <Text style={styles.SelectionTitle}>{title}</Text>
@@ -84,9 +91,9 @@ export const DropdownButton = (props: AnimatedDropdownButtonProps) => {
     <Tooltip
       ref={tooltipRef}
       skipAndroidStatusBar={true}
-      height={customProps.dropDownHeight}
+      height={CustomHeight || customProps.dropDownHeight}
       width={customProps.dropDownWidth}
-      backgroundColor='#FFF'
+      backgroundColor="#FFF"
       containerStyle={styles.DropDownContainer}
       overlayColor={colors.palette.transparent}
       popover={renderPopover()}

@@ -12,6 +12,7 @@ import AddHandTagIcon from '../../../assets/svgs/add-hand-tag-icon.svg.tsx'
 import { colors } from '@poker-shots/theme'
 import HandTaggingModalTagIcon from '../../../assets/svgs/hand-tagged-modal-tag-icon.svg.tsx'
 import { getSelectedTagIds } from './hand-listing-modal-helpers.ts'
+import classes from './hand-listing-modal.module.css'
 
 interface IHandTaggingModalProps {
   editingTag?: boolean
@@ -120,24 +121,28 @@ export const HandTaggingModal: React.FC<IHandTaggingModalProps> = (props: IHandT
             </button>
           </View>
           <View style={styles.TagsContainer}>
-            {isLoading ? (
-              <LoaderView />
-            ) : (
-              tagsData?.map((tag: Tag, id: number) => (
-                <CustomTouchableOpacity onPress={() => onTagSelect(tag)} key={id} disabled={tag?.is_internal}>
-                  {selectedTags.includes(tag) ? (
-                    <View style={styles.TagHolderSelected}>
-                      <Text style={styles.SelectedTagText}>{tag.tag}</Text>
-                      <Entypo name="cross" size={20} style={styles.CrossIcon} />
-                    </View>
-                  ) : (
-                    <View style={styles.TagHolder}>
-                      <Text style={styles.TagText}>{tag.tag}</Text>
-                    </View>
-                  )}
-                </CustomTouchableOpacity>
-              ))
-            )}
+            {isLoading
+              ? (
+                <LoaderView />
+              )
+              : (
+                tagsData?.map((tag: Tag, id: number) => (
+                  <CustomTouchableOpacity onPress={() => onTagSelect(tag)} key={id} disabled={tag?.is_internal}>
+                    {selectedTags.includes(tag)
+                      ? (
+                        <View style={styles.TagHolderSelected}>
+                          <Text style={styles.SelectedTagText}>{tag.tag}</Text>
+                          <Entypo name="cross" size={20} style={styles.CrossIcon} />
+                        </View>
+                      )
+                      : (
+                        <View style={styles.TagHolder}>
+                          <Text style={styles.TagText}>{tag.tag}</Text>
+                        </View>
+                      )}
+                  </CustomTouchableOpacity>
+                ))
+              )}
           </View>
           <View style={styles.NewTagContainer}>
             <View style={styles.NewTagContainerHeader}>
@@ -148,7 +153,7 @@ export const HandTaggingModal: React.FC<IHandTaggingModalProps> = (props: IHandT
             </View>
             {openInput && (
               <TextInput
-                style={[styles.ModalInput, isInputFocussed && styles.ModalInputFocused]}
+                style={[styles.ModalInput, isInputFocussed && { $$css: true, _: classes.modalInputFocused }]}
                 maxLength={30}
                 value={newTag}
                 onChangeText={(text) => {

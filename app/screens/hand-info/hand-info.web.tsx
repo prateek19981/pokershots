@@ -10,8 +10,6 @@ import { HandInfoDetailsResponse } from '../../types/hand-info-details.type'
 import { FloatingHelpButton } from '../../navigation/app-navigator'
 import { useChatbotStore } from '../../store/chatbot-store'
 import { AskBaaziScreen } from '../ask-baazi'
-import { WebSocketProvider } from '../../components/web-socket-provider/WebSocketProvider'
-
 interface IHandInfo {
   route?: {
     params: {
@@ -44,7 +42,7 @@ export const HandInfo: React.FC<IHandInfo> = (props) => {
   }
 
   const { data, isLoading, isError } = useQuery<HandInfoDetailsResponse>({
-    queryKey: [`hand-info-details-${handData?.handId}-${selectedSortCategory}`],
+    queryKey: [`hand-info-details-${handData?.handId || handData?.hand_id}-${selectedSortCategory}`],
     queryFn: fetchHandInfoDetails
   })
 

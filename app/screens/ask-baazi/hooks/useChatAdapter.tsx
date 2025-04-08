@@ -1,4 +1,4 @@
-import AnimatedCursor from 'react-animated-cursor'
+import React from 'react'
 import MessageBubble from '../components/MessageBubble'
 import { OptionCard, OptionItem } from '../components/OptionCard'
 import { CHAT_TYPE } from '../constants'
@@ -6,6 +6,8 @@ import Markdown from 'react-native-markdown-display'
 import ChatLoading from '../../hand-info/components/chat-loading'
 import { useEffect, useState } from 'react'
 import { Text } from 'react-native-svg'
+import { LoaderView } from '@poker-shots/components'
+import PulsatingDot from '../../hand-info/components/chat-loading/chat-loading'
 
 export const useChatAdapter = () => {
   // const handleChatClick = useProcessUserResponse();

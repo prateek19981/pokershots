@@ -9,6 +9,7 @@ import { styles } from './edit-tags.style'
 import DraggableFlatList from 'react-native-draggable-flatlist'
 import { useNavigation } from '@react-navigation/native'
 import { AnalyzedTaggedHandsFilterResponse, GAME_TYPES } from '../analyse-tagged-hands/analyse-tagged-hands.props'
+import { colors } from '@poker-shots/theme'
 
 export const EditTagsScreen: React.FC = (props) => {
   const { data, selectedGameType } = props?.route?.params || {}
@@ -44,6 +45,7 @@ export const EditTagsScreen: React.FC = (props) => {
   const [draggableData, setDraggableData] = useState(filtersData || [])
   const [prevData, setPrevData] = useState(filtersData || [])
   const navigation = useNavigation()
+  const [isInputFocussed, setIsInputFocussed] = useState(false)
 
   const handleTagStateUpdate = (updates: Partial<typeof tagState>) => {
     setTagState((prev) => ({ ...prev, ...updates }))
@@ -302,10 +304,14 @@ export const EditTagsScreen: React.FC = (props) => {
             <View style={styles.ModalContent}>
               <Text style={styles.ModalTitle}>Edit Your Tag</Text>
               <TextInput
-                style={styles.ModalInput}
+                style={[styles.ModalInput, isInputFocussed && styles.ModalInputFocused]}
                 value={newTagName}
                 onChangeText={(text) => handleTagStateUpdate({ newTagName: text })}
                 placeholder="Tag name"
+                selectionColor={colors.palette.blue67}
+                onFocus={() => setIsInputFocussed(true)}
+                onBlur={() => setIsInputFocussed(false)}
+                autoFocus={isInputFocussed}
               />
               <View style={styles.ModalButtonContainer}>
                 <CustomTouchableOpacity style={styles.EditModal} onPress={() => handleTagUpdates(null, 'cancel')}>

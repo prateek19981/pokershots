@@ -82,6 +82,7 @@ const InfoBoxItem = (props: InfoBoxItemInterface) => {
   )
 }
 
+// Component to render a specific item based on its type
 const RenderItem = ({ item, onPress = () => {}, onPressBanner = () => {}, isTournament }) => {
   if (item.type === 'info-box') {
     return (
@@ -112,19 +113,18 @@ const RenderItem = ({ item, onPress = () => {}, onPressBanner = () => {}, isTour
           customBannerContent={item?.customBannerContent}
           onPressBanner={onPressBanner}
           isTournament={isTournament}
-
         />
-
       )
     )
   }
   return null
 }
 
+// Component to render a column of items
 const InfoBoxColumn = ({ columnItems, onPress, onPressBanner, isTournament = false }) => (
   <View style={webStyles.InfoBoxColumn} id="one">
     {columnItems.map((item, index) => (
-      <RenderItem key={`item-${index}`} item={item} onPress={onPress} onPressBanner={onPressBanner} isTournament={isTournament}/>
+      <RenderItem key={`item-${index}`} item={item} onPress={onPress} onPressBanner={onPressBanner} isTournament={isTournament} />
     ))}
   </View>
 )
@@ -135,7 +135,13 @@ export const CustomInfoBoxOverview: FC<CustomInfoBoxProps> = (props) => {
   return (
     <View style={[webStyles.infoBoxesOverview, customInfoBoxesContainerStyle]} id="info-boxes-container">
       {infoBoxes.map((column, colIndex) => (
-        <InfoBoxColumn key={`column-${colIndex}`} columnItems={column} onPress={onPress} onPressBanner={onBannerPress} isTournament={isTournament}/>
+        <InfoBoxColumn
+          key={`column-${colIndex}`}
+          columnItems={column}
+          onPress={onPress}
+          onPressBanner={onBannerPress}
+          isTournament={isTournament}
+        />
       ))}
     </View>
   )

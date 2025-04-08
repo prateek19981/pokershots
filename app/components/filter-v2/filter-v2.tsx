@@ -91,6 +91,7 @@ export const FilterComponent: React.FC<FilterComponentProps> = (props) => {
           filterDetails={gameTypeFilter}
           applyFilter={handleGameTypeChange}
           selectedType={selectedGameType}
+          CustomHeight="auto"
         />
       </View>}
 

@@ -78,35 +78,39 @@ export const HomeDetailCardOverview: React.FC<IHomeDetailCardProps> = ({
     }
     return (
       <View style={[styles.TimePlayedContainer, { $$css: true, _: classes.TimePlayedContainerWeb }]}>
-        {components.length
-          ? (
-            components.map((component, index) => <View key={index}>{component}</View>)
-          )
-          : (
-            <>
-              <Text style={styles.TimePlayed}>0</Text>
-              <Text style={styles.TimePlayedSufix}>m</Text>
-            </>
-          )}
+        {components.length ? (
+          components.map((component, index) => <View key={index}>{component}</View>)
+        ) : (
+          <>
+            <Text style={styles.TimePlayed}>0</Text>
+            <Text style={styles.TimePlayedSufix}>m</Text>
+          </>
+        )}
       </View>
     )
   }, [timePlayed])
 
   return (
-    <View style={[styles.detailsContainer, !showHomeDetailsContainer && styles.containerWithoutStyles, customHomeDetailCardStyle, { $$css: true, _: classes.detailsContainerOverview }]}>
+    <View
+      style={[
+        styles.detailsContainer,
+        !showHomeDetailsContainer && styles.containerWithoutStyles,
+        customHomeDetailCardStyle,
+        { $$css: true, _: classes.detailsContainerOverview }
+      ]}
+    >
       {showTimePlayed && !isTournament && (
         <>
           <View style={styles.detailCardHeader}>
             <Text style={styles.detailCardHeaderTitle}>Time Played</Text>
             <CustomTouchableOpacity onPress={navigatePress}>
-              <SVGS.HeaderBackIcon height={20} width={20} style={styles.backIcon}/>
+              <SVGS.HeaderBackIcon height={20} width={20} style={styles.backIcon} />
             </CustomTouchableOpacity>
-
           </View>
           <View style={styles.detailCardHeader}>{TimePlayedComponent}</View>
         </>
       )}
-      <CustomInfoBoxOverview infoBoxes={infoBoxes} onPress={onPress} onBannerPress={onBannerPress} isTournament={isTournament}/>
+      <CustomInfoBoxOverview infoBoxes={infoBoxes} onPress={onPress} onBannerPress={onBannerPress} isTournament={isTournament} />
     </View>
   )
 }

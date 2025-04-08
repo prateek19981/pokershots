@@ -1,4 +1,7 @@
 .reorderModalContainerWrapper {
     height: 504px;
- 
+}
+
+.modalInputFocused:focus-visible {
+    outline: 1px auto #041B67;
 }
