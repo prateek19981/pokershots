@@ -7,10 +7,9 @@ import ChatLoading from '../../hand-info/components/chat-loading'
 import { useEffect, useState } from 'react'
 import { Text } from 'react-native-svg'
 import { LoaderView } from '@poker-shots/components'
-import PulsatingDot from '../../hand-info/components/chat-loading/chat-loading'
 
 export const useChatAdapter = () => {
-  const renderChat = (chatItemData, onChatPress = () => {}, isConnected, isLoadingMessages = true) => {
+  const renderChat = (chatItemData, onChatPress = () => {}) => {
     const { type, data, sender } = chatItemData ?? {}
     switch (type) {
       case CHAT_TYPE.OPTIONS_CARD:
@@ -23,7 +22,7 @@ export const useChatAdapter = () => {
         return <MessageBubble sender={sender}>
           <>
             {!data && <LoaderView />}
-            <Markdown>{data}<PulsatingDot/></Markdown>
+            <Markdown>{data}</Markdown>
           </>
 
         </MessageBubble>

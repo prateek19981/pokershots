@@ -7,6 +7,7 @@ import { WEBSOCKET_URL } from '@poker-shots/constants'
 import { AppConfig } from '@poker-shots/services'
 import { getIsWeb } from '@poker-shots/utils'
 import { API_TOKEN } from '../../config/token'
+import PulsatingDot from '../../screens/hand-info/components/chat-loading/chat-loading'
 
 // Define WebSocket context data type
 interface WebSocketContextType {

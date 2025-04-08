@@ -140,7 +140,7 @@ export const AskBaaziScreen: React.FC<Props> = ({ route, askQuery }) => {
         ref={scrollViewRef}
         onContentSizeChange={() => scrollViewRef.current?.scrollToEnd({ animated: true })}
       >
-        {renderChat({ type: 'TEXT', data: msg.join(''), sender: 'test', isLoadingMessages, isConnected }, isConnected, isLoadingMessages)}
+        {renderChat({ type: 'TEXT', data: msg.join(''), sender: 'test' })}
       </ScrollView>
       {/* Chat Input */}
       <View style={styles.InputContainer}>
