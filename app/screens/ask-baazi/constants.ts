@@ -1,7 +1,8 @@
 export enum CHAT_TYPE {
   'OPTIONS_CARD' = 'OPTIONS_CARD',
   'TEXT' = 'TEXT',
-  'PLAIN_TEXT' = 'PLAIN_TEXT'
+  'PLAIN_TEXT' = 'PLAIN_TEXT',
+  'HOME_TRAY' = 'HOME_TRAY'
 }
 
 export enum SENDER_TYPE {

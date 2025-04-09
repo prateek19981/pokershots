@@ -21,6 +21,7 @@ import { useChatbotStore } from '../store/chatbot-store'
 import { WebSocketProvider } from '../components/web-socket-provider/WebSocketProvider'
 import { API_TOKEN } from '../config/token'
 import { jwtDecode } from 'jwt-decode'
+import { AskBaaziScreen } from '../screens/ask-baazi/ask-baazi'
 
 // Bottom Tab Navigator
 const Tab = createBottomTabNavigator()
@@ -130,12 +131,12 @@ const TabNavigator = () => {
           }}
         />
       </Tab.Navigator>
-      {/* <FloatingHelpButton marginBottom={marginBottom} /> */}
-      {/* {Device.isWeb && showChatbot && (
+      <FloatingHelpButton marginBottom={marginBottom} />
+      {Device.isWeb && showChatbot && (
         <View style={styles.Chatbot}>
           <AskBaaziScreen />
         </View>
-      )} */}
+      )}
     </>
   )
 }
@@ -180,11 +181,11 @@ export const AppNavigator = ({ initPokerStack }: { initPokerStack: boolean }) =>
       <View style={styles.mainContainer}>
         {Platform.OS === 'web' && <Sidebar />}
         {/* {Platform.OS === 'web' && !showChatbot && <FloatingHelpButton marginBottom={100} />} */}
-        {/* {Device.isWeb && showChatbot && (
-          <View style={styles.Chatbot}>
-            <AskBaaziScreen />
-          </View>
-        )} */}
+        {/* {Device.isWeb && showChatbot && ( */}
+        {/* <View style={styles.Chatbot}> */}
+        {/* <AskBaaziScreen /> */}
+        {/* </View> */}
+        {/* )} */}
         <DateRangeSelector />
         <Stack.Navigator screenOptions={{ headerShown: false }}>
           {Platform.OS !== 'web' && <Stack.Screen name="PokerShotMain" component={TabNavigator} />}

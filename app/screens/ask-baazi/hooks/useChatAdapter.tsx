@@ -3,16 +3,14 @@ import MessageBubble from '../components/MessageBubble'
 import { OptionCard, OptionItem } from '../components/OptionCard'
 import { CHAT_TYPE } from '../constants'
 import Markdown from 'react-native-markdown-display'
-import ChatLoading from '../../hand-info/components/chat-loading'
-import { useEffect, useState } from 'react'
-import { Text } from 'react-native-svg'
-import { LoaderView } from '@poker-shots/components'
-import PulsatingDot from '../../hand-info/components/chat-loading/chat-loading'
+import { Text } from 'react-native'
+import { HomeTrayList } from '../components/homeTray/HomeTrayList'
 
 export const useChatAdapter = () => {
   // const handleChatClick = useProcessUserResponse();
-  const renderChat = (chatItemData, onChatPress = () => {}, isConnected) => {
-    const { type, data, sender, isLoading } = chatItemData ?? {}
+  const renderChat = ({chatItemData, onChatItemClick = () => {}}) => {
+
+    const { type, data, sender, title } = chatItemData ?? {}
     switch (type) {
       case CHAT_TYPE.OPTIONS_CARD:
         return (
@@ -26,17 +24,16 @@ export const useChatAdapter = () => {
         )
       case CHAT_TYPE.TEXT:
         return (
-          <MessageBubble sender={sender}>
-            <>
-              <Markdown>{data}</Markdown>
-              {isConnected ? <Text>connected</Text> : <Text>disconnected</Text>}
-            </>
-          </MessageBubble>
+          <MessageBubble sender={sender} text={data} />
         )
       case CHAT_TYPE.PLAIN_TEXT:
         return <MessageBubble text={data} sender={sender} />
-      case CHAT_TYPE.SELECT:
-        return <Select handleChatClick={handleChatClick} />
+      case CHAT_TYPE.HOME_TRAY:
+        return <MessageBubble sender={sender}>
+          <HomeTrayList details={data} title={title} onChatItemClick={onChatItemClick}/>
+        </MessageBubble>
+      // case CHAT_TYPE.SELECT:
+      //   return <Select handleChatClick={handleChatClick} />
       default:
         return null
     }
