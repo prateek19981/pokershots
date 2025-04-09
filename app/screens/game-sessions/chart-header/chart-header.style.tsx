@@ -10,6 +10,11 @@ export const styles = StyleSheet.create({
     padding: 16,
     backgroundColor: colors.palette.white
   },
+  containerExpanded: {
+    paddingVertical: 0,
+    paddingHorizontal: 16,
+    backgroundColor: colors.palette.white
+  },
   disabledEvChart: {
     opacity: 0.2
   },
@@ -19,7 +24,7 @@ export const styles = StyleSheet.create({
   },
 
   fullScreenContainer: {
-    width: Device.screenHeight,
+    width: Device.screenHeight - 30,
     marginTop: 32
   },
   header: {

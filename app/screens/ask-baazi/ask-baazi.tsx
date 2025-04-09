@@ -10,73 +10,31 @@ import { styles } from './ask-baazi.style.tsx'
 import BackIcon from '../../assets/svgs/back-icon.svg.tsx'
 import { TRANSLATIONS } from '../../constants/Translations.ts'
 import { Device } from '@poker-shots/utils'
-import { useWebSocket } from '../../components/web-socket-provider/WebSocketProvider.tsx'
+import { useWebSocket } from '../../components/web-socket-provider/useWebSocket.tsx'
 import { ScrollView } from 'react-native-gesture-handler'
 import { useRef } from 'react'
 import axios from 'axios'
-import AnimatedCursor from 'react-animated-cursor'
-import Markdown from 'react-native-markdown-display'
 import { API_TOKEN } from '../../config/token.ts'
 import { coreEnv } from '../../config/env.prod.ts'
 import { API_PATH } from '@poker-shots/constants'
 import { getIsWeb } from '@poker-shots/utils'
+import { ApiService } from '@baazi-games/js-api-services'
 interface Props {
   route?: ObjectType
   askQuery?: ObjectType
 }
 
-// export const TypingEffect = React.memo(({ text }: { text: string }) => {
-//   const { renderChat, processUserResponse } = useChatAdapter()
-//   const [displayedText, setDisplayedText] = useState('')
-//   const [showCursor, setShowCursor] = useState(true)
-
-//   console.log('Rendering TypingEffect with:', text)
-
-//   useEffect(() => {
-//     let index = 0
-//     setDisplayedText('') // Reset text when new prop arrives
-//     const words = text.split(' ') // Split words
-
-//     const interval = setInterval(() => {
-//       setDisplayedText((prev) => {
-//         if (index < words.length) {
-//           return prev + (index === 0 ? '' : ' ') + words[index++]
-//         }
-//         clearInterval(interval)
-//         return prev
-//       })
-//     }, 0)
-
-//     return () => clearInterval(interval)
-//   }, [text])
-
-//   useEffect(() => {
-//     const cursorInterval = setInterval(() => {
-//       setShowCursor((prev) => !prev)
-//     }, 50)
-
-//     return () => clearInterval(cursorInterval)
-//   }, [])
-
-//   return renderChat({type: 'TEXT', data: displayedText, sender: 'test'})
-// })
-// create a sample json that is expected and prefill with context value.
 export const AskBaaziScreen: React.FC<Props> = ({ route, askQuery }) => {
   const navigation = useNavigation()
   const { messages, handleSend } = useChatComs()
-  const { messages: msg, isConnected, setMessages, isLoadingMessages } = useWebSocket()
   const { renderChat } = useChatAdapter()
   console.log({ askQuery })
   const { query } = route?.params ?? {}
   const { user_id } = getIsWeb() ? askQuery?.intentParams : query.intentParams
   const { hand_id } = getIsWeb() ? askQuery?.intentParams : query.intentParams
-  console.log({ user_id })
-  console.log({ hand_id })
+  const { messages: msg, isConnected, setMessages, isLoadingMessages } = useWebSocket(user_id)
   const scrollViewRef = useRef(null)
-  const [showCursor, setShowCursor] = useState(false)
-  const timeoutRef = useRef<NodeJS.Timeout | null>(null)
-  console.log('prateek', msg)
-  const token = getIsWeb() ? localStorage.getItem('authToken') || API_TOKEN : API_TOKEN
+  const token = getIsWeb() ? localStorage.getItem('authToken') : ApiService.getInstance().getAuthToken().split(' ')[1]
 
   const handleStreamRequest = async () => {
     try {
@@ -98,14 +56,6 @@ export const AskBaaziScreen: React.FC<Props> = ({ route, askQuery }) => {
     return () => {
       setMessages([])
     }
-  }, [])
-
-  useEffect(() => {
-    const cursorInterval = setInterval(() => {
-      setShowCursor((prev) => !prev)
-    }, 50)
-
-    return () => clearInterval(cursorInterval)
   }, [])
 
   // Load chat history on component mount
