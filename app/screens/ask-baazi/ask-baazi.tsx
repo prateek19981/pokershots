@@ -1,19 +1,33 @@
-import React, { useCallback, useEffect, useMemo, useState } from 'react'
-import { FlatList, Text, View } from 'react-native'
-import { renderChatItem, useModalManager } from './hooks/useChatAdapter.tsx'
+import React, { useCallback, useEffect, useMemo } from 'react'
+import { Text, View } from 'react-native'
+import { renderChatItem } from './hooks/useChatAdapter.tsx'
+import { useModalManager } from './hooks/useModalManager.ts'
 import { useChatComs } from './hooks/useChatComs.tsx'
 import { CustomTouchableOpacity, ScreenHeader, ChatBotHeader } from '@poker-shots/components'
 import { useNavigation } from '@react-navigation/native'
 import { styles } from './ask-baazi.style.tsx'
 import BackIcon from '../../assets/svgs/back-icon.svg.tsx'
 import { TRANSLATIONS } from '../../constants/Translations.ts'
-import { Device, getIsWeb } from '@poker-shots/utils'
+import { Device } from '@poker-shots/utils'
 import { ScrollView } from 'react-native-gesture-handler'
 import { useRef } from 'react'
 import { HandListingCardsModal } from './components/handListingCardsModal/HandListingCardsModal.tsx'
+import { CHAT_TYPE } from './constants.ts'
 interface Props {
   route?: ObjectType
   askQuery?: ObjectType
+}
+let i = 0
+
+const renderChatItems = (messages, updateModalState, onChatItemClick ) =>  {
+  const chatItems = messages.map((messageDetails) => {
+    if (messageDetails.type === CHAT_TYPE.BOTTOM_SHEET) {
+      updateModalState(messageDetails)
+    } else {
+      return renderChatItem({ chatItemData: messageDetails, onChatItemClick })
+    }
+  })
+  return chatItems
 }
 
 // create a sample json that is expected and prefill with context value.
@@ -21,7 +35,7 @@ export const AskBaaziScreen: React.FC<Props> = ({ route, askQuery, initialUrl = 
   const navigation = useNavigation()
   const { query = {} } = route?.params ?? {}
   const { messages, handleSend } = useChatComs({askQuery, query})
-  const { modalState, checkForModals, closeHandHistoryModal } = useModalManager()
+  const { modalState, updateModalState, closeHandHistoryModal } = useModalManager()
   const scrollViewRef = useRef(null)
 
   // Load chat history on component mount
@@ -29,21 +43,17 @@ export const AskBaaziScreen: React.FC<Props> = ({ route, askQuery, initialUrl = 
     handleSend({apiUrl: initialUrl})
   }, [])
 
-  const abc = { // Add sender type for identifying who sent the message
-    type: 'HAND_HISTORY_LIST'
-  }
-
-  useEffect(() => {
-    checkForModals(abc)
-  }, [])
-
   const goBack = useCallback(() => {
     navigation.goBack()
   }, [])
 
   const onChatItemClick = (item) => {
-    console.log('dsadsadsa', item)
-    handleSend({selectedItemDetails: item})
+    let updatedItem = item
+    if (i === 1) {
+      updatedItem = {...item, next_url: '/v1/sensei/analyze-tag-hands', tag_id: 'top_hand'}
+    }
+    handleSend({selectedItemDetails: updatedItem})
+    i++
   }
 
   return (
@@ -56,7 +66,7 @@ export const AskBaaziScreen: React.FC<Props> = ({ route, askQuery, initialUrl = 
         ref={scrollViewRef}
         onContentSizeChange={() => scrollViewRef.current?.scrollToEnd({ animated: true })}
       >
-        {messages.map((messageDetails) => renderChatItem({ chatItemData: messageDetails, onChatItemClick }))}
+        {renderChatItems(messages, updateModalState, onChatItemClick )}
       </ScrollView>
       {/* Chat Input */}
       <View style={styles.InputContainer}>
@@ -66,9 +76,9 @@ export const AskBaaziScreen: React.FC<Props> = ({ route, askQuery, initialUrl = 
         </CustomTouchableOpacity>
       </View>
       <HandListingCardsModal
-        isVisible={modalState.showHandHistoryModal}
+        isVisible={modalState.showModal}
         onClose={closeHandHistoryModal}
-        data={modalState.handHistoryData}
+        data={modalState.data}
       />
     </View>
   )

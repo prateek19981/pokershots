@@ -18,8 +18,8 @@ type Message = {
 // handles processing of chat before and after sending / receiving from seerver
 export const useChatComs = ({askQuery, query}) => {
   const [messages, setMessages] = useState<Message[]>([])
-  const { user_id, hand_id } = getIsWeb() ? askQuery?.intentParams : query?.intentParams || {}
-  const token = getIsWeb() ? localStorage.getItem('authToken') : ApiService.getInstance().getAuthToken().split('  ')[1]
+  // const { user_id, hand_id } = getIsWeb() ? askQuery?.intentParams : query?.intentParams || {}
+  // const token = getIsWeb() ? localStorage.getItem('authToken') : ApiService.getInstance().getAuthToken().split('  ')[1]
   // const [input, setInput] = useState<string>('')
 
   // separate handlesend and state. put state with text input and call handlesend from there.
@@ -33,7 +33,7 @@ export const useChatComs = ({askQuery, query}) => {
       } else {
         apiResponse = await axios.get(`${coreEnv.API_BASE_URL}${urlToCall}`, {
           headers: {
-            Authorization: `Bearer ${'eyJhbGciOiJSUzI1NiIsImtpZCI6IjcxMTE1MjM1YTZjNjE0NTRlZmRlZGM0NWE3N2U0MzUxMzY3ZWViZTAiLCJ0eXAiOiJKV1QifQ.eyJuYW1lIjoiZmxhd2VkUHVzaGVyOTQxIiwiY3N0X3VpZCI6IjUxNDUwMDciLCJjc3RfcGFydG5lcl9pZCI6MTAwMDEsImNzdF9zZiI6NCwiY3N0X2F1dGhfdHlwZSI6ImxvZ2luIiwiY3N0X2RfaWQiOiI2MTUwMThwMTczNzYxNDc3MDg3NSIsImNzdF91bmFtZSI6ImZsYXdlZFB1c2hlcjk0MSIsImNzdF9mbmFtZSI6bnVsbCwiY3N0X2xuYW1lIjpudWxsLCJpc3MiOiJodHRwczovL3NlY3VyZXRva2VuLmdvb2dsZS5jb20vcG9rZXJiYWF6aS0yOWY2YiIsImF1ZCI6InBva2VyYmFhemktMjlmNmIiLCJhdXRoX3RpbWUiOjE3Mzc2MTQ3NzMsInVzZXJfaWQiOiI1MTQ1MDA3Iiwic3ViIjoiNTE0NTAwNyIsImlhdCI6MTc0NDE5NDg0NywiZXhwIjoxNzQ0MTk4NDQ3LCJwaG9uZV9udW1iZXIiOiIrOTE4MDEwNTQ0NzE2IiwiZmlyZWJhc2UiOnsiaWRlbnRpdGllcyI6eyJwaG9uZSI6WyIrOTE4MDEwNTQ0NzE2Il19LCJzaWduX2luX3Byb3ZpZGVyIjoiY3VzdG9tIn19.UjTvBC6cmpETC8qpRp8VH33SZ6RI5u27U12zBHNRmS2G73tTGl6rr9_GUJwH3ikN31L_ucdwGrjZ8rSkZRlHdA4daIGduX5gfNsY6jigqNNHsRRB9wl-rdvYv9pKyzS2pqvGotUfa-u0r7ow0G4_bgfvLqZ8NcyGVcMHoTUw4tyNxIYIWAFbHfywoCw-FM4eU-Yl7u0fJlY-RipcTb2SuFWypd9eipABUKfx2rFsfK4MB2vbsoFqPEJDGi56K4sASk0sY78DvU2b-lb9VDanKIR_qI6enzPf-pitoiXZsYbb5CeHEfAY3BXfhJF62Ehxfmg8S0_I7icmx6QahEg9HQ'}`
+            Authorization: `Bearer ${'eyJhbGciOiJSUzI1NiIsImtpZCI6IjcxMTE1MjM1YTZjNjE0NTRlZmRlZGM0NWE3N2U0MzUxMzY3ZWViZTAiLCJ0eXAiOiJKV1QifQ.eyJuYW1lIjoiZmxhd2VkUHVzaGVyOTQxIiwiY3N0X3VpZCI6IjUxNDUwMDciLCJjc3RfcGFydG5lcl9pZCI6MTAwMDEsImNzdF9zZiI6NCwiY3N0X2F1dGhfdHlwZSI6ImxvZ2luIiwiY3N0X2RfaWQiOiI2MTUwMThwMTczNzYxNDc3MDg3NSIsImNzdF91bmFtZSI6ImZsYXdlZFB1c2hlcjk0MSIsImNzdF9mbmFtZSI6bnVsbCwiY3N0X2xuYW1lIjpudWxsLCJpc3MiOiJodHRwczovL3NlY3VyZXRva2VuLmdvb2dsZS5jb20vcG9rZXJiYWF6aS0yOWY2YiIsImF1ZCI6InBva2VyYmFhemktMjlmNmIiLCJhdXRoX3RpbWUiOjE3Mzc2MTQ3NzMsInVzZXJfaWQiOiI1MTQ1MDA3Iiwic3ViIjoiNTE0NTAwNyIsImlhdCI6MTc0NDIwMzQ0MCwiZXhwIjoxNzQ0MjA3MDQwLCJwaG9uZV9udW1iZXIiOiIrOTE4MDEwNTQ0NzE2IiwiZmlyZWJhc2UiOnsiaWRlbnRpdGllcyI6eyJwaG9uZSI6WyIrOTE4MDEwNTQ0NzE2Il19LCJzaWduX2luX3Byb3ZpZGVyIjoiY3VzdG9tIn19.KmCY6okgBuLjhpskCVKYg0SPPZ8r2Lxyv1ta_qfdTexsfpJfLayjQzrTRM8Yc2wg74lXPWT3Hvm4T33ynCJ0mnXTsSjqCqXx56afIUDufkV8QOTSpg4x_tzhzAyAKO8XUe1UkgzR3QvICMvV--k4mMad-69d15SYqmwjKvzPfFPCwGK7uZqmJgDqz33gx3fiyiYe8ohYgRJk-S4PUppyS4VJo-bL0YG1lONPxadbVh4y51J6kUpxsz-djTs96RNtTwUPHxfGCOGvk8sBaL9Xf6BcjxB4OtCrxkRklRo4UpUjjQ91F7DkF4JH0CZc1dFST07yGj4WhDLEY4dGyx8gjg'}`
           },
           params: {
             user_id: AppConfig.userId,

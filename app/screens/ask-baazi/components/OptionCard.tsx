@@ -11,11 +11,12 @@ type OptionCardProps = {
 
 type OptionItemProps = {
   title: string
-  onPress: () => void
+  onChatItemClick: (any) => void
+  chatItemData: any
 }
 
-export const OptionItem: React.FC<OptionItemProps> = ({ title, onPress }) => (
-  <CustomTouchableOpacity style={styles.optionItemContainer} onPress={onPress}>
+export const OptionItem: React.FC<OptionItemProps> = ({ title, onChatItemClick, chatItemData }) => (
+  <CustomTouchableOpacity style={styles.optionItemContainer} onPress={() => onChatItemClick(chatItemData)}>
     <Text style={styles.optionItemText}>{title}</Text>
     <SVGS.RightArrowIcon />
   </CustomTouchableOpacity>

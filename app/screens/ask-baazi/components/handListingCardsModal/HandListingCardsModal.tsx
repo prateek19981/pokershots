@@ -1,9 +1,7 @@
 import React, { useRef, useEffect, useState } from 'react'
-import { SwipeModal } from '@baazi-games/rn-components-swipe-modal'
 import BottomSheet, { BottomSheetBackdrop, BottomSheetView, BottomSheetFlatList } from '@gorhom/bottom-sheet'
 import { ScrollView, Text, View } from 'react-native'
 import { styles } from './handListingCards.styles'
-import { HAND_RESPONSE } from '../../hooks/handConstants'
 import { HandCard } from '../hand-card'
 import { transformCardMapping } from '@poker-shots/utils'
 
@@ -19,6 +17,8 @@ export interface HandListingCardsModalProps {
   data?: any
 }
 
+let bottomSheetIndex = -1
+
 export const HandListingCardsModal: React.FC<HandListingCardsModalProps> = ({
   isVisible,
   onClose,
@@ -26,11 +26,8 @@ export const HandListingCardsModal: React.FC<HandListingCardsModalProps> = ({
 }) => {
   const bottomSheetRef = useRef<any>()
 
-  console.log('isVisible', isVisible)
-
-  const responseData = data || HAND_RESPONSE?.data
-  const handListingModalTitle = responseData?.title
-  const handListingModalData = responseData?.records
+  const handListingModalTitle = data?.title
+  const handListingModalData = data?.records || []
 
   const hide = () => {
     bottomSheetRef.current?.close()
@@ -38,7 +35,6 @@ export const HandListingCardsModal: React.FC<HandListingCardsModalProps> = ({
   }
 
   const show = () => {
-    console.log('123')
     bottomSheetRef.current?.snapToIndex(0)
   }
 
@@ -54,9 +50,11 @@ export const HandListingCardsModal: React.FC<HandListingCardsModalProps> = ({
   useEffect(() => {
     if (isVisible) {
       show()
+      bottomSheetIndex = 0
     }
     else {
       hide()
+      bottomSheetIndex = -1
     }
   }, [isVisible])
 
@@ -85,6 +83,8 @@ export const HandListingCardsModal: React.FC<HandListingCardsModalProps> = ({
       snapPoints={['80%']}
       enablePanDownToClose
       backdropComponent={renderBackdrop}
+      onClose={onClose}
+      index={bottomSheetIndex}
     >
       <ScrollView>
         <BottomSheetView>
@@ -92,9 +92,12 @@ export const HandListingCardsModal: React.FC<HandListingCardsModalProps> = ({
             data={filteredRecords}
             renderItem={({ item, index}) => {
               const isLastItem = index === filteredRecords?.length - 1
-              return <View style={isLastItem && styles.LastItemContainer}>
-                <HandCard data={item} />
-              </View>}}
+              return (
+                <View style={isLastItem ? styles.LastItemContainer : undefined}>
+                  <HandCard data={item} />
+                </View>
+              )
+            }}
             keyExtractor={(item, index) => `${item?.handId}-${index}`}
             contentContainerStyle={styles.Container}
             nestedScrollEnabled={true}

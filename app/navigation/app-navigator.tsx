@@ -79,7 +79,7 @@ const EmptyComponent = () => null
 
 const TabNavigator = () => {
   const { showMoreFilterModal, setShowMoreFilterModal } = useFilterStore()
-  // const { showChatbot } = useChatbotStore()
+  const { showChatbot } = useChatbotStore()
 
   const marginBottom = {
     bottom: Device.isAndroid ? 24 : 20
@@ -180,12 +180,12 @@ export const AppNavigator = ({ initPokerStack }: { initPokerStack: boolean }) =>
     <View style={[styles.rootContainer, Platform.OS === 'web' && styles.webContainer]}>
       <View style={styles.mainContainer}>
         {Platform.OS === 'web' && <Sidebar />}
-        {/* {Platform.OS === 'web' && !showChatbot && <FloatingHelpButton marginBottom={100} />} */}
-        {/* {Device.isWeb && showChatbot && ( */}
-        {/* <View style={styles.Chatbot}> */}
-        {/* <AskBaaziScreen /> */}
-        {/* </View> */}
-        {/* )} */}
+        {Platform.OS === 'web' && !showChatbot && <FloatingHelpButton  marginBottom={100} />}
+        {Device.isWeb && showChatbot && (
+          <View style={styles.Chatbot}>
+            <AskBaaziScreen />
+          </View>
+        )}
         <DateRangeSelector />
         <Stack.Navigator screenOptions={{ headerShown: false }}>
           {Platform.OS !== 'web' && <Stack.Screen name="PokerShotMain" component={TabNavigator} />}
@@ -249,10 +249,10 @@ export const RootRoutes = () => {
       await AppConfig.init({ authToken: authToken })
       setAppLoaded(true)
     }
-    if (authToken || !Device.isWeb) {
-      initialise()
+    // if (authToken || !Device.isWeb) {
+    initialise()
 
-    }
+    // }
 
   }, [])
 
