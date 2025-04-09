@@ -11,7 +11,6 @@ import { PokerShotsHomeNavigator } from '../../navigation/pokershots-home-naviga
 import { Section } from './pokershot-home.utils'
 import { getIsWeb } from '@poker-shots/utils'
 import OverViewHeader from '../../components/overview-header'
-import { WebSocketProvider } from '../../components/web-socket-provider/WebSocketProvider'
 
 interface PokerShotsHomeProps {
   route: any
@@ -89,9 +88,9 @@ export const PokerShotHome: FC<PokerShotsHomeProps> = (props) => {
     <>
       <View style={styles.container}>
         {!getIsWeb() && <ProfileHeader userDetails={userDetails} />}
-        <WebSocketProvider userData={userDetails}>
-          <PokerShotsHomeNavigator tabs={tabs} tabName={tabName} />
-        </WebSocketProvider>
+        <PokerShotsHomeNavigator tabs={tabs} tabName={tabName} />
+        <PokerShotsHomeNavigator tabs={tabs} tabName={tabName} />
+        <PokerShotsHomeNavigator tabs={tabs} tabName={tabName} />
 
         {getIsWeb() && <OverViewHeader userDetails={userDetails} />}
       </View>

@@ -24,7 +24,7 @@ export const styles = StyleSheet.create({
   },
 
   fullScreenContainer: {
-    width: Device.screenHeight - 20,
+    width: Device.screenHeight - 30,
     marginTop: 32
   },
   header: {
