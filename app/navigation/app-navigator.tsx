@@ -18,8 +18,6 @@ import { Device } from '@poker-shots/utils'
 import { SVGS } from '../assets/svgs'
 import Sidebar from './sidebar'
 import { useChatbotStore } from '../store/chatbot-store'
-import { WebSocketProvider } from '../components/web-socket-provider/WebSocketProvider'
-import { API_TOKEN } from '../config/token'
 import { jwtDecode } from 'jwt-decode'
 
 // Bottom Tab Navigator
@@ -259,17 +257,14 @@ export const RootRoutes = () => {
     return (
       <QueryClientProvider client={queryClient}>
         <GestureHandlerRootView style={styles.rootContainer}>
-          <WebSocketProvider userId={userId}>
-            <NavigationContainer
-              linking={{
-                prefixes: ['http://localhost:8081', 'myapp://'], // Customize prefixes as per your app's URL
-                config: WebRoutesConfig
-              }}
-            >
-              <AppNavigator initPokerStack webToken={authToken}/>
-            </NavigationContainer>
-
-          </WebSocketProvider>
+          <NavigationContainer
+            linking={{
+              prefixes: ['http://localhost:8081', 'myapp://'], // Customize prefixes as per your app's URL
+              config: WebRoutesConfig
+            }}
+          >
+            <AppNavigator initPokerStack webToken={authToken}/>
+          </NavigationContainer>
 
         </GestureHandlerRootView>
       </QueryClientProvider>
