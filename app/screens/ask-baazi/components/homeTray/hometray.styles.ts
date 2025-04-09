@@ -27,7 +27,7 @@ export const styles = StyleSheet.create({
     height: 56,
     width: 328,
     backgroundColor: colors.palette.white,
-    borderRadius: 16,
+    borderRadius: 6,
     padding: 12,
     flexDirection: 'row',
     alignItems: 'center',

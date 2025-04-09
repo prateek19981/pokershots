@@ -15,14 +15,15 @@ export const useChatAdapter = () => {
       case CHAT_TYPE.OPTIONS_CARD:
         return (
           <MessageBubble>
-            <OptionCard title={data.title}>
-              {data?.options?.map?.((d: { label: string }) => (
-                <OptionItem title={d.label} onPress={() => onChatPress({ chatItemData, selectionData: d })} />
+            <OptionCard title={title}>
+              {data?.map?.((cardDetails: { label: string }) => (
+                <OptionItem title={cardDetails.tag} onPress={() => onChatItemClick(chatItemData)} />
               ))}
             </OptionCard>
           </MessageBubble>
         )
       case CHAT_TYPE.TEXT:
+      case CHAT_TYPE.text:
         return (
           <MessageBubble sender={sender} text={data} />
         )
