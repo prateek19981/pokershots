@@ -3,7 +3,8 @@ export enum CHAT_TYPE {
   'TEXT' = 'TEXT',
   'text' = 'text',
   'PLAIN_TEXT' = 'PLAIN_TEXT',
-  'HOME_TRAY' = 'HOME_TRAY'
+  'HOME_TRAY' = 'HOME_TRAY',
+  'HAND_HISTORY_LIST' = 'HAND_HISTORY_LIST',
 }
 
 export enum SENDER_TYPE {
