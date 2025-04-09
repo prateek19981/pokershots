@@ -2,7 +2,8 @@ export enum CHAT_TYPE {
   'OPTIONS_CARD' = 'OPTIONS_CARD',
   'TEXT' = 'TEXT',
   'PLAIN_TEXT' = 'PLAIN_TEXT',
-  'HOME_TRAY' = 'HOME_TRAY'
+  'HOME_TRAY' = 'HOME_TRAY',
+  'HAND_HISTORY_LIST' = 'HAND_HISTORY_LIST',
 }
 
 export enum SENDER_TYPE {
