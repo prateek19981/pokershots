@@ -108,5 +108,21 @@ export const styles = StyleSheet.create({
   mainContainer: {
     flex: 1,
     flexDirection: 'row'
+  },
+  Chatbot: {
+    position: 'absolute',
+    bottom: 0,
+    right: 0,
+    width: 350, // You can adjust width as needed
+    maxHeight: 628, // You can adjust max height as needed
+    borderRadius: 12,
+    overflow: 'hidden',
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.3,
+    shadowRadius: 6,
+    elevation: 8,
+    zIndex: 1000,
+    backgroundColor: '#fff' // Use your app's background color
   }
 })
