@@ -1,8 +1,7 @@
 import { colors } from '@poker-shots/theme'
 import { StyleSheet } from 'react-native'
-import { Device } from '@poker-shots/utils'
 
-export const styles = StyleSheet.create({
+export const makeStyles = (isDark: boolean) => StyleSheet.create({
 
   ModalContainer: {
     flex: 1,
@@ -12,7 +11,7 @@ export const styles = StyleSheet.create({
   },
 
   ModalContent: {
-    backgroundColor: colors.palette.white,
+    backgroundColor: isDark ? colors.palette.backgroundBlue : colors.palette.white,
     width: '100%',
     padding: 16,
     flexDirection: 'column',
@@ -28,10 +27,10 @@ export const styles = StyleSheet.create({
   },
 
   InfoContainer: {
-    marginTop: 16,
+    marginTop: isDark ? 0 : 16,
     flexDirection: 'column',
     alignItems: 'center',
-    marginBottom: 32
+    marginBottom: isDark ? 16 : 32
   },
 
   Heading: {
@@ -39,7 +38,16 @@ export const styles = StyleSheet.create({
     fontWeight: '600',
     lineHeight: 24,
     letterSpacing: 0.08,
-    color: colors.palette.grey373
+    color: isDark ? colors.palette.white : colors.palette.grey373
+  },
+
+  SubHeadingContainer: {
+    backgroundColor: colors.palette.black252,
+    paddingVertical: 16,
+    paddingHorizontal: 24,
+    borderRadius: 16,
+    marginTop: 16,
+    width: '100%'
   },
 
   Subheading: {
@@ -47,13 +55,27 @@ export const styles = StyleSheet.create({
     fontWeight: '400',
     lineHeight: 21,
     letterSpacing: 0.07,
-    color: colors.palette.grey373
+    color: isDark ? colors.palette.white :  colors.palette.grey373,
+    textAlign: isDark ? 'center' : 'left'
   },
 
   ButtonContainer: {
     flexDirection: 'row',
     gap: 16,
-    marginBottom: 50
+    marginBottom: 40
+  },
+
+  OkayButton: {
+    backgroundColor: colors.palette.green0F,
+    paddingVertical: 12,
+    paddingHorizontal: 40,
+    borderRadius: 8,
+  },
+
+  OkayButtonText: {
+    fontSize: 14,
+    fontWeight: '500',
+    color: colors.palette.white
   },
 
   CancelButton: {

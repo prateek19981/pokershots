@@ -1,35 +1,41 @@
-import { colors, fonts } from '@poker-shots/theme'
+import { colors } from '@poker-shots/theme'
 import { Device } from '@poker-shots/utils'
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 
-export const styles = StyleSheet.create({
+export const makeStyles = (isDark: boolean) => StyleSheet.create({
   FlexContainerBetween: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center'
   } as ViewStyle,
+
   ModalInputFocused: {
-    borderColor: colors.palette.blue67
+    borderColor: isDark ? colors.palette.blue111 : colors.palette.blue67
   } as ViewStyle,
 
   FlexCardsContainer: {
     flexDirection: 'row',
     alignItems: 'flex-end',
-    justifyContent: 'space-evenly'
+    justifyContent: isDark ? 'center' : 'space-evenly'
+  } as ViewStyle,
+
+  NewTagContainerHeaderOpen: {
+    justifyContent: 'flex-start'
   } as ViewStyle,
 
   NewTagContainerHeader: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 8,
-    marginBottom: 8
+    marginVertical: isDark ? 0 : 8,
+    justifyContent: isDark ? 'center' : 'flex-start'
   } as ViewStyle,
 
   IconContainer: {
     flexDirection: 'row',
     justifyContent: 'center',
     alignItems: 'center',
-    gap: 4
+    gap: 8
   },
 
   DateContainer: {
@@ -200,7 +206,7 @@ export const styles = StyleSheet.create({
 
   ModalHeader: {
     flexDirection: 'row',
-    justifyContent: 'flex-start',
+    justifyContent: isDark ? 'center' : 'flex-start',
     alignItems: 'center',
     gap: 4
   },
@@ -213,7 +219,7 @@ export const styles = StyleSheet.create({
   },
 
   ModalContent: {
-    backgroundColor: colors.palette.white,
+    backgroundColor: isDark ? colors.palette.backgroundBlue : colors.palette.white,
     width: '100%',
     padding: 20,
     flexDirection: 'column',
@@ -225,19 +231,28 @@ export const styles = StyleSheet.create({
   ModalContentContainer: {
     borderTopLeftRadius: 16,
     borderTopRightRadius: 16,
-    backgroundColor: colors.palette.white,
+    backgroundColor: isDark ? colors.palette.backgroundBlue : colors.palette.white,
     width: '100%'
   },
 
   ModalTitle: {
     fontSize: 18,
-    fontWeight: 'bold'
+    fontWeight: 'bold',
+    color: isDark ? colors.palette.white : colors.palette.black
   },
+
+  TagAndNewTagContainer: {
+    backgroundColor: isDark ? colors.palette.black1A1 : colors.palette.transparent,
+    borderRadius: isDark ? 16 : 0
+  } as ViewStyle,
 
   TagsContainer: {
     flexDirection: 'row',
     gap: 8,
-    flexWrap: 'wrap'
+    flexWrap: 'wrap',
+    backgroundColor: isDark ? colors.palette.black252 : colors.palette.white,
+    padding: isDark ? 16 : 0,
+    borderRadius: isDark ? 16 : 0
   },
 
   TagHolder: {
@@ -245,25 +260,26 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     borderRadius: 8,
     padding: 8,
-    borderWidth: 1,
+    borderWidth: isDark ? 0 : 1,
     width: 'auto',
     color: colors.palette.grey909,
-    borderColor: colors.palette.greyE9E
+    borderColor: isDark ? colors.palette.transparent : colors.palette.greyE9E,
+    backgroundColor: isDark ? colors.palette.backgroundBlue : colors.palette.white
   },
 
   TagText: {
     fontSize: 12,
-    color: colors.palette.grey909
+    color: isDark ? colors.palette.grayBE : colors.palette.grey909
   },
 
   SelectedTagText: {
     fontSize: 12,
-    fontWeight: '500',
-    color: colors.palette.blue04
+    fontWeight: isDark ? '400' : '500',
+    color: isDark ? colors.palette.white : colors.palette.blue04
   },
 
   CrossIcon: {
-    color: colors.palette.blue04
+    color: isDark ? colors.palette.white : colors.palette.blue04
   },
 
   TagHolderSelected: {
@@ -271,8 +287,8 @@ export const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     gap: 4,
-    backgroundColor: colors.palette.blueF4,
-    borderColor: colors.palette.blue04,
+    backgroundColor: isDark ? colors.palette.transparent : colors.palette.blueF4,
+    borderColor: isDark ? colors.palette.white : colors.palette.blue04,
     borderWidth: 1,
     height: 32,
     borderRadius: 8,
@@ -280,24 +296,28 @@ export const styles = StyleSheet.create({
   },
 
   NewTagContainer: {
-    flexDirection: 'column'
+    flexDirection: 'column',
+    padding: isDark ? 16 : 0
   },
 
   NewTagHeading: {
     fontSize: 16,
     fontWeight: '500',
-    color: colors.palette.blue04,
+    color: isDark ? colors.palette.white :  colors.palette.blue04,
     fontStyle: 'normal',
     lineHeight: 24
   },
 
   ModalInput: {
     borderWidth: 1,
-    borderColor: colors.palette.greyCC,
+    borderColor: isDark ? colors.palette.blue111 : colors.palette.greyCC,
     padding: 12,
     marginBottom: 8,
     borderRadius: 8,
-    color: colors.palette.blue04
+    color: isDark ? colors.palette.white : colors.palette.blue04,
+    marginTop: isDark ? 12 : 0,
+    backgroundColor: isDark ? colors.palette.blue111 : colors.palette.transparent,
+    fontSize: 14
   },
 
   ModalButtonContainer: {
@@ -305,14 +325,20 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     width: '100%',
-    paddingTop: 8,
+    paddingTop: isDark ? 0 : 8,
     paddingHorizontal: 16,
     paddingBottom: Device.insetBottom / 2 + 16
   },
 
+  TagLengthText: {
+    alignSelf: 'flex-end',
+    color: isDark ? colors.palette.white : colors.palette.black,
+    fontSize: 10
+  },
+
   ModalButton: {
     flex: 1,
-    backgroundColor: colors.palette.blue04,
+    backgroundColor: isDark ? colors.palette.green0F : colors.palette.blue04,
     paddingVertical: 12,
     paddingHorizontal: 20,
     borderRadius: 8,
@@ -320,33 +346,35 @@ export const styles = StyleSheet.create({
     height: 48,
     borderColor: colors.palette.blue04
   },
+
   disabledModalButton: {
     flex: 1,
-    backgroundColor: colors.palette.greyE9E,
+    backgroundColor: isDark ? colors.palette.green0F : colors.palette.greyE9E,
     paddingVertical: 12,
     paddingHorizontal: 20,
     borderRadius: 8,
     marginLeft: 12,
-    height: 48
+    height: 48,
+    opacity: isDark ? 0.6 : 1
   },
 
   EditModal: {
     flex: 1,
-    backgroundColor: colors.palette.white,
+    backgroundColor: isDark ? colors.palette.black1A1 : colors.palette.white,
     paddingVertical: 12,
     paddingHorizontal: 20,
     borderRadius: 8,
     height: 48,
     borderWidth: 1,
-    color: colors.palette.blue04,
-    borderColor: colors.palette.blue04
+    color: isDark ? colors.palette.white : colors.palette.blue04,
+    borderColor: isDark ? colors.palette.black1A1 : colors.palette.blue04
   },
 
   BtnCancel: {
     fontSize: 16,
     textAlign: 'center',
-    color: colors.palette.blue04,
-    borderColor: colors.palette.blue04
+    color: isDark ? colors.palette.white : colors.palette.blue04,
+    borderColor: isDark ? colors.palette.white : colors.palette.blue04
   },
 
   btnDelete: {
@@ -361,7 +389,7 @@ export const styles = StyleSheet.create({
     textAlign: 'center'
   },
   disabledModalButtonText: {
-    color: colors.palette.black,
+    color: isDark ? colors.palette.white : colors.palette.black,
     fontSize: 16,
     textAlign: 'center',
     fontWeight: '500'

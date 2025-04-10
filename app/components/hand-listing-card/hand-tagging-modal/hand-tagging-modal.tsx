@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react'
-import { styles } from '../hand-listing-card.styles'
+import { makeStyles } from '../hand-listing-card.styles'
 import { LoaderView } from '@poker-shots/components'
 import { Text, View, Modal, TextInput, KeyboardAvoidingView, Platform, TouchableWithoutFeedback, Keyboard } from 'react-native'
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
@@ -22,13 +22,18 @@ interface IHandTaggingModalProps {
   onSaveBookmark?: any
   isTournament?: boolean
   onUpdateIsTagCreationErrorModalVisible: (value: boolean) => void
+  isDarkTheme?: boolean
 }
+
+const TAG_LENGTH_LIMIT = 10
+
 export const HandTaggingModal: React.FC<IHandTaggingModalProps> = (props: IHandTaggingModalProps) => {
   const queryClient = useQueryClient()
-  const { editingTag, onUpdateIsEditingTag, handId, isTournament, onSaveBookmark, onUpdateIsTagCreationErrorModalVisible } = props
+  const { editingTag, onUpdateIsEditingTag, handId, isTournament, onSaveBookmark, onUpdateIsTagCreationErrorModalVisible, isDarkTheme = false } = props
   const [isInputFocussed, setIsInputFocussed] = useState(false)
 
   const [openInput, setOpenInput] = useState(false)
+  const styles = makeStyles(isDarkTheme)
 
   const fetchUserTags = async (): Promise<TagsResponse> => {
     const result = await Api.getUserTags({
@@ -77,8 +82,8 @@ export const HandTaggingModal: React.FC<IHandTaggingModalProps> = (props: IHandT
     }
     const result = await Api.createUpdateUserTag(payload)
     onUpdateIsEditingTag(false)
+    onSaveBookmark(selectedTags.length !== 0 || newTag !== '')
     setNewTag('')
-    onSaveBookmark(selectedTags.length !== 0)
     return result?.msg as SaveTagResponse
   }
 
@@ -119,51 +124,59 @@ export const HandTaggingModal: React.FC<IHandTaggingModalProps> = (props: IHandT
               <View style={styles.ModalHeader}>
                 <Text style={styles.ModalTitle}>Add Hand to existing tags</Text>
               </View>
-              <View style={styles.TagsContainer}>
-                {isLoading
-                  ? (
-                    <LoaderView />
-                  )
-                  : (
-                    tagsData?.map((tag: Tag, id: number) => (
-                      <CustomTouchableOpacity onPress={() => onTagSelect(tag)} key={id} disabled={tag?.is_internal}>
-                        {selectedTags.includes(tag)
-                          ? (
-                            <View style={styles.TagHolderSelected}>
-                              <Text style={styles.SelectedTagText}>{tag.tag}</Text>
-                              <Entypo name="cross" size={16} style={styles.CrossIcon} />
-                            </View>
-                          )
-                          : (
-                            <View style={styles.TagHolder}>
-                              <Text style={styles.TagText}>{tag.tag}</Text>
-                            </View>
-                          )}
-                      </CustomTouchableOpacity>
-                    ))
-                  )}
-              </View>
-              <View style={styles.NewTagContainer}>
-                <View style={styles.NewTagContainerHeader}>
-                  <CustomTouchableOpacity onPress={handleOpenInput} style={styles.touchableContainer}>
-                    <Text style={styles.NewTagHeading}>Create New Tag</Text>
-                    {!openInput && <AddHandTagIcon height={24} width={24} />}
-                  </CustomTouchableOpacity>
+              <View style={styles.TagAndNewTagContainer}>
+                <View style={styles.TagsContainer}>
+                  {isLoading
+                    ? (
+                      <LoaderView color={colors.palette.white} />
+                    )
+                    : (
+                      tagsData?.map((tag: Tag, id: number) => (
+                        <CustomTouchableOpacity onPress={() => onTagSelect(tag)} key={id} disabled={tag?.is_internal}>
+                          {selectedTags.includes(tag)
+                            ? (
+                              <View style={styles.TagHolderSelected}>
+                                <Text style={styles.SelectedTagText}>{tag.tag}</Text>
+                                <Entypo name="cross" size={16} style={styles.CrossIcon} />
+                              </View>
+                            )
+                            : (
+                              <View style={styles.TagHolder}>
+                                <Text style={styles.TagText}>{tag.tag}</Text>
+                              </View>
+                            )}
+                        </CustomTouchableOpacity>
+                      ))
+                    )}
                 </View>
-                {openInput && (
-                  <TextInput
-                    style={[styles.ModalInput, isInputFocussed && styles.ModalInputFocused]}
-                    maxLength={30}
-                    value={newTag}
-                    onChangeText={(text) => {
-                      setNewTag(text)
-                    }}
-                    onFocus={() => setIsInputFocussed(true)}
-                    onBlur={() => setIsInputFocussed(false)}
-                    placeholder="Enter your tag name"
-                    placeholderTextColor="rgba(100, 102, 104, 0.4)"
-                  />
-                )}
+                <View style={styles.NewTagContainer}>
+                  <View style={[styles.NewTagContainerHeader, openInput ? styles.NewTagContainerHeaderOpen : {}]}>
+                    <CustomTouchableOpacity onPress={handleOpenInput} style={styles.touchableContainer}>
+                      <Text style={styles.NewTagHeading}>Create New Tag</Text>
+                      {!openInput && <AddHandTagIcon height={24} width={24} color={isDarkTheme ? colors.palette.white : colors.palette.blue04} />}
+                    </CustomTouchableOpacity>
+                  </View>
+                  {openInput && (
+                    <View>
+                      <TextInput
+                        style={[styles.ModalInput, isInputFocussed && styles.ModalInputFocused]}
+                        maxLength={TAG_LENGTH_LIMIT}
+                        value={newTag}
+                        onChangeText={(text) => {
+                          setNewTag(text)
+                        }}
+                        selectionColor={isDarkTheme ? colors.palette.white : colors.palette.blue04}
+                        onFocus={() => setIsInputFocussed(true)}
+                        onBlur={() => setIsInputFocussed(false)}
+                        placeholder="Enter your tag name"
+                        placeholderTextColor="rgba(100, 102, 104, 0.4)"
+                      />
+                      <View>
+                        <Text style={styles.TagLengthText}>{`${newTag.length}/10`}</Text>
+                      </View>
+                    </View>
+                  )}
+                </View>
               </View>
             </View>
             <Shadow>
