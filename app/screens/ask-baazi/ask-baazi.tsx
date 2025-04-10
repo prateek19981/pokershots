@@ -1,5 +1,5 @@
-import React, { useCallback, useEffect } from 'react'
-import { Text, View } from 'react-native'
+import React, { useCallback, useEffect, useMemo } from 'react'
+import { ImageBackground, Text, View } from 'react-native'
 import { renderChatItem } from './hooks/useChatAdapter.tsx'
 import { useModalManager } from './hooks/useModalManager.ts'
 import { useChatComs } from './hooks/useChatComs.tsx'
@@ -8,6 +8,7 @@ import { useNavigation } from '@react-navigation/native'
 import { styles } from './ask-baazi.style.tsx'
 import BackIcon from '../../assets/svgs/back-icon.svg.tsx'
 import { TRANSLATIONS } from '../../constants/Translations.ts'
+import { getImage } from '@poker-shots/assets'
 import { Device } from '@poker-shots/utils'
 import { ScrollView } from 'react-native-gesture-handler'
 import { useRef } from 'react'
@@ -19,6 +20,8 @@ interface Props {
   askQuery?: ObjectType
   initialUrl?: string
 }
+
+let i = 0
 
 const renderChatItems = (messages, updateModalState, onChatItemClick ) =>  {
   const chatItems = messages.map((messageDetails) => {
@@ -45,6 +48,7 @@ export const AskBaaziScreen: React.FC<Props> = ({ route, askQuery, initialUrl = 
   }, [])
 
   const goBack = useCallback(() => {
+    i = 0
     navigation.goBack()
   }, [])
 
@@ -52,13 +56,18 @@ export const AskBaaziScreen: React.FC<Props> = ({ route, askQuery, initialUrl = 
     console.log('on chat click', item)
     closeHandHistoryModal()
     handleSend({selectedItemDetails: item})
+    i++
   }
 
   return (
     <View style={styles.Container}>
-      {!Device.isWeb && <ScreenHeader title="Sensei" />}
-      {/* Chat history */}
-      {Device.isWeb && <ChatBotHeader />}
+      {i === 0
+        ? <ImageBackground source={getImage('sensei_banner')} style={styles.background} resizeMode='stretch' /> :
+        <>
+          {!Device.isWeb && <ScreenHeader title="Sensei" />}
+          {/* Chat history */}
+          {Device.isWeb && <ChatBotHeader />}
+        </>}
       <ScrollView
         style={{ flex: 1 }}
         ref={scrollViewRef}
@@ -77,6 +86,7 @@ export const AskBaaziScreen: React.FC<Props> = ({ route, askQuery, initialUrl = 
         isVisible={modalState.showModal}
         onClose={closeHandHistoryModal}
         data={modalState.data}
+        onChatItemClick={onChatItemClick}
       />}
     </View>
   )
