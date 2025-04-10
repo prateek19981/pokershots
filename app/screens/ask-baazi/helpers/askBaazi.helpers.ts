@@ -1,10 +1,68 @@
+import axios from 'axios'
+import { SENDER_TYPE, CHAT_TYPE } from '../constants'
+import { AppConfig } from '@poker-shots/services'
+import { coreEnv } from '../../../config/env.prod.ts'
+
+const DEFAULT_API_PARAMS = {
+  user_id: AppConfig.userId,
+  hand_type: 'cash'
+}
+
 export const createChatData = (data = {}, sender) => {
   const chatData = {
     data: data?.records?.length > 0 ? data.records : data?.data || [],
     sender: sender,
-    type: data.display_type || data.type || '',
-    title: data.title || '',
+    type: data.display_type,
+    title: data.title || data.question,
     ...data
   }
   return chatData
+}
+
+const getUpdatedParams = selectedItemDetails => selectedItemDetails?.onSelectionProps?.params ? {...selectedItemDetails?.onSelectionProps?.params, ...DEFAULT_API_PARAMS, filter: selectedItemDetails?.onSelectionProps?.params?.tag_id} : DEFAULT_API_PARAMS
+
+export const generateMessagesToAdd = async ({
+  apiUrl = '',
+  selectedItemDetails,
+  accessToken
+}: {
+  apiUrl?: string
+  selectedItemDetails: any
+  userId: string
+  accessToken: string
+}): Promise<any[]> => {
+  if (apiUrl || (!selectedItemDetails || !selectedItemDetails.answer)) {
+    const urlToCall = apiUrl || (
+      selectedItemDetails.tag_id
+        ? '/v1/sensei/analyze-tag-hands'
+        : selectedItemDetails?.next_url
+    )
+    const params = getUpdatedParams(selectedItemDetails)
+    const { data: apiResponse } = await axios.get(`${coreEnv.API_BASE_URL}${urlToCall}`, {
+      headers: {
+        Authorization: `Bearer ${accessToken}`
+      },
+      params: params
+    })
+
+    const selectedProps = selectedItemDetails?.next_url
+      ? createChatData(selectedItemDetails?.onSelectionProps, SENDER_TYPE.user)
+      : null
+
+    const chatMessage = createChatData(apiResponse?.response?.data, SENDER_TYPE.bot)
+
+    return selectedProps ? [selectedProps, { ...chatMessage }] : [chatMessage]
+  } else {
+    const selectedProps = {
+      ...selectedItemDetails.onSelectionProps,
+      sender: SENDER_TYPE.user,
+      type: CHAT_TYPE.TEXT
+    }
+    const answerSet = {
+      data: selectedItemDetails.answer[0].data,
+      sender: SENDER_TYPE.bot,
+      type: CHAT_TYPE.TEXT
+    }
+    return [selectedProps, answerSet]
+  }
 }

@@ -15,6 +15,7 @@ export interface HandListingCardsModalProps {
   isVisible: boolean
   onClose: () => void
   data?: any
+  onChatItemClick: (any) => void
 }
 
 let bottomSheetIndex = -1
@@ -22,7 +23,8 @@ let bottomSheetIndex = -1
 export const HandListingCardsModal: React.FC<HandListingCardsModalProps> = ({
   isVisible,
   onClose,
-  data = null
+  data = null,
+  onChatItemClick
 }) => {
   const bottomSheetRef = useRef<any>()
 
@@ -74,7 +76,8 @@ export const HandListingCardsModal: React.FC<HandListingCardsModalProps> = ({
     bombAnte: item?.ante || 0,
     isBombPot: item?.is_bompot || false,
     isHandTagged: item?.is_hand_tagged || false,
-    profit_loss_bb: item?.profit_loss_bb || 0
+    profit_loss_bb: item?.profit_loss_bb || 0,
+    onSelectionProps: item?.onSelectionProps
   })) || []
 
   return (
@@ -93,8 +96,8 @@ export const HandListingCardsModal: React.FC<HandListingCardsModalProps> = ({
             renderItem={({ item, index}) => {
               const isLastItem = index === filteredRecords?.length - 1
               return (
-                <View style={isLastItem ? styles.LastItemContainer : undefined}>
-                  <HandCard data={item} />
+                <View style={isLastItem ? styles.LastItemContainer : {}}>
+                  <HandCard  data={item} onChatItemClick={onChatItemClick}/>
                 </View>
               )
             }}

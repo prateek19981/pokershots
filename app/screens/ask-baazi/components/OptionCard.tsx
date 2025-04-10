@@ -23,7 +23,7 @@ export const OptionItem: React.FC<OptionItemProps> = ({ title, onChatItemClick, 
   const isFirstItem = index === 0
   const inLastItem = index === totalItems - 1
   return (
-    <CustomTouchableOpacity style={[styles.optionItemContainer, isFirstItem && styles.FirstItem, inLastItem && styles.LastItem]} onPress={() => onChatItemClick(chatItemData)}>
+    <CustomTouchableOpacity style={[styles.optionItemContainer, isFirstItem && styles.FirstItem, inLastItem && styles.LastItem]} onPress={() => onChatItemClick(cardDetails)}>
       <View style={styles.OptionContainer}>
         <CustomImage source={getImage(!isInternalTag ? 'tag_icon' : 'pb_logo')} resizeMode="contain" style={styles.TagIcon} />
         <Text style={styles.optionItemText}>{title}</Text>

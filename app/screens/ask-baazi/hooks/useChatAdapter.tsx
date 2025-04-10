@@ -5,6 +5,7 @@ import { CHAT_TYPE } from '../constants'
 import { HomeTrayList } from '../components/homeTray/HomeTrayList'
 import { View } from 'react-native'
 import { styles } from './useChatAdapter.styles'
+import { HandCard } from '../components/hand-card'
 
 // This is a regular function, not a component, so no hooks are used
 export const renderChatItem = ({chatItemData, onChatItemClick }) => {
@@ -25,7 +26,6 @@ export const renderChatItem = ({chatItemData, onChatItemClick }) => {
         </View>
       )
     case CHAT_TYPE.TEXT:
-    case CHAT_TYPE.text:
       return (
         <MessageBubble sender={sender} text={data} />
       )
@@ -33,6 +33,8 @@ export const renderChatItem = ({chatItemData, onChatItemClick }) => {
       return <MessageBubble text={data} sender={sender} />
     case CHAT_TYPE.HOME_TRAY:
       return <View style={styles.HomeTrayList}><HomeTrayList details={data} title={title} onChatItemClick={onChatItemClick}/></View>
+    case CHAT_TYPE.CARD:
+      return <HandCard data={data}/>
     default:
       return null
   }

@@ -45,7 +45,7 @@ interface HandCardProps {
   }
 }
 
-export const HandCard = ({ data }: HandCardProps): JSX.Element => {
+export const HandCard = ({ data, onChatItemClick }: HandCardProps): JSX.Element => {
   const {
     handId,
     startDateTime,
@@ -61,6 +61,8 @@ export const HandCard = ({ data }: HandCardProps): JSX.Element => {
     isBombPot,
     profit_loss_bb
   } = data
+
+  console.log('isnide hand card', data)
 
   const isWinning = +winLoss > 0
   const isWinningAmountZero = +winLoss === 0
@@ -113,7 +115,7 @@ export const HandCard = ({ data }: HandCardProps): JSX.Element => {
   }
 
   const MainInfoComponent = (): JSX.Element => (
-    <CustomTouchableOpacity>
+    <View>
       <View style={styles.FlexContainerBetween}>
         <View style={styles.IconContainer}>
           <Text style={styles.HandId}>Hand Id: {maskedHandId}</Text>
@@ -197,7 +199,7 @@ export const HandCard = ({ data }: HandCardProps): JSX.Element => {
           )}
         </View>
       </View>
-    </CustomTouchableOpacity>
+    </View>
   )
 
   return (
@@ -206,6 +208,7 @@ export const HandCard = ({ data }: HandCardProps): JSX.Element => {
       mainInfoComponent={<MainInfoComponent />}
       customStyles={styles.CustomStyles}
       mainInfoStyles={styles.MainInfo}
+      onPress={onChatItemClick ? () => onChatItemClick(data) : () => {}}
     />
   )
 }

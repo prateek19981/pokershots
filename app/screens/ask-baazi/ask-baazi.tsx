@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useMemo } from 'react'
+import React, { useCallback, useEffect } from 'react'
 import { Text, View } from 'react-native'
 import { renderChatItem } from './hooks/useChatAdapter.tsx'
 import { useModalManager } from './hooks/useModalManager.ts'
@@ -16,8 +16,8 @@ import { CHAT_TYPE } from './constants.ts'
 interface Props {
   route?: ObjectType
   askQuery?: ObjectType
+  initialUrl?: string
 }
-let i = 0
 
 const renderChatItems = (messages, updateModalState, onChatItemClick ) =>  {
   const chatItems = messages.map((messageDetails) => {
@@ -31,7 +31,7 @@ const renderChatItems = (messages, updateModalState, onChatItemClick ) =>  {
 }
 
 // create a sample json that is expected and prefill with context value.
-export const AskBaaziScreen: React.FC<Props> = ({ route, askQuery, initialUrl = 'temp' }) => {
+export const AskBaaziScreen: React.FC<Props> = ({ route, askQuery, initialUrl = '/v1/sensei/home-options' }) => {
   const navigation = useNavigation()
   const { query = {} } = route?.params ?? {}
   const { messages, handleSend } = useChatComs({askQuery, query})
@@ -48,12 +48,9 @@ export const AskBaaziScreen: React.FC<Props> = ({ route, askQuery, initialUrl = 
   }, [])
 
   const onChatItemClick = (item) => {
-    let updatedItem = item
-    if (i === 1) {
-      updatedItem = {...item, next_url: '/v1/sensei/analyze-tag-hands', tag_id: 'top_hand'}
-    }
-    handleSend({selectedItemDetails: updatedItem})
-    i++
+    console.log('on chat click', item)
+    closeHandHistoryModal()
+    handleSend({selectedItemDetails: item})
   }
 
   return (
@@ -79,6 +76,7 @@ export const AskBaaziScreen: React.FC<Props> = ({ route, askQuery, initialUrl = 
         isVisible={modalState.showModal}
         onClose={closeHandHistoryModal}
         data={modalState.data}
+        onChatItemClick={onChatItemClick}
       />
     </View>
   )

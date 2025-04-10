@@ -1,11 +1,9 @@
-import { Api, ApiService, AppConfig } from '@poker-shots/services'
 import { useCallback, useState } from 'react'
 import { CHAT_TYPE, SENDER_TYPE } from '../constants'
-import { DATA_RESPONSE } from './tempConstants'
 import { createChatData } from '../helpers/askBaazi.helpers'
 import axios from 'axios'
-import { coreEnv } from '../../../config/env.prod.ts'
 import { getIsWeb } from '@poker-shots/utils'
+import {generateMessagesToAdd} from '../helpers/askBaazi.helpers.ts'
 
 type Message = {
   data?: any
@@ -22,38 +20,14 @@ export const useChatComs = ({askQuery, query}) => {
   // const token = getIsWeb() ? localStorage.getItem('authToken') : ApiService.getInstance().getAuthToken().split('  ')[1]
   // const [input, setInput] = useState<string>('')
 
-  // separate handlesend and state. put state with text input and call handlesend from there.
-  const handleSend = async ({apiUrl, selectedItemDetails}) => {
-    // api call to get response
-    if (apiUrl || (!selectedItemDetails || !selectedItemDetails.answer)) {
-      const urlToCall = selectedItemDetails?.next_url || apiUrl
-      let apiResponse
-      if (apiUrl) {
-        apiResponse = DATA_RESPONSE
-      } else {
-        apiResponse = await axios.get(`${coreEnv.API_BASE_URL}${urlToCall}`, {
-          headers: {
-            Authorization: `Bearer ${'eyJhbGciOiJSUzI1NiIsImtpZCI6IjcxMTE1MjM1YTZjNjE0NTRlZmRlZGM0NWE3N2U0MzUxMzY3ZWViZTAiLCJ0eXAiOiJKV1QifQ.eyJuYW1lIjoiSG9sYTQ3IiwiY3N0X3VpZCI6IjQwNDUyNzEiLCJjc3RfcGFydG5lcl9pZCI6MTAwMDEsImNzdF9zZiI6NCwiY3N0X2F1dGhfdHlwZSI6ImxvZ2luIiwiY3N0X2RfaWQiOiI0MTcyOHAxNzM5ODc2MTQxODYzIiwiY3N0X3VuYW1lIjoiSG9sYTQ3IiwiY3N0X2ZuYW1lIjoiUnVwYW5zaHUiLCJjc3RfbG5hbWUiOiJzaGFybWEiLCJpc3MiOiJodHRwczovL3NlY3VyZXRva2VuLmdvb2dsZS5jb20vcG9rZXJiYWF6aS0yOWY2YiIsImF1ZCI6InBva2VyYmFhemktMjlmNmIiLCJhdXRoX3RpbWUiOjE3Mzk4NzYxNDYsInVzZXJfaWQiOiI0MDQ1MjcxIiwic3ViIjoiNDA0NTI3MSIsImlhdCI6MTc0NDI2ODcxOSwiZXhwIjoxNzQ0MjcyMzE5LCJlbWFpbCI6InJ1cGFuc2h1c2hhcm1heEBnbWFpbC5jb20iLCJlbWFpbF92ZXJpZmllZCI6dHJ1ZSwicGhvbmVfbnVtYmVyIjoiKzkxOTgxMTg5NjYwMiIsImZpcmViYXNlIjp7ImlkZW50aXRpZXMiOnsiZW1haWwiOlsicnVwYW5zaHVzaGFybWF4QGdtYWlsLmNvbSJdLCJwaG9uZSI6WyIrOTE5ODExODk2NjAyIl19LCJzaWduX2luX3Byb3ZpZGVyIjoiY3VzdG9tIn19.Ecp1CQm80sDjyjrDFWzJhT-0KGd98_z2_kOcbAb9LEyyx2c4uHVxW-VGaHH0elBzCpA6WJjLFu5jyTDh67G61WAi-nwbZmpXmX-CuquPGvghYziK_-x3RoLS-J9gb9xNLTnuKCJPPTTLq8MQz0R8Ea1GpmLhd8W83bRyezFIm2s2Rkd1dumLhE3_2yOuWuJ3PaALd22zOcbU_ANpmsRjIMEgL4xdSgNO94VL342JxDqBpHmGRMx-w5Y7AvJ4t3S92LrU6tVcM3MXz6bqatP79tXHNdDGUPrXkgGqihD5Wl7zSqh9P9U4ycWbgR0jSSNEGba6CFX5_VxWfrhm4UrOtw'}`
-          },
-          params: {
-            user_id: AppConfig.userId,
-            hand_type: 'cash',
-            filter: selectedItemDetails.tag_id
-          }
-        })
-      }
-      let selectedProps
-      if (selectedItemDetails?.next_url) {
-        selectedProps = createChatData(selectedItemDetails?.onSelectionProps, SENDER_TYPE.user)
-      }
-      const chatMessage = createChatData(apiResponse?.data?.response?.data, SENDER_TYPE.bot)
-      const finalMessages = selectedProps ? [selectedProps, {...chatMessage} ] : [chatMessage]
-      setMessages((prev) => [...prev, ...finalMessages])
-    } else {
-      const selectedProps = {...selectedItemDetails.onSelectionProps, sender: SENDER_TYPE.user, type: CHAT_TYPE.TEXT}
-      const answerSet = {data: selectedItemDetails.answer[0].data, sender: SENDER_TYPE.bot, type: CHAT_TYPE.TEXT}
-      setMessages((prev) => [...prev, selectedProps, answerSet])
-    }
+  const handleSend = async ({apiUrl = '', selectedItemDetails}) => {
+
+    const messagesToAdd = await generateMessagesToAdd({
+      apiUrl,
+      selectedItemDetails,
+      accessToken: 'eyJhbGciOiJSUzI1NiIsImtpZCI6IjcxMTE1MjM1YTZjNjE0NTRlZmRlZGM0NWE3N2U0MzUxMzY3ZWViZTAiLCJ0eXAiOiJKV1QifQ.eyJuYW1lIjoiZmxhd2VkUHVzaGVyOTQxIiwiY3N0X3VpZCI6IjUxNDUwMDciLCJjc3RfcGFydG5lcl9pZCI6MTAwMDEsImNzdF9zZiI6NCwiY3N0X2F1dGhfdHlwZSI6ImxvZ2luIiwiY3N0X2RfaWQiOiI2MTUwMThwMTczNzYxNDc3MDg3NSIsImNzdF91bmFtZSI6ImZsYXdlZFB1c2hlcjk0MSIsImNzdF9mbmFtZSI6bnVsbCwiY3N0X2xuYW1lIjpudWxsLCJpc3MiOiJodHRwczovL3NlY3VyZXRva2VuLmdvb2dsZS5jb20vcG9rZXJiYWF6aS0yOWY2YiIsImF1ZCI6InBva2VyYmFhemktMjlmNmIiLCJhdXRoX3RpbWUiOjE3Mzc2MTQ3NzMsInVzZXJfaWQiOiI1MTQ1MDA3Iiwic3ViIjoiNTE0NTAwNyIsImlhdCI6MTc0NDI4ODc4MSwiZXhwIjoxNzQ0MjkyMzgxLCJwaG9uZV9udW1iZXIiOiIrOTE4MDEwNTQ0NzE2IiwiZmlyZWJhc2UiOnsiaWRlbnRpdGllcyI6eyJwaG9uZSI6WyIrOTE4MDEwNTQ0NzE2Il19LCJzaWduX2luX3Byb3ZpZGVyIjoiY3VzdG9tIn19.NTqreNnPm8IHI_hUJd25VfqRzeSq0soklTd7TE_c36RMmZjDBDcjQY-MIqr24fGxpwwGcVoLbv-yNilsbjLz6dHwtsbJkXymprk74hPZQVfluM3M257tmIay94WG8rW2_CuHIhl2dqfLQpyzGWA331FCWBthTI4cT6X9QK_8qLbKtOKwtBdCoS2h2U1WUr8oJGvMgueh54UuiWX3pzbfSDX8nCTSYyjvTb0D5dEQgFBPNJJKLx0gbcZLgVawcNct0Qunso6yIFgFVCZrZJi74p-F9rdgbhPVYlT6iaNNG3TWHbo-3x8XN-mkUU2Ju18SqiwLE0tnKEA5m6X6kJMaRg'
+    })
+    setMessages(prev => [...prev, ...messagesToAdd])
 
     // Send the message to the backend
     // try {
