@@ -3,21 +3,26 @@ import MessageBubble from '../components/MessageBubble'
 import { OptionCard, OptionItem } from '../components/OptionCard'
 import { CHAT_TYPE } from '../constants'
 import { HomeTrayList } from '../components/homeTray/HomeTrayList'
+import { View } from 'react-native'
+import { styles } from './useChatAdapter.styles'
 
 // This is a regular function, not a component, so no hooks are used
 export const renderChatItem = ({chatItemData, onChatItemClick }) => {
 
   const { type, data, sender, title } = chatItemData ?? {}
+
   switch (type) {
     case CHAT_TYPE.OPTIONS_CARD:
       return (
-        <MessageBubble>
-          <OptionCard title={title}>
-            {data?.map?.((cardDetails: { label: string }) => (
-              <OptionItem title={cardDetails.tag}  onChatItemClick= {onChatItemClick} chatItemData={chatItemData} />
-            ))}
-          </OptionCard>
-        </MessageBubble>
+        <View style={styles.TopContainer}>
+          <MessageBubble >
+            <OptionCard title={title}>
+              {data?.map?.((cardDetails, index) => (
+                <OptionItem title={cardDetails?.tag}  onChatItemClick= {onChatItemClick} chatItemData={chatItemData} cardDetails={cardDetails} index={index} totalItems={data?.length}/>
+              ))}
+            </OptionCard>
+          </MessageBubble>
+        </View>
       )
     case CHAT_TYPE.TEXT:
     case CHAT_TYPE.text:
@@ -27,9 +32,7 @@ export const renderChatItem = ({chatItemData, onChatItemClick }) => {
     case CHAT_TYPE.PLAIN_TEXT:
       return <MessageBubble text={data} sender={sender} />
     case CHAT_TYPE.HOME_TRAY:
-      return <MessageBubble sender={sender}>
-        <HomeTrayList details={data} title={title} onChatItemClick={onChatItemClick}/>
-      </MessageBubble>
+      return <View style={styles.HomeTrayList}><HomeTrayList details={data} title={title} onChatItemClick={onChatItemClick}/></View>
     default:
       return null
   }

@@ -7,6 +7,14 @@ export const styles = StyleSheet.create({
     justifyContent: 'flex-end'
   } as ViewStyle,
 
+  HomeTrayList: {
+    marginTop: 352
+  },
+
+  TopContainer: {
+    marginLeft: 16
+  },
+
   Container: {
     backgroundColor: colors.palette.white,
     borderTopLeftRadius: 16,

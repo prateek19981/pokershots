@@ -6,8 +6,14 @@ export const styles = StyleSheet.create({
     color: colors.palette.black212,
     fontSize: 16,
     fontWeight: '700',
-    lineHeight: 24,
+    lineHeight: 16,
     marginBottom: 16
+  },
+
+  ItemTitle: {
+    color: colors.palette.blueF7,
+    fontSize: 14,
+    fontWeight: '500'
   },
 
   arrowContainer: {
@@ -26,8 +32,8 @@ export const styles = StyleSheet.create({
   tray: {
     height: 56,
     width: 328,
-    backgroundColor: colors.palette.white,
-    borderRadius: 6,
+    backgroundColor: colors.palette.blueF4,
+    borderRadius: 16,
     padding: 12,
     flexDirection: 'row',
     alignItems: 'center',
