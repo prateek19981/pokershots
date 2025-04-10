@@ -13,6 +13,7 @@ import { ScrollView } from 'react-native-gesture-handler'
 import { useRef } from 'react'
 import { HandListingCardsModal } from './components/handListingCardsModal/HandListingCardsModal.tsx'
 import { CHAT_TYPE } from './constants.ts'
+import { isWeb } from 'react-native-reanimated/src/reanimated2/PlatformChecker.ts'
 interface Props {
   route?: ObjectType
   askQuery?: ObjectType
@@ -72,12 +73,11 @@ export const AskBaaziScreen: React.FC<Props> = ({ route, askQuery, initialUrl = 
           <Text style={styles.BackButtonText}>{TRANSLATIONS.ASK_BAAZI.back_to_menu}</Text>
         </CustomTouchableOpacity>
       </View>
-      <HandListingCardsModal
+      {!isWeb() && <HandListingCardsModal
         isVisible={modalState.showModal}
         onClose={closeHandHistoryModal}
         data={modalState.data}
-        onChatItemClick={onChatItemClick}
-      />
+      />}
     </View>
   )
 }
