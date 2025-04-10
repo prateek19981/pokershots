@@ -1,11 +1,11 @@
 import React, { useState, JSX, useCallback, useEffect } from 'react'
 import { OverlapCardHolder } from '../overlap-card-holder'
-import { styles } from './hand-listing-card.styles'
+import { makeStyles } from './hand-listing-card.styles'
 import { colors } from '@poker-shots/theme'
 import { CardType, getImage } from '@poker-shots/assets'
 import { LinearGradient } from 'expo-linear-gradient'
+
 import { convertNumberToCommasKLC } from '@baazi-games/js-common-utils'
-import { getFormattedGameBalance } from '@poker-shots/utils'
 import { VerticalItemInfo } from '../vertical-item-info'
 import { CustomImage } from '../custom-image'
 import { useNavigation } from '@react-navigation/native'
@@ -21,7 +21,7 @@ import * as Clipboard from 'expo-clipboard'
 import { TagCreationErrorModal } from './tag-creation-error-modal/tag-creation-error-modal'
 import { getMaskedHandId } from './hand-listing-card.helper'
 
-const copyHandIdToClipboard = async (handId: string) => {
+const copyHandIdToClipboard = (handId: string): void => {
   Clipboard.setStringAsync(handId)
 }
 
@@ -82,6 +82,8 @@ export const HandListingCard = (props: HandListingCardProps): JSX.Element => {
     isHandTagged,
     profit_loss_bb
   } = data
+
+  const styles = makeStyles(false)
 
   const navigation = useNavigation<NavigationType>()
   const [editingTag, setEditingTag] = useState(false)
