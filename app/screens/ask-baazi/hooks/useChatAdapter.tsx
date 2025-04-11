@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useEffect } from 'react'
 import MessageBubble from '../components/MessageBubble'
 import { OptionCard, OptionItem } from '../components/OptionCard'
 import { CHAT_TYPE } from '../constants'
@@ -8,12 +8,22 @@ import { styles } from './useChatAdapter.styles'
 import { HandCard } from '../components/hand-card'
 import Markdown from 'react-native-markdown-display'
 import PulsatingDot from '../../hand-info/components/chat-loading/chat-loading'
+import { useState } from 'react'
 
 // This is a regular function, not a component, so no hooks are used
 export const renderChatItem = ({chatItemData, onChatItemClick, typeOfMessage }) => {
 
   const { type: messageType, data, sender, title } = chatItemData ?? {}
   const type = typeOfMessage || messageType
+  const [showPulsatingDot, setShowPulsatingDot] = useState(true)
+
+  useEffect(() => {
+    setTimeout(() => {
+      setShowPulsatingDot(false)
+
+    }, 7000)
+
+  }, [])
 
   switch (type) {
     case CHAT_TYPE.OPTIONS_CARD:
@@ -42,7 +52,7 @@ export const renderChatItem = ({chatItemData, onChatItemClick, typeOfMessage }) 
       return (<MessageBubble sender={sender}>
         <>
           <Markdown>{data}</Markdown>
-          <PulsatingDot />
+          { showPulsatingDot && <PulsatingDot />}
         </>
       </MessageBubble>)
     default:
