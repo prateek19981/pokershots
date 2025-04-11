@@ -43,9 +43,11 @@ interface HandCardProps {
     isHandTagged: boolean
     profit_loss_bb?: number
   }
+  isInBottomSheet?:  boolean
+  onChatItemClick?: () => void
 }
 
-export const HandCard = ({ data, onChatItemClick }: HandCardProps): JSX.Element => {
+export const HandCard = ({ data, onChatItemClick, isInBottomSheet }: HandCardProps): JSX.Element => {
   const {
     handId,
     startDateTime,
@@ -61,8 +63,6 @@ export const HandCard = ({ data, onChatItemClick }: HandCardProps): JSX.Element 
     isBombPot,
     profit_loss_bb
   } = data
-
-  console.log('isnide hand card', data)
 
   const isWinning = +winLoss > 0
   const isWinningAmountZero = +winLoss === 0
@@ -203,12 +203,16 @@ export const HandCard = ({ data, onChatItemClick }: HandCardProps): JSX.Element 
   )
 
   return (
-    <DoubleDeckerCard
-      topContainerComponent={<HeaderComponent />}
-      mainInfoComponent={<MainInfoComponent />}
-      customStyles={styles.CustomStyles}
-      mainInfoStyles={styles.MainInfo}
-      onPress={onChatItemClick ? () => onChatItemClick(data) : () => {}}
-    />
+    <View style={styles.doubleDeckerCardParentContainer}>
+      <View style={isInBottomSheet ? styles.fullWidth : styles.reducedWidth }>
+        <DoubleDeckerCard
+          topContainerComponent={<HeaderComponent />}
+          mainInfoComponent={<MainInfoComponent />}
+          customStyles={styles.CustomStyles}
+          mainInfoStyles={styles.MainInfo}
+          onPress={onChatItemClick ? () => onChatItemClick(data) : () => {}}
+        />
+      </View>
+    </View>
   )
 }

@@ -97,7 +97,7 @@ export const HandListingCardsModal: React.FC<HandListingCardsModalProps> = ({
               const isLastItem = index === filteredRecords?.length - 1
               return (
                 <View style={isLastItem ? styles.LastItemContainer : {}}>
-                  <HandCard  data={item} onChatItemClick={onChatItemClick}/>
+                  <HandCard  data={item} onChatItemClick={onChatItemClick} isInBottomSheet={true}/>
                 </View>
               )
             }}

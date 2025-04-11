@@ -392,5 +392,17 @@ export const styles = StyleSheet.create({
     fontSize: 16,
     textAlign: 'center',
     fontWeight: '500'
+  },
+  doubleDeckerCardParentContainer: {
+    width: '100%',
+    display: 'flex',
+    justifyContent: 'flex-end',
+    alignItems: 'flex-end'
+  },
+  reducedWidth: {
+    width: '80%'
+  },
+  fullWidth: {
+    width: '100%'
   }
 })
