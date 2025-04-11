@@ -8,18 +8,33 @@ const DEFAULT_API_PARAMS = {
   hand_type: 'cash'
 }
 
-export const createChatData = (data = {}, sender) => {
+const getChatDataSource =  (shouldUseParentData, selectedItemDetails, data) => {
+  if (shouldUseParentData) {
+    return selectedItemDetails
+  } else if (data?.records?.length > 0) {
+    return data.records
+  } else if (data?.data) {
+    return data.data
+  } else {
+    return  []
+  }
+}
+
+export const createChatData = (data = {}, sender, selectedItemDetails) => {
+  const shouldUseParentData = data?.use_parent_data
+  const chatDataSource = getChatDataSource(shouldUseParentData, selectedItemDetails, data)
   const chatData = {
-    data: data?.records?.length > 0 ? data.records : data?.data || [],
+    data: chatDataSource,
     sender: sender,
     type: data.display_type,
     title: data.title || data.question,
     ...data
   }
+
   return chatData
 }
 
-const getUpdatedParams = selectedItemDetails => selectedItemDetails?.onSelectionProps?.params ? {...selectedItemDetails?.onSelectionProps?.params, ...DEFAULT_API_PARAMS, filter: selectedItemDetails?.onSelectionProps?.params?.tag_id} : DEFAULT_API_PARAMS
+const getUpdatedParams = selectedItemDetails => selectedItemDetails?.onSelectionProps?.params ? {...selectedItemDetails?.onSelectionProps?.params, ...DEFAULT_API_PARAMS} : DEFAULT_API_PARAMS
 
 export const generateMessagesToAdd = async ({
   apiUrl = '',
@@ -32,11 +47,7 @@ export const generateMessagesToAdd = async ({
   accessToken: string
 }): Promise<any[]> => {
   if (apiUrl || (!selectedItemDetails || !selectedItemDetails.answer)) {
-    const urlToCall = apiUrl || (
-      selectedItemDetails.tag_id
-        ? '/v1/sensei/analyze-tag-hands'
-        : selectedItemDetails?.next_url
-    )
+    const urlToCall = apiUrl || selectedItemDetails?.onSelectionProps?.next_url
     const params = getUpdatedParams(selectedItemDetails)
     const { data: apiResponse } = await axios.get(`${coreEnv.API_BASE_URL}${urlToCall}`, {
       headers: {
@@ -45,8 +56,8 @@ export const generateMessagesToAdd = async ({
       params: params
     })
 
-    const selectedProps = selectedItemDetails?.next_url
-      ? createChatData(selectedItemDetails?.onSelectionProps, SENDER_TYPE.user)
+    const selectedProps = selectedItemDetails?.onSelectionProps?.next_url
+      ? createChatData(selectedItemDetails?.onSelectionProps, SENDER_TYPE.user, selectedItemDetails)
       : null
 
     const chatMessage = createChatData(apiResponse?.response?.data, SENDER_TYPE.bot)

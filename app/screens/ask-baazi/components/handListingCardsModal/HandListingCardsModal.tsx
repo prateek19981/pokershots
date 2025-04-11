@@ -32,8 +32,8 @@ export const HandListingCardsModal: React.FC<HandListingCardsModalProps> = ({
   const handListingModalData = data?.records || []
 
   const hide = () => {
-    bottomSheetRef.current?.close()
-    if (onClose) onClose()
+    bottomSheetRef.current?.snapToIndex(-1)
+    onClose?.()
   }
 
   const show = () => {
