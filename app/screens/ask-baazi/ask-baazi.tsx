@@ -26,7 +26,6 @@ interface Props {
 let i = 0
 
 const renderChatItems = (messages, updateModalState, onChatItemClick ) =>  {
-  console.log('inside render chat', messages)
   if (Array.isArray(messages) && messages.length > 0  ) {
     const chatItem = messages?.map((messageDetails) => {
       if (messageDetails?.type === CHAT_TYPE.BOTTOM_SHEET) {
@@ -54,7 +53,7 @@ export const AskBaaziScreen: React.FC<Props> = ({ route,  initialUrl = '/v1/sens
   // Load chat history on component mount
   useEffect(() => {
     const urlToCallInitially = intentParams?.initialUrl || initialUrl
-    const initialParamsToPass = intentParams.paramsToPass || paramsToPass
+    const initialParamsToPass = intentParams?.paramsToPass || paramsToPass
     handleSend({apiUrl: urlToCallInitially, initialParamsToPass})
   }, [])
 
@@ -89,7 +88,7 @@ export const AskBaaziScreen: React.FC<Props> = ({ route,  initialUrl = '/v1/sens
             {
               chatItemData: {data: streamingMessage.join('')},
               onChatItemClick: () => {},
-              typeOfMessage: 'TEXT'
+              typeOfMessage: CHAT_TYPE.MARK_DOWN_TEXT
             }
           )}
       </ScrollView>

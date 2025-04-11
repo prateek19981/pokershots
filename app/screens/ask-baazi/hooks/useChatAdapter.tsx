@@ -7,6 +7,7 @@ import { View } from 'react-native'
 import { styles } from './useChatAdapter.styles'
 import { HandCard } from '../components/hand-card'
 import Markdown from 'react-native-markdown-display'
+import PulsatingDot from '../../hand-info/components/chat-loading/chat-loading'
 
 // This is a regular function, not a component, so no hooks are used
 export const renderChatItem = ({chatItemData, onChatItemClick, typeOfMessage }) => {
@@ -38,7 +39,12 @@ export const renderChatItem = ({chatItemData, onChatItemClick, typeOfMessage }) 
     case CHAT_TYPE.CARD:
       return <HandCard data={data}/>
     case CHAT_TYPE.MARK_DOWN_TEXT:
-      return <Markdown>{data}</Markdown>
+      return (<MessageBubble sender={sender}>
+        <>
+          <Markdown>{data}</Markdown>
+          <PulsatingDot />
+        </>
+      </MessageBubble>)
     default:
       return null
   }
