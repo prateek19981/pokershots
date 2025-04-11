@@ -28,7 +28,7 @@ export const useChatAdapter = () => {
           <MessageBubble sender={sender}>
             <>
               {!data && <LoaderView />}
-              <Markdown>{data}</Markdown>
+              {data}
               <PulsatingDot />
             </>
           </MessageBubble>
