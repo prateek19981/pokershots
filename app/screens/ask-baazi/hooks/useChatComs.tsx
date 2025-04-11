@@ -1,9 +1,11 @@
-import { useCallback, useState } from 'react'
+import { useCallback, useState, useRef } from 'react'
 import { CHAT_TYPE, SENDER_TYPE } from '../constants'
 import { createChatData } from '../helpers/askBaazi.helpers'
 import axios from 'axios'
 import { getIsWeb } from '@poker-shots/utils'
+
 import {generateMessagesToAdd} from '../helpers/askBaazi.helpers.ts'
+import { ApiService } from '@baazi-games/js-api-services'
 
 type Message = {
   data?: any
@@ -14,18 +16,18 @@ type Message = {
 }
 
 // handles processing of chat before and after sending / receiving from seerver
-export const useChatComs = ({askQuery, query}) => {
+export const useChatComs = () => {
   const [messages, setMessages] = useState<Message[]>([])
-  // const { user_id, hand_id } = getIsWeb() ? askQuery?.intentParams : query?.intentParams || {}
-  // const token = getIsWeb() ? localStorage.getItem('authToken') : ApiService.getInstance().getAuthToken().split('  ')[1]
-  // const [input, setInput] = useState<string>('')
 
-  const handleSend = async ({apiUrl = '', selectedItemDetails}) => {
+  const token = getIsWeb() ? localStorage.getItem('authToken') : ApiService.getInstance().getAuthToken().split(' ')[1]
+
+  const handleSend = async ({apiUrl = '', selectedItemDetails, initialParamsToPass}) => {
 
     const messagesToAdd = await generateMessagesToAdd({
       apiUrl,
       selectedItemDetails,
-      accessToken: 'eyJhbGciOiJSUzI1NiIsImtpZCI6IjcxMTE1MjM1YTZjNjE0NTRlZmRlZGM0NWE3N2U0MzUxMzY3ZWViZTAiLCJ0eXAiOiJKV1QifQ.eyJuYW1lIjoiZmxhd2VkUHVzaGVyOTQxIiwiY3N0X3VpZCI6IjUxNDUwMDciLCJjc3RfcGFydG5lcl9pZCI6MTAwMDEsImNzdF9zZiI6NCwiY3N0X2F1dGhfdHlwZSI6ImxvZ2luIiwiY3N0X2RfaWQiOiI2MTUwMThwMTczNzYxNDc3MDg3NSIsImNzdF91bmFtZSI6ImZsYXdlZFB1c2hlcjk0MSIsImNzdF9mbmFtZSI6bnVsbCwiY3N0X2xuYW1lIjpudWxsLCJpc3MiOiJodHRwczovL3NlY3VyZXRva2VuLmdvb2dsZS5jb20vcG9rZXJiYWF6aS0yOWY2YiIsImF1ZCI6InBva2VyYmFhemktMjlmNmIiLCJhdXRoX3RpbWUiOjE3Mzc2MTQ3NzMsInVzZXJfaWQiOiI1MTQ1MDA3Iiwic3ViIjoiNTE0NTAwNyIsImlhdCI6MTc0NDI4ODc4MSwiZXhwIjoxNzQ0MjkyMzgxLCJwaG9uZV9udW1iZXIiOiIrOTE4MDEwNTQ0NzE2IiwiZmlyZWJhc2UiOnsiaWRlbnRpdGllcyI6eyJwaG9uZSI6WyIrOTE4MDEwNTQ0NzE2Il19LCJzaWduX2luX3Byb3ZpZGVyIjoiY3VzdG9tIn19.NTqreNnPm8IHI_hUJd25VfqRzeSq0soklTd7TE_c36RMmZjDBDcjQY-MIqr24fGxpwwGcVoLbv-yNilsbjLz6dHwtsbJkXymprk74hPZQVfluM3M257tmIay94WG8rW2_CuHIhl2dqfLQpyzGWA331FCWBthTI4cT6X9QK_8qLbKtOKwtBdCoS2h2U1WUr8oJGvMgueh54UuiWX3pzbfSDX8nCTSYyjvTb0D5dEQgFBPNJJKLx0gbcZLgVawcNct0Qunso6yIFgFVCZrZJi74p-F9rdgbhPVYlT6iaNNG3TWHbo-3x8XN-mkUU2Ju18SqiwLE0tnKEA5m6X6kJMaRg'
+      accessToken: 'eyJhbGciOiJSUzI1NiIsImtpZCI6IjcxMTE1MjM1YTZjNjE0NTRlZmRlZGM0NWE3N2U0MzUxMzY3ZWViZTAiLCJ0eXAiOiJKV1QifQ.eyJuYW1lIjoiU2hyZXlhbTk4IiwiY3N0X3VpZCI6IjgwNDQwMiIsImNzdF9wYXJ0bmVyX2lkIjoxMDAwMSwiY3N0X3NmIjo0LCJjc3RfYXV0aF90eXBlIjoibG9naW4iLCJjc3RfZF9pZCI6IjFmMWM0ZmIzOGU4MzcwZWUiLCJjc3RfdW5hbWUiOiJTaHJleWFtOTgiLCJjc3RfZm5hbWUiOiJTaHJpeWFtIiwiY3N0X2xuYW1lIjoiVHlhZ2kiLCJpc3MiOiJodHRwczovL3NlY3VyZXRva2VuLmdvb2dsZS5jb20vcG9rZXJiYWF6aS0yOWY2YiIsImF1ZCI6InBva2VyYmFhemktMjlmNmIiLCJhdXRoX3RpbWUiOjE3NDQyMDE2MjQsInVzZXJfaWQiOiI4MDQ0MDIiLCJzdWIiOiI4MDQ0MDIiLCJpYXQiOjE3NDQzNzcxODIsImV4cCI6MTc0NDM4MDc4MiwiZW1haWwiOiJ0eWFnaXNocml5YW05OUBnbWFpbC5jb20iLCJlbWFpbF92ZXJpZmllZCI6dHJ1ZSwicGhvbmVfbnVtYmVyIjoiKzkxNzM3MjkzMDA2NCIsImZpcmViYXNlIjp7ImlkZW50aXRpZXMiOnsiZW1haWwiOlsidHlhZ2lzaHJpeWFtOTlAZ21haWwuY29tIl0sInBob25lIjpbIis5MTczNzI5MzAwNjQiXX0sInNpZ25faW5fcHJvdmlkZXIiOiJjdXN0b20ifX0.RGTCvxRqk6LjfMIMGJy9aEONMpDm3hGSmX81FIOTrM5q_plRJoAkFP7i5RI6QpAuTA6ZeEzra6gz-4e4fCKmlsuK9j67lAt_JNIn6My9akOaz-kuKnEZ7UKsXi9XPx0x3wz6K8r8l6LsoAHt1n7Lg3SNHEHmwWnkoqfUwUyizkiXTRyVDpZr24wT1NXf3E9Wc9t9iZSnaA2qm4syb7AlQRtG5DUvDkf3NOFBIQOOC-PPA-tUETczIMD-HpImxWgOG2w2QMQaJp5HvI8e0R7d2ihwJiWYdeQLvR_nsDgLwzB8fxg-C04fww8HcSJQzeDUTCOKug-qJTTaMYwsxzJTvg',
+      initialParamsToPass: initialParamsToPass
     })
     setMessages(prev => [...prev, ...messagesToAdd])
 

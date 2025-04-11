@@ -105,7 +105,7 @@ export const HandListingCardsModal: React.FC<HandListingCardsModalProps> = ({
             contentContainerStyle={styles.Container}
             nestedScrollEnabled={true}
             ListHeaderComponent={ <View style={styles.HeaderContainer}>
-              <Text style={styles.HeaderText}>{handListingModalTitle}</Text>
+              <Text style={styles.HeaderText}>Select Hand</Text>
             </View>}
           />
         </BottomSheetView>

@@ -15,6 +15,8 @@ import { useRef } from 'react'
 import { HandListingCardsModal } from './components/handListingCardsModal/HandListingCardsModal.tsx'
 import { CHAT_TYPE } from './constants.ts'
 import { isWeb } from 'react-native-reanimated/src/reanimated2/PlatformChecker.ts'
+import { useWebSocket } from '../../components/web-socket-provider/useWebSocket.tsx'
+import { getIsWeb } from '@poker-shots/utils'
 interface Props {
   route?: ObjectType
   askQuery?: ObjectType
@@ -24,27 +26,36 @@ interface Props {
 let i = 0
 
 const renderChatItems = (messages, updateModalState, onChatItemClick ) =>  {
-  const chatItems = messages.map((messageDetails) => {
-    if (messageDetails.type === CHAT_TYPE.BOTTOM_SHEET) {
-      updateModalState(messageDetails)
-    } else {
-      return renderChatItem({ chatItemData: messageDetails, onChatItemClick })
-    }
-  })
-  return chatItems
+  console.log('inside render chat', messages)
+  if (Array.isArray(messages) && messages.length > 0  ) {
+    const chatItem = messages?.map((messageDetails) => {
+      if (messageDetails?.type === CHAT_TYPE.BOTTOM_SHEET) {
+        updateModalState(messageDetails)
+      } else {
+        return renderChatItem({ chatItemData: messageDetails, onChatItemClick })
+      }
+    })
+    return chatItem
+  } else {
+    return <></>
+  }
 }
 
 // create a sample json that is expected and prefill with context value.
-export const AskBaaziScreen: React.FC<Props> = ({ route, askQuery, initialUrl = '/v1/sensei/home-options' }) => {
+export const AskBaaziScreen: React.FC<Props> = ({ route,  initialUrl = '/v1/sensei/home-options', paramsToPass = undefined }) => {
   const navigation = useNavigation()
   const { query = {} } = route?.params ?? {}
-  const { messages, handleSend } = useChatComs({askQuery, query})
+  const { intentParams } = query
+  const { messages, handleSend } = useChatComs()
   const { modalState, updateModalState, closeHandHistoryModal } = useModalManager()
+  const { messages: streamingMessage, isConnected, setMessages: setStreamingMessages, isLoadingMessages } = useWebSocket('804402' || paramsToPass?.user_id || intentParams?.user_id)
   const scrollViewRef = useRef(null)
 
   // Load chat history on component mount
   useEffect(() => {
-    handleSend({apiUrl: initialUrl})
+    const urlToCallInitially = intentParams?.initialUrl || initialUrl
+    const initialParamsToPass = intentParams.paramsToPass || paramsToPass
+    handleSend({apiUrl: urlToCallInitially, initialParamsToPass})
   }, [])
 
   const goBack = useCallback(() => {
@@ -53,7 +64,6 @@ export const AskBaaziScreen: React.FC<Props> = ({ route, askQuery, initialUrl = 
   }, [])
 
   const onChatItemClick = (item) => {
-    console.log('on chat click', item)
     closeHandHistoryModal()
     handleSend({selectedItemDetails: item})
     i++
@@ -74,6 +84,14 @@ export const AskBaaziScreen: React.FC<Props> = ({ route, askQuery, initialUrl = 
         onContentSizeChange={() => scrollViewRef.current?.scrollToEnd({ animated: true })}
       >
         {renderChatItems(messages, updateModalState, onChatItemClick )}
+        {streamingMessage &&
+          renderChatItem(
+            {
+              chatItemData: {data: streamingMessage.join('')},
+              onChatItemClick: () => {},
+              typeOfMessage: 'TEXT'
+            }
+          )}
       </ScrollView>
       {/* Chat Input */}
       <View style={styles.InputContainer}>

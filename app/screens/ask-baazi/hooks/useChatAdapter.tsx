@@ -8,9 +8,10 @@ import { styles } from './useChatAdapter.styles'
 import { HandCard } from '../components/hand-card'
 
 // This is a regular function, not a component, so no hooks are used
-export const renderChatItem = ({chatItemData, onChatItemClick }) => {
+export const renderChatItem = ({chatItemData, onChatItemClick, typeOfMessage }) => {
 
-  const { type, data, sender, title } = chatItemData ?? {}
+  const { type: messageType, data, sender, title } = chatItemData ?? {}
+  const type = typeOfMessage || messageType
 
   switch (type) {
     case CHAT_TYPE.OPTIONS_CARD:
