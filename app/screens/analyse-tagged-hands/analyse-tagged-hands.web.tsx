@@ -102,15 +102,18 @@ export const AnalyseTaggedHands = () => {
   const [isSortModalOpen, setIsSortModalOpen] = useState(false)
 
   const closeModal = () => {
+    window.updateIsInSidebarBackdrop(false)
     setIsModalOpen(false)
   }
   const onOpenReorderModal = () => {
+    window.updateIsInSidebarBackdrop(true)
     setIsModalOpen(true)
     createGAEvent(GA_EVENT_NAMES.EDIT_REORDER_BUTTON_CLICKED, {
       screenName: GA_SCREEN_NAMES.ANALYSE_TAGGED_HANDS
     })
   }
   const onUpdateIsEditingTag = () => {
+    window.updateIsInSidebarBackdrop(false)
     setEditingTag(false)
   }
   const onOpenSortModal = () => {
@@ -136,6 +139,7 @@ export const AnalyseTaggedHands = () => {
     createGAEvent(GA_EVENT_NAMES.BOOKMARK_HAND_BUTTON_CLICKED, {
       screenName: GA_SCREEN_NAMES.ANALYSE_TAGGED_HANDS
     })
+    window.updateIsInSidebarBackdrop(true)
     setEditingTag(true)
   }
 
@@ -222,11 +226,12 @@ export const AnalyseTaggedHands = () => {
           onBookmarkClick={onBookmarkClick}
           isTagBookmarked={isTagBookmarked}
           isSelected={isSelected}
+          selectedGameType={selectedGameType}
           screenName={GA_SCREEN_NAMES.ANALYSE_TAGGED_HANDS}
         />
       )
     },
-    [handData, isWeb, onClickHandId, onClickHand, onBookmarkClick, isTagBookmarked]
+    [handData, isWeb, onClickHandId, onClickHand, onBookmarkClick, isTagBookmarked, selectedGameType]
   )
 
   const keyExtractor = (item): string => item?.handId || ''
@@ -320,19 +325,17 @@ export const AnalyseTaggedHands = () => {
       <View style={webStyles.Container}>
         <WebHeader title={AnalyseTaggedHandsStatic.screenHeaderTitle} rightComponent={<ScreenHeaderRightComponent />} />
         <View style={styles.FilterContainer}>
-          {isLoading
-            ? (
-              <LoaderView />
-            )
-            : (
-              <FilterComponent
-                filterItems={transformAnalyzedTaggedHandsFilters}
-                activeFilter={selectedFilter[0]}
-                onSelect={onFilterChange}
-                onGameTypeChange={updateGameType}
-                selectedGameType={selectedGameType}
-              />
-            )}
+          {isLoading ? (
+            <LoaderView />
+          ) : (
+            <FilterComponent
+              filterItems={transformAnalyzedTaggedHandsFilters}
+              activeFilter={selectedFilter[0]}
+              onSelect={onFilterChange}
+              onGameTypeChange={updateGameType}
+              selectedGameType={selectedGameType}
+            />
+          )}
         </View>
 
         {renderListHeaderComponent()}
@@ -351,7 +354,7 @@ export const AnalyseTaggedHands = () => {
           />
           {handData && (
             <View style={webStyles.HandItemInfoContainer}>
-              <HandInfo info={{ handData: handData }} screenName={GA_SCREEN_NAMES.ANALYSE_TAGGED_HANDS} />
+              <HandInfo info={{ handData: handData, selectedGameType }} screenName={GA_SCREEN_NAMES.ANALYSE_TAGGED_HANDS} />
             </View>
           )}
         </View>
@@ -373,6 +376,7 @@ export const AnalyseTaggedHands = () => {
         <TagCreationErrorModal
           onCloseIsTagCreationErrorModalVisible={onCloseIsTagCreationErrorModalVisible}
           onOpenReorderModal={onOpenReorderModal}
+          selectedGameType={selectedGameType}
         />
       </WebModal>
     </>

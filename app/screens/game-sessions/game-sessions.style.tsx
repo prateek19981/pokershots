@@ -16,6 +16,11 @@ export const styles = StyleSheet.create({
     position: 'relative',
     top: 74
   },
+  DisabledFilterContainer: {
+    opacity: 0.5,
+    pointerEvents: 'none', // This helps visually indicate it's disabled
+    position: 'relative'
+  },
 
   InfoBoxTitle: {
     fontSize: 12,
@@ -78,7 +83,9 @@ export const styles = StyleSheet.create({
   },
 
   HeaderContainer: {
+
     padding: Device.verticalScale(8),
+    paddingHorizontal: 16,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
@@ -135,7 +142,7 @@ export const styles = StyleSheet.create({
     position: 'absolute',
     top: 6,
     left: 18,
-    borderRadius: 10
+    borderRadius: 12
   },
 
   FilterCountText: {
@@ -146,7 +153,7 @@ export const styles = StyleSheet.create({
   ActiveFilterLabel: {
     color: colors.palette.blue04,
     fontSize: 16,
-    fontWeight: '700'
+    fontWeight: '400'
   },
 
   FilterLabel: {

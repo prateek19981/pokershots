@@ -9,6 +9,7 @@ import { styles } from './edit-tags.style'
 import DraggableFlatList from 'react-native-draggable-flatlist'
 import { useNavigation } from '@react-navigation/native'
 import { AnalyzedTaggedHandsFilterResponse, GAME_TYPES } from '../analyse-tagged-hands/analyse-tagged-hands.props'
+import { colors } from '@poker-shots/theme'
 
 export const EditTagsScreen: React.FC = (props) => {
   const { data, selectedGameType } = props?.route?.params || {}
@@ -44,6 +45,7 @@ export const EditTagsScreen: React.FC = (props) => {
   const [draggableData, setDraggableData] = useState(filtersData || [])
   const [prevData, setPrevData] = useState(filtersData || [])
   const navigation = useNavigation()
+  const [isInputFocussed, setIsInputFocussed] = useState(false)
 
   const handleTagStateUpdate = (updates: Partial<typeof tagState>) => {
     setTagState((prev) => ({ ...prev, ...updates }))
@@ -111,7 +113,9 @@ export const EditTagsScreen: React.FC = (props) => {
 
   const reorderUserTags = async (): Promise<EditTagResponse> => {
     const tagOrderIds = draggableData.map((tag) => tag?.tag_id)
-    const payload = { user_id: AppConfig.userId, tag_order: tagOrderIds }
+    const payload = { user_id: AppConfig.userId,
+      tag_order: tagOrderIds,
+      hand_type: selectedGameType === GAME_TYPES.CASH_GAME ? 'cash' : 'tour' }
     if (draggableData) {
       const result = await Api.reorderUserTags(payload)
       setPrevData(draggableData)
@@ -184,14 +188,14 @@ export const EditTagsScreen: React.FC = (props) => {
     if (deletingCount === 1) {
       return (
         <Text style={styles.ModalBody}>
-          Removing <Text style={styles.InnerTag}>{`"${deletingTagName}"`}</Text> will permanently delete {deletingCount} hand from the list.
+          Removing <Text style={styles.InnerTag}>{`"${deletingTagName}"`}</Text> will permanently delete {deletingCount} tagged hand from the list.
           Do you want to continue?
         </Text>
       )
     }
     return (
       <Text style={styles.ModalBody}>
-        Removing <Text style={styles.InnerTag}>{`"${deletingTagName}"`}</Text> will permanently delete all {deletingCount} hands from the
+        Removing <Text style={styles.InnerTag}>{`"${deletingTagName}"`}</Text> will permanently delete all {deletingCount} tagged hand(s) from the
         list. Do you want to continue?
       </Text>
     )
@@ -216,26 +220,22 @@ export const EditTagsScreen: React.FC = (props) => {
             onPress={() => handleTagUpdates(item, 'edit')}
             disabled={isInternalTag}
           >
-            {isInternalTag ? (
-              <View style={styles.IconContainer}>
-                <SVGS.DisabledEditIcon />
-              </View>
-            ) : (
-              <CustomImage source={getImage('edit_icon')} resizeMode="contain" style={styles.UpdateIcon} />
-            )}
+            {isInternalTag
+              ? null
+              : (
+                <CustomImage source={getImage('edit_icon')} resizeMode="contain" style={styles.UpdateIcon} />
+              )}
           </CustomTouchableOpacity>
           <CustomTouchableOpacity
             style={[styles.ActionButton, isInternalTag && styles.DisabledSVG]}
             onPress={() => handleTagUpdates(item, 'delete')}
             disabled={isInternalTag}
           >
-            {isInternalTag ? (
-              <View style={styles.IconContainer}>
-                <SVGS.DisabledDeleteIcon />
-              </View>
-            ) : (
-              <CustomImage source={getImage('delete_icon')} resizeMode="contain" style={styles.UpdateIcon} />
-            )}
+            {!isInternalTag
+              ? (
+                <CustomImage source={getImage('delete_icon')} resizeMode="contain" style={styles.UpdateIcon} />
+              )
+              : null}
           </CustomTouchableOpacity>
           <CustomTouchableOpacity style={styles.DragButton} onPressIn={drag}>
             <SVGS.DragIcon />
@@ -264,6 +264,7 @@ export const EditTagsScreen: React.FC = (props) => {
   if (isFetching) {
     return <ListShimmerCardLoader />
   }
+
   return (
     <View style={styles.Container}>
       <View style={styles.DraggableContainer}>
@@ -303,10 +304,14 @@ export const EditTagsScreen: React.FC = (props) => {
             <View style={styles.ModalContent}>
               <Text style={styles.ModalTitle}>Edit Your Tag</Text>
               <TextInput
-                style={styles.ModalInput}
+                style={[styles.ModalInput, isInputFocussed && styles.ModalInputFocused]}
                 value={newTagName}
                 onChangeText={(text) => handleTagStateUpdate({ newTagName: text })}
                 placeholder="Tag name"
+                selectionColor={colors.palette.blue67}
+                onFocus={() => setIsInputFocussed(true)}
+                onBlur={() => setIsInputFocussed(false)}
+                autoFocus={isInputFocussed}
               />
               <View style={styles.ModalButtonContainer}>
                 <CustomTouchableOpacity style={styles.EditModal} onPress={() => handleTagUpdates(null, 'cancel')}>

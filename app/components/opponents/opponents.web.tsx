@@ -63,8 +63,8 @@ export const Opponents = () => {
   const renderToggleComponent = useCallback(
     () => (
       <View style={webStyles.ToggleContainer}>
-        <Text style={webStyles.ToggleDescText}>Compare with Top 10 {toggleValue ? 'Winners' : 'Winners'} vs Me</Text>
-        <WebSwitch value={toggleValue} toggleTextValue={toggleValue ? 'Loosers' : 'Winners'} onValueChange={onToggleClick} />
+        <Text style={webStyles.ToggleDescText}>Compare with Top 10 {toggleValue ? 'Loosers' : 'Winners'} vs Me</Text>
+        <WebSwitch value={toggleValue} toggleTextValue={toggleValue ? 'Loosers' : 'Winners'} onValueChange={setToggleValue} />
       </View>
     ),
     [toggleValue, webStyles]
@@ -99,12 +99,16 @@ export const Opponents = () => {
   )
 
   return (
-    <View style={webStyles.Container}>
+    <>
       <View style={webStyles.CompareHeader}>{renderToggleComponent()}</View>
-      <View>
-        {listHeaderComponent()}
-        <View style={webStyles.ListContainer}>{chartData?.length && chartData.map((item, index) => renderComponent({ item, index }))}</View>
+      <View style={webStyles.Container}>
+        <View>
+          {listHeaderComponent()}
+          <View style={webStyles.ListContainer}>
+            {chartData?.length && chartData.map((item, index) => renderComponent({ item, index }))}
+          </View>
+        </View>
       </View>
-    </View>
+    </>
   )
 }

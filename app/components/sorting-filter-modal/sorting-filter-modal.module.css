@@ -5,7 +5,7 @@
 }
 
 .filterButton{
-    border: 1px solid #BDBDBE;
+    border: 1px solid rgb(4, 27, 103);
     width: 100%;
     border-radius: 8px;
     padding: 8px;
@@ -13,6 +13,8 @@
     display:flex;
     justify-content: space-between;
     align-items: center;
+    background-color: rgb(246, 248, 255);
+    color: rgb(4, 27, 103);
 }
 
 .modalContainer{
@@ -54,7 +56,6 @@
 }
 
 .filterDropDownText {
-    font-family: 'Inter';
     font-size: 14px;
     font-weight: 400;
     color: #212427;

@@ -32,6 +32,7 @@ export const PreflopRange = () => {
   const { filterDetails, applyFilter } = useFilterStore()
 
   const onItemPress = useCallback((firstCard: string, secondCard: string, cardType: string, position: string) => {
+    window?.updateIsInSidebarBackdrop?.(true)
     preflopModal.current?.show(firstCard, secondCard, cardType, position)
     setIsModalVisible(true)
     createGAEvent(GA_EVENT_NAMES.BUTTON_CLICKED, {
@@ -41,6 +42,7 @@ export const PreflopRange = () => {
   }, [])
 
   const onModalHide = useCallback(() => {
+    window?.updateIsInSidebarBackdrop?.(false)
     setIsModalVisible(false) // Update state when modal is hidden
   }, [])
 

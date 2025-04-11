@@ -56,13 +56,14 @@ interface HandListingCardProps {
   isTournament?: boolean
   onClickHandId?: (handId: string) => void
   isSelected?: boolean
+  selectedGameType?: string
   screenName?: string
 }
 
 type NavigationType = NativeStackNavigationProp<RootStackParamList, 'HandInfoScreen'>
 
 export const HandListingCard = (props: HandListingCardProps): JSX.Element => {
-  const { data, showHandPlayIcon, isWeb, onHandleHandClick = () => {}, isTournament, screenName = '' } = props
+  const { data, showHandPlayIcon, isWeb, isTournament, onHandleHandClick = () => {}, selectedGameType, screenName = '' } = props
   const {
     handId,
     startDateTime,
@@ -163,7 +164,7 @@ export const HandListingCard = (props: HandListingCardProps): JSX.Element => {
 
   const navigateToHandInfo = () => {
     if (!isWeb) {
-      navigation.navigate(ScreensMap.HandInfoScreen.name, { handData: data, screenName })
+      navigation.navigate(ScreensMap.HandInfoScreen.name, { handData: data, selectedGameType, screenName })
       createGAEvent(GA_EVENT_NAMES.HAND_CARD_CLICKED, { screenName })
     }
     return onHandleHandClick(data)
@@ -312,6 +313,7 @@ export const HandListingCard = (props: HandListingCardProps): JSX.Element => {
       <TagCreationErrorModal
         onUpdateIsTagCreationErrorModalVisible={onUpdateIsTagCreationErrorModalVisible}
         isTagCreationErrorModalVisible={isTagCreationErrorModalVisible}
+        selectedGameType={selectedGameType}
       />
     </>
   )

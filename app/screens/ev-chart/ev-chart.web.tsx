@@ -153,6 +153,12 @@ export const EvChartsScreen: React.FC<IEVChart> = ({ route }) => {
   const sessionEndTime = playerData?.sessionEndTime
 
   const [isExpanded, setIsExpanded] = useState(false)
+  const [isEVchartClicked, setIsEVchartClicked] = useState(false)
+
+  const onClickShrink = (data) => {
+    setIsEVchartClicked(data)
+  }
+
   const onClickExpanded = (value) => {
     navigation.navigate(ScreensMap.FullScreenChart.name, {
       startDate: filters.startDate,
@@ -160,6 +166,8 @@ export const EvChartsScreen: React.FC<IEVChart> = ({ route }) => {
       isTournament,
       handsCount,
       totalSessionsCount,
+      isEVchartClicked,
+      onClickShrink,
       setIsExpanded,
       sessionEndTime
     })
@@ -313,6 +321,7 @@ export const EvChartsScreen: React.FC<IEVChart> = ({ route }) => {
         isExpanded={false}
         isEvChartData={true}
         sessionEndTime={sessionEndTime}
+        isEVchartClicked={isEVchartClicked}
         screenName={GA_SCREEN_NAMES.EV_CHART}
         filterName={GA_FILTER_NAME.ALL_IN_EXPECTED_VALUE}
       />

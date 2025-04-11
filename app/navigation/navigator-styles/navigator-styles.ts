@@ -57,12 +57,12 @@ export const makeTopTabBarScreenOptions = (
     ...MOBILE_SCREEN_OPTIONS,
     tabBarScrollEnabled: false,
     tabBarItemStyle: {
-      width: 222,
+      width: isWeb ? 180 : 222,
       justifyContent: 'start'
     },
     tabBarIndicatorStyle: {
       backgroundColor: colors.tabBarActiveIndicatorColor,
-      marginHorizontal: 32,
+      marginHorizontal: 10,
       width: 160
     }
   }

@@ -21,23 +21,24 @@ interface IHandInfo {
     params: {
       handData?: any
       screenName?: string
+      selectedGameType?: string
     }
   }
   info?: {
     handData?: any
+    selectedGameType?: string
   }
   screenName?: string
 }
 
 export const HandInfo: React.FC<IHandInfo> = (props) => {
   const { route = null, info = null, screenName = '' } = props
-  const { handData } = route?.params || info || {}
+  const { handData, selectedGameType } = route?.params || info || {}
 
   const [replayerData, setReplayerData] = useState({})
   const [fetchingReplayerData, setFetchingReplayerData] = useState(false)
   const [editingTag, setEditingTag] = useState(false)
   const [isTagCreationErrorModalVisible, setIsTagCreationErrorModalVisible] = useState(false)
-
   const fetchHandInfoDetails = async (): Promise<HandInfoDetailsResponse> => {
     const result = await Api.getHandInfoDetails({
       hand_id: handData?.handId || handData?.hand_id,
@@ -141,7 +142,7 @@ export const HandInfo: React.FC<IHandInfo> = (props) => {
       <View style={styles.HandInfoFooter}>
         <CustomTouchableOpacity style={styles.Button} onPress={onAskBaaziBtnPress}>
           <SVGS.RobotIcon fill={colors.palette.lightblue} height={24} width={24} />
-          <Text style={styles.AskBaaziTitle}>Ask Baazi</Text>
+          <Text style={styles.AskBaaziTitle}>Sensei</Text>
         </CustomTouchableOpacity>
         <CustomTouchableOpacity style={[styles.Button, styles.ReplayHandButtonContainer]} onPress={handleHandReplay}>
           {fetchingReplayerData ? (
@@ -162,6 +163,7 @@ export const HandInfo: React.FC<IHandInfo> = (props) => {
       <TagCreationErrorModal
         onUpdateIsTagCreationErrorModalVisible={onUpdateIsTagCreationErrorModalVisible}
         isTagCreationErrorModalVisible={isTagCreationErrorModalVisible}
+        selectedGameType={selectedGameType}
       />
     </View>
   )

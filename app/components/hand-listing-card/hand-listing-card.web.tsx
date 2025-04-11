@@ -62,6 +62,7 @@ interface HandListingCardProps {
   isSelected?: boolean
   customSelectedCardArrow?: object
   customSelectedCardArrowInner?: object
+  selectedGameType?: string
   screenName?: string
 }
 
@@ -85,7 +86,6 @@ export const HandListingCard = (props: HandListingCardProps): JSX.Element => {
     screenName = ''
   } = props
   const {
-    handId,
     startDateTime,
     playerCards,
     tableCards,
@@ -169,7 +169,7 @@ export const HandListingCard = (props: HandListingCardProps): JSX.Element => {
 
   const navigateToHandInfo = () => {
     if (!isWeb) {
-      navigation.navigate(ScreensMap.HandInfoScreen.name, { handData: data })
+      navigation.navigate(ScreensMap.HandInfoScreen.name, { handData: data, selectedGameType })
     }
     return onHandleHandClick(data)
   }

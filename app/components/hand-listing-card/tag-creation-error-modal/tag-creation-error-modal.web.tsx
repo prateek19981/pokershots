@@ -18,6 +18,7 @@ interface TagCreationErrorModalProps {
   isTagCreationErrorModalVisible?: boolean
   onCloseIsTagCreationErrorModalVisible?: () => void
   onOpenReorderModal?: () => void
+  selectedGameType?: string
 }
 
 export const TagCreationErrorModal: React.FC<TagCreationErrorModalProps> = (props) => {

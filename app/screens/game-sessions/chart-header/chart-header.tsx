@@ -40,7 +40,7 @@ export const ProfitLossHeader = (props: IProfitLossHeader) => {
   const disableEvToggle = shouldShowEVToggle(endDate)
 
   return (
-    <View style={[styles.container, !isEvChartData && styles.extendedConatiner, isExpanded && styles.fullScreenContainer]}>
+    <View style={[isExpanded ? styles.containerExpanded : styles.container, !isEvChartData && styles.extendedConatiner, isExpanded && styles.fullScreenContainer]}>
       {/* Header Section */}
       <View style={styles.header}>
         <View>
@@ -56,6 +56,7 @@ export const ProfitLossHeader = (props: IProfitLossHeader) => {
               overlayColor={colors.palette.transparent}
               popover={<Text style={styles.InfoText}>Play at least 5 games to get your skill score</Text>}
               direction={'down'}
+              isExpanded={isExpanded}
             >
               <MaterialIcon name="information-outline" size={16} color={colors.palette.grey909} />
             </Tooltip>
@@ -134,7 +135,7 @@ export const ProfitLossHeader = (props: IProfitLossHeader) => {
             <View style={styles.evChartToggleContainer}>
               <Text style={[styles.evChartText, disableEvToggle && styles.disabledEvChart]}>EV Chart</Text>
               <CheckBox
-                checkedIcon={<Icon name={'checkbox-checked'} size={20} color={colors.palette.blue04} />}
+                checkedIcon={<Icon name={'checkbox-checked'} size={20} color={colors.palette.blue06} />}
                 uncheckedIcon={
                   <Icon name={'checkbox-unchecked'} size={20} color={ colors.palette.gre7A7} />
                 }

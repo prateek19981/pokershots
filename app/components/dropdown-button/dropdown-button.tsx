@@ -9,6 +9,7 @@ import { colors } from '../../theme'
 import { uuid } from 'expo-modules-core'
 import { CustomTouchableOpacity } from '../custom-touchable-opacity'
 import { SVGS } from '@poker-shots/assets'
+import { getIsWeb } from '@poker-shots/utils'
 
 interface DropdownData {
   key: string
@@ -25,11 +26,13 @@ interface AnimatedDropdownButtonProps {
   filterDetails: any
   isGraphQL?: boolean
   applyFilter?: (filter: { [key: string]: any }) => void
+  selectedType?: any
+  CustomHeight?: any
 }
 
 const customProps = {
-  dropDownHeight: 'auto',
-  dropDownWidth: 190
+  dropDownHeight: getIsWeb() ? 100 : 200,
+  dropDownWidth: 160
 }
 
 export const DropdownButton = (props: AnimatedDropdownButtonProps) => {
@@ -41,7 +44,9 @@ export const DropdownButton = (props: AnimatedDropdownButtonProps) => {
     icon = '',
     iconStyle,
     filterDetails = {},
-    applyFilter = null
+    applyFilter = null,
+    selectedType,
+    CustomHeight
   } = props
   const [form, setForm] = useState<any>(cloneDeep(filterDetails))
   const [isSelected, setIsSelected] = useState(false)
@@ -60,12 +65,20 @@ export const DropdownButton = (props: AnimatedDropdownButtonProps) => {
   const renderPopover = () => (
     <View style={styles.DropDownContentContainer}>
       {dropDownData.map(({ key, title, label }, index) => {
-        const isSelected = form[key]
+        const isSelectedOption = form[key] || selectedType === key
+        const isFirstOption = index === 0
+        const isLastOption = dropDownData.length - 1 === index
+
         return (
           <CustomTouchableOpacity
             key={`key-${index}`}
-            style={styles.DropDownItem}
-            onPress={() => onPressApplyFilter(true, isSelected, key)}
+            style={[
+              styles.DropDownItem,
+              isSelectedOption && styles.selectedContainer,
+              isFirstOption && styles.selectedTopContainer,
+              isLastOption && styles.selectedBottomContainer
+            ]}
+            onPress={() => onPressApplyFilter(true, isSelectedOption, key)}
           >
             <Text style={styles.SelectionTitle}>{title}</Text>
           </CustomTouchableOpacity>
@@ -78,15 +91,15 @@ export const DropdownButton = (props: AnimatedDropdownButtonProps) => {
     <Tooltip
       ref={tooltipRef}
       skipAndroidStatusBar={true}
+      height={CustomHeight || customProps.dropDownHeight}
+      width={customProps.dropDownWidth}
+      backgroundColor="#FFF"
       containerStyle={styles.DropDownContainer}
-      backgroundColor={colors.palette.blue04}
       overlayColor={colors.palette.transparent}
       popover={renderPopover()}
       closeOnlyOnBackdropPress={true}
-      height={customProps.dropDownHeight}
-      width={customProps.dropDownWidth}
-      onOpen={() => setIsSelected(true)}
       onClose={() => setIsSelected(false)}
+      onOpen={() => setIsSelected(true)}
     >
       <View key={'button-' + index} style={[styles.ButtonBorder, styles.ButtonBorderNormal, styles.ButtonBorderSelected]}>
         {icon ? <CustomImage source={icon} style={[styles.FilterIconStyle, iconStyle]} /> : null}

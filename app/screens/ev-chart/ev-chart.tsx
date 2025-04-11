@@ -127,6 +127,11 @@ export const EvChartsScreen: React.FC<IEVChart> = ({ route }) => {
   const { filters, setFilterType, playerData, isLoading } = usePokerShotSummaryFilter()
   const sessionEndTime = playerData?.sessionEndTime
   const [isExpanded, setIsExpanded] = useState(false)
+  const [isEVchartClicked, setIsEVchartClicked] = useState(false)
+
+  const onClickShrink = (data) => {
+    setIsEVchartClicked(data)
+  }
 
   const onClickExpanded = (value) => {
     navigation.navigate(ScreensMap.FullScreenChart.name, {
@@ -134,9 +139,11 @@ export const EvChartsScreen: React.FC<IEVChart> = ({ route }) => {
       endDate: filters.endDate,
       isTournament,
       handsCount,
+      isEVchartClicked,
       totalSessionsCount,
       setIsExpanded,
       isEvChartData: true,
+      onClickShrink,
       sessionEndTime
     })
     setIsExpanded(value)
@@ -304,6 +311,7 @@ export const EvChartsScreen: React.FC<IEVChart> = ({ route }) => {
         isExpanded={false}
         isEvChartData={true}
         sessionEndTime={sessionEndTime}
+        isEVchartClicked={isEVchartClicked}
         screenName={GA_SCREEN_NAMES.EV_CHART}
         filterName={GA_FILTER_NAME.ALL_IN_EXPECTED_VALUE}
       />

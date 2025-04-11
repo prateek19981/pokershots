@@ -84,8 +84,11 @@ export const AnalyseTaggedHands = () => {
   const [selectedSortCategory, setSelectedSortCategory] = useState<SORT_CATEGORIES>(SORT_CATEGORIES.OLDEST_TO_LATEST)
   const [selectedGameType, setSelectedGameType] = useState('cashgame')
   const [selectedFilter, setSelectedFilter] = useState<string[]>([ALL_FILTER.name])
+  const [isDataLoading, setIsDataLoading] = useState(false)
   const sortingModalRef = useRef(null)
   const navigation = useNavigation()
+
+  const isFilterChanged = JSON.stringify(selectedSortCategory) !== JSON.stringify('Oldest to latest')
   const isWeb = getIsWeb()
 
   const fetchAnalyzedTaggedHandsFilters = async (): Promise<AnalyzedTaggedHandsFilterResponse> => {
@@ -135,15 +138,25 @@ export const AnalyseTaggedHands = () => {
 
   const totalHands = getAnalyzedTaggedHandsData.length
 
-  const renderItem = useCallback(({ item, index }): React.ReactElement => {
-    const isLastItem = index === getAnalyzedTaggedHandsData.length - 1
-    if (!item) return <></>
-    return (
-      <View style={isLastItem ? styles.LastItemContainer : undefined}>
-        <HandListingCard data={item} showHandPlayIcon={true} isWeb={isWeb} screenName={GA_SCREEN_NAMES.ANALYSE_TAGGED_HANDS} />
-      </View>
-    )
-  }, [])
+  const renderItem = useCallback(
+    (tagsData, isTagsDataLoading) =>
+      ({ item, index }): React.ReactElement => {
+        const isLastItem = index === tagsData.length - 1
+        if (!item) return <></>
+        return (
+          <View style={isLastItem && !isTagsDataLoading ? styles.LastItemContainer : undefined}>
+            <HandListingCard
+              data={item}
+              showHandPlayIcon={true}
+              isWeb={isWeb}
+              selectedGameType={selectedGameType}
+              screenName={GA_SCREEN_NAMES.ANALYSE_TAGGED_HANDS}
+            />
+          </View>
+        )
+      },
+    []
+  )
 
   const onSortingModalShow = useRef(() => {
     sortingModalRef.current?.show()
@@ -193,16 +206,27 @@ export const AnalyseTaggedHands = () => {
       )}
       <View style={styles.HandsAndSortButtonContainer}>
         <Text style={styles.HandsText}>{`${AnalyseTaggedHandsStatic.HandsText} (${totalHands})`}</Text>
-        <SortingModalButton selectedSortCategory={selectedSortCategory} onSortingModalShow={onSortingModalShow} />
+        <SortingModalButton
+          selectedSortCategory={selectedSortCategory}
+          onSortingModalShow={onSortingModalShow}
+          isFilterChanged={isFilterChanged}
+        />
       </View>
     </>
   )
 
   const renderFooterComponent = useCallback(() => {
     if (isHandsLoading) {
+      setIsDataLoading(true)
       return <ListShimmerCardLoader />
     }
-    if (!isHandsLoading && hasNextPage) return <ListShimmerCardLoader />
+    if (!isHandsLoading && hasNextPage) {
+      setIsDataLoading(true)
+      return <ListShimmerCardLoader />
+    }
+    if (!isHandsLoading && !hasNextPage) {
+      setIsDataLoading(false)
+    }
   }, [hasNextPage, isHandsLoading])
 
   const transformAnalyzedTaggedHandsFilters = useMemo(() => {
@@ -247,7 +271,7 @@ export const AnalyseTaggedHands = () => {
         <CustomFlashList
           estimatedItemSize={HAND_SESSION_ITEM_HEGHT}
           data={getAnalyzedTaggedHandsData}
-          renderItem={renderItem}
+          renderItem={renderItem(getAnalyzedTaggedHandsData, isDataLoading)}
           onEndReached={onEndReachedHandListing}
           onEndReachedThreshold={0.5}
           keyExtractor={keyExtractor}

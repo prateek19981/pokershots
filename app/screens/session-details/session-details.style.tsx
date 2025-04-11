@@ -9,6 +9,11 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.white
   },
 
+  ActiveFilterText: {
+    color: colors.palette.blue67,
+    fontWeight: '500'
+  },
+
   SessionContainer: {
     backgroundColor: colors.screenBackgroundColorHigh,
     padding: 16
@@ -75,6 +80,18 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.greyF2,
     borderRadius: 8,
     borderColor: colors.palette.greyBDB
+  },
+
+  ActiveFilterButton: {
+    height: 32,
+    paddingHorizontal: 10,
+    justifyContent: 'center',
+    alignItems: 'center',
+    flexDirection: 'row',
+    borderWidth: 1,
+    backgroundColor: colors.palette.blueF4,
+    borderRadius: 8,
+    borderColor: colors.palette.blueC67
   },
 
   FilterTitle: {

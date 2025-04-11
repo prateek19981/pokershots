@@ -14,6 +14,7 @@ import { ScreensMap, RootStackParamList } from '@poker-shots/constants'
 import { NativeStackNavigationProp } from '@react-navigation/native-stack'
 import { ListShimmerCardLoader } from '@poker-shots/components'
 import { ProfitLossChart } from '../game-sessions/profit-loss-charts'
+import { GAME_TYPES } from '../analyse-tagged-hands/analyse-tagged-hands.props'
 import { GA_SCREEN_NAMES } from '../../utils/ga-events'
 
 const HAND_SESSION_ITEM_HEIGHT = 178
@@ -82,10 +83,14 @@ const HANDS_PAGE_SIZE = 10
 
 export const SessionDetails: React.FC = () => {
   const { selectedValue, ModalComponent, openModal } = useSelectionModal({ options: FILTER_MODAL_OPTIONS, title: 'Select to Sort' })
+
+  const isFilterChanged = JSON.stringify(selectedValue) !== JSON.stringify('OLDEST_TO_LATEST')
+
   const route = useRoute() as SessionDetailsParams
   const [isEVchartClicked, setIsEVchartClicked] = useState(false)
   const { isTournament, sessionData: stringifiedSessionData, start_date, end_date, sessionEndTime } = route.params || {}
   const [isExpanded, setIsExpanded] = useState(false)
+  const [isDataLoading, setIsDataLoading] = useState(false)
   const isWeb = getIsWeb()
   type NavigationType = NativeStackNavigationProp<RootStackParamList, 'SessionDetails'>
   const navigation = useNavigation<NavigationType>()
@@ -168,14 +173,24 @@ export const SessionDetails: React.FC = () => {
     return handsListPages?.pages?.[0]?.rec_count || ''
   }, [isTournament, tournamentHandsListPages, handsListPages])
 
-  const renderHandItem = useCallback(({ item, index }: { item: HandRecord; index: number }): React.ReactElement => {
-    const isLastItem = index === handsListData.length - 1
+  const selectedGameType = isTournament ? GAME_TYPES.TOURNAMENT : GAME_TYPES.CASH_GAME
+
+  const renderHandItem = useCallback((data, isDataFetching) => ({ item, index }: { item: HandRecord; index: number }): React.ReactElement => {
+    const isLastItem = index === data.length - 1
+
     if (!item) return <></>
 
     const handData = transformHandData(item)
     return (
-      <View style={[styles.HandListItem, isLastItem && styles.LastItemContainer]}>
-        <HandListingCard data={handData} showHandPlayIcon={true} isWeb={isWeb} isTournament={isTournament} screenName={screenName} />
+      <View style={[styles.HandListItem, isLastItem && !isDataFetching && styles.LastItemContainer]}>
+        <HandListingCard
+          data={handData}
+          showHandPlayIcon={true}
+          isWeb={isWeb}
+          isTournament={isTournament}
+          selectedGameType={selectedGameType}
+          screenName={screenName}
+        />
       </View>
     )
   }, [])
@@ -184,8 +199,8 @@ export const SessionDetails: React.FC = () => {
     <View style={styles.HeaderContainer}>
       <Text style={styles.HeaderTitle}>{`Hands ${count ? `(${count})` : ''}`}</Text>
       <CustomTouchableOpacity onPress={openModal}>
-        <View style={styles.FilterButton}>
-          <Text style={styles.FilterTitle}>{FILTER_MODAL_OPTIONS.find((el) => el.value === selectedValue)?.label}</Text>
+        <View style={[styles.FilterButton, isFilterChanged && styles.ActiveFilterButton]}>
+          <Text style={[styles.FilterTitle, isFilterChanged && styles.ActiveFilterText]}>{FILTER_MODAL_OPTIONS.find((el) => el.value === selectedValue)?.label}</Text>
           <AntDesign size={16} name="down" />
         </View>
       </CustomTouchableOpacity>
@@ -212,9 +227,16 @@ export const SessionDetails: React.FC = () => {
 
   const renderFooterComponent = useCallback(() => {
     if (isHandsListLoading || isTournamentHandsListLoading) {
+      setIsDataLoading(true)
       return <ListShimmerCardLoader />
     }
-    if ((!isHandsListLoading && hasNextPage) || (!isTournamentHandsListLoading && hasTournamentNextPage)) return <ListShimmerCardLoader />
+    if ((!isHandsListLoading && hasNextPage) || (!isTournamentHandsListLoading && hasTournamentNextPage)) {
+      setIsDataLoading(true)
+      return <ListShimmerCardLoader />
+    }
+    if ((!isHandsListLoading && !hasNextPage) || (!isTournamentHandsListLoading && !hasTournamentNextPage)) {
+      setIsDataLoading(false)
+    }
   }, [hasNextPage, isHandsListLoading, hasTournamentNextPage, isTournamentHandsListLoading])
 
   const onClickShrink = (data) => {
@@ -234,7 +256,8 @@ export const SessionDetails: React.FC = () => {
       shouldShowHandsLabel: true,
       isEVchartClicked: isEvChart,
       onClickShrink,
-      sessionEndTime
+      sessionEndTime,
+      graphType: 'hands'
     })
     setIsExpanded(value)
   }
@@ -266,7 +289,7 @@ export const SessionDetails: React.FC = () => {
     <CustomFlashList
       estimatedItemSize={HAND_SESSION_ITEM_HEIGHT}
       data={handsListData}
-      renderItem={renderHandItem}
+      renderItem={renderHandItem(handsListData, isDataLoading)}
       onEndReached={onEndReachedHandListing}
       onEndReachedThreshold={0.5}
       keyExtractor={(item, index): string => `${item?._index}_${index}`}

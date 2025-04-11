@@ -9,7 +9,7 @@ export const styles = StyleSheet.create({
     alignItems: 'center'
   } as ViewStyle,
   ModalInputFocused: {
-    borderColor: colors.palette.blue04
+    borderColor: colors.palette.blue67
   } as ViewStyle,
 
   FlexCardsContainer: {

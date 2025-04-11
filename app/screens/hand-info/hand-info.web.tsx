@@ -10,15 +10,16 @@ import { HandInfoDetailsResponse } from '../../types/hand-info-details.type'
 import { FloatingHelpButton } from '../../navigation/app-navigator'
 import { useChatbotStore } from '../../store/chatbot-store'
 import { AskBaaziScreen } from '../ask-baazi'
-
 interface IHandInfo {
   route?: {
     params: {
       handData?: any
+      selectedGameType?: any
     }
   }
   info?: {
     handData?: any
+    selectedGameType?: any
   }
   screenName?: string
 }
@@ -42,7 +43,7 @@ export const HandInfo: React.FC<IHandInfo> = (props) => {
   }
 
   const { data, isLoading, isError } = useQuery<HandInfoDetailsResponse>({
-    queryKey: [`hand-info-details-${handData?.handId}-${selectedSortCategory}`],
+    queryKey: [`hand-info-details-${handData?.handId || handData?.hand_id}-${selectedSortCategory}`],
     queryFn: fetchHandInfoDetails
   })
 
@@ -56,7 +57,7 @@ export const HandInfo: React.FC<IHandInfo> = (props) => {
     data: 'analyse hand',
     intent: 'analyze_hand',
     intentParams: {
-      hand_id: handData?.hand_id,
+      hand_id: handData?.handId || handData?.hand_id,
       user_id: AppConfig.userId
     },
     type: CHAT_TYPE.TEXT

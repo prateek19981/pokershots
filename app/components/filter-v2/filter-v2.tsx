@@ -21,6 +21,7 @@ type FilterComponentProps = {
   containerStyle?: ViewStyle
   selectedGameType?: string
   onGameTypeChange?: (type: string) => void
+  shouldShowGameTypeDropdown?: boolean
 }
 
 const GAME_TYPE_OPTIONS = [
@@ -41,7 +42,8 @@ export const FilterComponent: React.FC<FilterComponentProps> = (props) => {
     activeFilter,
     selectedGameType,
     containerStyle,
-    onGameTypeChange
+    onGameTypeChange,
+    shouldShowGameTypeDropdown = true
   } = props
 
   const [selectedFilters, setSelectedFilters] = useState<string[]>([])
@@ -81,15 +83,17 @@ export const FilterComponent: React.FC<FilterComponentProps> = (props) => {
   return (
     <CardView style={[styles.Container, containerStyle]}>
       {!!fixedComponent && fixedComponent}
-      <View style={styles.DropDownContainer}>
+      {shouldShowGameTypeDropdown && <View style={styles.DropDownContainer}>
         <DropdownButton
           index={0}
           displayTitle={selectedGameType && selectedGameType === 'tournament' ? 'Tournament' : 'Cash Game'}
           dropDownData={GAME_TYPE_OPTIONS}
           filterDetails={gameTypeFilter}
           applyFilter={handleGameTypeChange}
+          selectedType={selectedGameType}
+          CustomHeight="auto"
         />
-      </View>
+      </View>}
 
       <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.ScrollContainer}>
         {filterItems?.map((filter: FilterOptions) => (

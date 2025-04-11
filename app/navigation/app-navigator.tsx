@@ -18,6 +18,7 @@ import { Device } from '@poker-shots/utils'
 import { SVGS } from '../assets/svgs'
 import Sidebar from './sidebar'
 import { useChatbotStore } from '../store/chatbot-store'
+import { jwtDecode } from 'jwt-decode'
 import { createGAEvent, GA_EVENT_NAMES } from '../utils/ga-events'
 
 // Bottom Tab Navigator
@@ -68,7 +69,7 @@ export const FloatingHelpButton = ({ marginBottom, screenName = '' }) => {
       <View style={styles.helpButtonIcon}>
         <SVGS.RobotIcon width={24} height={24} />
       </View>
-      {Device.isWeb && <Text style={styles.helpButtonText}>Ask Baazi</Text>}
+      {Device.isWeb && <Text style={styles.helpButtonText}>Sensei</Text>}
     </CustomTouchableOpacity>
   )
 }
@@ -215,10 +216,15 @@ export const AppNavigator = ({ initPokerStack }: { initPokerStack: boolean }) =>
 export const RootRoutes = () => {
   const [appLoaded, setAppLoaded] = useState(false)
   const [token, setToken] = useState('')
+  const [userId, setUserId] = useState('')
+  console.log({userId})
   useFonts(fontSources)
 
   const handleAuthTokenEvent = (event) => {
+    console.log('inside event', event)
     if (event.data !== 'undefined' && event.data.authToken) {
+      console.log('event.data.authToken', event.data.authToken)
+      localStorage.setItem('authToken', event.data.authToken)
       setToken(event.data.authToken)
     }
   }
@@ -232,12 +238,25 @@ export const RootRoutes = () => {
       window.removeEventListener('message', handleAuthTokenEvent)
     }
   }, [])
+  let authToken = ''
 
   useEffect(() => {
-    let authToken = ''
+    console.log('insdie useeffetc')
+    if (token)
+    {
+      const decoded = jwtDecode(token)
+      console.log('decoded', decoded)
+      setUserId(decoded.user_id)
+
+    }
+  }, [token])
+
+  useEffect(() => {
     if (Device.isWeb) {
       const params = new URLSearchParams(window.location.search)
       authToken = params.get('authToken') || ''
+      localStorage.setItem('authToken', authToken)
+      setToken(authToken)
     }
 
     const initialise = async () => {
@@ -247,7 +266,9 @@ export const RootRoutes = () => {
     }
     if (authToken || !Device.isWeb) {
       initialise()
+
     }
+
   }, [])
 
   if (appLoaded) {
@@ -260,8 +281,9 @@ export const RootRoutes = () => {
               config: WebRoutesConfig
             }}
           >
-            <AppNavigator initPokerStack />
+            <AppNavigator initPokerStack webToken={authToken}/>
           </NavigationContainer>
+
         </GestureHandlerRootView>
       </QueryClientProvider>
     )

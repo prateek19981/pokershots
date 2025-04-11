@@ -1,0 +1,12 @@
+  
+  .CurrentComp {
+    flex: 1;
+    height: 100%;
+  }
+
+  .fullHeight{
+    min-height: 88vh;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }

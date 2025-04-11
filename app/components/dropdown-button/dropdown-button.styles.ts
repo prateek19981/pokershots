@@ -7,9 +7,14 @@ export const styles = StyleSheet.create({
     zIndex: 1,
     flexDirection: 'row',
     height: 48,
-    alignItems: 'center',
-    backgroundColor: colors.palette.transparent
+    alignItems: 'center'
   } as ViewStyle,
+
+  selectedContainer: {
+    backgroundColor: colors.palette.blueF4
+  },
+  selectedTopContainer: {borderTopLeftRadius: 12, borderTopRightRadius: 12},
+  selectedBottomContainer: {borderBottomLeftRadius: 12, borderBottomRightRadius: 12},
 
   ContainerNoViewAll: {
     marginLeft: -16
@@ -157,11 +162,19 @@ export const styles = StyleSheet.create({
     alignItems: 'center'
   },
 
-  DropDownContainer: {} as ViewStyle,
+  DropDownContainer: {
+    padding: 0
+  } as ViewStyle,
 
   DropDownContentContainer: {
-    // justifyContent: 'flex-start',
-    // alignItems: 'flex-start',
+    backgroundColor: '#FFF',
+    borderRadius: 12,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.1,
+    shadowRadius: 10,
+    elevation: 5, // For Android shadow
+    width: 160
   } as ViewStyle,
 
   DropDownText: {
@@ -171,10 +184,10 @@ export const styles = StyleSheet.create({
   } as TextStyle,
 
   DropDownItem: {
-    flexDirection: 'row',
-    justifyContent: 'flex-start',
-    alignItems: 'center',
-    paddingVertical: 8
+    paddingVertical: 16,
+    paddingHorizontal: 16,
+    borderBottomWidth: 1,
+    borderBottomColor: 'rgba(158, 158, 158, 0.24)'
   } as ViewStyle,
 
   CheckBoxContainerStyle: {
@@ -186,8 +199,8 @@ export const styles = StyleSheet.create({
 
   SelectionTitle: {
     fontSize: 14,
-    fontWeight: '500',
-    color: colors.palette.white,
+    fontWeight: '400',
+    color: colors.palette.black212,
     marginLeft: 8
   } as TextStyle,
 

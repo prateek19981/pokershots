@@ -42,7 +42,8 @@ export const PokerShotHome: FC<PokerShotsHomeProps> = (props) => {
       skillScore: Math.floor(data?.user_skill_score?.skill_score ?? 0),
       skillScoreRank: Math.floor(data?.user_skill_score?.skill_score_rank ?? 0),
       scoreDiff: data?.user_skill_score?.score_diff || 0,
-      rankDiff: data?.user_skill_score?.rank_diff || 0
+      rankDiff: data?.user_skill_score?.rank_diff || 0,
+      user_id: data?.user_id
     }),
     [data]
   )
@@ -87,8 +88,9 @@ export const PokerShotHome: FC<PokerShotsHomeProps> = (props) => {
     <>
       <View style={styles.container}>
         {!getIsWeb() && <ProfileHeader userDetails={userDetails} />}
-        <PokerShotsHomeNavigator tabs={tabs} tabName={tabName} />
         {getIsWeb() && <OverViewHeader userDetails={userDetails} />}
+        <PokerShotsHomeNavigator tabs={tabs} tabName={tabName} />
+
       </View>
     </>
   )

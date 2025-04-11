@@ -72,7 +72,8 @@ export const styles = StyleSheet.create({
     shadowOpacity: 0.2,
     shadowRadius: 5,
     zIndex: 999,
-    shadowOffset: { width: 0, height: 5 }
+    shadowOffset: { width: 0, height: 5 },
+    marginRight: 10
   },
 
   helpButtonIcon: {

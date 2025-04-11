@@ -36,6 +36,7 @@ interface TooltipProps {
   closeOnlyOnBackdropPress?: boolean
   children: React.ReactNode
   ref?: Ref<TooltipRef>
+  isExpanded?: boolean
 }
 
 export const Tooltip: FC<TooltipProps> = memo(
@@ -64,7 +65,8 @@ export const Tooltip: FC<TooltipProps> = memo(
       onClose,
       onOpen,
       statusBarTranslucent,
-      direction = 'auto'
+      direction = 'auto',
+      isExpanded = false
     } = props
 
     const Triangle = ({ style, isDown }): JSX.Element => (
@@ -162,12 +164,12 @@ export const Tooltip: FC<TooltipProps> = memo(
       if (elementHeight > 0 || elementWidth > 0) {
         return (
           <View
-            style={{
+            style={[{
               ...styles.DefaultAbsoluteStyle,
               zIndex: Device.isAndroid ? 0 : 10,
               top: pastMiddleLine ? yOffset - 13 : yOffset + elementHeight - 2,
               [I18nManager.isRTL ? 'right' : 'left']: xOffset + getElementVisibleWidth(elementWidth, xOffset, Device.screenWidth) / 2 - 7.5
-            }}
+            }, isExpanded && styles.ExpandIconArrowStyle]}
           >
             <Triangle style={[{ borderBottomColor: pointerColor || backgroundColor }, styles.BorderColor]} isDown={pastMiddleLine} />
           </View>
@@ -218,12 +220,13 @@ export const Tooltip: FC<TooltipProps> = memo(
       }
 
       const tooltipStyle = getTooltipStyle()
+
       if (tooltipStyle) {
         return (
           <View>
             {/* {renderHighlightedButton()} */}
             {withPointer && renderPointer(tooltipStyle.top)}
-            <View style={tooltipStyle} testID="tooltipPopoverContainer">
+            <View style={[tooltipStyle,  isExpanded && styles.ExpandIconStyle]}>
               {popover}
             </View>
           </View>

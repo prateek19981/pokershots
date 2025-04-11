@@ -54,7 +54,7 @@ const ListingCard = ({ data }: { data: SearchListingProps }): JSX.Element => {
     }
     return (
       <View style={styles.TopRanks}>
-        <Text numberOfLines={1} style={styles.Rank}>
+        <Text style={styles.Rank}>
           {rank}
         </Text>
       </View>

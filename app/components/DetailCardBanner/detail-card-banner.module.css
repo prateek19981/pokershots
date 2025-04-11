@@ -12,7 +12,7 @@
 .BannerContentContainer
 {
     display: flex;
-    flex-direction: column;
+    flex-direction: row;
     justify-content: space-between;
     align-items: center;
     width:100%;
@@ -29,4 +29,20 @@
     flex-direction: column;
     align-items: 'flex-start';
     gap: 8px
+  }
+
+  .BannerButton{
+    margin-top: 10px;
+    background-color: white;
+    border-radius: 100px;
+    padding:10
+  }
+
+  .BannerContentContainerTournament
+  {
+    display:flex;
+    flex-direction: column;
+    height:100%;
+    width:100%;
+    background-color: rgba(194, 114, 21, 0.04);
   }
