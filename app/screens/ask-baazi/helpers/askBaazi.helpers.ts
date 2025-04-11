@@ -4,7 +4,7 @@ import { AppConfig } from '@poker-shots/services'
 import { coreEnv } from '../../../config/env.prod.ts'
 
 const DEFAULT_API_PARAMS = {
-  user_id: AppConfig.userId,
+  user_id: 804402,
   hand_type: 'cash'
 }
 
@@ -34,12 +34,19 @@ export const createChatData = (data = {}, sender, selectedItemDetails) => {
   return chatData
 }
 
-const getUpdatedParams = selectedItemDetails => selectedItemDetails?.onSelectionProps?.params ? {...selectedItemDetails?.onSelectionProps?.params, ...DEFAULT_API_PARAMS} : DEFAULT_API_PARAMS
+const getUpdatedParams = (selectedItemDetails, initialParamsToPass = {}) => {
+  if (selectedItemDetails?.onSelectionProps?.params) {
+    return {...selectedItemDetails?.onSelectionProps?.params, ...DEFAULT_API_PARAMS, ...initialParamsToPass}
+  } else {
+    return {...DEFAULT_API_PARAMS, ...initialParamsToPass}
+  }
+}
 
 export const generateMessagesToAdd = async ({
   apiUrl = '',
   selectedItemDetails,
-  accessToken
+  accessToken,
+  initialParamsToPass
 }: {
   apiUrl?: string
   selectedItemDetails: any
@@ -48,7 +55,7 @@ export const generateMessagesToAdd = async ({
 }): Promise<any[]> => {
   if (apiUrl || (!selectedItemDetails || !selectedItemDetails.answer)) {
     const urlToCall = apiUrl || selectedItemDetails?.onSelectionProps?.next_url
-    const params = getUpdatedParams(selectedItemDetails)
+    const params = getUpdatedParams(selectedItemDetails, initialParamsToPass)
     const { data: apiResponse } = await axios.get(`${coreEnv.API_BASE_URL}${urlToCall}`, {
       headers: {
         Authorization: `Bearer ${accessToken}`
