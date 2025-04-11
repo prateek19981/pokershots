@@ -16,7 +16,6 @@ import { HandListingCardsModal } from './components/handListingCardsModal/HandLi
 import { CHAT_TYPE } from './constants.ts'
 import { isWeb } from 'react-native-reanimated/src/reanimated2/PlatformChecker.ts'
 import { useWebSocket } from '../../components/web-socket-provider/useWebSocket.tsx'
-import { getIsWeb } from '@poker-shots/utils'
 interface Props {
   route?: ObjectType
   askQuery?: ObjectType
@@ -64,7 +63,7 @@ export const AskBaaziScreen: React.FC<Props> = ({ route,  initialUrl = '/v1/sens
 
   const onChatItemClick = (item) => {
     closeHandHistoryModal()
-    handleSend({selectedItemDetails: item})
+    handleSend({selectedItemDetails: item, streamingMessage: streamingMessage, setStreamingMessages})
     i++
   }
 

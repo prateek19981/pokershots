@@ -46,7 +46,9 @@ export const generateMessagesToAdd = async ({
   apiUrl = '',
   selectedItemDetails,
   accessToken,
-  initialParamsToPass
+  initialParamsToPass,
+  streamingMessage,
+  setStreamingMessage
 }: {
   apiUrl?: string
   selectedItemDetails: any
@@ -63,12 +65,21 @@ export const generateMessagesToAdd = async ({
       params: params
     })
 
+    let streamedDataMessage
+    if (streamingMessage && streamingMessage.length > 0) {
+      streamedDataMessage = {data: streamingMessage, sender: SENDER_TYPE.bot, type: CHAT_TYPE.MARK_DOWN_TEXT}
+      setStreamingMessage([])
+    }
+
     const selectedProps = selectedItemDetails?.onSelectionProps?.next_url
       ? createChatData(selectedItemDetails?.onSelectionProps, SENDER_TYPE.user, selectedItemDetails)
       : null
 
     const chatMessage = createChatData(apiResponse?.response?.data, SENDER_TYPE.bot)
 
+    if (streamedDataMessage)  {
+      return [streamedDataMessage, selectedProps, { ...chatMessage }]
+    }
     return selectedProps ? [selectedProps, { ...chatMessage }] : [chatMessage]
   } else {
     const selectedProps = {
