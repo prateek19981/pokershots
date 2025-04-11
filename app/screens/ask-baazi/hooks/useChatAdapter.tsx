@@ -6,6 +6,7 @@ import { HomeTrayList } from '../components/homeTray/HomeTrayList'
 import { View } from 'react-native'
 import { styles } from './useChatAdapter.styles'
 import { HandCard } from '../components/hand-card'
+import Markdown from 'react-native-markdown-display'
 
 // This is a regular function, not a component, so no hooks are used
 export const renderChatItem = ({chatItemData, onChatItemClick, typeOfMessage }) => {
@@ -36,6 +37,8 @@ export const renderChatItem = ({chatItemData, onChatItemClick, typeOfMessage }) 
       return <View style={styles.HomeTrayList}><HomeTrayList details={data} title={title} onChatItemClick={onChatItemClick}/></View>
     case CHAT_TYPE.CARD:
       return <HandCard data={data}/>
+    case CHAT_TYPE.MARK_DOWN_TEXT:
+      return <Markdown>{data}</Markdown>
     default:
       return null
   }

@@ -4,7 +4,8 @@ export enum CHAT_TYPE {
   'PLAIN_TEXT' = 'PLAIN_TEXT',
   'HOME_TRAY' = 'HOME_TRAY',
   'BOTTOM_SHEET' = 'BOTTOM_SHEET',
-  'CARD' = 'CARD'
+  'CARD' = 'CARD',
+  'MARK_DOWN_TEXT' = 'MARK_DOWN_TEXT'
 }
 
 export enum SENDER_TYPE {
