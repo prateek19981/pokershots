@@ -6,8 +6,7 @@ import { HomeTrayList } from '../components/homeTray/HomeTrayList'
 import { View } from 'react-native'
 import { styles } from './useChatAdapter.styles'
 import { HandCard } from '../components/hand-card'
-import Markdown from 'react-native-markdown-display'
-import PulsatingDot from '../../hand-info/components/chat-loading/chat-loading'
+import {MarkdownMessageWithDot} from '../components/MarkDownMessageWithLoading'
 import { useState } from 'react'
 
 // This is a regular function, not a component, so no hooks are used
@@ -15,15 +14,6 @@ export const renderChatItem = ({chatItemData, onChatItemClick, typeOfMessage }) 
 
   const { type: messageType, data, sender, title } = chatItemData ?? {}
   const type = typeOfMessage || messageType
-  const [showPulsatingDot, setShowPulsatingDot] = useState(true)
-
-  useEffect(() => {
-    setTimeout(() => {
-      setShowPulsatingDot(false)
-
-    }, 7000)
-
-  }, [])
 
   switch (type) {
     case CHAT_TYPE.OPTIONS_CARD:
@@ -49,12 +39,7 @@ export const renderChatItem = ({chatItemData, onChatItemClick, typeOfMessage }) 
     case CHAT_TYPE.CARD:
       return <HandCard data={data}/>
     case CHAT_TYPE.MARK_DOWN_TEXT:
-      return (<MessageBubble sender={sender}>
-        <>
-          <Markdown>{data}</Markdown>
-          { showPulsatingDot && <PulsatingDot />}
-        </>
-      </MessageBubble>)
+      return <MarkdownMessageWithDot sender={sender} data={data}/>
     default:
       return null
   }
