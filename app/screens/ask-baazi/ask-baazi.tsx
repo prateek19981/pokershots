@@ -83,7 +83,7 @@ export const AskBaaziScreen: React.FC<Props> = ({ route,  initialUrl = '/v1/sens
         onContentSizeChange={() => scrollViewRef.current?.scrollToEnd({ animated: true })}
       >
         {renderChatItems(messages, updateModalState, onChatItemClick )}
-        {streamingMessage &&
+        {streamingMessage && streamingMessage.length > 0 &&
           renderChatItem(
             {
               chatItemData: {data: streamingMessage.join('')},
