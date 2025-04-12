@@ -65,6 +65,8 @@ export const generateMessagesToAdd = async ({
       params: params
     })
 
+    console.log('inside api response', apiResponse)
+
     let streamedDataMessage
     if (streamingMessage && streamingMessage.length > 0) {
       streamedDataMessage = {data: streamingMessage, sender: SENDER_TYPE.bot, type: CHAT_TYPE.MARK_DOWN_TEXT}
@@ -75,13 +77,21 @@ export const generateMessagesToAdd = async ({
       ? createChatData(selectedItemDetails?.onSelectionProps, SENDER_TYPE.user, selectedItemDetails)
       : null
 
-    const chatMessage = createChatData(apiResponse?.response?.data, SENDER_TYPE.bot)
+    let chatMessage
+    if (apiResponse?.response?.data?.[0]?.message !== 'Streaming completed') {
+      chatMessage = createChatData(apiResponse?.response?.data, SENDER_TYPE.bot)
+    }
 
     if (streamedDataMessage)  {
       return [streamedDataMessage, selectedProps, { ...chatMessage }]
     }
     return selectedProps ? [selectedProps, { ...chatMessage }] : [chatMessage]
   } else {
+    let streamedDataMessage
+    if (streamingMessage && streamingMessage.length > 0) {
+      streamedDataMessage = {data: streamingMessage, sender: SENDER_TYPE.bot, type: CHAT_TYPE.MARK_DOWN_TEXT}
+      setStreamingMessage([])
+    }
     const selectedProps = {
       ...selectedItemDetails.onSelectionProps,
       sender: SENDER_TYPE.user,
@@ -91,6 +101,9 @@ export const generateMessagesToAdd = async ({
       data: selectedItemDetails.answer[0].data,
       sender: SENDER_TYPE.bot,
       type: CHAT_TYPE.TEXT
+    }
+    if (streamedDataMessage) {
+      return [streamedDataMessage, selectedProps, answerSet]
     }
     return [selectedProps, answerSet]
   }

@@ -24,21 +24,6 @@ interface Props {
 
 let i = 0
 
-const renderChatItems = (messages, updateModalState, onChatItemClick ) =>  {
-  if (Array.isArray(messages) && messages.length > 0  ) {
-    const chatItem = messages?.map((messageDetails) => {
-      if (messageDetails?.type === CHAT_TYPE.BOTTOM_SHEET) {
-        updateModalState(messageDetails)
-      } else {
-        return renderChatItem({ chatItemData: messageDetails, onChatItemClick })
-      }
-    })
-    return chatItem
-  } else {
-    return <></>
-  }
-}
-
 // create a sample json that is expected and prefill with context value.
 export const AskBaaziScreen: React.FC<Props> = ({ route,  initialUrl = '/v1/sensei/home-options', paramsToPass = undefined }) => {
   const navigation = useNavigation()
@@ -48,6 +33,10 @@ export const AskBaaziScreen: React.FC<Props> = ({ route,  initialUrl = '/v1/sens
   const { modalState, updateModalState, closeHandHistoryModal } = useModalManager()
   const { messages: streamingMessage, isConnected, setMessages: setStreamingMessages, isLoadingMessages } = useWebSocket('804402' || paramsToPass?.user_id || intentParams?.user_id)
   const scrollViewRef = useRef(null)
+
+  // useEffect(() => {
+  //   console.log('messages', messages)
+  // }, [messages])
 
   // Load chat history on component mount
   useEffect(() => {
@@ -62,10 +51,24 @@ export const AskBaaziScreen: React.FC<Props> = ({ route,  initialUrl = '/v1/sens
   }, [])
 
   const onChatItemClick = (item) => {
-    closeHandHistoryModal()
     handleSend({selectedItemDetails: item, streamingMessage: streamingMessage, setStreamingMessages})
     i++
   }
+
+  const chatItems = useMemo(() =>  {
+    if (Array.isArray(messages) && messages.length > 0  ) {
+      const chatItem = messages?.map((messageDetails) => {
+        if (messageDetails?.type === CHAT_TYPE.BOTTOM_SHEET) {
+          updateModalState(messageDetails)
+        } else {
+          return renderChatItem({ chatItemData: messageDetails, onChatItemClick })
+        }
+      })
+      return chatItem
+    } else {
+      return <></>
+    }
+  }, [messages.length])
 
   return (
     <View style={styles.Container}>
@@ -81,7 +84,8 @@ export const AskBaaziScreen: React.FC<Props> = ({ route,  initialUrl = '/v1/sens
         ref={scrollViewRef}
         onContentSizeChange={() => scrollViewRef.current?.scrollToEnd({ animated: true })}
       >
-        {renderChatItems(messages, updateModalState, onChatItemClick )}
+        {/* {renderChatItems(messages, updateModalState, onChatItemClick )} */}
+        {chatItems}
         {streamingMessage && streamingMessage.length > 0 &&
           renderChatItem(
             {
