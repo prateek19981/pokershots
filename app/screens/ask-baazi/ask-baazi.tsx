@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useMemo } from 'react'
+import React, { useCallback, useEffect, useMemo, useState } from 'react'
 import { ImageBackground, Text, View } from 'react-native'
 import { renderChatItem } from './hooks/useChatAdapter.tsx'
 import { useModalManager } from './hooks/useModalManager.ts'
@@ -16,6 +16,8 @@ import { HandListingCardsModal } from './components/handListingCardsModal/HandLi
 import { CHAT_TYPE } from './constants.ts'
 import { isWeb } from 'react-native-reanimated/src/reanimated2/PlatformChecker.ts'
 import { useWebSocket } from '../../components/web-socket-provider/useWebSocket.tsx'
+import { getIsWeb } from '@poker-shots/utils'
+import { useChatbotHandHistoryModalStore } from '../../store/chatbot-store.ts'
 interface Props {
   route?: ObjectType
   askQuery?: ObjectType
@@ -25,13 +27,19 @@ interface Props {
 let i = 0
 
 // create a sample json that is expected and prefill with context value.
-export const AskBaaziScreen: React.FC<Props> = ({ route,  initialUrl = '/v1/sensei/home-options', paramsToPass = undefined }) => {
+export const AskBaaziScreen: React.FC<Props> = ({ route, initialUrl = '/v1/sensei/home-options', paramsToPass = undefined }) => {
   const navigation = useNavigation()
   const { query = {} } = route?.params ?? {}
   const { intentParams } = query
   const { messages, handleSend } = useChatComs()
-  const { modalState, updateModalState, closeHandHistoryModal } = useModalManager()
-  const { messages: streamingMessage, isConnected, setMessages: setStreamingMessages, isLoadingMessages } = useWebSocket('804402' || paramsToPass?.user_id || intentParams?.user_id)
+  const { showChatbotHandHistoryModal, setShowChatbotHandHistoryModal, handHistoryData, setHandHistoryData } =
+    useChatbotHandHistoryModalStore()
+  const {
+    messages: streamingMessage,
+    isConnected,
+    setMessages: setStreamingMessages,
+    isLoadingMessages
+  } = useWebSocket('804402' || paramsToPass?.user_id || intentParams?.user_id)
   const scrollViewRef = useRef(null)
 
   // useEffect(() => {
@@ -42,7 +50,7 @@ export const AskBaaziScreen: React.FC<Props> = ({ route,  initialUrl = '/v1/sens
   useEffect(() => {
     const urlToCallInitially = intentParams?.initialUrl || initialUrl
     const initialParamsToPass = intentParams?.paramsToPass || paramsToPass
-    handleSend({apiUrl: urlToCallInitially, initialParamsToPass})
+    handleSend({ apiUrl: urlToCallInitially, initialParamsToPass })
   }, [])
 
   const goBack = useCallback(() => {
@@ -51,15 +59,22 @@ export const AskBaaziScreen: React.FC<Props> = ({ route,  initialUrl = '/v1/sens
   }, [])
 
   const onChatItemClick = (item) => {
-    handleSend({selectedItemDetails: item, streamingMessage: streamingMessage, setStreamingMessages})
+    handleSend({
+      selectedItemDetails: item,
+      streamingMessage: streamingMessage,
+      setStreamingMessages,
+      setHandHistoryData,
+      setShowChatbotHandHistoryModal
+    })
+    setShowChatbotHandHistoryModal(false)
     i++
   }
 
-  const chatItems = useMemo(() =>  {
-    if (Array.isArray(messages) && messages.length > 0  ) {
+  const chatItems = useMemo(() => {
+    if (Array.isArray(messages) && messages.length > 0) {
       const chatItem = messages?.map((messageDetails) => {
         if (messageDetails?.type === CHAT_TYPE.BOTTOM_SHEET) {
-          updateModalState(messageDetails)
+          return null
         } else {
           return renderChatItem({ chatItemData: messageDetails, onChatItemClick })
         }
@@ -72,13 +87,15 @@ export const AskBaaziScreen: React.FC<Props> = ({ route,  initialUrl = '/v1/sens
 
   return (
     <View style={styles.Container}>
-      {i === 0
-        ? <ImageBackground source={getImage('sensei_banner')} style={styles.background} resizeMode='stretch' /> :
+      {i === 0 ? (
+        <ImageBackground source={getImage('sensei_banner')} style={styles.background} resizeMode="stretch" />
+      ) : (
         <>
           {!Device.isWeb && <ScreenHeader title="Sensei" />}
           {/* Chat history */}
           {Device.isWeb && <ChatBotHeader />}
-        </>}
+        </>
+      )}
       <ScrollView
         style={{ flex: 1 }}
         ref={scrollViewRef}
@@ -86,14 +103,13 @@ export const AskBaaziScreen: React.FC<Props> = ({ route,  initialUrl = '/v1/sens
       >
         {/* {renderChatItems(messages, updateModalState, onChatItemClick )} */}
         {chatItems}
-        {streamingMessage && streamingMessage.length > 0 &&
-          renderChatItem(
-            {
-              chatItemData: {data: streamingMessage.join('')},
-              onChatItemClick: () => {},
-              typeOfMessage: CHAT_TYPE.MARK_DOWN_TEXT
-            }
-          )}
+        {streamingMessage &&
+          streamingMessage.length > 0 &&
+          renderChatItem({
+            chatItemData: { data: streamingMessage.join('') },
+            onChatItemClick: () => {},
+            typeOfMessage: CHAT_TYPE.MARK_DOWN_TEXT
+          })}
       </ScrollView>
       {/* Chat Input */}
       <View style={styles.InputContainer}>
@@ -102,12 +118,7 @@ export const AskBaaziScreen: React.FC<Props> = ({ route,  initialUrl = '/v1/sens
           <Text style={styles.BackButtonText}>{TRANSLATIONS.ASK_BAAZI.back_to_menu}</Text>
         </CustomTouchableOpacity>
       </View>
-      {!isWeb() && <HandListingCardsModal
-        isVisible={modalState.showModal}
-        onClose={closeHandHistoryModal}
-        data={modalState.data}
-        onChatItemClick={onChatItemClick}
-      />}
+      {!isWeb() && showChatbotHandHistoryModal && <HandListingCardsModal onChatItemClick={onChatItemClick} />}
     </View>
   )
 }

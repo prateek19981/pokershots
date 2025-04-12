@@ -2,13 +2,14 @@ import axios from 'axios'
 import { SENDER_TYPE, CHAT_TYPE } from '../constants'
 import { AppConfig } from '@poker-shots/services'
 import { coreEnv } from '../../../config/env.prod.ts'
+import { useChatbotHandHistoryModalStore } from '../../../store/chatbot-store.ts'
 
 const DEFAULT_API_PARAMS = {
   user_id: 804402,
   hand_type: 'cash'
 }
 
-const getChatDataSource =  (shouldUseParentData, selectedItemDetails, data) => {
+const getChatDataSource = (shouldUseParentData, selectedItemDetails, data) => {
   if (shouldUseParentData) {
     return selectedItemDetails
   } else if (data?.records?.length > 0) {
@@ -16,7 +17,7 @@ const getChatDataSource =  (shouldUseParentData, selectedItemDetails, data) => {
   } else if (data?.data) {
     return data.data
   } else {
-    return  []
+    return []
   }
 }
 
@@ -36,9 +37,9 @@ export const createChatData = (data = {}, sender, selectedItemDetails) => {
 
 const getUpdatedParams = (selectedItemDetails, initialParamsToPass = {}) => {
   if (selectedItemDetails?.onSelectionProps?.params) {
-    return {...selectedItemDetails?.onSelectionProps?.params, ...DEFAULT_API_PARAMS, ...initialParamsToPass}
+    return { ...selectedItemDetails?.onSelectionProps?.params, ...DEFAULT_API_PARAMS, ...initialParamsToPass }
   } else {
-    return {...DEFAULT_API_PARAMS, ...initialParamsToPass}
+    return { ...DEFAULT_API_PARAMS, ...initialParamsToPass }
   }
 }
 
@@ -48,14 +49,16 @@ export const generateMessagesToAdd = async ({
   accessToken,
   initialParamsToPass,
   streamingMessage,
-  setStreamingMessage
+  setStreamingMessage,
+  setHandHistoryData,
+  setShowChatbotHandHistoryModal
 }: {
   apiUrl?: string
   selectedItemDetails: any
   userId: string
   accessToken: string
 }): Promise<any[]> => {
-  if (apiUrl || (!selectedItemDetails || !selectedItemDetails.answer)) {
+  if (apiUrl || !selectedItemDetails || !selectedItemDetails.answer) {
     const urlToCall = apiUrl || selectedItemDetails?.onSelectionProps?.next_url
     const params = getUpdatedParams(selectedItemDetails, initialParamsToPass)
     const { data: apiResponse } = await axios.get(`${coreEnv.API_BASE_URL}${urlToCall}`, {
@@ -69,7 +72,7 @@ export const generateMessagesToAdd = async ({
 
     let streamedDataMessage
     if (streamingMessage && streamingMessage.length > 0) {
-      streamedDataMessage = {data: streamingMessage, sender: SENDER_TYPE.bot, type: CHAT_TYPE.MARK_DOWN_TEXT}
+      streamedDataMessage = { data: streamingMessage, sender: SENDER_TYPE.bot, type: CHAT_TYPE.MARK_DOWN_TEXT }
       setStreamingMessage([])
     }
 
@@ -77,19 +80,27 @@ export const generateMessagesToAdd = async ({
       ? createChatData(selectedItemDetails?.onSelectionProps, SENDER_TYPE.user, selectedItemDetails)
       : null
 
+    console.log({ apiResponse })
+    if (urlToCall === '/v1/sensei/analyze-tag-hands') {
+      setHandHistoryData(apiResponse?.response?.data)
+      setShowChatbotHandHistoryModal(true)
+      return selectedProps ? [selectedProps] : []
+    }
+
     let chatMessage
     if (apiResponse?.response?.data?.[0]?.message !== 'Streaming completed') {
       chatMessage = createChatData(apiResponse?.response?.data, SENDER_TYPE.bot)
     }
 
-    if (streamedDataMessage)  {
+    if (streamedDataMessage) {
       return [streamedDataMessage, selectedProps, { ...chatMessage }]
     }
+
     return selectedProps ? [selectedProps, { ...chatMessage }] : [chatMessage]
   } else {
     let streamedDataMessage
     if (streamingMessage && streamingMessage.length > 0) {
-      streamedDataMessage = {data: streamingMessage, sender: SENDER_TYPE.bot, type: CHAT_TYPE.MARK_DOWN_TEXT}
+      streamedDataMessage = { data: streamingMessage, sender: SENDER_TYPE.bot, type: CHAT_TYPE.MARK_DOWN_TEXT }
       setStreamingMessage([])
     }
     const selectedProps = {
