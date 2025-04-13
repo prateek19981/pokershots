@@ -5,7 +5,7 @@ import { coreEnv } from '../../../config/env.prod.ts'
 import { useChatbotHandHistoryModalStore } from '../../../store/chatbot-store.ts'
 
 const DEFAULT_API_PARAMS = {
-  user_id: 804402,
+  user_id: 5145007,
   hand_type: 'cash'
 }
 
@@ -68,19 +68,15 @@ export const generateMessagesToAdd = async ({
       params: params
     })
 
-    console.log('inside api response', apiResponse)
-
     let streamedDataMessage
     if (streamingMessage && streamingMessage.length > 0) {
-      streamedDataMessage = { data: streamingMessage, sender: SENDER_TYPE.bot, type: CHAT_TYPE.MARK_DOWN_TEXT }
-      setStreamingMessage([])
+      streamedDataMessage = { data: streamingMessage.join(''), sender: SENDER_TYPE.bot, type: CHAT_TYPE.MARK_DOWN_TEXT }
     }
 
     const selectedProps = selectedItemDetails?.onSelectionProps?.next_url
       ? createChatData(selectedItemDetails?.onSelectionProps, SENDER_TYPE.user, selectedItemDetails)
       : null
 
-    console.log({ apiResponse })
     if (urlToCall === '/v1/sensei/analyze-tag-hands') {
       setHandHistoryData(apiResponse?.response?.data)
       setShowChatbotHandHistoryModal(true)
@@ -100,9 +96,9 @@ export const generateMessagesToAdd = async ({
   } else {
     let streamedDataMessage
     if (streamingMessage && streamingMessage.length > 0) {
-      streamedDataMessage = { data: streamingMessage, sender: SENDER_TYPE.bot, type: CHAT_TYPE.MARK_DOWN_TEXT }
-      setStreamingMessage([])
+      streamedDataMessage = { data: streamingMessage.join(''), sender: SENDER_TYPE.bot, type: CHAT_TYPE.MARK_DOWN_TEXT }
     }
+
     const selectedProps = {
       ...selectedItemDetails.onSelectionProps,
       sender: SENDER_TYPE.user,
