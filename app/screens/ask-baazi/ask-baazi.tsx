@@ -39,7 +39,7 @@ export const AskBaaziScreen: React.FC<Props> = ({ route, initialUrl = '/v1/sense
     isConnected,
     setMessages: setStreamingMessages,
     isLoadingMessages
-  } = useWebSocket('804402' || paramsToPass?.user_id || intentParams?.user_id)
+  } = useWebSocket('5145007' || paramsToPass?.user_id || intentParams?.user_id)
   const scrollViewRef = useRef(null)
 
   // useEffect(() => {
@@ -108,7 +108,8 @@ export const AskBaaziScreen: React.FC<Props> = ({ route, initialUrl = '/v1/sense
           renderChatItem({
             chatItemData: { data: streamingMessage.join('') },
             onChatItemClick: () => {},
-            typeOfMessage: CHAT_TYPE.MARK_DOWN_TEXT
+            typeOfMessage: CHAT_TYPE.MARK_DOWN_TEXT,
+            extraProps: { shouldShowPulsatingDot: true }
           })}
       </ScrollView>
       {/* Chat Input */}

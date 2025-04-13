@@ -10,7 +10,7 @@ import {MarkdownMessageWithDot} from '../components/MarkDownMessageWithLoading'
 import { useState } from 'react'
 
 // This is a regular function, not a component, so no hooks are used
-export const renderChatItem = ({chatItemData, onChatItemClick, typeOfMessage }) => {
+export const renderChatItem = ({chatItemData, onChatItemClick, typeOfMessage, extraProps }) => {
 
   const { type: messageType, data, sender, title } = chatItemData ?? {}
   const type = typeOfMessage || messageType
@@ -39,7 +39,7 @@ export const renderChatItem = ({chatItemData, onChatItemClick, typeOfMessage }) 
     case CHAT_TYPE.CARD:
       return <HandCard data={data}/>
     case CHAT_TYPE.MARK_DOWN_TEXT:
-      return <MarkdownMessageWithDot sender={sender} data={data}/>
+      return <MarkdownMessageWithDot sender={sender} data={data} extraProps={extraProps}/>
     default:
       return null
   }
