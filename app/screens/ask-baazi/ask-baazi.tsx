@@ -39,7 +39,7 @@ export const AskBaaziScreen: React.FC<Props> = ({ route, initialUrl = '/v1/sense
     isConnected,
     setMessages: setStreamingMessages,
     isLoadingMessages
-  } = useWebSocket('5145007' || paramsToPass?.user_id || intentParams?.user_id)
+  } = useWebSocket(paramsToPass?.user_id || intentParams?.user_id)
   const scrollViewRef = useRef(null)
 
   // useEffect(() => {
