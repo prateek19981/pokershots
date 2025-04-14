@@ -1,6 +1,6 @@
-import React, { useRef, useEffect, forwardRef, useMemo, useCallback } from 'react'
-import BottomSheet, { BottomSheetBackdrop, BottomSheetView, BottomSheetFlatList } from '@gorhom/bottom-sheet'
-import { ScrollView, Text, View } from 'react-native'
+import React, { useRef, useEffect, useCallback, useMemo } from 'react'
+import BottomSheet, { BottomSheetBackdrop, BottomSheetFlatList } from '@gorhom/bottom-sheet'
+import { Text, View } from 'react-native'
 import { styles } from './handListingCards.styles'
 import { HandCard } from '../hand-card'
 import { transformCardMapping } from '@poker-shots/utils'
@@ -33,55 +33,80 @@ const transformHandData = (item: any) => ({
   profit_loss_bb: item?.profit_loss_bb || 0,
   onSelectionProps: item?.onSelectionProps
 })
+
 export const HandListingCardsModal: React.FC<HandListingCardsModalProps> = ({ onChatItemClick }) => {
   const bottomSheetRef = useRef<any>(null)
   const { handHistoryData, selectedTag, showChatbotHandHistoryModal, setShowChatbotHandHistoryModal } = useChatbotHandHistoryModalStore()
-  // const handListingModalTitle = handHistoryData?.title
-  // console.log('handHistoryData', handHistoryData)
-  // console.log('selectedTag', selectedTag)
 
   const currentSelectedTag = handHistoryData?.find((item) => item?.tag === selectedTag)
 
-  // const handListingModalData = handHistoryData?.records || []
-
   const fetchHandsList = async ({ pageParam }): Promise<any> => {
-    // const sortingParams = getSortingParams(selectedValue)
-    const result = await Api.getBottomSheetAnalyzedHandsList({
-      user_id: AppConfig.userId,
-      hand_type: 'cash',
-      filter: currentSelectedTag?.tag_id,
-      from: pageParam,
-      size: HANDS_PAGE_SIZE
-    })
-    return result?.msg
+    console.log(`Fetching hands with pageParam: ${pageParam}`)
+    try {
+      const result = await Api.getBottomSheetAnalyzedHandsList({
+        user_id: AppConfig.userId,
+        hand_type: 'cash',
+        filter: currentSelectedTag?.tag_id,
+        offset: pageParam,
+        size: HANDS_PAGE_SIZE
+      })
+      console.log(`Fetch success, records count: ${result?.msg?.data?.records?.length}`)
+      console.log(`Next offset: ${result?.msg?.data?.nextOffset}`)
+      return result?.msg
+    } catch (error) {
+      console.error('Error fetching hands:', error)
+      throw error
+    }
   }
 
   const {
     data: handsListPages,
     isLoading: isHandsListLoading,
     fetchNextPage,
-    hasNextPage
+    hasNextPage,
+    isFetchingNextPage
   } = useInfiniteQuery({
     queryKey: [`cashgame-hand-list-${selectedTag}`],
     queryFn: ({ pageParam = 0 }) => fetchHandsList({ pageParam }),
     getNextPageParam: (lastPage, allPages) => {
-      const nextOffset = lastPage?.data?.nextOffset
-      return nextOffset > 0 ? nextOffset : undefined
+      const currentTotalItems = allPages.reduce((total, page) => total + (page?.data?.records?.length || 0), 0)
+
+      console.log(`Current total items: ${currentTotalItems}`)
+
+      const hasMoreItems = lastPage?.data?.records?.length === HANDS_PAGE_SIZE
+
+      console.log(`Has more items: ${hasMoreItems}, Last page records: ${lastPage?.data?.records?.length}`)
+
+      return hasMoreItems ? currentTotalItems : undefined
     },
-    initialPageParam: 0
+    initialPageParam: 0,
+    enabled: showChatbotHandHistoryModal && !!currentSelectedTag?.tag_id
   })
 
-  const onEndReachedHandListing = () => {
-    if (hasNextPage && !isHandsListLoading) {
+  useEffect(() => {
+    if (handsListPages) {
+      console.log(`Total pages: ${handsListPages.pages.length}`)
+      console.log(`Has next page: ${hasNextPage}`)
+    }
+  }, [handsListPages, hasNextPage])
+
+  const handsListData = useMemo(() => {
+    const data = handsListPages?.pages.flatMap((page) => page?.data?.records) || []
+    console.log(`Total handsList items: ${data.length}`)
+    return data
+  }, [handsListPages])
+
+  const onEndReachedHandListing = useCallback(() => {
+    console.log('End reached', { hasNextPage, isLoading: isHandsListLoading, isFetchingNext: isFetchingNextPage })
+    if (hasNextPage && !isHandsListLoading && !isFetchingNextPage) {
+      console.log('*** FETCHING NEXT PAGE ***')
       fetchNextPage()
     }
-  }
+  }, [hasNextPage, isHandsListLoading, isFetchingNextPage, fetchNextPage])
 
-  const handsListData = useMemo(() => handsListPages?.pages.flatMap((page) => page?.data?.records) || [], [handsListPages])
-
-  const renderBackdrop = (props) => (
+  const renderBackdrop = useCallback((props) => (
     <BottomSheetBackdrop {...props} disappearsOnIndex={-1} appearsOnIndex={0} opacity={0.5} enableTouchThrough={false} />
-  )
+  ), [])
 
   useEffect(() => {
     const timeout = setTimeout(() => {
@@ -90,25 +115,49 @@ export const HandListingCardsModal: React.FC<HandListingCardsModalProps> = ({ on
       }
     }, 100)
     return () => clearTimeout(timeout)
-  }, [bottomSheetRef.current, showChatbotHandHistoryModal])
+  }, [showChatbotHandHistoryModal])
 
   const index = showChatbotHandHistoryModal ? 0 : -1
 
-  // 3. Make sure the component is properly reset when closed
-  const handleSheetChanges = (index: number) => {
+  const handleSheetChanges = useCallback((index: number) => {
     if (index === -1) {
       setShowChatbotHandHistoryModal(false)
     }
-  }
+  }, [setShowChatbotHandHistoryModal])
 
   const renderFooterComponent = useCallback(() => {
-    if (isHandsListLoading) {
+    if (isHandsListLoading || isFetchingNextPage) {
       return <ListShimmerCardLoader />
     }
-    if (!isHandsListLoading && hasNextPage) {
-      return <ListShimmerCardLoader />
-    }
-  }, [hasNextPage, isHandsListLoading])
+    return null
+  }, [isHandsListLoading, isFetchingNextPage])
+
+  const renderItem = useCallback(({ item, index }) => {
+    if (!item) return null
+
+    const isLastItem = index === handsListData.length - 1
+    const handData = transformHandData(item)
+
+    return (
+      <View style={isLastItem ? styles.LastItemContainer : {flex: 1}}>
+        <HandCard
+          data={handData}
+          onChatItemClick={onChatItemClick}
+          isInBottomSheet={true}
+        />
+      </View>
+    )
+  }, [handsListData.length, onChatItemClick])
+
+  const keyExtractor = useCallback((item, index) =>
+    `${item?.hand_id || ''}_${index}`,
+  [])
+
+  const renderHeader = useCallback(() => (
+    <View style={styles.HeaderContainer}>
+      <Text style={styles.HeaderText}>Select Hand</Text>
+    </View>
+  ), [])
 
   return (
     <BottomSheet
@@ -119,35 +168,20 @@ export const HandListingCardsModal: React.FC<HandListingCardsModalProps> = ({ on
       backdropComponent={renderBackdrop}
       onChange={handleSheetChanges}
     >
-      <ScrollView>
-        <BottomSheetView>
-          <BottomSheetFlatList
-            data={handsListData}
-            renderItem={({ item, index }): React.ReactElement => {
-              const isLastItem = index === handsListData.length - 1
-
-              if (!item) return <></>
-              const handData = transformHandData(item)
-              return (
-                <View style={isLastItem ? styles.LastItemContainer : {}}>
-                  <HandCard data={handData} onChatItemClick={onChatItemClick} isInBottomSheet={true} />
-                </View>
-              )
-            }}
-            onEndReached={onEndReachedHandListing}
-            onEndReachedThreshold={0.5}
-            keyExtractor={(item, index): string => `${item?.hand_id}_${index}`}
-            contentContainerStyle={styles.Container}
-            nestedScrollEnabled
-            ListHeaderComponent={
-              <View style={styles.HeaderContainer}>
-                <Text style={styles.HeaderText}>Select Hand</Text>
-              </View>
-            }
-            ListFooterComponent={renderFooterComponent}
-          />
-        </BottomSheetView>
-      </ScrollView>
+      <BottomSheetFlatList
+        data={handsListData}
+        renderItem={renderItem}
+        onEndReached={onEndReachedHandListing}
+        onEndReachedThreshold={0.7} // Increased from 0.5 to 0.7
+        keyExtractor={keyExtractor}
+        contentContainerStyle={styles.Container}
+        ListHeaderComponent={renderHeader}
+        ListFooterComponent={renderFooterComponent}
+        initialNumToRender={HANDS_PAGE_SIZE}
+        onMomentumScrollEnd={() => {
+          console.log('Momentum scroll ended')
+        }}
+      />
     </BottomSheet>
   )
 }
