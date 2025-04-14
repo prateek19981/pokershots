@@ -20,6 +20,7 @@ import Sidebar from './sidebar'
 import { useChatbotStore } from '../store/chatbot-store'
 import { jwtDecode } from 'jwt-decode'
 import { AskBaaziScreen } from '../screens/ask-baazi/ask-baazi'
+import { PortalProvider } from '@gorhom/portal'
 
 // Bottom Tab Navigator
 const Tab = createBottomTabNavigator()
@@ -200,7 +201,7 @@ export const RootRoutes = () => {
   const [appLoaded, setAppLoaded] = useState(false)
   const [token, setToken] = useState('')
   const [userId, setUserId] = useState('')
-  console.log({userId})
+  console.log({ userId })
   useFonts(fontSources)
 
   const handleAuthTokenEvent = (event) => {
@@ -225,12 +226,10 @@ export const RootRoutes = () => {
 
   useEffect(() => {
     console.log('insdie useeffetc')
-    if (token)
-    {
+    if (token) {
       const decoded = jwtDecode(token)
       console.log('decoded', decoded)
       setUserId(decoded.user_id)
-
     }
   }, [token])
 
@@ -250,22 +249,22 @@ export const RootRoutes = () => {
     if (authToken || !Device.isWeb) {
       initialise()
     }
-
   }, [])
 
   if (appLoaded) {
     return (
       <QueryClientProvider client={queryClient}>
         <GestureHandlerRootView style={styles.rootContainer}>
-          <NavigationContainer
-            linking={{
-              prefixes: ['http://localhost:8081', 'myapp://'], // Customize prefixes as per your app's URL
-              config: WebRoutesConfig
-            }}
-          >
-            <AppNavigator initPokerStack webToken={authToken}/>
-          </NavigationContainer>
-
+          <PortalProvider>
+            <NavigationContainer
+              linking={{
+                prefixes: ['http://localhost:8081', 'myapp://'], // Customize prefixes as per your app's URL
+                config: WebRoutesConfig
+              }}
+            >
+              <AppNavigator initPokerStack webToken={authToken} />
+            </NavigationContainer>
+          </PortalProvider>
         </GestureHandlerRootView>
       </QueryClientProvider>
     )
