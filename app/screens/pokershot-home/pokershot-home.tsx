@@ -90,7 +90,6 @@ export const PokerShotHome: FC<PokerShotsHomeProps> = (props) => {
         {!getIsWeb() && <ProfileHeader userDetails={userDetails} />}
         {getIsWeb() && <OverViewHeader userDetails={userDetails} />}
         <PokerShotsHomeNavigator tabs={tabs} tabName={tabName} />
-
       </View>
     </>
   )

@@ -1,0 +1,123 @@
+import axios from 'axios'
+import { SENDER_TYPE, CHAT_TYPE } from '../constants'
+import { AppConfig } from '@poker-shots/services'
+import { coreEnv } from '../../../config/env.prod.ts'
+import { useChatbotHandHistoryModalStore } from '../../../store/chatbot-store.ts'
+
+const DEFAULT_API_PARAMS = {
+  user_id: AppConfig.userId,
+  hand_type: 'cash'
+}
+
+const getChatDataSource = (shouldUseParentData, selectedItemDetails, data) => {
+  if (shouldUseParentData) {
+    return selectedItemDetails
+  } else if (data?.records?.length > 0) {
+    return data.records
+  } else if (data?.data) {
+    return data.data
+  } else {
+    return []
+  }
+}
+
+export const createChatData = (data = {}, sender, selectedItemDetails) => {
+  const shouldUseParentData = data?.use_parent_data
+  const chatDataSource = getChatDataSource(shouldUseParentData, selectedItemDetails, data)
+  const chatData = {
+    data: chatDataSource,
+    sender: sender,
+    type: data.display_type,
+    title: data.title || data.question,
+    ...data
+  }
+
+  return chatData
+}
+
+const getUpdatedParams = (selectedItemDetails, initialParamsToPass = {}) => {
+  if (selectedItemDetails?.onSelectionProps?.params) {
+    return { ...selectedItemDetails?.onSelectionProps?.params, ...DEFAULT_API_PARAMS, ...initialParamsToPass }
+  } else {
+    return { ...DEFAULT_API_PARAMS, ...initialParamsToPass }
+  }
+}
+
+export const generateMessagesToAdd = async ({
+  apiUrl = '',
+  selectedItemDetails,
+  accessToken,
+  initialParamsToPass,
+  streamingMessage,
+  setStreamingMessage,
+  setHandHistoryData,
+  setSelectedTag,
+  setShowChatbotHandHistoryModal
+}: {
+  apiUrl?: string
+  selectedItemDetails: any
+  userId: string
+  accessToken: string
+}): Promise<any[]> => {
+  if (apiUrl || !selectedItemDetails || !selectedItemDetails.answer) {
+    const urlToCall = apiUrl || selectedItemDetails?.onSelectionProps?.next_url
+    const params = getUpdatedParams(selectedItemDetails, initialParamsToPass)
+    const { data: apiResponse } = await axios.get(`${coreEnv.API_BASE_URL}${urlToCall}`, {
+      headers: {
+        Authorization: `Bearer ${accessToken}`
+      },
+      params: params
+    })
+
+    let streamedDataMessage
+    if (streamingMessage && streamingMessage.length > 0) {
+      streamedDataMessage = { data: streamingMessage.join(''), sender: SENDER_TYPE.bot, type: CHAT_TYPE.MARK_DOWN_TEXT }
+    }
+
+    const selectedProps = selectedItemDetails?.onSelectionProps?.next_url
+      ? createChatData(selectedItemDetails?.onSelectionProps, SENDER_TYPE.user, selectedItemDetails)
+      : null
+
+    if (apiResponse?.response?.data?.next_url === '/v1/sensei/analyze-tag-hands') {
+      const nextProps = apiResponse?.response?.data?.records?.map((record) => record)
+      setHandHistoryData(nextProps)
+    }
+
+    if (urlToCall === '/v1/sensei/analyze-tag-hands') {
+      setSelectedTag(apiResponse?.response?.data?.title)
+      setShowChatbotHandHistoryModal(true)
+      return selectedProps ? [selectedProps] : []
+    }
+
+    let chatMessage
+    if (apiResponse?.response?.data?.[0]?.message !== 'Streaming completed') {
+      chatMessage = createChatData(apiResponse?.response?.data, SENDER_TYPE.bot)
+    }
+
+    if (streamedDataMessage) {
+      return [streamedDataMessage, selectedProps, { ...chatMessage }]
+    }
+
+    return selectedProps ? [selectedProps, { ...chatMessage }] : [chatMessage]
+  } else {
+    let streamedDataMessage
+    if (streamingMessage && streamingMessage.length > 0) {
+      streamedDataMessage = { data: streamingMessage.join(''), sender: SENDER_TYPE.bot, type: CHAT_TYPE.MARK_DOWN_TEXT }
+    }
+
+    const selectedProps = {
+      ...selectedItemDetails.onSelectionProps,
+      sender: SENDER_TYPE.user,
+      type: CHAT_TYPE.TEXT
+    }
+    const answerSet = {
+      data: selectedItemDetails.answer[0].data,
+      sender: SENDER_TYPE.bot,
+      type: CHAT_TYPE.TEXT
+    }
+    if (streamedDataMessage) {
+      return [streamedDataMessage, selectedProps, answerSet]
+    }
+    return [selectedProps, answerSet]
+  }
+}

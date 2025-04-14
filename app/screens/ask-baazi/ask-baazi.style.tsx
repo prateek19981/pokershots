@@ -1,13 +1,23 @@
 import { colors } from '@poker-shots/theme'
 import { Device } from '@poker-shots/utils'
 import { StyleSheet } from 'react-native'
+import { isWeb } from 'react-native-reanimated/src/reanimated2/PlatformChecker.ts'
 
+export const HEADER_HEIGHT = (Device.isIOS ? 44 : 50) + Device.statusBarHeight
+const CONTAINER_HEIGHT = HEADER_HEIGHT + (Device.isWeb ? 165 : Device.verticalScale(40)) + 36 + 16
 // Stylesheet
 export const styles = StyleSheet.create({
   Container: {
     flex: 1,
     backgroundColor: colors.palette.white,
     borderTopLeftRadius: Device.isWeb ? 10 : 0
+  },
+
+  background: {
+    width: '100%',
+    minHeight: CONTAINER_HEIGHT,
+    backgroundColor: colors.palette.white,
+    height: isWeb() ? 212 : 272
   },
 
   card: {

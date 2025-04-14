@@ -1,6 +1,11 @@
-import { Api } from '@poker-shots/services'
-import { useCallback, useState } from 'react'
+import { useCallback, useState, useRef } from 'react'
 import { CHAT_TYPE, SENDER_TYPE } from '../constants'
+import { createChatData } from '../helpers/askBaazi.helpers'
+import axios from 'axios'
+import { getIsWeb } from '@poker-shots/utils'
+
+import { generateMessagesToAdd } from '../helpers/askBaazi.helpers.ts'
+import { ApiService } from '@baazi-games/js-api-services'
 
 type Message = {
   data?: any
@@ -13,53 +18,70 @@ type Message = {
 // handles processing of chat before and after sending / receiving from seerver
 export const useChatComs = () => {
   const [messages, setMessages] = useState<Message[]>([])
-  // const [input, setInput] = useState<string>('')
 
-  // separate handlesend and state. put state with text input and call handlesend from there.
-  const handleSend = async (data: Message) => {
-    const newMessage = { ...data, sender: SENDER_TYPE.user, type: CHAT_TYPE.PLAIN_TEXT }
-    const waitMessage = {
-      data: 'generating response. please wait...',
-      type: CHAT_TYPE.TEXT
+  const token = getIsWeb() ? localStorage.getItem('authToken') : ApiService.getInstance().getAuthToken().split(' ')[1]
+
+  const handleSend = async ({
+    apiUrl = '',
+    selectedItemDetails,
+    initialParamsToPass,
+    streamingMessage,
+    setStreamingMessages,
+    setHandHistoryData,
+    setSelectedTag,
+    setShowChatbotHandHistoryModal
+  }) => {
+    const messagesToAdd = await generateMessagesToAdd({
+      apiUrl,
+      selectedItemDetails,
+      accessToken: token,
+      initialParamsToPass: initialParamsToPass,
+      streamingMessage,
+      setStreamingMessages,
+      setHandHistoryData,
+      setSelectedTag,
+      setShowChatbotHandHistoryModal
+    })
+    setMessages((prev) => [...prev, ...messagesToAdd])
+
+    if (streamingMessage && streamingMessage.length > 0) {
+      setStreamingMessages([])
     }
-    setMessages((prev) => [...prev, newMessage, waitMessage])
 
     // Send the message to the backend
-    try {
+    // try {
 
-      const response = await Api.getAskBaaziChatResponse({
-        intent: data.intent,
-        data: data.intentParams
-      })
-      const message = response?.msg ?? ''
+    //   const response = await Api.getAskBaaziChatResponse({
+    //     intent: data.intent,
+    //     data: data.intentParams
+    //   })
+    //   const message = response?.msg ?? ''
 
-      setMessages((prev) => {
-        const temp = prev.slice(0, -1)
-        return ([...temp, {
-          'data': message,
-          'sender': SENDER_TYPE.bot,
-          'type': CHAT_TYPE.TEXT
-        }])
-      })
+    //   setMessages((prev) => {
+    //     const temp = prev.slice(0, -1)
+    //     return ([...temp, {
+    //       'data': message,
+    //       'sender': SENDER_TYPE.bot,
+    //       'type': CHAT_TYPE.TEXT
+    //     }])
+    //   })
 
-    } catch (error) {
-      const newMessage = {
-        'data': 'unable to process request',
-        'sender': SENDER_TYPE.bot,
-        'type': CHAT_TYPE.TEXT
+    // } catch (error) {
+    //   const newMessage = {
+    //     'data': 'unable to process request',
+    //     'sender': SENDER_TYPE.bot,
+    //     'type': CHAT_TYPE.TEXT
 
-      }
-      setMessages((prev) => [...prev, newMessage])
-    }
+    //   }
+    //   setMessages((prev) => [...prev, newMessage])
+    // }
 
     // setInput('')
-
   }
 
   const loadMessages = useCallback(async () => {
     try {
       // make api call to load from chat history
-
     } catch (error) {
       console.error('Error fetching messages:', error)
     }
