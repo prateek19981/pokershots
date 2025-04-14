@@ -5,7 +5,7 @@ import { coreEnv } from '../../../config/env.prod.ts'
 import { useChatbotHandHistoryModalStore } from '../../../store/chatbot-store.ts'
 
 const DEFAULT_API_PARAMS = {
-  user_id: 804402,
+  user_id: AppConfig.userId,
   hand_type: 'cash'
 }
 
