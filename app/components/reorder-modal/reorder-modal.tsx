@@ -5,6 +5,7 @@ import DraggableFlatList from 'react-native-draggable-flatlist'
 import { CustomTouchableOpacity } from '@poker-shots/components'
 import { SVGS } from '@poker-shots/assets'
 import { styles } from './reorder-modal.styles'
+import { Portal } from '@gorhom/portal'
 
 export interface ReorderModalRef {
   show: () => void
@@ -43,18 +44,17 @@ export const ReorderModal = forwardRef((props: ReorderModal, ref: Ref<ReorderMod
 
   useImperativeHandle(ref, () => ({ show, hide }))
 
-  const renderItem = useCallback(({ item, drag, isActive }) => (<View
-    key={item.key}
-    style={styles.DraggableItemContainer}
-  >
-    <Text style={styles.DraggableItemText}>{item?.data?.title}</Text>
-    <CustomTouchableOpacity
-      onPressIn={drag}
-      disabled={isActive}
-    >
-      <SVGS.DragIcon />
-    </CustomTouchableOpacity>
-  </View>), [])
+  const renderItem = useCallback(
+    ({ item, drag, isActive }) => (
+      <View key={item.key} style={styles.DraggableItemContainer}>
+        <Text style={styles.DraggableItemText}>{item?.data?.title}</Text>
+        <CustomTouchableOpacity onPressIn={drag} disabled={isActive}>
+          <SVGS.DragIcon />
+        </CustomTouchableOpacity>
+      </View>
+    ),
+    []
+  )
 
   const handleReset = () => {
     setData(prevData)
@@ -66,47 +66,52 @@ export const ReorderModal = forwardRef((props: ReorderModal, ref: Ref<ReorderMod
     hide()
   }
 
-  const hasChanged =  JSON.stringify(prevData) !== JSON.stringify(data)
+  const hasChanged = JSON.stringify(prevData) !== JSON.stringify(data)
 
   return (
-    <SwipeModal
-      tag={'ReorderModal'}
-      ref={modalRef}
-      isVisible={false}
-      showHeader={false}
-      slideDirection={'bottom'}
-      onModalHide={hide}
-      onBackdropPress={hide}
-      containerStyle={styles.ModalContainer}
-      animationOffset={-500}
-    >
-      <View style={styles.Container}>
-        <View style={styles.HeaderContainer}>
-          <Text style={styles.HeaderText}>Reorder Sections</Text>
-          <Text style={styles.SubHeaderText}>Drag Up and Down to Reorder sections</Text>
-        </View>
-        <DraggableFlatList
-          data={data}
-          activationDistance={10}
-          keyExtractor={(item) => item.key}
-          onDragEnd={({ data }) => setData(data)}
-          renderItem={renderItem}
-        />
-        <View style={styles.ModalButtonContainer}>
-          <View style={styles.ModalButtonInnerContainer}>
-            <View style={styles.ResetButton}>
-              <CustomTouchableOpacity style={styles.ResetChangesButtonContainer} onPress={handleReset}>
-                <Text style={styles.ResetFilter}>Reset</Text>
-              </CustomTouchableOpacity>
-            </View>
-            <View style={styles.ApplyButton}>
-              <CustomTouchableOpacity style={!hasChanged ? styles.DisabledButton : styles.ApplyChangesButtonContainer} onPress={handleApply} >
-                <Text style={[styles.ApplyFilter, !hasChanged && styles.DisabledText]}>Save</Text>
-              </CustomTouchableOpacity>
+    <Portal>
+      <SwipeModal
+        tag={'ReorderModal'}
+        ref={modalRef}
+        isVisible={false}
+        showHeader={false}
+        slideDirection={'bottom'}
+        onModalHide={hide}
+        onBackdropPress={hide}
+        containerStyle={styles.ModalContainer}
+        animationOffset={-500}
+      >
+        <View style={styles.Container}>
+          <View style={styles.HeaderContainer}>
+            <Text style={styles.HeaderText}>Reorder Sections</Text>
+            <Text style={styles.SubHeaderText}>Drag Up and Down to Reorder sections</Text>
+          </View>
+          <DraggableFlatList
+            data={data}
+            activationDistance={10}
+            keyExtractor={(item) => item.key}
+            onDragEnd={({ data }) => setData(data)}
+            renderItem={renderItem}
+          />
+          <View style={styles.ModalButtonContainer}>
+            <View style={styles.ModalButtonInnerContainer}>
+              <View style={styles.ResetButton}>
+                <CustomTouchableOpacity style={styles.ResetChangesButtonContainer} onPress={handleReset}>
+                  <Text style={styles.ResetFilter}>Reset</Text>
+                </CustomTouchableOpacity>
+              </View>
+              <View style={styles.ApplyButton}>
+                <CustomTouchableOpacity
+                  style={!hasChanged ? styles.DisabledButton : styles.ApplyChangesButtonContainer}
+                  onPress={handleApply}
+                >
+                  <Text style={[styles.ApplyFilter, !hasChanged && styles.DisabledText]}>Save</Text>
+                </CustomTouchableOpacity>
+              </View>
             </View>
           </View>
         </View>
-      </View>
-    </SwipeModal>
+      </SwipeModal>
+    </Portal>
   )
 })
