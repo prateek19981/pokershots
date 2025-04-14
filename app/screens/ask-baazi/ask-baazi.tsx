@@ -18,6 +18,7 @@ import { isWeb } from 'react-native-reanimated/src/reanimated2/PlatformChecker.t
 import { useWebSocket } from '../../components/web-socket-provider/useWebSocket.tsx'
 import { getIsWeb } from '@poker-shots/utils'
 import { useChatbotHandHistoryModalStore } from '../../store/chatbot-store.ts'
+import { AppConfig } from '@poker-shots/services'
 interface Props {
   route?: ObjectType
   askQuery?: ObjectType
@@ -39,12 +40,8 @@ export const AskBaaziScreen: React.FC<Props> = ({ route, initialUrl = '/v1/sense
     isConnected,
     setMessages: setStreamingMessages,
     isLoadingMessages
-  } = useWebSocket(paramsToPass?.user_id || intentParams?.user_id)
+  } = useWebSocket(paramsToPass?.user_id || intentParams?.user_id ||  AppConfig?.userId)
   const scrollViewRef = useRef(null)
-
-  // useEffect(() => {
-  //   console.log('messages', messages)
-  // }, [messages])
 
   // Load chat history on component mount
   useEffect(() => {
