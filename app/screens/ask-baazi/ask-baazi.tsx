@@ -32,7 +32,7 @@ export const AskBaaziScreen: React.FC<Props> = ({ route, initialUrl = '/v1/sense
   const { query = {} } = route?.params ?? {}
   const { intentParams } = query
   const { messages, handleSend } = useChatComs()
-  const { showChatbotHandHistoryModal, setShowChatbotHandHistoryModal, handHistoryData, setHandHistoryData } =
+  const { showChatbotHandHistoryModal, setShowChatbotHandHistoryModal, handHistoryData, setHandHistoryData, setSelectedTag } =
     useChatbotHandHistoryModalStore()
   const {
     messages: streamingMessage,
@@ -64,7 +64,8 @@ export const AskBaaziScreen: React.FC<Props> = ({ route, initialUrl = '/v1/sense
       streamingMessage: streamingMessage,
       setStreamingMessages,
       setHandHistoryData,
-      setShowChatbotHandHistoryModal
+      setShowChatbotHandHistoryModal,
+      setSelectedTag
     })
     setShowChatbotHandHistoryModal(false)
     i++

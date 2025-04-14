@@ -11,6 +11,8 @@ export interface ChatbotHandHistoryModalStore {
   setShowChatbotHandHistoryModal: (value: boolean) => void
   handHistoryData: any // You can replace `any` with a specific type
   setHandHistoryData: (data: any[]) => void
+  selectedTag: string
+  setSelectedTag: (tag: string) => void
 }
 
 export const useChatbotStore = create<ChatbotStore>()(
@@ -34,6 +36,11 @@ export const useChatbotHandHistoryModalStore = create<ChatbotHandHistoryModalSto
     setHandHistoryData: (data: any[]) =>
       set((state) => {
         state.handHistoryData = data
+      }),
+    selectedTag: '',
+    setSelectedTag: (tag: string) =>
+      set((state) => {
+        state.selectedTag = tag
       })
   }))
 )

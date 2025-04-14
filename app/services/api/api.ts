@@ -34,6 +34,7 @@ import { GetOddsPercentage } from '../api-invokes/get-odds-percentage'
 import { GetAnalyzedTaggedHandsFilters } from '../api-invokes/get-analyzed-tagged-hands-filters'
 import { GetAnalyzedTaggedHands } from '../api-invokes/get-analyzed-tagged-hands'
 import { GetProfitLossTournaments } from '../api-invokes/get-profit-loss-tournaments'
+import { GetBottomSheetAnalyzedHandsList } from '../api-invokes/get-bottom-sheet-hands-list'
 
 /**
  * Manages all requests to the API.
@@ -140,7 +141,7 @@ export class Api {
     return new DeleteUserTag().invoke(payload)
   }
 
-  static reorderUserTags(payload): Promise<APIResult>{
+  static reorderUserTags(payload): Promise<APIResult> {
     return new ReorderUserTags().invoke(payload)
   }
 
@@ -173,5 +174,9 @@ export class Api {
 
   static getAnalyzedTaggedHands(payload): Promise<APIResult> {
     return new GetAnalyzedTaggedHands().invoke(payload)
+  }
+
+  static getBottomSheetAnalyzedHandsList(payload): Promise<APIResult> {
+    return new GetBottomSheetAnalyzedHandsList().invoke(payload)
   }
 }

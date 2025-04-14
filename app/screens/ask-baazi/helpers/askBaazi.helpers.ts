@@ -5,7 +5,7 @@ import { coreEnv } from '../../../config/env.prod.ts'
 import { useChatbotHandHistoryModalStore } from '../../../store/chatbot-store.ts'
 
 const DEFAULT_API_PARAMS = {
-  user_id: 5145007,
+  user_id: 804402,
   hand_type: 'cash'
 }
 
@@ -51,6 +51,7 @@ export const generateMessagesToAdd = async ({
   streamingMessage,
   setStreamingMessage,
   setHandHistoryData,
+  setSelectedTag,
   setShowChatbotHandHistoryModal
 }: {
   apiUrl?: string
@@ -77,8 +78,13 @@ export const generateMessagesToAdd = async ({
       ? createChatData(selectedItemDetails?.onSelectionProps, SENDER_TYPE.user, selectedItemDetails)
       : null
 
+    if (apiResponse?.response?.data?.next_url === '/v1/sensei/analyze-tag-hands') {
+      const nextProps = apiResponse?.response?.data?.records?.map((record) => record)
+      setHandHistoryData(nextProps)
+    }
+
     if (urlToCall === '/v1/sensei/analyze-tag-hands') {
-      setHandHistoryData(apiResponse?.response?.data)
+      setSelectedTag(apiResponse?.response?.data?.title)
       setShowChatbotHandHistoryModal(true)
       return selectedProps ? [selectedProps] : []
     }
