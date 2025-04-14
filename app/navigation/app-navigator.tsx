@@ -19,6 +19,7 @@ import { SVGS } from '../assets/svgs'
 import Sidebar from './sidebar'
 import { useChatbotStore } from '../store/chatbot-store'
 import { jwtDecode } from 'jwt-decode'
+import { AskBaaziScreen } from '../screens/ask-baazi/ask-baazi'
 
 // Bottom Tab Navigator
 const Tab = createBottomTabNavigator()
@@ -76,7 +77,7 @@ const EmptyComponent = () => null
 
 const TabNavigator = () => {
   const { showMoreFilterModal, setShowMoreFilterModal } = useFilterStore()
-  // const { showChatbot } = useChatbotStore()
+  const { showChatbot } = useChatbotStore()
 
   const marginBottom = {
     bottom: Device.isAndroid ? 24 : 20
@@ -128,12 +129,12 @@ const TabNavigator = () => {
           }}
         />
       </Tab.Navigator>
-      {/* <FloatingHelpButton marginBottom={marginBottom} /> */}
-      {/* {Device.isWeb && showChatbot && (
+      <FloatingHelpButton marginBottom={marginBottom} />
+      {Device.isWeb && showChatbot && (
         <View style={styles.Chatbot}>
           <AskBaaziScreen />
         </View>
-      )} */}
+      )}
     </>
   )
 }
@@ -177,8 +178,8 @@ export const AppNavigator = ({ initPokerStack }: { initPokerStack: boolean }) =>
     <View style={[styles.rootContainer, Platform.OS === 'web' && styles.webContainer]}>
       <View style={styles.mainContainer}>
         {Platform.OS === 'web' && <Sidebar />}
-        {/* {Platform.OS === 'web' && !showChatbot && <FloatingHelpButton marginBottom={100} />} */}
-        {/* {Device.isWeb && showChatbot && (
+        {/* {Platform.OS === 'web' && !showChatbot && <FloatingHelpButton  marginBottom={100} />}
+        {Device.isWeb && showChatbot && (
           <View style={styles.Chatbot}>
             <AskBaaziScreen />
           </View>
@@ -248,7 +249,6 @@ export const RootRoutes = () => {
     }
     if (authToken || !Device.isWeb) {
       initialise()
-
     }
 
   }, [])

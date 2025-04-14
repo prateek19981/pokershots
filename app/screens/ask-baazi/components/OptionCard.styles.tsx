@@ -5,16 +5,42 @@ export default StyleSheet.create({
   optionItemContainer: {
     backgroundColor: colors.palette.white,
     borderRadius: 6,
-    marginVertical: 4
+    marginVertical: 8,
+    padding: 12,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    width: 207,
+    height: 36
+  },
+
+  FirstItem: {marginTop: 0},
+  LastItem: {marginBottom: 0},
+  OptionContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: 8
   },
   optionItemText: {
     fontSize: 10,
-    padding: 12
+    color: colors.palette.blueF7,
+    fontWeight: '500'
+  },
+  TagIcon: {
+    height: 24,
+    width: 24
   },
   optionCardContainer: {
-    minWidth: '35%'
+    width: 237,
+    borderRadius: 16,
+    paddingHorizontal: 16
   },
+
   optionCardContainerTitle: {
-    marginBottom: 12
+    color: colors.palette.black212,
+    fontSize: 12,
+    fontWeight: '500',
+    marginBottom: 16
   }
 })
