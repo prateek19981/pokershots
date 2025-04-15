@@ -36,7 +36,6 @@ export const WebSocketProvider: React.FC<WebSocketProviderProps> = ({ userId = '
   const [isLoadingMessages, setIsLoadingMessages] = useState(true)
   const channelRef = useRef()
   const token = getIsWeb() ? localStorage.getItem('authToken') : API_TOKEN
-  console.log('token in provider', token)
 
   useEffect(() => {
     if (userId) {

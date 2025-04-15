@@ -7,6 +7,7 @@ export const AllImages = [
   'image_desk',
   'splash_icon',
   'profile_bg',
+  'sensei_banner',
   'supreme_hand',
   'mega_splash',
   'banner_decorator',
@@ -67,6 +68,7 @@ export const STATIC_IMAGE_CONFIG_BASE_URL = `${config.STATIC_IMAGE_CONFIG_BASE_U
 export const remoteImageMap: Record<ImageType, { uri: string } | null> = {
   splash_icon: getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/splash-the-pot/splash-icon.webp`),
   profile_bg: getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/profile-header/profile-bg.webp`),
+  sensei_banner: getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/sensei-header/sensei-banner.webp`),
 
   // Common Images
   supreme_hand: getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/common/supreme-hand.webp`),

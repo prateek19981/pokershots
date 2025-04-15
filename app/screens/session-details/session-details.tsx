@@ -158,7 +158,6 @@ export const SessionDetails: React.FC = () => {
     initialPageParam: 0,
     enabled: !!isTournament
   })
-
   const handsListData = useMemo(() => {
     if (isTournament) {
       return tournamentHandsListPages?.pages.flatMap((page) => page?.record) || []
@@ -175,32 +174,38 @@ export const SessionDetails: React.FC = () => {
 
   const selectedGameType = isTournament ? GAME_TYPES.TOURNAMENT : GAME_TYPES.CASH_GAME
 
-  const renderHandItem = useCallback((data, isDataFetching) => ({ item, index }: { item: HandRecord; index: number }): React.ReactElement => {
-    const isLastItem = index === data.length - 1
+  const renderHandItem = useCallback(
+    (data, isDataFetching) =>
+      ({ item, index }: { item: HandRecord; index: number }): React.ReactElement => {
+        const isLastItem = index === data.length - 1
 
-    if (!item) return <></>
+        if (!item) return <></>
 
-    const handData = transformHandData(item)
-    return (
-      <View style={[styles.HandListItem, isLastItem && !isDataFetching && styles.LastItemContainer]}>
-        <HandListingCard
-          data={handData}
-          showHandPlayIcon={true}
-          isWeb={isWeb}
-          isTournament={isTournament}
-          selectedGameType={selectedGameType}
-          screenName={screenName}
-        />
-      </View>
-    )
-  }, [])
+        const handData = transformHandData(item)
+        return (
+          <View style={[styles.HandListItem, isLastItem && !isDataFetching && styles.LastItemContainer]}>
+            <HandListingCard
+              data={handData}
+              showHandPlayIcon={true}
+              isWeb={isWeb}
+              isTournament={isTournament}
+              selectedGameType={selectedGameType}
+              screenName={screenName}
+            />
+          </View>
+        )
+      },
+    []
+  )
 
   const ListHeader = ({ count }): ReactElement => (
     <View style={styles.HeaderContainer}>
       <Text style={styles.HeaderTitle}>{`Hands ${count ? `(${count})` : ''}`}</Text>
       <CustomTouchableOpacity onPress={openModal}>
         <View style={[styles.FilterButton, isFilterChanged && styles.ActiveFilterButton]}>
-          <Text style={[styles.FilterTitle, isFilterChanged && styles.ActiveFilterText]}>{FILTER_MODAL_OPTIONS.find((el) => el.value === selectedValue)?.label}</Text>
+          <Text style={[styles.FilterTitle, isFilterChanged && styles.ActiveFilterText]}>
+            {FILTER_MODAL_OPTIONS.find((el) => el.value === selectedValue)?.label}
+          </Text>
           <AntDesign size={16} name="down" />
         </View>
       </CustomTouchableOpacity>

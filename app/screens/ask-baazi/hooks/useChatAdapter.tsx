@@ -1,49 +1,46 @@
-import React from 'react'
+import React, { useEffect } from 'react'
 import MessageBubble from '../components/MessageBubble'
 import { OptionCard, OptionItem } from '../components/OptionCard'
 import { CHAT_TYPE } from '../constants'
-import Markdown from 'react-native-markdown-display'
-import ChatLoading from '../../hand-info/components/chat-loading'
-import { useEffect, useState } from 'react'
-import { Text } from 'react-native-svg'
-import { LoaderView } from '@poker-shots/components'
-import PulsatingDot from '../../hand-info/components/chat-loading/chat-loading'
+import { HomeTrayList } from '../components/homeTray/HomeTrayList'
+import { View } from 'react-native'
+import { styles } from './useChatAdapter.styles'
+import { HandCard } from '../components/hand-card'
+import {MarkdownMessageWithDot} from '../components/MarkDownMessageWithLoading'
+import { useState } from 'react'
 
-export const useChatAdapter = () => {
-  const renderChat = (chatItemData, onChatPress = () => {}) => {
-    const { type, data, sender } = chatItemData ?? {}
-    switch (type) {
-      case CHAT_TYPE.OPTIONS_CARD:
-        return (
-          <MessageBubble>
-            <OptionCard title={data.title}>
-              {data?.options?.map?.((d: { label: string }) => (
-                <OptionItem title={d.label} onPress={() => onChatPress({ chatItemData, selectionData: d })} />
+// This is a regular function, not a component, so no hooks are used
+export const renderChatItem = ({chatItemData, onChatItemClick, typeOfMessage, extraProps }) => {
+
+  const { type: messageType, data, sender, title } = chatItemData ?? {}
+  const type = typeOfMessage || messageType
+
+  switch (type) {
+    case CHAT_TYPE.OPTIONS_CARD:
+      return (
+        <View style={styles.TopContainer}>
+          <MessageBubble >
+            <OptionCard title={title}>
+              {data?.map?.((cardDetails, index) => (
+                <OptionItem title={cardDetails?.tag}  onChatItemClick= {onChatItemClick} chatItemData={chatItemData} cardDetails={cardDetails} index={index} totalItems={data?.length}/>
               ))}
             </OptionCard>
           </MessageBubble>
-        )
-      case CHAT_TYPE.TEXT:
-        return (
-          <MessageBubble sender={sender}>
-            <>
-              {!data && <LoaderView />}
-              <Markdown>{data}</Markdown>
-              <PulsatingDot />
-            </>
-          </MessageBubble>
-        )
-      case CHAT_TYPE.PLAIN_TEXT:
-        return <MessageBubble text={data} sender={sender} />
-      default:
-        return null
-    }
-  }
-  const processUserResponse = (data) => {
-    // modify this to implement raw text input.
-  }
-  return {
-    renderChat,
-    processUserResponse
+        </View>
+      )
+    case CHAT_TYPE.TEXT:
+      return (
+        <MessageBubble sender={sender} text={data} />
+      )
+    case CHAT_TYPE.PLAIN_TEXT:
+      return <MessageBubble text={data} sender={sender} />
+    case CHAT_TYPE.HOME_TRAY:
+      return <View style={styles.HomeTrayList}><HomeTrayList details={data} title={title} onChatItemClick={onChatItemClick}/></View>
+    case CHAT_TYPE.CARD:
+      return <HandCard data={data}/>
+    case CHAT_TYPE.MARK_DOWN_TEXT:
+      return <MarkdownMessageWithDot sender={sender} data={data} extraProps={extraProps}/>
+    default:
+      return null
   }
 }
