@@ -9,6 +9,7 @@ import { styles } from './qna-list.styles'
 import { APIResult } from '../../types/types'
 import Icon from '@expo/vector-icons/EvilIcons'
 import { getIsWeb } from '@poker-shots/utils'
+import { createGAEvent, GA_EVENT_NAMES, GA_SCREEN_NAMES } from '../../utils/ga-events'
 
 interface QnAListProps {
   tabName: string
@@ -75,6 +76,18 @@ export const QnAList = (props: QnAListProps) => {
 
   const updateSections = (indexes: number[]) => {
     setActiveSections(indexes)
+
+    // Get the clicked section index (last one in the array)
+    const clickedIndex = indexes[indexes.length - 1]
+
+    // Only track if we have valid sections and index
+    if (sections && clickedIndex !== undefined && sections[clickedIndex]?._source?.question) {
+      createGAEvent(GA_EVENT_NAMES.ACCORDION_CLICKED, {
+        accordionName: sections[clickedIndex]._source.question,
+        tabName: props.tabName,
+        screenName: GA_SCREEN_NAMES.FAQ
+      })
+    }
   }
 
   if (isLoading) {

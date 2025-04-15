@@ -19,6 +19,7 @@ import {
 import { immer } from 'zustand/middleware/immer'
 import { create } from 'zustand'
 import { ScrollView } from 'react-native-gesture-handler'
+import { GA_SCREEN_NAMES, GA_FILTER_NAME } from '../../../../utils/ga-events'
 
 const useFilterStore = create<PreFlopFilterStore>()(
   immer((set) => ({
@@ -151,10 +152,12 @@ export const PreflopRangeModal = forwardRef(({ onHide }: { onHide?: () => void }
       <View style={styles.Container}>
         <ScrollView style={styles.FilterContainer} horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.Padding}>
           <FilterButtonsNew
-            filters={PREFLOP_RANGE_MODAL_FILTERS}
-            filterDetails={filterDetails}
             applyFilter={applyFilter}
             customTitleStyle={styles.TitleStyle}
+            filterDetails={filterDetails}
+            filterName={GA_FILTER_NAME.PREFLOP_RANGE_MODAL}
+            filters={PREFLOP_RANGE_MODAL_FILTERS}
+            screenName={GA_SCREEN_NAMES.PREFLOP_RANGE}
           />
         </ScrollView>
         <PreflopActionsComponent headingText={'My preflop actions:'} preflopActionData={preflopRangeData?.userCards} />

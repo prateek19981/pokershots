@@ -8,6 +8,7 @@ import { CustomInfoBoxOverview } from '../CustomInfoBox/custom-info-box-overview
 import { SVGS } from '@poker-shots/assets'
 import classes from './home-detail-card.module.css'
 import { CustomTouchableOpacity } from '../custom-touchable-opacity'
+import { createGAEvent, GA_EVENT_NAMES, GA_SCREEN_NAMES } from '../../utils/ga-events'
 
 interface IHomeDetailCardProps {
   period?: string
@@ -34,6 +35,7 @@ interface IHomeDetailCardProps {
   customHomeDetailCardStyle?: StyleProp<ViewStyle>
   isWeb?: boolean
   isTournament?: boolean
+  isLast?: boolean
 }
 
 export const HomeDetailCardOverview: React.FC<IHomeDetailCardProps> = ({
@@ -59,7 +61,8 @@ export const HomeDetailCardOverview: React.FC<IHomeDetailCardProps> = ({
   isWeb,
   isTournament,
   onBannerPress = () => {},
-  navigatePress = () => {}
+  navigatePress = () => {},
+  isLast
 }) => {
   const styles = makeStyles(shadow)
   const TimePlayedComponent = useMemo(() => {
@@ -90,6 +93,16 @@ export const HomeDetailCardOverview: React.FC<IHomeDetailCardProps> = ({
     )
   }, [timePlayed])
 
+  const handlePress = () => {
+    if (onPress) {
+      onPress()
+      createGAEvent(GA_EVENT_NAMES.CARD_CLICKED, {
+        sessionName: isLast ? 'LAST_WEEK' : 'CURRENT_WEEK',
+        screenName: isTournament ? GA_SCREEN_NAMES.TOURNAMENTS : GA_SCREEN_NAMES.CASH_GAME
+      })
+    }
+  }
+
   return (
     <View
       style={[
@@ -110,7 +123,7 @@ export const HomeDetailCardOverview: React.FC<IHomeDetailCardProps> = ({
           <View style={styles.detailCardHeader}>{TimePlayedComponent}</View>
         </>
       )}
-      <CustomInfoBoxOverview infoBoxes={infoBoxes} onPress={onPress} onBannerPress={onBannerPress} isTournament={isTournament} />
+      <CustomInfoBoxOverview infoBoxes={infoBoxes} onPress={handlePress} onBannerPress={onBannerPress} isTournament={isTournament} />
     </View>
   )
 }

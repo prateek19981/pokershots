@@ -7,6 +7,7 @@ import { measureComponent } from '../../../components/odds-calculator/bottom-car
 import { getImage } from '../../../assets/images'
 import { Device } from '../../../utils/device'
 import { DelayedCardView } from '../player-cards/player-cards.tsx'
+import { createGAEvent, GA_EVENT_NAMES, GA_SCREEN_NAMES } from '../../../utils/ga-events.ts'
 
 interface CommunityCardProps {
   communityCards: string[]
@@ -31,6 +32,14 @@ export const CommunityCards = (props: CommunityCardProps) => {
     if (cardIndex === 4) return CARD_LABELS.RIVER
     return null
   }, [])
+
+  const handleEmptyCardTap = (cardIndex: number) => {
+    createGAEvent(GA_EVENT_NAMES.ADD_COMMUNITY_CARD_CLICKED, {
+      cardPosition: `${cardIndex}`,
+      screenName: GA_SCREEN_NAMES.ODDS_CALCULATOR
+    })
+    onEmptyCardSelect(cardIndex)
+  }
 
   useEffect(() => {
     setTimeout(() => {
@@ -62,7 +71,7 @@ export const CommunityCards = (props: CommunityCardProps) => {
             }}
           >
             <CustomTouchableOpacity
-              onPress={() => onEmptyCardSelect(cardIndex)}
+              onPress={() => handleEmptyCardTap(cardIndex)}
               ref={(ref) => (communityCardsRefs.current[cardIndex].ref = ref)}
             >
               <View style={styles.Card}>
