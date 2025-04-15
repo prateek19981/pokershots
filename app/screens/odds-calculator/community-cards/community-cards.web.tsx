@@ -5,6 +5,7 @@ import { NUMBER_OF_COMMUNITY_CARDS, styles } from './community-cards-web.styles'
 import { CustomImage, CustomTouchableOpacity, CustomFastText, IconCard } from '@poker-shots/components'
 import { getImage } from '../../../assets/images'
 import { Device } from '../../../utils/device'
+import { createGAEvent, GA_EVENT_NAMES, GA_SCREEN_NAMES } from '../../../utils/ga-events'
 
 interface CommunityCardProps {
   communityCards: string[]
@@ -30,6 +31,14 @@ export const CommunityCards = (props: CommunityCardProps) => {
     return null
   }, [])
 
+  const handleEmptyCardTap = (cardIndex: number) => {
+    createGAEvent(GA_EVENT_NAMES.ADD_COMMUNITY_CARD_CLICKED, {
+      cardPosition: `${cardIndex}`,
+      screenName: GA_SCREEN_NAMES.ODDS_CALCULATOR
+    })
+    onEmptyCardSelect(cardIndex)
+  }
+
   return (
     <View style={styles.CommunityCardsContainer} pointerEvents={showTutorial ? 'none' : 'auto'}>
       {Array.from({ length: NUMBER_OF_COMMUNITY_CARDS }, (_, cardIndex) => {
@@ -52,7 +61,7 @@ export const CommunityCards = (props: CommunityCardProps) => {
             }}
           >
             <CustomTouchableOpacity
-              onPress={() => onEmptyCardSelect(cardIndex)}
+              onPress={() => handleEmptyCardTap(cardIndex)}
               ref={(ref) => (communityCardsRefs.current[cardIndex].ref = ref)}
             >
               <View style={styles.Card}>

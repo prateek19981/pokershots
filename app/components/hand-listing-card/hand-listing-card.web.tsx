@@ -18,6 +18,7 @@ import { useQuery } from '@tanstack/react-query'
 import { CustomTouchableOpacity } from '../custom-touchable-opacity'
 import * as Clipboard from 'expo-clipboard'
 import { getMaskedHandId } from './hand-listing-card.helper'
+import { createGAEvent, GA_EVENT_NAMES } from '../../utils/ga-events'
 
 const copyHandIdToClipboard = async (handId: string) => {
   Clipboard.setStringAsync(handId)
@@ -62,6 +63,7 @@ interface HandListingCardProps {
   customSelectedCardArrow?: object
   customSelectedCardArrowInner?: object
   selectedGameType?: string
+  screenName?: string
 }
 
 type NavigationType = NativeStackNavigationProp<RootStackParamList, 'HandInfoScreen'>
@@ -81,10 +83,9 @@ export const HandListingCard = (props: HandListingCardProps): JSX.Element => {
     isSelected,
     customSelectedCardArrow,
     customSelectedCardArrowInner,
-    selectedGameType
+    screenName = ''
   } = props
   const {
-    handId,
     startDateTime,
     playerCards,
     tableCards,
@@ -107,6 +108,12 @@ export const HandListingCard = (props: HandListingCardProps): JSX.Element => {
   // const tripleBoardCards: CardType[] = doubleBoardCards.length || tableRitCards.length ? ['5H', 'TC', '2C', '8S', '9H'] : []
   const isWinning = +winLoss > 0
   const isWinningAmountZero = +winLoss === 0
+
+  const copyHandIdToClipboard = async (handId: string) => {
+    Clipboard.setStringAsync(handId)
+    Clipboard.setStringAsync(handId)
+    createGAEvent(GA_EVENT_NAMES.HAND_ID_COPY_CLICKED, { screenName })
+  }
 
   const fetchHandReplayerData = async () => {
     const result = await Api.getReplayerInfo({
@@ -244,20 +251,16 @@ export const HandListingCard = (props: HandListingCardProps): JSX.Element => {
           />
 
           {/* Replay Hand Section */}
-          {showHandPlayIcon
-            ? (
-              <CustomTouchableOpacity hitSlop={HAND_HISTORY_HIT_SLOP} style={styles.HandPlayButton}>
-                {fetchingReplayerData
-                  ? (
-                    <ActivityIndicator size={'small'} />
-                  )
-                  : (
-                    <CustomImage source={getImage('session_listing_play_icon')} resizeMode="contain" style={styles.ReplayButtonIcon} />
-                  )}
-                <Text style={styles.ReplayText}>Replay Hand</Text>
-              </CustomTouchableOpacity>
-            )
-            : null}
+          {showHandPlayIcon ? (
+            <CustomTouchableOpacity hitSlop={HAND_HISTORY_HIT_SLOP} style={styles.HandPlayButton}>
+              {fetchingReplayerData ? (
+                <ActivityIndicator size={'small'} />
+              ) : (
+                <CustomImage source={getImage('session_listing_play_icon')} resizeMode="contain" style={styles.ReplayButtonIcon} />
+              )}
+              <Text style={styles.ReplayText}>Replay Hand</Text>
+            </CustomTouchableOpacity>
+          ) : null}
         </View>
       </CustomTouchableOpacity>
     )

@@ -15,6 +15,7 @@ import { NativeStackNavigationProp } from '@react-navigation/native-stack'
 import { ListShimmerCardLoader } from '@poker-shots/components'
 import { ProfitLossChart } from '../game-sessions/profit-loss-charts'
 import { GAME_TYPES } from '../analyse-tagged-hands/analyse-tagged-hands.props'
+import { GA_SCREEN_NAMES } from '../../utils/ga-events'
 
 const HAND_SESSION_ITEM_HEIGHT = 178
 
@@ -95,6 +96,8 @@ export const SessionDetails: React.FC = () => {
   const navigation = useNavigation<NavigationType>()
 
   const sessionData = JSON.parse(stringifiedSessionData) || {}
+
+  const screenName = isTournament ? GA_SCREEN_NAMES.TOURNAMENTS_SESSION_DETAILS : GA_SCREEN_NAMES.CASH_GAME_SESSION_DETAILS
 
   // Hand List API call
   const fetchHandsList = async ({ pageParam }): Promise<HandDetailsResponse> => {
@@ -187,6 +190,7 @@ export const SessionDetails: React.FC = () => {
               isWeb={isWeb}
               isTournament={isTournament}
               selectedGameType={selectedGameType}
+              screenName={screenName}
             />
           </View>
         )
@@ -280,6 +284,7 @@ export const SessionDetails: React.FC = () => {
         isEVchartClicked={isEVchartClicked}
         sessionEndTime={sessionEndTime}
         graphType="hands"
+        screenName={isTournament ? GA_SCREEN_NAMES.TOURNAMENTS_SESSION_DETAILS : GA_SCREEN_NAMES.CASH_GAME_SESSION_DETAILS}
       />
       <ListHeader count={totalHandsCount} />
     </>

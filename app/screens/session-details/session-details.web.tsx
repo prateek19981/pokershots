@@ -24,6 +24,7 @@ import { TagCreationErrorModal } from '../../components/hand-listing-card/tag-cr
 import { ScrollView } from 'react-native-gesture-handler'
 import { SortingModal } from '../../components/sorting-modal-button/components/sorting-modal/sorting-modal.web'
 import { SORT_CATEGORIES, SORT_CATEGORY_LIST } from './session-details.prop'
+import { createGAEvent, GA_EVENT_NAMES, GA_SCREEN_NAMES } from '../../utils/ga-events'
 
 const HAND_SESSION_ITEM_HEIGHT = 178
 
@@ -47,7 +48,7 @@ const transformHandData = (item: HandRecord) => ({
 })
 
 interface SessionDetailsParams {
-  params: { isTournament: boolean; sessionData: string; start_date: string; end_date: string;sessionEndTime?: number }
+  params: { isTournament: boolean; sessionData: string; start_date: string; end_date: string; sessionEndTime?: number }
 }
 
 const FILTER_MODAL_OPTIONS = [
@@ -109,6 +110,8 @@ export const SessionDetails: React.FC = () => {
   const [isFirstSelected, setIsFirstSelected] = useState(true)
   const sessionData = JSON.parse(stringifiedSessionData) || {}
 
+  const screenName = isTournament ? GA_SCREEN_NAMES.TOURNAMENTS_SESSION_DETAILS : GA_SCREEN_NAMES.CASH_GAME_SESSION_DETAILS
+
   const toggleSortModal = () => {
     setIsSortModalOpen(!isSortModalOpen)
   }
@@ -118,11 +121,13 @@ export const SessionDetails: React.FC = () => {
   }
   const onOpenReorderModal = () => {
     setIsModalOpen(true)
+    createGAEvent(GA_EVENT_NAMES.EDIT_REORDER_BUTTON_CLICKED, { screenName })
   }
 
   const onBookmarkClick = (hand_id: string) => {
     setHandId(hand_id)
     setEditingTag(true)
+    createGAEvent(GA_EVENT_NAMES.BOOKMARK_HAND_BUTTON_CLICKED, { screenName })
   }
 
   const onUpdateIsEditingTag = () => {
@@ -212,6 +217,7 @@ export const SessionDetails: React.FC = () => {
   const onClickHand = (data) => {
     setHandData({ ...data })
     setIsFirstSelected(false)
+    createGAEvent(GA_EVENT_NAMES.HAND_CARD_CLICKED, { screenName })
   }
 
   const fetchTournamentHandsList = async ({ pageParam }): Promise<HandDetailsResponse> => {
@@ -320,6 +326,7 @@ export const SessionDetails: React.FC = () => {
             customSelectedCardArrow={{ right: -2 }}
             customSelectedCardArrowInner={{ right: 1, transform: [{ scale: '1.47' }] }}
             selectedGameType={selectedGameType}
+            screenName={screenName}
           />
         </View>
       )
@@ -407,6 +414,7 @@ export const SessionDetails: React.FC = () => {
         onHandleExpand={onClickExpanded}
         sessionEndTime={sessionEndTime}
         graphType="hands"
+        screenName={isTournament ? GA_SCREEN_NAMES.TOURNAMENTS_SESSION_DETAILS : GA_SCREEN_NAMES.CASH_GAME_SESSION_DETAILS}
       />
       <View style={{width: '100%', borderWidth: 0.5, height: 0.1, borderColor: '#E9E9E9'}} />
       <ListHeader count={totalHandsCount} />
@@ -434,7 +442,11 @@ export const SessionDetails: React.FC = () => {
         />
         {handData && Object.keys(handData).length !== 0 && (
           <View style={styles.HandItemContainer}>
-            <HandInfo info={{ handData: { ...handData }, selectedGameType }} selectedSortCategory={selectedSortCategory} />
+            <HandInfo
+              info={{ handData: { ...handData }, selectedGameType }}
+              selectedSortCategory={selectedSortCategory}
+              screenName={screenName}
+            />
           </View>
         )}
       </View>

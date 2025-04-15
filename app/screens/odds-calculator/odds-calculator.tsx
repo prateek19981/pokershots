@@ -14,6 +14,7 @@ import { APIResult } from '@poker-shots/types'
 import { Api } from '@poker-shots/services'
 import Animated, { useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated'
 import { useTutorialStore } from '../../store/tutorial-store'
+import { createGAEvent, GA_EVENT_NAMES, GA_SCREEN_NAMES } from '../../utils/ga-events'
 
 const PERIMETER_POINTS_COUNT = 100
 const NUMBER_OF_SEATS = 6
@@ -268,6 +269,9 @@ export const OddsCalculator = () => {
     setShowStats(false)
     setSelectedCommunityCardPosition(null)
     resetFetchedData()
+    createGAEvent(GA_EVENT_NAMES.RESET_BUTTON_CLICKED, {
+      screenName: GA_SCREEN_NAMES.ODDS_CALCULATOR
+    })
   }
 
   const getPokerOdds = useCallback(async () => {

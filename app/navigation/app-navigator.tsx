@@ -21,6 +21,7 @@ import { useChatbotStore } from '../store/chatbot-store'
 import { jwtDecode } from 'jwt-decode'
 import { AskBaaziScreen } from '../screens/ask-baazi/ask-baazi'
 import { PortalProvider } from '@gorhom/portal'
+import { createGAEvent, GA_EVENT_NAMES } from '../utils/ga-events'
 
 // Bottom Tab Navigator
 const Tab = createBottomTabNavigator()
@@ -55,7 +56,7 @@ const tabBarButton = (props) => (
   />
 )
 
-export const FloatingHelpButton = ({ marginBottom }) => {
+export const FloatingHelpButton = ({ marginBottom, screenName = '' }) => {
   const navigation = useNavigation()
   const { showChatbot, setShowChatbot } = useChatbotStore()
 
@@ -63,6 +64,7 @@ export const FloatingHelpButton = ({ marginBottom }) => {
     <CustomTouchableOpacity
       style={[styles.helpButton, marginBottom]}
       onPress={() => {
+        createGAEvent(GA_EVENT_NAMES.ASK_BAAZI_BUTTON_CLICKED, { screenName })
         Device.isWeb ? setShowChatbot(!showChatbot) : navigation.navigate(ScreensMap.AskBaaziScreen.name)
       }}
     >
@@ -97,11 +99,24 @@ const TabNavigator = () => {
           headerShown: false
         })}
       >
-        <Tab.Screen name={ScreensMap.PokerShotHome.name} component={ScreensMap.PokerShotHome.component} />
+        <Tab.Screen
+          name={ScreensMap.PokerShotHome.name}
+          component={ScreensMap.PokerShotHome.component}
+          listeners={{
+            tabPress: () => {
+              createGAEvent(GA_EVENT_NAMES.BOTTOM_NAVIGATION_ITEM_CLICKED, { value: ScreensMap.PokerShotHome.name })
+            }
+          }}
+        />
         <Tab.Screen
           name={ScreensMap.InsightsScreen.name}
           component={ScreensMap.InsightsScreen.component}
           options={{ tabBarStyle: styles.TabBarRemovalStyle }}
+          listeners={{
+            tabPress: () => {
+              createGAEvent(GA_EVENT_NAMES.BOTTOM_NAVIGATION_ITEM_CLICKED, { value: ScreensMap.InsightsScreen.name })
+            }
+          }}
         />
 
         <Tab.Screen
@@ -113,7 +128,10 @@ const TabNavigator = () => {
                 <CustomTouchableOpacity
                   {...props}
                   style={[styles.tabBarItemStyle, props.accessibilityState?.selected ? styles.activeTab : styles.inactiveTab]}
-                  onPress={() => setShowMoreFilterModal(!showMoreFilterModal)}
+                  onPress={() => {
+                    setShowMoreFilterModal(!showMoreFilterModal)
+                    createGAEvent(GA_EVENT_NAMES.BOTTOM_NAVIGATION_ITEM_CLICKED, { value: 'More' })
+                  }}
                 >
                   <View style={styles.separator} />
                   <Text style={[styles.tabBarLabelStyle, { color: props.accessibilityState?.selected ? palette.blue04 : palette.white }]}>

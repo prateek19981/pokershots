@@ -21,10 +21,11 @@ interface IHandInfo {
     handData?: any
     selectedGameType?: any
   }
+  screenName?: string
 }
 
 export const HandInfo: React.FC<IHandInfo> = (props) => {
-  const { route = null, info = null, selectedSortCategory } = props
+  const { route = null, info = null, selectedSortCategory, screenName = '' } = props
   const { handData } = route?.params || info || {}
   const { showChatbot } = useChatbotStore()
 
@@ -64,8 +65,8 @@ export const HandInfo: React.FC<IHandInfo> = (props) => {
 
   return (
     <View style={styles.ContainerWeb}>
-      <FloatingHelpButton marginBottom={100} />
-      <HandInfoNavigator tagsDetails={tagsDetails} handInfoDetails={data?.[0]} />
+      <FloatingHelpButton marginBottom={100} screenName={screenName} />
+      <HandInfoNavigator tagsDetails={tagsDetails} handInfoDetails={data?.[0]} screenName={screenName} />
       {showChatbot && (
         <View style={styles.Chatbot}>
           <AskBaaziScreen paramsToPass={{hand_id: handData?.handId, user_id: AppConfig.userId, model_type: 'bedrock'}} initialUrl={'/v1/ask-baazi/stream-request'}/>

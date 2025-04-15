@@ -9,6 +9,7 @@ import { styles } from './faq-screen.styles'
 import { Device } from '../../utils/device'
 import WebHeader from '../../components/web-header'
 import { getIsWeb } from '@poker-shots/utils'
+import { createGAEvent, GA_EVENT_NAMES, GA_SCREEN_NAMES } from '../../utils/ga-events'
 
 const Tab = createMaterialTopTabNavigator()
 
@@ -57,7 +58,7 @@ export const FAQScreen = (props: FAQScreenProps) => {
 
   return (
     <View style={styles.MainContainer}>
-      {getIsWeb() ? <WebHeader title='FAQs'/> : <ScreenHeader title={'FAQs'} />}
+      {getIsWeb() ? <WebHeader title="FAQs" /> : <ScreenHeader title={'FAQs'} />}
       <Tab.Navigator
         screenOptions={topTabBarScreenOptions}
         initialLayout={styles.InitialLayout}
@@ -72,6 +73,14 @@ export const FAQScreen = (props: FAQScreenProps) => {
             name={name}
             options={{
               tabBarLabel: ({ focused }) => <TabBarLabel focused={focused} tabLabel={options.title} />
+            }}
+            listeners={{
+              tabPress: () => {
+                createGAEvent(GA_EVENT_NAMES.FAQ_TAB_CLICKED, {
+                  tabValue: name,
+                  screenName: GA_SCREEN_NAMES.FAQ
+                })
+              }
             }}
           >
             {(props) => <Screen {...props} {...initialProps} />}

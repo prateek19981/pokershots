@@ -6,6 +6,7 @@ import { FilterButton, IFilterButtonRef } from './filter-button.nonanimated'
 
 import { styles } from './filter-buttons-new.styles'
 import { TextStyle } from 'react-native'
+import { createGAEvent, GA_EVENT_NAMES, GA_FILTER_NAME } from '../../utils/ga-events'
 
 const SCROLL_TO_END_DELAY = 100
 interface FilterType {
@@ -27,6 +28,8 @@ export interface FilterButtonsProps {
   showViewAll?: boolean
   multiSelectAllowed?: boolean
   customTitleStyle?: TextStyle
+  screenName?: string
+  filterName?: string
 }
 
 export const FilterButtonsNew: FunctionComponent<FilterButtonsProps> = (props) => {
@@ -38,7 +41,9 @@ export const FilterButtonsNew: FunctionComponent<FilterButtonsProps> = (props) =
     mainFilterTitle = 'Filter',
     applyFilter,
     multiSelectAllowed = false,
-    customTitleStyle = {}
+    customTitleStyle = {},
+    screenName = '',
+    filterName = ''
   } = props
 
   const totalFilterCount = filterDetails.numberOfFilters
@@ -51,14 +56,12 @@ export const FilterButtonsNew: FunctionComponent<FilterButtonsProps> = (props) =
   const childButtonsRef = useRef<IFilterButtonRef>({}).current
 
   const scrollToRight = () => {
-    scrollViewRef.current?.scrollToEnd({animated: true})
+    scrollViewRef.current?.scrollToEnd({ animated: true })
   }
 
   useEffect(() => {
-    if (isCustomFilter)
-    {
+    if (isCustomFilter) {
       setTimeout(scrollToRight, SCROLL_TO_END_DELAY) // Small delay ensures UI is ready
-
     }
   }, [isCustomFilter])
 
@@ -102,7 +105,7 @@ export const FilterButtonsNew: FunctionComponent<FilterButtonsProps> = (props) =
   const onPressButtonFilter = (filterKey: string, value: boolean) => {
     // TODO: [Chirayu] Check if vibration needed
     const newValue = !value
-
+    createGAEvent(GA_EVENT_NAMES.BUTTON_CLICKED, { filterName: filterName, filterValue: filterKey, screenName: screenName })
     if (!multiSelectAllowed && !newValue) return
     if (!multiSelectAllowed) {
       Object.keys(childButtonsRef).forEach((key) => {
@@ -152,20 +155,18 @@ export const FilterButtonsNew: FunctionComponent<FilterButtonsProps> = (props) =
 
   return (
     <View style={[styles.Container, !showViewAll && styles.ContainerNoViewAll]}>
-      {showViewAll
-        ? (
-          <FilterButton
-            ref={mainButtonRef}
-            key={'button-filter'}
-            title={mainFilterTitle}
-            filterKey={'view-all'}
-            onPress={onViewAllFiltersPress}
-            totalFilterCount={totalFilterCount}
-            iconPosition={'left'}
-            customTitleStyle={customTitleStyle}
-          />
-        )
-        : null}
+      {showViewAll ? (
+        <FilterButton
+          ref={mainButtonRef}
+          key={'button-filter'}
+          title={mainFilterTitle}
+          filterKey={'view-all'}
+          onPress={onViewAllFiltersPress}
+          totalFilterCount={totalFilterCount}
+          iconPosition={'left'}
+          customTitleStyle={customTitleStyle}
+        />
+      ) : null}
       {FilterButtons}
     </View>
   )

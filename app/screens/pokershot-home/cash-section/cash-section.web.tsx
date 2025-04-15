@@ -155,6 +155,7 @@ export const CashComponentSection: React.FC<CashComponentSectionProps> = ({ sect
               infoBoxes={getTournamentInfoOverviewBoxDataLast({ data: lastWeekTournamentSummaryData })}
               isTournament={isTournament}
               navigatePress={navigateToSessionDetails}
+              isLast
             />
           ) : (
             <HomeDetailCardOverview
@@ -174,6 +175,7 @@ export const CashComponentSection: React.FC<CashComponentSectionProps> = ({ sect
               infoBoxes={getCashInfoOverviewBoxDataLast({ data: lastWeekPlayerData })}
               isTournament={isTournament}
               navigatePress={navigateToSessionDetails}
+              isLast
             />
           )}
           <View style={styles.EmptyView} />
