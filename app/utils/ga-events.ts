@@ -11,7 +11,7 @@ export const createGAEvent = (eventName: string, eventParams: any) => {
     }
   }
 
-  window.parent.postMessage(gaEventData)
+  window?.parent?.postMessage(gaEventData)
   // console.log('# : createGAEvent ::', gaEventData)
 }
 
@@ -56,7 +56,7 @@ export const GA_SCREEN_NAMES = {
   CASH_GAME: 'CashGame',
   DATE_SELECTION: 'DateSelection',
   EV_CHART: 'EV Chart',
-  FAQ: "FAQ's",
+  FAQ: 'FAQ\'s',
   INSIGHTS: 'Insights',
   ODDS_CALCULATOR: 'Odds Calculator',
   OPPONENTS_GAME_CAREER: 'Opponents Game Career',

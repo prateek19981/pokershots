@@ -141,15 +141,17 @@ export const HandInfo: React.FC<IHandInfo> = (props) => {
       {/** Footer */}
       <View style={styles.HandInfoFooter}>
         <CustomTouchableOpacity style={styles.Button} onPress={onAskBaaziBtnPress}>
-          <SVGS.RobotIcon fill={colors.palette.lightblue} height={24} width={24} />
+          <SVGS.SenseiIcon />
           <Text style={styles.AskBaaziTitle}>Sensei</Text>
         </CustomTouchableOpacity>
         <CustomTouchableOpacity style={[styles.Button, styles.ReplayHandButtonContainer]} onPress={handleHandReplay}>
-          {fetchingReplayerData ? (
-            <ActivityIndicator size={'small'} />
-          ) : (
-            <Icon name={'play-circle'} size={20} color={colors.palette.white} />
-          )}
+          {fetchingReplayerData
+            ? (
+              <ActivityIndicator size={'small'} />
+            )
+            : (
+              <Icon name={'play-circle'} size={20} color={colors.palette.white} />
+            )}
           <Text style={styles.ReplayHandTitle}>Replay Hand</Text>
         </CustomTouchableOpacity>
       </View>
