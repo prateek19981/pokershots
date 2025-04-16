@@ -52,7 +52,6 @@ export const CashComponentSection: React.FC<CashComponentSectionProps> = ({ sect
   const getTimePlayer = useCallback((data) => data?.formattedTimePlayed, [])
 
   const handleBannerPress = () => {
-    console.log({ playerData })
     navigation.navigate(ScreensMap.HandInfoScreen.name, { handData: playerData?.supremeHandBannerData, isTournament })
   }
 

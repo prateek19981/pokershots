@@ -67,12 +67,6 @@ export const ProfileHeader: React.FC<ProfileCardProps> = ({ userDetails }) => {
                 <Text style={styles.value}>{skillScore}</Text>
                 <TriangleView changeValue={scoreDiff} />
               </>
-              <View style={styles.seprator} />
-              <>
-                <Text style={styles.label}>Rank:</Text>
-                <Text style={styles.value}>{skillScoreRank}</Text>
-                <TriangleView changeValue={rankDiff} />
-              </>
               <View style={styles.arrowContainer}>
                 <SVGS.HeaderBackIcon height={16} width={16} fill={colors.palette.greyBDB} />
               </View>
