@@ -1,9 +1,10 @@
 import React, { useState, JSX, useCallback, useEffect } from 'react'
 import { OverlapCardHolder } from '../overlap-card-holder'
-import { styles } from './hand-listing-card.styles'
+import { makeStyles } from './hand-listing-card.styles'
 import { colors } from '@poker-shots/theme'
 import { CardType, getImage } from '@poker-shots/assets'
 import { LinearGradient } from 'expo-linear-gradient'
+
 import { convertNumberToCommasKLC } from '@baazi-games/js-common-utils'
 import { VerticalItemInfo } from '../vertical-item-info'
 import { CustomImage } from '../custom-image'
@@ -81,6 +82,8 @@ export const HandListingCard = (props: HandListingCardProps): JSX.Element => {
     profit_loss_bb
   } = data
 
+  const styles = makeStyles(false)
+
   const navigation = useNavigation<NavigationType>()
   const [editingTag, setEditingTag] = useState(false)
   const [isTagBookmarked, setIsTagBookmarked] = useState(false)
@@ -110,7 +113,7 @@ export const HandListingCard = (props: HandListingCardProps): JSX.Element => {
   }
 
   const onHandPlayPressed = () => {
-    if (!isTournament){
+    if (!isTournament) {
       setFetchingReplayerData(true)
     }
   }
@@ -250,20 +253,20 @@ export const HandListingCard = (props: HandListingCardProps): JSX.Element => {
           />
 
           {/* Replay Hand Section */}
-          {showHandPlayIcon
-            ? (
-              <CustomTouchableOpacity hitSlop={HAND_HISTORY_HIT_SLOP} style={[styles.HandPlayButton, isTournament && styles.DisabledHandReplayStyle]} onPress={onHandPlayPressed}>
-                {fetchingReplayerData
-                  ? (
-                    <ActivityIndicator size={'small'} />
-                  )
-                  : (
-                    <CustomImage source={getImage('session_listing_play_icon')} resizeMode="contain" style={styles.ReplayButtonIcon} />
-                  )}
-                <Text style={styles.ReplayText}>Replay Hand</Text>
-              </CustomTouchableOpacity>
-            )
-            : null}
+          {showHandPlayIcon ? (
+            <CustomTouchableOpacity
+              hitSlop={HAND_HISTORY_HIT_SLOP}
+              style={[styles.HandPlayButton, isTournament && styles.DisabledHandReplayStyle]}
+              onPress={onHandPlayPressed}
+            >
+              {fetchingReplayerData ? (
+                <ActivityIndicator size={'small'} />
+              ) : (
+                <CustomImage source={getImage('session_listing_play_icon')} resizeMode="contain" style={styles.ReplayButtonIcon} />
+              )}
+              <Text style={styles.ReplayText}>Replay Hand</Text>
+            </CustomTouchableOpacity>
+          ) : null}
         </View>
       </CustomTouchableOpacity>
     )
