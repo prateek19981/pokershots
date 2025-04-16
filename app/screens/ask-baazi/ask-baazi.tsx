@@ -86,16 +86,23 @@ export const AskBaaziScreen: React.FC<Props> = ({ route, initialUrl = '/v1/sense
   return (
     <View style={styles.Container}>
       {i === 0 ? (
-        <ImageBackground source={getImage('sensei_banner')} style={styles.background} resizeMode="stretch" />
+        <View>
+          <CustomTouchableOpacity style={{position: 'absolute', top: -5, left: -10, zIndex: 99999, cursor: 'pointer'}} onPress={goBack}>
+            <ScreenHeader title={'Sensei'} />
+          </CustomTouchableOpacity>
+          <ImageBackground source={getImage('sensei_banner')} style={styles.background} resizeMode="stretch" />
+        </View>
       ) : (
         <>
-          {!Device.isWeb && <ScreenHeader title="Sensei" />}
+          {!Device.isWeb &&
+            <ScreenHeader
+              title="Sensei"
+            />}
           {/* Chat history */}
           {Device.isWeb && <ChatBotHeader />}
         </>
       )}
       <ScrollView
-        style={{ flex: 1 }}
         ref={scrollViewRef}
         onContentSizeChange={() => scrollViewRef.current?.scrollToEnd({ animated: true })}
       >
