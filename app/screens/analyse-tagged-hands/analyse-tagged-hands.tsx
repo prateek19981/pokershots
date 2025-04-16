@@ -81,14 +81,14 @@ const getSortingParams = (selectedValue) => {
 const concatAllFilter = (filters) => [ALL_FILTER, ...filters]
 
 export const AnalyseTaggedHands = () => {
-  const [selectedSortCategory, setSelectedSortCategory] = useState<SORT_CATEGORIES>(SORT_CATEGORIES.OLDEST_TO_LATEST)
+  const [selectedSortCategory, setSelectedSortCategory] = useState<SORT_CATEGORIES>(SORT_CATEGORIES.LATEST_TO_OLDEST)
   const [selectedGameType, setSelectedGameType] = useState('cashgame')
   const [selectedFilter, setSelectedFilter] = useState<string[]>([ALL_FILTER.name])
   const [isDataLoading, setIsDataLoading] = useState(false)
   const sortingModalRef = useRef(null)
   const navigation = useNavigation()
 
-  const isFilterChanged = JSON.stringify(selectedSortCategory) !== JSON.stringify('Oldest to latest')
+  const isFilterChanged = JSON.stringify(selectedSortCategory) !== JSON.stringify('Latest to oldest')
   const isWeb = getIsWeb()
 
   const fetchAnalyzedTaggedHandsFilters = async (): Promise<AnalyzedTaggedHandsFilterResponse> => {
@@ -199,11 +199,13 @@ export const AnalyseTaggedHands = () => {
 
   const renderListHeaderComponent = () => (
     <>
-      {isHandsLoading ? (
-        <ShimmerCardLoader />
-      ) : (
-        <CustomInfoBox infoBoxes={analyzedHandsInfoBoxData} customInfoBoxesContainerStyle={styles.InfoBoxContinerStyle} />
-      )}
+      {isHandsLoading
+        ? (
+          <ShimmerCardLoader />
+        )
+        : (
+          <CustomInfoBox infoBoxes={analyzedHandsInfoBoxData} customInfoBoxesContainerStyle={styles.InfoBoxContinerStyle} />
+        )}
       <View style={styles.HandsAndSortButtonContainer}>
         <Text style={styles.HandsText}>{`${AnalyseTaggedHandsStatic.HandsText} (${totalHands})`}</Text>
         <SortingModalButton
@@ -255,17 +257,19 @@ export const AnalyseTaggedHands = () => {
       <View style={styles.Container}>
         <ScreenHeader title={AnalyseTaggedHandsStatic.screenHeaderTitle} rightComponent={<ScreenHeaderRightComponent />} />
         <View style={styles.FilterContainer}>
-          {isLoading ? (
-            <LoaderView />
-          ) : (
-            <FilterComponent
-              filterItems={transformAnalyzedTaggedHandsFilters}
-              activeFilter={selectedFilter[0]}
-              onSelect={onFilterChange}
-              onGameTypeChange={updateGameType}
-              selectedGameType={selectedGameType}
-            />
-          )}
+          {isLoading
+            ? (
+              <LoaderView />
+            )
+            : (
+              <FilterComponent
+                filterItems={transformAnalyzedTaggedHandsFilters}
+                activeFilter={selectedFilter[0]}
+                onSelect={onFilterChange}
+                onGameTypeChange={updateGameType}
+                selectedGameType={selectedGameType}
+              />
+            )}
         </View>
         <View>{renderListHeaderComponent()}</View>
         <CustomFlashList

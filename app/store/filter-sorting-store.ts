@@ -11,7 +11,7 @@ export const TOURNEY_STATUS = {
 
 export const defaultFilterValues = {
   isVisible: false,
-  sortBy: SortByEnum.TIME_ASCENDING,
+  sortBy: SortByEnum.TIME_DESCENDING,
 
   gameTypeTexas: false,
   gameTypeSixPlo: false,

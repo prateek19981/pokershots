@@ -84,7 +84,7 @@ const HANDS_PAGE_SIZE = 10
 export const SessionDetails: React.FC = () => {
   const { selectedValue, ModalComponent, openModal } = useSelectionModal({ options: FILTER_MODAL_OPTIONS, title: 'Select to Sort' })
 
-  const isFilterChanged = JSON.stringify(selectedValue) !== JSON.stringify('OLDEST_TO_LATEST')
+  const isFilterChanged = JSON.stringify(selectedValue) !== JSON.stringify('LATEST_TO_OLDEST')
 
   const route = useRoute() as SessionDetailsParams
   const [isEVchartClicked, setIsEVchartClicked] = useState(false)
