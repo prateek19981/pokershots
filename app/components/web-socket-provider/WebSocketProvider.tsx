@@ -45,8 +45,6 @@ export const WebSocketProvider: React.FC<WebSocketProviderProps> = ({ userId = '
 
   // Function to clean up WebSocket connection
   const cleanupConnection = () => {
-    console.log('Cleaning up WebSocket connection')
-
     if (timeoutRef.current) {
       clearTimeout(timeoutRef.current)
       timeoutRef.current = null
@@ -83,7 +81,6 @@ export const WebSocketProvider: React.FC<WebSocketProviderProps> = ({ userId = '
     subscription.on('publication', (ctx) => {
       if (ctx.data?.content) {
         //setMessages((prev) => [...prev, ctx.data.content])
-        console.log('published___', ctx.data)
         msgRef.current += ctx.data.content
 
         setTimeout(() => {
@@ -102,17 +99,14 @@ export const WebSocketProvider: React.FC<WebSocketProviderProps> = ({ userId = '
     subscriptionRef.current.subscribe()
 
     centrifuge.on('connected', () => {
-      console.log('Connected to Centrifuge')
       setIsConnected(true)
     })
 
     centrifuge.on('disconnected', (ctx) => {
-      console.log(`Disconnected: ${ctx.reason}`)
       setIsConnected(false)
 
       // Auto-reconnect after 3 seconds
       setTimeout(() => {
-        console.log('Attempting to reconnect...')
         centrifuge.connect()
       }, 3000)
     })

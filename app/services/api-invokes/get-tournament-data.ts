@@ -21,13 +21,10 @@ export class GetTournamentData implements BaseApiHandler {
   async invoke(payload: TournamentDataPayload): Promise<APIResult> {
     const queryString = getQueryString(payload)
     try {
-      const result = await ApiService.getInstance().get(
-        `${API_PATH.TOURNAMENT_DATA}?${queryString}`,
-        {
-          baseURL: config.API_BASE_URL,
-          transformResponse: this.transformResponse
-        }
-      )
+      const result = await ApiService.getInstance().get(`${API_PATH.TOURNAMENT_DATA}?${queryString}`, {
+        baseURL: config.API_BASE_URL,
+        transformResponse: this.transformResponse
+      })
 
       const { data = {}, kind = '' } = result
       if (kind === API_OK) {
