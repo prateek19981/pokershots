@@ -11,7 +11,7 @@ export const createGAEvent = (eventName: string, eventParams: any) => {
     }
   }
 
-  window?.parent?.postMessage(gaEventData)
+  window.parent?.postMessage(gaEventData)
   // console.log('# : createGAEvent ::', gaEventData)
 }
 

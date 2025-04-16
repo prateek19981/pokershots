@@ -21,7 +21,7 @@ export const debounce = <T extends (...args: any[]) => void>(fn: T, delay: numbe
 
 export const getIsWeb = (): boolean => Device.isWeb
 
-export const openCareerPageForWeb = () => window.parent.postMessage(
+export const openCareerPageForWeb = () => window.parent?.postMessage(
   {
     type: 'OPEN_EXT_WINDOW',
     eventName: 'CAREER_DETAILS',

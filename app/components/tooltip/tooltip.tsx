@@ -162,13 +162,18 @@ export const Tooltip: FC<TooltipProps> = memo(
     const renderPointer = (tooltipY: FlexStyle['top']): JSX.Element | null => {
       const pastMiddleLine = yOffset > Number(tooltipY)
       if (elementHeight > 0 || elementWidth > 0) {
+
+        const horizontalStyle = xOffset + getElementVisibleWidth(elementWidth, xOffset, Device.screenWidth) / 2 - 7.5
+        const topWithPastMiddleLine = yOffset - 13
+        const topWithoutPastMiddleLine = yOffset + elementHeight - 2
+
         return (
           <View
             style={[{
               ...styles.DefaultAbsoluteStyle,
               zIndex: Device.isAndroid ? 0 : 10,
-              top: pastMiddleLine ? yOffset - 13 : yOffset + elementHeight - 2,
-              [I18nManager.isRTL ? 'right' : 'left']: xOffset + getElementVisibleWidth(elementWidth, xOffset, Device.screenWidth) / 2 - 7.5
+              top: pastMiddleLine ? topWithPastMiddleLine * 1.117 : topWithoutPastMiddleLine * .9045,
+              [I18nManager.isRTL ? 'right' : 'left']: horizontalStyle * .9518
             }, isExpanded && styles.ExpandIconArrowStyle]}
           >
             <Triangle style={[{ borderBottomColor: pointerColor || backgroundColor }, styles.BorderColor]} isDown={pastMiddleLine} />
