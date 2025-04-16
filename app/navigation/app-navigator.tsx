@@ -1,4 +1,4 @@
-import React, { useEffect, useState, JSX } from 'react'
+import React, { useEffect, useState, JSX, useRef } from 'react'
 import { NavigationContainer, useNavigation } from '@react-navigation/native'
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs'
 import { createNativeStackNavigator } from '@react-navigation/native-stack'
@@ -22,6 +22,7 @@ import { jwtDecode } from 'jwt-decode'
 import { AskBaaziScreen } from '../screens/ask-baazi/ask-baazi'
 import { PortalProvider } from '@gorhom/portal'
 import { createGAEvent, GA_EVENT_NAMES } from '../utils/ga-events'
+import LottieView from 'lottie-react-native'
 
 // Bottom Tab Navigator
 const Tab = createBottomTabNavigator()
@@ -59,8 +60,19 @@ const tabBarButton = (props) => (
 export const FloatingHelpButton = ({ marginBottom, screenName = '' }) => {
   const navigation = useNavigation()
   const { showChatbot, setShowChatbot } = useChatbotStore()
+  const animationRef = useRef(null)
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      animationRef.current?.reset()
+      animationRef.current?.play()
+    }, 1000) // Adjust based on your animation duration
+
+    return () => clearInterval(interval)
+  }, [])
 
   return (
+
     <CustomTouchableOpacity
       style={[styles.helpButton, marginBottom]}
       onPress={() => {
@@ -69,10 +81,17 @@ export const FloatingHelpButton = ({ marginBottom, screenName = '' }) => {
       }}
     >
       <View style={styles.helpButtonIcon}>
-        <SVGS.RobotIcon width={24} height={24} />
+        <LottieView
+          source={require('../assets/animations/overview_logo.json')}
+          ref={animationRef}
+          autoPlay
+          loop={false}
+          style={{ width: 90, height: 90 }}
+        />
       </View>
       {Device.isWeb && <Text style={styles.helpButtonText}>Sensei</Text>}
     </CustomTouchableOpacity>
+
   )
 }
 
@@ -266,7 +285,9 @@ export const RootRoutes = () => {
     }
     if (authToken || !Device.isWeb) {
       initialise()
+
     }
+
   }, [])
 
   if (appLoaded) {

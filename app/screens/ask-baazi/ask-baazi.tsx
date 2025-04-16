@@ -19,6 +19,7 @@ import { useWebSocket } from '../../components/web-socket-provider/useWebSocket.
 import { getIsWeb } from '@poker-shots/utils'
 import { useChatbotHandHistoryModalStore } from '../../store/chatbot-store.ts'
 import { AppConfig } from '@poker-shots/services'
+import LottieView from 'lottie-react-native'
 interface Props {
   route?: ObjectType
   askQuery?: ObjectType
@@ -94,6 +95,11 @@ export const AskBaaziScreen: React.FC<Props> = ({ route, initialUrl = '/v1/sense
           <CustomTouchableOpacity style={{position: 'absolute', top: -5, left: -10, zIndex: 99999, cursor: 'pointer'}} onPress={goBack}>
             <ScreenHeader title={'Sensei'} />
           </CustomTouchableOpacity>
+          <LottieView
+            source={require('../../assets/animations/sensei.json')}
+            autoPlay
+            style={{ width: 90, height: 90, position: 'absolute', top: 160, right: 28, zIndex: 99999 }}
+          />
           <ImageBackground source={getImage('sensei_banner')} style={styles.background} resizeMode="stretch" />
         </View>
       ) : (
