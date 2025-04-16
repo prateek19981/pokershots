@@ -50,6 +50,10 @@ export const AskBaaziScreen: React.FC<Props> = ({ route, initialUrl = '/v1/sense
     handleSend({ apiUrl: urlToCallInitially, initialParamsToPass })
   }, [])
 
+  useEffect(() => {
+    i = 0
+  }, [])
+
   const goBack = useCallback(() => {
     i = 0
     navigation.goBack()
