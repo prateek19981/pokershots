@@ -7,6 +7,7 @@ import { colors } from '@poker-shots/theme'
 import { useNavigation } from '@react-navigation/native'
 import { makeTopTabBarScreenOptions } from '../navigator-styles'
 import { getIsWeb } from '@poker-shots/utils'
+import { createGAEvent, GA_EVENT_NAMES, GA_FILTER_NAME, GA_SCREEN_NAMES } from '../../utils/ga-events'
 
 const Tab = createMaterialTopTabNavigator()
 const TAB_BAR_DEFAULT_HEIGHT = getIsWeb() ? 77 : 46
@@ -56,6 +57,15 @@ export const PokerShotsHomeNavigator = (props) => {
                 <Text style={[styles.TabText, focused && styles.ActiveTabText]}>{label || ''}</Text>
               </View>
             )
+          }}
+          listeners={{
+            tabPress: () => {
+              createGAEvent(GA_EVENT_NAMES.TAB_CLICKED, {
+                filterName: GA_FILTER_NAME.CASH_GAMES_TOURNAMENT_TAB,
+                filterValue: key,
+                screenName: GA_SCREEN_NAMES.OVERVIEW
+              })
+            }
           }}
         >
           {(screenProps) => <Screen {...screenProps} {...tabProps} />}

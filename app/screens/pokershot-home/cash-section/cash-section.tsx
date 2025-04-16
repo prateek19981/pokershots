@@ -18,7 +18,6 @@ import {
   getCashInfoOverviewBoxDataCurrent,
   getCashInfoOverviewBoxDataLast
 } from '../pokershot-home.utils'
-import { useOverviewStore } from '../../../store/overview-store'
 
 const getLastWeekSelection = (filterType) => {
   if (filterType === ToggleConstants.weekly) {
@@ -55,7 +54,7 @@ export const CashComponentSection: React.FC<CashComponentSectionProps> = ({ sect
     })
 
   const navigateToHandInfo = (data) => {
-    navigation.navigate(ScreensMap.HandInfoScreen.name, { handData: data })
+    navigation.navigate(ScreensMap.HandInfoScreen.name, { handData: data, isTournament})
   }
 
   const getDateRangeLabel = useCallback((data) => {
@@ -150,6 +149,8 @@ export const CashComponentSection: React.FC<CashComponentSectionProps> = ({ sect
                 customBannerTitleStyle={styles.TournamentBannerTitle}
                 customBannerSubTitleStyle={styles.TournamentBannerSubTitle}
                 customBannerImageStyle={styles.TournamentBannerImage}
+                isTournament={isTournament}
+                isLast
               />
             )
             : (
@@ -171,6 +172,8 @@ export const CashComponentSection: React.FC<CashComponentSectionProps> = ({ sect
                 bannerSubTitle={LAST_CARD_BANNER.subTitle}
                 bannerImage={getImage('mega_splash')}
                 showCheckoutButtonInBanner={true}
+                isTournament={isTournament}
+                isLast
               />
             )}
           <View style={styles.EmptyView} />

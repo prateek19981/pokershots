@@ -5,22 +5,19 @@ export const styles = StyleSheet.create({
   bubbleContainer: {
     marginVertical: 8,
     flexDirection: 'row',
-    justifyContent: 'center',
-    flex: 1,
-    width: '100%'
+    justifyContent: 'flex-start',
+    marginHorizontal: 16
   },
   userContainer: {
     justifyContent: 'flex-end'
   },
   botContainer: {
-    justifyContent: 'center',
-    width: '100%'
+    justifyContent: 'flex-start'
   },
   bubble: {
     paddingHorizontal: 8,
     paddingVertical: 16,
-    borderRadius: 20,
-    width: '100%'
+    borderRadius: 20
   },
   userBubble: {
     backgroundColor: colors.palette.blue04,

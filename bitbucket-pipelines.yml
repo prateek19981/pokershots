@@ -46,9 +46,10 @@ definitions:
           - export AWS_ROLE_ARN=$OIDC_ROLE_ARN
           - export AWS_WEB_IDENTITY_TOKEN_FILE=$(pwd)/web-identity-token
           - echo $BITBUCKET_STEP_OIDC_TOKEN > $(pwd)/web-identity-token
-          - pipe: atlassian/npm-publish:1.1.0
+          - pipe: atlassian/npm-publish:1.1.1
             variables:
               NPM_TOKEN: $NPM_TOKEN
+          
           - echo "0" > deploy_status.txt
           - cat deploy_status.txt
         after-script:

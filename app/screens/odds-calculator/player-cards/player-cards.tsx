@@ -11,6 +11,7 @@ import { CARD_ASPECT_RATIO, CARD_HEIGHT, CARD_WIDTH } from '../odds-calculator.s
 import { IconCard } from '../../../components/icon-card'
 import { APIResult } from '@poker-shots/types'
 import { LinearGradient } from 'expo-linear-gradient'
+import { createGAEvent, GA_EVENT_NAMES, GA_SCREEN_NAMES } from '../../../utils/ga-events'
 
 export interface Probabilities {
   player_id: number
@@ -60,6 +61,10 @@ export const PlayerCards = (props: PlayerCardInterface) => {
   } = props
 
   const handleEmptyCardTap = (playerIndex: number, cardIndex: number, translateX, translateY) => {
+    createGAEvent(GA_EVENT_NAMES.ADD_PLAYER_CARD_CLICKED, {
+      cardPosition: `${playerIndex}${cardIndex}`,
+      screenName: GA_SCREEN_NAMES.ODDS_CALCULATOR
+    })
     onEmptyCardSelect(playerIndex, cardIndex, translateX, translateY)
   }
 

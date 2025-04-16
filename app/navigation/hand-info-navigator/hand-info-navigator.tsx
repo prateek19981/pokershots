@@ -4,6 +4,7 @@ import { HandInfoDetails, HandInfoSummary } from '../../screens/hand-info/compon
 import { LoadProgress, TagsDetailsItem } from '@poker-shots/components'
 import { styles, getTopTabBarScreenOptions } from './hand-info-navigator.styles'
 import { Text, View } from 'react-native'
+import { createGAEvent, GA_EVENT_NAMES } from '../../utils/ga-events'
 import { colors, fonts } from '@poker-shots/theme'
 
 const Tab = createMaterialTopTabNavigator()
@@ -19,10 +20,11 @@ interface HandInfoNavigatorProps {
   tableId?: any
   isLoading?: boolean
   tagsDetails?: Array<TagsDetailsItem>
+  screenName?: string
 }
 
 export const HandInfoNavigator = (props: HandInfoNavigatorProps) => {
-  const { isLoading = false } = props
+  const { isLoading = false, screenName = '' } = props
   const topTabBarScreenOptions = getTopTabBarScreenOptions(false, tabs, fonts)
 
   return (
@@ -39,6 +41,11 @@ export const HandInfoNavigator = (props: HandInfoNavigatorProps) => {
             ),
             tabBarIndicatorStyle: {
               backgroundColor: colors.palette.blue67
+            }
+          }}
+          listeners={{
+            tabPress: (e) => {
+              createGAEvent(GA_EVENT_NAMES.HAND_ID_INFO_TAB_CLICKED, { tabValue: name, screenName })
             }
           }}
         >

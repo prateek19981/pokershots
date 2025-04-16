@@ -6,6 +6,7 @@ import EntypoIcon from '@expo/vector-icons/Entypo'
 import { ToggleConstants } from '../cash-section/use-poker-shot-summary-filter'
 import { CustomTouchableOpacity } from '@poker-shots/components'
 import { SVGS } from '../../../assets/svgs'
+import { createGAEvent, GA_EVENT_NAMES, GA_FILTER_NAME, GA_SCREEN_NAMES } from '../../../utils/ga-events'
 
 type DateSelectionProps = {
   isLast?: boolean
@@ -38,6 +39,20 @@ export const DateSelection: React.FC<DateSelectionProps> = ({
   const toggleWeeklyMonthly = () => {
     const newSelection = selectedOption === ToggleConstants.weekly ? ToggleConstants.monthly : ToggleConstants.weekly
     setSelectedOption?.(newSelection)
+    createGAEvent(GA_EVENT_NAMES.WEEK_MONTH_TOGGLE_CLICKED, {
+      filterName: GA_FILTER_NAME.WEEK_MONTH_TOGGLE,
+      filterValue: newSelection,
+      screenName: GA_SCREEN_NAMES.OVERVIEW
+    })
+  }
+
+  const onPressDateSelection = () => {
+    if (openDateSelector) {
+      openDateSelector()
+      createGAEvent(GA_EVENT_NAMES.CUSTOM_DATE_CLICKED, {
+        screenName: GA_SCREEN_NAMES.OVERVIEW
+      })
+    }
   }
 
   const Toggle = <View style={styles.toggle} />
@@ -80,7 +95,7 @@ export const DateSelection: React.FC<DateSelectionProps> = ({
           {/* Custom Button */}
           <CustomTouchableOpacity
             style={[styles.optionButtonOutline, selectedOption === ToggleConstants.custom && styles.activeOutlineButton]}
-            onPress={openDateSelector}
+            onPress={onPressDateSelection}
           >
             <SVGS.CalenderIcon />
             <Text style={[styles.optionTextOutline, selectedOption === ToggleConstants.custom && styles.activeOutlineText]}>

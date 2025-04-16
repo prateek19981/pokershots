@@ -18,6 +18,7 @@ import { colors } from '@poker-shots/theme'
 import { GameStats } from '../../components/game-stats/game-stats'
 
 import { APIResult } from '@poker-shots/types'
+import { createGAEvent, GA_EVENT_NAMES, GA_FILTER_NAME, GA_SCREEN_NAMES } from '../../utils/ga-events'
 
 type GameCareerRouteParams = {
   userData: {
@@ -77,6 +78,11 @@ export const GameCareerMobile = ({ route }: GameCareerProps): JSX.Element => {
       const currentTab = activeTab
       const oldIndex = CAREER_TABS.findIndex((tab: CAREER_TAB_ITEMS) => tab === currentTab)
       const newIndex = CAREER_TABS.findIndex((tab: CAREER_TAB_ITEMS) => tab === item)
+      createGAEvent(GA_EVENT_NAMES.TAB_CLICKED, {
+        filterName: GA_FILTER_NAME.OPPONENTS_CAREER_TAB,
+        filterValue: item,
+        screenName: GA_SCREEN_NAMES.OPPONENTS_GAME_CAREER
+      })
       if (newIndex === oldIndex) {
         return
       }

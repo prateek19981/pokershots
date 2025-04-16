@@ -8,6 +8,7 @@ import { PreflopRangeChart, PreflopRangeModal, PreflopModalRef } from './compone
 import { FilterStore, FILTERS, IFilterDetails, defaultFilterDetails } from './preflop-range.props'
 import WebHeader from '../../components/web-header'
 import { getIsWeb } from '@poker-shots/utils'
+import { createGAEvent, GA_EVENT_NAMES, GA_FILTER_NAME, GA_SCREEN_NAMES } from '../../utils/ga-events'
 
 const useFilterStore = create<FilterStore>()(
   immer((set) => ({
@@ -34,6 +35,10 @@ export const PreflopRange = () => {
     window?.updateIsInSidebarBackdrop?.(true)
     preflopModal.current?.show(firstCard, secondCard, cardType, position)
     setIsModalVisible(true)
+    createGAEvent(GA_EVENT_NAMES.BUTTON_CLICKED, {
+      buttonValue: `${firstCard}${secondCard}${cardType ? cardType : ''}`,
+      screenName: GA_SCREEN_NAMES.PREFLOP_RANGE
+    })
   }, [])
 
   const onModalHide = useCallback(() => {
@@ -43,9 +48,16 @@ export const PreflopRange = () => {
 
   return (
     <View style={styles.Container}>
-      {getIsWeb() ? <WebHeader title={'Preflop Range'}/> : <ScreenHeader title={'Preflop Range'} />}
+      {getIsWeb() ? <WebHeader title={'Preflop Range'} /> : <ScreenHeader title={'Preflop Range'} />}
       <View style={styles.FilterContainer}>
-        <FilterButtonsNew filters={FILTERS} filterDetails={filterDetails} showViewAll={false} applyFilter={applyFilter} />
+        <FilterButtonsNew
+          applyFilter={applyFilter}
+          filterDetails={filterDetails}
+          filterName={GA_FILTER_NAME.PREFLOP_RANGE}
+          filters={FILTERS}
+          screenName={GA_SCREEN_NAMES.PREFLOP_RANGE}
+          showViewAll={false}
+        />
       </View>
       <View style={styles.TagTextContainer}>
         <Text style={styles.TagText}>{'Preflop Ranges for Cash Games'}</Text>

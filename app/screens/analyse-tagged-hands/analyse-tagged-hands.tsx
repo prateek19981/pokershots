@@ -29,6 +29,7 @@ import { Api, AppConfig } from '@poker-shots/services'
 import { getIsWeb } from '@poker-shots/utils'
 import { useNavigation } from '@react-navigation/native'
 import { ScreensMap } from '@poker-shots/constants'
+import { createGAEvent, GA_EVENT_NAMES, GA_FILTER_NAME, GA_SCREEN_NAMES } from '../../utils/ga-events'
 import { ScrollView } from 'react-native-gesture-handler'
 
 const PBLogoComponent = () => <CustomImage source={getImage('pb_logo')} style={styles.FilterItemImage} />
@@ -80,14 +81,14 @@ const getSortingParams = (selectedValue) => {
 const concatAllFilter = (filters) => [ALL_FILTER, ...filters]
 
 export const AnalyseTaggedHands = () => {
-  const [selectedSortCategory, setSelectedSortCategory] = useState<SORT_CATEGORIES>(SORT_CATEGORIES.OLDEST_TO_LATEST)
+  const [selectedSortCategory, setSelectedSortCategory] = useState<SORT_CATEGORIES>(SORT_CATEGORIES.LATEST_TO_OLDEST)
   const [selectedGameType, setSelectedGameType] = useState('cashgame')
   const [selectedFilter, setSelectedFilter] = useState<string[]>([ALL_FILTER.name])
   const [isDataLoading, setIsDataLoading] = useState(false)
   const sortingModalRef = useRef(null)
   const navigation = useNavigation()
 
-  const isFilterChanged = JSON.stringify(selectedSortCategory) !== JSON.stringify('Oldest to latest')
+  const isFilterChanged = JSON.stringify(selectedSortCategory) !== JSON.stringify('Latest to oldest')
   const isWeb = getIsWeb()
 
   const fetchAnalyzedTaggedHandsFilters = async (): Promise<AnalyzedTaggedHandsFilterResponse> => {
@@ -137,18 +138,31 @@ export const AnalyseTaggedHands = () => {
 
   const totalHands = getAnalyzedTaggedHandsData.length
 
-  const renderItem = useCallback((tagsData, isTagsDataLoading) => ({ item, index }): React.ReactElement => {
-    const isLastItem = index === tagsData.length - 1
-    if (!item) return <></>
-    return (
-      <View style={(isLastItem && !isTagsDataLoading) ? styles.LastItemContainer : undefined}>
-        <HandListingCard data={item} showHandPlayIcon={true} isWeb={isWeb} selectedGameType={selectedGameType} />
-      </View>
-    )
-  }, [])
+  const renderItem = useCallback(
+    (tagsData, isTagsDataLoading) =>
+      ({ item, index }): React.ReactElement => {
+        const isLastItem = index === tagsData.length - 1
+        if (!item) return <></>
+        return (
+          <View style={isLastItem && !isTagsDataLoading ? styles.LastItemContainer : undefined}>
+            <HandListingCard
+              data={item}
+              showHandPlayIcon={true}
+              isWeb={isWeb}
+              selectedGameType={selectedGameType}
+              screenName={GA_SCREEN_NAMES.ANALYSE_TAGGED_HANDS}
+            />
+          </View>
+        )
+      },
+    []
+  )
 
   const onSortingModalShow = useRef(() => {
     sortingModalRef.current?.show()
+    createGAEvent(GA_EVENT_NAMES.SORT_BUTTON_CLICKED, {
+      screenName: GA_SCREEN_NAMES.ANALYSE_TAGGED_HANDS
+    })
   }).current
 
   const keyExtractor = (item): string => item?.handId || ''
@@ -194,7 +208,11 @@ export const AnalyseTaggedHands = () => {
         )}
       <View style={styles.HandsAndSortButtonContainer}>
         <Text style={styles.HandsText}>{`${AnalyseTaggedHandsStatic.HandsText} (${totalHands})`}</Text>
-        <SortingModalButton selectedSortCategory={selectedSortCategory} onSortingModalShow={onSortingModalShow} isFilterChanged={isFilterChanged} />
+        <SortingModalButton
+          selectedSortCategory={selectedSortCategory}
+          onSortingModalShow={onSortingModalShow}
+          isFilterChanged={isFilterChanged}
+        />
       </View>
     </>
   )
@@ -225,6 +243,15 @@ export const AnalyseTaggedHands = () => {
     return concatAllFilter(filters)
   }, [data])
 
+  const onFilterChange = (filter: string[]) => {
+    createGAEvent(GA_EVENT_NAMES.BUTTON_CLICKED, {
+      filterName: GA_FILTER_NAME.ANALYSE_TAGGED_HANDS_FILTER,
+      filterValue: filter.join(', '),
+      screenName: GA_SCREEN_NAMES.ANALYSE_TAGGED_HANDS
+    })
+    setSelectedFilter(filter)
+  }
+
   return (
     <>
       <View style={styles.Container}>
@@ -238,7 +265,7 @@ export const AnalyseTaggedHands = () => {
               <FilterComponent
                 filterItems={transformAnalyzedTaggedHandsFilters}
                 activeFilter={selectedFilter[0]}
-                onSelect={(filter) => setSelectedFilter(filter)}
+                onSelect={onFilterChange}
                 onGameTypeChange={updateGameType}
                 selectedGameType={selectedGameType}
               />

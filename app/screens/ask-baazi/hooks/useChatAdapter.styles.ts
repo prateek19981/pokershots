@@ -1,0 +1,35 @@
+import { Device } from '@poker-shots/utils'
+import { colors, fonts } from '@poker-shots/theme'
+import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
+
+export const styles = StyleSheet.create({
+  ModalContainer: {
+    justifyContent: 'flex-end'
+  } as ViewStyle,
+
+  HomeTrayList: {
+    marginTop: 352
+  },
+
+  TopContainer: {
+  },
+
+  Container: {
+    backgroundColor: colors.palette.white,
+    borderTopLeftRadius: 16,
+    borderTopRightRadius: 16,
+    paddingBottom: Device.insetBottom || 35
+  } as ViewStyle,
+
+  HeaderContainer: {
+    paddingVertical: 16,
+    paddingHorizontal: 16
+  } as ViewStyle,
+
+  HeaderText: {
+    fontSize: 16,
+    fontFamily: fonts.medium,
+    color: colors.palette.black212,
+    shadowOpacity: 0
+  } as TextStyle
+})

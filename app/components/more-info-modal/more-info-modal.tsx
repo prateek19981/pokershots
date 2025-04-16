@@ -8,6 +8,7 @@ import { MoreInfoStore } from '@poker-shots/screens'
 import BottomSheet, { BottomSheetBackdrop, BottomSheetView, BottomSheetFlatList } from '@gorhom/bottom-sheet'
 import { MORE_INFO_MODAL_CONFIG } from './more-info-modal.constants'
 import { CustomTouchableOpacity } from '../custom-touchable-opacity'
+import { createGAEvent, GA_EVENT_NAMES } from '../../utils/ga-events'
 
 interface MenuItem {
   title: string
@@ -18,8 +19,14 @@ interface MenuItem {
 // MenuItem Component
 const MenuItem = (props: MenuItem) => {
   const { title, onPress, IconComponent } = props
+  const handlePress = () => {
+    if (onPress) {
+      createGAEvent(GA_EVENT_NAMES.BOTTOM_NAVIGATION_ITEM_CLICKED, { value: title })
+      onPress()
+    }
+  }
   return (
-    <CustomTouchableOpacity style={styles.MenuItem} onPress={onPress}>
+    <CustomTouchableOpacity style={styles.MenuItem} onPress={handlePress}>
       <View style={styles.IconContainer}>
         <IconComponent />
       </View>

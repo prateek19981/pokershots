@@ -15,6 +15,7 @@ import { NativeStackNavigationProp } from '@react-navigation/native-stack'
 import { ListShimmerCardLoader } from '@poker-shots/components'
 import { ProfitLossChart } from '../game-sessions/profit-loss-charts'
 import { GAME_TYPES } from '../analyse-tagged-hands/analyse-tagged-hands.props'
+import { GA_SCREEN_NAMES } from '../../utils/ga-events'
 
 const HAND_SESSION_ITEM_HEIGHT = 178
 
@@ -38,7 +39,7 @@ const transformHandData = (item: HandRecord) => ({
 })
 
 interface SessionDetailsParams {
-  params: { isTournament: boolean; sessionData: string; start_date: string; end_date: string;sessionEndTime?: number }
+  params: { isTournament: boolean; sessionData: string; start_date: string; end_date: string; sessionEndTime?: number }
 }
 
 const FILTER_MODAL_OPTIONS = [
@@ -83,7 +84,7 @@ const HANDS_PAGE_SIZE = 10
 export const SessionDetails: React.FC = () => {
   const { selectedValue, ModalComponent, openModal } = useSelectionModal({ options: FILTER_MODAL_OPTIONS, title: 'Select to Sort' })
 
-  const isFilterChanged = JSON.stringify(selectedValue) !== JSON.stringify('OLDEST_TO_LATEST')
+  const isFilterChanged = JSON.stringify(selectedValue) !== JSON.stringify('LATEST_TO_OLDEST')
 
   const route = useRoute() as SessionDetailsParams
   const [isEVchartClicked, setIsEVchartClicked] = useState(false)
@@ -95,6 +96,8 @@ export const SessionDetails: React.FC = () => {
   const navigation = useNavigation<NavigationType>()
 
   const sessionData = JSON.parse(stringifiedSessionData) || {}
+
+  const screenName = isTournament ? GA_SCREEN_NAMES.TOURNAMENTS_SESSION_DETAILS : GA_SCREEN_NAMES.CASH_GAME_SESSION_DETAILS
 
   // Hand List API call
   const fetchHandsList = async ({ pageParam }): Promise<HandDetailsResponse> => {
@@ -155,7 +158,6 @@ export const SessionDetails: React.FC = () => {
     initialPageParam: 0,
     enabled: !!isTournament
   })
-
   const handsListData = useMemo(() => {
     if (isTournament) {
       return tournamentHandsListPages?.pages.flatMap((page) => page?.record) || []
@@ -172,25 +174,38 @@ export const SessionDetails: React.FC = () => {
 
   const selectedGameType = isTournament ? GAME_TYPES.TOURNAMENT : GAME_TYPES.CASH_GAME
 
-  const renderHandItem = useCallback((data, isDataFetching) => ({ item, index }: { item: HandRecord; index: number }): React.ReactElement => {
-    const isLastItem = index === data.length - 1
+  const renderHandItem = useCallback(
+    (data, isDataFetching) =>
+      ({ item, index }: { item: HandRecord; index: number }): React.ReactElement => {
+        const isLastItem = index === data.length - 1
 
-    if (!item) return <></>
+        if (!item) return <></>
 
-    const handData = transformHandData(item)
-    return (
-      <View style={[styles.HandListItem, (isLastItem && !isDataFetching) && styles.LastItemContainer]}>
-        <HandListingCard data={handData} showHandPlayIcon={true} isWeb={isWeb} isTournament={isTournament} selectedGameType={selectedGameType} />
-      </View>
-    )
-  }, [])
+        const handData = transformHandData(item)
+        return (
+          <View style={[styles.HandListItem, isLastItem && !isDataFetching && styles.LastItemContainer]}>
+            <HandListingCard
+              data={handData}
+              showHandPlayIcon={true}
+              isWeb={isWeb}
+              isTournament={isTournament}
+              selectedGameType={selectedGameType}
+              screenName={screenName}
+            />
+          </View>
+        )
+      },
+    []
+  )
 
   const ListHeader = ({ count }): ReactElement => (
     <View style={styles.HeaderContainer}>
       <Text style={styles.HeaderTitle}>{`Hands ${count ? `(${count})` : ''}`}</Text>
       <CustomTouchableOpacity onPress={openModal}>
         <View style={[styles.FilterButton, isFilterChanged && styles.ActiveFilterButton]}>
-          <Text style={[styles.FilterTitle, isFilterChanged && styles.ActiveFilterText]}>{FILTER_MODAL_OPTIONS.find((el) => el.value === selectedValue)?.label}</Text>
+          <Text style={[styles.FilterTitle, isFilterChanged && styles.ActiveFilterText]}>
+            {FILTER_MODAL_OPTIONS.find((el) => el.value === selectedValue)?.label}
+          </Text>
           <AntDesign size={16} name="down" />
         </View>
       </CustomTouchableOpacity>
@@ -269,6 +284,7 @@ export const SessionDetails: React.FC = () => {
         isEVchartClicked={isEVchartClicked}
         sessionEndTime={sessionEndTime}
         graphType="hands"
+        screenName={isTournament ? GA_SCREEN_NAMES.TOURNAMENTS_SESSION_DETAILS : GA_SCREEN_NAMES.CASH_GAME_SESSION_DETAILS}
       />
       <ListHeader count={totalHandsCount} />
     </>

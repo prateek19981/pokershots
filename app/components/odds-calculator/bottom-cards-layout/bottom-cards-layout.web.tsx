@@ -9,6 +9,7 @@ import { findNodeHandle, UIManager } from 'react-native'
 import { Device } from '@poker-shots/utils'
 import { CARD_HEIGHT, CARD_WIDTH } from '@poker-shots/screens'
 import { getImage } from '../../../assets/images'
+import { createGAEvent, GA_EVENT_NAMES, GA_SCREEN_NAMES } from '../../../utils/ga-events'
 
 /**
  * Utility function to measure a React Native component
@@ -140,7 +141,6 @@ const CardItem = memo(({ playerCards, communityCards, card, handleCardPress, get
 
   const getAnimatedStyle = (card: string) => {
     const isCardSelected = getCardAlreadySelected(card) // Check if card is selected by any player
-    console.log('isCardSelected', isCardSelected)
     return useAnimatedStyle(() => ({
       transform: [{ scale: isCardSelected ? withTiming(0.9, { duration: 100 }) : withTiming(1) }],
       opacity: isCardSelected ? withTiming(0.4, { duration: 0 }) : withTiming(1) // Adjust opacity if the card is selected
@@ -171,6 +171,10 @@ export const BottomCardsLayout = forwardRef(
     )
 
     const handleCardPress = (card: string) => {
+      createGAEvent(GA_EVENT_NAMES.PLAYER_CARD_CLICKED, {
+        playerCardName: card,
+        screenName: GA_SCREEN_NAMES.ODDS_CALCULATOR
+      })
       const isCardSelected = getCardAlreadySelected(card) // Check if card is selected by any player
 
       if (!isCardSelected) {

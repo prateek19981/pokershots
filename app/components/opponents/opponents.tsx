@@ -5,9 +5,10 @@ import { View, ActivityIndicator, Text } from 'react-native'
 import { useQuery } from '@tanstack/react-query'
 import { styles } from './opponents.styles'
 import { OpponentsOverview } from './opponents-overview/opponents-overview'
-import {PlayerStatsCard} from './player-stats-card/player-stats-card'
+import { PlayerStatsCard } from './player-stats-card/player-stats-card'
 import { Switch } from '../switch'
 import { CustomFlashList } from '../custom-flash-list/custom-flash-list'
+import { createGAEvent, GA_EVENT_NAMES, GA_FILTER_NAME, GA_SCREEN_NAMES } from '../../utils/ga-events'
 
 export const Opponents = () => {
   const [toggleValue, setToggleValue] = useState(true)
@@ -51,17 +52,24 @@ export const Opponents = () => {
 
   const { msg: opponentOverallStatsData } = opponentOverallStats || {}
 
+  const onToggleClick = (toggleValue) => {
+    setToggleValue(toggleValue)
+    createGAEvent(GA_EVENT_NAMES.WINNER_LOOSER_TOGGLE_CLICKED, {
+      filterName: GA_FILTER_NAME.WINNER_LOOSER_TOGGLE,
+      filterValue: toggleValue ? 'looser' : 'winner',
+      screenName: GA_SCREEN_NAMES.OPPONENTS
+    })
+  }
+
   const renderToggleComponent = useCallback(
     () => (
       <View style={styles.ToggleContainer}>
-        <Text style={styles.ToggleDescText}>
-          Compare with Top 10 {toggleValue ? 'Loosers' : 'Winners'} vs Me
-        </Text>
+        <Text style={styles.ToggleDescText}>Compare with Top 10 {toggleValue ? 'Loosers' : 'Winners'} vs Me</Text>
         <Switch
           value={toggleValue}
           activeTrackColor={colors.palette.blue235}
           inActiveTrackColor={colors.palette.blue235}
-          onValueChange={setToggleValue}
+          onValueChange={onToggleClick}
           style={styles.ToggleStyle}
           toggleTextValue={toggleValue ? 'Loosers' : 'Winners'}
           toggleTextStyle={toggleValue ? styles.ToggleTextONStyle : styles.ToggleTextOFFStyle}
@@ -98,31 +106,25 @@ export const Opponents = () => {
 
   const listHeaderComponent = () => (
     <View>
-      <OpponentsOverview
-        info={opponentOverallStatsData}
-        listTitle={`Opponents (${(opponentCount)})`}
-        opponentCount={opponentCount}
-      />
+      <OpponentsOverview info={opponentOverallStatsData} listTitle={`Opponents (${opponentCount})`} opponentCount={opponentCount} />
     </View>
   )
 
   return (
     <View style={styles.Container}>
       {renderToggleComponent()}
-      {opponentCount > 0 && chartData.length > 0
-        ? (
-          <CustomFlashList
-            data={chartData}
-            renderItem={renderComponent}
-            ListHeaderComponent={listHeaderComponent}
-            keyExtractor={(item, index) => `${item.opponentUserName}${index}`}
-          />
-        )
-        : (
-          <View style={styles.LoaderContainer}>
-            <Text style={styles.NoDataText}>No Data Available</Text>
-          </View>
-        )}
+      {opponentCount > 0 && chartData.length > 0 ? (
+        <CustomFlashList
+          data={chartData}
+          renderItem={renderComponent}
+          ListHeaderComponent={listHeaderComponent}
+          keyExtractor={(item, index) => `${item.opponentUserName}${index}`}
+        />
+      ) : (
+        <View style={styles.LoaderContainer}>
+          <Text style={styles.NoDataText}>No Data Available</Text>
+        </View>
+      )}
     </View>
   )
 }

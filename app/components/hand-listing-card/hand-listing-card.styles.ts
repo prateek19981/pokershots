@@ -147,6 +147,10 @@ export const makeStyles = (isDark: boolean) => StyleSheet.create({
     flexDirection: 'row'
   } as ViewStyle,
 
+  DisabledHandReplayStyle: {
+    opacity: 0.5
+  },
+
   ReplayText: {
     color: colors.palette.white,
     marginLeft: 4,

@@ -1,4 +1,4 @@
-import React, { useEffect, useState, JSX } from 'react'
+import React, { useEffect, useState, JSX, useRef } from 'react'
 import { NavigationContainer, useNavigation } from '@react-navigation/native'
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs'
 import { createNativeStackNavigator } from '@react-navigation/native-stack'
@@ -19,6 +19,10 @@ import { SVGS } from '../assets/svgs'
 import Sidebar from './sidebar'
 import { useChatbotStore } from '../store/chatbot-store'
 import { jwtDecode } from 'jwt-decode'
+import { AskBaaziScreen } from '../screens/ask-baazi/ask-baazi'
+import { PortalProvider } from '@gorhom/portal'
+import { createGAEvent, GA_EVENT_NAMES } from '../utils/ga-events'
+import LottieView from 'lottie-react-native'
 
 // Bottom Tab Navigator
 const Tab = createBottomTabNavigator()
@@ -53,22 +57,41 @@ const tabBarButton = (props) => (
   />
 )
 
-export const FloatingHelpButton = ({ marginBottom }) => {
+export const FloatingHelpButton = ({ marginBottom, screenName = '' }) => {
   const navigation = useNavigation()
   const { showChatbot, setShowChatbot } = useChatbotStore()
+  const animationRef = useRef(null)
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      animationRef.current?.reset()
+      animationRef.current?.play()
+    }, 1000) // Adjust based on your animation duration
+
+    return () => clearInterval(interval)
+  }, [])
 
   return (
+
     <CustomTouchableOpacity
       style={[styles.helpButton, marginBottom]}
       onPress={() => {
+        createGAEvent(GA_EVENT_NAMES.ASK_BAAZI_BUTTON_CLICKED, { screenName })
         Device.isWeb ? setShowChatbot(!showChatbot) : navigation.navigate(ScreensMap.AskBaaziScreen.name)
       }}
     >
       <View style={styles.helpButtonIcon}>
-        <SVGS.RobotIcon width={24} height={24} />
+        <LottieView
+          source={require('../assets/animations/overview_logo.json')}
+          ref={animationRef}
+          autoPlay
+          loop={false}
+          style={{ width: 90, height: 90 }}
+        />
       </View>
       {Device.isWeb && <Text style={styles.helpButtonText}>Sensei</Text>}
     </CustomTouchableOpacity>
+
   )
 }
 
@@ -76,7 +99,7 @@ const EmptyComponent = () => null
 
 const TabNavigator = () => {
   const { showMoreFilterModal, setShowMoreFilterModal } = useFilterStore()
-  // const { showChatbot } = useChatbotStore()
+  const { showChatbot } = useChatbotStore()
 
   const marginBottom = {
     bottom: Device.isAndroid ? 24 : 20
@@ -95,11 +118,24 @@ const TabNavigator = () => {
           headerShown: false
         })}
       >
-        <Tab.Screen name={ScreensMap.PokerShotHome.name} component={ScreensMap.PokerShotHome.component} />
+        <Tab.Screen
+          name={ScreensMap.PokerShotHome.name}
+          component={ScreensMap.PokerShotHome.component}
+          listeners={{
+            tabPress: () => {
+              createGAEvent(GA_EVENT_NAMES.BOTTOM_NAVIGATION_ITEM_CLICKED, { value: ScreensMap.PokerShotHome.name })
+            }
+          }}
+        />
         <Tab.Screen
           name={ScreensMap.InsightsScreen.name}
           component={ScreensMap.InsightsScreen.component}
           options={{ tabBarStyle: styles.TabBarRemovalStyle }}
+          listeners={{
+            tabPress: () => {
+              createGAEvent(GA_EVENT_NAMES.BOTTOM_NAVIGATION_ITEM_CLICKED, { value: ScreensMap.InsightsScreen.name })
+            }
+          }}
         />
 
         <Tab.Screen
@@ -111,7 +147,10 @@ const TabNavigator = () => {
                 <CustomTouchableOpacity
                   {...props}
                   style={[styles.tabBarItemStyle, props.accessibilityState?.selected ? styles.activeTab : styles.inactiveTab]}
-                  onPress={() => setShowMoreFilterModal(!showMoreFilterModal)}
+                  onPress={() => {
+                    setShowMoreFilterModal(!showMoreFilterModal)
+                    createGAEvent(GA_EVENT_NAMES.BOTTOM_NAVIGATION_ITEM_CLICKED, { value: 'More' })
+                  }}
                 >
                   <View style={styles.separator} />
                   <Text style={[styles.tabBarLabelStyle, { color: props.accessibilityState?.selected ? palette.blue04 : palette.white }]}>
@@ -128,12 +167,12 @@ const TabNavigator = () => {
           }}
         />
       </Tab.Navigator>
-      {/* <FloatingHelpButton marginBottom={marginBottom} /> */}
-      {/* {Device.isWeb && showChatbot && (
+      <FloatingHelpButton marginBottom={marginBottom} />
+      {Device.isWeb && showChatbot && (
         <View style={styles.Chatbot}>
           <AskBaaziScreen />
         </View>
-      )} */}
+      )}
     </>
   )
 }
@@ -177,8 +216,8 @@ export const AppNavigator = ({ initPokerStack }: { initPokerStack: boolean }) =>
     <View style={[styles.rootContainer, Platform.OS === 'web' && styles.webContainer]}>
       <View style={styles.mainContainer}>
         {Platform.OS === 'web' && <Sidebar />}
-        {/* {Platform.OS === 'web' && !showChatbot && <FloatingHelpButton marginBottom={100} />} */}
-        {/* {Device.isWeb && showChatbot && (
+        {/* {Platform.OS === 'web' && !showChatbot && <FloatingHelpButton  marginBottom={100} />}
+        {Device.isWeb && showChatbot && (
           <View style={styles.Chatbot}>
             <AskBaaziScreen />
           </View>
@@ -199,7 +238,7 @@ export const RootRoutes = () => {
   const [appLoaded, setAppLoaded] = useState(false)
   const [token, setToken] = useState('')
   const [userId, setUserId] = useState('')
-  console.log({userId})
+  console.log({ userId })
   useFonts(fontSources)
 
   const handleAuthTokenEvent = (event) => {
@@ -224,12 +263,10 @@ export const RootRoutes = () => {
 
   useEffect(() => {
     console.log('insdie useeffetc')
-    if (token)
-    {
+    if (token) {
       const decoded = jwtDecode(token)
       console.log('decoded', decoded)
       setUserId(decoded.user_id)
-
     }
   }, [token])
 
@@ -257,15 +294,16 @@ export const RootRoutes = () => {
     return (
       <QueryClientProvider client={queryClient}>
         <GestureHandlerRootView style={styles.rootContainer}>
-          <NavigationContainer
-            linking={{
-              prefixes: ['http://localhost:8081', 'myapp://'], // Customize prefixes as per your app's URL
-              config: WebRoutesConfig
-            }}
-          >
-            <AppNavigator initPokerStack webToken={authToken}/>
-          </NavigationContainer>
-
+          <PortalProvider>
+            <NavigationContainer
+              linking={{
+                prefixes: ['http://localhost:8081', 'myapp://'], // Customize prefixes as per your app's URL
+                config: WebRoutesConfig
+              }}
+            >
+              <AppNavigator initPokerStack webToken={authToken} />
+            </NavigationContainer>
+          </PortalProvider>
         </GestureHandlerRootView>
       </QueryClientProvider>
     )
