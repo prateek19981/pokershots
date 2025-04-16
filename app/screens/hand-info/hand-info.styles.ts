@@ -19,6 +19,10 @@ export const styles = StyleSheet.create({
     position: 'relative'
   } as ViewStyle,
 
+  DisabledHandReplayStyle: {
+    opacity: 0.5
+  },
+
   HandInfoFooter: {
     backgroundColor: colors.palette.white,
     paddingHorizontal: 8,

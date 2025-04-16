@@ -110,7 +110,9 @@ export const HandListingCard = (props: HandListingCardProps): JSX.Element => {
   }
 
   const onHandPlayPressed = () => {
-    setFetchingReplayerData(true)
+    if (!isTournament){
+      setFetchingReplayerData(true)
+    }
   }
 
   useEffect(() => {
@@ -165,7 +167,7 @@ export const HandListingCard = (props: HandListingCardProps): JSX.Element => {
 
   const navigateToHandInfo = () => {
     if (!isWeb) {
-      navigation.navigate(ScreensMap.HandInfoScreen.name, { handData: data, selectedGameType, screenName })
+      navigation.navigate(ScreensMap.HandInfoScreen.name, { handData: data, selectedGameType, screenName, isTournament })
       createGAEvent(GA_EVENT_NAMES.HAND_CARD_CLICKED, { screenName })
     }
     return onHandleHandClick(data)
@@ -250,7 +252,7 @@ export const HandListingCard = (props: HandListingCardProps): JSX.Element => {
           {/* Replay Hand Section */}
           {showHandPlayIcon
             ? (
-              <CustomTouchableOpacity hitSlop={HAND_HISTORY_HIT_SLOP} style={styles.HandPlayButton} onPress={onHandPlayPressed}>
+              <CustomTouchableOpacity hitSlop={HAND_HISTORY_HIT_SLOP} style={[styles.HandPlayButton, isTournament && styles.DisabledHandReplayStyle]} onPress={onHandPlayPressed}>
                 {fetchingReplayerData
                   ? (
                     <ActivityIndicator size={'small'} />

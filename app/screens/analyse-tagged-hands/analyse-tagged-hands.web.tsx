@@ -271,13 +271,15 @@ export const AnalyseTaggedHands = () => {
 
   const renderListHeaderComponent = () => (
     <>
-      {isHandsLoading ? (
-        <ShimmerCardLoader />
-      ) : (
-        <View style={webStyles.InfoBoxContinerStyle}>
-          <CustomInfoBox infoBoxes={analyzedHandsInfoBoxData} customInfoBoxesContainerStyle={styles.InfoBoxContinerStyle} />
-        </View>
-      )}
+      {isHandsLoading
+        ? (
+          <ShimmerCardLoader />
+        )
+        : (
+          <View style={webStyles.InfoBoxContinerStyle}>
+            <CustomInfoBox infoBoxes={analyzedHandsInfoBoxData} customInfoBoxesContainerStyle={styles.InfoBoxContinerStyle} />
+          </View>
+        )}
       <View style={webStyles.HandsAndSortButtonContainer}>
         <Text style={styles.HandsText}>{`${AnalyseTaggedHandsStatic.HandsText} (${totalHands})`}</Text>
         <SortingModalButton selectedSortCategory={selectedSortCategory} onSortingModalShow={toggleSortModal} />
@@ -325,17 +327,19 @@ export const AnalyseTaggedHands = () => {
       <View style={webStyles.Container}>
         <WebHeader title={AnalyseTaggedHandsStatic.screenHeaderTitle} rightComponent={<ScreenHeaderRightComponent />} />
         <View style={styles.FilterContainer}>
-          {isLoading ? (
-            <LoaderView />
-          ) : (
-            <FilterComponent
-              filterItems={transformAnalyzedTaggedHandsFilters}
-              activeFilter={selectedFilter[0]}
-              onSelect={onFilterChange}
-              onGameTypeChange={updateGameType}
-              selectedGameType={selectedGameType}
-            />
-          )}
+          {isLoading
+            ? (
+              <LoaderView />
+            )
+            : (
+              <FilterComponent
+                filterItems={transformAnalyzedTaggedHandsFilters}
+                activeFilter={selectedFilter[0]}
+                onSelect={onFilterChange}
+                onGameTypeChange={updateGameType}
+                selectedGameType={selectedGameType}
+              />
+            )}
         </View>
 
         {renderListHeaderComponent()}
@@ -354,7 +358,7 @@ export const AnalyseTaggedHands = () => {
           />
           {handData && (
             <View style={webStyles.HandItemInfoContainer}>
-              <HandInfo info={{ handData: handData, selectedGameType }} screenName={GA_SCREEN_NAMES.ANALYSE_TAGGED_HANDS} />
+              <HandInfo info={{ handData: handData, selectedGameType, isTournament: selectedGameType === GAME_TYPES.TOURNAMENT }} screenName={GA_SCREEN_NAMES.ANALYSE_TAGGED_HANDS} />
             </View>
           )}
         </View>

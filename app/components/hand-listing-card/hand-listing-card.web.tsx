@@ -98,7 +98,8 @@ export const HandListingCard = (props: HandListingCardProps): JSX.Element => {
     bombAnte,
     isBombPot,
     isHandTagged,
-    profit_loss_bb
+    profit_loss_bb,
+    handId
   } = data
 
   const navigation = useNavigation<NavigationType>()
@@ -169,7 +170,7 @@ export const HandListingCard = (props: HandListingCardProps): JSX.Element => {
 
   const navigateToHandInfo = () => {
     if (!isWeb) {
-      navigation.navigate(ScreensMap.HandInfoScreen.name, { handData: data, selectedGameType })
+      navigation.navigate(ScreensMap.HandInfoScreen.name, { handData: data, selectedGameType, isTournament })
     }
     return onHandleHandClick(data)
   }
@@ -251,16 +252,20 @@ export const HandListingCard = (props: HandListingCardProps): JSX.Element => {
           />
 
           {/* Replay Hand Section */}
-          {showHandPlayIcon ? (
-            <CustomTouchableOpacity hitSlop={HAND_HISTORY_HIT_SLOP} style={styles.HandPlayButton}>
-              {fetchingReplayerData ? (
-                <ActivityIndicator size={'small'} />
-              ) : (
-                <CustomImage source={getImage('session_listing_play_icon')} resizeMode="contain" style={styles.ReplayButtonIcon} />
-              )}
-              <Text style={styles.ReplayText}>Replay Hand</Text>
-            </CustomTouchableOpacity>
-          ) : null}
+          {showHandPlayIcon
+            ? (
+              <CustomTouchableOpacity hitSlop={HAND_HISTORY_HIT_SLOP} style={styles.HandPlayButton} >
+                {fetchingReplayerData
+                  ? (
+                    <ActivityIndicator size={'small'} />
+                  )
+                  : (
+                    <CustomImage source={getImage('session_listing_play_icon')} resizeMode="contain" style={styles.ReplayButtonIcon} />
+                  )}
+                <Text style={styles.ReplayText}>Replay Hand</Text>
+              </CustomTouchableOpacity>
+            )
+            : null}
         </View>
       </CustomTouchableOpacity>
     )

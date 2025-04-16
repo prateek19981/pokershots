@@ -6,7 +6,10 @@ export const getMaskedHandId = (id) => {
   return numberStr.slice(0, 4) + '...' + numberStr.slice(-4)
 }
 
-export const extractNumericValue = (str) => {
-  const match = str.match(/-?\d+(\.\d+)?/)
+export const extractNumericValue = (val) => {
+  if (typeof val === 'number'){
+    return val
+  }
+  const match = val.match(/-?\d+(\.\d+)?/)
   return match ? parseFloat(match[0]) : 0
 }

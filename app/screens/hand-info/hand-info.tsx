@@ -22,18 +22,20 @@ interface IHandInfo {
       handData?: any
       screenName?: string
       selectedGameType?: string
+      isTournament?: boolean
     }
   }
   info?: {
     handData?: any
     selectedGameType?: string
+    isTournament?: boolean
   }
   screenName?: string
 }
 
 export const HandInfo: React.FC<IHandInfo> = (props) => {
   const { route = null, info = null, screenName = '' } = props
-  const { handData, selectedGameType } = route?.params || info || {}
+  const { handData, selectedGameType, isTournament } = route?.params || info || {}
 
   const [replayerData, setReplayerData] = useState({})
   const [fetchingReplayerData, setFetchingReplayerData] = useState(false)
@@ -116,7 +118,9 @@ export const HandInfo: React.FC<IHandInfo> = (props) => {
   )
 
   const handleHandReplay = () => {
-    setFetchingReplayerData(true)
+    if (isTournament){
+      setFetchingReplayerData(true)
+    }
   }
 
   const onAskBaaziBtnPress = () => {
@@ -144,7 +148,7 @@ export const HandInfo: React.FC<IHandInfo> = (props) => {
           <SVGS.SenseiIcon />
           <Text style={styles.AskBaaziTitle}>Sensei</Text>
         </CustomTouchableOpacity>
-        <CustomTouchableOpacity style={[styles.Button, styles.ReplayHandButtonContainer]} onPress={handleHandReplay}>
+        <CustomTouchableOpacity style={[styles.Button, styles.ReplayHandButtonContainer, isTournament && styles.DisabledHandReplayStyle]} onPress={handleHandReplay}>
           {fetchingReplayerData
             ? (
               <ActivityIndicator size={'small'} />
