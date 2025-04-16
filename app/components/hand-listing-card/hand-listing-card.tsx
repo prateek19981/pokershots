@@ -5,7 +5,6 @@ import { colors } from '@poker-shots/theme'
 import { CardType, getImage } from '@poker-shots/assets'
 import { LinearGradient } from 'expo-linear-gradient'
 import { convertNumberToCommasKLC } from '@baazi-games/js-common-utils'
-import { getFormattedGameBalance } from '@poker-shots/utils'
 import { VerticalItemInfo } from '../vertical-item-info'
 import { CustomImage } from '../custom-image'
 import { useNavigation } from '@react-navigation/native'
@@ -20,7 +19,8 @@ import { CustomTouchableOpacity } from '../custom-touchable-opacity'
 import * as Clipboard from 'expo-clipboard'
 import { TagCreationErrorModal } from './tag-creation-error-modal/tag-creation-error-modal'
 import { getMaskedHandId } from './hand-listing-card.helper'
-import { createGAEvent, GA_EVENT_NAMES, GA_SCREEN_NAMES } from '../../utils/ga-events'
+import { createGAEvent, GA_EVENT_NAMES } from '../../utils/ga-events'
+import { extractNumericValue } from './hand-listing-card.helper'
 
 const CARD_DIMENSIONS = {
   cardHeight: 30,
@@ -89,8 +89,9 @@ export const HandListingCard = (props: HandListingCardProps): JSX.Element => {
   const [isTagCreationErrorModalVisible, setIsTagCreationErrorModalVisible] = useState(false)
 
   // const tripleBoardCards: CardType[] = doubleBoardCards.length || tableRitCards.length ? ['5H', 'TC', '2C', '8S', '9H'] : []
-  const isWinning = +winLoss > 0
-  const isWinningAmountZero = +winLoss === 0
+  const updatedWinLoss = extractNumericValue(winLoss)
+  const isWinning = updatedWinLoss > 0
+  const isWinningAmountZero = updatedWinLoss === 0
 
   const copyHandIdToClipboard = async (handId: string) => {
     Clipboard.setStringAsync(handId)
@@ -247,16 +248,20 @@ export const HandListingCard = (props: HandListingCardProps): JSX.Element => {
           />
 
           {/* Replay Hand Section */}
-          {showHandPlayIcon ? (
-            <CustomTouchableOpacity hitSlop={HAND_HISTORY_HIT_SLOP} style={styles.HandPlayButton} onPress={onHandPlayPressed}>
-              {fetchingReplayerData ? (
-                <ActivityIndicator size={'small'} />
-              ) : (
-                <CustomImage source={getImage('session_listing_play_icon')} resizeMode="contain" style={styles.ReplayButtonIcon} />
-              )}
-              <Text style={styles.ReplayText}>Replay Hand</Text>
-            </CustomTouchableOpacity>
-          ) : null}
+          {showHandPlayIcon
+            ? (
+              <CustomTouchableOpacity hitSlop={HAND_HISTORY_HIT_SLOP} style={styles.HandPlayButton} onPress={onHandPlayPressed}>
+                {fetchingReplayerData
+                  ? (
+                    <ActivityIndicator size={'small'} />
+                  )
+                  : (
+                    <CustomImage source={getImage('session_listing_play_icon')} resizeMode="contain" style={styles.ReplayButtonIcon} />
+                  )}
+                <Text style={styles.ReplayText}>Replay Hand</Text>
+              </CustomTouchableOpacity>
+            )
+            : null}
         </View>
       </CustomTouchableOpacity>
     )

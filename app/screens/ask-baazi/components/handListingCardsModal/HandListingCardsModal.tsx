@@ -9,7 +9,7 @@ import { useInfiniteQuery } from '@tanstack/react-query'
 import { Api, ApiService, AppConfig } from '@poker-shots/services'
 import { ListShimmerCardLoader } from '@poker-shots/components'
 import axios from 'axios'
-import { coreEnv } from '@baazi-games/poker-shots/app/config/env.prod'
+import { coreEnv } from '../../../../config/env.prod'
 
 const HANDS_PAGE_SIZE = 5
 
