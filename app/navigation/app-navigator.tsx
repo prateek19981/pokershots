@@ -1,5 +1,5 @@
 import React, { useEffect, useState, JSX, useRef } from 'react'
-import { NavigationContainer, useNavigation } from '@react-navigation/native'
+import { getFocusedRouteNameFromRoute, NavigationContainer, useNavigation } from '@react-navigation/native'
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs'
 import { createNativeStackNavigator } from '@react-navigation/native-stack'
 import { ScreensMap, WebRoutesConfig } from '../constants/routes.constants'
@@ -98,10 +98,51 @@ const EmptyComponent = () => null
 const TabNavigator = () => {
   const { showMoreFilterModal, setShowMoreFilterModal } = useFilterStore()
   const { showChatbot } = useChatbotStore()
-
   const marginBottom = {
     bottom: Device.isAndroid ? 24 : 20
   }
+
+  const [currentTab, setCurrentTab] = useState('PokerShotHome')
+  const navigation = useNavigation()
+
+  // Handle navigation state changes to update currentTab when returning to tab navigator
+  useEffect(() => {
+    const unsubscribe = navigation.addListener('state', (e) => {
+      const route = e.data.state.routes.find(r => r.name === 'PokerShotMain')
+      if (route) {
+        const focusedRouteName = getFocusedRouteNameFromRoute(route) ?? 'PokerShotHome'
+        setCurrentTab(focusedRouteName)
+      }
+    })
+
+    return unsubscribe
+  }, [navigation])
+
+  // Add listener for direct navigation back to tabs
+  useEffect(() => {
+    const unsubscribe = navigation.addListener('focus', () => {
+      try {
+        const state = navigation.getState()
+        if (state) {
+          const route = state.routes.find(r => r.name === 'PokerShotMain')
+          if (route) {
+            const routeName = getFocusedRouteNameFromRoute(route) ?? 'PokerShotHome'
+            setCurrentTab(routeName)
+          }
+        }
+      } catch (error) {
+        console.log('Navigation state error:', error)
+      }
+    })
+
+    return unsubscribe
+  }, [navigation])
+
+  // Set initial tab on mount
+  useEffect(() => {
+    setCurrentTab('PokerShotHome')
+  }, [])
+
   return (
     <>
       <Tab.Navigator
@@ -122,6 +163,7 @@ const TabNavigator = () => {
           listeners={{
             tabPress: () => {
               createGAEvent(GA_EVENT_NAMES.BOTTOM_NAVIGATION_ITEM_CLICKED, { value: ScreensMap.PokerShotHome.name })
+              setCurrentTab('PokerShotHome')
             }
           }}
         />
@@ -132,10 +174,10 @@ const TabNavigator = () => {
           listeners={{
             tabPress: () => {
               createGAEvent(GA_EVENT_NAMES.BOTTOM_NAVIGATION_ITEM_CLICKED, { value: ScreensMap.InsightsScreen.name })
+              setCurrentTab('InsightsScreen')
             }
           }}
         />
-
         <Tab.Screen
           name="More"
           component={EmptyComponent}
@@ -147,6 +189,7 @@ const TabNavigator = () => {
                   style={[styles.tabBarItemStyle, props.accessibilityState?.selected ? styles.activeTab : styles.inactiveTab]}
                   onPress={() => {
                     setShowMoreFilterModal(!showMoreFilterModal)
+                    setCurrentTab('More')
                     createGAEvent(GA_EVENT_NAMES.BOTTOM_NAVIGATION_ITEM_CLICKED, { value: 'More' })
                   }}
                 >
@@ -165,7 +208,9 @@ const TabNavigator = () => {
           }}
         />
       </Tab.Navigator>
-      <FloatingHelpButton marginBottom={marginBottom} />
+
+      {currentTab === 'PokerShotHome' && <FloatingHelpButton marginBottom={marginBottom} screenName={currentTab} />}
+
       {Device.isWeb && showChatbot && (
         <View style={styles.Chatbot}>
           <AskBaaziScreen />
