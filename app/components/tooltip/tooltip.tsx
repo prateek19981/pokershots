@@ -170,9 +170,6 @@ export const Tooltip: FC<TooltipProps> = memo(
         const expandedGraphTop = pastMiddleLine ? topWithPastMiddleLine * 1.117 : topWithoutPastMiddleLine * .9045
         const expandedGraphHorizintalStyle = horizontalStyle * .9518
 
-        console.log({top: isExpanded ? expandedGraphTop : topStyle,
-          a: isExpanded ? expandedGraphHorizintalStyle : horizontalStyle})
-
         return (
           <View
             style={[{
