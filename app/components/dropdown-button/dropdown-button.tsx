@@ -100,6 +100,7 @@ export const DropdownButton = (props: AnimatedDropdownButtonProps) => {
       closeOnlyOnBackdropPress={true}
       onClose={() => setIsSelected(false)}
       onOpen={() => setIsSelected(true)}
+      isExpanded={false}
     >
       <View key={'button-' + index} style={[styles.ButtonBorder, styles.ButtonBorderNormal, styles.ButtonBorderSelected]}>
         {icon ? <CustomImage source={icon} style={[styles.FilterIconStyle, iconStyle]} /> : null}

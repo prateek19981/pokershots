@@ -166,14 +166,20 @@ export const Tooltip: FC<TooltipProps> = memo(
         const horizontalStyle = xOffset + getElementVisibleWidth(elementWidth, xOffset, Device.screenWidth) / 2 - 7.5
         const topWithPastMiddleLine = yOffset - 13
         const topWithoutPastMiddleLine = yOffset + elementHeight - 2
+        const topStyle = pastMiddleLine ? topWithPastMiddleLine  : topWithoutPastMiddleLine
+        const expandedGraphTop = pastMiddleLine ? topWithPastMiddleLine * 1.117 : topWithoutPastMiddleLine * .9045
+        const expandedGraphHorizintalStyle = horizontalStyle * .9518
+
+        console.log({top: isExpanded ? expandedGraphTop : topStyle,
+          a: isExpanded ? expandedGraphHorizintalStyle : horizontalStyle})
 
         return (
           <View
             style={[{
               ...styles.DefaultAbsoluteStyle,
               zIndex: Device.isAndroid ? 0 : 10,
-              top: pastMiddleLine ? topWithPastMiddleLine * 1.117 : topWithoutPastMiddleLine * .9045,
-              [I18nManager.isRTL ? 'right' : 'left']: horizontalStyle * .9518
+              top: isExpanded ? expandedGraphTop : topStyle,
+              [I18nManager.isRTL ? 'right' : 'left']: isExpanded ? expandedGraphHorizintalStyle : horizontalStyle
             }, isExpanded && styles.ExpandIconArrowStyle]}
           >
             <Triangle style={[{ borderBottomColor: pointerColor || backgroundColor }, styles.BorderColor]} isDown={pastMiddleLine} />
