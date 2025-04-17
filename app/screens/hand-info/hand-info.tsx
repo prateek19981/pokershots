@@ -118,7 +118,7 @@ export const HandInfo: React.FC<IHandInfo> = (props) => {
   )
 
   const handleHandReplay = () => {
-    if (isTournament){
+    if (!isTournament){
       setFetchingReplayerData(true)
     }
   }
