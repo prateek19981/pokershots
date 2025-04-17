@@ -10,14 +10,15 @@ import { UserData } from '@poker-shots/types'
 import { PokerShotsHomeNavigator } from '../../navigation/pokershots-home-navigator/pokershots-home-navigator'
 import { Section } from './pokershot-home.utils'
 import { getIsWeb } from '@poker-shots/utils'
+import { useSharedValue } from 'react-native-reanimated'
 import OverViewHeader from '../../components/overview-header'
 
 interface PokerShotsHomeProps {
   route: any
 }
-
 // Screens
 export const PokerShotHome: FC<PokerShotsHomeProps> = (props) => {
+  const scrollY = useSharedValue(0)
   const { tabName } = props.route?.params || {}
 
   const fetchUserData = async () => {
@@ -73,21 +74,21 @@ export const PokerShotHome: FC<PokerShotsHomeProps> = (props) => {
       type: 'CASH_GAME',
       IconComponent: SVGS.CashGames,
       label: 'Cash Games',
-      component: () => <CashComponentSection sections={sections} isTournament={false} />
+      component: () => <CashComponentSection sections={sections} isTournament={false} scrollY={scrollY} />
     },
     {
       key: 'TOURNAMENTS',
       type: 'TOURNAMENTS',
       IconComponent: SVGS.TournamentIcon,
       label: 'Tournaments',
-      component: () => <CashComponentSection sections={sections} isTournament={true} />
+      component: () => <CashComponentSection sections={sections} isTournament={true} scrollY={scrollY} />
     }
   ]
 
   return (
     <>
       <View style={styles.container}>
-        {!getIsWeb() && <ProfileHeader userDetails={userDetails} />}
+        {!getIsWeb() && <ProfileHeader userDetails={userDetails} scrollY={scrollY} />}
         {getIsWeb() && <OverViewHeader userDetails={userDetails} />}
         <PokerShotsHomeNavigator tabs={tabs} tabName={tabName} />
       </View>
