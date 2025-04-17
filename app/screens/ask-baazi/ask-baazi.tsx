@@ -24,15 +24,17 @@ interface Props {
   route?: ObjectType
   askQuery?: ObjectType
   initialUrl?: string
+  selectedGameType?: string
 }
 
 let i = 0
 
 // create a sample json that is expected and prefill with context value.
-export const AskBaaziScreen: React.FC<Props> = ({ route, initialUrl = '/v1/sensei/home-options', paramsToPass = undefined }) => {
+export const AskBaaziScreen: React.FC<Props> = ({ route, initialUrl = '/v1/sensei/home-options', paramsToPass = undefined, selectedGameType }) => {
   const navigation = useNavigation()
   const { query = {} } = route?.params ?? {}
-  const { intentParams } = query
+  const { intentParams, selectedGameType: gametype } = query
+
   const { messages, handleSend } = useChatComs()
   const { showChatbotHandHistoryModal, setShowChatbotHandHistoryModal, handHistoryData, setHandHistoryData, setSelectedTag } =
     useChatbotHandHistoryModalStore()
@@ -48,7 +50,7 @@ export const AskBaaziScreen: React.FC<Props> = ({ route, initialUrl = '/v1/sense
   useEffect(() => {
     const urlToCallInitially = intentParams?.initialUrl || initialUrl
     const initialParamsToPass = intentParams?.paramsToPass || paramsToPass
-    handleSend({ apiUrl: urlToCallInitially, initialParamsToPass })
+    handleSend({ apiUrl: urlToCallInitially, initialParamsToPass, selectedGameType: selectedGameType || gametype })
   }, [])
 
   useEffect(() => {
@@ -67,7 +69,8 @@ export const AskBaaziScreen: React.FC<Props> = ({ route, initialUrl = '/v1/sense
       setStreamingMessages,
       setHandHistoryData,
       setShowChatbotHandHistoryModal,
-      setSelectedTag
+      setSelectedTag,
+      selectedGameType: selectedGameType || gametype
     })
     setShowChatbotHandHistoryModal(false)
     i++
