@@ -9,7 +9,7 @@ import { useInfiniteQuery } from '@tanstack/react-query'
 import { Api, ApiService, AppConfig } from '@poker-shots/services'
 import { ListShimmerCardLoader } from '@poker-shots/components'
 import axios from 'axios'
-import { coreEnv } from '@baazi-games/poker-shots/app/config/env.prod'
+import { coreEnv } from '../../../../config/env.prod'
 
 const HANDS_PAGE_SIZE = 5
 
@@ -43,7 +43,8 @@ export const HandListingCardsModal: React.FC<HandListingCardsModalProps> = ({ on
 
   const currentSelectedTag = handHistoryData?.find((item) => item?.tag === selectedTag)
 
-  const fetchHandsList = async ({ pageParam }): Promise<any> => {
+  const fetchHandsList = async ({ pageParam  }): Promise<any> => {
+
     const { data: apiResponse } = await axios.get(`${coreEnv.API_BASE_URL}/v1/sensei/analyze-tag-hands`, {
       headers: {
         Authorization: `Bearer ${getIsWeb() ? localStorage.getItem('authToken') : ApiService.getInstance().getAuthToken().split(' ')[1]}`
@@ -66,7 +67,7 @@ export const HandListingCardsModal: React.FC<HandListingCardsModalProps> = ({ on
     hasNextPage
   } = useInfiniteQuery({
     queryKey: [`cashgame-hand-list-${selectedTag}`],
-    queryFn: ({ pageParam = 0 }) => fetchHandsList({ pageParam }),
+    queryFn: ({ pageParam = 0 }) => fetchHandsList({ pageParam}),
     getNextPageParam: (lastPage) => {
       const nextOffset = lastPage?.data?.nextOffset
       return nextOffset > 0 ? nextOffset : undefined

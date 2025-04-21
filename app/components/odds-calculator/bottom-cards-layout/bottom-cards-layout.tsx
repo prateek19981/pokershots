@@ -9,6 +9,7 @@ import { findNodeHandle, UIManager } from 'react-native'
 import { Device } from '@poker-shots/utils'
 import { CARD_HEIGHT, CARD_WIDTH } from '@poker-shots/screens'
 import { getImage } from '../../../assets/images'
+import { createGAEvent, GA_EVENT_NAMES, GA_SCREEN_NAMES } from '../../../utils/ga-events'
 
 /**
  * Utility function to measure a React Native component
@@ -211,6 +212,10 @@ export const BottomCardsLayout = forwardRef(
     )
 
     const handleCardPress = (card: string) => {
+      createGAEvent(GA_EVENT_NAMES.PLAYER_CARD_CLICKED, {
+        playerCardName: card,
+        screenName: GA_SCREEN_NAMES.ODDS_CALCULATOR
+      })
       const isCardSelected = getCardAlreadySelected(card) // Check if card is selected by any player
 
       if (!isCardSelected) {

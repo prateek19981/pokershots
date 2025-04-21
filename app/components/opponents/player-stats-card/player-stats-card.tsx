@@ -9,6 +9,7 @@ import { CustomTouchableOpacity } from '../../custom-touchable-opacity'
 import { styles } from './player-stats-card.styles'
 import { Shadow } from 'react-native-shadow-2'
 import { colors } from '../../../theme/colors'
+import { createGAEvent, GA_EVENT_NAMES, GA_FILTER_NAME, GA_SCREEN_NAMES } from '../../../utils/ga-events'
 
 export interface PlayerStatsCardProps {
   cardInfo: any
@@ -35,6 +36,10 @@ export const PlayerStatsCard = (props: PlayerStatsCardProps) => {
       navigation.navigate(ScreensMap.GameCareerMobile.name, {
         userData: { user_id: opponentUserId }
       })
+      createGAEvent(GA_EVENT_NAMES.CARD_CLICKED, {
+        cardName: GA_FILTER_NAME.YOUR_OPPONENT_CARD,
+        screenName: GA_SCREEN_NAMES.OPPONENTS
+      })
     } else {
       navigation.navigate(AppConfig.extraConfig?.careerScreenName, { userId: opponentUserId, userName: opponentUserName })
     }
@@ -42,23 +47,17 @@ export const PlayerStatsCard = (props: PlayerStatsCardProps) => {
 
   // Original mobile layout
   return (
-    <Shadow
-      style={styles.ShadowContainer}
-      distance={6}
-      startColor={colors.palette.white55}
-    >
+    <Shadow style={styles.ShadowContainer} distance={6} startColor={colors.palette.white55}>
       <CustomTouchableOpacity activeOpacity={0.8} onPress={navigateToGameCareer} style={styles.CardContainer}>
         {/* Top Section: Avatar, Username, and Tag */}
         <View style={styles.Header}>
           <CustomImage source={getAvatarImage(getAvatarIcon(opponentUserAvatar))} style={styles.UserAvatar} />
           <Text style={styles.Username}>{opponentUserName}</Text>
-          {isAggressive || isPassive
-            ? (
-              <View style={styles.TagContainer}>
-                <Text style={styles.Tag}>{isAggressive ? 'Aggressive' : 'Passive'}</Text>
-              </View>
-            )
-            : null}
+          {isAggressive || isPassive ? (
+            <View style={styles.TagContainer}>
+              <Text style={styles.Tag}>{isAggressive ? 'Aggressive' : 'Passive'}</Text>
+            </View>
+          ) : null}
         </View>
 
         <View style={styles.HorizontalDivider} />

@@ -29,7 +29,8 @@ export const useChatComs = () => {
     setStreamingMessages,
     setHandHistoryData,
     setSelectedTag,
-    setShowChatbotHandHistoryModal
+    setShowChatbotHandHistoryModal,
+    selectedGameType
   }) => {
     const messagesToAdd = await generateMessagesToAdd({
       apiUrl,
@@ -40,7 +41,8 @@ export const useChatComs = () => {
       setStreamingMessages,
       setHandHistoryData,
       setSelectedTag,
-      setShowChatbotHandHistoryModal
+      setShowChatbotHandHistoryModal,
+      selectedGameType
     })
     setMessages((prev) => [...prev, ...messagesToAdd])
 

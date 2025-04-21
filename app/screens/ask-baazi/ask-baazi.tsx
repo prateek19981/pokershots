@@ -19,19 +19,22 @@ import { useWebSocket } from '../../components/web-socket-provider/useWebSocket.
 import { getIsWeb } from '@poker-shots/utils'
 import { useChatbotHandHistoryModalStore } from '../../store/chatbot-store.ts'
 import { AppConfig } from '@poker-shots/services'
+import LottieView from 'lottie-react-native'
 interface Props {
   route?: ObjectType
   askQuery?: ObjectType
   initialUrl?: string
+  selectedGameType?: string
 }
 
 let i = 0
 
 // create a sample json that is expected and prefill with context value.
-export const AskBaaziScreen: React.FC<Props> = ({ route, initialUrl = '/v1/sensei/home-options', paramsToPass = undefined }) => {
+export const AskBaaziScreen: React.FC<Props> = ({ route, initialUrl = '/v1/sensei/home-options', paramsToPass = undefined, selectedGameType }) => {
   const navigation = useNavigation()
   const { query = {} } = route?.params ?? {}
-  const { intentParams } = query
+  const { intentParams, selectedGameType: gametype } = query
+
   const { messages, handleSend } = useChatComs()
   const { showChatbotHandHistoryModal, setShowChatbotHandHistoryModal, handHistoryData, setHandHistoryData, setSelectedTag } =
     useChatbotHandHistoryModalStore()
@@ -47,7 +50,11 @@ export const AskBaaziScreen: React.FC<Props> = ({ route, initialUrl = '/v1/sense
   useEffect(() => {
     const urlToCallInitially = intentParams?.initialUrl || initialUrl
     const initialParamsToPass = intentParams?.paramsToPass || paramsToPass
-    handleSend({ apiUrl: urlToCallInitially, initialParamsToPass })
+    handleSend({ apiUrl: urlToCallInitially, initialParamsToPass, selectedGameType: selectedGameType || gametype })
+  }, [])
+
+  useEffect(() => {
+    i = 0
   }, [])
 
   const goBack = useCallback(() => {
@@ -62,7 +69,8 @@ export const AskBaaziScreen: React.FC<Props> = ({ route, initialUrl = '/v1/sense
       setStreamingMessages,
       setHandHistoryData,
       setShowChatbotHandHistoryModal,
-      setSelectedTag
+      setSelectedTag,
+      selectedGameType: selectedGameType || gametype
     })
     setShowChatbotHandHistoryModal(false)
     i++
@@ -86,16 +94,28 @@ export const AskBaaziScreen: React.FC<Props> = ({ route, initialUrl = '/v1/sense
   return (
     <View style={styles.Container}>
       {i === 0 ? (
-        <ImageBackground source={getImage('sensei_banner')} style={styles.background} resizeMode="stretch" />
+        <View>
+          <CustomTouchableOpacity style={{position: 'absolute', top: -5, left: -10, zIndex: 99999, cursor: 'pointer'}} onPress={goBack}>
+            <ScreenHeader title={'Sensei'} />
+          </CustomTouchableOpacity>
+          <LottieView
+            source={require('../../assets/animations/sensei.json')}
+            autoPlay
+            style={{ width: 90, height: 90, position: 'absolute', top: 160, right: 28, zIndex: 99999 }}
+          />
+          <ImageBackground source={getImage('sensei_banner')} style={styles.background} resizeMode="stretch" />
+        </View>
       ) : (
         <>
-          {!Device.isWeb && <ScreenHeader title="Sensei" />}
+          {!Device.isWeb &&
+            <ScreenHeader
+              title="Sensei"
+            />}
           {/* Chat history */}
           {Device.isWeb && <ChatBotHeader />}
         </>
       )}
       <ScrollView
-        style={{ flex: 1 }}
         ref={scrollViewRef}
         onContentSizeChange={() => scrollViewRef.current?.scrollToEnd({ animated: true })}
       >

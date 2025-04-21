@@ -55,7 +55,6 @@ export const useWebSocket = (userId = ''): UseWebSocketReturn => {
 
       subscription.on('publication', (ctx) => {
         if (ctx.data?.content) {
-          console.log('published___', ctx.data)
           msgRef.current += ctx.data.content
 
           setTimeout(() => {
@@ -74,13 +73,11 @@ export const useWebSocket = (userId = ''): UseWebSocketReturn => {
       subscriptionRef.current.subscribe()
 
       centrifuge.on('connected', () => {
-        console.log('Connected to Centrifuge')
         setIsConnected(true)
         connectionAttemptInProgressRef.current = false
       })
 
       centrifuge.on('disconnected', (ctx) => {
-        console.log(`Disconnected: ${ctx.reason}`)
         setIsConnected(false)
 
         // Auto-reconnect after 3 seconds
@@ -89,7 +86,6 @@ export const useWebSocket = (userId = ''): UseWebSocketReturn => {
         }
 
         timeoutRef.current = setTimeout(() => {
-          console.log('Attempting to reconnect...')
           if (centrifugeClientRef.current && !connectionAttemptInProgressRef.current) {
             connectionAttemptInProgressRef.current = true
             centrifugeClientRef.current.connect()

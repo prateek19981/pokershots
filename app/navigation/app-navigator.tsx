@@ -1,5 +1,5 @@
-import React, { useEffect, useState, JSX } from 'react'
-import { NavigationContainer, useNavigation } from '@react-navigation/native'
+import React, { useEffect, useState, JSX, useRef } from 'react'
+import { getFocusedRouteNameFromRoute, NavigationContainer, useNavigation } from '@react-navigation/native'
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs'
 import { createNativeStackNavigator } from '@react-navigation/native-stack'
 import { ScreensMap, WebRoutesConfig } from '../constants/routes.constants'
@@ -21,6 +21,8 @@ import { useChatbotStore } from '../store/chatbot-store'
 import { jwtDecode } from 'jwt-decode'
 import { AskBaaziScreen } from '../screens/ask-baazi/ask-baazi'
 import { PortalProvider } from '@gorhom/portal'
+import { createGAEvent, GA_EVENT_NAMES } from '../utils/ga-events'
+import LottieView from 'lottie-react-native'
 
 // Bottom Tab Navigator
 const Tab = createBottomTabNavigator()
@@ -55,19 +57,36 @@ const tabBarButton = (props) => (
   />
 )
 
-export const FloatingHelpButton = ({ marginBottom }) => {
+export const FloatingHelpButton = ({ marginBottom, screenName = '' }) => {
   const navigation = useNavigation()
   const { showChatbot, setShowChatbot } = useChatbotStore()
+  const animationRef = useRef(null)
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      animationRef.current?.reset()
+      animationRef.current?.play()
+    }, 1000) // Adjust based on your animation duration
+
+    return () => clearInterval(interval)
+  }, [])
 
   return (
     <CustomTouchableOpacity
       style={[styles.helpButton, marginBottom]}
       onPress={() => {
+        createGAEvent(GA_EVENT_NAMES.ASK_BAAZI_BUTTON_CLICKED, { screenName })
         Device.isWeb ? setShowChatbot(!showChatbot) : navigation.navigate(ScreensMap.AskBaaziScreen.name)
       }}
     >
       <View style={styles.helpButtonIcon}>
-        <SVGS.RobotIcon width={24} height={24} />
+        <LottieView
+          source={require('../assets/animations/overview_logo.json')}
+          ref={animationRef}
+          autoPlay
+          loop={false}
+          style={{ width: 90, height: 90 }}
+        />
       </View>
       {Device.isWeb && <Text style={styles.helpButtonText}>Sensei</Text>}
     </CustomTouchableOpacity>
@@ -79,10 +98,51 @@ const EmptyComponent = () => null
 const TabNavigator = () => {
   const { showMoreFilterModal, setShowMoreFilterModal } = useFilterStore()
   const { showChatbot } = useChatbotStore()
-
   const marginBottom = {
     bottom: Device.isAndroid ? 24 : 20
   }
+
+  const [currentTab, setCurrentTab] = useState('PokerShotHome')
+  const navigation = useNavigation()
+
+  // Handle navigation state changes to update currentTab when returning to tab navigator
+  useEffect(() => {
+    const unsubscribe = navigation.addListener('state', (e) => {
+      const route = e.data.state.routes.find(r => r.name === 'PokerShotMain')
+      if (route) {
+        const focusedRouteName = getFocusedRouteNameFromRoute(route) ?? 'PokerShotHome'
+        setCurrentTab(focusedRouteName)
+      }
+    })
+
+    return unsubscribe
+  }, [navigation])
+
+  // Add listener for direct navigation back to tabs
+  useEffect(() => {
+    const unsubscribe = navigation.addListener('focus', () => {
+      try {
+        const state = navigation.getState()
+        if (state) {
+          const route = state.routes.find(r => r.name === 'PokerShotMain')
+          if (route) {
+            const routeName = getFocusedRouteNameFromRoute(route) ?? 'PokerShotHome'
+            setCurrentTab(routeName)
+          }
+        }
+      } catch (error) {
+        console.log('Navigation state error:', error)
+      }
+    })
+
+    return unsubscribe
+  }, [navigation])
+
+  // Set initial tab on mount
+  useEffect(() => {
+    setCurrentTab('PokerShotHome')
+  }, [])
+
   return (
     <>
       <Tab.Navigator
@@ -97,13 +157,27 @@ const TabNavigator = () => {
           headerShown: false
         })}
       >
-        <Tab.Screen name={ScreensMap.PokerShotHome.name} component={ScreensMap.PokerShotHome.component} />
+        <Tab.Screen
+          name={ScreensMap.PokerShotHome.name}
+          component={ScreensMap.PokerShotHome.component}
+          listeners={{
+            tabPress: () => {
+              createGAEvent(GA_EVENT_NAMES.BOTTOM_NAVIGATION_ITEM_CLICKED, { value: ScreensMap.PokerShotHome.name })
+              setCurrentTab('PokerShotHome')
+            }
+          }}
+        />
         <Tab.Screen
           name={ScreensMap.InsightsScreen.name}
           component={ScreensMap.InsightsScreen.component}
           options={{ tabBarStyle: styles.TabBarRemovalStyle }}
+          listeners={{
+            tabPress: () => {
+              createGAEvent(GA_EVENT_NAMES.BOTTOM_NAVIGATION_ITEM_CLICKED, { value: ScreensMap.InsightsScreen.name })
+              setCurrentTab('InsightsScreen')
+            }
+          }}
         />
-
         <Tab.Screen
           name="More"
           component={EmptyComponent}
@@ -113,7 +187,11 @@ const TabNavigator = () => {
                 <CustomTouchableOpacity
                   {...props}
                   style={[styles.tabBarItemStyle, props.accessibilityState?.selected ? styles.activeTab : styles.inactiveTab]}
-                  onPress={() => setShowMoreFilterModal(!showMoreFilterModal)}
+                  onPress={() => {
+                    setShowMoreFilterModal(!showMoreFilterModal)
+                    setCurrentTab('More')
+                    createGAEvent(GA_EVENT_NAMES.BOTTOM_NAVIGATION_ITEM_CLICKED, { value: 'More' })
+                  }}
                 >
                   <View style={styles.separator} />
                   <Text style={[styles.tabBarLabelStyle, { color: props.accessibilityState?.selected ? palette.blue04 : palette.white }]}>
@@ -130,7 +208,9 @@ const TabNavigator = () => {
           }}
         />
       </Tab.Navigator>
-      <FloatingHelpButton marginBottom={marginBottom} />
+
+      {currentTab === 'PokerShotHome' && <FloatingHelpButton marginBottom={marginBottom} screenName={currentTab} />}
+
       {Device.isWeb && showChatbot && (
         <View style={styles.Chatbot}>
           <AskBaaziScreen />
@@ -200,14 +280,10 @@ export const AppNavigator = ({ initPokerStack }: { initPokerStack: boolean }) =>
 export const RootRoutes = () => {
   const [appLoaded, setAppLoaded] = useState(false)
   const [token, setToken] = useState('')
-  const [userId, setUserId] = useState('')
-  console.log({ userId })
   useFonts(fontSources)
 
   const handleAuthTokenEvent = (event) => {
-    console.log('inside event', event)
     if (event.data !== 'undefined' && event.data.authToken) {
-      console.log('event.data.authToken', event.data.authToken)
       localStorage.setItem('authToken', event.data.authToken)
       setToken(event.data.authToken)
     }
@@ -223,15 +299,6 @@ export const RootRoutes = () => {
     }
   }, [])
   let authToken = ''
-
-  useEffect(() => {
-    console.log('insdie useeffetc')
-    if (token) {
-      const decoded = jwtDecode(token)
-      console.log('decoded', decoded)
-      setUserId(decoded.user_id)
-    }
-  }, [token])
 
   useEffect(() => {
     if (Device.isWeb) {

@@ -11,6 +11,7 @@ import moment from 'moment'
 import { styles } from './game-sessions.style'
 import { Text, View } from 'react-native'
 import { colors } from '@poker-shots/theme'
+import { createGAEvent, GA_EVENT_NAMES, GA_FILTER_NAME, GA_SCREEN_NAMES } from '../../utils/ga-events'
 
 export const ProfitLossChart = ({
   startDate,
@@ -27,7 +28,9 @@ export const ProfitLossChart = ({
   isEvChartData,
   isEVchartClicked,
   sessionEndTime,
-  graphType
+  graphType,
+  screenName = '',
+  filterName = ''
 }: {
   startDate?: string
   endDate?: string
@@ -44,6 +47,8 @@ export const ProfitLossChart = ({
   isEVchartClicked?: boolean
   sessionEndTime?: number
   graphType?: string
+  screenName?: string
+  filterName?: string
 }) => {
   const [isBB, toggleBB] = useState(false)
   const [type, switchType] = useState<keyof typeof ButtonTypes>(ButtonTypes.sessions)
@@ -111,7 +116,7 @@ export const ProfitLossChart = ({
   const graphDataSet = useMemo(() => {
     const nonEvDataSet = [
       {
-        data: profitLossData?.graphData?.map((tophand) => parseInt(tophand)) ?? [],
+        data: profitLossData?.graphData?.map((tophand) => parseInt(tophand)) ?? [0, 0],
         color: (opacity = 1) => colors.palette.blue04, // Blue Line
         strokeWidth: 1
       }
@@ -119,12 +124,12 @@ export const ProfitLossChart = ({
 
     const evDataSet = [
       {
-        data: profitLossData?.avGraphData?.length > 0 ? profitLossData?.avGraphData?.map((tophand) => parseInt(tophand)) : [],
+        data: profitLossData?.avGraphData?.length > 0 ? profitLossData?.avGraphData?.map((tophand) => parseInt(tophand)) : [0, 0],
         color: (opacity = 1) => colors.palette.blue04, // Green
         strokeWidth: 1
       },
       {
-        data: profitLossData?.evGraphData?.length > 0 ? profitLossData?.evGraphData?.map((tophand) => parseInt(tophand)) : [],
+        data: profitLossData?.evGraphData?.length > 0 ? profitLossData?.evGraphData?.map((tophand) => parseInt(tophand)) : [0, 0],
         color: (opacity = 1) => colors.palette.green22, // Red
         strokeWidth: 1
       }
@@ -145,22 +150,54 @@ export const ProfitLossChart = ({
       <CustomTouchableOpacity
         onPress={() => {
           onHandleExpand(!isExpanded, isEvChart)
+          createGAEvent(GA_EVENT_NAMES.EXPAND_EV_CHART_BUTTON_CLICKED, {
+            filterValue: !isExpanded,
+            screenName: screenName || (isTournament ? GA_SCREEN_NAMES.TOURNAMENTS : GA_SCREEN_NAMES.CASH_GAME)
+          })
         }}
       >
-        <View style={styles.IconContainer}>
-          {!isExpanded ? <SVGS.ExpandIcon /> : <SVGS.ShrinkIcon />}
-        </View>
+        <View style={styles.IconContainer}>{!isExpanded ? <SVGS.ExpandIcon /> : <SVGS.ShrinkIcon />}</View>
       </CustomTouchableOpacity>
     </View>
   )
 
   const isValidDataset = (datasets) => {
-    if (isEvChartData || datasets.length > 1){
+    if (isEvChartData || datasets.length > 1) {
       const avGraphData = datasets[0]?.data?.length === 0
       const evGraphData = datasets[1]?.data?.length === 0
       return !(avGraphData && evGraphData)
     }
+    if ( datasets.length === 1) {
+      return !(datasets[0]?.data?.length === 0)
+    }
     return true
+  }
+
+  const onSwitchChart = (value) => {
+    switchType(value)
+    createGAEvent(GA_EVENT_NAMES.BUTTON_CLICKED, {
+      filterName: filterName || GA_FILTER_NAME.PROFIT_LOSS_FILTER,
+      filterValue: value,
+      screenName: screenName || (isTournament ? GA_SCREEN_NAMES.TOURNAMENTS : GA_SCREEN_NAMES.CASH_GAME)
+    })
+  }
+
+  const onBBToggle = () => {
+    toggleBB((v) => !v)
+    createGAEvent(GA_EVENT_NAMES.BB_RS_TOGGLE_CLICKED, {
+      filterName: GA_FILTER_NAME.BB_RS_TOGGLE,
+      filterValue: isBB,
+      screenName: screenName || (isTournament ? GA_SCREEN_NAMES.TOURNAMENTS : GA_SCREEN_NAMES.CASH_GAME)
+    })
+  }
+
+  const onEVChartClick = (value) => {
+    setIsEvChart(value)
+    createGAEvent(GA_EVENT_NAMES.EV_CHART_SHOW_CLICKED, {
+      filterName: GA_FILTER_NAME.EV_CHART_SHOW,
+      filterValue: value,
+      screenName: screenName || (isTournament ? GA_SCREEN_NAMES.TOURNAMENTS : GA_SCREEN_NAMES.CASH_GAME)
+    })
   }
 
   const ChartComponent = useMemo(() => {
@@ -174,19 +211,19 @@ export const ProfitLossChart = ({
           <ProfitLossHeader
             isShowTypeButton={isShowTypeButton}
             isTournament={isTournament}
-            toggleBB={() => toggleBB((v) => !v)}
+            toggleBB={onBBToggle}
             isBB={isBB}
             type={type}
-            switchType={switchType}
+            switchType={(v) => onSwitchChart(v)}
             dateRange={dateRange}
             shouldShowHandsLabel={shouldShowHandsLabel}
             isExpanded={isExpanded}
             isEvChart={isEvChart}
-            setIsEvChart={setIsEvChart}
+            setIsEvChart={onEVChartClick}
             isEvChartData={isEvChartData}
             endDate={endDate}
           />
-          {(isEmptyData || !isValidDataset(graphDataSet.datasets))
+          {isEmptyData || !isValidDataset(graphDataSet.datasets)
             ? (
               <EmptyMessage />
             )

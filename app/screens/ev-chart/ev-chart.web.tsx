@@ -2,12 +2,7 @@ import React, { useCallback, useEffect, useMemo, useState } from 'react'
 import { View, Text } from 'react-native'
 import { styles } from './ev-chart.styles'
 import cloneDeep from 'lodash/cloneDeep'
-import {
-  FilterButtonsNew,
-  HomeDetailCard,
-  SessionListingCard,
-  CustomFlashList
-} from '@poker-shots/components'
+import { FilterButtonsNew, HomeDetailCard, SessionListingCard, CustomFlashList } from '@poker-shots/components'
 import { create } from 'zustand'
 import { immer } from 'zustand/middleware/immer'
 import {
@@ -35,6 +30,7 @@ import { buyInFilterValues } from '../../components/sorting-filter-modal/sorting
 import { FilterButton } from '@poker-shots/components'
 import { ScrollView } from 'react-native-gesture-handler'
 import WebHeader from '../../components/web-header'
+import { GA_SCREEN_NAMES, GA_FILTER_NAME, createGAEvent, GA_EVENT_NAMES } from '../../utils/ga-events'
 
 const useFilterStore = create<FilterStore>()(
   immer((set) => ({
@@ -72,12 +68,9 @@ const MyCustomHeader = ({
     for (const key in sortingFilterState) {
       if (typeof sortingFilterState[key] === 'boolean' && sortingFilterState[key]) {
         activeFilters?.push(key)
-
       }
-
     }
     return activeFilters
-
   }, [sortingFilterState])
   const iscurrentFilterActive = (key) => activeFilters?.includes(key)
   const updateValue = useCallback((filterName: string, value: boolean | string, key: string) => {
@@ -97,19 +90,39 @@ const MyCustomHeader = ({
     })
   }, [])
 
-  useEffect(() => () => {
-    resetFilters?.()
-  }, [])
+  useEffect(
+    () => () => {
+      resetFilters?.()
+    },
+    []
+  )
 
   return (
-    <View style={styles.HeaderContainer, { $$css: true, _: classes.flex }}>
+    <View style={(styles.HeaderContainer, { $$css: true, _: classes.flex })}>
       <Text style={styles.HeaderTitle}>{`Sessions (${sessionCount})`}</Text>
-      <View style={{ $$css: true, _: classes.filterContainer }} >
-        {
-          [...gameTypeFilterValues, ...buyInFilterValues].map((filterValue) => <FilterButton  customTitleStyle={{ $$css: true, _: iscurrentFilterActive(filterValue.key) ? classes.activeFilter : classes.inActiveFilter }} customButtonContainer= { { $$css: true, _: iscurrentFilterActive(filterValue.key) ? classes.activeFilterConatiner : classes.inActiveFilterContainer}} onPress={() => {updateValue('', !sortingFilterState[filterValue.key], filterValue.key)}} title={filterValue.title} iconPosition={'right'}><Text>{filterValue.title}</Text></FilterButton>)
-        }
+      <View style={{ $$css: true, _: classes.filterContainer }}>
+        {[...gameTypeFilterValues, ...buyInFilterValues].map((filterValue) => (
+          <FilterButton
+            customTitleStyle={{ $$css: true, _: iscurrentFilterActive(filterValue.key) ? classes.activeFilter : classes.inActiveFilter }}
+            customButtonContainer={{
+              $$css: true,
+              _: iscurrentFilterActive(filterValue.key) ? classes.activeFilterConatiner : classes.inActiveFilterContainer
+            }}
+            onPress={() => {
+              updateValue('', !sortingFilterState[filterValue.key], filterValue.key)
+              createGAEvent(GA_EVENT_NAMES.BUTTON_CLICKED, {
+                filterName: GA_FILTER_NAME.MINI_GAME_TYPE_FILTER,
+                filterValue: filterValue.key,
+                screenName: GA_SCREEN_NAMES.EV_CHART
+              })
+            }}
+            title={filterValue.title}
+            iconPosition={'right'}
+          >
+            <Text>{filterValue.title}</Text>
+          </FilterButton>
+        ))}
       </View>
-
     </View>
   )
 }
@@ -147,7 +160,17 @@ export const EvChartsScreen: React.FC<IEVChart> = ({ route }) => {
   }
 
   const onClickExpanded = (value) => {
-    navigation.navigate(ScreensMap.FullScreenChart.name, {startDate: filters.startDate, endDate: filters.endDate, isTournament, handsCount, totalSessionsCount, isEVchartClicked, onClickShrink, setIsExpanded, sessionEndTime})
+    navigation.navigate(ScreensMap.FullScreenChart.name, {
+      startDate: filters.startDate,
+      endDate: filters.endDate,
+      isTournament,
+      handsCount,
+      totalSessionsCount,
+      isEVchartClicked,
+      onClickShrink,
+      setIsExpanded,
+      sessionEndTime
+    })
     setIsExpanded(value)
   }
   const filterParams = useMemo(() => getFilterParams(filterSortingDetails, isTournament), [filterSortingDetails])
@@ -220,11 +243,11 @@ export const EvChartsScreen: React.FC<IEVChart> = ({ route }) => {
     return baseFilters.map((filter) =>
       filter.key === 'custom'
         ? {
-          ...filter,
-          title: `${moment(filters.startDate)?.format('DD MMM\' YY')} - ${
-            moment(filters.endDate).isSame(moment(), 'day') ? 'Today' : moment(filters.endDate)?.format('DD MMM\' YY')
-          }`
-        }
+            ...filter,
+            title: `${moment(filters.startDate)?.format("DD MMM' YY")} - ${
+              moment(filters.endDate).isSame(moment(), 'day') ? 'Today' : moment(filters.endDate)?.format("DD MMM' YY")
+            }`
+          }
         : filter
     )
   }, [filters])
@@ -248,6 +271,7 @@ export const EvChartsScreen: React.FC<IEVChart> = ({ route }) => {
 
   const onSessionListItemPressed = useCallback(
     (data, currentFilters) => () => {
+      createGAEvent(GA_EVENT_NAMES.SESSION_CARD_CLICKED, { screenName: GA_SCREEN_NAMES.EV_CHART })
       navigation.navigate(ScreensMap.SessionDetails.name, {
         isTournament,
         sessionData: JSON.stringify(data),
@@ -298,6 +322,8 @@ export const EvChartsScreen: React.FC<IEVChart> = ({ route }) => {
         isEvChartData={true}
         sessionEndTime={sessionEndTime}
         isEVchartClicked={isEVchartClicked}
+        screenName={GA_SCREEN_NAMES.EV_CHART}
+        filterName={GA_FILTER_NAME.ALL_IN_EXPECTED_VALUE}
       />
       <MyCustomHeader
         sessionCount={totalSessionsCount}
@@ -319,10 +345,17 @@ export const EvChartsScreen: React.FC<IEVChart> = ({ route }) => {
       <WebHeader title={'EV Chart'} />
       <View style={styles.container}>
         <View style={styles.FilterContainer}>
-          <FilterButtonsNew filters={adjustedFilters} filterDetails={filterDetails} showViewAll={false} applyFilter={applyFilter} />
+          <FilterButtonsNew
+            filters={adjustedFilters}
+            filterDetails={filterDetails}
+            showViewAll={false}
+            applyFilter={applyFilter}
+            screenName={GA_SCREEN_NAMES.EV_CHART}
+            filterName={GA_FILTER_NAME.PERIOD}
+          />
         </View>
       </View>
-      <ScrollView contentContainerStyle={{flex: 1}}>
+      <ScrollView contentContainerStyle={{ flex: 1 }}>
         {renderListHeaderComponents()}
         <CustomFlashList
           data={gameSessionData}
@@ -336,9 +369,7 @@ export const EvChartsScreen: React.FC<IEVChart> = ({ route }) => {
           nestedScrollEnabled={true}
           ListFooterComponent={renderFooterComponent}
         />
-
       </ScrollView>
-
     </View>
   )
 }

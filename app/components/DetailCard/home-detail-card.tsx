@@ -6,6 +6,7 @@ import { CustomImageSource } from '../custom-image'
 import { CustomInfoBox } from '../CustomInfoBox'
 import {InfoBoxItemInterface} from '../CustomInfoBox/custom-info-box'
 import { SVGS } from '@poker-shots/assets'
+import { createGAEvent, GA_EVENT_NAMES, GA_SCREEN_NAMES } from '../../utils/ga-events'
 import { CustomTouchableOpacity } from '../custom-touchable-opacity'
 
 interface IHomeDetailCardProps {
@@ -34,6 +35,8 @@ interface IHomeDetailCardProps {
   isWeb?: boolean
   boxContainerStyle?: StyleProp<ViewStyle>
   onPressBanner?: () => void
+  isTournament?: boolean
+  isLast?: boolean
 }
 
 export const HomeDetailCard: React.FC<IHomeDetailCardProps> = ({
@@ -58,7 +61,9 @@ export const HomeDetailCard: React.FC<IHomeDetailCardProps> = ({
   customHomeDetailCardStyle,
   isWeb,
   boxContainerStyle,
-  onPressBanner
+  onPressBanner,
+  isTournament,
+  isLast
 }) => {
   const styles = makeStyles(shadow)
   const TimePlayedComponent = useMemo(() => {
@@ -91,13 +96,23 @@ export const HomeDetailCard: React.FC<IHomeDetailCardProps> = ({
     )
   }, [timePlayed])
 
-  if (isWeb){
-    return ( <CustomInfoBox infoBoxes={infoBoxes} />)
+  const handlePress = () => {
+    if (onPress) {
+      onPress()
+      createGAEvent(GA_EVENT_NAMES.CARD_CLICKED, {
+        sessionName: isLast ? 'LAST_WEEK' : 'CURRENT_WEEK',
+        screenName: isTournament ? GA_SCREEN_NAMES.TOURNAMENTS : GA_SCREEN_NAMES.CASH_GAME
+      })
+    }
+  }
+
+  if (isWeb) {
+    return <CustomInfoBox infoBoxes={infoBoxes} />
   }
 
   return (
     <View style={[styles.detailsContainer, !showHomeDetailsContainer && styles.containerWithoutStyles, customHomeDetailCardStyle]}>
-      <TouchableWithoutFeedback onPress={onPress}>
+      <TouchableWithoutFeedback onPress={handlePress}>
         <View>
           {showTimePlayed && (
             <>

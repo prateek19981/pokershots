@@ -35,11 +35,11 @@ export const createChatData = (data = {}, sender, selectedItemDetails) => {
   return chatData
 }
 
-const getUpdatedParams = (selectedItemDetails, initialParamsToPass = {}) => {
+const getUpdatedParams = (selectedItemDetails, initialParamsToPass = {}, selectedGameType) => {
   if (selectedItemDetails?.onSelectionProps?.params) {
-    return { ...selectedItemDetails?.onSelectionProps?.params, ...DEFAULT_API_PARAMS, ...initialParamsToPass }
+    return { game_type: selectedGameType, ...selectedItemDetails?.onSelectionProps?.params, ...DEFAULT_API_PARAMS, ...initialParamsToPass }
   } else {
-    return { ...DEFAULT_API_PARAMS, ...initialParamsToPass }
+    return {game_type: selectedGameType, ...DEFAULT_API_PARAMS, ...initialParamsToPass }
   }
 }
 
@@ -52,7 +52,8 @@ export const generateMessagesToAdd = async ({
   setStreamingMessage,
   setHandHistoryData,
   setSelectedTag,
-  setShowChatbotHandHistoryModal
+  setShowChatbotHandHistoryModal,
+  selectedGameType
 }: {
   apiUrl?: string
   selectedItemDetails: any
@@ -61,7 +62,8 @@ export const generateMessagesToAdd = async ({
 }): Promise<any[]> => {
   if (apiUrl || !selectedItemDetails || !selectedItemDetails.answer) {
     const urlToCall = apiUrl || selectedItemDetails?.onSelectionProps?.next_url
-    const params = getUpdatedParams(selectedItemDetails, initialParamsToPass)
+    const params = getUpdatedParams(selectedItemDetails, initialParamsToPass, selectedGameType)
+
     const { data: apiResponse } = await axios.get(`${coreEnv.API_BASE_URL}${urlToCall}`, {
       headers: {
         Authorization: `Bearer ${accessToken}`

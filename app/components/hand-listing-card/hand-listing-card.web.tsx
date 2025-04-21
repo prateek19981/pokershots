@@ -17,7 +17,8 @@ import { Api } from '../../services/api/api'
 import { useQuery } from '@tanstack/react-query'
 import { CustomTouchableOpacity } from '../custom-touchable-opacity'
 import * as Clipboard from 'expo-clipboard'
-import { getMaskedHandId } from './hand-listing-card.helper'
+import { extractNumericValue, getMaskedHandId } from './hand-listing-card.helper'
+import { createGAEvent, GA_EVENT_NAMES } from '../../utils/ga-events'
 
 const copyHandIdToClipboard = async (handId: string) => {
   Clipboard.setStringAsync(handId)
@@ -62,6 +63,7 @@ interface HandListingCardProps {
   customSelectedCardArrow?: object
   customSelectedCardArrowInner?: object
   selectedGameType?: string
+  screenName?: string
 }
 
 type NavigationType = NativeStackNavigationProp<RootStackParamList, 'HandInfoScreen'>
@@ -81,10 +83,9 @@ export const HandListingCard = (props: HandListingCardProps): JSX.Element => {
     isSelected,
     customSelectedCardArrow,
     customSelectedCardArrowInner,
-    selectedGameType
+    screenName = ''
   } = props
   const {
-    handId,
     startDateTime,
     playerCards,
     tableCards,
@@ -97,7 +98,8 @@ export const HandListingCard = (props: HandListingCardProps): JSX.Element => {
     bombAnte,
     isBombPot,
     isHandTagged,
-    profit_loss_bb
+    profit_loss_bb,
+    handId
   } = data
 
   const navigation = useNavigation<NavigationType>()
@@ -105,8 +107,15 @@ export const HandListingCard = (props: HandListingCardProps): JSX.Element => {
   const [fetchingReplayerData, setFetchingReplayerData] = useState(false)
 
   // const tripleBoardCards: CardType[] = doubleBoardCards.length || tableRitCards.length ? ['5H', 'TC', '2C', '8S', '9H'] : []
-  const isWinning = +winLoss > 0
-  const isWinningAmountZero = +winLoss === 0
+  const updatedWinLoss = extractNumericValue(winLoss)
+  const isWinning = updatedWinLoss > 0
+  const isWinningAmountZero = updatedWinLoss === 0
+
+  const copyHandIdToClipboard = async (handId: string) => {
+    Clipboard.setStringAsync(handId)
+    Clipboard.setStringAsync(handId)
+    createGAEvent(GA_EVENT_NAMES.HAND_ID_COPY_CLICKED, { screenName })
+  }
 
   const fetchHandReplayerData = async () => {
     const result = await Api.getReplayerInfo({
@@ -162,7 +171,7 @@ export const HandListingCard = (props: HandListingCardProps): JSX.Element => {
 
   const navigateToHandInfo = () => {
     if (!isWeb) {
-      navigation.navigate(ScreensMap.HandInfoScreen.name, { handData: data, selectedGameType })
+      navigation.navigate(ScreensMap.HandInfoScreen.name, { handData: data, selectedGameType, isTournament })
     }
     return onHandleHandClick(data)
   }
@@ -246,7 +255,7 @@ export const HandListingCard = (props: HandListingCardProps): JSX.Element => {
           {/* Replay Hand Section */}
           {showHandPlayIcon
             ? (
-              <CustomTouchableOpacity hitSlop={HAND_HISTORY_HIT_SLOP} style={styles.HandPlayButton}>
+              <CustomTouchableOpacity hitSlop={HAND_HISTORY_HIT_SLOP} style={styles.HandPlayButton} >
                 {fetchingReplayerData
                   ? (
                     <ActivityIndicator size={'small'} />

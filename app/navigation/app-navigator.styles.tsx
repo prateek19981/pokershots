@@ -77,7 +77,7 @@ export const styles = StyleSheet.create({
   },
 
   helpButtonIcon: {
-    backgroundColor: palette.blueAFF,
+    backgroundColor: palette.transparent,
     width: 40,
     height: 40,
     justifyContent: 'center',

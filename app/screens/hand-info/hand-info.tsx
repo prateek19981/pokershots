@@ -14,24 +14,28 @@ import { useNavigation } from '@react-navigation/native'
 import { ScreensMap } from '../../constants/routes.constants'
 import { CHAT_TYPE } from '../ask-baazi/constants'
 import { TagCreationErrorModal } from '../../components/hand-listing-card/tag-creation-error-modal/tag-creation-error-modal'
+import { createGAEvent, GA_EVENT_NAMES } from '../../utils/ga-events'
 
 interface IHandInfo {
   route?: {
     params: {
       handData?: any
+      screenName?: string
       selectedGameType?: string
+      isTournament?: boolean
     }
   }
   info?: {
     handData?: any
     selectedGameType?: string
+    isTournament?: boolean
   }
+  screenName?: string
 }
 
 export const HandInfo: React.FC<IHandInfo> = (props) => {
-
-  const {route = null, info = null} = props
-  const { handData, selectedGameType} = route?.params || info || {}
+  const { route = null, info = null, screenName = '' } = props
+  const { handData, selectedGameType, isTournament } = route?.params || info || {}
 
   const [replayerData, setReplayerData] = useState({})
   const [fetchingReplayerData, setFetchingReplayerData] = useState(false)
@@ -114,10 +118,13 @@ export const HandInfo: React.FC<IHandInfo> = (props) => {
   )
 
   const handleHandReplay = () => {
-    setFetchingReplayerData(true)
+    if (!isTournament){
+      setFetchingReplayerData(true)
+    }
   }
 
   const onAskBaaziBtnPress = () => {
+    createGAEvent(GA_EVENT_NAMES.ASK_BAAZI_BUTTON_CLICKED, { screenName: screenName || route?.params?.screenName })
     navigation.navigate(ScreensMap.AskBaaziScreen.name, {
       query: {
         data: 'analyse hand',
@@ -126,6 +133,7 @@ export const HandInfo: React.FC<IHandInfo> = (props) => {
           initialUrl: '/v1/ask-baazi/stream-request',
           paramsToPass: { hand_id: handData?.handId, user_id: AppConfig.userId, model_type: 'bedrock' }
         },
+        selectedGameType,
         type: CHAT_TYPE.TEXT
       }
     })
@@ -134,14 +142,14 @@ export const HandInfo: React.FC<IHandInfo> = (props) => {
   return (
     <View style={styles.Container}>
       <ScreenHeader title={'Hand Info'} rightComponent={<ScreenHeaderRightComponent />} />
-      <HandInfoNavigator tagsDetails={tagsDetails} handInfoDetails={data?.[0]} />
+      <HandInfoNavigator tagsDetails={tagsDetails} handInfoDetails={data?.[0]} screenName={screenName || route?.params?.screenName} />
       {/** Footer */}
       <View style={styles.HandInfoFooter}>
         <CustomTouchableOpacity style={styles.Button} onPress={onAskBaaziBtnPress}>
-          <SVGS.RobotIcon fill={colors.palette.lightblue} height={24} width={24} />
+          <SVGS.SenseiIcon />
           <Text style={styles.AskBaaziTitle}>Sensei</Text>
         </CustomTouchableOpacity>
-        <CustomTouchableOpacity style={[styles.Button, styles.ReplayHandButtonContainer]} onPress={handleHandReplay}>
+        <CustomTouchableOpacity style={[styles.Button, styles.ReplayHandButtonContainer, isTournament && styles.DisabledHandReplayStyle]} onPress={handleHandReplay}>
           {fetchingReplayerData
             ? (
               <ActivityIndicator size={'small'} />
@@ -152,7 +160,13 @@ export const HandInfo: React.FC<IHandInfo> = (props) => {
           <Text style={styles.ReplayHandTitle}>Replay Hand</Text>
         </CustomTouchableOpacity>
       </View>
-      <HandTaggingModal editingTag={editingTag} onUpdateIsEditingTag={onUpdateIsEditingTag} handId={handData?.handId} onSaveBookmark={() => {}} onUpdateIsTagCreationErrorModalVisible={onUpdateIsTagCreationErrorModalVisible} />
+      <HandTaggingModal
+        editingTag={editingTag}
+        onUpdateIsEditingTag={onUpdateIsEditingTag}
+        handId={handData?.handId}
+        onSaveBookmark={() => {}}
+        onUpdateIsTagCreationErrorModalVisible={onUpdateIsTagCreationErrorModalVisible}
+      />
       <TagCreationErrorModal
         onUpdateIsTagCreationErrorModalVisible={onUpdateIsTagCreationErrorModalVisible}
         isTagCreationErrorModalVisible={isTagCreationErrorModalVisible}

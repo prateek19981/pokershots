@@ -41,7 +41,8 @@ export const styles = StyleSheet.create({
   FlexCardsContainer: {
     flexDirection: 'row',
     alignItems: 'flex-end',
-    justifyContent: 'space-evenly'
+    justifyContent: 'space-between',
+    marginHorizontal: 16
   } as ViewStyle,
 
   NewTagContainerHeader: {
@@ -192,10 +193,11 @@ export const styles = StyleSheet.create({
   HeaderContainer: {
     flexDirection: 'row',
     gap: 8,
-    paddingHorizontal: 16,
+    paddingHorizontal: 6,
     paddingVertical: 8,
     borderRadius: 16,
-    backgroundColor: colors.palette.greyF2
+    backgroundColor: colors.palette.greyF2,
+    borderWidth: 1
   } as ViewStyle,
 
   SplashContainer: {
@@ -400,7 +402,8 @@ export const styles = StyleSheet.create({
     alignItems: 'flex-end'
   },
   reducedWidth: {
-    width: '80%'
+    width: '80%',
+    marginRight: 16
   },
   fullWidth: {
     width: '100%'

@@ -12,7 +12,6 @@ export const styles = StyleSheet.create({
   },
 
   TopContainer: {
-    marginLeft: 16
   },
 
   Container: {

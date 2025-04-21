@@ -5,7 +5,8 @@ export const styles = StyleSheet.create({
   bubbleContainer: {
     marginVertical: 8,
     flexDirection: 'row',
-    justifyContent: 'flex-start'
+    justifyContent: 'flex-start',
+    marginHorizontal: 16
   },
   userContainer: {
     justifyContent: 'flex-end'
@@ -14,7 +15,6 @@ export const styles = StyleSheet.create({
     justifyContent: 'flex-start'
   },
   bubble: {
-    maxWidth: '80%',
     paddingHorizontal: 8,
     paddingVertical: 16,
     borderRadius: 20
