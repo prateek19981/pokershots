@@ -1,3 +1,4 @@
+import { SharedValue } from 'react-native-reanimated'
 import { Section } from '../pokershot-home.utils'
 
 export const kConverter = (n) => {
@@ -20,6 +21,7 @@ export enum TOURNAMENT_INFO_BOX {
 export type CashComponentSectionProps = {
   sections: Section[]
   isTournament: boolean
+  scrollY?: SharedValue<number>
 }
 
 export const CURRENT_CARD_BANNER = {
@@ -36,7 +38,7 @@ export const TOURNAMENT_BANNER = {
 
 export const LAST_CARD_BANNER = {
   title: 'Won Mega Splash',
-  subTitle: 'That\'s a mega win!',
+  subTitle: "That's a mega win!",
   image: 'mega_splash'
 }
 export interface TournamentData {
