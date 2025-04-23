@@ -20,6 +20,7 @@ import { getIsWeb } from '@poker-shots/utils'
 import { useChatbotHandHistoryModalStore } from '../../store/chatbot-store.ts'
 import { AppConfig } from '@poker-shots/services'
 import LottieView from 'lottie-react-native'
+import { IconHeader } from '../../components/icon-header'
 interface Props {
   route?: ObjectType
   askQuery?: ObjectType
@@ -30,7 +31,12 @@ interface Props {
 let i = 0
 
 // create a sample json that is expected and prefill with context value.
-export const AskBaaziScreen: React.FC<Props> = ({ route, initialUrl = '/v1/sensei/home-options', paramsToPass = undefined, selectedGameType }) => {
+export const AskBaaziScreen: React.FC<Props> = ({
+  route,
+  initialUrl = '/v1/sensei/home-options',
+  paramsToPass = undefined,
+  selectedGameType
+}) => {
   const navigation = useNavigation()
   const { query = {} } = route?.params ?? {}
   const { intentParams, selectedGameType: gametype } = query
@@ -43,7 +49,7 @@ export const AskBaaziScreen: React.FC<Props> = ({ route, initialUrl = '/v1/sense
     isConnected,
     setMessages: setStreamingMessages,
     isLoadingMessages
-  } = useWebSocket(paramsToPass?.user_id || intentParams?.user_id ||  AppConfig?.userId)
+  } = useWebSocket(paramsToPass?.user_id || intentParams?.user_id || AppConfig?.userId)
   const scrollViewRef = useRef(null)
 
   // Load chat history on component mount
@@ -95,8 +101,16 @@ export const AskBaaziScreen: React.FC<Props> = ({ route, initialUrl = '/v1/sense
     <View style={styles.Container}>
       {i === 0 ? (
         <View>
-          <CustomTouchableOpacity style={{position: 'absolute', top: -5, left: -10, zIndex: 99999, cursor: 'pointer'}} onPress={goBack}>
-            <ScreenHeader title={'Sensei'} />
+          <CustomTouchableOpacity style={{ position: 'absolute', zIndex: 99999999, top: 50, left: 12 }}>
+            {/* <ScreenHeader title={'Sensei'} /> */}
+            <IconHeader
+              onPress={goBack}
+              icon={'header-back'}
+              size={34}
+              color="white"
+              style={styles.IconBack}
+              hitSlop={styles.IconBackHitSlop}
+            />
           </CustomTouchableOpacity>
           <LottieView
             source={require('../../assets/animations/sensei.json')}
@@ -107,18 +121,12 @@ export const AskBaaziScreen: React.FC<Props> = ({ route, initialUrl = '/v1/sense
         </View>
       ) : (
         <>
-          {!Device.isWeb &&
-            <ScreenHeader
-              title="Sensei"
-            />}
+          {!Device.isWeb && <ScreenHeader title="Sensei" />}
           {/* Chat history */}
           {Device.isWeb && <ChatBotHeader />}
         </>
       )}
-      <ScrollView
-        ref={scrollViewRef}
-        onContentSizeChange={() => scrollViewRef.current?.scrollToEnd({ animated: true })}
-      >
+      <ScrollView ref={scrollViewRef} onContentSizeChange={() => scrollViewRef.current?.scrollToEnd({ animated: true })}>
         {/* {renderChatItems(messages, updateModalState, onChatItemClick )} */}
         {chatItems}
         {streamingMessage &&
@@ -131,12 +139,12 @@ export const AskBaaziScreen: React.FC<Props> = ({ route, initialUrl = '/v1/sense
           })}
       </ScrollView>
       {/* Chat Input */}
-      <View style={styles.InputContainer}>
+      {/* <View style={styles.InputContainer}>
         <CustomTouchableOpacity activeOpacity={0.5} style={styles.BackButtonContainer} onPress={goBack}>
           <BackIcon />
           <Text style={styles.BackButtonText}>{TRANSLATIONS.ASK_BAAZI.back_to_menu}</Text>
         </CustomTouchableOpacity>
-      </View>
+      </View> */}
       {!isWeb() && showChatbotHandHistoryModal && <HandListingCardsModal onChatItemClick={onChatItemClick} />}
     </View>
   )
