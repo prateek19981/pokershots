@@ -20,6 +20,8 @@ interface ProfileCardProps {
     skillScoreRank: number
     rankDiff: number
   }>
+  height?: number
+  handleLayout?: (event: any) => void
   scrollY: SharedValue<number>
 }
 
@@ -43,8 +45,8 @@ export const TriangleView: React.FC<TriangleProps> = ({ changeValue }) => {
   )
 }
 
-export const ProfileHeader: React.FC<ProfileCardProps> = ({ userDetails, scrollY }) => {
-  const heightWidthRatio = (HEADER_HEIGHT + 110) / Device.screenWidth
+export const ProfileHeader: React.FC<ProfileCardProps> = ({ height = 0, handleLayout, userDetails, scrollY }) => {
+  const heightWidthRatio = height / Device.screenWidth
   const width = Device.screenWidth
   const initialHeight = width * heightWidthRatio
 
@@ -52,7 +54,7 @@ export const ProfileHeader: React.FC<ProfileCardProps> = ({ userDetails, scrollY
     const newHeight = interpolate(
       scrollY.value,
       [0, initialHeight],
-      [initialHeight, initialHeight * 0.2], // Shrink to 50%
+      [initialHeight, initialHeight - (height - HEADER_HEIGHT)], // Shrink to 50%
       Extrapolation.CLAMP
     )
 
@@ -90,7 +92,7 @@ export const ProfileHeader: React.FC<ProfileCardProps> = ({ userDetails, scrollY
 
   return (
     <Animated.View style={[styles.animatedContainer, animatedStyle]}>
-      <ImageBackground source={backgroundImage} style={styles.background} resizeMode="stretch">
+      <ImageBackground source={backgroundImage} style={styles.background} resizeMode="stretch" onLayout={handleLayout}>
         {/** comment ScreenHeader when pokershot is from bottom tab bar */}
         <Animated.View style={headerOpacityStyle}>
           <ScreenHeader title="Pokershots" containerStyle={styles.headerContainerStyle} />

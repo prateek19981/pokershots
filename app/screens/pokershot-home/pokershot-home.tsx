@@ -1,4 +1,4 @@
-import React, { FC, useMemo } from 'react'
+import React, { useState, useRef, FC, useMemo } from 'react'
 import { View } from 'react-native'
 import { ProfileHeader, LoaderView, NetworkError } from '@poker-shots/components'
 import { getAvatarImage, getImage, SVGS } from '@poker-shots/assets'
@@ -10,22 +10,24 @@ import { UserData } from '@poker-shots/types'
 import { PokerShotsHomeNavigator } from '../../navigation/pokershots-home-navigator/pokershots-home-navigator'
 import { Section } from './pokershot-home.utils'
 import { getIsWeb } from '@poker-shots/utils'
-import { useSharedValue } from 'react-native-reanimated'
 import OverViewHeader from '../../components/overview-header'
+import { useSharedValue } from 'react-native-reanimated'
 
 interface PokerShotsHomeProps {
   route: any
 }
-// Screens
+
 export const PokerShotHome: FC<PokerShotsHomeProps> = (props) => {
-  const scrollY = useSharedValue(0)
   const { tabName } = props.route?.params || {}
+  const [profileHeaderHeight, setProfileHeaderHeight] = useState(0)
+  const profileHeaderRef = useRef<View>(null)
+  const scrollY = useSharedValue(0)
 
   const fetchUserData = async () => {
     const result = await Api.getUserInfo({})
     const userData = result?.response?.data?.[0]
     if (userData && userData.user_id) {
-      AppConfig.userId = userData.user_id
+      AppConfig.userId = 14666
     }
     return userData
   }
@@ -48,6 +50,11 @@ export const PokerShotHome: FC<PokerShotsHomeProps> = (props) => {
     }),
     [data]
   )
+
+  const handleLayout = (event: any) => {
+    const { height } = event.nativeEvent.layout
+    if (!profileHeaderHeight) setProfileHeaderHeight(height)
+  }
 
   if (isError) {
     return <NetworkError onRetry={refetch} />
@@ -88,7 +95,12 @@ export const PokerShotHome: FC<PokerShotsHomeProps> = (props) => {
   return (
     <>
       <View style={styles.container}>
-        {!getIsWeb() && <ProfileHeader userDetails={userDetails} scrollY={scrollY} />}
+        {!getIsWeb() && (
+          <View ref={profileHeaderRef} onLayout={handleLayout}>
+            <ProfileHeader height={profileHeaderHeight} handleLayout={handleLayout} userDetails={userDetails} scrollY={scrollY} />
+          </View>
+        )}
+
         {getIsWeb() && <OverViewHeader userDetails={userDetails} />}
         <PokerShotsHomeNavigator tabs={tabs} tabName={tabName} />
       </View>
