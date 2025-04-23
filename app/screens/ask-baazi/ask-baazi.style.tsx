@@ -118,5 +118,17 @@ export const styles = StyleSheet.create({
   FaqText: {
     color: colors.palette.white,
     fontSize: 12
+  },
+  IconBack: {
+    height: 32,
+    width: 32,
+    zIndex: 9899999999999
+  },
+
+  IconBackHitSlop: {
+    top: 44,
+    bottom: 44,
+    left: 44,
+    right: 44
   }
 })
