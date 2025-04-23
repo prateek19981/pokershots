@@ -41,7 +41,8 @@ const InfoBoxItem = (props: InfoBoxItemInterface) => {
     isTopHand = false,
     isDecorator = false,
     valueStyling,
-    onPress = () => {}
+    onPress = () => {},
+    decoratorStyle={}
   } = props
 
   const cards: Array<any> = []
@@ -76,7 +77,7 @@ const InfoBoxItem = (props: InfoBoxItemInterface) => {
       </View>
       <View style={[webStyles.Content, { flex: 1 }]}>
         {isTopHand ? renderDeck() : <Text style={[webStyles.Value, valueStyling, customInfoBoxValueStyle]}>{value || '-'}</Text>}
-        {isDecorator && <CustomImage source={getImage('info_box_decorator')} style={webStyles.InfoBoxDecorator} />}
+        {isDecorator && <CustomImage source={getImage('info_box_decorator')} style={[webStyles.InfoBoxDecorator, decoratorStyle]} />}
       </View>
     </CustomTouchableOpacity>
   )
@@ -98,6 +99,7 @@ const RenderItem = ({ item, onPress = () => {}, onPressBanner = () => {}, isTour
         customInfoBoxContainerStyle={item?.customInfoBoxContainerStyle}
         customInfoBoxTitleStyle={item?.customInfoBoxTitleStyle}
         customInfoBoxValueStyle={item?.customInfoBoxValueStyle}
+        decoratorStyle={item?.decoratorStyle}
         onPress={onPress}
       />
     )

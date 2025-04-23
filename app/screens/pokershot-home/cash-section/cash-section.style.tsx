@@ -34,6 +34,7 @@ export const styles = StyleSheet.create({
   } as ViewStyle
   ,
   SectionContainer: {
-    flex: 1
+    flex: 1,
+    backgroundColor:'white'
   }
 })

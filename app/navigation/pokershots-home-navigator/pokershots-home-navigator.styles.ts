@@ -35,7 +35,7 @@ export const styles = StyleSheet.create({
 
   TabText: {
     fontSize: 14,
-    lineHeight: 18,
+    lineHeight: 20,
     marginLeft: 4,
     fontWeight: '600',
     color: colors.palette.greyB0B,
@@ -45,7 +45,7 @@ export const styles = StyleSheet.create({
   ActiveTabText: {
     color: colors.palette.blue04,
     fontWeight: '900',
-    lineHeight: 20
+    fontSize: 14
   } as TextStyle,
 
   ActiveIndicator: {

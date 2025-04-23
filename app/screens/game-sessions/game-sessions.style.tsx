@@ -71,7 +71,7 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   ItemSeperatorWeb: {
-    height: Device.verticalScale(8)
+    height: Device.verticalScale(8) - 5
   } as ViewStyle,
 
   ListComponent: {

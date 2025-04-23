@@ -79,7 +79,8 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.black249,
     marginVertical: 10,
     paddingVertical: 16,
-    paddingHorizontal: 20
+    paddingHorizontal: 20,
+    borderRadius: 8
   },
   FooterContainer: {
     borderRadius: 24,

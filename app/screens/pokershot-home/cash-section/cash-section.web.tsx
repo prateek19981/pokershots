@@ -80,7 +80,7 @@ export const CashComponentSection: React.FC<CashComponentSectionProps> = ({ sect
       }
       return (
         <View
-          style={[styles.SummaryContainer, { $$css: true, _: filters.filterType == ToggleConstants.custom && classes.fullHeight }]}
+          style={[styles.SummaryContainer]}
           id="summ-container"
         >
           <DateSelection

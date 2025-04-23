@@ -1,6 +1,7 @@
 import { colors } from '@poker-shots/theme'
 import { getIsWeb } from '@poker-shots/utils'
 import { StyleSheet } from 'react-native'
+import { fonts } from '@poker-shots/theme'
 
 export const styles = StyleSheet.create({
   container: {
@@ -8,8 +9,9 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
     padding: 16,
-    paddingLeft: 8,
-    backgroundColor: colors.palette.white
+    paddingRight: 30,
+    backgroundColor: colors.palette.white,
+    marginTop: getIsWeb() ? 30 : 0
   },
   dateInfo: {
     flex: 1,
@@ -24,15 +26,16 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.white
   },
   title: {
-    fontSize: 14,
+    fontSize: getIsWeb() ? 16 : 14,
     fontWeight: '900',
     color: colors.palette.black
   },
   subtitle: {
-    fontSize: 11,
+    fontSize: getIsWeb() ? 14 : 11,
     color: colors.palette.greyA6A,
-    marginTop: 4,
-    fontWeight: '400'
+    marginTop: getIsWeb() ? 2 : 4,
+    fontWeight: '400',
+    fontFamily: fonts.regular
   },
   options: {
     flexDirection: 'row',

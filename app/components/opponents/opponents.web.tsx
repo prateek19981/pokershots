@@ -63,8 +63,8 @@ export const Opponents = () => {
   const renderToggleComponent = useCallback(
     () => (
       <View style={webStyles.ToggleContainer}>
-        <Text style={webStyles.ToggleDescText}>Compare with Top 10 {toggleValue ? 'Loosers' : 'Winners'} vs Me</Text>
-        <WebSwitch value={toggleValue} toggleTextValue={toggleValue ? 'Loosers' : 'Winners'} onValueChange={onToggleClick} />
+        <Text style={webStyles.ToggleDescText}>Compare with Top 10 {toggleValue ? 'Losers' : 'Winners'} vs Me</Text>
+        <WebSwitch value={toggleValue} toggleTextValue={toggleValue ? 'Losers' : 'Winners'} onValueChange={onToggleClick} />
       </View>
     ),
     [toggleValue, webStyles]

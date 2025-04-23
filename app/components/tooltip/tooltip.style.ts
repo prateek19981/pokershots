@@ -12,7 +12,7 @@ export const styles = StyleSheet.create({
   Triangle: {
     width: 0,
     height: 0,
-    backgroundColor: getIsWeb() ? '#EAEAEA' : colors.palette.transparent,
+    backgroundColor: colors.palette.transparent,
     borderStyle: 'solid',
     borderLeftWidth: 8,
     borderRightWidth: 8,
@@ -48,8 +48,7 @@ export const styles = StyleSheet.create({
   },
 
   BorderColor: {
-    ...getShadowStyle(4),
-    elevation: 25
+   
   },
   ExpandIconStyle: {
     transform: [{ rotate: '90deg' }]
