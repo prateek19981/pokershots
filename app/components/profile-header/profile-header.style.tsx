@@ -6,6 +6,10 @@ import { HEADER_HEIGHT } from '../screen-header/screen-header.styles'
 const CONTAINER_HEIGHT = HEADER_HEIGHT + (Device.isWeb ? 165 : Device.verticalScale(40)) + 36 + 16
 
 export const styles = StyleSheet.create({
+  animatedContainer: {
+    width: '100%',
+    overflow: 'hidden'
+  },
   background: {
     width: '100%',
     resizeMode: 'contain',
