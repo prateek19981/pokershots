@@ -7,6 +7,8 @@ import { styles } from './profile-header.style'
 import { useNavigation } from '@react-navigation/native'
 import { AppConfig } from '../../services/app-initialization'
 import { ScreensMap } from '@poker-shots/constants'
+import Animated, { useAnimatedStyle, interpolate, Extrapolation, SharedValue } from 'react-native-reanimated'
+import { Device } from '@poker-shots/utils'
 
 interface ProfileCardProps {
   userDetails: Partial<{
@@ -18,11 +20,16 @@ interface ProfileCardProps {
     skillScoreRank: number
     rankDiff: number
   }>
+  height?: number
+  handleLayout?: (event: any) => void
+  scrollY: SharedValue<number>
 }
 
 interface TriangleProps {
   changeValue
 }
+
+export const HEADER_HEIGHT = (Device.isIOS ? 44 : 50) + Device.statusBarHeight
 
 export const TriangleView: React.FC<TriangleProps> = ({ changeValue }) => {
   if (changeValue > 0) {
@@ -38,7 +45,38 @@ export const TriangleView: React.FC<TriangleProps> = ({ changeValue }) => {
   )
 }
 
-export const ProfileHeader: React.FC<ProfileCardProps> = ({ userDetails }) => {
+export const ProfileHeader: React.FC<ProfileCardProps> = ({ height = 0, handleLayout, userDetails, scrollY }) => {
+  const heightWidthRatio = height / Device.screenWidth
+  const width = Device.screenWidth
+  const initialHeight = width * heightWidthRatio
+
+  const animatedStyle = useAnimatedStyle(() => {
+    const newHeight = interpolate(
+      scrollY.value,
+      [0, initialHeight],
+      [initialHeight, initialHeight - (height - HEADER_HEIGHT)], // Shrink to 50%
+      Extrapolation.CLAMP
+    )
+
+    return {
+      height: newHeight,
+      width: width
+      // NO translateY, because top should stay in place
+    }
+  }, [initialHeight])
+
+  const headerOpacityStyle = useAnimatedStyle(() => {
+    const opacity = interpolate(
+      scrollY.value,
+      [0, 100], // Tune these values to match your scroll range
+      [0, 1],
+      Extrapolation.CLAMP
+    )
+    return {
+      backgroundColor: `rgba(4, 27, 103, ${opacity})` // or your preferred color
+    }
+  })
+
   const { profilePicture, username, skillScore, backgroundImage, scoreDiff, skillScoreRank, rankDiff } = userDetails || {}
 
   const navigation = useNavigation()
@@ -53,27 +91,31 @@ export const ProfileHeader: React.FC<ProfileCardProps> = ({ userDetails }) => {
   }
 
   return (
-    <ImageBackground source={backgroundImage} style={styles.background} resizeMode="stretch">
-      {/** comment ScreenHeader when pokershot is from bottom tab bar */}
-      <ScreenHeader title="Pokershots" containerStyle={styles.headerContainerStyle} />
-      <View style={styles.container}>
-        <SVGS.CircleGradientIcon imageSource={profilePicture} imageStyle={styles.profilePicture} />
-        <View style={styles.profileContainer}>
-          <Text style={styles.username}>{username}</Text>
-          <TouchableOpacity activeOpacity={0.7} style={styles.infoContainer} onPress={navigateToGameCareer}>
-            <View style={styles.pill}>
-              <>
-                <Text style={styles.label}>POY Points:</Text>
-                <Text style={styles.value}>{skillScore}</Text>
-                <TriangleView changeValue={scoreDiff} />
-              </>
-              <View style={styles.arrowContainer}>
-                <SVGS.HeaderBackIcon height={16} width={16} fill={colors.palette.greyBDB} />
+    <Animated.View style={[styles.animatedContainer, animatedStyle]}>
+      <ImageBackground source={backgroundImage} style={styles.background} resizeMode="stretch" onLayout={handleLayout}>
+        {/** comment ScreenHeader when pokershot is from bottom tab bar */}
+        <Animated.View style={headerOpacityStyle}>
+          <ScreenHeader title="Pokershots" containerStyle={styles.headerContainerStyle} />
+        </Animated.View>
+        <View style={styles.container}>
+          <SVGS.CircleGradientIcon imageSource={profilePicture} imageStyle={styles.profilePicture} />
+          <View style={styles.profileContainer}>
+            <Text style={styles.username}>{username}</Text>
+            <TouchableOpacity activeOpacity={0.7} style={styles.infoContainer} onPress={navigateToGameCareer}>
+              <View style={styles.pill}>
+                <>
+                  <Text style={styles.label}>POY Points:</Text>
+                  <Text style={styles.value}>{skillScore}</Text>
+                  <TriangleView changeValue={scoreDiff} />
+                </>
+                <View style={styles.arrowContainer}>
+                  <SVGS.HeaderBackIcon height={16} width={16} fill={colors.palette.greyBDB} />
+                </View>
               </View>
-            </View>
-          </TouchableOpacity>
+            </TouchableOpacity>
+          </View>
         </View>
-      </View>
-    </ImageBackground>
+      </ImageBackground>
+    </Animated.View>
   )
 }
