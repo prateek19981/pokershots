@@ -41,7 +41,8 @@ export const webStyles = StyleSheet.create({
     paddingVertical: 8,
     borderRadius: 16,
     position: 'absolute',
-    right: 0
+    right: 0,
+    marginTop: 4
   },
   Tag: {
     color: colors.palette.orange671,

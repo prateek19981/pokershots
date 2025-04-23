@@ -321,7 +321,9 @@ export const getCashInfoOverviewBoxDataCurrent = ({
       backgroundColor: colors.palette.purpleAFF,
       customInfoBoxTitleStyle,
       customInfoBoxValueStyle,
-      customInfoBoxContainerStyle
+      customInfoBoxContainerStyle,
+      isDecorator: true,
+      decoratorStyle: { width: 40, height: 20,position:'relative', top: 145 }
     }
   ],
   [

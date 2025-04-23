@@ -8,7 +8,7 @@ export const webStyles = {
     flex: 1
   },
   container: {
-    borderRadius: 8,
+    borderRadius: 16,
     overflow: 'hidden'
   },
   scrollViewContent: {
@@ -19,14 +19,13 @@ export const webStyles = {
     padding: 8
   },
   row: {
-    flexDirection: 'row',
-    marginBottom: 8
+    flexDirection: 'row'
   },
   chartCard: {
     flex: 1,
     margin: 8,
     backgroundColor: 'white',
-    borderRadius: 8,
+    borderRadius: 16,
     overflow: 'hidden',
     padding: 8,
     boxShadow: '0px 2px 6px rgba(0, 0, 0, 0.05)',

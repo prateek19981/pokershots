@@ -8,7 +8,6 @@ export const styles = StyleSheet.create({
     borderRadius: 8,
     borderWidth: 1,
     borderColor: colors.palette.grayBE,
-    marginRight: 8,
     alignItems: 'center',
     flexDirection: 'row'
   } as ViewStyle,

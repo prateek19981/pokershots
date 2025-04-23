@@ -418,6 +418,8 @@ export const SessionDetails: React.FC = () => {
       />
       <View style={{width: '100%', borderWidth: 0.5, height: 0.1, borderColor: '#E9E9E9'}} />
       <ListHeader count={totalHandsCount} />
+      <View style={{width: '46.3%', borderWidth: 0.5, height: 0.1, borderColor: '#E9E9E9',marginLeft: 16}} />
+
     </>
   )
 

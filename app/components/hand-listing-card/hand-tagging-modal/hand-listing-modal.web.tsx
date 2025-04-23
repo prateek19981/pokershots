@@ -13,6 +13,7 @@ import { colors } from '@poker-shots/theme'
 import HandTaggingModalTagIcon from '../../../assets/svgs/hand-tagged-modal-tag-icon.svg.tsx'
 import { getSelectedTagIds } from './hand-listing-modal-helpers.ts'
 import classes from './hand-listing-modal.module.css'
+import { SVGS } from '@poker-shots/assets'
 
 interface IHandTaggingModalProps {
   editingTag?: boolean
@@ -117,7 +118,7 @@ export const HandTaggingModal: React.FC<IHandTaggingModalProps> = (props: IHandT
               <Text style={styles.ModalTitle}>Add Hand to existing tags</Text>
             </View>
             <button onClick={onUpdateIsEditingTag} style={styles.closeButton}>
-              <Entypo name="cross" size={20} style={styles.CloseCrossIcon} />
+              <SVGS.CancelIcon/>
             </button>
           </View>
           <View style={styles.TagsContainer}>
@@ -132,7 +133,7 @@ export const HandTaggingModal: React.FC<IHandTaggingModalProps> = (props: IHandT
                       ? (
                         <View style={styles.TagHolderSelected}>
                           <Text style={styles.SelectedTagText}>{tag.tag}</Text>
-                          <Entypo name="cross" size={20} style={styles.CrossIcon} />
+                          <SVGS.CancelIcon2/>
                         </View>
                       )
                       : (

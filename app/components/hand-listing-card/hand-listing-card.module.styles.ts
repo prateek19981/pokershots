@@ -377,7 +377,8 @@ export const styles = StyleSheet.create({
     display: 'flex',
     justifyContent: 'center',
     alignItems: 'center',
-    cursor: 'pointer'
+    cursor: 'pointer',
+    padding: 0
   },
   closeButtonText: {
     fontSize: 20,

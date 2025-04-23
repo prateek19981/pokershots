@@ -1,18 +1,37 @@
-import React from 'react'
-import Svg, { Path } from 'react-native-svg'
-import {IconProps} from './../../constants/interface.svg'
+import * as React from "react"
+import Svg, { Path } from "react-native-svg"
 
-const PreflopIcon: React.FC<IconProps> = ({ width = 18, height = 9, fill = '#081E69' }) => (
-  <Svg width={width} height={height} fill="none" viewBox="0 0 18 9">
-    <Path
-      fill={fill}
-      d="M13.96 0H4.04C1.812 0 0 2.019 0 4.5S1.812 9 4.04 9h9.92C16.188 9 18 6.981 18 4.5S16.188 0 13.96 0m0 7.825H4.04c-1.646 0-2.985-1.492-2.985-3.325S2.394 1.175 4.04 1.175h9.92c1.646 0 2.985 1.492 2.985 3.325s-1.339 3.325-2.985 3.325"
-    />
-    <Path
-      fill={fill}
-      d="M15.54 3.826H6.598a1.93 1.93 0 0 0-1.856-1.402c-.882 0-1.626.594-1.857 1.402h-.425a.527.527 0 0 0 0 1.055h.425c.23.809.975 1.403 1.857 1.403.881 0 1.626-.594 1.856-1.403h8.94a.527.527 0 0 0 0-1.055M4.742 5.23a.877.877 0 0 1 0-1.751.877.877 0 0 1 0 1.75"
-    />
-  </Svg>
-)
+function PreflopIcon(props) {
+  const {color} = props
+  return (
+    <Svg
+      width={24}
+      height={24}
+      viewBox="0 0 24 24"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      {...props}
+    >
+      <Path
+        fillRule="evenodd"
+        clipRule="evenodd"
+        d="M.5 11.5a6 6 0 016-6h11a6 6 0 010 12h-11a6 6 0 01-6-6zm6-5a5 5 0 000 10h11a5 5 0 000-10h-11z"
+        fill={color}
+      />
+      <Path
+        fillRule="evenodd"
+        clipRule="evenodd"
+        d="M10.278 11.502a.5.5 0 01.5-.5h8.555a.5.5 0 110 1h-8.555a.5.5 0 01-.5-.5zM4.167 11.502a.5.5 0 01.5-.5h1.222a.5.5 0 110 1H4.666a.5.5 0 01-.5-.5z"
+        fill={color}
+      />
+      <Path
+        fillRule="evenodd"
+        clipRule="evenodd"
+        d="M8.333 9.557a1.944 1.944 0 100 3.889 1.944 1.944 0 000-3.89zM5.39 11.5a2.944 2.944 0 115.889 0 2.944 2.944 0 01-5.89 0z"
+        fill={color}
+      />
+    </Svg>
+  )
+}
 
 export default PreflopIcon

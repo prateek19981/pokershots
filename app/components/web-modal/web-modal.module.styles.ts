@@ -38,12 +38,12 @@ export const styles = {
     width: 24,
     height: 24,
     borderRadius: '50%',
-    backgroundColor: '#E5E5E5',
     border: 'none',
     display: 'flex',
     justifyContent: 'center',
     alignItems: 'center',
-    cursor: 'pointer'
+    cursor: 'pointer',
+    padding: 0
   },
   closeButtonText: {
     fontSize: '20px',

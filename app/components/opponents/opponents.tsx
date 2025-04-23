@@ -64,7 +64,7 @@ export const Opponents = () => {
   const renderToggleComponent = useCallback(
     () => (
       <View style={styles.ToggleContainer}>
-        <Text style={styles.ToggleDescText}>Compare with Top 10 {toggleValue ? 'Loosers' : 'Winners'} vs Me</Text>
+        <Text style={styles.ToggleDescText}>Compare with Top 10 {toggleValue ? 'Losers' : 'Winners'} vs Me</Text>
         <Switch
           value={toggleValue}
           activeTrackColor={colors.palette.blue235}

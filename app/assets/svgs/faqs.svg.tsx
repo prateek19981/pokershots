@@ -1,13 +1,25 @@
-import React from 'react'
-import Svg, { Rect, Path } from 'react-native-svg'
-import {IconProps} from './../../constants/interface.svg'
+import * as React from "react"
+import Svg, { Path } from "react-native-svg"
 
-const Faq: React.FC<IconProps> = ({ width = 24, height = 24, color = '#F27618' }) => (
-  <Svg width={width} height={height} viewBox="0 0 24 24" fill="none">
-    <Path
-      d="M12 17V16.9929M12 14.8571C12 11.6429 15 12.3571 15 9.85714C15 8.27919 13.6568 7 12 7C10.6567 7 9.51961 7.84083 9.13733 9M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z" stroke={color} stroke-linecap="round" stroke-linejoin="round"
-    />
-  </Svg>
-)
+function Faq(props) {
+  const {color} = props
+  return (
+    <Svg
+      width={24}
+      height={24}
+      viewBox="0 0 24 24"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      {...props}
+    >
+      <Path
+        fillRule="evenodd"
+        clipRule="evenodd"
+        d="M12 2.5a9.5 9.5 0 100 19 9.5 9.5 0 000-19zM1.5 12C1.5 6.201 6.201 1.5 12 1.5S22.5 6.201 22.5 12 17.799 22.5 12 22.5 1.5 17.799 1.5 12zm6.844-3.49C8.84 7.01 10.3 5.944 12 5.944c2.094 0 3.833 1.623 3.833 3.675 0 .811-.249 1.397-.638 1.86-.318.378-.73.668-1.087.92l-.15.107c-.412.294-.762.572-1.02.96-.251.379-.438.9-.438 1.709a.5.5 0 01-1 0c0-.977.23-1.697.604-2.26.367-.554.85-.92 1.272-1.223l.16-.114c.37-.261.665-.47.894-.743.236-.281.403-.638.403-1.216 0-1.454-1.245-2.675-2.833-2.675-1.284 0-2.35.803-2.706 1.88a.5.5 0 11-.95-.314zM12 17.048a.5.5 0 01.5.5v.008a.5.5 0 01-1 0v-.008a.5.5 0 01.5-.5z"
+        fill={color}
+      />
+    </Svg>
+  )
+}
 
 export default Faq
