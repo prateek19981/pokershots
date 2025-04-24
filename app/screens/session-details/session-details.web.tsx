@@ -343,7 +343,7 @@ export const SessionDetails: React.FC = () => {
           <AntDesign size={16} name="down" />
         </View>
       </CustomTouchableOpacity> */}
-      <SortingModalButton selectedSortCategory={selectedSortCategory} onSortingModalShow={toggleSortModal} isSortModalOpen={isSortModalOpen} />
+      <SortingModalButton selectedSortCategory={selectedSortCategory} onSortingModalShow={toggleSortModal} isSortModalOpen={isSortModalOpen}/>
       {isSortModalOpen && (
         <SortingModal
           sortCategoriesList={SORT_CATEGORY_LIST}
@@ -418,8 +418,6 @@ export const SessionDetails: React.FC = () => {
       />
       <View style={{width: '100%', borderWidth: 0.5, height: 0.1, borderColor: '#E9E9E9'}} />
       <ListHeader count={totalHandsCount} />
-      <View style={{width: '46.3%', borderWidth: 0.5, height: 0.1, borderColor: '#E9E9E9',marginLeft: 16}} />
-
     </>
   )
 

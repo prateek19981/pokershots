@@ -177,7 +177,10 @@ export const CashComponentSection: React.FC<CashComponentSectionProps> = ({ sect
                 showCheckoutButtonInBanner={true}
                 infoBoxes={getCashInfoOverviewBoxDataLast({ data: lastWeekPlayerData })}
                 isTournament={isTournament}
-                navigatePress={navigateToSessionDetails}
+                navigatePress={()=>{navigateToSessionDetails({
+                  isTournament: false,
+                  isLast: true
+                })}}
                 isLast
               />
             )}
