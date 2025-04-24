@@ -105,7 +105,7 @@ export const ScreensMap = {
     name: 'AnalyseTaggedHandsScreen',
     label: 'Analyse Tagged Hands',
     route: '/analyse-tagged-hands',
-    component: Screens.AnalyseTaggedHands
+    component: Screens.AnalyseTaggedHandsWrapper
   },
   OddsCalculator: {
     name: 'OddsCalculator',

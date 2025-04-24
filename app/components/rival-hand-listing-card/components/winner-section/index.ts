@@ -1,0 +1,1 @@
+export {WinnerSection} from './winner-section'

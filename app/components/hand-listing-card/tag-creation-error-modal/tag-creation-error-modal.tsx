@@ -32,7 +32,8 @@ export const TagCreationErrorModal: React.FC<TagCreationErrorModalProps> = (prop
   const fetchAnalyzedTaggedHandsFilters = async (): Promise<AnalyzedTaggedHandsFilterResponse> => {
     const payload = {
       user_id: AppConfig.userId,
-      hand_type: selectedGameType === GAME_TYPES.CASH_GAME ? 'cash' : 'tour'
+      hand_type: selectedGameType === GAME_TYPES.CASH_GAME ? 'cash' : 'tour',
+      is_rival_hand: false
     }
     const result = await Api.getAnalyzedTaggedHandsFilters(payload)
     return result?.msg as AnalyzedTaggedHandsFilterResponse
@@ -56,11 +57,13 @@ export const TagCreationErrorModal: React.FC<TagCreationErrorModalProps> = (prop
     <Modal visible={!!isTagCreationErrorModalVisible} animationType="slide" transparent onRequestClose={handleClose}>
       <View style={styles.ModalContainer}>
         <View style={styles.ModalContent}>
-          {!isDarkTheme ? (
-            <View style={styles.ModalHeader}>
-              <SVGS.HandTagInfoIcon />
-            </View>
-          ) : null}
+          {!isDarkTheme
+            ? (
+              <View style={styles.ModalHeader}>
+                <SVGS.HandTagInfoIcon />
+              </View>
+            )
+            : null}
           <View style={styles.InfoContainer}>
             <Text style={styles.Heading}>{HEADING}</Text>
             <View style={isDarkTheme ? styles.SubHeadingContainer : {}}>
@@ -68,20 +71,22 @@ export const TagCreationErrorModal: React.FC<TagCreationErrorModalProps> = (prop
             </View>
           </View>
           <View style={styles.ButtonContainer}>
-            {isDarkTheme ? (
-              <CustomTouchableOpacity style={styles.OkayButton} onPress={handleClose}>
-                <Text style={styles.OkayButtonText}>{OKAY_BUTTON_TEXT}</Text>
-              </CustomTouchableOpacity>
-            ) : (
-              <>
-                <CustomTouchableOpacity style={styles.CancelButton} onPress={handleClose}>
-                  <Text style={styles.CancelButtonText}>{CANCEL_BUTTON_TEXT}</Text>
+            {isDarkTheme
+              ? (
+                <CustomTouchableOpacity style={styles.OkayButton} onPress={handleClose}>
+                  <Text style={styles.OkayButtonText}>{OKAY_BUTTON_TEXT}</Text>
                 </CustomTouchableOpacity>
-                <CustomTouchableOpacity style={styles.RemoveButton} onPress={handleRemoveClick}>
-                  <Text style={styles.RemoveButtonText}>{REMOVE_BUTTON_TEXT}</Text>
-                </CustomTouchableOpacity>
-              </>
-            )}
+              )
+              : (
+                <>
+                  <CustomTouchableOpacity style={styles.CancelButton} onPress={handleClose}>
+                    <Text style={styles.CancelButtonText}>{CANCEL_BUTTON_TEXT}</Text>
+                  </CustomTouchableOpacity>
+                  <CustomTouchableOpacity style={styles.RemoveButton} onPress={handleRemoveClick}>
+                    <Text style={styles.RemoveButtonText}>{REMOVE_BUTTON_TEXT}</Text>
+                  </CustomTouchableOpacity>
+                </>
+              )}
           </View>
         </View>
       </View>

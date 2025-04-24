@@ -9,8 +9,8 @@ interface VerticalItemInfoProps {
   information: string
   subInformation?: string
   label?: string
-  primaryColor: string
-  secondaryColor: string
+  primaryColor?: string
+  secondaryColor?: string
 }
 
 export const VerticalItemInfo: React.FC<VerticalItemInfoProps> = ({
