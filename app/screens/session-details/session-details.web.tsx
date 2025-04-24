@@ -463,7 +463,11 @@ export const SessionDetails: React.FC = () => {
   return (
     <>
       <ScrollView style={styles.mainContainer}>
-        <WebHeader title={'Sessions Details'} shouldSHowBackButton={true} />
+        <View style={{position: 'sticky', top: 0, zIndex: 9999}}>
+          <WebHeader title={'Sessions Details'} shouldSHowBackButton={true} />
+
+        </View>
+
         {HandsListingContainer}
         {/* {ModalComponent} */}
         {/* {isSortModalOpen &&
