@@ -5,7 +5,7 @@
 }
 
 .filterButton{
-    border: 1px solid rgb(4, 27, 103);
+    border: 1px solid #BDBDBE;
     width: 100%;
     border-radius: 8px;
     padding: 8px;
@@ -13,8 +13,8 @@
     display:flex;
     justify-content: space-between;
     align-items: center;
-    background-color: rgb(246, 248, 255);
-    color: rgb(4, 27, 103);
+    background-color: #F2F2F2;
+    color: #212427
 }
 
 .modalContainer{
@@ -60,4 +60,11 @@
     font-weight: 400;
     color: #212427;
 
+}
+
+.activeFilterButton
+{
+    background-color:#F4F6FF;
+    border:1px solid #051C67;
+    color:#051C67;
 }

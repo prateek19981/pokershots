@@ -3,10 +3,10 @@ import { colors, fonts } from '@poker-shots/theme'
 
 export const styles = StyleSheet.create({
   Container: {
-    backgroundColor: 'rgb(246, 248, 255)',
+    backgroundColor: '#F2F2F2',
     borderRadius: 8,
     borderWidth: 1,
-    borderColor: 'rgb(4, 27, 103)',
+    borderColor: '#BDBDBE',
     flexDirection: 'row',
     paddingVertical: 8,
     paddingHorizontal: 12,

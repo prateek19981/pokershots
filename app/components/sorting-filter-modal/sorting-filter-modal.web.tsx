@@ -11,6 +11,7 @@ export const SortingFilterModal = () => {
   const filterSortingDetails = useFilterSortingStore()
   const [sortingFilterState, setSortingFilterState] = useState(deepClone(filterSortingDetails))
   const [showModal, setShowModal] = useState(false)
+  const [isDefaultFilter, setIsDefaultFilter] = useState(true)
 
   const modalRef = useRef(null)
 
@@ -18,11 +19,27 @@ export const SortingFilterModal = () => {
     setShowModal(prev => !prev)
   }
 
+  useEffect(() => {
+    console.log({sortingFilterState})
+    if (sortingFilterState.sortBy === 'Time: Latest to oldest')
+    {
+      console.log("ander")
+      setIsDefaultFilter(true)
+    } else {
+      setIsDefaultFilter(false)
+    }
+  }, [sortingFilterState])
+
   const updateFilter = (sortBy) => {
+    console.log({sortBy})
     const newSortingFilterState = { ...sortingFilterState, sortBy }
     sortingFilterState.applyFilter(newSortingFilterState)
     setSortingFilterState(newSortingFilterState)
     handleToggleModal()
+  }
+  const handleFilterSelect = (value) => {
+    updateFilter(value.value)
+
   }
 
   const getSortByText = () => {
@@ -52,7 +69,10 @@ export const SortingFilterModal = () => {
 
   return (
     <div className={classes.container}>
-      <button className={classes.filterButton} onClick={handleToggleModal}>
+      <button
+        className={`${classes.filterButton} ${!isDefaultFilter ? classes.activeFilterButton : ''}`}
+        onClick={handleToggleModal}
+      >
         {getSortByText()}
         {!showModal ? <Icon name={'table-arrow-down'} size={12} /> : <Icon name={'table-arrow-up'} size={12} />}
       </button>
@@ -64,12 +84,12 @@ export const SortingFilterModal = () => {
               <li
                 key={index}
                 className={classes.listItem}
-                onClick={() => updateFilter(value.value)}
+                onClick={() => handleFilterSelect(value)}
               >
                 <Text
                   style={[
                     { $$css: true, _: classes.filterDropDownText },
-                    { fontFamily: fonts.regular },
+                    { fontFamily: fonts.regular }
                   ]}
                 >
                   {value.label}
