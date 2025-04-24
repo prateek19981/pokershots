@@ -12,12 +12,13 @@ interface ISortingModalButton {
 }
 
 export const SortingModalButton = (props: ISortingModalButton) => {
-  const { selectedSortCategory, onSortingModalShow, isFilterChanged = false } = props
+  const { selectedSortCategory, onSortingModalShow, isFilterChanged = false, isSortModalOpen } = props
+  console.log({isSortModalOpen})
 
   return (
     <CustomTouchableOpacity style={[styles.Container, isFilterChanged && styles.ActiveContainer]} onPress={onSortingModalShow}>
       <Text style={[styles.ButtonText, isFilterChanged && styles.ActiveButtontext]}>{selectedSortCategory}</Text>
-      <Icon name={'table-arrow-down'} size={12} />
+      {!isSortModalOpen ? <Icon name={'table-arrow-down'} size={12} /> : <Icon name={'table-arrow-up'} size={12} />}
     </CustomTouchableOpacity>
   )
 }

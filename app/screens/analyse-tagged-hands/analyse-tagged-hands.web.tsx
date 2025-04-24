@@ -282,7 +282,7 @@ export const AnalyseTaggedHands = () => {
         )}
       <View style={webStyles.HandsAndSortButtonContainer}>
         <Text style={styles.HandsText}>{`${AnalyseTaggedHandsStatic.HandsText} (${totalHands})`}</Text>
-        <SortingModalButton selectedSortCategory={selectedSortCategory} onSortingModalShow={toggleSortModal} />
+        <SortingModalButton selectedSortCategory={selectedSortCategory} onSortingModalShow={toggleSortModal} isSortModalOpen={isSortModalOpen} />
         {isSortModalOpen && (
           <SortingModal
             sortCategoriesList={sortCategoriesList}
