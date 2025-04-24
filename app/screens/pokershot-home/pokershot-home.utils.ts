@@ -4,6 +4,7 @@ import { getCommaSeparatedAmount } from '@poker-shots/utils'
 import { TOURNAMENT_BANNER, CURRENT_CARD_BANNER, LAST_CARD_BANNER, kConverter } from './cash-section/cash-section-props'
 import type { TournamentData } from './cash-section/cash-section-props'
 import { PlayerData } from '@poker-shots/types'
+import { isDecorator } from 'typescript'
 
 export type Section = {
   type: string
@@ -321,7 +322,10 @@ export const getCashInfoOverviewBoxDataCurrent = ({
       backgroundColor: colors.palette.purpleAFF,
       customInfoBoxTitleStyle,
       customInfoBoxValueStyle,
-      customInfoBoxContainerStyle
+      customInfoBoxContainerStyle,
+      isDecorator: false,
+      decoratorStyle: { width: 40, height: 20,position:'relative', top: 145 },
+      isDecorator2: true
     }
   ],
   [
@@ -399,7 +403,8 @@ export const getCashInfoOverviewBoxDataLast = ({
       backgroundColor: colors.palette.purpleAFF,
       customInfoBoxTitleStyle,
       customInfoBoxValueStyle,
-      customInfoBoxContainerStyle
+      customInfoBoxContainerStyle,
+      isDecorator2: true
     }
   ],
   [

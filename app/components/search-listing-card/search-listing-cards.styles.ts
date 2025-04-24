@@ -19,7 +19,8 @@ export const styles = StyleSheet.create({
     shadowOpacity: 0.2,
     shadowRadius: 5,
     elevation: 6,
-    marginHorizontal: 1
+    marginHorizontal: 1,
+    marginTop: 32
   } as ViewStyle,
 
   Rank: {

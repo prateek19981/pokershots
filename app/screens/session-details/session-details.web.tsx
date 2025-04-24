@@ -109,6 +109,7 @@ export const SessionDetails: React.FC = () => {
   const navigation = useNavigation<NavigationType>()
   const [isFirstSelected, setIsFirstSelected] = useState(true)
   const sessionData = JSON.parse(stringifiedSessionData) || {}
+  const sortButtonRef = useRef(null)
 
   const screenName = isTournament ? GA_SCREEN_NAMES.TOURNAMENTS_SESSION_DETAILS : GA_SCREEN_NAMES.CASH_GAME_SESSION_DETAILS
 
@@ -127,11 +128,13 @@ export const SessionDetails: React.FC = () => {
   const onBookmarkClick = (hand_id: string) => {
     setHandId(hand_id)
     setEditingTag(true)
+    window?.updateIsInSidebarBackdrop?.(true)
     createGAEvent(GA_EVENT_NAMES.BOOKMARK_HAND_BUTTON_CLICKED, { screenName })
   }
 
   const onUpdateIsEditingTag = () => {
     setEditingTag(false)
+    window?.updateIsInSidebarBackdrop?.(false)
   }
 
   const onOpenSortModal = () => {
@@ -203,7 +206,8 @@ export const SessionDetails: React.FC = () => {
   const fetchAnalyzedTaggedHandsFilters = async (): Promise<AnalyzedTaggedHandsFilterResponse> => {
     const payload = {
       user_id: AppConfig.userId,
-      hand_type: isTournament ? 'tour' : 'cash'
+      hand_type: isTournament ? 'tour' : 'cash',
+      is_rival_hand: false
     }
     const result = await Api.getAnalyzedTaggedHandsFilters(payload)
     return result?.msg as AnalyzedTaggedHandsFilterResponse
@@ -323,8 +327,8 @@ export const SessionDetails: React.FC = () => {
             onBookmarkClick={onBookmarkClick}
             isTagBookmarked={isHandBookmarked}
             isSelected={isSelected}
-            customSelectedCardArrow={{ right: -2 }}
-            customSelectedCardArrowInner={{ right: 1, transform: [{ scale: '1.47' }] }}
+            customSelectedCardArrow={{ right: 3, zIndex: 4 }}
+            customSelectedCardArrowInner={{ right: 7, transform: [{ scale: '1.55' }], zIndex: 5 }}
             selectedGameType={selectedGameType}
             screenName={screenName}
           />
@@ -343,16 +347,18 @@ export const SessionDetails: React.FC = () => {
           <AntDesign size={16} name="down" />
         </View>
       </CustomTouchableOpacity> */}
-      <SortingModalButton selectedSortCategory={selectedSortCategory} onSortingModalShow={toggleSortModal} />
-      {isSortModalOpen && (
-        <SortingModal
-          sortCategoriesList={SORT_CATEGORY_LIST}
-          onOpenSortingModal={onOpenSortModal}
-          onCloseSortingModal={onCloseSortModal}
-          updateSelectedSortCategory={updateSelectedSortCategory}
-          selectedSortCategory={selectedSortCategory}
-        />
-      )}
+      <SortingModalButton selectedSortCategory={selectedSortCategory} onSortingModalShow={toggleSortModal} isSortModalOpen={isSortModalOpen}/>
+
+      <SortingModal
+        sortCategoriesList={SORT_CATEGORY_LIST}
+        onOpenSortingModal={onOpenSortModal}
+        onCloseSortingModal={onCloseSortModal}
+        updateSelectedSortCategory={updateSelectedSortCategory}
+        selectedSortCategory={selectedSortCategory}
+        buttonRef={sortButtonRef}
+        isOpen={isSortModalOpen}
+        onClose={onCloseSortModal}
+      />
     </View>
   )
 
@@ -415,6 +421,7 @@ export const SessionDetails: React.FC = () => {
         sessionEndTime={sessionEndTime}
         graphType="hands"
         screenName={isTournament ? GA_SCREEN_NAMES.TOURNAMENTS_SESSION_DETAILS : GA_SCREEN_NAMES.CASH_GAME_SESSION_DETAILS}
+        isSessionDetails={true}
       />
       <View style={{width: '100%', borderWidth: 0.5, height: 0.1, borderColor: '#E9E9E9'}} />
       <ListHeader count={totalHandsCount} />
@@ -456,7 +463,11 @@ export const SessionDetails: React.FC = () => {
   return (
     <>
       <ScrollView style={styles.mainContainer}>
-        <WebHeader title={'Sessions Details'} shouldSHowBackButton={true} />
+        <View style={{position: 'sticky', top: 0, zIndex: 9999}}>
+          <WebHeader title={'Sessions Details'} shouldSHowBackButton={true} />
+
+        </View>
+
         {HandsListingContainer}
         {/* {ModalComponent} */}
         {/* {isSortModalOpen &&

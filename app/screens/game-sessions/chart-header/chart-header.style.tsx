@@ -161,5 +161,9 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
     gap: 16,
     marginRight: 48
+  },
+  flex: {
+    gap: 722,
+    flexDirection: 'row'
   }
 })

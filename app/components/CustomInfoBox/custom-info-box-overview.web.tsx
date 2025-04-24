@@ -1,7 +1,7 @@
 import React, { FC } from 'react'
 import { View, Text, ViewStyle, StyleProp, TextStyle } from 'react-native'
 import { IconCard } from '../icon-card'
-import { getImage } from '@poker-shots/assets'
+import { getImage, SVGS } from '@poker-shots/assets'
 import { transformCardMapping, Device } from '@poker-shots/utils'
 import { CustomImage, CustomTouchableOpacity } from '@poker-shots/components'
 import { webStyles } from './custom-info-box.module.styles'
@@ -41,7 +41,9 @@ const InfoBoxItem = (props: InfoBoxItemInterface) => {
     isTopHand = false,
     isDecorator = false,
     valueStyling,
-    onPress = () => {}
+    onPress = () => {},
+    decoratorStyle={},
+    isDecorator2 = false
   } = props
 
   const cards: Array<any> = []
@@ -76,7 +78,8 @@ const InfoBoxItem = (props: InfoBoxItemInterface) => {
       </View>
       <View style={[webStyles.Content, { flex: 1 }]}>
         {isTopHand ? renderDeck() : <Text style={[webStyles.Value, valueStyling, customInfoBoxValueStyle]}>{value || '-'}</Text>}
-        {isDecorator && <CustomImage source={getImage('info_box_decorator')} style={webStyles.InfoBoxDecorator} />}
+        {isDecorator && <CustomImage source={getImage('info_box_decorator')} style={[webStyles.InfoBoxDecorator, decoratorStyle]} />}
+        {isDecorator2 && <View style={webStyles.svg}><SVGS.SessionsPlayed/></View>}
       </View>
     </CustomTouchableOpacity>
   )
@@ -98,7 +101,9 @@ const RenderItem = ({ item, onPress = () => {}, onPressBanner = () => {}, isTour
         customInfoBoxContainerStyle={item?.customInfoBoxContainerStyle}
         customInfoBoxTitleStyle={item?.customInfoBoxTitleStyle}
         customInfoBoxValueStyle={item?.customInfoBoxValueStyle}
+        decoratorStyle={item?.decoratorStyle}
         onPress={onPress}
+        isDecorator2={item?.isDecorator2}
       />
     )
   } else if (item.type === 'banner') {

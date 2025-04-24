@@ -11,6 +11,7 @@ import { Shadow } from 'react-native-shadow-2'
 import { colors } from '../../../theme/colors'
 import { createGAEvent, GA_EVENT_NAMES, GA_FILTER_NAME, GA_SCREEN_NAMES } from '../../../utils/ga-events'
 import { openCareerPageForWeb } from '@poker-shots/utils'
+import classes from './opponents.module.css'
 
 export interface PlayerStatsCardProps {
   cardInfo: any

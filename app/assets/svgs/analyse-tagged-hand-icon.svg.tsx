@@ -1,21 +1,31 @@
-import React from 'react'
-import Svg, { ClipPath, Defs, G, Path } from 'react-native-svg'
-import {IconProps} from './../../constants/interface.svg'
+import * as React from "react"
+import Svg, { Path } from "react-native-svg"
 
-const AnalyseTaggedHandIcon: React.FC<IconProps> = ({ width = 18, height = 18, fill = '#0A206B' }) => (
-  <Svg width={width} height={height} fill="none" viewBox="0 0 18 18">
-    <G clipPath="url(#clip0_5777_67282)">
+function AnalyseTaggedHandIcon(props) {
+  const {color} = props
+  return (
+    <Svg
+      width={24}
+      height={24}
+      viewBox="0 0 24 24"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      {...props}
+    >
       <Path
-        fill={fill}
-        d="M18 7.317V1.369A1.37 1.37 0 0 0 16.63 0H10.56c-.38 0-.958 0-1.334.377L.333 9.27A1.12 1.12 0 0 0 0 10.07c0 .303.117.587.331.8l6.8 6.798c.213.214.496.332.799.332.302 0 .586-.118.8-.331l8.893-8.895c.381-.38.379-.928.377-1.457zm-1.173.663-8.902 8.893-6.798-6.807 8.884-8.885c.09-.056.412-.056.545-.056l.253.001 5.822-.001c.134 0 .243.11.243.244v5.953c.001.213.002.572-.047.657M13.5 2.25a2.25 2.25 0 1 0 0 4.5 2.25 2.25 0 0 0 0-4.5m0 3.375a1.125 1.125 0 1 1 0-2.25 1.125 1.125 0 0 1 0 2.25"
+        fillRule="evenodd"
+        clipRule="evenodd"
+        d="M13.621 2.5a1 1 0 00-.707.293l-9.97 9.97a1 1 0 00.019 1.434l7.297 6.913a1 1 0 001.41-.034l9.553-9.987a1 1 0 00.277-.69V3.5a1 1 0 00-1-1h-6.879zm-1.414-.414a2 2 0 011.414-.586H20.5a2 2 0 012 2v6.898a2 2 0 01-.555 1.383l-9.552 9.986a2 2 0 01-2.82.07l-7.298-6.914a2 2 0 01-.039-2.866l9.971-9.971z"
+        fill={color}
       />
-    </G>
-    <Defs>
-      <ClipPath id="clip0_5777_67282">
-        <Path fill="#fff" d="M0 0h18v18H0z" />
-      </ClipPath>
-    </Defs>
-  </Svg>
-)
+      <Path
+        fillRule="evenodd"
+        clipRule="evenodd"
+        d="M17.389 5.4a1.1 1.1 0 100 2.2 1.1 1.1 0 000-2.2zm-1.9 1.1a1.9 1.9 0 113.8 0 1.9 1.9 0 01-3.8 0z"
+        fill={color}
+      />
+    </Svg>
+  )
+}
 
 export default AnalyseTaggedHandIcon

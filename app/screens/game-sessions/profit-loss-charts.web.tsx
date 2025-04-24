@@ -29,7 +29,8 @@ export const ProfitLossChart = ({
   sessionEndTime,
   graphType,
   screenName = '',
-  filterName = ''
+  filterName = '',
+  isSessionDetails = false
 }: {
   startDate?: string
   endDate?: string
@@ -233,6 +234,7 @@ export const ProfitLossChart = ({
           setIsEvChart={onEVChartClick}
           isEvChartData={isEvChartData}
           endDate={endDate}
+          isSessionDetails={isSessionDetails}
         />
         {isEmptyData || !isValidDataset(graphDataSet.datasets) ? (
           <EmptyMessage />

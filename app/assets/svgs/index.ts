@@ -47,6 +47,9 @@ import StudyZone from './study-zone.svg.tsx'
 import Faq from './faqs.svg.tsx'
 import RightArrowIcon from './ask-baazi-right-arrow-icon.tsx'
 import SenseiIcon from './sensei-icon.svg.tsx'
+import CancelIcon from './cancel-icon.svg.tsx'
+import CancelIcon2 from './CancelIcon2.svg.tsx'
+import SessionsPlayed from './sessions-played-icon.svg.tsx'
 
 export const SVGS = {
   HeaderBackIcon,
@@ -97,5 +100,8 @@ export const SVGS = {
   StudyZone,
   Faq,
   RightArrowIcon,
-  SenseiIcon
+  SenseiIcon,
+  CancelIcon,
+  CancelIcon2,
+  SessionsPlayed
 }

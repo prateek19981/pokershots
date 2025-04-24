@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useState, useEffect, forwardRef } from 'react'
 import { Text } from 'react-native'
 import { Icon } from '@baazi-games/rn-icomoon'
 
@@ -11,13 +11,24 @@ interface ISortingModalButton {
   isFilterChanged?: boolean
 }
 
-export const SortingModalButton = (props: ISortingModalButton) => {
-  const { selectedSortCategory, onSortingModalShow, isFilterChanged = false } = props
+export const SortingModalButton = forwardRef((props: ISortingModalButton, ref) => {
+  const { selectedSortCategory, onSortingModalShow, isSortModalOpen } = props
+  const [isDefaultCategory, setIsDefaultCategory] = useState(false)
+  const handlePress = () => {
+    onSortingModalShow()
+  }
+  useEffect(() => {
+    if (selectedSortCategory === 'Latest to oldest') {
+      setIsDefaultCategory(true)
+    } else {
+      setIsDefaultCategory(false)
+    }
+  }, [selectedSortCategory])
 
   return (
-    <CustomTouchableOpacity style={[styles.Container, isFilterChanged && styles.ActiveContainer]} onPress={onSortingModalShow}>
-      <Text style={[styles.ButtonText, isFilterChanged && styles.ActiveButtontext]}>{selectedSortCategory}</Text>
-      <Icon name={'table-arrow-down'} size={12} />
+    <CustomTouchableOpacity style={[styles.Container, !isDefaultCategory && styles.ActiveContainer]} onPress={handlePress} ref={ref}>
+      <Text style={[styles.ButtonText, !isDefaultCategory && styles.ActiveButtontext]}>{selectedSortCategory}</Text>
+      {!isSortModalOpen ? <Icon name={'table-arrow-down'} size={12} /> : <Icon name={'table-arrow-up'} size={12} />}
     </CustomTouchableOpacity>
   )
-}
+})

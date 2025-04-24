@@ -58,7 +58,8 @@ export const AllImages = [
   'hand_pointer',
   'copy_icon',
   'bookmarked_icon',
-  'game_table_desktop'
+  'game_table_desktop',
+  'grouped_coins'
 ] as const
 
 export type ImageType = (typeof AllImages)[number]
@@ -125,7 +126,8 @@ export const remoteImageMap: Record<ImageType, { uri: string } | null> = {
   hand_pointer: getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/odds-calculator/hand-pointer.webp`),
   copy_icon: getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/session-listing-card/copy-icon.webp`),
   bookmarked_icon: getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/session-listing-card/bookmarked.webp`),
-  game_table_desktop: getRemoteSource('https://res.cloudinary.com/dwazskky2/image/upload/v1741632969/game-table-desktop_m68hk7.webp')
+  game_table_desktop: getRemoteSource('https://res.cloudinary.com/dwazskky2/image/upload/v1741632969/game-table-desktop_m68hk7.webp'),
+  grouped_coins: getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/rival-hands-listing-card/grouped-coins.webp`)
 }
 
 export type RemoteImageType = keyof typeof remoteImageMap

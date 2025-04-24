@@ -246,6 +246,7 @@ export const ChartSection = memo((props: ChartSectionProps) => {
                 applyFilter={handleFilterChange}
                 screenName={GA_SCREEN_NAMES.PERFORMANCE_ANALYSIS}
                 filterName={title}
+                isChartSection={true}
               />
             </View>
           </ScrollView>

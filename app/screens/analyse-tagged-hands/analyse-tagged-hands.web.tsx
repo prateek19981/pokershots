@@ -1,14 +1,12 @@
-import React, { useState, useRef, useCallback, useMemo } from 'react'
-import { View, Text, ScrollView, FlatList } from 'react-native'
+import React, { useState, useRef, useCallback, useMemo, useEffect } from 'react'
+import { View, Text } from 'react-native'
 import {
-  ScreenHeader,
   HandListingCard,
   CustomFlashList,
   FilterComponent,
   CustomImage,
   CustomInfoBox,
   SortingModalButton,
-  CustomTouchableOpacity,
   ListShimmerCardLoader,
   LoaderView,
   ShimmerCardLoader
@@ -20,17 +18,13 @@ import {
   GAME_TYPES,
   AnalyzedTaggedHandsFilterResponse,
   AnalyzedTaggedHandsResponse,
-  getAnalyzedInfoBoxData,
-  gameTypeList
+  getAnalyzedInfoBoxData
 } from './analyse-tagged-hands.props'
-import { getImage, SVGS } from '@poker-shots/assets'
+import { getImage } from '@poker-shots/assets'
 import { SortingModal } from '../../components/sorting-modal-button/components'
 import { useInfiniteQuery, useQuery } from '@tanstack/react-query'
 import { Api, AppConfig } from '@poker-shots/services'
 import { getIsWeb } from '@poker-shots/utils'
-import { useNavigation } from '@react-navigation/native'
-import { ScreensMap } from '@poker-shots/constants'
-import WebHeader from '../../components/web-header'
 import { webStyles } from './analyse-tagged-hands.module.styles'
 import { HandInfo } from '../hand-info'
 import ReorderModal from './components/reorder-modal'
@@ -38,6 +32,7 @@ import WebModal from '../../components/web-modal'
 import { HandTaggingModal } from '../../components/hand-listing-card/hand-tagging-modal/hand-listing-modal.web'
 import { TagCreationErrorModal } from '../../components/hand-listing-card/tag-creation-error-modal/tag-creation-error-modal.web'
 import { createGAEvent, GA_EVENT_NAMES, GA_FILTER_NAME, GA_SCREEN_NAMES } from '../../utils/ga-events'
+import { RivalHandsListingCard } from '../../components/rival-hand-listing-card'
 
 const PBLogoComponent = () => <CustomImage source={getImage('pb_logo')} style={styles.FilterItemImage} />
 
@@ -47,13 +42,6 @@ const sortCategoriesList = [
   SORT_CATEGORIES.WINNINGS_MAX_TO_MIN,
   SORT_CATEGORIES.WINNINGS_MIN_TO_MAX
 ]
-
-const ALL_FILTER = {
-  name: 'ALL',
-  label: 'All',
-  leftComponent: null,
-  filterItemStyle: null
-}
 
 const getSortingParams = (selectedValue) => {
   switch (selectedValue) {
@@ -85,39 +73,39 @@ const getSortingParams = (selectedValue) => {
   }
 }
 
-const concatAllFilter = (filters) => [ALL_FILTER, ...filters]
+const concatAllFilter = (filters) => [...filters]
 
-export const AnalyseTaggedHands = () => {
+export const AnalyseTaggedHands = (props) => {
+  const {
+    selectedGameType,
+    setSelectedGameType,
+    isModalOpen,
+    setIsModalOpen,
+    onOpenReorderModal,
+    tabKey,
+    activeTab,
+    setIsWinnersSheetVisible,
+    handleWinnerData
+  } = props
   const [selectedSortCategory, setSelectedSortCategory] = useState<SORT_CATEGORIES>(SORT_CATEGORIES.LATEST_TO_OLDEST)
-  const [selectedGameType, setSelectedGameType] = useState('cashgame')
-  const [selectedFilter, setSelectedFilter] = useState<string[]>([ALL_FILTER.name])
+  const [selectedFilter, setSelectedFilter] = useState<string[]>([])
   const [handData, setHandData] = useState({})
   const [editingTag, setEditingTag] = useState(false)
   const [isTagBookmarked, setIsTagBookmarked] = useState(false)
-  const sortingModalRef = useRef(null)
   const isWeb = getIsWeb()
-  const [isModalOpen, setIsModalOpen] = useState(false)
   const [handId, setHandId] = useState()
   const [isTagCreationErrorModalVisible, setIsTagCreationErrorModalVisible] = useState(false)
   const [isSortModalOpen, setIsSortModalOpen] = useState(false)
+  const sortButtonRef = useRef(null)
 
   const closeModal = () => {
     window.updateIsInSidebarBackdrop(false)
     setIsModalOpen(false)
   }
-  const onOpenReorderModal = () => {
-    window.updateIsInSidebarBackdrop(true)
-    setIsModalOpen(true)
-    createGAEvent(GA_EVENT_NAMES.EDIT_REORDER_BUTTON_CLICKED, {
-      screenName: GA_SCREEN_NAMES.ANALYSE_TAGGED_HANDS
-    })
-  }
+
   const onUpdateIsEditingTag = () => {
     window.updateIsInSidebarBackdrop(false)
     setEditingTag(false)
-  }
-  const onOpenSortModal = () => {
-    setIsSortModalOpen(true)
   }
 
   const onCloseSortModal = () => {
@@ -158,7 +146,8 @@ export const AnalyseTaggedHands = () => {
   const fetchAnalyzedTaggedHandsFilters = async (): Promise<AnalyzedTaggedHandsFilterResponse> => {
     const payload = {
       user_id: AppConfig.userId,
-      hand_type: selectedGameType === GAME_TYPES.CASH_GAME ? 'cash' : 'tour'
+      hand_type: selectedGameType === GAME_TYPES.CASH_GAME ? 'cash' : 'tour',
+      is_rival_hand: activeTab === 'rival_hands' ? true : false
     }
     const result = await Api.getAnalyzedTaggedHandsFilters(payload)
     return result?.msg as AnalyzedTaggedHandsFilterResponse
@@ -172,6 +161,7 @@ export const AnalyseTaggedHands = () => {
       filter: selectedFilter[0],
       hand_type: selectedGameType === GAME_TYPES.CASH_GAME ? 'cash' : 'tour',
       offset: pageParam,
+      is_rival_hand: activeTab === 'rival_hands' ? true : false,
       ...sortingParams
     }
     const result = await Api.getAnalyzedTaggedHands(payload)
@@ -179,9 +169,13 @@ export const AnalyseTaggedHands = () => {
   }
 
   const { data, isLoading, isError, isFetching } = useQuery<AnalyzedTaggedHandsFilterResponse>({
-    queryKey: [`analyzed-tagged-hands-filters-${selectedGameType}`],
+    queryKey: [`analyzed-tagged-hands-filters-${selectedGameType}-${activeTab}`],
     queryFn: fetchAnalyzedTaggedHandsFilters
   })
+
+  useEffect(() => {
+    setSelectedFilter([data?.[0]?.tag_id])
+  }, [data])
 
   const {
     data: analyzedTaggedHandsList,
@@ -189,7 +183,7 @@ export const AnalyseTaggedHands = () => {
     fetchNextPage,
     hasNextPage
   } = useInfiniteQuery<AnalyzedTaggedHandsResponse>({
-    queryKey: [`analyzed-tagged-hands-${selectedFilter}-${selectedSortCategory}-${selectedGameType}`],
+    queryKey: [`analyzed-tagged-hands-${selectedFilter}-${selectedSortCategory}-${selectedGameType}-${activeTab}`],
     queryFn: ({ pageParam = 0 }) => fetchAnalyzedTaggedHands({ pageParam }),
     getNextPageParam: (lastPage) => lastPage?.nextOffset ?? undefined,
     initialPageParam: 0
@@ -217,18 +211,37 @@ export const AnalyseTaggedHands = () => {
       if (!item) return <></>
       const isSelected = handData?.handId === item?.handId
       return (
-        <HandListingCard
-          data={item}
-          showHandPlayIcon={true}
-          onClickHandId={onClickHandId}
-          isWeb={isWeb}
-          onHandleHandClick={onClickHand}
-          onBookmarkClick={onBookmarkClick}
-          isTagBookmarked={isTagBookmarked}
-          isSelected={isSelected}
-          selectedGameType={selectedGameType}
-          screenName={GA_SCREEN_NAMES.ANALYSE_TAGGED_HANDS}
-        />
+        <>
+          {activeTab !== 'rival_hands' ? (
+            <HandListingCard
+              data={item}
+              showHandPlayIcon={true}
+              onClickHandId={onClickHandId}
+              isWeb={isWeb}
+              onHandleHandClick={onClickHand}
+              onBookmarkClick={onBookmarkClick}
+              isTagBookmarked={isTagBookmarked}
+              isSelected={isSelected}
+              selectedGameType={selectedGameType}
+              screenName={GA_SCREEN_NAMES.ANALYSE_TAGGED_HANDS}
+            />
+          ) : (
+            <RivalHandsListingCard
+              data={item}
+              showHandPlayIcon={true}
+              onClickHandId={onClickHandId}
+              isWeb={isWeb}
+              onHandleHandClick={onClickHand}
+              onBookmarkClick={onBookmarkClick}
+              isTagBookmarked={isTagBookmarked}
+              isSelected={isSelected}
+              selectedGameType={selectedGameType}
+              screenName={GA_SCREEN_NAMES.ANALYSE_TAGGED_HANDS}
+              handleWinnerData={handleWinnerData}
+              setIsWinnersSheetVisible={setIsWinnersSheetVisible}
+            />
+          )}
+        </>
       )
     },
     [handData, isWeb, onClickHandId, onClickHand, onBookmarkClick, isTagBookmarked, selectedGameType]
@@ -261,35 +274,34 @@ export const AnalyseTaggedHands = () => {
     styles.InfoBoxValue,
     isWeb
   )
-  //TODO: [Chirayu] Icons have bg behind
-  const ScreenHeaderRightComponent = () => (
-    <CustomTouchableOpacity style={webStyles.EditIcon} onPress={onOpenReorderModal}>
-      <SVGS.EditIcon />
-      <Text style={styles.EditIconText}>{'Edit/Reorder'}</Text>
-    </CustomTouchableOpacity>
-  )
 
   const renderListHeaderComponent = () => (
     <>
-      {isHandsLoading
-        ? (
+      {activeTab !== 'rival_hands' ? (
+        isHandsLoading ? (
           <ShimmerCardLoader />
-        )
-        : (
+        ) : (
           <View style={webStyles.InfoBoxContinerStyle}>
             <CustomInfoBox infoBoxes={analyzedHandsInfoBoxData} customInfoBoxesContainerStyle={styles.InfoBoxContinerStyle} />
           </View>
-        )}
+        )
+      ) : null}
       <View style={webStyles.HandsAndSortButtonContainer}>
         <Text style={styles.HandsText}>{`${AnalyseTaggedHandsStatic.HandsText} (${totalHands})`}</Text>
-        <SortingModalButton selectedSortCategory={selectedSortCategory} onSortingModalShow={toggleSortModal} />
-        {isSortModalOpen && (
-          <SortingModal
-            sortCategoriesList={sortCategoriesList}
-            selectedSortCategory={selectedSortCategory}
-            updateSelectedSortCategory={updateSelectedSortCategory}
-          />
-        )}
+        <SortingModalButton
+          ref={sortButtonRef}
+          selectedSortCategory={selectedSortCategory}
+          onSortingModalShow={toggleSortModal}
+          isSortModalOpen={isSortModalOpen}
+        />
+        <SortingModal
+          sortCategoriesList={sortCategoriesList}
+          selectedSortCategory={selectedSortCategory}
+          updateSelectedSortCategory={updateSelectedSortCategory}
+          isOpen={isSortModalOpen}
+          onClose={onCloseSortModal}
+          buttonRef={sortButtonRef}
+        />
       </View>
     </>
   )
@@ -325,21 +337,18 @@ export const AnalyseTaggedHands = () => {
   return (
     <>
       <View style={webStyles.Container}>
-        <WebHeader title={AnalyseTaggedHandsStatic.screenHeaderTitle} rightComponent={<ScreenHeaderRightComponent />} />
         <View style={styles.FilterContainer}>
-          {isLoading
-            ? (
-              <LoaderView />
-            )
-            : (
-              <FilterComponent
-                filterItems={transformAnalyzedTaggedHandsFilters}
-                activeFilter={selectedFilter[0]}
-                onSelect={onFilterChange}
-                onGameTypeChange={updateGameType}
-                selectedGameType={selectedGameType}
-              />
-            )}
+          {isLoading ? (
+            <LoaderView />
+          ) : (
+            <FilterComponent
+              filterItems={transformAnalyzedTaggedHandsFilters}
+              activeFilter={selectedFilter[0]}
+              onSelect={onFilterChange}
+              onGameTypeChange={updateGameType}
+              selectedGameType={selectedGameType}
+            />
+          )}
         </View>
 
         {renderListHeaderComponent()}
@@ -358,7 +367,10 @@ export const AnalyseTaggedHands = () => {
           />
           {handData && (
             <View style={webStyles.HandItemInfoContainer}>
-              <HandInfo info={{ handData: handData, selectedGameType, isTournament: selectedGameType === GAME_TYPES.TOURNAMENT }} screenName={GA_SCREEN_NAMES.ANALYSE_TAGGED_HANDS} />
+              <HandInfo
+                info={{ handData: handData, selectedGameType, isTournament: selectedGameType === GAME_TYPES.TOURNAMENT }}
+                screenName={GA_SCREEN_NAMES.ANALYSE_TAGGED_HANDS}
+              />
             </View>
           )}
         </View>

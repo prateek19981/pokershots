@@ -1,5 +1,6 @@
 import { StyleSheet } from 'react-native'
 import { colors } from '../../theme'
+import { getIsWeb } from '@poker-shots/utils'
 
 export const CHART_BOTTOM_MARGIN = 25
 export const MAX_BAR_SPACING = 100 // Set a maximum value for spacing
@@ -146,5 +147,8 @@ export const styles = StyleSheet.create({
     borderStyle: 'dashed',
     borderTopColor: colors.palette.angry,
     borderRadius: 1
+  },
+  padding: {
+    paddingVertical: 10
   }
 })

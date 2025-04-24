@@ -27,7 +27,7 @@ import { createGAEvent, GA_EVENT_NAMES } from '../../utils/ga-events'
 const Sidebar: React.FC = () => {
   const navigation = useNavigation()
   const [expanded, setExpanded] = useState<Record<string, boolean>>({
-    [DEFAULT_SCREEN.section]: true
+    [DEFAULT_SCREEN.section]: false
   })
   const [selectedItem, setSelectedItem] = useState<string>(DEFAULT_SCREEN.title)
   const [selectedSection, setSelectedSection] = useState<string>(DEFAULT_SCREEN.section)
@@ -74,7 +74,7 @@ const Sidebar: React.FC = () => {
             return (
               <View key={section.section}>
                 <TouchableOpacity
-                  style={getSectionStyles({ isExpandable, isExpanded, isSectionActive })}
+                  style={[getSectionStyles({ isExpandable, isExpanded, isSectionActive }), isExpandable && {paddingTop: 12}]}
                   onPress={() => {
                     createGAEvent(GA_EVENT_NAMES.SIDEBAR_ITEM_CLICKED, {
                       value: section.section
@@ -111,10 +111,10 @@ const Sidebar: React.FC = () => {
 
                 {isExpanded && (
                   <View style={styles.submenuContainer}>
-                    {section.items?.map((item) => (
+                    {section.items?.map((item,index) => (
                       <TouchableOpacity
                         key={item.title}
-                        style={getSubmenuItemStyles(selectedItem === item.title)}
+                        style={[getSubmenuItemStyles(selectedItem === item.title),index === 0 && {marginTop: 12}]}
                         onPress={() => {
                           createGAEvent(GA_EVENT_NAMES.SIDEBAR_SUBMENU_ITEM_CLICKED, { value: item.title })
                           handleNavigation(item, section.section)

@@ -80,7 +80,7 @@ export const CashComponentSection: React.FC<CashComponentSectionProps> = ({ sect
       }
       return (
         <View
-          style={[styles.SummaryContainer, { $$css: true, _: filters.filterType == ToggleConstants.custom && classes.fullHeight }]}
+          style={[styles.SummaryContainer]}
           id="summ-container"
         >
           <DateSelection
@@ -177,7 +177,10 @@ export const CashComponentSection: React.FC<CashComponentSectionProps> = ({ sect
                 showCheckoutButtonInBanner={true}
                 infoBoxes={getCashInfoOverviewBoxDataLast({ data: lastWeekPlayerData })}
                 isTournament={isTournament}
-                navigatePress={navigateToSessionDetails}
+                navigatePress={()=>{navigateToSessionDetails({
+                  isTournament: false,
+                  isLast: true
+                })}}
                 isLast
               />
             )}

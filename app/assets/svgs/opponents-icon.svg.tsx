@@ -1,18 +1,25 @@
-import React from 'react'
-import Svg, { Path } from 'react-native-svg'
-import {IconProps} from './../../constants/interface.svg'
+import * as React from "react"
+import Svg, { Path } from "react-native-svg"
 
-const OpponentsIcon: React.FC<IconProps> = ({ width = 18, height = 14, fillOuter = '#081E69', fillInner = '#0D236C' }) => (
-  <Svg width={width} height={height} fill="none" viewBox="0 0 18 14">
-    <Path
-      fill={fillOuter}
-      d="M12.352 6.177a3.09 3.09 0 0 0 3.089-3.088A3.09 3.09 0 0 0 12.352 0a3.09 3.09 0 0 0-3.089 3.089 3.09 3.09 0 0 0 3.089 3.088m0-4.898c.998 0 1.81.812 1.81 1.81s-.812 1.81-1.81 1.81-1.81-.812-1.81-1.81.812-1.81 1.81-1.81"
-    />
-    <Path
-      fill={fillInner}
-      d="M12.295 11.31c0 .352.286.639.639.639h3.171c.99 0 1.797-.81 1.797-1.803 0-1.632-1.331-2.96-2.967-2.96h-4.654a.64.64 0 0 0 0 1.278h4.654c.93 0 1.688.754 1.688 1.682 0 .289-.232.524-.518.524h-3.171a.63.63 0 0 0-.38.14.63.63 0 0 0-.26.5M2.461 5.14A3.09 3.09 0 0 0 5.55 8.23 3.09 3.09 0 0 0 8.639 5.14 3.09 3.09 0 0 0 5.55 2.052 3.09 3.09 0 0 0 2.461 5.14M5.55 6.95c-.998 0-1.81-.812-1.81-1.81s.812-1.81 1.81-1.81 1.81.812 1.81 1.81-.812 1.81-1.81 1.81M1.8 14h7.5c.992 0 1.8-.807 1.8-1.8a2.97 2.97 0 0 0-2.965-2.964h-5.17A2.97 2.97 0 0 0 0 12.201c0 .992.807 1.8 1.8 1.8m1.164-3.485h5.17c.93 0 1.687.756 1.687 1.686 0 .287-.234.52-.521.52H1.8a.52.52 0 0 1-.521-.52c0-.93.756-1.686 1.685-1.686"
-    />
-  </Svg>
-)
+function OpponentsIcon(props) {
+  const {color} = props
+  return (
+    <Svg
+      width={24}
+      height={24}
+      viewBox="0 0 24 24"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      {...props}
+    >
+      <Path
+        fillRule="evenodd"
+        clipRule="evenodd"
+        d="M14 13a.5.5 0 01.5-.5H20a3.5 3.5 0 110 7h-1a.5.5 0 010-1h1a2.5 2.5 0 000-5h-5.5a.5.5 0 01-.5-.5zM8.5 12.5a3 3 0 100-6 3 3 0 000 6zm0 1a4 4 0 100-8 4 4 0 000 8zM17.5 9.7a3 3 0 100-6 3 3 0 000 6zm0 1a4 4 0 100-8 4 4 0 000 8zM13 16.34H4a2 2 0 000 4h9a2 2 0 100-4zm-9-1a3 3 0 000 6h9a3 3 0 100-6H4z"
+        fill={color}
+      />
+    </Svg>
+  )
+}
 
 export default OpponentsIcon

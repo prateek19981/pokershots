@@ -1,5 +1,6 @@
 import { StyleSheet, Dimensions, Platform } from 'react-native'
 import { colors } from '@poker-shots/theme'
+import { fonts } from '@poker-shots/theme'
 
 const { height } = Dimensions.get('window')
 
@@ -8,7 +9,7 @@ export const styles = StyleSheet.create({
     // width: '100%',
     flex: 1,
     flexDirection: 'row',
-    maxWidth: 300,
+    maxWidth: 304,
     height: height,
     backgroundColor: colors.palette.white,
     paddingVertical: 24,
@@ -80,11 +81,12 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.blue04
   },
   menuItemText: {
-    fontSize: 16,
+    fontSize: 14,
     marginLeft: 10,
     alignSelf: 'center',
     fontWeight: '500',
-    color: colors.palette.grey646
+    color: colors.palette.grey646,
+    fontFamily: fonts.medium
   },
   activeItemText: {
     color: colors.palette.white,
@@ -106,7 +108,9 @@ export const styles = StyleSheet.create({
     flexDirection: 'row'
   },
   submenuContainer: {
-    backgroundColor: colors.palette.blueF4
+    backgroundColor: colors.palette.blueF4,
+    gap: 12,
+    paddingBottom: 12
   },
   subMenuItem: {
     flexDirection: 'row'
@@ -122,6 +126,6 @@ export const styles = StyleSheet.create({
     borderBottomLeftRadius: 0
   },
   menuItemsContainer: {
-    gap: 24
+    gap: 16
   }
 })

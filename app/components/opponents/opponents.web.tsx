@@ -8,6 +8,7 @@ import { OpponentsOverview } from './opponents-overview/opponents-overview'
 import { PlayerStatsCard } from './player-stats-card/player-stats-card'
 import WebSwitch from '../webSwitch'
 import { createGAEvent, GA_EVENT_NAMES, GA_FILTER_NAME, GA_SCREEN_NAMES } from '../../utils/ga-events'
+import classes from './opponents.module.css'
 
 export const Opponents = () => {
   const [toggleValue, setToggleValue] = useState(true)
@@ -63,8 +64,8 @@ export const Opponents = () => {
   const renderToggleComponent = useCallback(
     () => (
       <View style={webStyles.ToggleContainer}>
-        <Text style={webStyles.ToggleDescText}>Compare with Top 10 {toggleValue ? 'Loosers' : 'Winners'} vs Me</Text>
-        <WebSwitch value={toggleValue} toggleTextValue={toggleValue ? 'Loosers' : 'Winners'} onValueChange={onToggleClick} />
+        <Text style={webStyles.ToggleDescText}>Compare with Top 10 {toggleValue ? 'Losers' : 'Winners'} vs Me</Text>
+        <WebSwitch value={toggleValue} toggleTextValue={toggleValue ? 'Losers' : 'Winners'} onValueChange={onToggleClick} />
       </View>
     ),
     [toggleValue, webStyles]
@@ -100,7 +101,7 @@ export const Opponents = () => {
 
   return (
     <>
-      <View style={webStyles.CompareHeader}>{renderToggleComponent()}</View>
+      <View style={[webStyles.CompareHeader,{ $$css: true, _: classes.shadow }]}>{renderToggleComponent()}</View>
       <View style={webStyles.Container}>
         <View>
           {listHeaderComponent()}

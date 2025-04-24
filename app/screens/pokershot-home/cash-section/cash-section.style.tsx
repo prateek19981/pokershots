@@ -33,6 +33,7 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.transparent
   } as ViewStyle,
   SectionContainer: {
-    flex: 1
+    flex: 1,
+    backgroundColor:'white'
   }
 })

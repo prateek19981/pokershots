@@ -223,7 +223,7 @@ export const styles = StyleSheet.create({
     width: '100%',
     padding: 20,
     flexDirection: 'column',
-    gap: 20,
+    gap: 16,
     borderTopLeftRadius: 16,
     borderTopRightRadius: 16
   },
@@ -377,7 +377,8 @@ export const styles = StyleSheet.create({
     display: 'flex',
     justifyContent: 'center',
     alignItems: 'center',
-    cursor: 'pointer'
+    cursor: 'pointer',
+    padding: 0
   },
   closeButtonText: {
     fontSize: 20,
@@ -389,14 +390,15 @@ export const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: colors.palette.black18,
     borderRadius: 16,
-    backgroundColor: colors.palette.white,
+    backgroundColor: colors.palette.greyF2,
     marginBottom: 16,
-    position: 'relative'
+    position: 'relative',
+    right: 5
   } as ViewStyle,
 
   SelectedCardArrow: {
     position: 'absolute',
-    right: -16,
+    right: -13,
     top: '50%',
     marginTop: -12,
     width: 0,
@@ -414,7 +416,7 @@ export const styles = StyleSheet.create({
 
   SelectedCardArrowInner: {
     position: 'absolute',
-    right: -13,
+    right: -10,
     top: '50%',
     marginTop: -10,
     width: 0,
@@ -427,6 +429,6 @@ export const styles = StyleSheet.create({
     borderLeftWidth: 13,
     borderLeftColor: colors.palette.white,
     zIndex: 2,
-    transform: [{ scale: '1.45' }]
+    transform: [{ scale: '1.55' }]
   } as ViewStyle
 })
