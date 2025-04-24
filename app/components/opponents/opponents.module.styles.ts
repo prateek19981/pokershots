@@ -7,7 +7,8 @@ export const webStyles = StyleSheet.create({
     flex: 1,
     paddingHorizontal: 32,
     paddingTop: 16,
-    overflow: 'scroll'
+    overflow: 'scroll',
+    backgroundColor:'white'
   },
   ToggleContainer: {
     flexDirection: 'row',

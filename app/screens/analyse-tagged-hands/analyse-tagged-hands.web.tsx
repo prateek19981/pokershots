@@ -100,6 +100,7 @@ export const AnalyseTaggedHands = () => {
   const [handId, setHandId] = useState()
   const [isTagCreationErrorModalVisible, setIsTagCreationErrorModalVisible] = useState(false)
   const [isSortModalOpen, setIsSortModalOpen] = useState(false)
+  const sortButtonRef = useRef(null)
 
   const closeModal = () => {
     window.updateIsInSidebarBackdrop(false)
@@ -282,14 +283,20 @@ export const AnalyseTaggedHands = () => {
         )}
       <View style={webStyles.HandsAndSortButtonContainer}>
         <Text style={styles.HandsText}>{`${AnalyseTaggedHandsStatic.HandsText} (${totalHands})`}</Text>
-        <SortingModalButton selectedSortCategory={selectedSortCategory} onSortingModalShow={toggleSortModal} isSortModalOpen={isSortModalOpen} />
-        {isSortModalOpen && (
-          <SortingModal
-            sortCategoriesList={sortCategoriesList}
-            selectedSortCategory={selectedSortCategory}
-            updateSelectedSortCategory={updateSelectedSortCategory}
-          />
-        )}
+        <SortingModalButton
+          ref={sortButtonRef}
+          selectedSortCategory={selectedSortCategory}
+          onSortingModalShow={toggleSortModal}
+          isSortModalOpen={isSortModalOpen}
+        />
+        <SortingModal
+          sortCategoriesList={sortCategoriesList}
+          selectedSortCategory={selectedSortCategory}
+          updateSelectedSortCategory={updateSelectedSortCategory}
+          isOpen={isSortModalOpen}
+          onClose={onCloseSortModal}
+          buttonRef={sortButtonRef}
+        />
       </View>
     </>
   )

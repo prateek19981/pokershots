@@ -2,7 +2,7 @@ import { StyleSheet } from 'react-native'
 import { colors } from '../../theme'
 import { getIsWeb } from '@poker-shots/utils'
 
-export const CHART_BOTTOM_MARGIN = getIsWeb() ? 14 : 25
+export const CHART_BOTTOM_MARGIN = 25
 export const MAX_BAR_SPACING = 100 // Set a maximum value for spacing
 export const MIN_BAR_SPACING = 50
 export const BAR_WIDTH = 10

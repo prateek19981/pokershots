@@ -106,7 +106,7 @@ export const CustomBarChart = (props: CustomBarChartProps) => {
         <YAxisLabels {...props} classifyDataset={classifyDataset}/>
 
         {/* Scrollable Chart */}
-        <ScrollView horizontal style={[customStyle, styles.padding]} contentContainerStyle={{ minWidth: CHART_WIDTH }} showsHorizontalScrollIndicator={true}>
+        <ScrollView horizontal style={[customStyle]} contentContainerStyle={{ minWidth: CHART_WIDTH }} showsHorizontalScrollIndicator={true}>
           <View style={[styles.OverlayContainer, { width: CHART_WIDTH, position: 'relative'}, customChartStyle]}>
             {/* Vertical Grid Line */}
             <View style={styles.VerticalGridLine} />
