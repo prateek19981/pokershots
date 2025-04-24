@@ -96,6 +96,8 @@ const HandRecord = ({
           backCardType={backCardType}
         />
       </View>
+      {/* Add this line to create the border with padding - only for non-last items */}
+      {!lastItem && <View style={styles.CardContainerBorder} />}
     </View>
   )
 }
@@ -168,18 +170,22 @@ export const HandInfoSummary: React.FC<SummaryProps> = (props: SummaryProps) => 
     </View>
   )
 
-  return isSummaryScreen ? (
-    <>
-      {displayTags ? (
-        <View style={styles.TagsParentContainer}>
-          <Tags tagsDetails={tagsDetails} containerStyle={styles.TagsConatainer} />
-        </View>
-      ) : null}
-      <ScrollView contentContainerStyle={[styles.FullFlex, containerStyle, displayTags && styles.SpaceStyle]} style={styles.Container}>
-        {doubleDeckerCardComponent}
-      </ScrollView>
-    </>
-  ) : (
-    <View>{doubleDeckerCardComponent}</View>
-  )
+  return isSummaryScreen
+    ? (
+      <>
+        {displayTags
+          ? (
+            <View style={styles.TagsParentContainer}>
+              <Tags tagsDetails={tagsDetails} containerStyle={styles.TagsConatainer} />
+            </View>
+          )
+          : null}
+        <ScrollView contentContainerStyle={[styles.FullFlex, containerStyle, displayTags && styles.SpaceStyle]} style={styles.Container}>
+          {doubleDeckerCardComponent}
+        </ScrollView>
+      </>
+    )
+    : (
+      <View>{doubleDeckerCardComponent}</View>
+    )
 }

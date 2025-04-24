@@ -29,13 +29,26 @@ export const makeStyles = (isRit: boolean) =>
       backgroundColor: colors.cardViewBackgroundColor,
       borderBottomWidth: 0.5,
       borderColor: colors.palette.greyD3D,
-      borderRadius: 16
+      borderRadius: 0,
+      width: '100%',
+      // Add these properties to create padding for the border
+      borderBottomWidth: 0, // Remove the original border
+      position: 'relative', // For positioning the pseudo-border
+    } as ViewStyle,
+    CardContainerBorder: {
+      position: 'absolute',
+      bottom: 0,
+      left: 8, // 8px padding from left
+      right: 8, // 8px padding from right
+      height: 0.5, // Same as the original borderBottomWidth
+      backgroundColor: colors.palette.greyD3D, // Same as the original borderColor
     } as ViewStyle,
 
     CardContainerLastItem: {
       marginHorizontal: 16,
       paddingVertical: 16,
-      backgroundColor: colors.cardViewBackgroundColor
+      backgroundColor: colors.cardViewBackgroundColor,
+      position: 'relative',
     } as ViewStyle,
 
     HeaderContainer: {

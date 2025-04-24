@@ -323,8 +323,8 @@ export const SessionDetails: React.FC = () => {
             onBookmarkClick={onBookmarkClick}
             isTagBookmarked={isHandBookmarked}
             isSelected={isSelected}
-            customSelectedCardArrow={{ right: -2 }}
-            customSelectedCardArrowInner={{ right: 1, transform: [{ scale: '1.47' }] }}
+            customSelectedCardArrow={{ right: 3, zIndex: 4 }}
+            customSelectedCardArrowInner={{ right: 7, transform: [{ scale: '1.55' }], zIndex: 5 }}
             selectedGameType={selectedGameType}
             screenName={screenName}
           />
@@ -343,7 +343,7 @@ export const SessionDetails: React.FC = () => {
           <AntDesign size={16} name="down" />
         </View>
       </CustomTouchableOpacity> */}
-      <SortingModalButton selectedSortCategory={selectedSortCategory} onSortingModalShow={toggleSortModal} />
+      <SortingModalButton selectedSortCategory={selectedSortCategory} onSortingModalShow={toggleSortModal} isSortModalOpen={isSortModalOpen} />
       {isSortModalOpen && (
         <SortingModal
           sortCategoriesList={SORT_CATEGORY_LIST}

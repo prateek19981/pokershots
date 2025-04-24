@@ -392,12 +392,13 @@ export const styles = StyleSheet.create({
     borderRadius: 16,
     backgroundColor: colors.palette.white,
     marginBottom: 16,
-    position: 'relative'
+    position: 'relative',
+    right: 5
   } as ViewStyle,
 
   SelectedCardArrow: {
     position: 'absolute',
-    right: -16,
+    right: -13,
     top: '50%',
     marginTop: -12,
     width: 0,
@@ -415,7 +416,7 @@ export const styles = StyleSheet.create({
 
   SelectedCardArrowInner: {
     position: 'absolute',
-    right: -13,
+    right: -10,
     top: '50%',
     marginTop: -10,
     width: 0,
@@ -428,6 +429,6 @@ export const styles = StyleSheet.create({
     borderLeftWidth: 13,
     borderLeftColor: colors.palette.white,
     zIndex: 2,
-    transform: [{ scale: '1.45' }]
+    transform: [{ scale: '1.55' }]
   } as ViewStyle
 })

@@ -54,7 +54,7 @@ export const SortingFilterModal = () => {
     <div className={classes.container}>
       <button className={classes.filterButton} onClick={handleToggleModal}>
         {getSortByText()}
-        <Icon name={'table-arrow-down'} size={12} />
+        {!showModal ? <Icon name={'table-arrow-down'} size={12} /> : <Icon name={'table-arrow-up'} size={12} />}
       </button>
 
       {showModal && (

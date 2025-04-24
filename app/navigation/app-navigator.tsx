@@ -22,6 +22,7 @@ import { jwtDecode } from 'jwt-decode'
 import { AskBaaziScreen } from '../screens/ask-baazi/ask-baazi'
 import { PortalProvider } from '@gorhom/portal'
 import { createGAEvent, GA_EVENT_NAMES } from '../utils/ga-events'
+import LottieView from 'lottie-react-native'
 
 // Bottom Tab Navigator
 const Tab = createBottomTabNavigator()
