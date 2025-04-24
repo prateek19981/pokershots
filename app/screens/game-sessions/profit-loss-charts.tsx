@@ -222,6 +222,7 @@ export const ProfitLossChart = ({
             setIsEvChart={onEVChartClick}
             isEvChartData={isEvChartData}
             endDate={endDate}
+            isSessionDetails={isSessionDetails}
           />
           {isEmptyData || !isValidDataset(graphDataSet.datasets)
             ? (

@@ -415,6 +415,7 @@ export const SessionDetails: React.FC = () => {
         sessionEndTime={sessionEndTime}
         graphType="hands"
         screenName={isTournament ? GA_SCREEN_NAMES.TOURNAMENTS_SESSION_DETAILS : GA_SCREEN_NAMES.CASH_GAME_SESSION_DETAILS}
+        isSessionDetails={true}
       />
       <View style={{width: '100%', borderWidth: 0.5, height: 0.1, borderColor: '#E9E9E9'}} />
       <ListHeader count={totalHandsCount} />
