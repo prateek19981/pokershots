@@ -5,7 +5,7 @@ export const webStyles = StyleSheet.create({
 
   Container: {
     flex: 1,
-    backgroundColor: colors.palette.grayF9
+    backgroundColor: colors.palette.white
   },
 
   CustomInfoBoxContainerStyle: {

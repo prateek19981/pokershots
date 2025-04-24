@@ -14,16 +14,14 @@ export const SortingFilterModal = () => {
   const [isDefaultFilter, setIsDefaultFilter] = useState(true)
 
   const modalRef = useRef(null)
+  const containerRef = useRef(null)
 
   const handleToggleModal = () => {
     setShowModal(prev => !prev)
   }
 
   useEffect(() => {
-    console.log({sortingFilterState})
-    if (sortingFilterState.sortBy === 'Time: Latest to oldest')
-    {
-      console.log("ander")
+    if (sortingFilterState.sortBy === 'Time: Latest to oldest') {
       setIsDefaultFilter(true)
     } else {
       setIsDefaultFilter(false)
@@ -31,15 +29,14 @@ export const SortingFilterModal = () => {
   }, [sortingFilterState])
 
   const updateFilter = (sortBy) => {
-    console.log({sortBy})
     const newSortingFilterState = { ...sortingFilterState, sortBy }
     sortingFilterState.applyFilter(newSortingFilterState)
     setSortingFilterState(newSortingFilterState)
     handleToggleModal()
   }
+
   const handleFilterSelect = (value) => {
     updateFilter(value.value)
-
   }
 
   const getSortByText = () => {
@@ -53,7 +50,7 @@ export const SortingFilterModal = () => {
 
   useEffect(() => {
     const handleClickOutside = (event) => {
-      if (modalRef.current && !modalRef.current.contains(event.target)) {
+      if (containerRef.current && !containerRef.current.contains(event.target)) {
         setShowModal(false)
       }
     }
@@ -68,10 +65,13 @@ export const SortingFilterModal = () => {
   }, [showModal])
 
   return (
-    <div className={classes.container}>
+    <div className={classes.container} ref={containerRef}>
       <button
         className={`${classes.filterButton} ${!isDefaultFilter ? classes.activeFilterButton : ''}`}
-        onClick={handleToggleModal}
+        onClick={(e) => {
+          e.stopPropagation()
+          handleToggleModal()
+        }}
       >
         {getSortByText()}
         {!showModal ? <Icon name={'table-arrow-down'} size={12} /> : <Icon name={'table-arrow-up'} size={12} />}

@@ -5,7 +5,8 @@ export const webStyles = {
     alignItems: 'center'
   },
   MainContainer: {
-    flex: 1
+    flex: 1,
+    backgroundColor: '#FFF'
   },
   container: {
     borderRadius: 16,

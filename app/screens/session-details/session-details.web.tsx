@@ -109,6 +109,7 @@ export const SessionDetails: React.FC = () => {
   const navigation = useNavigation<NavigationType>()
   const [isFirstSelected, setIsFirstSelected] = useState(true)
   const sessionData = JSON.parse(stringifiedSessionData) || {}
+  const sortButtonRef = useRef(null)
 
   const screenName = isTournament ? GA_SCREEN_NAMES.TOURNAMENTS_SESSION_DETAILS : GA_SCREEN_NAMES.CASH_GAME_SESSION_DETAILS
 
@@ -127,11 +128,13 @@ export const SessionDetails: React.FC = () => {
   const onBookmarkClick = (hand_id: string) => {
     setHandId(hand_id)
     setEditingTag(true)
+    window?.updateIsInSidebarBackdrop?.(true)
     createGAEvent(GA_EVENT_NAMES.BOOKMARK_HAND_BUTTON_CLICKED, { screenName })
   }
 
   const onUpdateIsEditingTag = () => {
     setEditingTag(false)
+    window?.updateIsInSidebarBackdrop?.(false)
   }
 
   const onOpenSortModal = () => {
@@ -344,15 +347,17 @@ export const SessionDetails: React.FC = () => {
         </View>
       </CustomTouchableOpacity> */}
       <SortingModalButton selectedSortCategory={selectedSortCategory} onSortingModalShow={toggleSortModal} isSortModalOpen={isSortModalOpen}/>
-      {isSortModalOpen && (
-        <SortingModal
-          sortCategoriesList={SORT_CATEGORY_LIST}
-          onOpenSortingModal={onOpenSortModal}
-          onCloseSortingModal={onCloseSortModal}
-          updateSelectedSortCategory={updateSelectedSortCategory}
-          selectedSortCategory={selectedSortCategory}
-        />
-      )}
+
+      <SortingModal
+        sortCategoriesList={SORT_CATEGORY_LIST}
+        onOpenSortingModal={onOpenSortModal}
+        onCloseSortingModal={onCloseSortModal}
+        updateSelectedSortCategory={updateSelectedSortCategory}
+        selectedSortCategory={selectedSortCategory}
+        buttonRef={sortButtonRef}
+        isOpen={isSortModalOpen}
+        onClose={onCloseSortModal}
+      />
     </View>
   )
 
