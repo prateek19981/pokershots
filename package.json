@@ -62,8 +62,7 @@
     "react-native-svg": "15.4.0",
     "react-native-tab-view": "3.5.2",
     "react-native-web": "0.19.0",
-    "zustand": "5.0.1",
-    "lottie-react-native": "7.0.0"
+    "zustand": "5.0.1"
   },
   "dependencies": {
     "@baazi-games/js-api-services": "^0.1.143",
@@ -100,6 +99,7 @@
     "expo-modules-core": "1.11.14",
     "immer": "10.1.1",
     "jwt-decode": "^4.0.0",
+    "lottie-react-native": "7.0.0",
     "react": "18.3.1",
     "react-dom": "18.3.1",
     "react-native": "0.73.9",
