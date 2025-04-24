@@ -8,6 +8,8 @@ import { OpponentsOverview } from './opponents-overview/opponents-overview'
 import { PlayerStatsCard } from './player-stats-card/player-stats-card'
 import WebSwitch from '../webSwitch'
 import { createGAEvent, GA_EVENT_NAMES, GA_FILTER_NAME, GA_SCREEN_NAMES } from '../../utils/ga-events'
+import classes from './opponents.module.css'
+
 export const Opponents = () => {
   const [toggleValue, setToggleValue] = useState(true)
   const isWinner = toggleValue ? 'looser' : 'winner'
@@ -99,7 +101,7 @@ export const Opponents = () => {
 
   return (
     <>
-      <View style={[webStyles.CompareHeader]}>{renderToggleComponent()}</View>
+      <View style={[webStyles.CompareHeader,{ $$css: true, _: classes.shadow }]}>{renderToggleComponent()}</View>
       <View style={webStyles.Container}>
         <View>
           {listHeaderComponent()}
