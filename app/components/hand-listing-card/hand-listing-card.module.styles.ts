@@ -223,7 +223,7 @@ export const styles = StyleSheet.create({
     width: '100%',
     padding: 20,
     flexDirection: 'column',
-    gap: 20,
+    gap: 16,
     borderTopLeftRadius: 16,
     borderTopRightRadius: 16
   },
@@ -390,7 +390,7 @@ export const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: colors.palette.black18,
     borderRadius: 16,
-    backgroundColor: colors.palette.white,
+    backgroundColor: colors.palette.greyF2,
     marginBottom: 16,
     position: 'relative',
     right: 5

@@ -1,3 +1,4 @@
+import { getIsWeb } from '@poker-shots/utils';
 import { StyleSheet, ViewStyle, TextStyle, ImageStyle } from 'react-native'
 import { colors, fonts } from '@poker-shots/theme'
 
@@ -31,7 +32,7 @@ export const styles = StyleSheet.create({
     fontFamily: fonts.medium,
     color: colors.palette.blue04,
     textAlign: 'center',
-    marginLeft: 4
+    marginLeft: getIsWeb() ? 0 : 4
   } as TextStyle,
 
   TagImage: {

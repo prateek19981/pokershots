@@ -49,7 +49,7 @@ import RightArrowIcon from './ask-baazi-right-arrow-icon.tsx'
 import SenseiIcon from './sensei-icon.svg.tsx'
 import CancelIcon from './cancel-icon.svg.tsx'
 import CancelIcon2 from './CancelIcon2.svg.tsx'
-
+import SessionsPlayed from './sessions-played-icon.svg.tsx'
 
 export const SVGS = {
   HeaderBackIcon,
@@ -102,5 +102,6 @@ export const SVGS = {
   RightArrowIcon,
   SenseiIcon,
   CancelIcon,
-  CancelIcon2
+  CancelIcon2,
+  SessionsPlayed
 }

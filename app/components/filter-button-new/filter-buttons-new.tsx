@@ -43,7 +43,8 @@ export const FilterButtonsNew: FunctionComponent<FilterButtonsProps> = (props) =
     multiSelectAllowed = false,
     customTitleStyle = {},
     screenName = '',
-    filterName = ''
+    filterName = '',
+    isChartSection = false
   } = props
 
   const totalFilterCount = filterDetails.numberOfFilters
@@ -125,7 +126,7 @@ export const FilterButtonsNew: FunctionComponent<FilterButtonsProps> = (props) =
         showsHorizontalScrollIndicator={false}
         horizontal={true}
         ref={scrollViewRef}
-        contentContainerStyle={styles.FilterButtonsScroll}
+        contentContainerStyle={[styles.FilterButtonsScroll,isChartSection && {paddingLeft:0}]}
       >
         {filterValues.map((filter, index) => {
           if (filter.enabled) {
