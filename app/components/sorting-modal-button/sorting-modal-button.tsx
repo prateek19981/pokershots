@@ -12,7 +12,7 @@ interface ISortingModalButton {
 }
 
 export const SortingModalButton = forwardRef((props: ISortingModalButton, ref) => {
-  const { selectedSortCategory, onSortingModalShow, isSortModalOpen} = props
+  const { selectedSortCategory, onSortingModalShow, isSortModalOpen } = props
   const [isDefaultCategory, setIsDefaultCategory] = useState(false)
   const handlePress = () => {
     onSortingModalShow()
@@ -20,22 +20,14 @@ export const SortingModalButton = forwardRef((props: ISortingModalButton, ref) =
   useEffect(() => {
     if (selectedSortCategory === 'Latest to oldest') {
       setIsDefaultCategory(true)
-    }
-    else {
+    } else {
       setIsDefaultCategory(false)
     }
-
   }, [selectedSortCategory])
 
   return (
-    <CustomTouchableOpacity
-      style={[styles.Container, !isDefaultCategory && styles.ActiveContainer]}
-      onPress={handlePress}
-      ref={ref}
-    >
-      <Text style={[styles.ButtonText, !isDefaultCategory && styles.ActiveButtontext]}>
-        {selectedSortCategory}
-      </Text>
+    <CustomTouchableOpacity style={[styles.Container, !isDefaultCategory && styles.ActiveContainer]} onPress={handlePress} ref={ref}>
+      <Text style={[styles.ButtonText, !isDefaultCategory && styles.ActiveButtontext]}>{selectedSortCategory}</Text>
       {!isSortModalOpen ? <Icon name={'table-arrow-down'} size={12} /> : <Icon name={'table-arrow-up'} size={12} />}
     </CustomTouchableOpacity>
   )

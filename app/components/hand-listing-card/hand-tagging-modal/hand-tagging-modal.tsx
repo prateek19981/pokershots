@@ -23,13 +23,14 @@ interface IHandTaggingModalProps {
   isTournament?: boolean
   onUpdateIsTagCreationErrorModalVisible: (value: boolean) => void
   isDarkTheme?: boolean
+  isRivalHand?: boolean
 }
 
 const TAG_LENGTH_LIMIT = 10
 
 export const HandTaggingModal: React.FC<IHandTaggingModalProps> = (props: IHandTaggingModalProps) => {
   const queryClient = useQueryClient()
-  const { editingTag, onUpdateIsEditingTag, handId, isTournament, onSaveBookmark, onUpdateIsTagCreationErrorModalVisible, isDarkTheme = false } = props
+  const { editingTag, onUpdateIsEditingTag, handId, isTournament, onSaveBookmark, onUpdateIsTagCreationErrorModalVisible, isDarkTheme = false, isRivalHand } = props
   const [isInputFocussed, setIsInputFocussed] = useState(false)
 
   const [openInput, setOpenInput] = useState(false)
@@ -78,6 +79,7 @@ export const HandTaggingModal: React.FC<IHandTaggingModalProps> = (props: IHandT
       hand_id: handId,
       hand_type: isTournament ? 'tour' : 'cash',
       added_tag_ids: selectedTags.map(getSelectedTagIds),
+      is_rival_hand: isRivalHand,
       ...(newTag && { created_tag: newTag })
     }
     const result = await Api.createUpdateUserTag(payload)

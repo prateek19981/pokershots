@@ -206,7 +206,8 @@ export const SessionDetails: React.FC = () => {
   const fetchAnalyzedTaggedHandsFilters = async (): Promise<AnalyzedTaggedHandsFilterResponse> => {
     const payload = {
       user_id: AppConfig.userId,
-      hand_type: isTournament ? 'tour' : 'cash'
+      hand_type: isTournament ? 'tour' : 'cash',
+      is_rival_hand: false
     }
     const result = await Api.getAnalyzedTaggedHandsFilters(payload)
     return result?.msg as AnalyzedTaggedHandsFilterResponse
