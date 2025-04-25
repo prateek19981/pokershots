@@ -16,21 +16,16 @@ import {
   AnalyseTaggedHandsStatic,
   SORT_CATEGORIES,
   GAME_TYPES,
-  AnalyzedTaggedHandsFilterResponse,
   AnalyzedTaggedHandsResponse,
   getAnalyzedInfoBoxData
 } from './analyse-tagged-hands.props'
 import { getImage } from '@poker-shots/assets'
 import { SortingModal } from '../../components/sorting-modal-button/components'
-import { useInfiniteQuery, useQuery } from '@tanstack/react-query'
+import { useInfiniteQuery } from '@tanstack/react-query'
 import { Api, AppConfig } from '@poker-shots/services'
 import { getIsWeb } from '@poker-shots/utils'
 import { webStyles } from './analyse-tagged-hands.module.styles'
 import { HandInfo } from '../hand-info'
-import ReorderModal from './components/reorder-modal'
-import WebModal from '../../components/web-modal'
-import { HandTaggingModal } from '../../components/hand-listing-card/hand-tagging-modal/hand-listing-modal.web'
-import { TagCreationErrorModal } from '../../components/hand-listing-card/tag-creation-error-modal/tag-creation-error-modal.web'
 import { createGAEvent, GA_EVENT_NAMES, GA_FILTER_NAME, GA_SCREEN_NAMES } from '../../utils/ga-events'
 import { RivalHandsListingCard } from '../../components/rival-hand-listing-card'
 
@@ -79,34 +74,21 @@ export const AnalyseTaggedHands = (props) => {
   const {
     selectedGameType,
     setSelectedGameType,
-    isModalOpen,
-    setIsModalOpen,
-    onOpenReorderModal,
-    tabKey,
     activeTab,
     setIsWinnersSheetVisible,
-    handleWinnerData
+    handleWinnerData,
+    isTagBookmarked,
+    onClickHandId,
+    setEditingTag,
+    isDataLoading,
+    data
   } = props
   const [selectedSortCategory, setSelectedSortCategory] = useState<SORT_CATEGORIES>(SORT_CATEGORIES.LATEST_TO_OLDEST)
   const [selectedFilter, setSelectedFilter] = useState<string[]>([])
   const [handData, setHandData] = useState({})
-  const [editingTag, setEditingTag] = useState(false)
-  const [isTagBookmarked, setIsTagBookmarked] = useState(false)
   const isWeb = getIsWeb()
-  const [handId, setHandId] = useState()
-  const [isTagCreationErrorModalVisible, setIsTagCreationErrorModalVisible] = useState(false)
   const [isSortModalOpen, setIsSortModalOpen] = useState(false)
   const sortButtonRef = useRef(null)
-
-  const closeModal = () => {
-    window.updateIsInSidebarBackdrop(false)
-    setIsModalOpen(false)
-  }
-
-  const onUpdateIsEditingTag = () => {
-    window.updateIsInSidebarBackdrop(false)
-    setEditingTag(false)
-  }
 
   const onCloseSortModal = () => {
     setIsSortModalOpen(false)
@@ -119,38 +101,12 @@ export const AnalyseTaggedHands = (props) => {
     setIsSortModalOpen(!isSortModalOpen)
   }
 
-  const onClickHandId = (handId) => {
-    setHandId(handId)
-  }
-
   const onBookmarkClick = () => {
     createGAEvent(GA_EVENT_NAMES.BOOKMARK_HAND_BUTTON_CLICKED, {
       screenName: GA_SCREEN_NAMES.ANALYSE_TAGGED_HANDS
     })
     window.updateIsInSidebarBackdrop(true)
     setEditingTag(true)
-  }
-
-  const onCloseIsTagCreationErrorModalVisible = () => {
-    setIsTagCreationErrorModalVisible(false)
-  }
-
-  const onUpdateIsTagCreationErrorModalVisible = () => {
-    setIsTagCreationErrorModalVisible(true)
-  }
-
-  const handleSaveBookmark = (isBookMarked = false) => {
-    setIsTagBookmarked(isBookMarked)
-  }
-
-  const fetchAnalyzedTaggedHandsFilters = async (): Promise<AnalyzedTaggedHandsFilterResponse> => {
-    const payload = {
-      user_id: AppConfig.userId,
-      hand_type: selectedGameType === GAME_TYPES.CASH_GAME ? 'cash' : 'tour',
-      is_rival_hand: activeTab === 'rival_hands' ? true : false
-    }
-    const result = await Api.getAnalyzedTaggedHandsFilters(payload)
-    return result?.msg as AnalyzedTaggedHandsFilterResponse
   }
 
   const fetchAnalyzedTaggedHands = async ({ pageParam }): Promise<AnalyzedTaggedHandsResponse> => {
@@ -167,11 +123,6 @@ export const AnalyseTaggedHands = (props) => {
     const result = await Api.getAnalyzedTaggedHands(payload)
     return result?.msg as AnalyzedTaggedHandsResponse
   }
-
-  const { data, isLoading, isError, isFetching } = useQuery<AnalyzedTaggedHandsFilterResponse>({
-    queryKey: [`analyzed-tagged-hands-filters-${selectedGameType}-${activeTab}`],
-    queryFn: fetchAnalyzedTaggedHandsFilters
-  })
 
   useEffect(() => {
     setSelectedFilter([data?.[0]?.tag_id])
@@ -338,7 +289,7 @@ export const AnalyseTaggedHands = (props) => {
     <>
       <View style={webStyles.Container}>
         <View style={styles.FilterContainer}>
-          {isLoading ? (
+          {isDataLoading ? (
             <LoaderView />
           ) : (
             <FilterComponent
@@ -375,26 +326,6 @@ export const AnalyseTaggedHands = (props) => {
           )}
         </View>
       </View>
-      <WebModal title="Edit/Reorder Tags" isOpen={isModalOpen} headerStyles={webStyles.ExtendedHeader} onClose={closeModal}>
-        <ReorderModal data={data} closeModal={closeModal} isFetching={isFetching} selectedGameType={selectedGameType} />
-      </WebModal>
-      <WebModal isOpen={editingTag} onClose={onUpdateIsEditingTag} headerStyles={webStyles.ExtendedHeader} shouldShowDeleteIcon={false}>
-        <HandTaggingModal
-          editingTag={editingTag}
-          onUpdateIsTagCreationErrorModalVisible={onUpdateIsTagCreationErrorModalVisible}
-          handId={handId}
-          isTournament={selectedGameType === GAME_TYPES.TOURNAMENT}
-          onSaveBookmark={handleSaveBookmark}
-          onUpdateIsEditingTag={onUpdateIsEditingTag}
-        />
-      </WebModal>
-      <WebModal isOpen={isTagCreationErrorModalVisible} onClose={onCloseIsTagCreationErrorModalVisible} shouldShowDeleteIcon={false}>
-        <TagCreationErrorModal
-          onCloseIsTagCreationErrorModalVisible={onCloseIsTagCreationErrorModalVisible}
-          onOpenReorderModal={onOpenReorderModal}
-          selectedGameType={selectedGameType}
-        />
-      </WebModal>
     </>
   )
 }
