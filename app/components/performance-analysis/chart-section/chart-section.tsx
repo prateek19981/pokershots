@@ -13,6 +13,7 @@ import { CustomTouchableOpacity } from '@poker-shots/components'
 import { SVGS } from '@poker-shots/assets'
 import { SECTIONS_VS_INFO } from '../../../constants/info.constants'
 import { createGAEvent, GA_EVENT_NAMES, GA_FILTER_NAME, GA_SCREEN_NAMES } from '../../../utils/ga-events'
+import { getIsWeb } from '@poker-shots/utils'
 
 export interface ChartSectionProps {
   data: DataProps
@@ -236,6 +237,12 @@ export const ChartSection = memo((props: ChartSectionProps) => {
             icon={''}
             filterDetails={dropdownFilter[chartName]}
             applyFilter={handleDropdownFilterChange}
+            customDropDownStyles={getIsWeb()
+              ? {position: 'relative',
+                top: 53,
+                right: 5,
+                width: 202}
+              : {}}
           />
           <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.ContentContainer}>
             <View style={styles.FilterContainer}>
