@@ -46,7 +46,8 @@ export const DropdownButton = (props: AnimatedDropdownButtonProps) => {
     filterDetails = {},
     applyFilter = null,
     selectedType,
-    CustomHeight
+    CustomHeight,
+    customDropDownStyles={}
   } = props
   const [form, setForm] = useState<any>(cloneDeep(filterDetails))
   const [isSelected, setIsSelected] = useState(false)
@@ -62,8 +63,8 @@ export const DropdownButton = (props: AnimatedDropdownButtonProps) => {
     tooltipRef.current.toggleTooltip()
   }, [])
 
-  const renderPopover = () => (
-    <View style={styles.DropDownContentContainer}>
+  const renderPopover = (customDropDownStyles={}) => (
+    <View style={[styles.DropDownContentContainer, customDropDownStyles]}>
       {dropDownData.map(({ key, title, label }, index) => {
         const isSelectedOption = form[key] || selectedType === key
         const isFirstOption = index === 0
@@ -96,7 +97,7 @@ export const DropdownButton = (props: AnimatedDropdownButtonProps) => {
       backgroundColor="#FFF"
       containerStyle={styles.DropDownContainer}
       overlayColor={colors.palette.transparent}
-      popover={renderPopover()}
+      popover={renderPopover(customDropDownStyles)}
       closeOnlyOnBackdropPress={true}
       onClose={() => setIsSelected(false)}
       onOpen={() => setIsSelected(true)}

@@ -83,7 +83,7 @@ export interface AnalyzedTaggedHandsResponse {
 export enum ANALYZED_INFO_BOX {
   NUMBER_OF_HANDS = 'Number of Hands',
   WINNING_AMOUNT = 'Winning Amount',
-  WINNING_LOSING_HANDS = 'Winning & Losing Hands',
+  WINNING_LOSING_HANDS = 'Winning / Losing Hands',
   WIN_RATE = 'Win Rate'
 }
 export const getAnalyzedInfoBoxData = (
@@ -116,7 +116,7 @@ export const getAnalyzedInfoBoxData = (
   },
   {
     title: ANALYZED_INFO_BOX.WINNING_LOSING_HANDS,
-    value: `${isNaN(Math.round(data?.win_percentage)) ? '-' : Math.round(data?.win_percentage)}% & ${
+    value: `${isNaN(Math.round(data?.win_percentage)) ? '-' : Math.round(data?.win_percentage)}% / ${
       isNaN(Math.round(data?.lost_percentage)) ? '-' : Math.round(data?.lost_percentage)
     }%`,
     width: isWeb ? '' : width,

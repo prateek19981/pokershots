@@ -37,7 +37,8 @@ export const styles = StyleSheet.create({
 
   TagImage: {
     height: 16,
-    width: 16
+    width: 16,
+    marginRight: 4
   } as ImageStyle,
 
   TagsTitleAndIconContainer: {

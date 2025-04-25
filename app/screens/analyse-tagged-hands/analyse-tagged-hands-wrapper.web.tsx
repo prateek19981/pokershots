@@ -8,9 +8,15 @@ import { SVGS } from '@poker-shots/assets'
 import WebHeader from '../../components/web-header'
 import { createGAEvent, GA_EVENT_NAMES, GA_SCREEN_NAMES } from '../../utils/ga-events'
 import { colors, fonts } from '@poker-shots/theme'
-import { AnalyseTaggedHandsStatic } from './analyse-tagged-hands.props'
+import { AnalyseTaggedHandsStatic, AnalyzedTaggedHandsFilterResponse, GAME_TYPES } from './analyse-tagged-hands.props'
 import WebModal from '../../components/web-modal'
 import { WinnersBottomSheet } from '../../components/rival-hand-listing-card/components/winner-bottomsheet'
+import ReorderModal from './components/reorder-modal'
+import { TagCreationErrorModal } from '../../components/hand-listing-card/tag-creation-error-modal/tag-creation-error-modal'
+import { useQuery } from '@tanstack/react-query'
+import { Api, AppConfig } from '@poker-shots/services'
+import { webStyles } from './analyse-tagged-hands.module.styles'
+import { HandTaggingModal } from '../../components/hand-listing-card/hand-tagging-modal/hand-listing-modal.web'
 
 const Tab = createMaterialTopTabNavigator()
 
@@ -36,6 +42,10 @@ export const AnalyseTaggedHandsWrapper = (props: AnalyseTaggedHandsWrapperProps)
   const [activeTab, setActiveTab] = useState(tabs[0].name)
   const [isWinnersSheetVisible, setIsWinnersSheetVisible] = useState(false)
   const [winnerArray, setWinnerArray] = useState([])
+  const [isTagCreationErrorModalVisible, setIsTagCreationErrorModalVisible] = useState(false)
+  const [editingTag, setEditingTag] = useState(false)
+  const [isTagBookmarked, setIsTagBookmarked] = useState(false)
+  const [handId, setHandId] = useState()
 
   const onOpenReorderModal = () => {
     window.updateIsInSidebarBackdrop(true)
@@ -44,6 +54,51 @@ export const AnalyseTaggedHandsWrapper = (props: AnalyseTaggedHandsWrapperProps)
       screenName: GA_SCREEN_NAMES.ANALYSE_TAGGED_HANDS
     })
   }
+
+  const onClickHandId = (handId) => {
+    setHandId(handId)
+  }
+
+  const closeModal = () => {
+    window.updateIsInSidebarBackdrop(false)
+    setIsModalOpen(false)
+  }
+
+  const onUpdateIsEditingTag = () => {
+    window.updateIsInSidebarBackdrop(false)
+    setEditingTag(false)
+  }
+
+  const onCloseIsTagCreationErrorModalVisible = () => {
+    setIsTagCreationErrorModalVisible(false)
+  }
+
+  const onUpdateIsTagCreationErrorModalVisible = () => {
+    setIsTagCreationErrorModalVisible(true)
+  }
+
+  const handleSaveBookmark = (isBookMarked = false) => {
+    setIsTagBookmarked(isBookMarked)
+  }
+
+  const fetchAnalyzedTaggedHandsFilters = async (): Promise<AnalyzedTaggedHandsFilterResponse> => {
+    const payload = {
+      user_id: AppConfig.userId,
+      hand_type: selectedGameType === GAME_TYPES.CASH_GAME ? 'cash' : 'tour',
+      is_rival_hand: activeTab === 'rival_hands' ? true : false
+    }
+    const result = await Api.getAnalyzedTaggedHandsFilters(payload)
+    return result?.msg as AnalyzedTaggedHandsFilterResponse
+  }
+
+  const {
+    data,
+    isLoading: isDataLoading,
+    isFetching
+  } = useQuery<AnalyzedTaggedHandsFilterResponse>({
+    queryKey: [`analyzed-tagged-hands-filters-${selectedGameType}-${activeTab}`],
+    queryFn: fetchAnalyzedTaggedHandsFilters
+  })
 
   const handleWinnerData = (winnerData) => {
     setWinnerArray(winnerData)
@@ -92,15 +147,17 @@ export const AnalyseTaggedHandsWrapper = (props: AnalyseTaggedHandsWrapperProps)
                 ) : (
                   <Screen
                     {...props}
-                    tabKey={tabKey}
-                    isModalOpen={isModalOpen}
                     setIsWinnersSheetVisible={setIsWinnersSheetVisible}
-                    setIsModalOpen={setIsModalOpen}
                     selectedGameType={selectedGameType}
                     setSelectedGameType={setSelectedGameType}
                     onOpenReorderModal={onOpenReorderModal}
                     activeTab={activeTab}
                     handleWinnerData={handleWinnerData}
+                    isTagBookmarked={isTagBookmarked}
+                    onClickHandId={onClickHandId}
+                    setEditingTag={setEditingTag}
+                    isDataLoading={isDataLoading}
+                    data={data}
                   />
                 )
               }
@@ -109,6 +166,26 @@ export const AnalyseTaggedHandsWrapper = (props: AnalyseTaggedHandsWrapperProps)
         </Tab.Navigator>
         <WebModal isOpen={isWinnersSheetVisible} onClose={() => setIsWinnersSheetVisible(false)} shouldShowDeleteIcon={false}>
           <WinnersBottomSheet winnerArray={winnerArray} onClose={() => setIsWinnersSheetVisible(false)} />
+        </WebModal>
+        <WebModal title="Edit/Reorder Tags" isOpen={isModalOpen} headerStyles={webStyles.ExtendedHeader} onClose={closeModal}>
+          <ReorderModal data={data} closeModal={closeModal} isFetching={isFetching} selectedGameType={selectedGameType} />
+        </WebModal>
+        <WebModal isOpen={editingTag} onClose={onUpdateIsEditingTag} headerStyles={webStyles.ExtendedHeader} shouldShowDeleteIcon={false}>
+          <HandTaggingModal
+            editingTag={editingTag}
+            onUpdateIsTagCreationErrorModalVisible={onUpdateIsTagCreationErrorModalVisible}
+            handId={handId}
+            isTournament={selectedGameType === GAME_TYPES.TOURNAMENT}
+            onSaveBookmark={handleSaveBookmark}
+            onUpdateIsEditingTag={onUpdateIsEditingTag}
+          />
+        </WebModal>
+        <WebModal isOpen={isTagCreationErrorModalVisible} onClose={onCloseIsTagCreationErrorModalVisible} shouldShowDeleteIcon={false}>
+          <TagCreationErrorModal
+            onCloseIsTagCreationErrorModalVisible={onCloseIsTagCreationErrorModalVisible}
+            onOpenReorderModal={onOpenReorderModal}
+            selectedGameType={selectedGameType}
+          />
         </WebModal>
       </View>
     </>

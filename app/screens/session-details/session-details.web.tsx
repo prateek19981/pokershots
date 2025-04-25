@@ -463,7 +463,7 @@ export const SessionDetails: React.FC = () => {
   return (
     <>
       <ScrollView style={styles.mainContainer}>
-        <View style={{position: 'sticky', top: 0, zIndex: 9999}}>
+        <View style={{position: 'sticky', top: 0, zIndex: 1000000}}>
           <WebHeader title={'Sessions Details'} shouldSHowBackButton={true} />
 
         </View>
