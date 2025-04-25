@@ -25,6 +25,7 @@ export interface InfoBoxItemInterface {
 interface CustomInfoBoxProps {
   infoBoxes: Array<any>
   customInfoBoxesContainerStyle?: StyleProp<ViewStyle>
+  onBannerPress?: any
 }
 
 const InfoBoxItem = (props: InfoBoxItemInterface) => {
@@ -42,7 +43,7 @@ const InfoBoxItem = (props: InfoBoxItemInterface) => {
     isDecorator = false,
     valueStyling,
     onPress = () => {},
-    decoratorStyle={},
+    decoratorStyle = {},
     isDecorator2 = false
   } = props
 
@@ -79,7 +80,11 @@ const InfoBoxItem = (props: InfoBoxItemInterface) => {
       <View style={[webStyles.Content, { flex: 1 }]}>
         {isTopHand ? renderDeck() : <Text style={[webStyles.Value, valueStyling, customInfoBoxValueStyle]}>{value || '-'}</Text>}
         {isDecorator && <CustomImage source={getImage('info_box_decorator')} style={[webStyles.InfoBoxDecorator, decoratorStyle]} />}
-        {isDecorator2 && <View style={webStyles.svg}><SVGS.SessionsPlayed/></View>}
+        {isDecorator2 && (
+          <View style={webStyles.svg}>
+            <SVGS.SessionsPlayed />
+          </View>
+        )}
       </View>
     </CustomTouchableOpacity>
   )
@@ -110,7 +115,7 @@ const RenderItem = ({ item, onPress = () => {}, onPressBanner = () => {}, isTour
     return (
       item.showBanner && (
         <DetailCardBanner
-          bannerTitle={item?.bannerTitle}
+          bannerTitle={item?.bannerTitle || item?.bannertitle}
           bannerSubTitle={item?.bannerSubTitle}
           bannerImage={getImage(item?.bannerImage)}
           showCheckoutButtonInBanner={item?.showCheckoutButtonInBanner}

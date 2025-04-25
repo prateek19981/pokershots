@@ -19,6 +19,10 @@ export const styles = StyleSheet.create({
     position: 'relative'
   } as ViewStyle,
 
+  ContainerWebInBanner: {
+    marginTop: 50
+  },
+
   DisabledHandReplayStyle: {
     opacity: 0.5
   },
