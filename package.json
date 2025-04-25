@@ -63,13 +63,12 @@
     "react-native-tab-view": "3.5.2",
     "react-native-web": "0.19.0",
     "zustand": "5.0.1",
-    "lottie-react-native": "7.0.0",
-    "@dotlottie/react-player": "^1.6.19"
+    "plotline-engage": "4.7.8"
   },
   "dependencies": {
     "@baazi-games/js-api-services": "^0.1.143",
     "@baazi-games/js-common-utils": "^0.2.42",
-    "@baazi-games/rn-components-swipe-modal": "^0.2.10",
+    "@baazi-games/rn-components-swipe-modal": "0.2.10",
     "@baazi-games/rn-icomoon": "^0.0.9",
     "@baazi-games/rn-utils-device": "^0.3.6",
     "@baazi-games/rn-utils-images": "^0.2.1",
@@ -88,6 +87,8 @@
     "@rneui/base": "4.0.0-rc.8",
     "@shopify/flash-list": "1.7.0",
     "@tanstack/react-query": "5.61.5",
+    "lottie-react-native": "7.0.0",
+    "@dotlottie/react-player": "^1.6.19",
     "axios": "1.7.9",
     "centrifuge": "5.3.4",
     "deprecated-react-native-prop-types": "5.0.0",
