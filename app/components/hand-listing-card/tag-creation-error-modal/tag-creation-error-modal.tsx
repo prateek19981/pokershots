@@ -12,7 +12,14 @@ import { SVGS } from '@poker-shots/assets'
 import { makeStyles } from './tag-creation-error-modal.styles'
 
 // Constants
-import { HEADING, SUB_HEADING, CANCEL_BUTTON_TEXT, REMOVE_BUTTON_TEXT, SUB_HEADING_GAME_TABLE, OKAY_BUTTON_TEXT } from './tag-creation-error-modal.constants'
+import {
+  HEADING,
+  SUB_HEADING,
+  CANCEL_BUTTON_TEXT,
+  REMOVE_BUTTON_TEXT,
+  SUB_HEADING_GAME_TABLE,
+  OKAY_BUTTON_TEXT
+} from './tag-creation-error-modal.constants'
 import { ScreensMap } from '../../../constants/routes.constants'
 import { AnalyzedTaggedHandsFilterResponse, GAME_TYPES } from '../../../screens/analyse-tagged-hands/analyse-tagged-hands.props'
 import { useQuery } from '@tanstack/react-query'
@@ -21,7 +28,9 @@ interface TagCreationErrorModalProps {
   onUpdateIsTagCreationErrorModalVisible?: (value: boolean) => void
   isTagCreationErrorModalVisible?: boolean
   selectedGameType?: string
+  onCloseIsTagCreationErrorModalVisible?: () => void
   isDarkTheme?: boolean
+  onOpenReorderModal?: () => void
 }
 
 export const TagCreationErrorModal: React.FC<TagCreationErrorModalProps> = (props) => {
@@ -45,11 +54,11 @@ export const TagCreationErrorModal: React.FC<TagCreationErrorModalProps> = (prop
   })
 
   const handleClose = () => {
-    onUpdateIsTagCreationErrorModalVisible(false)
+    onUpdateIsTagCreationErrorModalVisible?.(false)
   }
 
   const handleRemoveClick = () => {
-    onUpdateIsTagCreationErrorModalVisible(false)
+    onUpdateIsTagCreationErrorModalVisible?.(false)
     navigation.navigate(ScreensMap.EditDeleteTags.name, { data, isLoading, isFetching })
   }
 
@@ -57,13 +66,11 @@ export const TagCreationErrorModal: React.FC<TagCreationErrorModalProps> = (prop
     <Modal visible={!!isTagCreationErrorModalVisible} animationType="slide" transparent onRequestClose={handleClose}>
       <View style={styles.ModalContainer}>
         <View style={styles.ModalContent}>
-          {!isDarkTheme
-            ? (
-              <View style={styles.ModalHeader}>
-                <SVGS.HandTagInfoIcon />
-              </View>
-            )
-            : null}
+          {!isDarkTheme ? (
+            <View style={styles.ModalHeader}>
+              <SVGS.HandTagInfoIcon />
+            </View>
+          ) : null}
           <View style={styles.InfoContainer}>
             <Text style={styles.Heading}>{HEADING}</Text>
             <View style={isDarkTheme ? styles.SubHeadingContainer : {}}>
@@ -71,22 +78,20 @@ export const TagCreationErrorModal: React.FC<TagCreationErrorModalProps> = (prop
             </View>
           </View>
           <View style={styles.ButtonContainer}>
-            {isDarkTheme
-              ? (
-                <CustomTouchableOpacity style={styles.OkayButton} onPress={handleClose}>
-                  <Text style={styles.OkayButtonText}>{OKAY_BUTTON_TEXT}</Text>
+            {isDarkTheme ? (
+              <CustomTouchableOpacity style={styles.OkayButton} onPress={handleClose}>
+                <Text style={styles.OkayButtonText}>{OKAY_BUTTON_TEXT}</Text>
+              </CustomTouchableOpacity>
+            ) : (
+              <>
+                <CustomTouchableOpacity style={styles.CancelButton} onPress={handleClose}>
+                  <Text style={styles.CancelButtonText}>{CANCEL_BUTTON_TEXT}</Text>
                 </CustomTouchableOpacity>
-              )
-              : (
-                <>
-                  <CustomTouchableOpacity style={styles.CancelButton} onPress={handleClose}>
-                    <Text style={styles.CancelButtonText}>{CANCEL_BUTTON_TEXT}</Text>
-                  </CustomTouchableOpacity>
-                  <CustomTouchableOpacity style={styles.RemoveButton} onPress={handleRemoveClick}>
-                    <Text style={styles.RemoveButtonText}>{REMOVE_BUTTON_TEXT}</Text>
-                  </CustomTouchableOpacity>
-                </>
-              )}
+                <CustomTouchableOpacity style={styles.RemoveButton} onPress={handleRemoveClick}>
+                  <Text style={styles.RemoveButtonText}>{REMOVE_BUTTON_TEXT}</Text>
+                </CustomTouchableOpacity>
+              </>
+            )}
           </View>
         </View>
       </View>
