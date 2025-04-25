@@ -149,15 +149,28 @@ export const AnalyseTaggedHands = (props) => {
     return analyzedTaggedHands
   }, [analyzedTaggedHandsList])
 
-  const totalHands = getAnalyzedTaggedHandsData.length
+  const totalHands = selectedFilter[0] ? getAnalyzedTaggedHandsData.length : 0
 
   const renderItem = useCallback(
     (tagsData, isTagsDataLoading) =>
       ({ item, index }): React.ReactElement => {
+        const isRivalHand = activeTab === 'rival_hands'
         const isLastItem = index === tagsData.length - 1
+
         if (!item) return <></>
         return (
-          <View style={isLastItem && !isTagsDataLoading ? styles.LastItemContainer : undefined}>
+          <View
+            style={
+              isLastItem &&
+              (!isTagsDataLoading
+                ? isRivalHand
+                  ? styles.RivalLastItemContainer
+                  : styles.LastItemContainer
+                : isRivalHand
+                ? styles.RivalLastItemContainer
+                : undefined)
+            }
+          >
             {activeTab !== 'rival_hands' ? (
               <HandListingCard
                 data={item}
