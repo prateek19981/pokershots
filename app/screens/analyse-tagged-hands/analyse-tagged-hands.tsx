@@ -268,46 +268,43 @@ export const AnalyseTaggedHands = (props) => {
     })
     setSelectedFilter(filter)
   }
-  if (!selectedFilter[0]) {
-    return <LoaderView />
-  } else {
-    return (
-      <>
-        <View style={styles.Container}>
-          {/* <ScreenHeader title={AnalyseTaggedHandsStatic.screenHeaderTitle} rightComponent={<ScreenHeaderRightComponent />} /> */}
-          <View style={styles.FilterContainer}>
-            {isLoading ? (
-              <LoaderView />
-            ) : (
-              <FilterComponent
-                filterItems={transformAnalyzedTaggedHandsFilters}
-                activeFilter={selectedFilter[0]}
-                onSelect={onFilterChange}
-                onGameTypeChange={updateGameType}
-                selectedGameType={selectedGameType}
-              />
-            )}
-          </View>
-          <View>{renderListHeaderComponent()}</View>
-          <CustomFlashList
-            estimatedItemSize={HAND_SESSION_ITEM_HEGHT}
-            data={getAnalyzedTaggedHandsData}
-            renderItem={renderItem(getAnalyzedTaggedHandsData, isDataLoading)}
-            onEndReached={onEndReachedHandListing}
-            onEndReachedThreshold={0.5}
-            keyExtractor={keyExtractor}
-            nestedScrollEnabled={true}
-            contentContainerStyle={styles.FlatListContainer}
-            ListFooterComponent={renderFooterComponent}
-          />
+
+  return (
+    <>
+      <View style={styles.Container}>
+        {/* <ScreenHeader title={AnalyseTaggedHandsStatic.screenHeaderTitle} rightComponent={<ScreenHeaderRightComponent />} /> */}
+        <View style={styles.FilterContainer}>
+          {isLoading ? (
+            <LoaderView />
+          ) : (
+            <FilterComponent
+              filterItems={transformAnalyzedTaggedHandsFilters}
+              activeFilter={selectedFilter[0]}
+              onSelect={onFilterChange}
+              onGameTypeChange={updateGameType}
+              selectedGameType={selectedGameType}
+            />
+          )}
         </View>
-        <SortingModal
-          ref={sortingModalRef}
-          sortCategoriesList={sortCategoriesList}
-          selectedSortCategory={selectedSortCategory}
-          updateSelectedSortCategory={updateSelectedSortCategory}
+        <View>{renderListHeaderComponent()}</View>
+        <CustomFlashList
+          estimatedItemSize={HAND_SESSION_ITEM_HEGHT}
+          data={getAnalyzedTaggedHandsData}
+          renderItem={renderItem(getAnalyzedTaggedHandsData, isDataLoading)}
+          onEndReached={onEndReachedHandListing}
+          onEndReachedThreshold={0.5}
+          keyExtractor={keyExtractor}
+          nestedScrollEnabled={true}
+          contentContainerStyle={styles.FlatListContainer}
+          ListFooterComponent={renderFooterComponent}
         />
-      </>
-    )
-  }
+      </View>
+      <SortingModal
+        ref={sortingModalRef}
+        sortCategoriesList={sortCategoriesList}
+        selectedSortCategory={selectedSortCategory}
+        updateSelectedSortCategory={updateSelectedSortCategory}
+      />
+    </>
+  )
 }
