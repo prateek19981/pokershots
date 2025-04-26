@@ -29,7 +29,7 @@ interface IHandInfo {
 export const HandInfo: React.FC<IHandInfo> = (props) => {
   const { route = null, info = null, selectedSortCategory, screenName = '' } = props
   const { handData, selectedGameType, isRedirectFromBanner = false } = route?.params || info || {}
-  const { showChatbot } = useChatbotStore()
+  const { showChatbot, setShowChatbot } = useChatbotStore()
 
   const fetchHandInfoDetails = async (): Promise<HandInfoDetailsResponse> => {
     const bigBlind = handData?.bigBlind || handData?.big_blind
@@ -76,6 +76,7 @@ export const HandInfo: React.FC<IHandInfo> = (props) => {
             paramsToPass={{ hand_id: handData?.handId, user_id: AppConfig.userId, model_type: 'bedrock' }}
             initialUrl={'/v1/ask-baazi/stream-request'}
             selectedGameType={selectedGameType}
+            setShowChatbot={setShowChatbot}
           />
         </View>
       )}

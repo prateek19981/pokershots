@@ -36,7 +36,8 @@ export const AskBaaziScreen: React.FC<Props> = ({
   route,
   initialUrl = '/v2/sensei/home-options',
   paramsToPass = undefined,
-  selectedGameType
+  selectedGameType,
+  setShowChatbot = () => {}
 }) => {
   const navigation = useNavigation()
   const { query = {} } = route?.params ?? {}
@@ -66,6 +67,11 @@ export const AskBaaziScreen: React.FC<Props> = ({
 
   const goBack = useCallback(() => {
     i = 0
+    if (getIsWeb())
+    {
+      setShowChatbot(false)
+      return
+    }
     navigation.goBack()
   }, [])
 
@@ -108,7 +114,7 @@ export const AskBaaziScreen: React.FC<Props> = ({
             <IconHeader
               onPress={goBack}
               icon={'header-back'}
-              size={34}
+              size={getIsWeb() ? 16 : 34}
               color="white"
               style={styles.IconBack}
               hitSlop={styles.IconBackHitSlop}
@@ -117,7 +123,7 @@ export const AskBaaziScreen: React.FC<Props> = ({
           <PlatformLottieView
             source={require('../../assets/animations/sensei.json')}
             autoPlay
-            style={!getIsWeb()?{ width: 90, height: 90, position: 'absolute', top: 160, right: 28, zIndex: 99999 }:{width: 65, height: 65, position: 'absolute', top: 126, right: 23, zIndex: 99999}}/>
+            style={!getIsWeb() ? { width: 90, height: 90, position: 'absolute', top: 160, right: 28, zIndex: 99999 } : {width: 65, height: 65, position: 'absolute', top: 126, right: 23, zIndex: 99999}}/>
           <ImageBackground source={getImage('sensei_banner')} style={styles.background} resizeMode="stretch" />
         </View>
       ) : (

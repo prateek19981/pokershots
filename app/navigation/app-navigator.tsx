@@ -95,7 +95,7 @@ const EmptyComponent = () => null
 
 const TabNavigator = () => {
   const { showMoreFilterModal, setShowMoreFilterModal } = useFilterStore()
-  const { showChatbot } = useChatbotStore()
+  const { showChatbot, setShowChatbot } = useChatbotStore()
   const marginBottom = {
     bottom: Device.isAndroid ? 24 : 20
   }
@@ -211,7 +211,7 @@ const TabNavigator = () => {
 
       {Device.isWeb && showChatbot && (
         <View style={styles.Chatbot}>
-          <AskBaaziScreen />
+          <AskBaaziScreen setShowChatbot={setShowChatbot}/>
         </View>
       )}
     </>
