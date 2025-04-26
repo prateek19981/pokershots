@@ -23,6 +23,7 @@ import { AskBaaziScreen } from '../screens/ask-baazi/ask-baazi'
 import { PortalProvider } from '@gorhom/portal'
 import { createGAEvent, GA_EVENT_NAMES } from '../utils/ga-events'
 import LottieView from 'lottie-react-native'
+import PlatformLottieView from '../components/platform-aware-lottie/PlatformLottie'
 
 // Bottom Tab Navigator
 const Tab = createBottomTabNavigator()
@@ -80,13 +81,10 @@ export const FloatingHelpButton = ({ marginBottom, screenName = '' }) => {
       }}
     >
       <View style={styles.helpButtonIcon}>
-        <LottieView
+        <PlatformLottieView
           source={require('../assets/animations/overview_logo.json')}
           ref={animationRef}
-          autoPlay
-          loop={false}
-          style={{ width: 90, height: 90 }}
-        />
+          autoPlay/>
       </View>
       {Device.isWeb && <Text style={styles.helpButtonText}>Sensei</Text>}
     </CustomTouchableOpacity>
@@ -315,7 +313,9 @@ export const RootRoutes = () => {
     }
     if (authToken || !Device.isWeb) {
       initialise()
+
     }
+
   }, [])
 
   if (appLoaded) {
