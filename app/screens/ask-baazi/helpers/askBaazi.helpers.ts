@@ -80,12 +80,12 @@ export const generateMessagesToAdd = async ({
       ? createChatData(selectedItemDetails?.onSelectionProps, SENDER_TYPE.user, selectedItemDetails)
       : null
 
-    if (apiResponse?.response?.data?.next_url === '/v1/sensei/analyze-tag-hands') {
+    if (apiResponse?.response?.data?.next_url === '/v2/sensei/analyze-tag-hands') {
       const nextProps = apiResponse?.response?.data?.records?.map((record) => record)
       setHandHistoryData(nextProps)
     }
 
-    if (urlToCall === '/v1/sensei/analyze-tag-hands') {
+    if (urlToCall === '/v2/sensei/analyze-tag-hands') {
       setSelectedTag(apiResponse?.response?.data?.title)
       setShowChatbotHandHistoryModal(true)
       return selectedProps ? [selectedProps] : []

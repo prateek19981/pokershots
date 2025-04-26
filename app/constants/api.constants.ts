@@ -19,7 +19,7 @@ export const API_PATH = {
   GET_PROFIT_LOSS: '/v1/profit-loss/graph',
   GET_PROFIT_LOSS_TOURNAMENT: '/v1/tournament/profit-loss/graph',
   GET_HANDS_HISTORY: '/cashgame/v3/handhistory',
-  GET_BOTTOM_SHEET_HANDS_LIST: 'v1/sensei/analyze-tag-hands',
+  GET_BOTTOM_SHEET_HANDS_LIST: 'v2/sensei/analyze-tag-hands',
   TOURNAMENT_DATA: '/v2/tournament/winner-details',
   SEARCH_AND_COMPARE: '/v2/leaderboard/skill-score/search',
   GET_PERFORMANCE_BY_DEVICE: '/myperformance/v2/byenv/bydevice',

@@ -33,7 +33,7 @@ let i = 0
 // create a sample json that is expected and prefill with context value.
 export const AskBaaziScreen: React.FC<Props> = ({
   route,
-  initialUrl = '/v1/sensei/home-options',
+  initialUrl = '/v2/sensei/home-options',
   paramsToPass = undefined,
   selectedGameType
 }) => {
