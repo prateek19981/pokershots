@@ -24,20 +24,39 @@ import {
 import { styles } from './sidebar.styles'
 import { createGAEvent, GA_EVENT_NAMES } from '../../utils/ga-events'
 
-const Sidebar: React.FC = () => {
+interface SidebarProps {
+  preSelectedItem?: string
+  preSelectedSection?: string
+  preExpanded?: Record<string, boolean>
+}
+
+const Sidebar: React.FC<SidebarProps> = (props) => {
+
+  const { preSelectedItem, preSelectedSection, preExpanded } = props
+
   const navigation = useNavigation()
-  const [expanded, setExpanded] = useState<Record<string, boolean>>({
-    [DEFAULT_SCREEN.section]: false
-  })
+  const [expanded, setExpanded] = useState<Record<string, boolean>>({ [DEFAULT_SCREEN.section]: false, ...props.preExpanded })
   const [selectedItem, setSelectedItem] = useState<string>(DEFAULT_SCREEN.title)
   const [selectedSection, setSelectedSection] = useState<string>(DEFAULT_SCREEN.section)
-  const [isInBackdrop, setIsInBackdrop] = useState<string>(false)
+  const [isInBackdrop, setIsInBackdrop] = useState<boolean>(false)
 
   useEffect(() => {
     window.updateIsInSidebarBackdrop = (backDropCondition) => {
       setIsInBackdrop(backDropCondition)
     }
   }, [])
+
+  useEffect(() => {
+    if (preSelectedItem) {
+      setSelectedItem(preSelectedItem)
+    }
+    if (preSelectedSection) {
+      setSelectedSection(preSelectedSection)
+    }
+    if (preExpanded) {
+      setExpanded(preExpanded)
+    }
+  }, [preSelectedItem, preSelectedSection, preExpanded])
 
   useEffect(() => {
     if (DEFAULT_SCREEN.navigationParams) {
@@ -111,10 +130,10 @@ const Sidebar: React.FC = () => {
 
                 {isExpanded && (
                   <View style={styles.submenuContainer}>
-                    {section.items?.map((item,index) => (
+                    {section.items?.map((item, index) => (
                       <TouchableOpacity
                         key={item.title}
-                        style={[getSubmenuItemStyles(selectedItem === item.title),index === 0 && {marginTop: 12}]}
+                        style={[getSubmenuItemStyles(selectedItem === item.title), index === 0 && {marginTop: 12}]}
                         onPress={() => {
                           createGAEvent(GA_EVENT_NAMES.SIDEBAR_SUBMENU_ITEM_CLICKED, { value: item.title })
                           handleNavigation(item, section.section)

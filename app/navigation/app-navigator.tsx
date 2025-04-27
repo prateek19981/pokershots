@@ -253,11 +253,30 @@ export const getPokerShotStack = (PokerStack): JSX.Element => (
 export const AppNavigator = ({ initPokerStack }: { initPokerStack: boolean }) => {
   const navigation = useNavigation()
   const { showChatbot } = useChatbotStore()
+  const [screenName, setScreenName] = useState('')
+
+  useEffect(() => {
+    if (Device.isWeb) {
+      const params = new URLSearchParams(window.location.search)
+      const screenNameFromUrl = params.get('screenName') || ''
+      if (screenNameFromUrl) {
+        setScreenName(screenNameFromUrl)
+        navigation.navigate(screenNameFromUrl)
+      }
+    }
+  }, [])
 
   return (
     <View style={[styles.rootContainer, Platform.OS === 'web' && styles.webContainer]}>
       <View style={styles.mainContainer}>
-        {Platform.OS === 'web' && <Sidebar />}
+        {
+          Platform.OS === 'web' &&
+          <Sidebar
+            preSelectedItem={screenName === 'AnalyseTaggedHandsScreen' ? 'Analyse Tagged Hands' : ''}
+            preSelectedSection={screenName === 'AnalyseTaggedHandsScreen' ? 'Study Zone' : ''}
+            preExpanded={screenName === 'AnalyseTaggedHandsScreen' ? {'Study Zone': true} : {}}
+          />
+        }
         {/* {Platform.OS === 'web' && !showChatbot && <FloatingHelpButton  marginBottom={100} />}
         {Device.isWeb && showChatbot && (
           <View style={styles.Chatbot}>
@@ -287,25 +306,9 @@ export const AppNavigator = ({ initPokerStack }: { initPokerStack: boolean }) =>
 // App Entry Point
 export const RootRoutes = () => {
   const [appLoaded, setAppLoaded] = useState(false)
-  const [token, setToken] = useState('')
+
   useFonts(fontSources)
 
-  const handleAuthTokenEvent = (event) => {
-    if (event.data !== 'undefined' && event.data.authToken) {
-      localStorage.setItem('authToken', event.data.authToken)
-      setToken(event.data.authToken)
-    }
-  }
-
-  useEffect(() => {
-    if (Device.isWeb) {
-      window.addEventListener('message', handleAuthTokenEvent)
-    }
-
-    return () => {
-      window.removeEventListener('message', handleAuthTokenEvent)
-    }
-  }, [])
   let authToken = ''
 
   useEffect(() => {
@@ -313,7 +316,6 @@ export const RootRoutes = () => {
       const params = new URLSearchParams(window.location.search)
       authToken = params.get('authToken') || ''
       localStorage.setItem('authToken', authToken)
-      setToken(authToken)
     }
 
     const initialise = async () => {
