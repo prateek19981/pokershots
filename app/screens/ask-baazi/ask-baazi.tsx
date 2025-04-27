@@ -37,7 +37,7 @@ export const AskBaaziScreen: React.FC<Props> = ({
   initialUrl = '/v2/sensei/home-options',
   paramsToPass = undefined,
   selectedGameType,
-  setShowChatbot = () => {}
+  setShowChatbot = (p0: boolean) => {}
 }) => {
   const navigation = useNavigation()
   const { query = {} } = route?.params ?? {}
@@ -103,13 +103,13 @@ export const AskBaaziScreen: React.FC<Props> = ({
       return <></>
     }
   }, [messages.length])
+  console.log({messages})
 
   return (
     <View style={styles.Container}>
       {i === 0 ? (
         <View>
           <CustomTouchableOpacity style={[{ position: 'absolute', zIndex: 99999999, top: 50, left: 12 }, getIsWeb() && {transform: [{ rotate: '270deg'}, {translateX: 136}, {translateY: 124}], right: 10, padding: 10}]}>
-            {' '}
             {/* <ScreenHeader title={'Sensei'} /> */}
             <IconHeader
               onPress={goBack}
@@ -152,7 +152,7 @@ export const AskBaaziScreen: React.FC<Props> = ({
           <Text style={styles.BackButtonText}>{TRANSLATIONS.ASK_BAAZI.back_to_menu}</Text>
         </CustomTouchableOpacity>
       </View> */}
-      {!isWeb() && showChatbotHandHistoryModal && <HandListingCardsModal onChatItemClick={onChatItemClick} />}
+      {showChatbotHandHistoryModal && <HandListingCardsModal onChatItemClick={onChatItemClick} />}
     </View>
   )
 }
