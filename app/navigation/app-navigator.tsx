@@ -14,7 +14,7 @@ import { AppConfig } from '@poker-shots/services'
 import { GestureHandlerRootView } from 'react-native-gesture-handler'
 import { CustomTouchableOpacity, DateRangeSelector, MoreInfoModal, useFilterStore } from '../components'
 import { StackParamList } from './app-navigator.props'
-import { Device } from '@poker-shots/utils'
+import { Device, getIsWeb } from '@poker-shots/utils'
 import { SVGS } from '../assets/svgs'
 import Sidebar from './sidebar'
 import { useChatbotStore } from '../store/chatbot-store'
@@ -81,6 +81,7 @@ export const FloatingHelpButton = ({ marginBottom, screenName = '' }) => {
       }}
     >
       <View style={styles.helpButtonIcon}>
+
         <PlatformLottieView
           source={require('../assets/animations/overview_logo.json')}
           ref={animationRef}
@@ -269,6 +270,15 @@ export const AppNavigator = ({ initPokerStack }: { initPokerStack: boolean }) =>
           {initPokerStack && getPokerShotStack(Stack)}
         </Stack.Navigator>
         {Platform.OS !== 'web' && <MoreInfoModal />}
+        {<FloatingHelpButton marginBottom={undefined} />}
+
+        {Device.isWeb && showChatbot && (
+          <View style={styles.Chatbot}>
+            <AskBaaziScreen
+              initialUrl={'/v1/ask-baazi/stream-request'}
+            />
+          </View>
+        )}
       </View>
     </View>
   )
@@ -315,7 +325,6 @@ export const RootRoutes = () => {
       initialise()
 
     }
-
   }, [])
 
   if (appLoaded) {
