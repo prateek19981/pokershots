@@ -269,7 +269,14 @@ export const AppNavigator = ({ initPokerStack }: { initPokerStack: boolean }) =>
   return (
     <View style={[styles.rootContainer, Platform.OS === 'web' && styles.webContainer]}>
       <View style={styles.mainContainer}>
-        {Platform.OS === 'web' && <Sidebar />}
+        {
+          Platform.OS === 'web' &&
+          <Sidebar
+            preSelectedItem={screenName === 'AnalyseTaggedHandsScreen' ? 'Analyse Tagged Hands' : ''}
+            preSelectedSection={screenName === 'AnalyseTaggedHandsScreen' ? 'Study Zone' : ''}
+            preExpanded={screenName === 'AnalyseTaggedHandsScreen' ? {'Study Zone': true} : {}}
+          />
+        }
         {Platform.OS === 'web' && !showChatbot && <FloatingHelpButton  marginBottom={100} />}
         {Device.isWeb && showChatbot && (
           <View style={styles.Chatbot}>
