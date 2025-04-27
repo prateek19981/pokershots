@@ -255,6 +255,17 @@ export const getPokerShotStack = (PokerStack): JSX.Element => (
 export const AppNavigator = ({ initPokerStack }: { initPokerStack: boolean }) => {
   const navigation = useNavigation()
   const { showChatbot, setShowChatbot } = useChatbotStore()
+  const [screenName, setScreenName] = useState('')
+  useEffect(() => {
+    if (Device.isWeb) {
+      const params = new URLSearchParams(window.location.search)
+      const screenNameFromUrl = params.get('screenName') || ''
+      if (screenNameFromUrl) {
+        setScreenName(screenNameFromUrl)
+        navigation.navigate(screenNameFromUrl)
+      }
+    }
+  }, [])
   return (
     <View style={[styles.rootContainer, Platform.OS === 'web' && styles.webContainer]}>
       <View style={styles.mainContainer}>
