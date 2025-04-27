@@ -288,25 +288,9 @@ export const AppNavigator = ({ initPokerStack }: { initPokerStack: boolean }) =>
 // App Entry Point
 export const RootRoutes = () => {
   const [appLoaded, setAppLoaded] = useState(false)
-  const [token, setToken] = useState('')
+
   useFonts(fontSources)
 
-  const handleAuthTokenEvent = (event) => {
-    if (event.data !== 'undefined' && event.data.authToken) {
-      localStorage.setItem('authToken', event.data.authToken)
-      setToken(event.data.authToken)
-    }
-  }
-
-  useEffect(() => {
-    if (Device.isWeb) {
-      window.addEventListener('message', handleAuthTokenEvent)
-    }
-
-    return () => {
-      window.removeEventListener('message', handleAuthTokenEvent)
-    }
-  }, [])
   let authToken = ''
 
   useEffect(() => {
@@ -314,7 +298,6 @@ export const RootRoutes = () => {
       const params = new URLSearchParams(window.location.search)
       authToken = params.get('authToken') || ''
       localStorage.setItem('authToken', authToken)
-      setToken(authToken)
     }
 
     const initialise = async () => {
