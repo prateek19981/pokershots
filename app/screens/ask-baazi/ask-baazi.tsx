@@ -109,7 +109,7 @@ export const AskBaaziScreen: React.FC<Props> = ({
     <View style={styles.Container}>
       {i === 0 ? (
         <View>
-          <CustomTouchableOpacity style={[{ position: 'absolute', zIndex: 99999999, top: 50, left: 12 }, getIsWeb() && {transform: [{ rotate: '270deg'}, {translateX: 136}, {translateY: 124}], right: 10, padding: 10}]}>
+          <CustomTouchableOpacity style={[{ position: 'absolute', zIndex: 99999999, top: 50, left: 12 }, getIsWeb() && {transform: [{ rotate: '270deg'}, {translateX: 184}, {translateY: 148}], right: 10, padding: 10}]}>
             {/* <ScreenHeader title={'Sensei'} /> */}
             <IconHeader
               onPress={goBack}
@@ -123,7 +123,7 @@ export const AskBaaziScreen: React.FC<Props> = ({
           <PlatformLottieView
             source={require('../../assets/animations/sensei.json')}
             autoPlay
-            style={!getIsWeb() ? { width: 90, height: 90, position: 'absolute', top: 160, right: 28, zIndex: 99999 } : {width: 65, height: 65, position: 'absolute', top: 126, right: 23, zIndex: 99999}}/>
+            style={!getIsWeb() ? { width: 90, height: 90, position: 'absolute', top: 160, right: 28, zIndex: 99999 } : {width: 65, height: 65, position: 'absolute', top: 128, right: 30, zIndex: 99999}}/>
           <ImageBackground source={getImage('sensei_banner')} style={styles.background} resizeMode="stretch" />
         </View>
       ) : (
