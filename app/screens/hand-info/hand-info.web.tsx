@@ -10,6 +10,7 @@ import { HandInfoDetailsResponse } from '../../types/hand-info-details.type'
 import { FloatingHelpButton } from '../../navigation/app-navigator'
 import { useChatbotStore } from '../../store/chatbot-store'
 import { AskBaaziScreen } from '../ask-baazi'
+import { getIsWeb } from '@poker-shots/utils'
 interface IHandInfo {
   route?: {
     params: {
@@ -70,7 +71,7 @@ export const HandInfo: React.FC<IHandInfo> = (props) => {
     <View style={[styles.ContainerWeb, isRedirectFromBanner && styles.ContainerWebInBanner]}>
       <FloatingHelpButton marginBottom={100} screenName={screenName} />
       <HandInfoNavigator tagsDetails={tagsDetails} handInfoDetails={data?.[0]} screenName={screenName} />
-      {showChatbot && (
+      {showChatbot && !getIsWeb() && (
         <View style={styles.Chatbot}>
           <AskBaaziScreen
             paramsToPass={{ hand_id: handData?.handId, user_id: AppConfig.userId, model_type: 'bedrock' }}
