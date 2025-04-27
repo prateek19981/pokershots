@@ -33,7 +33,7 @@ export const makeStyles = (isRit: boolean) =>
       width: '100%',
       // Add these properties to create padding for the border
       borderBottomWidth: 0, // Remove the original border
-      position: 'relative', // For positioning the pseudo-border
+      position: 'relative' // For positioning the pseudo-border
     } as ViewStyle,
     CardContainerBorder: {
       position: 'absolute',
@@ -41,14 +41,14 @@ export const makeStyles = (isRit: boolean) =>
       left: 8, // 8px padding from left
       right: 8, // 8px padding from right
       height: 0.5, // Same as the original borderBottomWidth
-      backgroundColor: colors.palette.greyD3D, // Same as the original borderColor
+      backgroundColor: colors.palette.greyD3D // Same as the original borderColor
     } as ViewStyle,
 
     CardContainerLastItem: {
       marginHorizontal: 16,
       paddingVertical: 16,
       backgroundColor: colors.cardViewBackgroundColor,
-      position: 'relative',
+      position: 'relative'
     } as ViewStyle,
 
     HeaderContainer: {
@@ -189,8 +189,8 @@ export const makeStyles = (isRit: boolean) =>
       borderRadius: 4,
       height: 16,
       marginBottom: 4,
-      justifyContent: 'center',
-      width: 48
+      justifyContent: 'center'
+      // width: 48
     } as ViewStyle,
 
     OverviewHeaderCard: {
