@@ -84,8 +84,10 @@ export const FloatingHelpButton = ({ marginBottom, screenName = '' }) => {
 
         <PlatformLottieView
           source={require('../assets/animations/overview_logo.json')}
-          ref={animationRef}
-          autoPlay/>
+
+          autoPlay
+          style={{height: 90, width: 90}}
+        />
       </View>
       {Device.isWeb && <Text style={styles.helpButtonText}>Sensei</Text>}
     </CustomTouchableOpacity>
@@ -210,11 +212,11 @@ const TabNavigator = () => {
 
       {currentTab === 'PokerShotHome' && <FloatingHelpButton marginBottom={marginBottom} screenName={currentTab} />}
 
-      {Device.isWeb && showChatbot && (
+      {/* {Device.isWeb && showChatbot && (
         <View style={styles.Chatbot}>
           <AskBaaziScreen setShowChatbot={setShowChatbot}/>
         </View>
-      )}
+      )} */}
     </>
   )
 }
@@ -252,33 +254,32 @@ export const getPokerShotStack = (PokerStack): JSX.Element => (
 // Navigator used by parent app
 export const AppNavigator = ({ initPokerStack }: { initPokerStack: boolean }) => {
   const navigation = useNavigation()
-  const { showChatbot } = useChatbotStore()
-
+  const { showChatbot, setShowChatbot } = useChatbotStore()
   return (
     <View style={[styles.rootContainer, Platform.OS === 'web' && styles.webContainer]}>
       <View style={styles.mainContainer}>
         {Platform.OS === 'web' && <Sidebar />}
-        {/* {Platform.OS === 'web' && !showChatbot && <FloatingHelpButton  marginBottom={100} />}
+        {Platform.OS === 'web' && !showChatbot && <FloatingHelpButton  marginBottom={100} />}
         {Device.isWeb && showChatbot && (
           <View style={styles.Chatbot}>
-            <AskBaaziScreen />
+            <AskBaaziScreen
+              setShowChatbot={setShowChatbot}
+            />
           </View>
-        )} */}
+        )}
         <DateRangeSelector />
         <Stack.Navigator screenOptions={{ headerShown: false }}>
           {Platform.OS !== 'web' && <Stack.Screen name="PokerShotMain" component={TabNavigator} />}
           {initPokerStack && getPokerShotStack(Stack)}
         </Stack.Navigator>
         {Platform.OS !== 'web' && <MoreInfoModal />}
-        {<FloatingHelpButton marginBottom={undefined} />}
+        {/* {<FloatingHelpButton marginBottom={undefined} />}
 
         {Device.isWeb && showChatbot && (
           <View style={styles.Chatbot}>
-            <AskBaaziScreen
-              initialUrl={'/v1/ask-baazi/stream-request'}
-            />
+            <AskBaaziScreen/>
           </View>
-        )}
+        )} */}
       </View>
     </View>
   )
