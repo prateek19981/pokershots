@@ -150,7 +150,7 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
       isEVchartClicked: isEvChart,
       onClickShrink,
       sessionEndTime,
-      tooltipLabelKey: 'game_Session'
+      tooltipLabelKey: 'game_session'
     })
     setIsExpanded(value)
   }
