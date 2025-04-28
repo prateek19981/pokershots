@@ -326,7 +326,10 @@ export const RootRoutes = () => {
       await initIcons()
       await AppConfig.init({ authToken: authToken })
       setAppLoaded(true)
+    }
+    if (authToken || !Device.isWeb) {
       initialise()
+
     }
   }, [])
 
