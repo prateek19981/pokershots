@@ -61,8 +61,8 @@ export const defaultFilterValues = {
 export const defaultDropDownFilterValue = {
   day: false,
   month: false,
-  six_months: false,
-  year: true
+  six_months: true,
+  year: false
 }
 
 export const defaultDropdownFilters = {
@@ -237,12 +237,7 @@ export const ChartSection = memo((props: ChartSectionProps) => {
             icon={''}
             filterDetails={dropdownFilter[chartName]}
             applyFilter={handleDropdownFilterChange}
-            customDropDownStyles={getIsWeb()
-              ? {position: 'relative',
-                top: 53,
-                right: 5,
-                width: 202}
-              : {}}
+            customDropDownStyles={getIsWeb() ? { position: 'relative', top: 53, right: 5, width: 202 } : {}}
           />
           <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.ContentContainer}>
             <View style={styles.FilterContainer}>
@@ -260,38 +255,34 @@ export const ChartSection = memo((props: ChartSectionProps) => {
         </View>
         <View style={styles.ChartContainer}>
           {chartTitle ? <Text style={styles.ChartTitle}>{filteredChartTitle}</Text> : null}
-          {horizontalChart
-            ? (
-              <CustomHorizontalBarChart
-                datasets={datasets}
-                labels={labels}
-                customChartConfig={customChartConfig}
-                showLegends
-                legendConfig={legendConfig}
-                isLoadingChart={isLoading}
-              />
-            )
-            : (
-              <CustomBarChart
-                datasets={filteredDatasets}
-                labels={labels}
-                customChartConfig={customChartConfig}
-                showLegends
-                legendConfig={legendConfig}
-                isLoadingChart={isLoading}
-                average={getFilteredAverage()}
-                chartName={chartName}
-              />
-            )}
-          {filteredChartDesc || (horizontalChart && chartDesc)
-            ? (
-              <View
-                style={[styles.FooterContainer, { backgroundColor: chartDescBackground ? chartDescBackground : colors.palette.orange678 }]}
-              >
-                <Text style={styles.FooterText}>{horizontalChart ? chartDesc : filteredChartDesc}</Text>
-              </View>
-            )
-            : null}
+          {horizontalChart ? (
+            <CustomHorizontalBarChart
+              datasets={datasets}
+              labels={labels}
+              customChartConfig={customChartConfig}
+              showLegends
+              legendConfig={legendConfig}
+              isLoadingChart={isLoading}
+            />
+          ) : (
+            <CustomBarChart
+              datasets={filteredDatasets}
+              labels={labels}
+              customChartConfig={customChartConfig}
+              showLegends
+              legendConfig={legendConfig}
+              isLoadingChart={isLoading}
+              average={getFilteredAverage()}
+              chartName={chartName}
+            />
+          )}
+          {filteredChartDesc || (horizontalChart && chartDesc) ? (
+            <View
+              style={[styles.FooterContainer, { backgroundColor: chartDescBackground ? chartDescBackground : colors.palette.orange678 }]}
+            >
+              <Text style={styles.FooterText}>{horizontalChart ? chartDesc : filteredChartDesc}</Text>
+            </View>
+          ) : null}
         </View>
       </View>
     </View>

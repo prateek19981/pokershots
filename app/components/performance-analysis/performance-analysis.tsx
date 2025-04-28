@@ -33,7 +33,7 @@ export const PerformanceAnalysis = () => {
   const { filterDetails, dropdownFilter } = useChartsFilterStore()
   const fetchGraphOrderData = async () => {
     try {
-      return await AsyncStorage.getItem(STORAGE_KEY) || ''
+      return (await AsyncStorage.getItem(STORAGE_KEY)) || ''
     } catch (error) {
       console.error('Error fetching graph order:', error)
       return ''
@@ -57,8 +57,8 @@ export const PerformanceAnalysis = () => {
     (chartName: string) => {
       if (dropdownFilter[chartName].day) return DURATION_FILTER_VALUES.day
       if (dropdownFilter[chartName].month) return DURATION_FILTER_VALUES.month
-      if (dropdownFilter[chartName].six_months) return DURATION_FILTER_VALUES.six_months
-      return DURATION_FILTER_VALUES.year
+      if (dropdownFilter[chartName].year) return DURATION_FILTER_VALUES.year
+      return DURATION_FILTER_VALUES.six_months
     },
     [dropdownFilter]
   )
@@ -241,11 +241,7 @@ export const PerformanceAnalysis = () => {
           renderItem={renderItem}
           contentContainerStyle={styles.ContentContainer}
         />
-        <ReorderModal
-          ref={reorderModalRef}
-          chartsList={data}
-          handleApplyReorder={handleApplyReorder}
-        />
+        <ReorderModal ref={reorderModalRef} chartsList={data} handleApplyReorder={handleApplyReorder} />
       </>
     </GestureHandlerRootView>
   )
