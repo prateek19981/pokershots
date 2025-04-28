@@ -16,6 +16,7 @@ interface IDetailCardBannerProps {
   customBannerTitleStyle?: StyleProp<TextStyle>
   customBannerSubTitleStyle?: StyleProp<TextStyle>
   customBannerImageStyle?: StyleProp<ImageStyle>
+  onPressBanner?: any
 }
 export const DetailCardBanner: React.FC<IDetailCardBannerProps> = (props) => {
   const {
@@ -32,27 +33,37 @@ export const DetailCardBanner: React.FC<IDetailCardBannerProps> = (props) => {
     isTournament = false
   } = props
   return (
-    <CustomTouchableOpacity style={[{ $$css: true, _: classes.BannerContainer }, {height: customBannerContainerHeight}]} onPress={onPressBanner}>
+    <CustomTouchableOpacity
+      style={[{ $$css: true, _: classes.BannerContainer }, { height: customBannerContainerHeight }]}
+      onPress={onPressBanner}
+    >
       <Image source={getImage('splash_icon')} style={styles.BannerDecoratorImage} />
-      <View style={[styles.BannerContentContainer, { $$css: true, _: !isTournament ? classes.BannerContentContainer : classes.BannerContentContainerTournament }]}>
+      <View
+        style={[
+          styles.BannerContentContainer,
+          { $$css: true, _: !isTournament ? classes.BannerContentContainer : classes.BannerContentContainerTournament }
+        ]}
+      >
         <View style={[styles.BannerContent, { $$css: true, _: classes.BannerContent }, customBannerContent]}>
-          { !isTournament
-            ? <View>
-              <Text style={[styles.BannerTitle, customBannerTitleStyle]}>Supreme Hand</Text>
-              <Text style={[styles.BannerSubTitle, customBannerSubTitleStyle]}>Won Big hand this week</Text>
+          {!isTournament ? (
+            <View>
+              <Text style={[styles.BannerTitle, customBannerTitleStyle]}>{bannerTitle}</Text>
+              <Text style={[styles.BannerSubTitle, customBannerSubTitleStyle]}>{bannerSubTitle}</Text>
             </View>
-            : <View style={{paddingVertical: 32}}>
+          ) : (
+            <View style={{ paddingVertical: 32 }}>
               <Text style={[styles.BannerSubTitle, customBannerSubTitleStyle]}>Best Tournament</Text>
               <Text style={[styles.BannerTitle, customBannerTitleStyle]}>ITM Main Event</Text>
-
-            </View>}
-          { !isTournament && <CustomTouchableOpacity style={[{ $$css: true, _: classes.BannerButton }, styles.BannerButton]}>
-            <Text style={styles.ButtonText}>View Details</Text>
-            <View style={styles.Navigate}>
-              <Icon name={'chevron-right'} size={20} style={styles.CheckoutIcon} color={colors.palette.blue04} />
             </View>
-          </CustomTouchableOpacity>}
-
+          )}
+          {!isTournament && (
+            <CustomTouchableOpacity style={[{ $$css: true, _: classes.BannerButton }, styles.BannerButton]} onPress={onPressBanner}>
+              <Text style={styles.ButtonText}>View Details</Text>
+              <View style={styles.Navigate}>
+                <Icon name={'chevron-right'} size={20} style={styles.CheckoutIcon} color={colors.palette.blue04} />
+              </View>
+            </CustomTouchableOpacity>
+          )}
         </View>
         <CustomImage source={bannerImage} style={[styles.BannerImage, customBannerImageStyle]} />
       </View>

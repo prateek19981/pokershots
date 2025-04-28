@@ -118,7 +118,7 @@ export const HandInfo: React.FC<IHandInfo> = (props) => {
   )
 
   const handleHandReplay = () => {
-    if (!isTournament){
+    if (!isTournament) {
       setFetchingReplayerData(true)
     }
   }
@@ -149,14 +149,15 @@ export const HandInfo: React.FC<IHandInfo> = (props) => {
           <SVGS.SenseiIcon />
           <Text style={styles.AskBaaziTitle}>Sensei</Text>
         </CustomTouchableOpacity>
-        <CustomTouchableOpacity style={[styles.Button, styles.ReplayHandButtonContainer, isTournament && styles.DisabledHandReplayStyle]} onPress={handleHandReplay}>
-          {fetchingReplayerData
-            ? (
-              <ActivityIndicator size={'small'} />
-            )
-            : (
-              <Icon name={'play-circle'} size={20} color={colors.palette.white} />
-            )}
+        <CustomTouchableOpacity
+          style={[styles.Button, styles.ReplayHandButtonContainer, isTournament && styles.DisabledHandReplayStyle]}
+          onPress={handleHandReplay}
+        >
+          {fetchingReplayerData ? (
+            <ActivityIndicator size={'small'} />
+          ) : (
+            <Icon name={'play-circle'} size={20} color={colors.palette.white} />
+          )}
           <Text style={styles.ReplayHandTitle}>Replay Hand</Text>
         </CustomTouchableOpacity>
       </View>

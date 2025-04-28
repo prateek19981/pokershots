@@ -38,7 +38,7 @@ export const TOURNAMENT_BANNER = {
 
 export const LAST_CARD_BANNER = {
   title: 'Won Mega Splash',
-  subTitle: "That's a mega win!",
+  subTitle: 'That\'s a mega win!',
   image: 'mega_splash'
 }
 export interface TournamentData {

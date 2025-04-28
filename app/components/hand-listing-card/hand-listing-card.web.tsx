@@ -128,10 +128,22 @@ export const HandListingCard = (props: HandListingCardProps): JSX.Element => {
     return result
   }
 
+  const onHandPlayPressed = () => {
+    if (!isTournament) {
+      setFetchingReplayerData(true)
+    }
+  }
+
   useEffect(() => {
     if (Object.keys(replayerData || {}).length) {
-      // pass replayerInfo into hand replayer
-      navigation.navigate('PokerTableReplayer', { handData: replayerData, isPokerShotsHandHistory: true, gameName: 'ring' })
+      // send event to desktop for replayer request
+      window.parent?.postMessage({
+        type: 'OPEN_EXT_WINDOW',
+        eventName: 'OPEN_HAND_REPLAYER',
+        eventParams: {
+          handData: replayerData
+        }
+      })
       setFetchingReplayerData(false)
       setReplayerData({})
     }
@@ -253,20 +265,16 @@ export const HandListingCard = (props: HandListingCardProps): JSX.Element => {
           />
 
           {/* Replay Hand Section */}
-          {showHandPlayIcon
-            ? (
-              <CustomTouchableOpacity hitSlop={HAND_HISTORY_HIT_SLOP} style={styles.HandPlayButton} >
-                {fetchingReplayerData
-                  ? (
-                    <ActivityIndicator size={'small'} />
-                  )
-                  : (
-                    <CustomImage source={getImage('session_listing_play_icon')} resizeMode="contain" style={styles.ReplayButtonIcon} />
-                  )}
-                <Text style={styles.ReplayText}>Replay Hand</Text>
-              </CustomTouchableOpacity>
-            )
-            : null}
+          {showHandPlayIcon ? (
+            <CustomTouchableOpacity hitSlop={HAND_HISTORY_HIT_SLOP} style={styles.HandPlayButton} onPress={onHandPlayPressed}>
+              {fetchingReplayerData ? (
+                <ActivityIndicator size={'small'} />
+              ) : (
+                <CustomImage source={getImage('session_listing_play_icon')} resizeMode="contain" style={styles.ReplayButtonIcon} />
+              )}
+              <Text style={styles.ReplayText}>Replay Hand</Text>
+            </CustomTouchableOpacity>
+          ) : null}
         </View>
       </CustomTouchableOpacity>
     )

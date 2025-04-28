@@ -142,15 +142,15 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     paddingHorizontal: 16,
     paddingVertical: 4,
-    flexDirection: 'row',
-    opacity: 0.5
+    flexDirection: 'row'
+    // opacity: 0.5
   } as ViewStyle,
 
   ReplayText: {
     color: colors.palette.white,
     marginLeft: 4,
-    fontSize: 12,
-    opacity: 0.5
+    fontSize: 12
+    // opacity: 0.5
   } as TextStyle,
 
   SplashText: {

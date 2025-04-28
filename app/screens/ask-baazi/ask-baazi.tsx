@@ -21,6 +21,7 @@ import { useChatbotHandHistoryModalStore } from '../../store/chatbot-store.ts'
 import { AppConfig } from '@poker-shots/services'
 import LottieView from 'lottie-react-native'
 import { IconHeader } from '../../components/icon-header'
+import PlatformLottieView from '../../components/platform-aware-lottie/PlatformLottie.tsx'
 interface Props {
   route?: ObjectType
   askQuery?: ObjectType
@@ -33,9 +34,10 @@ let i = 0
 // create a sample json that is expected and prefill with context value.
 export const AskBaaziScreen: React.FC<Props> = ({
   route,
-  initialUrl = '/v1/sensei/home-options',
+  initialUrl = '/v2/sensei/home-options',
   paramsToPass = undefined,
-  selectedGameType
+  selectedGameType,
+  setShowChatbot = (p0: boolean) => {}
 }) => {
   const navigation = useNavigation()
   const { query = {} } = route?.params ?? {}
@@ -65,6 +67,11 @@ export const AskBaaziScreen: React.FC<Props> = ({
 
   const goBack = useCallback(() => {
     i = 0
+    if (getIsWeb())
+    {
+      setShowChatbot(false)
+      return
+    }
     navigation.goBack()
   }, [])
 
@@ -96,27 +103,27 @@ export const AskBaaziScreen: React.FC<Props> = ({
       return <></>
     }
   }, [messages.length])
+  console.log({messages})
 
   return (
     <View style={styles.Container}>
       {i === 0 ? (
         <View>
-          <CustomTouchableOpacity style={{ position: 'absolute', zIndex: 99999999, top: 50, left: 12 }}>
+          <CustomTouchableOpacity style={[{ position: 'absolute', zIndex: 99999999, top: 50, left: 12 }, getIsWeb() && {transform: [{ rotate: '270deg'}, {translateX: 184}, {translateY: 148}], right: 10, padding: 10}]}>
             {/* <ScreenHeader title={'Sensei'} /> */}
             <IconHeader
               onPress={goBack}
               icon={'header-back'}
-              size={34}
+              size={getIsWeb() ? 16 : 34}
               color="white"
               style={styles.IconBack}
               hitSlop={styles.IconBackHitSlop}
             />
           </CustomTouchableOpacity>
-          <LottieView
+          <PlatformLottieView
             source={require('../../assets/animations/sensei.json')}
             autoPlay
-            style={{ width: 90, height: 90, position: 'absolute', top: 160, right: 28, zIndex: 99999 }}
-          />
+            style={!getIsWeb() ? { width: 90, height: 90, position: 'absolute', top: 160, right: 28, zIndex: 99999 } : {width: 65, height: 65, position: 'absolute', top: 128, right: 30, zIndex: 99999}}/>
           <ImageBackground source={getImage('sensei_banner')} style={styles.background} resizeMode="stretch" />
         </View>
       ) : (
@@ -145,7 +152,7 @@ export const AskBaaziScreen: React.FC<Props> = ({
           <Text style={styles.BackButtonText}>{TRANSLATIONS.ASK_BAAZI.back_to_menu}</Text>
         </CustomTouchableOpacity>
       </View> */}
-      {!isWeb() && showChatbotHandHistoryModal && <HandListingCardsModal onChatItemClick={onChatItemClick} />}
+      {showChatbotHandHistoryModal && <HandListingCardsModal onChatItemClick={onChatItemClick} />}
     </View>
   )
 }

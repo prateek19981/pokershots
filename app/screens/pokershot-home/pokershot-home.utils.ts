@@ -310,9 +310,10 @@ export const getCashInfoOverviewBoxDataCurrent = ({
   customInfoBoxContainerStyle,
   customBannerTitleStyle,
   customBannerSubTitleStyle,
-  customBannerImageStyle
-}) => [
-  [
+  customBannerImageStyle,
+  shouldShowBanner = false
+}) => {
+  const sessionCard = [
     {
       type: 'info-box',
       title: CASH_INFO_BOX.SESSIONS_PLAYED,
@@ -324,11 +325,11 @@ export const getCashInfoOverviewBoxDataCurrent = ({
       customInfoBoxValueStyle,
       customInfoBoxContainerStyle,
       isDecorator: false,
-      decoratorStyle: { width: 40, height: 20,position:'relative', top: 145 },
+      decoratorStyle: { width: 40, height: 20, position: 'relative', top: 145 },
       isDecorator2: true
     }
-  ],
-  [
+  ]
+  const middleCards =    [
     {
       type: 'info-box',
       title: CASH_INFO_BOX.TOP_HAND,
@@ -354,12 +355,12 @@ export const getCashInfoOverviewBoxDataCurrent = ({
       customInfoBoxValueStyle,
       customInfoBoxContainerStyle
     }
-  ],
-  [
+  ]
+  const rightCardSectionWithSupremeHand =    [
     {
       type: 'banner',
-      bannertitle: TOURNAMENT_BANNER.title,
-      bannerSubTitle: TOURNAMENT_BANNER.subTitle,
+      bannertitle: CURRENT_CARD_BANNER.title,
+      bannerSubTitle: CURRENT_CARD_BANNER.subTitle,
       bannerImage: CURRENT_CARD_BANNER.image,
       showCheckoutButtonInBanner: false,
       customBannerTitleStyle,
@@ -380,7 +381,25 @@ export const getCashInfoOverviewBoxDataCurrent = ({
       customInfoBoxContainerStyle
     }
   ]
-]
+  const rightCardSectionWithoutSupremeHand = [{
+    type: 'info-box',
+    title: CASH_INFO_BOX.WIN_RATE,
+    value: typeof data?.winRate === 'number' && data?.winRate !== 0 ? `${Math.round(data?.winRate)} BB` : '-',
+    width: '100%',
+    height: '100%',
+    backgroundColor: colors.palette.redFFC,
+    customInfoBoxTitleStyle,
+    customInfoBoxValueStyle,
+    customInfoBoxContainerStyle
+  }]
+
+  const basicCards = [sessionCard, middleCards]
+  return shouldShowBanner
+    ? [
+      ...basicCards,
+      rightCardSectionWithSupremeHand
+    ]
+    : [...basicCards, rightCardSectionWithoutSupremeHand]}
 
 export const getCashInfoOverviewBoxDataLast = ({
   data,
@@ -391,9 +410,10 @@ export const getCashInfoOverviewBoxDataLast = ({
   customInfoBoxContainerStyle,
   customBannerTitleStyle,
   customBannerSubTitleStyle,
-  customBannerImageStyle
-}) => [
-  [
+  customBannerImageStyle,
+  shouldShowBanner = false
+}) => {
+  const supremeCard = [
     {
       type: 'info-box',
       title: CASH_INFO_BOX.SESSIONS_PLAYED,
@@ -406,8 +426,36 @@ export const getCashInfoOverviewBoxDataLast = ({
       customInfoBoxContainerStyle,
       isDecorator2: true
     }
-  ],
-  [
+  ]
+  const middleCardsWithMegaSplash = [
+    {
+      type: 'info-box',
+      title: CASH_INFO_BOX.TOP_HAND,
+      value: data?.topHand?.player_cards,
+      width: '100%',
+      height: '45%',
+      chipContent: addPlusSign(kConverter(data?.topHand?.profit_loss), data?.topHand?.profit_loss),
+      isTopHand: true,
+      backgroundColor: colors.palette.green9B0,
+      customInfoBoxTitleStyle,
+      customInfoBoxValueStyle,
+      customInfoBoxContainerStyle
+    }
+    ,
+    {
+      type: 'info-box',
+      title: CASH_INFO_BOX.HANDS_PLAYED,
+      value: data?.totalHands === '0' ? '-' : `${data?.totalHands}`,
+      width: '100%',
+      height: '45%',
+      isDecorator: data?.totalHands === '0' ? false : true,
+      backgroundColor: colors.palette.yellowFAF,
+      customInfoBoxTitleStyle,
+      customInfoBoxValueStyle,
+      customInfoBoxContainerStyle
+    }
+  ]
+  const middleCardsWithoutMegaSplash = [
     {
       type: 'info-box',
       title: CASH_INFO_BOX.TOP_HAND,
@@ -421,9 +469,21 @@ export const getCashInfoOverviewBoxDataLast = ({
       customInfoBoxValueStyle,
       customInfoBoxContainerStyle
     }
-  ],
-  [
+  ]
+
+  const rightCardSectionWithMegaSplash = [
     {
+      type: 'banner',
+      bannertitle: LAST_CARD_BANNER.title,
+      bannerSubTitle: LAST_CARD_BANNER.subTitle,
+      bannerImage: LAST_CARD_BANNER.image,
+      showCheckoutButtonInBanner: false,
+      customBannerTitleStyle,
+      customBannerSubTitleStyle,
+      customBannerImageStyle,
+      height: '45%',
+      showBanner: true
+    }, {
       type: 'info-box',
       title: CASH_INFO_BOX.WIN_RATE,
       value: typeof data?.winRate === 'number' && data?.winRate !== 0 ? `${Math.round(data?.winRate)} BB` : '-',
@@ -433,22 +493,44 @@ export const getCashInfoOverviewBoxDataLast = ({
       customInfoBoxTitleStyle,
       customInfoBoxValueStyle,
       customInfoBoxContainerStyle
-    },
-    {
-      type: 'info-box',
-      title: CASH_INFO_BOX.HANDS_PLAYED,
-      value: data?.totalHands === '0' ? '-' : `${data?.totalHands}`,
-      width: '100%',
-      height: '45%',
-      isDecorator: data?.totalHands === '0' ? false : true,
-      backgroundColor: colors.palette.yellowFAF,
-      customInfoBoxTitleStyle,
-      customInfoBoxValueStyle,
-      customInfoBoxContainerStyle
-    }
+    }]
 
-  ]
-]
+  const rightCardSectionWithoutMegaSplash = [{
+    type: 'info-box',
+    title: CASH_INFO_BOX.WIN_RATE,
+    value: typeof data?.winRate === 'number' && data?.winRate !== 0 ? `${Math.round(data?.winRate)} BB` : '-',
+    width: '100%',
+    height: '45%',
+    backgroundColor: colors.palette.redFFC,
+    customInfoBoxTitleStyle,
+    customInfoBoxValueStyle,
+    customInfoBoxContainerStyle
+  },
+  {
+    type: 'info-box',
+    title: CASH_INFO_BOX.HANDS_PLAYED,
+    value: data?.totalHands === '0' ? '-' : `${data?.totalHands}`,
+    width: '100%',
+    height: '45%',
+    isDecorator: data?.totalHands === '0' ? false : true,
+    backgroundColor: colors.palette.yellowFAF,
+    customInfoBoxTitleStyle,
+    customInfoBoxValueStyle,
+    customInfoBoxContainerStyle
+  }]
+
+  return shouldShowBanner
+    ? [
+      supremeCard,
+      middleCardsWithMegaSplash,
+      rightCardSectionWithMegaSplash
+    ]
+    : [
+      supremeCard,
+      middleCardsWithoutMegaSplash,
+      rightCardSectionWithoutMegaSplash
+    ]
+}
 
 export const getCashInfoBoxData = (
   data: PlayerData | undefined,

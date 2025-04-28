@@ -10,24 +10,27 @@ import { HandInfoDetailsResponse } from '../../types/hand-info-details.type'
 import { FloatingHelpButton } from '../../navigation/app-navigator'
 import { useChatbotStore } from '../../store/chatbot-store'
 import { AskBaaziScreen } from '../ask-baazi'
+import { getIsWeb } from '@poker-shots/utils'
 interface IHandInfo {
   route?: {
     params: {
       handData?: any
       selectedGameType?: any
+      isRedirectFromBanner?: any
     }
   }
   info?: {
     handData?: any
     selectedGameType?: any
+    isRedirectFromBanner?: any
   }
   screenName?: string
 }
 
 export const HandInfo: React.FC<IHandInfo> = (props) => {
   const { route = null, info = null, selectedSortCategory, screenName = '' } = props
-  const { handData, selectedGameType } = route?.params || info || {}
-  const { showChatbot } = useChatbotStore()
+  const { handData, selectedGameType, isRedirectFromBanner = false } = route?.params || info || {}
+  const { showChatbot, setShowChatbot } = useChatbotStore()
 
   const fetchHandInfoDetails = async (): Promise<HandInfoDetailsResponse> => {
     const bigBlind = handData?.bigBlind || handData?.big_blind
@@ -62,14 +65,20 @@ export const HandInfo: React.FC<IHandInfo> = (props) => {
     },
     type: CHAT_TYPE.TEXT
   }
+  console.log('isRedirectFromBanner', isRedirectFromBanner)
 
   return (
-    <View style={styles.ContainerWeb}>
+    <View style={[styles.ContainerWeb, isRedirectFromBanner && styles.ContainerWebInBanner]}>
       <FloatingHelpButton marginBottom={100} screenName={screenName} />
       <HandInfoNavigator tagsDetails={tagsDetails} handInfoDetails={data?.[0]} screenName={screenName} />
-      {showChatbot && (
+      {showChatbot && !getIsWeb() && (
         <View style={styles.Chatbot}>
-          <AskBaaziScreen paramsToPass={{hand_id: handData?.handId, user_id: AppConfig.userId, model_type: 'bedrock'}} initialUrl={'/v1/ask-baazi/stream-request'} selectedGameType={selectedGameType}/>
+          <AskBaaziScreen
+            paramsToPass={{ hand_id: handData?.handId, user_id: AppConfig.userId, model_type: 'bedrock' }}
+            initialUrl={'/v1/ask-baazi/stream-request'}
+            selectedGameType={selectedGameType}
+            setShowChatbot={setShowChatbot}
+          />
         </View>
       )}
     </View>
