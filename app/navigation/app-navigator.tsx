@@ -262,7 +262,7 @@ export const AppNavigator = ({ initPokerStack }) => {
           />
         }
 
-        {Platform.OS === 'web' &&
+        {Platform.OS === 'web' && !showChatbot &&
           <View
             style={{ position: 'absolute', bottom: 100, right: 20, zIndex: 9999 }}
           >
