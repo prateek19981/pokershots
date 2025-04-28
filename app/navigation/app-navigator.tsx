@@ -307,9 +307,8 @@ export const RootRoutes = () => {
       await initIcons()
       await AppConfig.init({ authToken: authToken })
       setAppLoaded(true)
+      initialise()
     }
-
-    initialise()
   }, [])
 
   if (appLoaded) {
