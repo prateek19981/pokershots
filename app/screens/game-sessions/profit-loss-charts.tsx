@@ -12,6 +12,7 @@ import { styles } from './game-sessions.style'
 import { Text, View } from 'react-native'
 import { colors } from '@poker-shots/theme'
 import { createGAEvent, GA_EVENT_NAMES, GA_FILTER_NAME, GA_SCREEN_NAMES } from '../../utils/ga-events'
+import { getToolTipMessage } from './profit-loss-chart.helpers'
 
 export const ProfitLossChart = ({
   startDate,
@@ -30,7 +31,8 @@ export const ProfitLossChart = ({
   sessionEndTime,
   graphType,
   screenName = '',
-  filterName = ''
+  filterName = '',
+  tooltipLabelKey = ''
 }: {
   startDate?: string
   endDate?: string
@@ -49,6 +51,7 @@ export const ProfitLossChart = ({
   graphType?: string
   screenName?: string
   filterName?: string
+  tooltipLabelKey?: string
 }) => {
   const [isBB, toggleBB] = useState(false)
   const [type, switchType] = useState<keyof typeof ButtonTypes>(ButtonTypes.sessions)
@@ -96,7 +99,7 @@ export const ProfitLossChart = ({
   const dateRange = useMemo(() => {
     if (startDate && endDate) {
       return `${moment(startDate)?.format('DD MMM')} - ${
-        moment(endDate).isSame(moment(), 'day') ? 'Today' : moment(endDate)?.format('DD MMM\' YY')
+        moment(endDate).isSame(moment(), 'day') ? 'Today' : moment(endDate)?.format("DD MMM' YY")
       }`
     }
     return ''
@@ -167,7 +170,7 @@ export const ProfitLossChart = ({
       const evGraphData = datasets[1]?.data?.length === 0
       return !(avGraphData && evGraphData)
     }
-    if ( datasets.length === 1) {
+    if (datasets.length === 1) {
       return !(datasets[0]?.data?.length === 0)
     }
     return true
@@ -202,52 +205,49 @@ export const ProfitLossChart = ({
 
   const ChartComponent = useMemo(() => {
     const lineChartWidth = isExpanded ? Device.screenHeight : Device.screenWidth * Math.ceil(graphDataSet.labels.length / 10)
-    return isLoading
-      ? (
-        <ShimmerCardLoader />
-      )
-      : (
-        <View style={[styles.ChartHeaderContainer, isExpanded && styles.verticalHeader, isEvChartData && styles.evChartHeaderContainer]}>
-          <ProfitLossHeader
-            isShowTypeButton={isShowTypeButton}
-            isTournament={isTournament}
-            toggleBB={onBBToggle}
-            isBB={isBB}
-            type={type}
-            switchType={(v) => onSwitchChart(v)}
-            dateRange={dateRange}
-            shouldShowHandsLabel={shouldShowHandsLabel}
+    return isLoading ? (
+      <ShimmerCardLoader />
+    ) : (
+      <View style={[styles.ChartHeaderContainer, isExpanded && styles.verticalHeader, isEvChartData && styles.evChartHeaderContainer]}>
+        <ProfitLossHeader
+          isShowTypeButton={isShowTypeButton}
+          isTournament={isTournament}
+          toggleBB={onBBToggle}
+          isBB={isBB}
+          type={type}
+          switchType={(v) => onSwitchChart(v)}
+          dateRange={dateRange}
+          shouldShowHandsLabel={shouldShowHandsLabel}
+          isExpanded={isExpanded}
+          isEvChart={isEvChart}
+          setIsEvChart={onEVChartClick}
+          isEvChartData={isEvChartData}
+          endDate={endDate}
+          tooltipMessage={getToolTipMessage({ isEv: isEvChart, key: tooltipLabelKey, isTournament })}
+        />
+        {isEmptyData || !isValidDataset(graphDataSet.datasets) ? (
+          <EmptyMessage />
+        ) : (
+          <CustomLineChart
+            chartWidth={lineChartWidth}
+            datasets={graphDataSet.datasets}
+            labels={graphDataSet.labels}
+            withShadow={true}
+            yAxisSuffix={isBB ? 'BB' : '₹'}
+            customChartStyle={styles.chartContainer}
+            xTitle={getXTitle(type)}
+            yTitle="y title"
+            sessionCount={sessionCount || handsCount}
+            isLoading={isLoading}
+            customHeader={ChartHeader}
+            average={average}
             isExpanded={isExpanded}
-            isEvChart={isEvChart}
-            setIsEvChart={onEVChartClick}
             isEvChartData={isEvChartData}
-            endDate={endDate}
+            YAxisLabels={graphDataSet?.YAxisLabels}
           />
-          {isEmptyData || !isValidDataset(graphDataSet.datasets)
-            ? (
-              <EmptyMessage />
-            )
-            : (
-              <CustomLineChart
-                chartWidth={lineChartWidth}
-                datasets={graphDataSet.datasets}
-                labels={graphDataSet.labels}
-                withShadow={true}
-                yAxisSuffix={isBB ? 'BB' : '₹'}
-                customChartStyle={styles.chartContainer}
-                xTitle={getXTitle(type)}
-                yTitle="y title"
-                sessionCount={sessionCount || handsCount}
-                isLoading={isLoading}
-                customHeader={ChartHeader}
-                average={average}
-                isExpanded={isExpanded}
-                isEvChartData={isEvChartData}
-                YAxisLabels={graphDataSet?.YAxisLabels}
-              />
-            )}
-        </View>
-      )
+        )}
+      </View>
+    )
   }, [isLoading, graphDataSet, isTournament, isBB, type, isEmptyData, isExpanded])
 
   return <>{ChartComponent}</>

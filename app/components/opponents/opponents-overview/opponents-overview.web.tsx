@@ -46,7 +46,7 @@ export const OpponentsOverview = (props: OpponentsOverviewProps) => {
     },
     {
       title: 'Win Rate',
-      value: `${info?.winRate}`,
+      value: `${info?.winRate}BB`,
       backgroundColor: colors.palette.redFFC,
       customInfoBoxContainerStyle: webStyles.CustomInfoBoxContainerStyle,
       customInfoBoxTitleStyle: webStyles.CustomInfoBoxTitleStyle,

@@ -12,6 +12,7 @@ import { styles } from './game-sessions.style'
 import { Dimensions, Text, View } from 'react-native'
 import { colors } from '@poker-shots/theme'
 import classes from './game-sessions.module.css'
+import { getToolTipMessage } from './profit-loss-chart.helpers'
 import { createGAEvent, GA_EVENT_NAMES, GA_FILTER_NAME, GA_SCREEN_NAMES } from '../../utils/ga-events'
 export const ProfitLossChart = ({
   startDate,
@@ -30,7 +31,8 @@ export const ProfitLossChart = ({
   graphType,
   screenName = '',
   filterName = '',
-  isSessionDetails = false
+  isSessionDetails = false,
+  tooltipLabelKey = ''
 }: {
   startDate?: string
   endDate?: string
@@ -48,6 +50,7 @@ export const ProfitLossChart = ({
   graphType?: string
   screenName?: string
   filterName?: string
+  tooltipLabelKey?: string
 }) => {
   const [isBB, toggleBB] = useState(false)
   const [type, switchType] = useState<keyof typeof ButtonTypes>(ButtonTypes.sessions)
@@ -55,6 +58,8 @@ export const ProfitLossChart = ({
   const componentRef = useRef(null) // Create a ref to the component
   const [chartComponentWidth, setChartComponentWidth] = useState(0) // State to store the width
   const [isEvChart, setIsEvChart] = useState(isEvChartData)
+
+  console.log({ tooltipLabelKey, isEvChart })
 
   // Function to calculate the width of the component
   const calculateWidth = () => {
@@ -235,6 +240,7 @@ export const ProfitLossChart = ({
           isEvChartData={isEvChartData}
           endDate={endDate}
           isSessionDetails={isSessionDetails}
+          tooltipMessage={getToolTipMessage({ isEv: isEvChart, key: tooltipLabelKey, isTournament })}
         />
         {isEmptyData || !isValidDataset(graphDataSet.datasets) ? (
           <EmptyMessage />

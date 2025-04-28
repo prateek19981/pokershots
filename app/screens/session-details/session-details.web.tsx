@@ -347,7 +347,11 @@ export const SessionDetails: React.FC = () => {
           <AntDesign size={16} name="down" />
         </View>
       </CustomTouchableOpacity> */}
-      <SortingModalButton selectedSortCategory={selectedSortCategory} onSortingModalShow={toggleSortModal} isSortModalOpen={isSortModalOpen}/>
+      <SortingModalButton
+        selectedSortCategory={selectedSortCategory}
+        onSortingModalShow={toggleSortModal}
+        isSortModalOpen={isSortModalOpen}
+      />
 
       <SortingModal
         sortCategoriesList={SORT_CATEGORY_LIST}
@@ -399,7 +403,8 @@ export const SessionDetails: React.FC = () => {
       setIsExpanded,
       shouldShowHandsLabel: true,
       sessionEndTime,
-      graphType: 'hands'
+      graphType: 'hands',
+      tooltipLabelKey: 'session_detail'
     })
     setIsExpanded(value)
   }
@@ -422,8 +427,9 @@ export const SessionDetails: React.FC = () => {
         graphType="hands"
         screenName={isTournament ? GA_SCREEN_NAMES.TOURNAMENTS_SESSION_DETAILS : GA_SCREEN_NAMES.CASH_GAME_SESSION_DETAILS}
         isSessionDetails={true}
+        tooltipLabelKey="session_detail"
       />
-      <View style={{width: '100%', borderWidth: 0.5, height: 0.1, borderColor: '#E9E9E9'}} />
+      <View style={{ width: '100%', borderWidth: 0.5, height: 0.1, borderColor: '#E9E9E9' }} />
       <ListHeader count={totalHandsCount} />
     </>
   )
@@ -463,9 +469,8 @@ export const SessionDetails: React.FC = () => {
   return (
     <>
       <ScrollView style={styles.mainContainer}>
-        <View style={{position: 'sticky', top: 0, zIndex: 1000000}}>
-          <WebHeader title={'Sessions Details'} shouldSHowBackButton={true} />
-
+        <View style={{ position: 'sticky', top: 0, zIndex: 1000000 }}>
+          <WebHeader title={isTournament ? 'Tournament Details' : 'Sessions Details'} shouldSHowBackButton={true} />
         </View>
 
         {HandsListingContainer}
