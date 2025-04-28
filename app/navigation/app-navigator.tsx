@@ -78,11 +78,7 @@ export const FloatingHelpButton = ({ marginBottom, screenName = '' }) => {
       }}
     >
       <View style={styles.helpButtonIcon}>
-        <PlatformLottieView
-          source={require('../assets/animations/overview_logo.json')}
-          autoPlay
-          style={{height: 90, width: 90}}
-        />
+        <PlatformLottieView source={require('../assets/animations/overview_logo.json')} autoPlay style={{ height: 90, width: 90 }} />
       </View>
       {Device.isWeb && <Text style={styles.helpButtonText}>Sensei</Text>}
     </CustomTouchableOpacity>
@@ -104,7 +100,7 @@ const TabNavigator = () => {
   // Handle navigation state changes to update currentTab when returning to tab navigator
   useEffect(() => {
     const unsubscribe = navigation.addListener('state', (e) => {
-      const route = e.data.state.routes.find(r => r.name === 'PokerShotMain')
+      const route = e.data.state.routes.find((r) => r.name === 'PokerShotMain')
       if (route) {
         const focusedRouteName = getFocusedRouteNameFromRoute(route) ?? 'PokerShotHome'
         setCurrentTab(focusedRouteName)
@@ -120,7 +116,7 @@ const TabNavigator = () => {
       try {
         const state = navigation.getState()
         if (state) {
-          const route = state.routes.find(r => r.name === 'PokerShotMain')
+          const route = state.routes.find((r) => r.name === 'PokerShotMain')
           if (route) {
             const routeName = getFocusedRouteNameFromRoute(route) ?? 'PokerShotHome'
             setCurrentTab(routeName)
@@ -254,29 +250,25 @@ export const AppNavigator = ({ initPokerStack }) => {
   return (
     <View style={[styles.rootContainer, Platform.OS === 'web' && styles.webContainer]}>
       <View style={styles.mainContainer}>
-        {Platform.OS === 'web' &&
+        {Platform.OS === 'web' && (
           <Sidebar
             preSelectedItem={screenName === 'AnalyseTaggedHandsScreen' ? 'Analyse Tagged Hands' : ''}
             preSelectedSection={screenName === 'AnalyseTaggedHandsScreen' ? 'Study Zone' : ''}
-            preExpanded={screenName === 'AnalyseTaggedHandsScreen' ? {'Study Zone': true} : {}}
+            preExpanded={screenName === 'AnalyseTaggedHandsScreen' ? { 'Study Zone': true } : {}}
           />
-        }
+        )}
 
-        {Platform.OS === 'web' && !showChatbot &&
-          <View
-            style={{ position: 'absolute', bottom: 100, right: 20, zIndex: 9999 }}
-          >
+        {Platform.OS === 'web' && !showChatbot && (
+          <View style={{ position: 'absolute', bottom: 100, right: 20, zIndex: 9999 }}>
             <FloatingHelpButton />
           </View>
-        }
+        )}
 
-        {Device.isWeb && showChatbot &&
-          <View
-            style={styles.Chatbot}
-          >
+        {Device.isWeb && showChatbot && (
+          <View style={styles.Chatbot}>
             <AskBaaziScreen setShowChatbot={setShowChatbot} />
           </View>
-        }
+        )}
 
         <DateRangeSelector />
         <Stack.Navigator screenOptions={{ headerShown: false }}>
@@ -308,8 +300,9 @@ export const RootRoutes = () => {
       await AppConfig.init({ authToken: authToken })
       setAppLoaded(true)
     }
-
-    initialise()
+    if (authToken || !Device.isWeb) {
+      initialise()
+    }
   }, [])
 
   if (appLoaded) {
