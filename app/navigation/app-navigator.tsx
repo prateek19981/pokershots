@@ -1,5 +1,5 @@
 import React, { useEffect, useState, JSX, useRef } from 'react'
-import { getFocusedRouteNameFromRoute, NavigationContainer, useNavigation } from '@react-navigation/native'
+import { getFocusedRouteNameFromRoute, NavigationContainer, useNavigation, useRoute } from '@react-navigation/native'
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs'
 import { createNativeStackNavigator } from '@react-navigation/native-stack'
 import { ScreensMap, WebRoutesConfig } from '../constants/routes.constants'
@@ -15,14 +15,11 @@ import { GestureHandlerRootView } from 'react-native-gesture-handler'
 import { CustomTouchableOpacity, DateRangeSelector, MoreInfoModal, useFilterStore } from '../components'
 import { StackParamList } from './app-navigator.props'
 import { Device, getIsWeb } from '@poker-shots/utils'
-import { SVGS } from '../assets/svgs'
 import Sidebar from './sidebar'
 import { useChatbotStore } from '../store/chatbot-store'
-import { jwtDecode } from 'jwt-decode'
 import { AskBaaziScreen } from '../screens/ask-baazi/ask-baazi'
 import { PortalProvider } from '@gorhom/portal'
 import { createGAEvent, GA_EVENT_NAMES } from '../utils/ga-events'
-import LottieView from 'lottie-react-native'
 import PlatformLottieView from '../components/platform-aware-lottie/PlatformLottie'
 
 // Bottom Tab Navigator
@@ -81,10 +78,8 @@ export const FloatingHelpButton = ({ marginBottom, screenName = '' }) => {
       }}
     >
       <View style={styles.helpButtonIcon}>
-
         <PlatformLottieView
           source={require('../assets/animations/overview_logo.json')}
-
           autoPlay
           style={{height: 90, width: 90}}
         />
@@ -138,11 +133,6 @@ const TabNavigator = () => {
 
     return unsubscribe
   }, [navigation])
-
-  // Set initial tab on mount
-  useEffect(() => {
-    setCurrentTab('PokerShotHome')
-  }, [])
 
   return (
     <>
@@ -211,12 +201,6 @@ const TabNavigator = () => {
       </Tab.Navigator>
 
       {currentTab === 'PokerShotHome' && <FloatingHelpButton marginBottom={marginBottom} screenName={currentTab} />}
-
-      {/* {Device.isWeb && showChatbot && (
-        <View style={styles.Chatbot}>
-          <AskBaaziScreen setShowChatbot={setShowChatbot}/>
-        </View>
-      )} */}
     </>
   )
 }
@@ -251,11 +235,11 @@ export const getPokerShotStack = (PokerStack): JSX.Element => (
   </>
 )
 
-// Navigator used by parent app
-export const AppNavigator = ({ initPokerStack }: { initPokerStack: boolean }) => {
+export const AppNavigator = ({ initPokerStack }) => {
   const navigation = useNavigation()
   const { showChatbot, setShowChatbot } = useChatbotStore()
   const [screenName, setScreenName] = useState('')
+
   useEffect(() => {
     if (Device.isWeb) {
       const params = new URLSearchParams(window.location.search)
@@ -266,38 +250,40 @@ export const AppNavigator = ({ initPokerStack }: { initPokerStack: boolean }) =>
       }
     }
   }, [])
+
   return (
     <View style={[styles.rootContainer, Platform.OS === 'web' && styles.webContainer]}>
       <View style={styles.mainContainer}>
-        {
-          Platform.OS === 'web' &&
+        {Platform.OS === 'web' &&
           <Sidebar
             preSelectedItem={screenName === 'AnalyseTaggedHandsScreen' ? 'Analyse Tagged Hands' : ''}
             preSelectedSection={screenName === 'AnalyseTaggedHandsScreen' ? 'Study Zone' : ''}
             preExpanded={screenName === 'AnalyseTaggedHandsScreen' ? {'Study Zone': true} : {}}
           />
         }
-        {Platform.OS === 'web' && !showChatbot && <FloatingHelpButton  marginBottom={100} />}
-        {Device.isWeb && showChatbot && (
-          <View style={styles.Chatbot}>
-            <AskBaaziScreen
-              setShowChatbot={setShowChatbot}
-            />
+
+        {Platform.OS === 'web' &&
+          <View
+            style={{ position: 'absolute', bottom: 100, right: 20, zIndex: 9999 }}
+          >
+            <FloatingHelpButton />
           </View>
-        )}
+        }
+
+        {Device.isWeb && showChatbot &&
+          <View
+            style={styles.Chatbot}
+          >
+            <AskBaaziScreen setShowChatbot={setShowChatbot} />
+          </View>
+        }
+
         <DateRangeSelector />
         <Stack.Navigator screenOptions={{ headerShown: false }}>
           {Platform.OS !== 'web' && <Stack.Screen name="PokerShotMain" component={TabNavigator} />}
           {initPokerStack && getPokerShotStack(Stack)}
         </Stack.Navigator>
         {Platform.OS !== 'web' && <MoreInfoModal />}
-        {/* {<FloatingHelpButton marginBottom={undefined} />}
-
-        {Device.isWeb && showChatbot && (
-          <View style={styles.Chatbot}>
-            <AskBaaziScreen/>
-          </View>
-        )} */}
       </View>
     </View>
   )
@@ -306,7 +292,6 @@ export const AppNavigator = ({ initPokerStack }: { initPokerStack: boolean }) =>
 // App Entry Point
 export const RootRoutes = () => {
   const [appLoaded, setAppLoaded] = useState(false)
-
   useFonts(fontSources)
 
   let authToken = ''
@@ -323,10 +308,8 @@ export const RootRoutes = () => {
       await AppConfig.init({ authToken: authToken })
       setAppLoaded(true)
     }
-    if (authToken || !Device.isWeb) {
-      initialise()
 
-    }
+    initialise()
   }, [])
 
   if (appLoaded) {
@@ -336,11 +319,11 @@ export const RootRoutes = () => {
           <PortalProvider>
             <NavigationContainer
               linking={{
-                prefixes: ['http://localhost:8081', 'myapp://'], // Customize prefixes as per your app's URL
+                prefixes: ['http://localhost:8081', 'myapp://'],
                 config: WebRoutesConfig
               }}
             >
-              <AppNavigator initPokerStack webToken={authToken} />
+              <AppNavigator initPokerStack />
             </NavigationContainer>
           </PortalProvider>
         </GestureHandlerRootView>
