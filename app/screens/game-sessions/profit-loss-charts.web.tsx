@@ -59,8 +59,6 @@ export const ProfitLossChart = ({
   const [chartComponentWidth, setChartComponentWidth] = useState(0) // State to store the width
   const [isEvChart, setIsEvChart] = useState(isEvChartData)
 
-  console.log({ tooltipLabelKey, isEvChart })
-
   // Function to calculate the width of the component
   const calculateWidth = () => {
     if (componentRef.current) {

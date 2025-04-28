@@ -65,7 +65,6 @@ export const HandInfo: React.FC<IHandInfo> = (props) => {
     },
     type: CHAT_TYPE.TEXT
   }
-  console.log('isRedirectFromBanner', isRedirectFromBanner)
 
   return (
     <View style={[styles.ContainerWeb, isRedirectFromBanner && styles.ContainerWebInBanner]}>

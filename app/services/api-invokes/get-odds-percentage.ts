@@ -23,7 +23,6 @@ export class GetOddsPercentage implements BaseApiHandler {
         return { kind: 'error', msg: 'Invalid response kind' }
       }
     } catch (e) {
-      console.log('Get Odds Percentage error: ', e)
       return {
         kind: 'error',
         msg: 'Something went wrong'
