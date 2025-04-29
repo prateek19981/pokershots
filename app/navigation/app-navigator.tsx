@@ -69,64 +69,46 @@ export const FloatingHelpButton = ({ marginBottom, screenName = '', setShowChatb
     createGAEvent(GA_EVENT_NAMES.ASK_BAAZI_BUTTON_CLICKED, { screenName })
   }
 
-  // Only return a single component - we'll just swap out what's inside it
   return (
-    <View style={Device.isWeb ? { position: 'relative' } : null}>
-      {/* Non-hovered button (always shown on mobile, or when not hovered on web) */}
-      {(!Device.isWeb || !isHovered)
-        ? (
-          <CustomTouchableOpacity
-            style={[styles.helpButton, marginBottom]}
-            onPress={handleOnpress}
-            onMouseEnter={Device.isWeb ? () => setIsHovered(true) : undefined}
-          >
-            <View style={styles.helpButtonIcon}>
-              <PlatformLottieView
-                source={require('../assets/animations/overview_logo.json')}
-                autoPlay={true}
-                loop={true}
-                style={{height: 90, width: 90}}
-              />
-            </View>
-            {Device.isWeb && <Text style={styles.helpButtonText}>Sensei</Text>}
-          </CustomTouchableOpacity>
-        )
-        : (!Device.isWeb || !isHovered)
-          ? (
-            <CustomTouchableOpacity
-              style={[styles.helpButton, marginBottom]}
-              onPress={handleOnpress}
-              onMouseEnter={Device.isWeb ? () => setIsHovered(true) : undefined}
-            >
-              <View style={styles.helpButtonIcon}>
-                <PlatformLottieView
-                  source={require('../assets/animations/overview_logo.json')}
-                  autoPlay={true}
-                  loop={true}
-                  style={{height: 90, width: 90}}
-                />
-              </View>
-              {Device.isWeb && <Text style={styles.helpButtonText}>Sensei</Text>}
-            </CustomTouchableOpacity>
-          )
-          : null}
-      {/* Hovered button (only shown when hovered, web only) */}
+    <View>
+      {!Device.isWeb && (
+        <CustomTouchableOpacity
+          style={[styles.helpButton, marginBottom]}
+          onPress={handleOnpress}
+        >
+          <View style={styles.helpButtonIcon}>
+            <PlatformLottieView
+              source={require('../assets/animations/overview_logo.json')}
+              autoPlay={true}
+              loop={true}
+              style={{height: 90, width: 90}}
+            />
+          </View>
+        </CustomTouchableOpacity>
+      )}
+      {Device.isWeb && !isHovered && (
+        <CustomTouchableOpacity
+          style={[marginBottom, styles.nonHoveredDesktopSensei]}
+          onPress={handleOnpress}
+          onMouseEnter={() => setIsHovered(true)}
+        >
+          <View style={styles.lottieViewWrapper}>
+            <PlatformLottieView
+              source={require('../assets/animations/desktop_sesei_without_hover.json')}
+              autoPlay={true}
+              loop={true}
+            />
+          </View>
+        </CustomTouchableOpacity>
+      )}
       {Device.isWeb && isHovered && (
         <CustomTouchableOpacity
-          style={[marginBottom, {width: 110, height: 56, position: 'relative', bottom: -68, marginRight: 5}]}
+          style={[marginBottom, styles.nonHoveredDesktopSensei]}
           onPress={handleOnpress}
           onMouseLeave={() => setIsHovered(false)}
         >
           <View
-            style={{
-              elevation: 10,
-              shadowColor: palette.shadowColor,
-              shadowOpacity: 0.2,
-              shadowRadius: 5,
-              zIndex: 999,
-              borderRadius: Device.isWeb ? 80 : 0,
-              shadowOffset: { width: 0, height: 5 }
-            }}
+            style={styles.lottieViewWrapper}
           >
             <PlatformLottieView source={require('../assets/animations/desktop_sensei.json')} autoPlay={true} loop={true} />
           </View>
@@ -358,7 +340,9 @@ export const RootRoutes = () => {
     }
     if (authToken || !Device.isWeb) {
       initialise()
+
     }
+
   }, [])
 
   if (appLoaded) {

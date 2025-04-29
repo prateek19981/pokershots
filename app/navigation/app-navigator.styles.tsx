@@ -124,5 +124,22 @@ export const styles = StyleSheet.create({
     elevation: 8,
     zIndex: 1000,
     backgroundColor: '#fff' // Use your app's background color
+  },
+  nonHoveredDesktopSensei: {
+    width: 110,
+    height: 56,
+    position: 'relative',
+    bottom: -68,
+    marginRight: 5
+  },
+  lottieViewWrapper: {
+    elevation: 10,
+    shadowColor: palette.shadowColor,
+    shadowOpacity: 0.2,
+    shadowRadius: 5,
+    zIndex: 999,
+    borderRadius: Device.isWeb ? 80 : 0,
+    shadowOffset: { width: 0, height: 5 }
+
   }
 })
