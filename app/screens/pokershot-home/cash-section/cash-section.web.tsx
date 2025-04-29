@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect } from 'react'
 import { View, FlatList } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
-import { HomeDetailCard, NetworkError } from '@poker-shots/components'
+import { NetworkError } from '@poker-shots/components'
 import { DateSelection } from '../date-selection/data-selection'
 import { RootStackParamList, ScreensMap } from '@poker-shots/constants'
 import { styles } from './cash-section.style'
@@ -14,8 +14,6 @@ import { ShimmerCardLoader } from '../../../components/shimmer-cards'
 import classes from './cash-section.module.css'
 import {
   Section,
-  getTournamentInfoBoxData,
-  getCashInfoBoxData,
   getCashInfoOverviewBoxDataCurrent,
   getCashInfoOverviewBoxDataLast,
   getTournamentInfoOverviewBoxDataCurrent,

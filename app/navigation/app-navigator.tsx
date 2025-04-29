@@ -73,7 +73,7 @@ export const FloatingHelpButton = ({ marginBottom, screenName = '', setShowChatb
   return (
     <View style={Device.isWeb ? { position: 'relative' } : null}>
       {/* Non-hovered button (always shown on mobile, or when not hovered on web) */}
-      {(!Device.isWeb || !isHovered) ? (
+      {!Device.isWeb || !isHovered ? (
         <CustomTouchableOpacity
           style={[styles.helpButton, marginBottom]}
           onPress={handleOnpress}
@@ -84,12 +84,12 @@ export const FloatingHelpButton = ({ marginBottom, screenName = '', setShowChatb
               source={require('../assets/animations/overview_logo.json')}
               autoPlay={true}
               loop={true}
-              style={{height: 90, width: 90}}
+              style={{ height: 90, width: 90 }}
             />
           </View>
           {Device.isWeb && <Text style={styles.helpButtonText}>Sensei</Text>}
         </CustomTouchableOpacity>
-      ):(!Device.isWeb || !isHovered)?(
+      ) : !Device.isWeb || !isHovered ? (
         <CustomTouchableOpacity
           style={[styles.helpButton, marginBottom]}
           onPress={handleOnpress}
@@ -100,31 +100,31 @@ export const FloatingHelpButton = ({ marginBottom, screenName = '', setShowChatb
               source={require('../assets/animations/overview_logo.json')}
               autoPlay={true}
               loop={true}
-              style={{height: 90, width: 90}}
+              style={{ height: 90, width: 90 }}
             />
           </View>
           {Device.isWeb && <Text style={styles.helpButtonText}>Sensei</Text>}
         </CustomTouchableOpacity>
-      ):null}
+      ) : null}
       {/* Hovered button (only shown when hovered, web only) */}
       {Device.isWeb && isHovered && (
         <CustomTouchableOpacity
-          style={[marginBottom, {width: 110, height: 56, position: 'relative', bottom: 18, marginRight: 5}]}
+          style={[marginBottom, { width: 110, height: 56, position: 'relative', bottom: 18, marginRight: 5 }]}
           onPress={handleOnpress}
           onMouseLeave={() => setIsHovered(false)}
         >
-          <View style={{ elevation: 10,
-            shadowColor: palette.shadowColor,
-            shadowOpacity: 0.2,
-            shadowRadius: 5,
-            zIndex: 999,
-            borderRadius: Device.isWeb ? 80 : 0,
-            shadowOffset: { width: 0, height: 5 }}}>
-            <PlatformLottieView
-              source={require('../assets/animations/desktop_sensei.json')}
-              autoPlay={true}
-              loop={true}
-            />
+          <View
+            style={{
+              elevation: 10,
+              shadowColor: palette.shadowColor,
+              shadowOpacity: 0.2,
+              shadowRadius: 5,
+              zIndex: 999,
+              borderRadius: Device.isWeb ? 80 : 0,
+              shadowOffset: { width: 0, height: 5 }
+            }}
+          >
+            <PlatformLottieView source={require('../assets/animations/desktop_sensei.json')} autoPlay={true} loop={true} />
           </View>
         </CustomTouchableOpacity>
       )}
@@ -146,7 +146,7 @@ const TabNavigator = () => {
 
   useEffect(() => {
     const unsubscribe = navigation.addListener('state', (e) => {
-      const route = e.data.state.routes.find(r => r.name === 'PokerShotMain')
+      const route = e.data.state.routes.find((r) => r.name === 'PokerShotMain')
       if (route) {
         const focusedRouteName = getFocusedRouteNameFromRoute(route) ?? 'PokerShotHome'
         setCurrentTab(focusedRouteName)
@@ -161,7 +161,7 @@ const TabNavigator = () => {
       try {
         const state = navigation.getState()
         if (state) {
-          const route = state.routes.find(r => r.name === 'PokerShotMain')
+          const route = state.routes.find((r) => r.name === 'PokerShotMain')
           if (route) {
             const routeName = getFocusedRouteNameFromRoute(route) ?? 'PokerShotHome'
             setCurrentTab(routeName)
@@ -280,7 +280,7 @@ export const AppNavigator = ({ initPokerStack, showSensei = true }) => {
   const navigation = useNavigation()
   const { showChatbot, setShowChatbot } = useChatbotStore()
   const [screenName, setScreenName] = useState('')
-  console.log({showSensei})
+  console.log({ showSensei })
 
   useEffect(() => {
     if (Device.isWeb) {
@@ -296,29 +296,25 @@ export const AppNavigator = ({ initPokerStack, showSensei = true }) => {
   return (
     <View style={[styles.rootContainer, Platform.OS === 'web' && styles.webContainer]}>
       <View style={styles.mainContainer}>
-        {Platform.OS === 'web' &&
+        {Platform.OS === 'web' && (
           <Sidebar
             preSelectedItem={screenName === 'AnalyseTaggedHandsScreen' ? 'Analyse Tagged Hands' : ''}
             preSelectedSection={screenName === 'AnalyseTaggedHandsScreen' ? 'Study Zone' : ''}
-            preExpanded={screenName === 'AnalyseTaggedHandsScreen' ? {'Study Zone': true} : {}}
+            preExpanded={screenName === 'AnalyseTaggedHandsScreen' ? { 'Study Zone': true } : {}}
           />
-        }
+        )}
 
-        {Platform.OS === 'web' && !showChatbot && showSensei &&
-          <View
-            style={{ position: 'absolute', bottom: 100, right: 20, zIndex: 9999 }}
-          >
+        {Platform.OS === 'web' && !showChatbot && showSensei && (
+          <View style={{ position: 'absolute', bottom: 100, right: 20, zIndex: 9999 }}>
             <FloatingHelpButton />
           </View>
-        }
+        )}
 
-        {Device.isWeb && showChatbot &&
-          <View
-            style={styles.Chatbot}
-          >
+        {Device.isWeb && showChatbot && (
+          <View style={styles.Chatbot}>
             <AskBaaziScreen setShowChatbot={setShowChatbot} />
           </View>
-        }
+        )}
 
         <DateRangeSelector />
         <Stack.Navigator screenOptions={{ headerShown: false }}>
@@ -338,14 +334,12 @@ export const RootRoutes = () => {
   useFonts(fontSources)
   const handleStateChange = (state) => {
     console.log('state is changes', state.routes[state.index])
-    if (state.routes[state.index].name === 'AnalyseTaggedHandsScreen')
-    {
+    if (state.routes[state.index].name === 'AnalyseTaggedHandsScreen') {
       setShowSensei(false)
     }
   }
 
   let authToken = ''
-
   useEffect(() => {
     if (Device.isWeb) {
       const params = new URLSearchParams(window.location.search)
@@ -360,9 +354,7 @@ export const RootRoutes = () => {
     }
     if (authToken || !Device.isWeb) {
       initialise()
-
     }
-
   }, [])
 
   if (appLoaded) {
@@ -378,7 +370,7 @@ export const RootRoutes = () => {
               onStateChange={handleStateChange}
               ref={navigationRef}
             >
-              <AppNavigator initPokerStack showSensei={showSensei}/>
+              <AppNavigator initPokerStack showSensei={showSensei} />
             </NavigationContainer>
           </PortalProvider>
         </GestureHandlerRootView>
