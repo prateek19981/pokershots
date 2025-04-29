@@ -310,6 +310,8 @@ export const AppNavigator = ({ initPokerStack, showSensei = true }) => {
 export const RootRoutes = () => {
   const [appLoaded, setAppLoaded] = useState(false)
   const [showSensei, setShowSensei] = useState(true)
+  const [authToken, setAuthToken] = useState('')
+
   useFonts(fontSources)
   const handleStateChange = (state) => {
     console.log('state is changes', state.routes[state.index])
@@ -321,7 +323,7 @@ export const RootRoutes = () => {
   }
   let refreshTimeoutId: number
 
-  let authToken = ''
+  let currentAuthToken = ''
 
   const scheduleTokenRefresh = (token: string) => {
     // Get the token's expiry time (in ms)
@@ -344,9 +346,27 @@ export const RootRoutes = () => {
   }
 
   useEffect(() => {
+    // Listener to update token when a new token is received.
+    const handleMessage = (event: MessageEvent) => {
+      if (event?.data?.type === 'AUTH_TOKEN') {
+        const newToken = event.data.authToken
+        setAuthToken(newToken)
+        scheduleTokenRefresh(newToken)
+      }
+    }
+    window.addEventListener('message', handleMessage)
+    return () => {
+      window.removeEventListener('message', handleMessage)
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+
+  useEffect(() => {
     if (Device.isWeb) {
       const params = new URLSearchParams(window.location.search)
-      authToken = params.get('authToken') || ''
+      currentAuthToken = params.get('authToken') || ''
+      setAuthToken(currentAuthToken)
+      scheduleTokenRefresh(currentAuthToken)
       localStorage.setItem('authToken', authToken)
     }
 
@@ -361,7 +381,7 @@ export const RootRoutes = () => {
     if (authToken || !Device.isWeb) {
       initialise()
     }
-  }, [])
+  }, [authToken])
 
   if (appLoaded) {
     return (
