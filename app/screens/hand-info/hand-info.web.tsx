@@ -32,6 +32,7 @@ export const HandInfo: React.FC<IHandInfo> = (props) => {
   const { handData, selectedGameType, isRedirectFromBanner = false } = route?.params || info || {}
   const { showChatbot, setShowChatbot } = useChatbotStore()
   const [showChatbot2, setShowChatbot2 ] = useState(false)
+  console.log('hand info')
 
   const fetchHandInfoDetails = async (): Promise<HandInfoDetailsResponse> => {
     const bigBlind = handData?.bigBlind || handData?.big_blind
@@ -69,7 +70,7 @@ export const HandInfo: React.FC<IHandInfo> = (props) => {
 
   return (
     <View style={[styles.ContainerWeb, isRedirectFromBanner && styles.ContainerWebInBanner]}>
-      {<FloatingHelpButton marginBottom={100} screenName={screenName} setShowChatbotHandInfo={setShowChatbot2} handInfo={true}/>}
+      {!showChatbot2 && <FloatingHelpButton marginBottom={100} screenName={screenName} setShowChatbotHandInfo={setShowChatbot2} handInfo={true}/>}
       <HandInfoNavigator tagsDetails={tagsDetails} handInfoDetails={data?.[0]} screenName={screenName} />
       {showChatbot2 && (
         <View style={styles.Chatbot}>
