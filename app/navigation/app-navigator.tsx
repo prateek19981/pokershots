@@ -84,7 +84,7 @@ export const FloatingHelpButton = ({ marginBottom, screenName = '', setShowChatb
               source={require('../assets/animations/overview_logo.json')}
               autoPlay={true}
               loop={true}
-              style={{height: 90, width: 90}}
+              style={{ height: 90, width: 90 }}
             />
           </View>
           {Device.isWeb && <Text style={styles.helpButtonText}>Sensei</Text>}
@@ -93,16 +93,12 @@ export const FloatingHelpButton = ({ marginBottom, screenName = '', setShowChatb
       {/* Hovered button (only shown when hovered, web only) */}
       {Device.isWeb && isHovered && (
         <CustomTouchableOpacity
-          style={[marginBottom,{width:125,height:56,position:'relative',bottom: 20,marginRight: 10}]}
+          style={[marginBottom, { width: 125, height: 56, position: 'relative', bottom: 20, marginRight: 10 }]}
           onPress={handleOnpress}
           onMouseLeave={() => setIsHovered(false)}
         >
           <View>
-            <PlatformLottieView
-              source={require('../assets/animations/desktop_sensei_without-shadow.json')}
-              autoPlay={true}
-              loop={true}
-            />
+            <PlatformLottieView source={require('../assets/animations/desktop_sensei_without-shadow.json')} autoPlay={true} loop={true} />
           </View>
         </CustomTouchableOpacity>
       )}
@@ -258,7 +254,7 @@ export const AppNavigator = ({ initPokerStack, showSensei = true }) => {
   const navigation = useNavigation()
   const { showChatbot, setShowChatbot } = useChatbotStore()
   const [screenName, setScreenName] = useState('')
-  console.log({showSensei})
+  console.log({ showSensei })
 
   useEffect(() => {
     if (Device.isWeb) {
@@ -282,10 +278,8 @@ export const AppNavigator = ({ initPokerStack, showSensei = true }) => {
           />
         )}
 
-        {Platform.OS === 'web' && !showChatbot && showSensei &&
-          <View
-            style={{ position: 'absolute', bottom: 100, right: 20, zIndex: 9999 }}
-          >
+        {Platform.OS === 'web' && !showChatbot && showSensei && (
+          <View style={{ position: 'absolute', bottom: 100, right: 20, zIndex: 9999 }}>
             <FloatingHelpButton />
           </View>
         )}
@@ -314,8 +308,7 @@ export const RootRoutes = () => {
   useFonts(fontSources)
   const handleStateChange = (state) => {
     console.log('state is changes', state.routes[state.index])
-    if (state.routes[state.index].name === 'AnalyseTaggedHandsScreen')
-    {
+    if (state.routes[state.index].name === 'AnalyseTaggedHandsScreen') {
       setShowSensei(false)
     }
   }
@@ -352,7 +345,7 @@ export const RootRoutes = () => {
               onStateChange={handleStateChange}
               ref={navigationRef}
             >
-              <AppNavigator initPokerStack showSensei={showSensei}/>
+              <AppNavigator initPokerStack showSensei={showSensei} />
             </NavigationContainer>
           </PortalProvider>
         </GestureHandlerRootView>
