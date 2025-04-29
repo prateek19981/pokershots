@@ -21,9 +21,11 @@ import { AskBaaziScreen } from '../screens/ask-baazi/ask-baazi'
 import { PortalProvider } from '@gorhom/portal'
 import { createGAEvent, GA_EVENT_NAMES } from '../utils/ga-events'
 import PlatformLottieView from '../components/platform-aware-lottie/PlatformLottie'
+import { createNavigationContainerRef } from '@react-navigation/native'
 
 // Bottom Tab Navigator
 const Tab = createBottomTabNavigator()
+export const navigationRef = createNavigationContainerRef()
 
 const tabBarLabel = ({ children, color, focused }) => {
   switch (children) {
@@ -54,34 +56,57 @@ const tabBarButton = (props) => (
     style={[styles.tabBarItemStyle, props.accessibilityState?.selected ? styles.activeTab : styles.inactiveTab]}
   />
 )
-
-export const FloatingHelpButton = ({ marginBottom, screenName = '' }) => {
+export const FloatingHelpButton = ({ marginBottom, screenName = '', setShowChatbotHandInfo, handInfo = false }) => {
   const navigation = useNavigation()
   const { showChatbot, setShowChatbot } = useChatbotStore()
-  const animationRef = useRef(null)
+  const [isHovered, setIsHovered] = useState(false)
+  const handleOnpress = () => {
+    if (handInfo) {
+      Device.isWeb ? setShowChatbotHandInfo(true) : navigation.navigate(ScreensMap.AskBaaziScreen.name)
+    } else {
+      Device.isWeb ? setShowChatbot(!showChatbot) : navigation.navigate(ScreensMap.AskBaaziScreen.name)
+    }
+    createGAEvent(GA_EVENT_NAMES.ASK_BAAZI_BUTTON_CLICKED, { screenName })
+  }
 
-  useEffect(() => {
-    const interval = setInterval(() => {
-      animationRef.current?.reset()
-      animationRef.current?.play()
-    }, 1000) // Adjust based on your animation duration
-
-    return () => clearInterval(interval)
-  }, [])
-
+  // Only return a single component - we'll just swap out what's inside it
   return (
-    <CustomTouchableOpacity
-      style={[styles.helpButton, marginBottom]}
-      onPress={() => {
-        createGAEvent(GA_EVENT_NAMES.ASK_BAAZI_BUTTON_CLICKED, { screenName })
-        Device.isWeb ? setShowChatbot(!showChatbot) : navigation.navigate(ScreensMap.AskBaaziScreen.name)
-      }}
-    >
-      <View style={styles.helpButtonIcon}>
-        <PlatformLottieView source={require('../assets/animations/overview_logo.json')} autoPlay style={{ height: 90, width: 90 }} />
-      </View>
-      {Device.isWeb && <Text style={styles.helpButtonText}>Sensei</Text>}
-    </CustomTouchableOpacity>
+    <View style={Device.isWeb ? { position: 'relative' } : null}>
+      {/* Non-hovered button (always shown on mobile, or when not hovered on web) */}
+      {(!Device.isWeb || !isHovered) && (
+        <CustomTouchableOpacity
+          style={[styles.helpButton, marginBottom]}
+          onPress={handleOnpress}
+          onMouseEnter={Device.isWeb ? () => setIsHovered(true) : undefined}
+        >
+          <View style={styles.helpButtonIcon}>
+            <PlatformLottieView
+              source={require('../assets/animations/overview_logo.json')}
+              autoPlay={true}
+              loop={true}
+              style={{height: 90, width: 90}}
+            />
+          </View>
+          {Device.isWeb && <Text style={styles.helpButtonText}>Sensei</Text>}
+        </CustomTouchableOpacity>
+      )}
+      {/* Hovered button (only shown when hovered, web only) */}
+      {Device.isWeb && isHovered && (
+        <CustomTouchableOpacity
+          style={[marginBottom,{width:125,height:56,position:'relative',bottom: 20,marginRight: 10}]}
+          onPress={handleOnpress}
+          onMouseLeave={() => setIsHovered(false)}
+        >
+          <View>
+            <PlatformLottieView
+              source={require('../assets/animations/desktop_sensei_without-shadow.json')}
+              autoPlay={true}
+              loop={true}
+            />
+          </View>
+        </CustomTouchableOpacity>
+      )}
+    </View>
   )
 }
 
@@ -97,7 +122,6 @@ const TabNavigator = () => {
   const [currentTab, setCurrentTab] = useState('PokerShotHome')
   const navigation = useNavigation()
 
-  // Handle navigation state changes to update currentTab when returning to tab navigator
   useEffect(() => {
     const unsubscribe = navigation.addListener('state', (e) => {
       const route = e.data.state.routes.find((r) => r.name === 'PokerShotMain')
@@ -110,7 +134,6 @@ const TabNavigator = () => {
     return unsubscribe
   }, [navigation])
 
-  // Add listener for direct navigation back to tabs
   useEffect(() => {
     const unsubscribe = navigation.addListener('focus', () => {
       try {
@@ -231,14 +254,15 @@ export const getPokerShotStack = (PokerStack): JSX.Element => (
   </>
 )
 
-export const AppNavigator = ({ initPokerStack }) => {
+export const AppNavigator = ({ initPokerStack, showSensei = true }) => {
   const navigation = useNavigation()
   const { showChatbot, setShowChatbot } = useChatbotStore()
   const [screenName, setScreenName] = useState('')
+  console.log({showSensei})
 
   useEffect(() => {
     if (Device.isWeb) {
-      const params = new URLSearchParams(window.location.search)
+      const params = new URLSearchParams(window?.location.search)
       const screenNameFromUrl = params.get('screenName') || ''
       if (screenNameFromUrl) {
         setScreenName(screenNameFromUrl)
@@ -258,8 +282,10 @@ export const AppNavigator = ({ initPokerStack }) => {
           />
         )}
 
-        {Platform.OS === 'web' && !showChatbot && (
-          <View style={{ position: 'absolute', bottom: 100, right: 20, zIndex: 9999 }}>
+        {Platform.OS === 'web' && !showChatbot && showSensei &&
+          <View
+            style={{ position: 'absolute', bottom: 100, right: 20, zIndex: 9999 }}
+          >
             <FloatingHelpButton />
           </View>
         )}
@@ -284,7 +310,15 @@ export const AppNavigator = ({ initPokerStack }) => {
 // App Entry Point
 export const RootRoutes = () => {
   const [appLoaded, setAppLoaded] = useState(false)
+  const [showSensei, setShowSensei] = useState(true)
   useFonts(fontSources)
+  const handleStateChange = (state) => {
+    console.log('state is changes', state.routes[state.index])
+    if (state.routes[state.index].name === 'AnalyseTaggedHandsScreen')
+    {
+      setShowSensei(false)
+    }
+  }
 
   let authToken = ''
 
@@ -315,8 +349,10 @@ export const RootRoutes = () => {
                 prefixes: ['http://localhost:8081', 'myapp://'],
                 config: WebRoutesConfig
               }}
+              onStateChange={handleStateChange}
+              ref={navigationRef}
             >
-              <AppNavigator initPokerStack />
+              <AppNavigator initPokerStack showSensei={showSensei}/>
             </NavigationContainer>
           </PortalProvider>
         </GestureHandlerRootView>
