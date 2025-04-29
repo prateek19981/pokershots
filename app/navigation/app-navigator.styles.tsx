@@ -144,7 +144,7 @@ export const styles = StyleSheet.create({
   handInfoVariant: {
     backgroundColor: colors.palette.white,
     position: 'absolute',
-    top: 336,
+    top: 200,
     zIndex: 9999,
     left: 230
   }
