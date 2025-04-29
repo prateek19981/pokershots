@@ -7,7 +7,7 @@ import { LineChart } from 'react-native-chart-kit'
 import { styles } from './custom-line-chart.styles'
 import { ActivityIndicator } from 'react-native'
 import { Svg, Line } from 'react-native-svg'
-import {fonts} from '@poker-shots/theme/fonts'
+import { fonts } from '@poker-shots/theme/fonts'
 
 const screenWidth = Device.screenWidth
 
@@ -60,7 +60,6 @@ const defaultChartConfig = {
   propsForLabels: {
     fontFamily: fonts.regular,
     fontSize: 8
-
   },
   fillShadowGradientOpacity: 0.05, // Opacity for the shaded area
   fillShadowGradientFrom: colors.palette.blue04, // Start color of the shaded area
@@ -72,12 +71,12 @@ const decorator = (chartWidth: number, chartHeight: number, datasets: any[], ave
   const maxY = Math.max(...datasets[0].data)
 
   // Map average value to chart Y-coordinate
-  const yPosition = ((minY === 0 && maxY === 0) || datasets[0].data.length === 0) ? 0 : ((maxY - average) / (maxY - minY)) * chartHeight
+  const yPosition = (minY === 0 && maxY === 0) || datasets[0].data.length === 0 ? 0 : ((maxY - average) / (maxY - minY)) * chartHeight
 
   return (
     <Svg height="100%" width="100%">
       <Line
-        x1='60'
+        x1="60"
         y1={yPosition}
         x2={chartWidth}
         y2={yPosition}
@@ -110,37 +109,43 @@ export const CustomLineChart = (props: CustomLineChartProps) => {
     yAxisLabel = ''
   } = props
 
-  const chartConfig = isEvChartData ? {...customChartConfig, propsForDots: {
-    r: '0', // Adjust this to make dots smaller (e.g., '4' for larger dots)
-    stroke: colors.palette.white,
-    strokeWidth: 1
-  }
-  } : customChartConfig
+  const chartConfig = isEvChartData
+    ? {
+        ...customChartConfig,
+        propsForDots: {
+          r: '0', // Adjust this to make dots smaller (e.g., '4' for larger dots)
+          stroke: colors.palette.white,
+          strokeWidth: 1
+        }
+      }
+    : customChartConfig
 
   return (
     <View style={[styles.contentContainerStyle, isExpanded && { width: chartWidth }]}>
       {customHeader?.()}
       <ScrollView horizontal>
-        <LineChart
-          data={{
-            labels: labels,
-            datasets: datasets
-          }}
-          width={chartWidth}
-          height={chartHeight}
-          yAxisLabel={yAxisLabel}
-          yAxisSuffix={yAxisSuffix}
-          yAxisInterval={1}
-          chartConfig={chartConfig}
-          withShadow={withShadow}
-          withVerticalLines={false}
-          style={customChartStyle}
-          decorator={decorator(chartWidth, chartHeight, datasets, average)}
-        />
+        {isLoading ? (
+          <ActivityIndicator />
+        ) : (
+          <LineChart
+            data={{
+              labels: labels,
+              datasets: datasets
+            }}
+            width={chartWidth}
+            height={chartHeight}
+            yAxisLabel={yAxisLabel}
+            yAxisSuffix={yAxisSuffix}
+            yAxisInterval={1}
+            chartConfig={chartConfig}
+            withShadow={withShadow}
+            withVerticalLines={false}
+            style={customChartStyle}
+            decorator={decorator(chartWidth, chartHeight, datasets, average)}
+          />
+        )}
       </ScrollView>
-      <Text style={[styles.textStyle, styles.containerStyles]}>
-        {sessionCount >= 0 ? xTitle : <ActivityIndicator />}
-      </Text>
+      <Text style={[styles.textStyle, styles.containerStyles]}>{sessionCount >= 0 ? xTitle : <ActivityIndicator />}</Text>
     </View>
   )
 }

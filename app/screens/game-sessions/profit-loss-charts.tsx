@@ -205,9 +205,7 @@ export const ProfitLossChart = ({
 
   const ChartComponent = useMemo(() => {
     const lineChartWidth = isExpanded ? Device.screenHeight : Device.screenWidth * Math.ceil(graphDataSet.labels.length / 10)
-    return isLoading ? (
-      <ShimmerCardLoader />
-    ) : (
+    return (
       <View style={[styles.ChartHeaderContainer, isExpanded && styles.verticalHeader, isEvChartData && styles.evChartHeaderContainer]}>
         <ProfitLossHeader
           isShowTypeButton={isShowTypeButton}
