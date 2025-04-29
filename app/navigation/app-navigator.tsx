@@ -58,6 +58,7 @@ const tabBarButton = (props) => (
 )
 export const FloatingHelpButton = ({ marginBottom, screenName = '', setShowChatbotHandInfo, handInfo = false }) => {
   const navigation = useNavigation()
+  console.log('inside floating button')
   const { showChatbot, setShowChatbot } = useChatbotStore()
   const [isHovered, setIsHovered] = useState(false)
   const handleOnpress = () => {
@@ -70,13 +71,14 @@ export const FloatingHelpButton = ({ marginBottom, screenName = '', setShowChatb
   }
 
   return (
-    <View>
+    <View id="customview" style={handInfo && styles.handInfoVariant}>
       {!Device.isWeb && (
         <CustomTouchableOpacity
-          style={[styles.helpButton, marginBottom]}
+          style={[!handInfo && styles.helpButton, marginBottom]}
           onPress={handleOnpress}
+          id="touchable"
         >
-          <View style={styles.helpButtonIcon}>
+          <View style={styles.helpButtonIcon} id="helpButton">
             <PlatformLottieView
               source={require('../assets/animations/overview_logo.json')}
               autoPlay={true}
