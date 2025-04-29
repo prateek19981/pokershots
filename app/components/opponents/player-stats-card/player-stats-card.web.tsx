@@ -79,7 +79,7 @@ export const PlayerStatsCard = (props: PlayerStatsCardProps) => {
 
           <View style={webStyles.StatItem}>
             <Text style={webStyles.StatValue}>{handsWon}%</Text>
-            <Text style={webStyles.StatLabel}>Total Win</Text>
+            <Text style={webStyles.StatLabel}>Hands won</Text>
           </View>
 
           <View style={webStyles.VerticalDivider} />

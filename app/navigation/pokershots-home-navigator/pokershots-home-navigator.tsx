@@ -46,10 +46,6 @@ export const PokerShotsHomeNavigator = (props) => {
         <Tab.Screen
           key={key}
           name={type || ''}
-          // options={{
-          //   tabBarLabel: ({ focused }) => <Text style={[styles.TabText, focused && [styles.ActiveTabText]]}>{label || ''}</Text>,
-          //   tabBarIcon: ({ focused }) => <Icon name={icon} size={24} color={focused ? colors.palette.blue04 : colors.palette.greyB0B} />
-          // }}
           options={{
             tabBarLabel: ({ focused }) => (
               <View style={styles.TabRow}>

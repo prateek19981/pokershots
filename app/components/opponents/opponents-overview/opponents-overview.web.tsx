@@ -2,7 +2,7 @@ import React from 'react'
 import { Text } from 'react-native'
 import { HomeDetailCard } from '../..'
 import { colors } from '@poker-shots/theme'
-import {webStyles} from './opponents-overview.module.styles'
+import { webStyles } from './opponents-overview.module.styles'
 import { kConverter } from '../../../screens/pokershot-home/cash-section'
 import { getIsWeb } from '@poker-shots/utils'
 
@@ -13,7 +13,7 @@ interface OpponentsOverviewProps {
 }
 
 export const OpponentsOverview = (props: OpponentsOverviewProps) => {
-  const { info = {}, listTitle = '', opponentCount = 0} = props
+  const { info = {}, listTitle = '', opponentCount = 0 } = props
   const isWeb = getIsWeb()
 
   const OPPONENTS_OVERVIEW = [
@@ -46,7 +46,7 @@ export const OpponentsOverview = (props: OpponentsOverviewProps) => {
     },
     {
       title: 'Win Rate',
-      value: `${info?.winRate}%`,
+      value: `${info?.winRate}BB`,
       backgroundColor: colors.palette.redFFC,
       customInfoBoxContainerStyle: webStyles.CustomInfoBoxContainerStyle,
       customInfoBoxTitleStyle: webStyles.CustomInfoBoxTitleStyle,

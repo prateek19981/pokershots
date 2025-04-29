@@ -149,7 +149,8 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
       setIsExpanded,
       isEVchartClicked: isEvChart,
       onClickShrink,
-      sessionEndTime
+      sessionEndTime,
+      tooltipLabelKey: 'game_session'
     })
     setIsExpanded(value)
   }
@@ -307,14 +308,22 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
     return gameSessionsList?.pages?.[0]?.sessionCount || 0
   }, [isTournament, tournamentSessionsList, gameSessionsList])
 
-  const renderItem = (data, isDataFetching) => ({ item, index }: { item: SessionData; index: number }): React.ReactElement => {
-    const isLastItem = index === data.length - 1
-    return (
-      <View style={[styles.ListComponent, (isLastItem && !isDataFetching) && styles.LastItemContainer]}>
-        {!!item && <SessionListingCard data={item} isTournament={isTournament} onItemPresss={onSessionListItemPressed(item, filters, sessionEndTime)} />}
-      </View>
-    )
-  }
+  const renderItem =
+    (data, isDataFetching) =>
+    ({ item, index }: { item: SessionData; index: number }): React.ReactElement => {
+      const isLastItem = index === data.length - 1
+      return (
+        <View style={[styles.ListComponent, isLastItem && !isDataFetching && styles.LastItemContainer]}>
+          {!!item && (
+            <SessionListingCard
+              data={item}
+              isTournament={isTournament}
+              onItemPresss={onSessionListItemPressed(item, filters, sessionEndTime)}
+            />
+          )}
+        </View>
+      )
+    }
 
   const HomeDetailComponent = isLoading ? (
     <ShimmerCardLoader />
@@ -342,6 +351,7 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
         isExpanded={false}
         isEVchartClicked={isEVchartClicked}
         sessionEndTime={sessionEndTime}
+        tooltipLabelKey="game_session"
       />
       <MyCustomHeader
         sessionCount={totalSessionsCount}
@@ -358,8 +368,9 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
     }
     if ((!isSessionsLoading && hasNextPage) || (!isTournamentSessionsLoading && hasNextTournamentPage)) {
       setIsDataLoading(true)
-      return <ListShimmerCardLoader />}
-    if ((!isSessionsLoading && !hasNextPage) || (!isTournamentSessionsLoading && !hasNextTournamentPage)){
+      return <ListShimmerCardLoader />
+    }
+    if ((!isSessionsLoading && !hasNextPage) || (!isTournamentSessionsLoading && !hasNextTournamentPage)) {
       setIsDataLoading(false)
     }
   }, [hasNextPage, hasNextTournamentPage, isSessionsLoading, isTournamentSessionsLoading])
@@ -372,7 +383,7 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
 
   return (
     <View style={styles.mainContainer}>
-      <ScreenHeader title={isTournament ? 'Tournament Sessions' : 'Cash Game Sessions'} />
+      <ScreenHeader title={isTournament ? 'Tournaments' : 'Cash Game Sessions'} />
       <View style={styles.container}>
         <Shadow
           distance={26} // Controls shadow intensity

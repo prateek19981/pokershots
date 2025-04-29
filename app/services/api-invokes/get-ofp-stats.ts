@@ -14,7 +14,6 @@ export class GetOFPStats implements BaseApiHandler {
    */
   async invoke(payload: StatType): Promise<APIResult> {
     const queryString = getQueryString(payload)
-    console.log('query String', queryString)
     try {
       const result = await ApiService.getInstance().get(`${API_PATH.GET_OFP_STATS}?${queryString}`, {
         baseURL: config.API_BASE_URL,

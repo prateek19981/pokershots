@@ -1,4 +1,4 @@
-import React, { JSX, useRef } from 'react'
+import React, { JSX, useRef, memo } from 'react'
 import { ScrollView, View, Text } from 'react-native'
 import { CustomTouchableOpacity, DoubleDeckerCard, OverlapCardHolder, Tags, TagsDetailsItem } from '@poker-shots/components'
 import { colors } from '@poker-shots/theme'
@@ -108,7 +108,12 @@ interface SummaryProps {
   displayTags?: boolean
 }
 
-export const HandInfoSummary: React.FC<SummaryProps> = (props: SummaryProps) => {
+const arePropsEqual = (prevProps: SummaryProps, nextProps: SummaryProps) =>
+  prevProps.handInfoDetails === nextProps.handInfoDetails &&
+  prevProps.tagsDetails === nextProps.tagsDetails &&
+  prevProps.displayTags === nextProps.displayTags
+
+export const HandInfoSummary = memo((props: SummaryProps) => {
   const isSummaryScreen = true
   const { tagsDetails = [], handInfoDetails, displayTags = true } = props
 
@@ -170,22 +175,18 @@ export const HandInfoSummary: React.FC<SummaryProps> = (props: SummaryProps) => 
     </View>
   )
 
-  return isSummaryScreen
-    ? (
-      <>
-        {displayTags
-          ? (
-            <View style={styles.TagsParentContainer}>
-              <Tags tagsDetails={tagsDetails} containerStyle={styles.TagsConatainer} />
-            </View>
-          )
-          : null}
-        <ScrollView contentContainerStyle={[styles.FullFlex, containerStyle, displayTags && styles.SpaceStyle]} style={styles.Container}>
-          {doubleDeckerCardComponent}
-        </ScrollView>
-      </>
-    )
-    : (
-      <View>{doubleDeckerCardComponent}</View>
-    )
-}
+  return isSummaryScreen ? (
+    <>
+      {displayTags ? (
+        <View style={styles.TagsParentContainer}>
+          <Tags tagsDetails={tagsDetails} containerStyle={styles.TagsConatainer} />
+        </View>
+      ) : null}
+      <ScrollView contentContainerStyle={[styles.FullFlex, containerStyle, displayTags && styles.SpaceStyle]} style={styles.Container}>
+        {doubleDeckerCardComponent}
+      </ScrollView>
+    </>
+  ) : (
+    <View>{doubleDeckerCardComponent}</View>
+  )
+}, arePropsEqual)

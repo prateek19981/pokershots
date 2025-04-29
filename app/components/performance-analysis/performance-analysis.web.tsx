@@ -13,7 +13,7 @@ import {
 } from './performance-analysis.constants'
 import { GestureHandlerRootView } from 'react-native-gesture-handler'
 import { colors } from '../../theme/colors'
-import {webStyles} from './performance-analysis.module.styles'
+import { webStyles } from './performance-analysis.module.styles'
 
 interface ChartsDataInterface {
   key: string
@@ -54,10 +54,7 @@ const ChartGrid = ({ chartsData }) => {
       {chartPairs.map((pair, rowIndex) => (
         <View key={`row-${rowIndex}`} style={webStyles.row}>
           {pair.map((chartData) => (
-            <ChartCard
-              key={chartData.key}
-              chartData={chartData}
-            />
+            <ChartCard key={chartData.key} chartData={chartData} />
           ))}
         </View>
       ))}
@@ -73,8 +70,8 @@ export const PerformanceAnalysis = () => {
     (chartName: string) => {
       if (dropdownFilter[chartName].day) return DURATION_FILTER_VALUES.day
       if (dropdownFilter[chartName].month) return DURATION_FILTER_VALUES.month
-      if (dropdownFilter[chartName].six_months) return DURATION_FILTER_VALUES.six_months
-      return DURATION_FILTER_VALUES.year
+      if (dropdownFilter[chartName].year) return DURATION_FILTER_VALUES.year
+      return DURATION_FILTER_VALUES.six_months
     },
     [dropdownFilter]
   )
@@ -229,9 +226,7 @@ export const PerformanceAnalysis = () => {
 
   return (
     <GestureHandlerRootView style={webStyles.MainContainer}>
-      <ScrollView contentContainerStyle={webStyles.scrollViewContent}>
-        {renderWebLayout()}
-      </ScrollView>
+      <ScrollView contentContainerStyle={webStyles.scrollViewContent}>{renderWebLayout()}</ScrollView>
     </GestureHandlerRootView>
   )
 }

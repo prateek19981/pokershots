@@ -52,8 +52,8 @@ export const DetailCardBanner: React.FC<IDetailCardBannerProps> = (props) => {
             </View>
           ) : (
             <View style={{ paddingVertical: 32 }}>
-              <Text style={[styles.BannerSubTitle, customBannerSubTitleStyle]}>Best Tournament</Text>
-              <Text style={[styles.BannerTitle, customBannerTitleStyle]}>ITM Main Event</Text>
+              <Text style={[styles.BannerSubTitle, customBannerSubTitleStyle]}>{bannerTitle}</Text>
+              <Text style={[styles.BannerTitle, customBannerTitleStyle]}>{bannerSubTitle}</Text>
             </View>
           )}
           {!isTournament && (
