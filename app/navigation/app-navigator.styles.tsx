@@ -63,7 +63,7 @@ export const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     gap: Device.isWeb ? 8 : 0,
-    paddingHorizontal: Device.isWeb ? 16 : 0,
+    paddingHorizontal: Device.isWeb ? 8 : 0,
     backgroundColor: Device.isWeb ? palette.white : 'transparent',
     paddingVertical: Device.isWeb ? 8 : 0,
     borderRadius: Device.isWeb ? 80 : 0,
@@ -86,7 +86,7 @@ export const styles = StyleSheet.create({
   },
 
   helpButtonText: {
-    color: palette.blueAFF,
+    color: palette.black,
     fontSize: 14,
     fontWeight: '600'
   },
