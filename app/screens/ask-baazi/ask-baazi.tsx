@@ -128,11 +128,11 @@ export const AskBaaziScreen: React.FC<Props> = ({
               hitSlop={styles.IconBackHitSlop}
             />
           </CustomTouchableOpacity>
-          <PlatformLottieView
+         {!handInfo && <PlatformLottieView
             source={require('../../assets/animations/sensei.json')}
             autoPlay
-            style={!getIsWeb() ? { width: 90, height: 90, position: 'absolute', top: 160, right: 28, zIndex: 99999 } : {width: 65, height: 65, position: 'absolute', top: 128, right: 30, zIndex: 99999}}/>
-          <ImageBackground source={getImage('sensei_banner')} style={styles.background} resizeMode="stretch" />
+            style={!getIsWeb() ? { width: 90, height: 90, position: 'absolute', top: 160, right: 28, zIndex: 99999 } : {width: 65, height: 65, position: 'absolute', top: 128, right: 30, zIndex: 99999}}/>}
+          {!handInfo && <ImageBackground source={getImage('sensei_banner')} style={styles.background} resizeMode="stretch" />}
         </View>
       ) : (
         <>
