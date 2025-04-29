@@ -439,7 +439,7 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
 
   return (
     <View style={styles.mainContainer}>
-      <ScreenHeader title={isTournament ? 'Tournament Sessions' : 'Cash Game Sessions'} />
+      <ScreenHeader title={isTournament ? 'Tournaments' : 'Cash Game Sessions'} />
       <View style={styles.container}>
         <Shadow
           distance={26} // Controls shadow intensity
