@@ -109,7 +109,7 @@ export const FloatingHelpButton = ({ marginBottom, screenName = '', setShowChatb
       {/* Hovered button (only shown when hovered, web only) */}
       {Device.isWeb && isHovered && (
         <CustomTouchableOpacity
-          style={[marginBottom, {width: 110, height: 56, position: 'relative', bottom: 18, marginRight: 5}]}
+          style={[marginBottom, {width: 110, height: 56, position: 'relative', bottom: -68, marginRight: 5}]}
           onPress={handleOnpress}
           onMouseLeave={() => setIsHovered(false)}
         >
@@ -358,10 +358,11 @@ export const RootRoutes = () => {
       await AppConfig.init({ authToken: authToken })
       setAppLoaded(true)
     }
-    if (authToken || !Device.isWeb) {
-      initialise()
+    // if (authToken || !Device.isWeb) {
+     
 
-    }
+    // }
+    initialise()
 
   }, [])
 

@@ -57,7 +57,7 @@ export const styles = StyleSheet.create({
   },
   helpButton: {
     position: 'absolute',
-    bottom: Device.isWeb ? 20 : 0, // Position above the tab bar
+    bottom: Device.isWeb ? -68 : 0, // Position above the tab bar
     right: Device.isWeb ? '2%' : '8%', // Position on the right,
     flexDirection: 'row',
     justifyContent: 'center',
