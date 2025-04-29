@@ -73,7 +73,7 @@ export const HandInfo: React.FC<IHandInfo> = (props) => {
       {!showChatbot2 && <FloatingHelpButton marginBottom={100} screenName={screenName} setShowChatbotHandInfo={setShowChatbot2} handInfo={true}/>}
       <HandInfoNavigator tagsDetails={tagsDetails} handInfoDetails={data?.[0]} screenName={screenName} />
       {showChatbot2 && (
-        <View style={styles.Chatbot}>
+        <View style={[styles.Chatbot, styles.ChatbotHandInfo]}>
           <AskBaaziScreen
             paramsToPass={{ hand_id: handData?.handId, user_id: AppConfig.userId, model_type: 'bedrock' }}
             initialUrl={'/v1/ask-baazi/stream-request'}
