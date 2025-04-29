@@ -135,7 +135,6 @@ export const usePokerShotSummaryFilter = ({
   }
 
   const fetchPokerShotsTournamentSummary = async (): Promise<TournamentOverviewResponse> => {
-    //TODO: [Chirayu] change the payload
     const { startDate, endDate } = getDateRange(filters)
     const payload = {
       start_date: startDate,
