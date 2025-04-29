@@ -70,12 +70,10 @@ export const AskBaaziScreen: React.FC<Props> = ({
 
   const goBack = useCallback(() => {
     i = 0
-    if (getIsWeb())
-    {
-      if (handInfo){
+    if (getIsWeb()) {
+      if (handInfo) {
         setShowChatbotHandInfo(false)
         return
-
       }
       setShowChatbot(false)
       return
@@ -111,14 +109,19 @@ export const AskBaaziScreen: React.FC<Props> = ({
       return <></>
     }
   }, [messages.length])
-  console.log({messages})
+  console.log({ messages })
 
   return (
     <View style={styles.Container}>
       {i === 0 ? (
         <View>
-          <CustomTouchableOpacity style={[{ position: 'absolute', zIndex: 99999999, top: 50, left: 12 }, getIsWeb() && {transform: [{ rotate: '270deg'}, {translateX: 184}, {translateY: 148}], right: 10, padding: 10}]}>
-            {/* <ScreenHeader title={'Sensei'} /> */}
+          <CustomTouchableOpacity
+            style={[
+              { position: 'absolute', zIndex: 99999999, top: 50, left: 12 },
+              getIsWeb() && { transform: [{ rotate: '270deg' }, { translateX: 184 }, { translateY: 148 }], right: 10, padding: 10 }
+            ]}
+          >
+            {handInfo && <ScreenHeader title={'Sensei'} handInfo={handInfo} />}
             <IconHeader
               onPress={goBack}
               icon={'header-back'}
@@ -128,10 +131,17 @@ export const AskBaaziScreen: React.FC<Props> = ({
               hitSlop={styles.IconBackHitSlop}
             />
           </CustomTouchableOpacity>
-         {!handInfo && <PlatformLottieView
-            source={require('../../assets/animations/sensei.json')}
-            autoPlay
-            style={!getIsWeb() ? { width: 90, height: 90, position: 'absolute', top: 160, right: 28, zIndex: 99999 } : {width: 65, height: 65, position: 'absolute', top: 128, right: 30, zIndex: 99999}}/>}
+          {!handInfo && (
+            <PlatformLottieView
+              source={require('../../assets/animations/sensei.json')}
+              autoPlay
+              style={
+                !getIsWeb()
+                  ? { width: 90, height: 90, position: 'absolute', top: 160, right: 28, zIndex: 99999 }
+                  : { width: 65, height: 65, position: 'absolute', top: 128, right: 30, zIndex: 99999 }
+              }
+            />
+          )}
           {!handInfo && <ImageBackground source={getImage('sensei_banner')} style={styles.background} resizeMode="stretch" />}
         </View>
       ) : (

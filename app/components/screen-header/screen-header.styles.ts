@@ -58,5 +58,12 @@ export const styles = StyleSheet.create({
     fontFamily: fonts.regular,
     color: colors.palette.white,
     textAlign: 'center'
-  } as TextStyle
+  } as TextStyle,
+  Wrapper: {
+    transform: [{ rotate: '90deg' }],
+    position: 'relative',
+    width: 300,
+    borderTopRightRadius: 16,
+    borderTopLeftRadius: 16
+  }
 })
