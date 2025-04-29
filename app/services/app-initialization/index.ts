@@ -25,6 +25,7 @@ export interface AppConfigType {
   }
   partnerName?: string
   extraConfig?: Record<string, any>
+  onMessage: (event: object) => void
 }
 
 export const AppConfig: AppConfigType = {
@@ -35,7 +36,8 @@ export const AppConfig: AppConfigType = {
   userId: 14666,
   partnerName: '',
   extraConfig: {},
-  async init({ initApi = true, Logger, ErrorHandler, CustomImage, userId, partnerName, extraConfig, authToken = '' }) {
+  onMessage: (event: object) => void,
+  async init({ initApi = true, Logger, ErrorHandler, CustomImage, userId, partnerName, extraConfig, authToken = '', onMessage }) {
     if (initApi) {
       const token = authToken || API_TOKEN
       ApiService.getInstance(token).init({
@@ -60,6 +62,9 @@ export const AppConfig: AppConfigType = {
     }
     if (extraConfig) {
       this.extraConfig = extraConfig
+    }
+    if (onMessage) {
+      this.onMessage = onMessage
     }
     return await Font.loadAsync({
       ...Ionicons.font,
