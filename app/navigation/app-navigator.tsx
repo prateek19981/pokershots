@@ -22,6 +22,7 @@ import { PortalProvider } from '@gorhom/portal'
 import { createGAEvent, GA_EVENT_NAMES } from '../utils/ga-events'
 import PlatformLottieView from '../components/platform-aware-lottie/PlatformLottie'
 import { createNavigationContainerRef } from '@react-navigation/native'
+import { getTokenExpiryTime } from './app-navigator.helpers'
 
 // Bottom Tab Navigator
 const Tab = createBottomTabNavigator()
@@ -73,17 +74,13 @@ export const FloatingHelpButton = ({ marginBottom, screenName = '', setShowChatb
   return (
     <View id="customview" style={handInfo && styles.handInfoVariant}>
       {!Device.isWeb && (
-        <CustomTouchableOpacity
-          style={[!handInfo && styles.helpButton, marginBottom]}
-          onPress={handleOnpress}
-          id="touchable"
-        >
+        <CustomTouchableOpacity style={[!handInfo && styles.helpButton, marginBottom]} onPress={handleOnpress} id="touchable">
           <View style={styles.helpButtonIcon} id="helpButton">
             <PlatformLottieView
               source={require('../assets/animations/overview_logo.json')}
               autoPlay={true}
               loop={true}
-              style={{height: 90, width: 90}}
+              style={{ height: 90, width: 90 }}
             />
           </View>
         </CustomTouchableOpacity>
@@ -95,11 +92,7 @@ export const FloatingHelpButton = ({ marginBottom, screenName = '', setShowChatb
           onMouseEnter={() => setIsHovered(true)}
         >
           <View style={styles.lottieViewWrapper}>
-            <PlatformLottieView
-              source={require('../assets/animations/desktop_sesei_without_hover.json')}
-              autoPlay={true}
-              loop={true}
-            />
+            <PlatformLottieView source={require('../assets/animations/desktop_sesei_without_hover.json')} autoPlay={true} loop={true} />
           </View>
         </CustomTouchableOpacity>
       )}
@@ -109,9 +102,7 @@ export const FloatingHelpButton = ({ marginBottom, screenName = '', setShowChatb
           onPress={handleOnpress}
           onMouseLeave={() => setIsHovered(false)}
         >
-          <View
-            style={styles.lottieViewWrapper}
-          >
+          <View style={styles.lottieViewWrapper}>
             <PlatformLottieView source={require('../assets/animations/desktop_sensei.json')} autoPlay={true} loop={true} />
           </View>
         </CustomTouchableOpacity>
@@ -324,13 +315,34 @@ export const RootRoutes = () => {
     console.log('state is changes', state.routes[state.index])
     if (state.routes[state.index].name === 'AnalyseTaggedHandsScreen') {
       setShowSensei(false)
-    }
-    else {
+    } else {
       setShowSensei(true)
     }
   }
+  let refreshTimeoutId: number
 
   let authToken = ''
+
+  const scheduleTokenRefresh = (token: string) => {
+    // Get the token's expiry time (in ms)
+    const expirationTime = getTokenExpiryTime(token)
+
+    const currentTime = Date.now()
+    const buffer = 2000 // 2 seconds buffer after expiry
+    let delay = expirationTime - currentTime + buffer
+
+    // If the delay is negative, it means the token is already expired or about to expire.
+    if (delay < 0) {
+      delay = 0
+    }
+
+    console.log(`Scheduling token refresh in ${delay} ms, token expires at ${new Date(expirationTime).toLocaleTimeString()})`)
+
+    refreshTimeoutId = window.setTimeout(() => {
+      window.postMessage({ type: 'REFRESH_TOKEN' }, '*')
+    }, delay)
+  }
+
   useEffect(() => {
     if (Device.isWeb) {
       const params = new URLSearchParams(window.location.search)
@@ -339,15 +351,16 @@ export const RootRoutes = () => {
     }
 
     const initialise = async () => {
+      if (Device.isWeb) {
+        console.log({ scheduleTokenRefresh: scheduleTokenRefresh(authToken), authToken })
+      }
       await initIcons()
       await AppConfig.init({ authToken: authToken })
       setAppLoaded(true)
     }
     if (authToken || !Device.isWeb) {
       initialise()
-
     }
-
   }, [])
 
   if (appLoaded) {
