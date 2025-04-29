@@ -96,14 +96,17 @@ export const CashComponentSection: React.FC<CashComponentSectionProps> = ({ sect
           {isTournament ? (
             <HomeDetailCardOverview
               showTimePlayed={true}
-              showBanner={true}
+              showBanner={tournamentSummaryData?.itm_main_event_flag}
               onPress={() =>
                 navigateToSessionDetails({
                   isTournament: true
                 })
               }
               timePlayed={getTimePlayer(playerData)}
-              infoBoxes={getTournamentInfoOverviewBoxDataCurrent({ data: tournamentSummaryData })}
+              infoBoxes={getTournamentInfoOverviewBoxDataCurrent({
+                data: tournamentSummaryData,
+                shouldShowBanner: tournamentSummaryData?.itm_main_event_flag
+              })}
               bannerTitle={TOURNAMENT_BANNER.title}
               bannerSubTitle={TOURNAMENT_BANNER.subTitle}
               bannerImage={getImage(TOURNAMENT_BANNER.image)}
@@ -146,7 +149,7 @@ export const CashComponentSection: React.FC<CashComponentSectionProps> = ({ sect
           {isTournament ? (
             <HomeDetailCardOverview
               showTimePlayed={true}
-              showBanner={true}
+              showBanner={tournamentSummaryData?.itm_main_event_flag}
               onPress={() =>
                 navigateToSessionDetails({
                   isTournament: true,
@@ -158,7 +161,9 @@ export const CashComponentSection: React.FC<CashComponentSectionProps> = ({ sect
               bannerSubTitle={LAST_CARD_BANNER.subTitle}
               bannerImage={getImage('mega_splash')}
               showCheckoutButtonInBanner={true}
-              infoBoxes={getTournamentInfoOverviewBoxDataLast({ data: lastWeekTournamentSummaryData })}
+              infoBoxes={getTournamentInfoOverviewBoxDataLast({
+                data: lastWeekTournamentSummaryData
+              })}
               isTournament={isTournament}
               navigatePress={navigateToSessionDetails}
               isLast

@@ -86,7 +86,7 @@ export const styles = StyleSheet.create({
   },
 
   helpButtonText: {
-    color: palette.blueAFF,
+    color: palette.black,
     fontSize: 14,
     fontWeight: '600'
   },
