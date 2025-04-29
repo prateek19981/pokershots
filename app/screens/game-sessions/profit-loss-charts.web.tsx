@@ -212,9 +212,7 @@ export const ProfitLossChart = ({
 
   const ChartComponent = useMemo(() => {
     const lineChartWidth = 900
-    return isLoading ? (
-      <ShimmerCardLoader />
-    ) : (
+    return (
       <View
         style={[
           styles.ChartHeaderContainer,

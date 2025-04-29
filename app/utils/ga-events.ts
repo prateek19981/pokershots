@@ -1,4 +1,5 @@
 import { Platform } from 'react-native'
+import { AppConfig } from '../services/app-initialization'
 
 export const createGAEvent = (eventName: string, eventParams: any) => {
   const gaEventData = {
@@ -11,8 +12,11 @@ export const createGAEvent = (eventName: string, eventParams: any) => {
     }
   }
 
-  window.parent?.postMessage(gaEventData)
-  // console.log('# : createGAEvent ::', gaEventData)
+  if (Platform.OS === 'web') {
+    window.parent?.postMessage(gaEventData)
+  } else {
+    AppConfig.onMessage?.(gaEventData)
+  }
 }
 
 // Common event names
@@ -56,7 +60,7 @@ export const GA_SCREEN_NAMES = {
   CASH_GAME: 'CashGame',
   DATE_SELECTION: 'DateSelection',
   EV_CHART: 'EV Chart',
-  FAQ: 'FAQ\'s',
+  FAQ: "FAQ's",
   INSIGHTS: 'Insights',
   ODDS_CALCULATOR: 'Odds Calculator',
   OPPONENTS_GAME_CAREER: 'Opponents Game Career',

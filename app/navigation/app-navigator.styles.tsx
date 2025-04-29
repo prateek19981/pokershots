@@ -1,5 +1,5 @@
 import { StyleSheet } from 'react-native'
-import { palette } from '../theme'
+import { colors, palette } from '../theme'
 import { Device } from '../utils/device'
 
 export const styles = StyleSheet.create({
@@ -140,6 +140,12 @@ export const styles = StyleSheet.create({
     zIndex: 999,
     borderRadius: Device.isWeb ? 80 : 0,
     shadowOffset: { width: 0, height: 5 }
-
+  },
+  handInfoVariant: {
+    backgroundColor: colors.palette.transparent,
+    position: 'absolute',
+    top: 207,
+    zIndex: 9999,
+    left: 322
   }
 })

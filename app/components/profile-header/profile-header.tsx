@@ -54,7 +54,7 @@ export const ProfileHeader: React.FC<ProfileCardProps> = ({ height = 0, handleLa
     const newHeight = interpolate(
       scrollY.value,
       [0, initialHeight],
-      [initialHeight, initialHeight - (height - HEADER_HEIGHT)], // Shrink to 50%
+      [initialHeight, initialHeight - (height - (Device.insetBottom + Device.insetTop))], // Shrink to 50%
       Extrapolation.CLAMP
     )
 

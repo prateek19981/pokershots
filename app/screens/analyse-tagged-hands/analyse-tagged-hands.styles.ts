@@ -44,12 +44,13 @@ export const styles = StyleSheet.create({
   },
 
   HandsAndSortButtonContainer: {
-    paddingTop: 24,
-    paddingHorizontal: 16,
+    padding: Device.verticalScale(8),
+    paddingHorizontal: 8,
     paddingBottom: 16,
     flexDirection: 'row',
     justifyContent: 'space-between',
-    alignItems: 'center'
+    alignItems: 'center',
+    backgroundColor: colors.palette.grayF9
   } as ViewStyle,
 
   HandsText: {

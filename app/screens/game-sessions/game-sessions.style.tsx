@@ -84,7 +84,6 @@ export const styles = StyleSheet.create({
   },
 
   HeaderContainer: {
-
     padding: Device.verticalScale(8),
     paddingHorizontal: 16,
     flexDirection: 'row',
@@ -92,6 +91,7 @@ export const styles = StyleSheet.create({
     justifyContent: 'space-between',
     borderTopWidth: 1,
     borderTopColor: colors.palette.greyE9E,
+    backgroundColor: colors.palette.white,
     position: 'relative',
     zIndex: 999
   } as ViewStyle,
