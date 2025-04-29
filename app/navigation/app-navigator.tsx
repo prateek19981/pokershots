@@ -73,39 +73,43 @@ export const FloatingHelpButton = ({ marginBottom, screenName = '', setShowChatb
   return (
     <View style={Device.isWeb ? { position: 'relative' } : null}>
       {/* Non-hovered button (always shown on mobile, or when not hovered on web) */}
-      {(!Device.isWeb || !isHovered) ? (
-        <CustomTouchableOpacity
-          style={[styles.helpButton, marginBottom]}
-          onPress={handleOnpress}
-          onMouseEnter={Device.isWeb ? () => setIsHovered(true) : undefined}
-        >
-          <View style={styles.helpButtonIcon}>
-            <PlatformLottieView
-              source={require('../assets/animations/overview_logo.json')}
-              autoPlay={true}
-              loop={true}
-              style={{height: 90, width: 90}}
-            />
-          </View>
-          {Device.isWeb && <Text style={styles.helpButtonText}>Sensei</Text>}
-        </CustomTouchableOpacity>
-      ):(!Device.isWeb || !isHovered)?(
-        <CustomTouchableOpacity
-          style={[styles.helpButton, marginBottom]}
-          onPress={handleOnpress}
-          onMouseEnter={Device.isWeb ? () => setIsHovered(true) : undefined}
-        >
-          <View style={styles.helpButtonIcon}>
-            <PlatformLottieView
-              source={require('../assets/animations/overview_logo.json')}
-              autoPlay={true}
-              loop={true}
-              style={{height: 90, width: 90}}
-            />
-          </View>
-          {Device.isWeb && <Text style={styles.helpButtonText}>Sensei</Text>}
-        </CustomTouchableOpacity>
-      ):null}
+      {(!Device.isWeb || !isHovered)
+        ? (
+          <CustomTouchableOpacity
+            style={[styles.helpButton, marginBottom]}
+            onPress={handleOnpress}
+            onMouseEnter={Device.isWeb ? () => setIsHovered(true) : undefined}
+          >
+            <View style={styles.helpButtonIcon}>
+              <PlatformLottieView
+                source={require('../assets/animations/overview_logo.json')}
+                autoPlay={true}
+                loop={true}
+                style={{height: 90, width: 90}}
+              />
+            </View>
+            {Device.isWeb && <Text style={styles.helpButtonText}>Sensei</Text>}
+          </CustomTouchableOpacity>
+        )
+        : (!Device.isWeb || !isHovered)
+          ? (
+            <CustomTouchableOpacity
+              style={[styles.helpButton, marginBottom]}
+              onPress={handleOnpress}
+              onMouseEnter={Device.isWeb ? () => setIsHovered(true) : undefined}
+            >
+              <View style={styles.helpButtonIcon}>
+                <PlatformLottieView
+                  source={require('../assets/animations/overview_logo.json')}
+                  autoPlay={true}
+                  loop={true}
+                  style={{height: 90, width: 90}}
+                />
+              </View>
+              {Device.isWeb && <Text style={styles.helpButtonText}>Sensei</Text>}
+            </CustomTouchableOpacity>
+          )
+          : null}
       {/* Hovered button (only shown when hovered, web only) */}
       {Device.isWeb && isHovered && (
         <CustomTouchableOpacity
@@ -358,11 +362,10 @@ export const RootRoutes = () => {
       await AppConfig.init({ authToken: authToken })
       setAppLoaded(true)
     }
-    // if (authToken || !Device.isWeb) {
-     
+    if (authToken || !Device.isWeb) {
+      initialise()
 
-    // }
-    initialise()
+    }
 
   }, [])
 
