@@ -71,7 +71,7 @@ export const Opponents = () => {
           inActiveTrackColor={colors.palette.blue235}
           onValueChange={onToggleClick}
           style={styles.ToggleStyle}
-          toggleTextValue={toggleValue ? 'Loosers' : 'Winners'}
+          toggleTextValue={toggleValue ? 'Losers' : 'Winners'}
           toggleTextStyle={toggleValue ? styles.ToggleTextONStyle : styles.ToggleTextOFFStyle}
         />
       </View>

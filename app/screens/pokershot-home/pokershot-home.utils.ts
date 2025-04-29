@@ -38,7 +38,8 @@ export const getTournamentInfoOverviewBoxDataCurrent = ({
   customInfoBoxValueStyle,
   customInfoBoxContainerStyle,
   height,
-  width
+  width,
+  shouldShowBanner
 }: {
   data: TournamentData
   customBannerTitleStyle?: StyleProp<TextStyle>
@@ -49,6 +50,7 @@ export const getTournamentInfoOverviewBoxDataCurrent = ({
   customInfoBoxContainerStyle?: StyleProp<ViewStyle>
   height?: number
   width?: number
+  shouldShowBanner?: any
 }) => [
   [
     {
@@ -122,15 +124,15 @@ export const getTournamentInfoOverviewBoxDataCurrent = ({
   [
     {
       type: 'banner',
-      bannerTitle: CURRENT_CARD_BANNER.title,
-      bannerSubTitle: CURRENT_CARD_BANNER.subTitle,
-      bannerImage: CURRENT_CARD_BANNER.image,
+      bannerTitle: TOURNAMENT_BANNER.title,
+      bannerSubTitle: TOURNAMENT_BANNER.subTitle,
+      bannerImage: TOURNAMENT_BANNER.image,
       showCheckoutButtonInBanner: false,
       customBannerTitleStyle,
       customBannerSubTitleStyle,
       customBannerImageStyle,
       height: '100%',
-      showBanner: true,
+      showBanner: shouldShowBanner,
       customBannerContainerHeight: '100%',
       customBannerContent: {paddingHorizontal: 16, paddingVertical: 3}
     }

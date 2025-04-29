@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useState } from 'react'
 import { View } from 'react-native'
 import { styles } from './hand-info.styles'
 import { LoaderView, TagsDetailsItem } from '@poker-shots/components'
@@ -31,6 +31,7 @@ export const HandInfo: React.FC<IHandInfo> = (props) => {
   const { route = null, info = null, selectedSortCategory, screenName = '' } = props
   const { handData, selectedGameType, isRedirectFromBanner = false } = route?.params || info || {}
   const { showChatbot, setShowChatbot } = useChatbotStore()
+  const [showChatbot2, setShowChatbot2 ] = useState(false)
 
   const fetchHandInfoDetails = async (): Promise<HandInfoDetailsResponse> => {
     const bigBlind = handData?.bigBlind || handData?.big_blind
@@ -65,19 +66,20 @@ export const HandInfo: React.FC<IHandInfo> = (props) => {
     },
     type: CHAT_TYPE.TEXT
   }
-  console.log('isRedirectFromBanner', isRedirectFromBanner)
 
   return (
     <View style={[styles.ContainerWeb, isRedirectFromBanner && styles.ContainerWebInBanner]}>
-      <FloatingHelpButton marginBottom={100} screenName={screenName} />
+      {<FloatingHelpButton marginBottom={100} screenName={screenName} setShowChatbotHandInfo={setShowChatbot2} handInfo={true}/>}
       <HandInfoNavigator tagsDetails={tagsDetails} handInfoDetails={data?.[0]} screenName={screenName} />
-      {showChatbot && !getIsWeb() && (
+      {showChatbot2 && (
         <View style={styles.Chatbot}>
           <AskBaaziScreen
             paramsToPass={{ hand_id: handData?.handId, user_id: AppConfig.userId, model_type: 'bedrock' }}
             initialUrl={'/v1/ask-baazi/stream-request'}
             selectedGameType={selectedGameType}
             setShowChatbot={setShowChatbot}
+            handInfo={true}
+            setShowChatbotHandInfo={setShowChatbot2}
           />
         </View>
       )}

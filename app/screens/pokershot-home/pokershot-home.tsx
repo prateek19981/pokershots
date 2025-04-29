@@ -8,10 +8,10 @@ import { useQuery } from '@tanstack/react-query'
 import { Api, AppConfig } from '@poker-shots/services'
 import { UserData } from '@poker-shots/types'
 import { PokerShotsHomeNavigator } from '../../navigation/pokershots-home-navigator/pokershots-home-navigator'
-import { Section } from './pokershot-home.utils'
 import { getIsWeb } from '@poker-shots/utils'
 import OverViewHeader from '../../components/overview-header'
 import { useSharedValue } from 'react-native-reanimated'
+import { sections } from './constants'
 
 interface PokerShotsHomeProps {
   route: any
@@ -56,6 +56,27 @@ export const PokerShotHome: FC<PokerShotsHomeProps> = (props) => {
     if (!profileHeaderHeight) setProfileHeaderHeight(height)
   }
 
+  const tabs = useMemo(
+    () => [
+      {
+        key: 'CASH_GAME',
+        type: 'CASH_GAME',
+        IconComponent: SVGS.CashGames,
+        label: 'Cash Games',
+        component: (props) => <CashComponentSection {...props} sections={sections} isTournament={false} scrollY={scrollY} />
+        // component: (props) => <p>Testing Bugs</p> />
+      },
+      {
+        key: 'TOURNAMENTS',
+        type: 'TOURNAMENTS',
+        IconComponent: SVGS.TournamentIcon,
+        label: 'Tournaments',
+        component: (props) => <CashComponentSection {...props} sections={sections} isTournament={true} scrollY={scrollY} />
+      }
+    ],
+    [scrollY]
+  )
+
   if (isError) {
     return <NetworkError onRetry={refetch} />
   }
@@ -64,46 +85,16 @@ export const PokerShotHome: FC<PokerShotsHomeProps> = (props) => {
     return <LoaderView />
   }
 
-  const sections: Section[] = [
-    {
-      type: 'CURRENT_COMPONENT',
-      label: 'CURRENT_COMPONENT'
-    },
-    {
-      type: 'LAST_COMPONENT',
-      label: 'LAST_COMPONENT'
-    }
-  ]
-
-  const tabs = [
-    {
-      key: 'CASH_GAME',
-      type: 'CASH_GAME',
-      IconComponent: SVGS.CashGames,
-      label: 'Cash Games',
-      component: () => <CashComponentSection sections={sections} isTournament={false} scrollY={scrollY} />
-    },
-    {
-      key: 'TOURNAMENTS',
-      type: 'TOURNAMENTS',
-      IconComponent: SVGS.TournamentIcon,
-      label: 'Tournaments',
-      component: () => <CashComponentSection sections={sections} isTournament={true} scrollY={scrollY} />
-    }
-  ]
-
   return (
-    <>
-      <View style={styles.container}>
-        {!getIsWeb() && (
-          <View ref={profileHeaderRef} onLayout={handleLayout}>
-            <ProfileHeader height={profileHeaderHeight} handleLayout={handleLayout} userDetails={userDetails} scrollY={scrollY} />
-          </View>
-        )}
+    <View style={styles.container}>
+      {!getIsWeb() && (
+        <View ref={profileHeaderRef} onLayout={handleLayout}>
+          <ProfileHeader height={profileHeaderHeight} handleLayout={handleLayout} userDetails={userDetails} scrollY={scrollY} />
+        </View>
+      )}
 
-        {getIsWeb() && <OverViewHeader userDetails={userDetails} />}
-        <PokerShotsHomeNavigator tabs={tabs} tabName={tabName} />
-      </View>
-    </>
+      {getIsWeb() && <OverViewHeader userDetails={userDetails} />}
+      <PokerShotsHomeNavigator tabs={tabs} tabName={tabName} />
+    </View>
   )
 }

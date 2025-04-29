@@ -13,7 +13,7 @@ interface OpponentsOverviewProps {
 }
 
 export const OpponentsOverview = (props: OpponentsOverviewProps) => {
-  const { info = {}, listTitle = '', opponentCount = 0} = props
+  const { info = {}, listTitle = '', opponentCount = 0 } = props
   const isWeb = getIsWeb()
 
   const OPPONENTS_OVERVIEW = [
@@ -46,7 +46,7 @@ export const OpponentsOverview = (props: OpponentsOverviewProps) => {
     },
     {
       title: 'Win Rate',
-      value: `${+info?.winRate !== 0 ? `${info?.winRate}%` : '-'}`,
+      value: `${+info?.winRate !== 0 ? `${info?.winRate}BB` : '-'}`,
       backgroundColor: colors.palette.redFFC,
       customInfoBoxContainerStyle: styles.CustomInfoBoxContainerStyle,
       customInfoBoxTitleStyle: styles.CustomInfoBoxTitleStyle,

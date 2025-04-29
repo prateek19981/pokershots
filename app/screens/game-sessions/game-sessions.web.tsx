@@ -180,7 +180,8 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
       handsCount,
       totalSessionsCount,
       setIsExpanded,
-      sessionEndTime
+      sessionEndTime,
+      tooltipLabelKey: 'game_session'
     })
     setIsExpanded(value)
   }
@@ -356,8 +357,9 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
         onHandleExpand={onClickExpanded}
         isExpanded={false}
         sessionEndTime={sessionEndTime}
+        tooltipLabelKey="game_session"
       />
-      <View style={{width: '100%', borderWidth: 0.5, height: 0.1, borderColor: '#E9E9E9'}} />
+      <View style={{ width: '100%', borderWidth: 0.5, height: 0.1, borderColor: '#E9E9E9' }} />
       <MyCustomHeader
         sessionCount={totalSessionsCount}
         filterCount={filterSortingDetails?.numberOfFilters?.()}
@@ -377,7 +379,7 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
 
   return (
     <View style={styles.mainContainer}>
-      <WebHeader title={isTournament ? 'Tournament Sessions' : 'Cash Game Sessions'} shouldSHowBackButton={true} />
+      <WebHeader title={isTournament ? 'Tournaments' : 'Cash Game Sessions'} shouldSHowBackButton={true} />
       <View style={styles.container}>
         <View style={styles.FilterContainer}>
           <FilterButtonsNew

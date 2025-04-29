@@ -33,7 +33,6 @@ export class GetTournamentData implements BaseApiHandler {
         return { kind: 'error', msg: 'Invalid response kind' }
       }
     } catch (e) {
-      console.log('data11', e)
       return { kind: 'error', msg: 'Something went wrong' }
     }
   }

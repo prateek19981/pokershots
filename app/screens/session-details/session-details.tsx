@@ -262,7 +262,8 @@ export const SessionDetails: React.FC = () => {
       isEVchartClicked: isEvChart,
       onClickShrink,
       sessionEndTime,
-      graphType: 'hands'
+      graphType: 'hands',
+      tooltipLabelKey: 'session_detail'
     })
     setIsExpanded(value)
   }
@@ -285,6 +286,7 @@ export const SessionDetails: React.FC = () => {
         sessionEndTime={sessionEndTime}
         graphType="hands"
         screenName={isTournament ? GA_SCREEN_NAMES.TOURNAMENTS_SESSION_DETAILS : GA_SCREEN_NAMES.CASH_GAME_SESSION_DETAILS}
+        tooltipLabelKey="session_detail"
       />
       <ListHeader count={totalHandsCount} />
     </>
@@ -308,7 +310,7 @@ export const SessionDetails: React.FC = () => {
 
   return (
     <View style={styles.mainContainer}>
-      <ScreenHeader title={'Sessions Details'} />
+      <ScreenHeader title={isTournament ? 'Tournament Details' : 'Sessions Details'} />
       {HandsListingContainer}
       {ModalComponent}
     </View>

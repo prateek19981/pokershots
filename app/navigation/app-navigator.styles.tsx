@@ -57,13 +57,13 @@ export const styles = StyleSheet.create({
   },
   helpButton: {
     position: 'absolute',
-    bottom: Device.isWeb ? 20 : 0, // Position above the tab bar
+    bottom: Device.isWeb ? -68 : 0, // Position above the tab bar
     right: Device.isWeb ? '2%' : '8%', // Position on the right,
     flexDirection: 'row',
     justifyContent: 'center',
     alignItems: 'center',
     gap: Device.isWeb ? 8 : 0,
-    paddingHorizontal: Device.isWeb ? 16 : 0,
+    paddingHorizontal: Device.isWeb ? 8 : 0,
     backgroundColor: Device.isWeb ? palette.white : 'transparent',
     paddingVertical: Device.isWeb ? 8 : 0,
     borderRadius: Device.isWeb ? 80 : 0,
@@ -86,7 +86,7 @@ export const styles = StyleSheet.create({
   },
 
   helpButtonText: {
-    color: palette.blueAFF,
+    color: palette.black,
     fontSize: 14,
     fontWeight: '600'
   },
@@ -124,5 +124,22 @@ export const styles = StyleSheet.create({
     elevation: 8,
     zIndex: 1000,
     backgroundColor: '#fff' // Use your app's background color
+  },
+  nonHoveredDesktopSensei: {
+    width: 110,
+    height: 56,
+    position: 'relative',
+    bottom: -68,
+    marginRight: 5
+  },
+  lottieViewWrapper: {
+    elevation: 10,
+    shadowColor: palette.shadowColor,
+    shadowOpacity: 0.2,
+    shadowRadius: 5,
+    zIndex: 999,
+    borderRadius: Device.isWeb ? 80 : 0,
+    shadowOffset: { width: 0, height: 5 }
+
   }
 })

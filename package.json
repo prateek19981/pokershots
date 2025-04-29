@@ -1,6 +1,6 @@
 {
   "name": "@baazi-games/poker-shots",
-  "version": "1.0.54",
+  "version": "1.0.55",
   "description": "Poker shots app",
   "main": "App.tsx",
   "scripts": {
@@ -103,7 +103,6 @@
     "immer": "10.1.1",
     "jwt-decode": "^4.0.0",
     "lottie-react": "^2.4.1",
-    "lottie-react-native": "7.0.0",
     "lottie-web": "^5.12.2",
     "react": "18.3.1",
     "react-dom": "18.3.1",
@@ -122,7 +121,8 @@
     "react-native-svg-charts": "5.4.0",
     "react-native-tab-view": "3.5.2",
     "react-native-web": "0.19.0",
-    "zustand": "5.0.1"
+    "zustand": "5.0.1",
+    "lottie-react-native": "7.0.0"
   },
   "author": "",
   "license": "ISC",

@@ -1,11 +1,28 @@
 import { View } from 'react-native'
 
-import {ProfitLossChart} from '../game-sessions/profit-loss-charts'
+import { ProfitLossChart } from '../game-sessions/profit-loss-charts'
 import { useNavigation } from '@react-navigation/native'
-import {styles} from './full-screen-chart-style'
+import { styles } from './full-screen-chart-style'
 
 export const FullScreenChart = (props) => {
-  const {startDate, endDate, isTournament, handsCount, totalSessionsCount = 0, setIsExpanded, shouldShowHandsLabel = false, isHands = false, sessionId = '', tournamentId = '', isEvChartData = false, isEVchartClicked = false, onClickShrink, sessionEndTime, graphType} = props?.route?.params || {}
+  const {
+    startDate,
+    endDate,
+    isTournament,
+    handsCount,
+    totalSessionsCount = 0,
+    setIsExpanded,
+    shouldShowHandsLabel = false,
+    isHands = false,
+    sessionId = '',
+    tournamentId = '',
+    isEvChartData = false,
+    isEVchartClicked = false,
+    onClickShrink,
+    sessionEndTime,
+    graphType,
+    tooltipLabelKey
+  } = props?.route?.params || {}
   const navigation = useNavigation()
 
   const onClickExpand = (isExpanded, isEvChart) => {
@@ -32,6 +49,8 @@ export const FullScreenChart = (props) => {
         isEVchartClicked={isEVchartClicked}
         sessionEndTime={sessionEndTime}
         graphType={graphType}
+        tooltipLabelKey={tooltipLabelKey}
       />
     </View>
-  )}
+  )
+}

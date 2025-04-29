@@ -144,7 +144,8 @@ export const EvChartsScreen: React.FC<IEVChart> = ({ route }) => {
       setIsExpanded,
       isEvChartData: true,
       onClickShrink,
-      sessionEndTime
+      sessionEndTime,
+      tooltipLabelKey: 'ev_chart'
     })
     setIsExpanded(value)
   }
@@ -314,6 +315,7 @@ export const EvChartsScreen: React.FC<IEVChart> = ({ route }) => {
         isEVchartClicked={isEVchartClicked}
         screenName={GA_SCREEN_NAMES.EV_CHART}
         filterName={GA_FILTER_NAME.ALL_IN_EXPECTED_VALUE}
+        tooltipLabelKey="ev_chart"
       />
       <MyCustomHeader
         sessionCount={totalSessionsCount}

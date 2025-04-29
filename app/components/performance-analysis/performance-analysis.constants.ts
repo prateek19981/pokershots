@@ -98,13 +98,13 @@ export const DURATION_FILTER_VALUES = {
 export const FILTERS = [
   { title: 'Winning Hands %', key: 'hand_winning_percentage', enabled: true, order: 1 },
   { title: 'Winning Session %', key: 'session_winning_percentage', enabled: true, order: 2 },
-  { title: 'Win Rate %', key: 'winrate', enabled: true, order: 3 }
+  { title: 'Win Rate', key: 'winrate', enabled: true, order: 3 }
 ]
 
 export const filterTitle = {
   hand_winning_percentage: 'Winning Hands %',
   session_winning_percentage: 'Winning Session %',
-  winrate: 'Win Rate %'
+  winrate: 'Win Rate'
 }
 
 export const DURATION_DROPDOWN_OPTIONS = [
