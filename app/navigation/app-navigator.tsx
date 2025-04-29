@@ -323,6 +323,9 @@ export const RootRoutes = () => {
     if (state.routes[state.index].name === 'AnalyseTaggedHandsScreen') {
       setShowSensei(false)
     }
+    else {
+      setShowSensei(true)
+    }
   }
 
   let authToken = ''
