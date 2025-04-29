@@ -142,10 +142,10 @@ export const styles = StyleSheet.create({
     shadowOffset: { width: 0, height: 5 }
   },
   handInfoVariant: {
-    backgroundColor: colors.palette.white,
+    backgroundColor: colors.palette.transparent,
     position: 'absolute',
-    top: 200,
+    top: 207,
     zIndex: 9999,
-    left: 230
+    left: 322
   }
 })
