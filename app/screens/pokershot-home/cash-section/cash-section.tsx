@@ -37,8 +37,6 @@ interface Props {
 const CashComponentSectionComponent = (props: Props) => {
   const { sections, isTournament = false, scrollY } = props
 
-  console.log('component rendered')
-
   const scrollHandler = useAnimatedScrollHandler({
     onScroll: (event) => {
       scrollY.value = event.contentOffset.y
@@ -64,14 +62,17 @@ const CashComponentSectionComponent = (props: Props) => {
       tounamentSessionId: tournamentSummaryData?.tour_banner_data?.tournament_id
     })
 
-  const navigateToSessionDetails = ({ isTournament, isLast }: { isTournament: boolean; isLast?: boolean }) =>
-    navigation.navigate(ScreensMap.GameSessions.name, {
-      isTournament,
-      tournamentSummaryData,
-      preFillFilters: isLast
-        ? { ...filters, filterType: filters.filterType === ToggleConstants.weekly ? 'last_week' : 'last_month' }
-        : filters
-    })
+  const navigateToSessionDetails = useCallback(
+    ({ isTournament, isLast }: { isTournament: boolean; isLast?: boolean }) =>
+      navigation.navigate(ScreensMap.GameSessions.name, {
+        isTournament,
+        tournamentSummaryData,
+        preFillFilters: isLast
+          ? { ...filters, filterType: filters.filterType === ToggleConstants.weekly ? 'last_week' : 'last_month' }
+          : filters
+      }),
+    [navigation, tournamentSummaryData, filters]
+  )
 
   const navigateToHandInfo = useCallback(
     (data) => {
@@ -106,7 +107,7 @@ const CashComponentSectionComponent = (props: Props) => {
             {isTournament ? (
               <HomeDetailCard
                 showTimePlayed={false}
-                showBanner={true}
+                showBanner={tournamentSummaryData?.itm_main_event_flag}
                 onPress={() =>
                   navigateToSessionDetails({
                     isTournament: true
@@ -144,55 +145,6 @@ const CashComponentSectionComponent = (props: Props) => {
           </View>
         )
       }
-      return (
-        <View style={styles.SummaryContainer}>
-          <DateSelection
-            setSelectedOption={setFilterType}
-            openDateSelector={toggleDateSelector}
-            selectedOption={filters.filterType}
-            dateRangeLabel={getDateRangeLabel(filters)}
-          />
-          {isTournament ? (
-            <HomeDetailCard
-              showTimePlayed={false}
-              showBanner={tournamentSummaryData?.itm_main_event_flag}
-              onPress={() =>
-                navigateToSessionDetails({
-                  isTournament: true
-                })
-              }
-              timePlayed={getTimePlayer(playerData)}
-              infoBoxes={getTournamentInfoBoxData(tournamentSummaryData)}
-              bannerTitle={TOURNAMENT_BANNER.title}
-              bannerSubTitle={TOURNAMENT_BANNER.subTitle}
-              bannerImage={getImage(TOURNAMENT_BANNER.image)}
-              customBannerTitleStyle={styles.TournamentBannerTitle}
-              customBannerSubTitleStyle={styles.TournamentBannerSubTitle}
-              customBannerImageStyle={styles.TournamentBannerImage}
-            />
-          ) : (
-            <HomeDetailCard
-              showTimePlayed={true}
-              showBanner={playerData?.supremeHandVisible}
-              onPress={() =>
-                navigateToSessionDetails({
-                  isTournament: false
-                })
-              }
-              onPressBanner={() => {
-                navigateToHandInfo(playerData?.supremeHandBannerData)
-              }}
-              timePlayed={getTimePlayer(playerData)}
-              infoBoxes={getCashInfoBoxData(playerData)}
-              bannerTitle={CURRENT_CARD_BANNER.title}
-              bannerSubTitle={CURRENT_CARD_BANNER.subTitle}
-              bannerImage={getImage(CURRENT_CARD_BANNER.image)}
-              showCheckoutButtonInBanner={true}
-            />
-          )}
-        </View>
-      )
-    }
 
       if (item.type === 'LAST_COMPONENT' && filters.filterType != ToggleConstants.custom) {
         if (isLastLoading) {
@@ -204,7 +156,7 @@ const CashComponentSectionComponent = (props: Props) => {
             {isTournament ? (
               <HomeDetailCard
                 showTimePlayed={false}
-                showBanner={true}
+                showBanner={tournamentSummaryData?.itm_main_event_flag}
                 onPress={() =>
                   navigateToSessionDetails({
                     isTournament: true,
@@ -249,57 +201,6 @@ const CashComponentSectionComponent = (props: Props) => {
           </View>
         )
       }
-      return (
-        <View style={styles.SummaryContainer}>
-          <DateSelection isLast={true} selectedOption={filters.filterType} dateRangeLabel={getDateRangeLabel(lastSectionFilter)} />
-          {isTournament ? (
-            <HomeDetailCard
-              showTimePlayed={false}
-              showBanner={tournamentSummaryData?.itm_main_event_flag}
-              onPress={() =>
-                navigateToSessionDetails({
-                  isTournament: true,
-                  isLast: true
-                })
-              }
-              timePlayed={getTimePlayer(lastWeekPlayerData)}
-              infoBoxes={getTournamentInfoBoxData(lastWeekTournamentSummaryData)}
-              bannerTitle={TOURNAMENT_BANNER.title}
-              bannerSubTitle={TOURNAMENT_BANNER.subTitle}
-              bannerImage={getImage(CURRENT_CARD_BANNER.image)}
-              customBannerTitleStyle={styles.TournamentBannerTitle}
-              customBannerSubTitleStyle={styles.TournamentBannerSubTitle}
-              customBannerImageStyle={styles.TournamentBannerImage}
-              isTournament={isTournament}
-              isLast
-            />
-          ) : (
-            <HomeDetailCard
-              showTimePlayed={true}
-              showBanner={playerData?.megaSplashVisible}
-              onPress={() =>
-                navigateToSessionDetails({
-                  isTournament: false,
-                  isLast: true
-                })
-              }
-              onPressBanner={() => {
-                navigateToHandInfo(playerData?.megaSplashBannerData)
-              }}
-              timePlayed={getTimePlayer(lastWeekPlayerData)}
-              infoBoxes={getCashInfoBoxData(lastWeekPlayerData)}
-              bannerTitle={LAST_CARD_BANNER.title}
-              bannerSubTitle={LAST_CARD_BANNER.subTitle}
-              bannerImage={getImage('mega_splash')}
-              showCheckoutButtonInBanner={true}
-              isTournament={isTournament}
-              isLast
-            />
-          )}
-          <View style={styles.EmptyView} />
-        </View>
-      )
-    }
 
       return null
     },
