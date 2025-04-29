@@ -37,7 +37,10 @@ export const AskBaaziScreen: React.FC<Props> = ({
   initialUrl = '/v2/sensei/home-options',
   paramsToPass = undefined,
   selectedGameType,
-  setShowChatbot = (p0: boolean) => {}
+  setShowChatbot = (p0: boolean) => {},
+  setShowChatbot2 = (p0: boolean) => {},
+  handInfo = false,
+  setShowChatbotHandInfo = (p0: boolean) => {}
 }) => {
   const navigation = useNavigation()
   const { query = {} } = route?.params ?? {}
@@ -69,6 +72,11 @@ export const AskBaaziScreen: React.FC<Props> = ({
     i = 0
     if (getIsWeb())
     {
+      if (handInfo){
+        setShowChatbotHandInfo(false)
+        return
+
+      }
       setShowChatbot(false)
       return
     }
