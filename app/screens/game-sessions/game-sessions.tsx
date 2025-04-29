@@ -308,22 +308,75 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
     return gameSessionsList?.pages?.[0]?.sessionCount || 0
   }, [isTournament, tournamentSessionsList, gameSessionsList])
 
-  const renderItem =
-    (data, isDataFetching) =>
-    ({ item, index }: { item: SessionData; index: number }): React.ReactElement => {
-      const isLastItem = index === data.length - 1
-      return (
-        <View style={[styles.ListComponent, isLastItem && !isDataFetching && styles.LastItemContainer]}>
-          {!!item && (
-            <SessionListingCard
-              data={item}
+  // const renderItemSession =
+  //   (data, isDataFetching) =>
+  //   ({ item, index }: { item: SessionData; index: number }): React.ReactElement => {
+  //     const isLastItem = index === data.length - 1
+  //     return (
+  //       <View style={[styles.ListComponent, isLastItem && !isDataFetching && styles.LastItemContainer]}>
+  //         {!!item && (
+  //           <SessionListingCard
+  //             data={item}
+  //             isTournament={isTournament}
+  //             onItemPresss={onSessionListItemPressed(item, filters, sessionEndTime)}
+  //           />
+  //         )}
+  //       </View>
+  //     )
+  //   }
+
+  const renderItem = ({ item }) => {
+    switch (item.type) {
+      case 'homeDetails':
+        return (
+          <View style={styles.ListHeaderContainer}>
+            {HomeDetailComponent}
+            <ProfitLossChart
+              startDate={filters.startDate}
+              endDate={filters.endDate}
               isTournament={isTournament}
-              onItemPresss={onSessionListItemPressed(item, filters, sessionEndTime)}
+              handsCount={handsCount}
+              sessionCount={totalSessionsCount}
+              shouldShowHandsLabel={false}
+              onHandleExpand={onClickExpanded}
+              isExpanded={false}
+              isEVchartClicked={isEVchartClicked}
+              sessionEndTime={sessionEndTime}
             />
-          )}
-        </View>
-      )
+          </View>
+        )
+
+      case 'stickyHeader':
+        return (
+          <MyCustomHeader
+            sessionCount={totalSessionsCount}
+            filterCount={filterSortingDetails?.numberOfFilters?.()}
+            showFilters={filterSortingDetails.showFilters}
+          />
+        )
+
+      case 'session':
+        return (
+          <View>
+            {gameSessionData?.map((sessionItem, index) => (
+              <View
+                key={index}
+                style={[styles.ListComponent, index === gameSessionData.length - 1 && !isDataLoading && styles.LastItemContainer]}
+              >
+                <SessionListingCard
+                  data={sessionItem}
+                  isTournament={isTournament}
+                  onItemPresss={onSessionListItemPressed(sessionItem, filters, sessionEndTime)}
+                />
+              </View>
+            ))}
+          </View>
+        )
+
+      default:
+        return null
     }
+  }
 
   const HomeDetailComponent = isLoading ? (
     <ShimmerCardLoader />
@@ -337,29 +390,32 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
     />
   )
 
-  const renderListHeaderComponents = () => (
-    <View style={styles.ListHeaderContainer}>
-      {HomeDetailComponent}
-      <ProfitLossChart
-        startDate={filters.startDate}
-        endDate={filters.endDate}
-        isTournament={isTournament}
-        handsCount={handsCount}
-        sessionCount={totalSessionsCount}
-        shouldShowHandsLabel={false}
-        onHandleExpand={onClickExpanded}
-        isExpanded={false}
-        isEVchartClicked={isEVchartClicked}
-        sessionEndTime={sessionEndTime}
-        tooltipLabelKey="game_session"
-      />
-      <MyCustomHeader
-        sessionCount={totalSessionsCount}
-        filterCount={filterSortingDetails?.numberOfFilters?.()}
-        showFilters={filterSortingDetails.showFilters}
-      />
-    </View>
-  )
+  // const renderListHeaderComponents = () => (
+  //   <>
+  //     <View style={styles.ListHeaderContainer}>
+  //       {HomeDetailComponent}
+  //       <ProfitLossChart
+  //         startDate={filters.startDate}
+  //         endDate={filters.endDate}
+  //         isTournament={isTournament}
+  //         handsCount={handsCount}
+  //         sessionCount={totalSessionsCount}
+  //         shouldShowHandsLabel={false}
+  //         onHandleExpand={onClickExpanded}
+  //         isExpanded={false}
+  //         isEVchartClicked={isEVchartClicked}
+  //         sessionEndTime={sessionEndTime}
+  //       />
+  //     </View>
+  //     <View>
+  //       <MyCustomHeader
+  //         sessionCount={totalSessionsCount}
+  //         filterCount={filterSortingDetails?.numberOfFilters?.()}
+  //         showFilters={filterSortingDetails.showFilters}
+  //       />
+  //     </View>
+  //   </>
+  // )
 
   const renderFooterComponent = useCallback(() => {
     if (isSessionsLoading || isTournamentSessionsLoading) {
@@ -383,7 +439,7 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
 
   return (
     <View style={styles.mainContainer}>
-      <ScreenHeader title={isTournament ? 'Tournaments' : 'Cash Game Sessions'} />
+      <ScreenHeader title={isTournament ? 'Tournament Sessions' : 'Cash Game Sessions'} />
       <View style={styles.container}>
         <Shadow
           distance={26} // Controls shadow intensity
@@ -411,8 +467,14 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
         </Shadow>
       </View>
       <CustomFlashList
-        data={gameSessionData}
-        renderItem={renderItem(gameSessionData, isDataLoading)}
+        data={[
+          // {type: 'filters'},
+          { type: 'homeDetails' },
+          { type: 'stickyHeader' },
+          { type: 'session' }
+        ]}
+        // data={gameSessionData}
+        renderItem={renderItem}
         estimatedItemSize={150}
         keyExtractor={(_, index) => index.toString()}
         ItemSeparatorComponent={renderItemSeperator}
@@ -420,8 +482,9 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
         contentContainerStyle={styles.FlatListContainer}
         onEndReachedThreshold={0.5}
         nestedScrollEnabled={true}
-        ListHeaderComponent={renderListHeaderComponents}
+        // ListHeaderComponent={renderListHeaderComponents}
         ListFooterComponent={renderFooterComponent}
+        stickyHeaderIndices={[1]}
       />
       <SortingFilterModal
         isVisible={filterSortingDetails.isVisible}

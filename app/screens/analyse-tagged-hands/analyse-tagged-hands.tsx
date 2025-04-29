@@ -151,51 +151,51 @@ export const AnalyseTaggedHands = (props) => {
 
   const totalHands = selectedFilter[0] ? getAnalyzedTaggedHandsData.length : 0
 
-  const renderItem = useCallback(
-    (tagsData, isTagsDataLoading) =>
-      ({ item, index }): React.ReactElement => {
-        const isRivalHand = activeTab === 'rival_hands'
-        const isLastItem = index === tagsData.length - 1
+  // const renderItem = useCallback(
+  //   (tagsData, isTagsDataLoading) =>
+  //     ({ item, index }): React.ReactElement => {
+  //       const isRivalHand = activeTab === 'rival_hands'
+  //       const isLastItem = index === tagsData.length - 1
 
-        if (!item) return <></>
-        return (
-          <View
-            style={
-              isLastItem &&
-              (!isTagsDataLoading
-                ? isRivalHand
-                  ? styles.RivalLastItemContainer
-                  : styles.LastItemContainer
-                : isRivalHand
-                ? styles.RivalLastItemContainer
-                : undefined)
-            }
-          >
-            {activeTab !== 'rival_hands' ? (
-              <HandListingCard
-                data={item}
-                showHandPlayIcon={true}
-                isWeb={isWeb}
-                selectedGameType={selectedGameType}
-                screenName={GA_SCREEN_NAMES.ANALYSE_TAGGED_HANDS}
-              />
-            ) : (
-              <RivalHandsListingCard
-                data={item}
-                showHandPlayIcon={true}
-                isWeb={isWeb}
-                selectedGameType={selectedGameType}
-                screenName={GA_SCREEN_NAMES.ANALYSE_TAGGED_HANDS}
-                isWinnersSheetVisible={isWinnersSheetVisible}
-                setIsWinnersSheetVisible={setIsWinnersSheetVisible}
-                handleWinnerData={handleWinnerData}
-              />
-            )}
-          </View>
-        )
-      },
-    [activeTab]
-  )
+  //       if (!item) return <></>
+  //       return (
+  //         <View
+  //           style={
+  //             isLastItem &&
+  //             (!isTagsDataLoading
+  //               ? isRivalHand
+  //                 ? styles.RivalLastItemContainer
+  //                 : styles.LastItemContainer
+  //               : isRivalHand
+  //               ? styles.RivalLastItemContainer
+  //               : undefined)
+  //           }
+  //         >
+  //           {activeTab !== 'rival_hands' ? (
+  //             <HandListingCard
+  //               data={item}
+  //               showHandPlayIcon={true}
+  //               isWeb={isWeb}
+  //               selectedGameType={selectedGameType}
+  //               screenName={GA_SCREEN_NAMES.ANALYSE_TAGGED_HANDS}
+  //             />
+  //           ) : (
+  //             <RivalHandsListingCard
+  //               data={item}
+  //               showHandPlayIcon={true}
+  //               isWeb={isWeb}
+  //               selectedGameType={selectedGameType}
+  //               screenName={GA_SCREEN_NAMES.ANALYSE_TAGGED_HANDS}
+  //               isWinnersSheetVisible={isWinnersSheetVisible}
+  //               setIsWinnersSheetVisible={setIsWinnersSheetVisible}
+  //               handleWinnerData={handleWinnerData}
+  //             />
+  //           )}
+  //         </View>
+  //       )
+  //     },
+  //   [activeTab]
+  // )
 
   const onSortingModalShow = useRef(() => {
     sortingModalRef.current?.show()
@@ -204,7 +204,7 @@ export const AnalyseTaggedHands = (props) => {
     })
   }).current
 
-  const keyExtractor = (item): string => item?.handId || ''
+  const keyExtractor = (item, index): string => `${index}` || ''
 
   const updateSelectedSortCategory = useRef((newSortCategory: SORT_CATEGORIES) => {
     setSelectedSortCategory(newSortCategory)
@@ -236,14 +236,6 @@ export const AnalyseTaggedHands = (props) => {
           <CustomInfoBox infoBoxes={analyzedHandsInfoBoxData} customInfoBoxesContainerStyle={styles.InfoBoxContinerStyle} />
         )
       ) : null}
-      <View style={styles.HandsAndSortButtonContainer}>
-        <Text style={styles.HandsText}>{`${AnalyseTaggedHandsStatic.HandsText} (${totalHands})`}</Text>
-        <SortingModalButton
-          selectedSortCategory={selectedSortCategory}
-          onSortingModalShow={onSortingModalShow}
-          isFilterChanged={isFilterChanged}
-        />
-      </View>
     </>
   )
 
@@ -273,6 +265,74 @@ export const AnalyseTaggedHands = (props) => {
     return concatAllFilter(filters)
   }, [data])
 
+  const renderItem = ({ item }) => {
+    switch (item.type) {
+      case 'header':
+        return <View>{renderListHeaderComponent()}</View>
+
+      case 'stickyHeader':
+        return (
+          <View style={styles.HandsAndSortButtonContainer}>
+            <Text style={styles.HandsText}>{`${AnalyseTaggedHandsStatic.HandsText} (${totalHands})`}</Text>
+            <SortingModalButton
+              selectedSortCategory={selectedSortCategory}
+              onSortingModalShow={onSortingModalShow}
+              isFilterChanged={isFilterChanged}
+            />
+          </View>
+        )
+
+      case 'hands':
+        return (
+          <View>
+            {getAnalyzedTaggedHandsData?.map((sessionItem, index) =>
+              !sessionItem ? (
+                <></>
+              ) : (
+                <View
+                  key={index}
+                  style={
+                    index === getAnalyzedTaggedHandsData.length - 1 &&
+                    (!isHandsLoading
+                      ? activeTab === 'rival_hands'
+                        ? styles.RivalLastItemContainer
+                        : styles.LastItemContainer
+                      : activeTab === 'rival_hands'
+                      ? styles.RivalLastItemContainer
+                      : undefined)
+                  }
+                >
+                  {activeTab !== 'rival_hands' ? (
+                    <HandListingCard
+                      data={sessionItem}
+                      showHandPlayIcon={true}
+                      isWeb={isWeb}
+                      selectedGameType={selectedGameType}
+                      screenName={GA_SCREEN_NAMES.ANALYSE_TAGGED_HANDS}
+                    />
+                  ) : (
+                    <RivalHandsListingCard
+                      data={sessionItem}
+                      showHandPlayIcon={true}
+                      isWeb={isWeb}
+                      selectedGameType={selectedGameType}
+                      screenName={GA_SCREEN_NAMES.ANALYSE_TAGGED_HANDS}
+                      isWinnersSheetVisible={isWinnersSheetVisible}
+                      setIsWinnersSheetVisible={setIsWinnersSheetVisible}
+                      handleWinnerData={handleWinnerData}
+                    />
+                  )}
+                </View>
+              )
+            )}
+          </View>
+        )
+
+      default:
+        return null
+    }
+  }
+
   const onFilterChange = (filter: string[]) => {
     createGAEvent(GA_EVENT_NAMES.BUTTON_CLICKED, {
       filterName: GA_FILTER_NAME.ANALYSE_TAGGED_HANDS_FILTER,
@@ -299,17 +359,17 @@ export const AnalyseTaggedHands = (props) => {
             />
           )}
         </View>
-        <View>{renderListHeaderComponent()}</View>
         <CustomFlashList
           estimatedItemSize={HAND_SESSION_ITEM_HEGHT}
-          data={getAnalyzedTaggedHandsData}
-          renderItem={renderItem(getAnalyzedTaggedHandsData, isDataLoading)}
+          data={[{ type: 'header' }, { type: 'stickyHeader' }, { type: 'hands' }]}
+          renderItem={renderItem}
           onEndReached={onEndReachedHandListing}
           onEndReachedThreshold={0.5}
           keyExtractor={keyExtractor}
           nestedScrollEnabled={true}
           contentContainerStyle={styles.FlatListContainer}
           ListFooterComponent={renderFooterComponent}
+          stickyHeaderIndices={[1]}
         />
       </View>
       <SortingModal
