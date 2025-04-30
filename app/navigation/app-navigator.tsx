@@ -346,19 +346,19 @@ export const RootRoutes = () => {
   }
 
   useEffect(() => {
-    // Listener to update token when a new token is received.
-    const handleMessage = (event: MessageEvent) => {
-      if (event?.data?.type === 'AUTH_TOKEN') {
-        const newToken = event.data.authToken
-        setAuthToken(newToken)
-        scheduleTokenRefresh(newToken)
+    if (Device.isWeb) {
+      const handleMessage = (event: MessageEvent) => {
+        if (event?.data?.type === 'AUTH_TOKEN') {
+          const newToken = event.data.authToken
+          setAuthToken(newToken)
+          scheduleTokenRefresh(newToken)
+        }
+      }
+      window.addEventListener('message', handleMessage)
+      return () => {
+        window.removeEventListener('message', handleMessage)
       }
     }
-    window.addEventListener('message', handleMessage)
-    return () => {
-      window.removeEventListener('message', handleMessage)
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
   useEffect(() => {

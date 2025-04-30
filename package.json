@@ -21,7 +21,7 @@
   "peerDependencies": {
     "@baazi-games/js-api-services": "^0.1.143",
     "@baazi-games/js-common-utils": "^0.2.42",
-    "@baazi-games/rn-components-swipe-modal": "^0.2.10",
+    "@baazi-games/rn-components-swipe-modal": "0.2.10",
     "@baazi-games/rn-icomoon": "^0.0.9",
     "@baazi-games/rn-utils-device": "^0.3.6",
     "@baazi-games/rn-utils-images": "^0.2.1",
