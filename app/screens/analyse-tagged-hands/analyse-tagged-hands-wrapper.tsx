@@ -37,7 +37,7 @@ export const AnalyseTaggedHandsWrapper = (props: AnalyseTaggedHandsWrapperProps)
   const navigation = useNavigation()
   const [isWinnersSheetVisible, setIsWinnersSheetVisible] = useState(false)
   const [winnerArray, setWinnerArray] = useState([])
-  const [activeTab, setActiveTab] = useState(tabs[0].name)
+  const [activeTab, setActiveTab] = useState('my_hands') // Changed to use key instead of name
 
   const ScreenHeaderRightComponent = () => (
     <CustomTouchableOpacity
@@ -72,9 +72,21 @@ export const AnalyseTaggedHandsWrapper = (props: AnalyseTaggedHandsWrapperProps)
       <View style={styles.Container}>
         <ScreenHeader title={AnalyseTaggedHandsStatic.screenHeaderTitle} rightComponent={<ScreenHeaderRightComponent />} />
         <Tab.Navigator
-          screenOptions={topTabBarScreenOptions}
+          screenOptions={{
+            ...topTabBarScreenOptions,
+            swipeEnabled: true // Explicitly enable swipe gestures
+          }}
           initialLayout={styles.InitialLayout}
           sceneContainerStyle={styles.ScreenContainer}
+          screenListeners={{
+            // Add a listener to update activeTab state on tab change from swipe
+            state: (e) => {
+              const routes = e.data.state.routes
+              const index = e.data.state.index
+              const currentTabKey = tabs[index].key
+              setActiveTab(currentTabKey)
+            }
+          }}
         >
           {tabs.map(({ name, component: Screen, key: tabKey }) => (
             <Tab.Screen
@@ -92,40 +104,34 @@ export const AnalyseTaggedHandsWrapper = (props: AnalyseTaggedHandsWrapperProps)
               }}
               listeners={{
                 tabPress: () => {
-                  setActiveTab(tabKey) // ✅ Update active tab on press
+                  setActiveTab(tabKey)
                   createGAEvent(GA_EVENT_NAMES.HAND_ID_INFO_TAB_CLICKED, { tabValue: name, screenName })
                 }
               }}
             >
               {() =>
-                isLoading
-                  ? (
-                    <LoadProgress absoluteCenter={true} />
-                  )
-                  : (
-                    <Screen
-                      {...props}
-                      tabKey={tabKey}
-                      selectedGameType={selectedGameType}
-                      setIsWinnersSheetVisible={setIsWinnersSheetVisible}
-                      handleWinnerData={handleWinnerData}
-                      setSelectedGameType={setSelectedGameType}
-                      handleHandsData={handleHandsData}
-                      isWinnersSheetVisible={isWinnersSheetVisible}
-                      handleHandsDataFetching={handleHandsDataFetching}
-                      activeTab={activeTab}
-                    />
-                  )
+                isLoading ? (
+                  <LoadProgress absoluteCenter={true} />
+                ) : (
+                  <Screen
+                    {...props}
+                    tabKey={tabKey}
+                    selectedGameType={selectedGameType}
+                    setIsWinnersSheetVisible={setIsWinnersSheetVisible}
+                    handleWinnerData={handleWinnerData}
+                    setSelectedGameType={setSelectedGameType}
+                    handleHandsData={handleHandsData}
+                    isWinnersSheetVisible={isWinnersSheetVisible}
+                    handleHandsDataFetching={handleHandsDataFetching}
+                    activeTab={activeTab}
+                  />
+                )
               }
             </Tab.Screen>
           ))}
         </Tab.Navigator>
       </View>
-      <WinnersBottomSheet
-        isVisible={isWinnersSheetVisible}
-        onClose={() => setIsWinnersSheetVisible(false)}
-        winnerArray={winnerArray}
-      />
+      <WinnersBottomSheet isVisible={isWinnersSheetVisible} onClose={() => setIsWinnersSheetVisible(false)} winnerArray={winnerArray} />
     </>
   )
 }

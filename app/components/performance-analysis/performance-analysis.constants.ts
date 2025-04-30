@@ -12,11 +12,6 @@ export const OPPONENTS_CHART_SECTION = {
     {
       title: 'No of Opponents',
       backgroundColor: colors.palette.orange671
-    },
-    {
-      title: 'Average',
-      backgroundColor: colors.palette.blue176,
-      dottedLine: true
     }
   ]
 }

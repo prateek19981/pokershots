@@ -15,6 +15,7 @@ interface OpponentsOverviewProps {
 export const OpponentsOverview = (props: OpponentsOverviewProps) => {
   const { info = {}, listTitle = '', opponentCount = 0 } = props
   const isWeb = getIsWeb()
+  const winningAmount = info?.winningAmount
 
   const OPPONENTS_OVERVIEW = [
     {
@@ -28,7 +29,7 @@ export const OpponentsOverview = (props: OpponentsOverviewProps) => {
     },
     {
       title: 'Winning Amount',
-      value: `${info?.winningAmount > 0 ? '' : '-'}${kConverter(Math.abs(parseInt(info?.winningAmount)))}`,
+      value: parseInt(winningAmount) === 0 ? '-' : winningAmount,
       backgroundColor: colors.palette.green9B0,
       customInfoBoxContainerStyle: webStyles.CustomInfoBoxContainerStyle,
       customInfoBoxTitleStyle: webStyles.CustomInfoBoxTitleStyle,

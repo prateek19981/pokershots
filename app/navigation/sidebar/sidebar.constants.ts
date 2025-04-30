@@ -53,7 +53,7 @@ export const SIDEBAR_MENU_ITEMS: SidebarSection[] = [
     items: [
       { title: 'EV Chart', IconComponent: SVGS.EvChartIcon, navigationParams: { screen: 'EvChartsScreen' } },
       {
-        title: 'Pre-Flop Ranges',
+        title: 'Pre-Flop Guide',
         IconComponent: SVGS.PreflopIcon,
         navigationParams: { screen: 'PreflopRange' }
       },
