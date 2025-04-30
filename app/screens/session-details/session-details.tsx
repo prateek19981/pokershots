@@ -287,6 +287,7 @@ export const SessionDetails: React.FC = () => {
         graphType="hands"
         screenName={isTournament ? GA_SCREEN_NAMES.TOURNAMENTS_SESSION_DETAILS : GA_SCREEN_NAMES.CASH_GAME_SESSION_DETAILS}
         tooltipLabelKey="session_detail"
+        isSessionDetails={true}
       />
       <ListHeader count={totalHandsCount} />
     </>

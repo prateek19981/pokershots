@@ -314,7 +314,6 @@ export const RootRoutes = () => {
 
   useFonts(fontSources)
   const handleStateChange = (state) => {
-    console.log('state is changes', state.routes[state.index])
     if (state.routes[state.index].name === 'AnalyseTaggedHandsScreen') {
       setShowSensei(false)
     } else {

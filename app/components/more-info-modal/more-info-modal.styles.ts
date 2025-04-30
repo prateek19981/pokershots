@@ -23,6 +23,7 @@ export const styles = StyleSheet.create({
     marginTop: 20,
     marginBottom: 10
   },
+
   Row: {
     flexDirection: 'row',
     justifyContent: 'space-between',
@@ -39,7 +40,7 @@ export const styles = StyleSheet.create({
     padding: 10 * Device.tableScale,
     marginVertical: 5 * Device.tableScale,
     shadowColor: colors.palette.black00,
-    shadowOpacity: 0.1,
+    shadowOpacity: 0.12,
     shadowRadius: 5,
     elevation: 3
   },
