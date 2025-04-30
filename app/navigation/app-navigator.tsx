@@ -154,6 +154,8 @@ const TabNavigator = () => {
     return unsubscribe
   }, [navigation])
 
+  const shouldShowSensai = currentTab === 'PokerShotHome' || currentTab === 'More'
+
   return (
     <>
       <Tab.Navigator
@@ -219,8 +221,7 @@ const TabNavigator = () => {
           }}
         />
       </Tab.Navigator>
-
-      {currentTab === 'PokerShotHome' && <FloatingHelpButton marginBottom={marginBottom} screenName={currentTab} />}
+      {shouldShowSensai && <FloatingHelpButton marginBottom={marginBottom} screenName={currentTab} />}
     </>
   )
 }
@@ -347,7 +348,6 @@ export const RootRoutes = () => {
         window.postMessage({ type: 'REFRESH_TOKEN' }, '*')
       }, delay)
     }
-
   }
 
   useEffect(() => {
