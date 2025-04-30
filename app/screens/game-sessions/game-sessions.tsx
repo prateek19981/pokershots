@@ -357,19 +357,23 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
 
       case 'session':
         return (
-          <View style={styles.SessionsList}>
-            {gameSessionData?.map((sessionItem, index) => (
-              <View
-                key={index}
-                style={[styles.ListComponent, index === gameSessionData.length - 1 && !isDataLoading && styles.LastItemContainer]}
-              >
-                <SessionListingCard
-                  data={sessionItem}
-                  isTournament={isTournament}
-                  onItemPresss={onSessionListItemPressed(sessionItem, filters, sessionEndTime)}
-                />
-              </View>
-            ))}
+          <View>
+            {gameSessionData?.map((sessionItem, index) =>
+              !sessionItem ? (
+                <></>
+              ) : (
+                <View
+                  key={index}
+                  style={[styles.ListComponent, index === gameSessionData.length - 1 && !isDataLoading && styles.LastItemContainer]}
+                >
+                  <SessionListingCard
+                    data={sessionItem}
+                    isTournament={isTournament}
+                    onItemPresss={onSessionListItemPressed(sessionItem, filters, sessionEndTime)}
+                  />
+                </View>
+              )
+            )}
           </View>
         )
 
