@@ -24,7 +24,8 @@ export const styles = StyleSheet.create({
     paddingVertical: 16,
     paddingHorizontal: 8,
     fontFamily: fonts.medium,
-    fontWeight: 600
+    fontWeight: 600,
+    backgroundColor: colors.palette.white
   } as ViewStyle,
 
   HeaderText: {

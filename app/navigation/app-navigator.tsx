@@ -117,7 +117,7 @@ const TabNavigator = () => {
   const { showMoreFilterModal, setShowMoreFilterModal } = useFilterStore()
   const { showChatbot, setShowChatbot } = useChatbotStore()
   const marginBottom = {
-    bottom: Device.isAndroid ? 24 : 20
+    bottom: 34
   }
 
   const [currentTab, setCurrentTab] = useState('PokerShotHome')
@@ -154,6 +154,8 @@ const TabNavigator = () => {
     return unsubscribe
   }, [navigation])
 
+  const shouldShowSensai = currentTab === 'PokerShotHome' || currentTab === 'More'
+
   return (
     <>
       <Tab.Navigator
@@ -162,7 +164,7 @@ const TabNavigator = () => {
           tabBarActiveTintColor: palette.blue04,
           tabBarInactiveTintColor: palette.white,
           tabBarLabelStyle: styles.tabBarLabelStyle,
-          tabBarStyle: { ...styles.tabBarStyle, ...marginBottom },
+          tabBarStyle: { ...styles.tabBarStyle },
           tabBarIconStyle: styles.tabBarIcon,
           tabBarButton,
           headerShown: false
@@ -219,8 +221,7 @@ const TabNavigator = () => {
           }}
         />
       </Tab.Navigator>
-
-      {currentTab === 'PokerShotHome' && <FloatingHelpButton marginBottom={marginBottom} screenName={currentTab} />}
+      {shouldShowSensai && <FloatingHelpButton marginBottom={marginBottom} screenName={currentTab} />}
     </>
   )
 }
@@ -259,7 +260,6 @@ export const AppNavigator = ({ initPokerStack, showSensei = true }) => {
   const navigation = useNavigation()
   const { showChatbot, setShowChatbot } = useChatbotStore()
   const [screenName, setScreenName] = useState('')
-  console.log({ showSensei })
 
   useEffect(() => {
     if (Device.isWeb) {
@@ -314,8 +314,7 @@ export const RootRoutes = () => {
 
   useFonts(fontSources)
   const handleStateChange = (state) => {
-    console.log('state is changes', state.routes[state.index])
-    if (state.routes[state.index].name === 'AnalyseTaggedHandsScreen') {
+    if (state.routes[state.index].name === 'AnalyseTaggedHandsScreen' || state.routes[state.index].name === 'SessionDetails') {
       setShowSensei(false)
     } else {
       setShowSensei(true)
@@ -345,10 +344,9 @@ export const RootRoutes = () => {
       console.log(`Scheduling token refresh in ${delay} ms, token expires at ${new Date(expirationTime).toLocaleTimeString()})`)
 
       refreshTimeoutId = window.setTimeout(() => {
-        window.postMessage({ type: 'REFRESH_TOKEN' }, '*')
+        window.parent?.postMessage({ type: 'REFRESH_TOKEN' }, '*')
       }, delay)
     }
-
   }
 
   useEffect(() => {
@@ -384,7 +382,9 @@ export const RootRoutes = () => {
     }
     if (currentAuthToken || !Device.isWeb) {
       initialise()
+
     }
+
   }, [])
 
   if (appLoaded) {

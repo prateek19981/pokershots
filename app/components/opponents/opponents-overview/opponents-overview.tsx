@@ -38,7 +38,7 @@ export const OpponentsOverview = (props: OpponentsOverviewProps) => {
       height: 68
     },
     {
-      title: 'Winning & Losing Hands',
+      title: 'Winning / Losing Hands',
       value: info?.winningAndLosingHands,
       backgroundColor: colors.palette.yellowFAF,
       customInfoBoxContainerStyle: styles.CustomInfoBoxContainerStyle,

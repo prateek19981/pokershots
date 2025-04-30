@@ -32,7 +32,8 @@ export const ProfitLossChart = ({
   graphType,
   screenName = '',
   filterName = '',
-  tooltipLabelKey = ''
+  tooltipLabelKey = '',
+  isSessionDetails = false
 }: {
   startDate?: string
   endDate?: string
@@ -52,6 +53,7 @@ export const ProfitLossChart = ({
   screenName?: string
   filterName?: string
   tooltipLabelKey?: string
+  isSessionDetails?: boolean
 }) => {
   const [isBB, toggleBB] = useState(false)
   const [type, switchType] = useState<keyof typeof ButtonTypes>(ButtonTypes.sessions)
@@ -219,6 +221,7 @@ export const ProfitLossChart = ({
           isExpanded={isExpanded}
           isEvChart={isEvChart}
           setIsEvChart={onEVChartClick}
+          isSessionDetails={isSessionDetails}
           isEvChartData={isEvChartData}
           endDate={endDate}
           tooltipMessage={getToolTipMessage({ isEv: isEvChart, key: tooltipLabelKey, isTournament })}

@@ -29,7 +29,7 @@ export const webStyles = StyleSheet.create({
     fontStyle: 'normal'
   },
   InfoBoxContinerStyle: {
-    marginTop: 16,
+    marginVertical: 32,
     marginHorizontal: 16
   },
   HandsAndSortButtonContainer: {

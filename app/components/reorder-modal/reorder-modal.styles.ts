@@ -77,7 +77,8 @@ export const styles = StyleSheet.create({
 
   DraggableItemText: {
     fontSize: 14,
-    fontWeight: '400'
+    fontWeight: '400',
+    alignSelf: 'center'
   } as ViewStyle,
 
   SortingItemText: {
@@ -141,5 +142,4 @@ export const styles = StyleSheet.create({
     marginHorizontal: 16,
     flexDirection: 'row'
   }
-
 })

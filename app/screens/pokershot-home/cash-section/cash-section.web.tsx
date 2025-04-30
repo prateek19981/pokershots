@@ -85,6 +85,12 @@ export const CashComponentSection: React.FC<CashComponentSectionProps> = ({ sect
         return <ShimmerCardLoader />
       }
 
+      const navigateToSessionDetailsPage = (isTournament) =>
+        navigation.navigate(ScreensMap.SessionDetails.name, {
+          isTournament,
+          tounamentSessionId: tournamentSummaryData?.tour_banner_data?.tournament_id
+        })
+
       return (
         <View style={styles.SummaryContainer} id="summ-container">
           <DateSelection
@@ -102,6 +108,7 @@ export const CashComponentSection: React.FC<CashComponentSectionProps> = ({ sect
                   isTournament: true
                 })
               }
+              onPressBanner={() => navigateToSessionDetailsPage(isTournament)}
               timePlayed={getTimePlayer(playerData)}
               infoBoxes={getTournamentInfoOverviewBoxDataCurrent({
                 data: tournamentSummaryData,

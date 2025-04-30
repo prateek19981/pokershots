@@ -4,7 +4,7 @@ import { makeStyles } from './home-detail-card.style'
 import { DetailCardBanner } from '../DetailCardBanner'
 import { CustomImageSource } from '../custom-image'
 import { CustomInfoBox } from '../CustomInfoBox'
-import {InfoBoxItemInterface} from '../CustomInfoBox/custom-info-box'
+import { InfoBoxItemInterface } from '../CustomInfoBox/custom-info-box'
 import { SVGS } from '@poker-shots/assets'
 import { createGAEvent, GA_EVENT_NAMES, GA_SCREEN_NAMES } from '../../utils/ga-events'
 import { CustomTouchableOpacity } from '../custom-touchable-opacity'
@@ -82,16 +82,14 @@ export const HomeDetailCard: React.FC<IHomeDetailCardProps> = ({
     }
     return (
       <View style={styles.TimePlayedContainer}>
-        {components.length
-          ? (
-            components.map((component, index) => <View key={index}>{component}</View>)
-          )
-          : (
-            <>
-              <Text style={styles.TimePlayed}>0</Text>
-              <Text style={styles.TimePlayedSufix}>m</Text>
-            </>
-          )}
+        {components.length ? (
+          components.map((component, index) => <View key={index}>{component}</View>)
+        ) : (
+          <>
+            <Text style={styles.TimePlayed}>0</Text>
+            <Text style={styles.TimePlayedSufix}>m</Text>
+          </>
+        )}
       </View>
     )
   }, [timePlayed])

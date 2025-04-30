@@ -6,6 +6,10 @@ import { HomeTrayItem } from './HomeTrayItem'
 export const HomeTrayList = ({ details, title, onChatItemClick }) => (
   <View style={styles.container}>
     <Text style={styles.title}>{title}</Text>
-    {details.map((item) => <HomeTrayItem item={item} onChatItemClick={onChatItemClick}/>)}
+    <View style={styles.optionsContainer}>
+      {details.map((item) => (
+        <HomeTrayItem item={item} onChatItemClick={onChatItemClick} />
+      ))}
+    </View>
   </View>
 )

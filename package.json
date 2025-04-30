@@ -63,13 +63,12 @@
     "react-native-svg": "15.4.0",
     "react-native-tab-view": "3.5.2",
     "react-native-web": "0.19.0",
-    "zustand": "5.0.1",
-    "lottie-react-native": "7.0.0"
+    "zustand": "5.0.1"
   },
   "dependencies": {
     "@baazi-games/js-api-services": "^0.1.143",
     "@baazi-games/js-common-utils": "^0.2.42",
-    "@baazi-games/rn-components-swipe-modal": "^0.2.10",
+    "@baazi-games/rn-components-swipe-modal": "0.2.10",
     "@baazi-games/rn-icomoon": "^0.0.9",
     "@baazi-games/rn-utils-device": "^0.3.6",
     "@baazi-games/rn-utils-images": "^0.2.1",
@@ -122,7 +121,8 @@
     "react-native-svg-charts": "5.4.0",
     "react-native-tab-view": "3.5.2",
     "react-native-web": "0.19.0",
-    "zustand": "5.0.1"
+    "zustand": "5.0.1",
+    "lottie-react-native": "7.0.0"
   },
   "author": "",
   "license": "ISC",

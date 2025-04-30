@@ -26,8 +26,8 @@ export const styles = StyleSheet.create({
   } as TextStyle,
 
   Information: {
-    fontSize: 14,
-    fontWeight: '600',
+    fontSize: 10,
+    fontWeight: '400',
     color: colors.palette.greyA6A,
     lineHeight: 14
   },
@@ -196,8 +196,8 @@ export const styles = StyleSheet.create({
     paddingHorizontal: 6,
     paddingVertical: 8,
     borderRadius: 16,
-    backgroundColor: colors.palette.greyF2,
-    borderWidth: 1
+    backgroundColor: colors.palette.greyF2
+    // borderWidth: 1
   } as ViewStyle,
 
   SplashContainer: {

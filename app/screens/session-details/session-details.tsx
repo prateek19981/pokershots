@@ -39,7 +39,14 @@ const transformHandData = (item: HandRecord) => ({
 })
 
 interface SessionDetailsParams {
-  params: { isTournament: boolean; sessionData: string; start_date: string; end_date: string; sessionEndTime?: number }
+  params: {
+    isTournament: boolean
+    sessionData: string
+    start_date: string
+    end_date: string
+    sessionEndTime?: number
+    tounamentSessionId?: string
+  }
 }
 
 const FILTER_MODAL_OPTIONS = [
@@ -88,14 +95,21 @@ export const SessionDetails: React.FC = () => {
 
   const route = useRoute() as SessionDetailsParams
   const [isEVchartClicked, setIsEVchartClicked] = useState(false)
-  const { isTournament, sessionData: stringifiedSessionData, start_date, end_date, sessionEndTime } = route.params || {}
+  const {
+    isTournament,
+    sessionData: stringifiedSessionData = '',
+    start_date,
+    end_date,
+    sessionEndTime,
+    tounamentSessionId
+  } = route.params || {}
   const [isExpanded, setIsExpanded] = useState(false)
   const [isDataLoading, setIsDataLoading] = useState(false)
   const isWeb = getIsWeb()
   type NavigationType = NativeStackNavigationProp<RootStackParamList, 'SessionDetails'>
   const navigation = useNavigation<NavigationType>()
 
-  const sessionData = JSON.parse(stringifiedSessionData) || {}
+  const sessionData = stringifiedSessionData === '' ? '' : JSON.parse(stringifiedSessionData) || {}
 
   const screenName = isTournament ? GA_SCREEN_NAMES.TOURNAMENTS_SESSION_DETAILS : GA_SCREEN_NAMES.CASH_GAME_SESSION_DETAILS
 
@@ -129,12 +143,11 @@ export const SessionDetails: React.FC = () => {
     initialPageParam: 0,
     enabled: !isTournament
   })
-
   const fetchTournamentHandsList = async ({ pageParam }): Promise<HandDetailsResponse> => {
     const sortingParams = getSortingParams(selectedValue)
     const result = await Api.getTournamentHandDetails({
       user_id: AppConfig.userId,
-      tournament_id: sessionData?.tournament_id,
+      tournament_id: sessionData?.tournament_id || tounamentSessionId,
       from: pageParam,
       size: HANDS_PAGE_SIZE,
       ...sortingParams
@@ -142,13 +155,14 @@ export const SessionDetails: React.FC = () => {
     return result?.msg?.[0] || []
   }
 
+  const tournamentSessionId = tounamentSessionId || sessionData?.tournament_id
   const {
     data: tournamentHandsListPages,
     isLoading: isTournamentHandsListLoading,
     fetchNextPage: fetchTournamentNextPage,
     hasNextPage: hasTournamentNextPage
   } = useInfiniteQuery({
-    queryKey: [`tournament-hand-list-${sessionData?.tournament_id}`, selectedValue],
+    queryKey: [`tournament-hand-list-${tournamentSessionId}`, selectedValue],
     queryFn: ({ pageParam = 0 }) => fetchTournamentHandsList({ pageParam }),
     getNextPageParam: (lastPage, allPages) => {
       const totalCount = lastPage?.rec_count
@@ -251,7 +265,7 @@ export const SessionDetails: React.FC = () => {
   const onClickExpanded = (value, isEvChart) => {
     navigation.navigate(ScreensMap.FullScreenChart.name, {
       sessionId: sessionData?.session_id,
-      tournamentId: sessionData?.tournament_id,
+      tournamentId: sessionData?.tournament_id || tounamentSessionId,
       isHands: true,
       startDate: start_date,
       endDate: end_date,
@@ -271,23 +285,26 @@ export const SessionDetails: React.FC = () => {
   const renderListHeaderComponents = () => (
     <>
       <View style={styles.SessionContainer}>{!!sessionData && <SessionListingCard data={sessionData} isTournament={isTournament} />}</View>
-      <ProfitLossChart
-        sessionId={sessionData?.session_id}
-        tournamentId={sessionData?.tournament_id}
-        isTournament={isTournament}
-        handsCount={totalHandsCount || 0}
-        isHands={true}
-        shouldShowHandsLabel={true}
-        startDate={start_date}
-        endDate={end_date}
-        isExpanded={false}
-        onHandleExpand={onClickExpanded}
-        isEVchartClicked={isEVchartClicked}
-        sessionEndTime={sessionEndTime}
-        graphType="hands"
-        screenName={isTournament ? GA_SCREEN_NAMES.TOURNAMENTS_SESSION_DETAILS : GA_SCREEN_NAMES.CASH_GAME_SESSION_DETAILS}
-        tooltipLabelKey="session_detail"
-      />
+      {!isTournament && (
+        <ProfitLossChart
+          sessionId={sessionData?.session_id}
+          tournamentId={sessionData?.tournament_id}
+          isTournament={isTournament}
+          handsCount={totalHandsCount || 0}
+          isHands={true}
+          shouldShowHandsLabel={true}
+          startDate={start_date}
+          endDate={end_date}
+          isExpanded={false}
+          onHandleExpand={onClickExpanded}
+          isEVchartClicked={isEVchartClicked}
+          sessionEndTime={sessionEndTime}
+          graphType="hands"
+          screenName={isTournament ? GA_SCREEN_NAMES.TOURNAMENTS_SESSION_DETAILS : GA_SCREEN_NAMES.CASH_GAME_SESSION_DETAILS}
+          tooltipLabelKey="session_detail"
+          isSessionDetails={true}
+        />
+      )}
       <ListHeader count={totalHandsCount} />
     </>
   )

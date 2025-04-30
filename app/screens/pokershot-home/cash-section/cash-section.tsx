@@ -113,6 +113,7 @@ const CashComponentSectionComponent = (props: Props) => {
                     isTournament: true
                   })
                 }
+                onPressBanner={() => navigateToSessionDetailsPage(isTournament)}
                 timePlayed={getTimePlayer(playerData)}
                 infoBoxes={getTournamentInfoBoxData(tournamentSummaryData)}
                 bannerTitle={TOURNAMENT_BANNER.title}
@@ -156,7 +157,7 @@ const CashComponentSectionComponent = (props: Props) => {
             {isTournament ? (
               <HomeDetailCard
                 showTimePlayed={false}
-                showBanner={tournamentSummaryData?.itm_main_event_flag}
+                showBanner={false}
                 onPress={() =>
                   navigateToSessionDetails({
                     isTournament: true,

@@ -26,7 +26,8 @@ export const styles = StyleSheet.create({
   },
 
   container: {
-    padding: 15
+    paddingVertical: 8,
+    paddingHorizontal: 16
   },
 
   tray: {
@@ -38,7 +39,11 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    marginBottom: 16,
     maxWidth: '100%'
+  },
+
+  optionsContainer: {
+    flexDirection: 'column',
+    gap: 16
   }
 })
