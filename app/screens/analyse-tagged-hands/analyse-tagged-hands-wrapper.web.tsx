@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useState, useEffect } from 'react'
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
 import { AnalyseTaggedHands } from './analyse-tagged-hands.web'
 import { CustomTouchableOpacity, LoadProgress, TagsDetailsItem } from '@poker-shots/components'
@@ -146,26 +146,24 @@ export const AnalyseTaggedHandsWrapper = (props: AnalyseTaggedHandsWrapperProps)
               }}
             >
               {() =>
-                isLoading
-                  ? (
-                    <LoadProgress absoluteCenter={true} />
-                  )
-                  : (
-                    <Screen
-                      {...props}
-                      setIsWinnersSheetVisible={setIsWinnersSheetVisible}
-                      selectedGameType={selectedGameType}
-                      setSelectedGameType={setSelectedGameType}
-                      onOpenReorderModal={onOpenReorderModal}
-                      activeTab={activeTab}
-                      handleWinnerData={handleWinnerData}
-                      isTagBookmarked={isTagBookmarked}
-                      onClickHandId={onClickHandId}
-                      setEditingTag={setEditingTag}
-                      isDataLoading={isDataLoading}
-                      data={data}
-                    />
-                  )
+                isLoading ? (
+                  <LoadProgress absoluteCenter={true} />
+                ) : (
+                  <Screen
+                    {...props}
+                    setIsWinnersSheetVisible={setIsWinnersSheetVisible}
+                    selectedGameType={selectedGameType}
+                    setSelectedGameType={setSelectedGameType}
+                    onOpenReorderModal={onOpenReorderModal}
+                    activeTab={activeTab}
+                    handleWinnerData={handleWinnerData}
+                    isTagBookmarked={isTagBookmarked}
+                    onClickHandId={onClickHandId}
+                    setEditingTag={setEditingTag}
+                    isDataLoading={isDataLoading}
+                    data={data}
+                  />
+                )
               }
             </Tab.Screen>
           ))}
