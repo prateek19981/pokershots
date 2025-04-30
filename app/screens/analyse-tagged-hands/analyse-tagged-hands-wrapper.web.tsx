@@ -55,6 +55,10 @@ export const AnalyseTaggedHandsWrapper = (props: AnalyseTaggedHandsWrapperProps)
     })
   }
 
+  useEffect(() => {
+    window.updateIsInSidebarBackdrop(isWinnersSheetVisible)
+  }, [isWinnersSheetVisible])
+
   const onClickHandId = (handId) => {
     setHandId(handId)
   }
@@ -142,24 +146,26 @@ export const AnalyseTaggedHandsWrapper = (props: AnalyseTaggedHandsWrapperProps)
               }}
             >
               {() =>
-                isLoading ? (
-                  <LoadProgress absoluteCenter={true} />
-                ) : (
-                  <Screen
-                    {...props}
-                    setIsWinnersSheetVisible={setIsWinnersSheetVisible}
-                    selectedGameType={selectedGameType}
-                    setSelectedGameType={setSelectedGameType}
-                    onOpenReorderModal={onOpenReorderModal}
-                    activeTab={activeTab}
-                    handleWinnerData={handleWinnerData}
-                    isTagBookmarked={isTagBookmarked}
-                    onClickHandId={onClickHandId}
-                    setEditingTag={setEditingTag}
-                    isDataLoading={isDataLoading}
-                    data={data}
-                  />
-                )
+                isLoading
+                  ? (
+                    <LoadProgress absoluteCenter={true} />
+                  )
+                  : (
+                    <Screen
+                      {...props}
+                      setIsWinnersSheetVisible={setIsWinnersSheetVisible}
+                      selectedGameType={selectedGameType}
+                      setSelectedGameType={setSelectedGameType}
+                      onOpenReorderModal={onOpenReorderModal}
+                      activeTab={activeTab}
+                      handleWinnerData={handleWinnerData}
+                      isTagBookmarked={isTagBookmarked}
+                      onClickHandId={onClickHandId}
+                      setEditingTag={setEditingTag}
+                      isDataLoading={isDataLoading}
+                      data={data}
+                    />
+                  )
               }
             </Tab.Screen>
           ))}
