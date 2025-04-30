@@ -69,13 +69,12 @@ export const ProfileHeader: React.FC<ProfileCardProps> = ({ height = 0, handleLa
   const headerOpacityStyle = useAnimatedStyle(() => {
     const opacity = interpolate(
       scrollY.value,
-      [0, initialHeight * 0.3], // Changed to use a percentage of initialHeight for smoother transition
+      [0, 100], // Changed to use a percentage of initialHeight for smoother transition
       [0, 1],
       Extrapolation.CLAMP
     )
     return {
-      opacity, // Added opacity property for smoother transition
-      backgroundColor: colors.palette.darkBlue // Using the correct color from palette
+      backgroundColor: `rgba(4, 27, 103, ${opacity})` // Using the correct color from palette
     }
   })
 
