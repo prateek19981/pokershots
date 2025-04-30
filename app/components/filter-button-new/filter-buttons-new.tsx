@@ -74,25 +74,6 @@ export const FilterButtonsNew: FunctionComponent<FilterButtonsProps> = (props) =
       })),
     [filters, filterDetails, isFocused]
   )
-  // useEffect(() => {
-  //   // Identify which filter is the "current week" filter
-  //   const currentWeekFilter = filters.find(filter => filter.key === 'weekly') // Replace 'current_week' with your actual key
-
-  //   if (currentWeekFilter) {
-  //     const newFilterState = {}
-
-  //     // First set all to false
-  //     filters.forEach(filter => {
-  //       newFilterState[filter.key] = false
-  //     })
-
-  //     // Then set current week to true
-  //     newFilterState[currentWeekFilter.key] = true
-
-  //     // Apply the filter
-  //     applyFilter(newFilterState)
-  //   }
-  // }, [filters, applyFilter, isFocused])
 
   const filterOrder = useMemo(() => filterValues.map((filter) => filter.order).join(''), [filterValues])
 
@@ -126,7 +107,7 @@ export const FilterButtonsNew: FunctionComponent<FilterButtonsProps> = (props) =
         showsHorizontalScrollIndicator={false}
         horizontal={true}
         ref={scrollViewRef}
-        contentContainerStyle={[styles.FilterButtonsScroll,isChartSection && {paddingLeft:0}]}
+        contentContainerStyle={[styles.FilterButtonsScroll, isChartSection && { paddingLeft: 0 }]}
       >
         {filterValues.map((filter, index) => {
           if (filter.enabled) {

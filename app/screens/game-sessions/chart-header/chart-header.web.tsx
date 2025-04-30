@@ -55,6 +55,8 @@ export const ProfitLossHeader = (props: IProfitLossHeader) => {
     setIsEvChart?.(!isEvChart)
   }
 
+  console.log('isSessionDetails', isSessionDetails)
+
   const disableEvToggle = shouldShowEVToggle(endDate)
 
   return (

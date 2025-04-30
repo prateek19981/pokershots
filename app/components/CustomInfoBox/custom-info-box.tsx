@@ -108,7 +108,7 @@ export const CustomInfoBox: FC<CustomInfoBoxProps> = (props) => {
               value={infoBox?.value}
               chipContent={infoBox?.chipContent}
               isTopHand={infoBox?.isTopHand}
-              isDecorator={infoBox?.isDecorator}
+              // isDecorator={infoBox?.isDecorator}
               height={infoBox?.height}
               width={infoBox?.width}
               backgroundColor={infoBox?.backgroundColor}

@@ -33,13 +33,14 @@ export const styles = StyleSheet.create({
   subtitle: {
     fontSize: getIsWeb() ? 14 : 11,
     color: colors.palette.greyA6A,
-    marginTop: getIsWeb() ? 2 : 4,
+    marginTop: getIsWeb() ? 2 : -4,
     fontWeight: '400',
     fontFamily: fonts.regular
   },
   options: {
     flexDirection: 'row',
-    alignItems: 'center'
+    alignItems: 'center',
+    paddingBottom: 8
   },
   optionButton: {
     flexDirection: 'row',

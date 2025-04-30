@@ -31,6 +31,7 @@ interface IProfitLossHeader {
   isEvChartData?: boolean
   endDate?: any
   tooltipMessage?: any
+  isSessionDetails?: boolean
 }
 
 export const ProfitLossHeader = (props: IProfitLossHeader) => {
@@ -48,7 +49,8 @@ export const ProfitLossHeader = (props: IProfitLossHeader) => {
     isEvChart,
     setIsEvChart,
     endDate,
-    tooltipMessage
+    tooltipMessage,
+    isSessionDetails
   } = props || {}
   const onChangeEvChart = () => {
     setIsEvChart?.(!isEvChart)
@@ -160,6 +162,11 @@ export const ProfitLossHeader = (props: IProfitLossHeader) => {
           ) : null}
           {!isTournament && !isEvChartData ? (
             <View style={styles.evChartToggleContainer}>
+              {isSessionDetails && (
+                <View style={[styles.btnView, styles.activeButton]}>
+                  <Text style={styles.handsText}>Hands</Text>
+                </View>
+              )}
               <Text style={[styles.evChartText, disableEvToggle && styles.disabledEvChart]}>EV Chart</Text>
               <CheckBox
                 checkedIcon={<Icon name={'checkbox-checked'} size={20} color={colors.palette.blue06} />}

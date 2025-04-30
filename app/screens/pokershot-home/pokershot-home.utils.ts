@@ -73,7 +73,6 @@ export const getTournamentInfoOverviewBoxDataCurrent = ({
       customInfoBoxTitleStyle,
       customInfoBoxValueStyle
     }
-
   ],
   [
     {
@@ -96,7 +95,6 @@ export const getTournamentInfoOverviewBoxDataCurrent = ({
       customInfoBoxTitleStyle,
       customInfoBoxValueStyle
     }
-
   ],
   [
     {
@@ -119,7 +117,6 @@ export const getTournamentInfoOverviewBoxDataCurrent = ({
       customInfoBoxTitleStyle,
       customInfoBoxValueStyle
     }
-
   ],
   [
     {
@@ -134,11 +131,9 @@ export const getTournamentInfoOverviewBoxDataCurrent = ({
       height: '100%',
       showBanner: shouldShowBanner,
       customBannerContainerHeight: '100%',
-      customBannerContent: {paddingHorizontal: 16, paddingVertical: 3}
+      customBannerContent: { paddingHorizontal: 16, paddingVertical: 3 }
     }
-
   ]
-
 ]
 
 export const getTournamentInfoOverviewBoxDataLast = ({
@@ -179,7 +174,6 @@ export const getTournamentInfoOverviewBoxDataLast = ({
       customInfoBoxTitleStyle,
       customInfoBoxValueStyle
     }
-
   ],
   [
     {
@@ -202,7 +196,6 @@ export const getTournamentInfoOverviewBoxDataLast = ({
       customInfoBoxTitleStyle,
       customInfoBoxValueStyle
     }
-
   ],
   [
     {
@@ -225,9 +218,7 @@ export const getTournamentInfoOverviewBoxDataLast = ({
       customInfoBoxTitleStyle,
       customInfoBoxValueStyle
     }
-
   ]
-
 ]
 
 export const getTournamentInfoBoxData = (
@@ -331,7 +322,7 @@ export const getCashInfoOverviewBoxDataCurrent = ({
       isDecorator2: true
     }
   ]
-  const middleCards =    [
+  const middleCards = [
     {
       type: 'info-box',
       title: CASH_INFO_BOX.TOP_HAND,
@@ -351,14 +342,15 @@ export const getCashInfoOverviewBoxDataCurrent = ({
       value: data?.totalHands === '0' ? '-' : `${data?.totalHands}`,
       width: '100%',
       height: '45%',
-      isDecorator: data?.totalHands === '0' ? false : true,
+      // isDecorator: data?.totalHands === '0' ? false : true,
+      isDecorator: false,
       backgroundColor: colors.palette.yellowFAF,
       customInfoBoxTitleStyle,
       customInfoBoxValueStyle,
       customInfoBoxContainerStyle
     }
   ]
-  const rightCardSectionWithSupremeHand =    [
+  const rightCardSectionWithSupremeHand = [
     {
       type: 'banner',
       bannertitle: CURRENT_CARD_BANNER.title,
@@ -383,25 +375,23 @@ export const getCashInfoOverviewBoxDataCurrent = ({
       customInfoBoxContainerStyle
     }
   ]
-  const rightCardSectionWithoutSupremeHand = [{
-    type: 'info-box',
-    title: CASH_INFO_BOX.WIN_RATE,
-    value: typeof data?.winRate === 'number' && data?.winRate !== 0 ? `${Math.round(data?.winRate)} BB` : '-',
-    width: '100%',
-    height: '100%',
-    backgroundColor: colors.palette.redFFC,
-    customInfoBoxTitleStyle,
-    customInfoBoxValueStyle,
-    customInfoBoxContainerStyle
-  }]
+  const rightCardSectionWithoutSupremeHand = [
+    {
+      type: 'info-box',
+      title: CASH_INFO_BOX.WIN_RATE,
+      value: typeof data?.winRate === 'number' && data?.winRate !== 0 ? `${Math.round(data?.winRate)} BB` : '-',
+      width: '100%',
+      height: '100%',
+      backgroundColor: colors.palette.redFFC,
+      customInfoBoxTitleStyle,
+      customInfoBoxValueStyle,
+      customInfoBoxContainerStyle
+    }
+  ]
 
   const basicCards = [sessionCard, middleCards]
-  return shouldShowBanner
-    ? [
-      ...basicCards,
-      rightCardSectionWithSupremeHand
-    ]
-    : [...basicCards, rightCardSectionWithoutSupremeHand]}
+  return shouldShowBanner ? [...basicCards, rightCardSectionWithSupremeHand] : [...basicCards, rightCardSectionWithoutSupremeHand]
+}
 
 export const getCashInfoOverviewBoxDataLast = ({
   data,
@@ -442,15 +432,15 @@ export const getCashInfoOverviewBoxDataLast = ({
       customInfoBoxTitleStyle,
       customInfoBoxValueStyle,
       customInfoBoxContainerStyle
-    }
-    ,
+    },
     {
       type: 'info-box',
       title: CASH_INFO_BOX.HANDS_PLAYED,
       value: data?.totalHands === '0' ? '-' : `${data?.totalHands}`,
       width: '100%',
       height: '45%',
-      isDecorator: data?.totalHands === '0' ? false : true,
+      // isDecorator: data?.totalHands === '0' ? false : true,
+      isDecorator: false,
       backgroundColor: colors.palette.yellowFAF,
       customInfoBoxTitleStyle,
       customInfoBoxValueStyle,
@@ -485,7 +475,8 @@ export const getCashInfoOverviewBoxDataLast = ({
       customBannerImageStyle,
       height: '45%',
       showBanner: true
-    }, {
+    },
+    {
       type: 'info-box',
       title: CASH_INFO_BOX.WIN_RATE,
       value: typeof data?.winRate === 'number' && data?.winRate !== 0 ? `${Math.round(data?.winRate)} BB` : '-',
@@ -495,43 +486,39 @@ export const getCashInfoOverviewBoxDataLast = ({
       customInfoBoxTitleStyle,
       customInfoBoxValueStyle,
       customInfoBoxContainerStyle
-    }]
+    }
+  ]
 
-  const rightCardSectionWithoutMegaSplash = [{
-    type: 'info-box',
-    title: CASH_INFO_BOX.WIN_RATE,
-    value: typeof data?.winRate === 'number' && data?.winRate !== 0 ? `${Math.round(data?.winRate)} BB` : '-',
-    width: '100%',
-    height: '45%',
-    backgroundColor: colors.palette.redFFC,
-    customInfoBoxTitleStyle,
-    customInfoBoxValueStyle,
-    customInfoBoxContainerStyle
-  },
-  {
-    type: 'info-box',
-    title: CASH_INFO_BOX.HANDS_PLAYED,
-    value: data?.totalHands === '0' ? '-' : `${data?.totalHands}`,
-    width: '100%',
-    height: '45%',
-    isDecorator: data?.totalHands === '0' ? false : true,
-    backgroundColor: colors.palette.yellowFAF,
-    customInfoBoxTitleStyle,
-    customInfoBoxValueStyle,
-    customInfoBoxContainerStyle
-  }]
+  const rightCardSectionWithoutMegaSplash = [
+    {
+      type: 'info-box',
+      title: CASH_INFO_BOX.WIN_RATE,
+      value: typeof data?.winRate === 'number' && data?.winRate !== 0 ? `${Math.round(data?.winRate)} BB` : '-',
+      width: '100%',
+      height: '45%',
+      backgroundColor: colors.palette.redFFC,
+      customInfoBoxTitleStyle,
+      customInfoBoxValueStyle,
+      customInfoBoxContainerStyle
+    },
+    {
+      type: 'info-box',
+      title: CASH_INFO_BOX.HANDS_PLAYED,
+      value: data?.totalHands === '0' ? '-' : `${data?.totalHands}`,
+      width: '100%',
+      height: '45%',
+      // isDecorator: data?.totalHands === '0' ? false : true,
+      isDecorator: false,
+      backgroundColor: colors.palette.yellowFAF,
+      customInfoBoxTitleStyle,
+      customInfoBoxValueStyle,
+      customInfoBoxContainerStyle
+    }
+  ]
 
   return shouldShowBanner
-    ? [
-      supremeCard,
-      middleCardsWithMegaSplash,
-      rightCardSectionWithMegaSplash
-    ]
-    : [
-      supremeCard,
-      middleCardsWithoutMegaSplash,
-      rightCardSectionWithoutMegaSplash
-    ]
+    ? [supremeCard, middleCardsWithMegaSplash, rightCardSectionWithMegaSplash]
+    : [supremeCard, middleCardsWithoutMegaSplash, rightCardSectionWithoutMegaSplash]
 }
 
 export const getCashInfoBoxData = (
@@ -569,7 +556,8 @@ export const getCashInfoBoxData = (
     value: data?.totalHands === '0' ? '-' : `${data?.totalHands}`,
     width,
     height,
-    isDecorator: data?.totalHands === '0' ? false : true,
+    // isDecorator: data?.totalHands === '0' ? false : true,
+    isDecorator: false,
     backgroundColor: colors.palette.yellowFAF,
     customInfoBoxTitleStyle,
     customInfoBoxValueStyle,

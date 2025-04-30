@@ -108,7 +108,7 @@ export const styles = StyleSheet.create({
   evChartToggleContainer: {
     flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'flex-end'
+    justifyContent: 'space-between'
   },
   evChartText: {
     fontSize: 14,
@@ -165,5 +165,19 @@ export const styles = StyleSheet.create({
   flex: {
     gap: 722,
     flexDirection: 'row'
+  },
+
+  handsText: {
+    fontSize: 10,
+    color: colors.palette.blueC67,
+    fontWeight: '600'
+  },
+
+  btnView: {
+    borderWidth: 1,
+    borderColor: colors.palette.grayF1,
+    borderRadius: 8,
+    paddingHorizontal: 12,
+    paddingVertical: 8
   }
 })
