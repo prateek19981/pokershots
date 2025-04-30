@@ -1,4 +1,4 @@
 export const HEADER  = {
-  POY_POINTS: 'POY POINTS:',
+  POY_POINTS: 'POY Points:',
   RANK: 'RANK:'
 }

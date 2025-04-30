@@ -39,8 +39,7 @@ export const TriangleView: React.FC<TriangleProps> = ({ changeValue }) => {
   }
   return (
     <View style={styles.noChangeTriangleContainer}>
-      <SVGS.RoundedTriangleIcon fill={colors.palette.orange} />
-      <SVGS.RoundedTriangleIcon fill={colors.palette.orange} style={styles.noChangeTriangle} />
+      <SVGS.RankConstant/>
     </View>
   )
 }

@@ -125,7 +125,7 @@ export const SearchAndCompare = (): JSX.Element => {
   if (isError && !data) return <NetworkError onRetry={refetch} />
   return (
     <div className={styles.container}>
-      <WebHeader title="Search and Compare" rightComponent={renderSearchComponent()} />
+      <WebHeader title="Search Opponents" rightComponent={renderSearchComponent()} />
       <div className={styles.listContainer}>
         <div className={styles.scrollView}>
           <CustomFlashList
