@@ -93,47 +93,51 @@ export const getAnalyzedInfoBoxData = (
   customInfoBoxTitleStyle?: StyleProp<TextStyle>,
   customInfoBoxValueStyle?: StyleProp<TextStyle>,
   isWeb?: boolean
-) => [
-  {
-    title: ANALYZED_INFO_BOX.NUMBER_OF_HANDS,
-    value: data?.number_of_hands,
-    width: isWeb ? '' : width,
-    height: isWeb ? 96 : height,
-    backgroundColor: colors.palette.purpleAFF,
-    customInfoBoxTitleStyle: isWeb ? webStyles.CustomInfoBoxTitleStyle : customInfoBoxTitleStyle,
-    customInfoBoxValueStyle: isWeb ? webStyles.CustomInfoBoxValueStyle : customInfoBoxValueStyle,
-    customInfoBoxContainerStyle: isWeb ? webStyles.CustomInfoBoxContainerStyle : ''
-  },
-  {
-    title: ANALYZED_INFO_BOX.WINNING_AMOUNT,
-    value: Math.round(data?.win_amount),
-    width: isWeb ? '' : width,
-    height: isWeb ? 96 : height,
-    backgroundColor: colors.palette.green9B0,
-    customInfoBoxTitleStyle: isWeb ? webStyles.CustomInfoBoxTitleStyle : customInfoBoxTitleStyle,
-    customInfoBoxValueStyle: isWeb ? webStyles.CustomInfoBoxValueStyle : customInfoBoxValueStyle,
-    customInfoBoxContainerStyle: isWeb ? webStyles.CustomInfoBoxContainerStyle : ''
-  },
-  {
-    title: ANALYZED_INFO_BOX.WINNING_LOSING_HANDS,
-    value: `${isNaN(Math.round(data?.win_percentage)) ? '-' : Math.round(data?.win_percentage)}% / ${
-      isNaN(Math.round(data?.lost_percentage)) ? '-' : Math.round(data?.lost_percentage)
-    }%`,
-    width: isWeb ? '' : width,
-    height: isWeb ? 96 : height,
-    backgroundColor: colors.palette.yellowFAF,
-    customInfoBoxTitleStyle: isWeb ? webStyles.CustomInfoBoxTitleStyle : customInfoBoxTitleStyle,
-    customInfoBoxValueStyle: isWeb ? webStyles.CustomInfoBoxValueStyle : customInfoBoxValueStyle,
-    customInfoBoxContainerStyle: isWeb ? webStyles.CustomInfoBoxContainerStyle : ''
-  },
-  {
-    title: ANALYZED_INFO_BOX.WIN_RATE,
-    value: data?.win_rate !== 0 ? `${Math.round(data?.win_rate)} BB` : '-',
-    width: isWeb ? '' : width,
-    height: isWeb ? 96 : height,
-    backgroundColor: colors.palette.redFFC,
-    customInfoBoxTitleStyle: isWeb ? webStyles.CustomInfoBoxTitleStyle : customInfoBoxTitleStyle,
-    customInfoBoxValueStyle: isWeb ? webStyles.CustomInfoBoxValueStyle : customInfoBoxValueStyle,
-    customInfoBoxContainerStyle: isWeb ? webStyles.CustomInfoBoxContainerStyle : ''
-  }
-]
+) => {
+  const winAmount = data?.win_amount
+
+  return [
+    {
+      title: ANALYZED_INFO_BOX.NUMBER_OF_HANDS,
+      value: data?.number_of_hands,
+      width: isWeb ? '' : width,
+      height: isWeb ? 96 : height,
+      backgroundColor: colors.palette.purpleAFF,
+      customInfoBoxTitleStyle: isWeb ? webStyles.CustomInfoBoxTitleStyle : customInfoBoxTitleStyle,
+      customInfoBoxValueStyle: isWeb ? webStyles.CustomInfoBoxValueStyle : customInfoBoxValueStyle,
+      customInfoBoxContainerStyle: isWeb ? webStyles.CustomInfoBoxContainerStyle : ''
+    },
+    {
+      title: ANALYZED_INFO_BOX.WINNING_AMOUNT,
+      value: parseInt(winAmount) === 0 ? '-' : winAmount,
+      width: isWeb ? '' : width,
+      height: isWeb ? 96 : height,
+      backgroundColor: colors.palette.green9B0,
+      customInfoBoxTitleStyle: isWeb ? webStyles.CustomInfoBoxTitleStyle : customInfoBoxTitleStyle,
+      customInfoBoxValueStyle: isWeb ? webStyles.CustomInfoBoxValueStyle : customInfoBoxValueStyle,
+      customInfoBoxContainerStyle: isWeb ? webStyles.CustomInfoBoxContainerStyle : ''
+    },
+    {
+      title: ANALYZED_INFO_BOX.WINNING_LOSING_HANDS,
+      value: `${isNaN(Math.round(data?.win_percentage)) ? '-' : Math.round(data?.win_percentage)}% / ${
+        isNaN(Math.round(data?.lost_percentage)) ? '-' : Math.round(data?.lost_percentage)
+      }%`,
+      width: isWeb ? '' : width,
+      height: isWeb ? 96 : height,
+      backgroundColor: colors.palette.yellowFAF,
+      customInfoBoxTitleStyle: isWeb ? webStyles.CustomInfoBoxTitleStyle : customInfoBoxTitleStyle,
+      customInfoBoxValueStyle: isWeb ? webStyles.CustomInfoBoxValueStyle : customInfoBoxValueStyle,
+      customInfoBoxContainerStyle: isWeb ? webStyles.CustomInfoBoxContainerStyle : ''
+    },
+    {
+      title: ANALYZED_INFO_BOX.WIN_RATE,
+      value: data?.win_rate !== 0 ? `${Math.round(data?.win_rate)} BB` : '-',
+      width: isWeb ? '' : width,
+      height: isWeb ? 96 : height,
+      backgroundColor: colors.palette.redFFC,
+      customInfoBoxTitleStyle: isWeb ? webStyles.CustomInfoBoxTitleStyle : customInfoBoxTitleStyle,
+      customInfoBoxValueStyle: isWeb ? webStyles.CustomInfoBoxValueStyle : customInfoBoxValueStyle,
+      customInfoBoxContainerStyle: isWeb ? webStyles.CustomInfoBoxContainerStyle : ''
+    }
+  ]
+}

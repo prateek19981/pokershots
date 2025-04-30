@@ -45,7 +45,7 @@ export const MORE_INFO_MODAL_CONFIG = [
         navigationParams: { screen: 'EvChartsScreen'},
         IconComponent: SVGS.EvChartIcon },
       {
-        title: 'Pre-Flop Ranges',
+        title: 'Pre-Flop Guide',
         IconComponent: SVGS.PreflopIcon,
         navigationParams: { screen: 'PreflopRange' }
       },
