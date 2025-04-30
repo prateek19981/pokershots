@@ -328,19 +328,19 @@ export const RootRoutes = () => {
   const scheduleTokenRefresh = (token: string) => {
     if (Device.isWeb) {
       // For testing: Set delay to 2 minutes (120000 ms)
-      const delay = 120000
+      // const delay = 120000
 
-      //  // Get the token's expiry time (in ms)
-      //  const expirationTime = getTokenExpiryTime(token)
+      // Get the token's expiry time (in ms)
+      const expirationTime = getTokenExpiryTime(token)
 
-      //  const currentTime = Date.now()
-      //  const buffer = 2000 // 2 seconds buffer after expiry
-      //  let delay = expirationTime - currentTime + buffer
+      const currentTime = Date.now()
+      const buffer = 2000 // 2 seconds buffer after expiry
+      let delay = expirationTime - currentTime + buffer
 
-      //  // If the delay is negative, it means the token is already expired or about to expire.
-      //  if (delay < 0) {
-      //    delay = 0
-      //  }
+      // If the delay is negative, it means the token is already expired or about to expire.
+      if (delay < 0) {
+        delay = 0
+      }
 
       console.log(`Scheduling token refresh in ${delay} ms, token expires at ${new Date(expirationTime).toLocaleTimeString()})`)
 
