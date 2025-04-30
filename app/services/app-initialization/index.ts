@@ -19,6 +19,7 @@ export interface AppConfigType {
     partnerName?: string
     authToken?: string
     extraConfig?: Record<string, any>
+    onMessage: (event: object) => void
   }) => Promise<any>
   components: {
     CustomImage?: React.ReactElement
@@ -36,7 +37,6 @@ export const AppConfig: AppConfigType = {
   userId: 14666,
   partnerName: '',
   extraConfig: {},
-  onMessage: (event: object) => void,
   async init({ initApi = true, Logger, ErrorHandler, CustomImage, userId, partnerName, extraConfig, authToken = '', onMessage }) {
     if (initApi) {
       const token = authToken || API_TOKEN
