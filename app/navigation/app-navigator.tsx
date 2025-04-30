@@ -310,7 +310,7 @@ export const AppNavigator = ({ initPokerStack, showSensei = true }) => {
 export const RootRoutes = () => {
   const [appLoaded, setAppLoaded] = useState(false)
   const [showSensei, setShowSensei] = useState(true)
-  const [authToken, setAuthToken] = useState('')
+  // const [authToken, setAuthToken] = useState('')
 
   useFonts(fontSources)
   const handleStateChange = (state) => {
@@ -326,34 +326,38 @@ export const RootRoutes = () => {
   let currentAuthToken = ''
 
   const scheduleTokenRefresh = (token: string) => {
-    // For testing: Set delay to 2 minutes (120000 ms)
-    const delay = 120000
+    if (Device.isWeb) {
+      // For testing: Set delay to 2 minutes (120000 ms)
+      const delay = 120000
 
-    //  // Get the token's expiry time (in ms)
-    //  const expirationTime = getTokenExpiryTime(token)
+      //  // Get the token's expiry time (in ms)
+      //  const expirationTime = getTokenExpiryTime(token)
 
-    //  const currentTime = Date.now()
-    //  const buffer = 2000 // 2 seconds buffer after expiry
-    //  let delay = expirationTime - currentTime + buffer
+      //  const currentTime = Date.now()
+      //  const buffer = 2000 // 2 seconds buffer after expiry
+      //  let delay = expirationTime - currentTime + buffer
 
-    //  // If the delay is negative, it means the token is already expired or about to expire.
-    //  if (delay < 0) {
-    //    delay = 0
-    //  }
+      //  // If the delay is negative, it means the token is already expired or about to expire.
+      //  if (delay < 0) {
+      //    delay = 0
+      //  }
 
-    console.log(`Scheduling token refresh in ${delay} ms, token expires at ${new Date(expirationTime).toLocaleTimeString()})`)
+      console.log(`Scheduling token refresh in ${delay} ms, token expires at ${new Date(expirationTime).toLocaleTimeString()})`)
 
-    refreshTimeoutId = window.setTimeout(() => {
-      window.postMessage({ type: 'REFRESH_TOKEN' }, '*')
-    }, delay)
+      refreshTimeoutId = window.setTimeout(() => {
+        window.postMessage({ type: 'REFRESH_TOKEN' }, '*')
+      }, delay)
+    }
+
   }
 
   useEffect(() => {
     if (Device.isWeb) {
-      const handleMessage = (event: MessageEvent) => {
+      const handleMessage = async (event: MessageEvent) => {
         if (event?.data?.type === 'AUTH_TOKEN') {
           const newToken = event.data.authToken
-          setAuthToken(newToken)
+          // setAuthToken(newToken)
+          await AppConfig.init({ authToken: newToken })
           scheduleTokenRefresh(newToken)
         }
       }
@@ -368,23 +372,20 @@ export const RootRoutes = () => {
     if (Device.isWeb) {
       const params = new URLSearchParams(window.location.search)
       currentAuthToken = params.get('authToken') || ''
-      setAuthToken(currentAuthToken)
+      // setAuthToken(currentAuthToken)
       scheduleTokenRefresh(currentAuthToken)
-      localStorage.setItem('authToken', authToken)
+      localStorage.setItem('authToken', currentAuthToken)
     }
 
     const initialise = async () => {
-      if (Device.isWeb) {
-        console.log({ scheduleTokenRefresh: scheduleTokenRefresh(authToken), authToken })
-      }
       await initIcons()
-      await AppConfig.init({ authToken: authToken })
+      await AppConfig.init({ authToken: currentAuthToken })
       setAppLoaded(true)
     }
-    if (authToken || !Device.isWeb) {
+    if (currentAuthToken || !Device.isWeb) {
       initialise()
     }
-  }, [authToken])
+  }, [])
 
   if (appLoaded) {
     return (
