@@ -49,12 +49,13 @@ export const ProfileHeader: React.FC<ProfileCardProps> = ({ height = 0, handleLa
   const heightWidthRatio = height / Device.screenWidth
   const width = Device.screenWidth
   const initialHeight = width * heightWidthRatio
+  const topHeight = Device.isIOS ? Device.insetBottom + Device.insetTop : HEADER_HEIGHT
 
   const animatedStyle = useAnimatedStyle(() => {
     const newHeight = interpolate(
       scrollY.value,
       [0, initialHeight],
-      [initialHeight, initialHeight - (height - (Device.insetBottom + Device.insetTop))], // Shrink to 50%
+      [initialHeight, initialHeight - (height - topHeight)], // Shrink to 50%
       Extrapolation.CLAMP
     )
 
@@ -68,12 +69,13 @@ export const ProfileHeader: React.FC<ProfileCardProps> = ({ height = 0, handleLa
   const headerOpacityStyle = useAnimatedStyle(() => {
     const opacity = interpolate(
       scrollY.value,
-      [0, 100], // Tune these values to match your scroll range
+      [0, initialHeight * 0.3], // Changed to use a percentage of initialHeight for smoother transition
       [0, 1],
       Extrapolation.CLAMP
     )
     return {
-      backgroundColor: `rgba(4, 27, 103, ${opacity})` // or your preferred color
+      opacity, // Added opacity property for smoother transition
+      backgroundColor: colors.palette.darkBlue // Using the correct color from palette
     }
   })
 
