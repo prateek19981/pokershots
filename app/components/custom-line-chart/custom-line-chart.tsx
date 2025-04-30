@@ -24,6 +24,7 @@ interface CustomLineChartProps {
   chartWidth?: number
   chartHeight?: number
   yAxisSuffix?: string
+  yAxisPrefix?: string
   customChartStyle?: any
   customChartConfig?: any
   yAxisLabel?: string
@@ -95,6 +96,7 @@ export const CustomLineChart = (props: CustomLineChartProps) => {
     labels = [],
     withShadow = false,
     yAxisSuffix = '',
+    yAxisPrefix = '',
     customChartStyle = {},
     xTitle = '',
     yTitle = '',
@@ -135,7 +137,7 @@ export const CustomLineChart = (props: CustomLineChartProps) => {
             width={chartWidth}
             height={chartHeight}
             yAxisLabel={yAxisLabel}
-            yAxisSuffix={yAxisSuffix}
+            formatYLabel={(yValue) => `${yAxisPrefix}${yValue}`}
             yAxisInterval={1}
             chartConfig={chartConfig}
             withShadow={withShadow}

@@ -74,6 +74,10 @@ export const styles = StyleSheet.create({
     height: Device.verticalScale(8) - 5
   } as ViewStyle,
 
+  SessionsList: {
+    gap: 16
+  },
+
   ListComponent: {
     paddingHorizontal: 16
   } as ViewStyle,
