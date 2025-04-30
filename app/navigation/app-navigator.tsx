@@ -344,7 +344,7 @@ export const RootRoutes = () => {
       console.log(`Scheduling token refresh in ${delay} ms, token expires at ${new Date(expirationTime).toLocaleTimeString()})`)
 
       refreshTimeoutId = window.setTimeout(() => {
-        window.postMessage({ type: 'REFRESH_TOKEN' }, '*')
+        window.parent?.postMessage({ type: 'REFRESH_TOKEN' }, '*')
       }, delay)
     }
   }
