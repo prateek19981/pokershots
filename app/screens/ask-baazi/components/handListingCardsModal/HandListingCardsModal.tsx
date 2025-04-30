@@ -144,6 +144,7 @@ export const HandListingCardsModal: React.FC<HandListingCardsModalProps> = ({ on
             <Text style={styles.HeaderText}>Select Hand</Text>
           </View>
         }
+        stickyHeaderIndices={[0]}
         ListFooterComponent={renderFooterComponent}
       />
     </BottomSheet>

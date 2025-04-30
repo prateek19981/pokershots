@@ -3,10 +3,9 @@ import { StyleSheet } from 'react-native'
 
 export const styles = StyleSheet.create({
   bubbleContainer: {
-    marginVertical: 8,
+    margin: 8,
     flexDirection: 'row',
-    justifyContent: 'flex-start',
-    marginHorizontal: 16
+    justifyContent: 'flex-start'
   },
   userContainer: {
     justifyContent: 'flex-end'
