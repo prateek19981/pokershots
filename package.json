@@ -63,7 +63,8 @@
     "react-native-svg": "15.4.0",
     "react-native-tab-view": "3.5.2",
     "react-native-web": "0.19.0",
-    "zustand": "5.0.1"
+    "zustand": "5.0.1",
+    "lottie-react-native": "7.0.0"
   },
   "dependencies": {
     "@baazi-games/js-api-services": "^0.1.143",
@@ -121,8 +122,7 @@
     "react-native-svg-charts": "5.4.0",
     "react-native-tab-view": "3.5.2",
     "react-native-web": "0.19.0",
-    "zustand": "5.0.1",
-    "lottie-react-native": "7.0.0"
+    "zustand": "5.0.1"
   },
   "author": "",
   "license": "ISC",
