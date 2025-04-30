@@ -28,7 +28,6 @@ export const webStyles = {
     backgroundColor: 'white',
     borderRadius: 16,
     overflow: 'hidden',
-    padding: 8,
     boxShadow: '0px 2px 6px rgba(0, 0, 0, 0.05)',
     border: '1px solid #f0f0f0'
   }

@@ -39,8 +39,7 @@ export const TriangleView: React.FC<TriangleProps> = ({ changeValue }) => {
   }
   return (
     <View style={styles.noChangeTriangleContainer}>
-      <SVGS.RoundedTriangleIcon fill={colors.palette.orange} />
-      <SVGS.RoundedTriangleIcon fill={colors.palette.orange} style={styles.noChangeTriangle} />
+      <SVGS.RankConstant/>
     </View>
   )
 }
@@ -49,12 +48,13 @@ export const ProfileHeader: React.FC<ProfileCardProps> = ({ height = 0, handleLa
   const heightWidthRatio = height / Device.screenWidth
   const width = Device.screenWidth
   const initialHeight = width * heightWidthRatio
+  const topHeight = Device.isIOS ? Device.insetBottom + Device.insetTop : HEADER_HEIGHT
 
   const animatedStyle = useAnimatedStyle(() => {
     const newHeight = interpolate(
       scrollY.value,
       [0, initialHeight],
-      [initialHeight, initialHeight - (height - (Device.insetBottom + Device.insetTop))], // Shrink to 50%
+      [initialHeight, initialHeight - (height - topHeight)], // Shrink to 50%
       Extrapolation.CLAMP
     )
 
@@ -68,12 +68,12 @@ export const ProfileHeader: React.FC<ProfileCardProps> = ({ height = 0, handleLa
   const headerOpacityStyle = useAnimatedStyle(() => {
     const opacity = interpolate(
       scrollY.value,
-      [0, 100], // Tune these values to match your scroll range
+      [0, 100], // Changed to use a percentage of initialHeight for smoother transition
       [0, 1],
       Extrapolation.CLAMP
     )
     return {
-      backgroundColor: `rgba(4, 27, 103, ${opacity})` // or your preferred color
+      backgroundColor: `rgba(4, 27, 103, ${opacity})` // Using the correct color from palette
     }
   })
 

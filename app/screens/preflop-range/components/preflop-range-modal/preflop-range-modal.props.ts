@@ -59,7 +59,7 @@ export enum PREFLOP_ACTIONS_ENUM {
 }
 
 export const PreflopActionSubText = {
-  subText1: 'You were dealt ',
+  subText1: 'They were dealt ',
   subText2: 'times and won ',
   subText3: 'time'
 }

@@ -118,5 +118,5 @@ export const styles = StyleSheet.create({
     padding: 0,
     lineHeight: 18
   },
-  DropDownButtonContainer: {flexDirection: 'row', alignItems: 'center', marginHorizontal: 16}
+  DropDownButtonContainer: {flexDirection: 'row', alignItems: 'center', marginLeft: 16}
 })

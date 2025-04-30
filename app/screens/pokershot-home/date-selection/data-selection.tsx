@@ -65,7 +65,7 @@ export const DateSelection: React.FC<DateSelectionProps> = ({
       {/* Left Section */}
       <View style={[styles.dateInfo, dateInfoStyle]}>
         <Text style={[styles.title, titleStyle]}>
-          {isLast ? 'Last' : 'Current'} {singularLabel}
+          {selectedOption === ToggleConstants.custom ? 'Custom Range' : isLast ? `Last ${singularLabel}` : `Current ${singularLabel}`}
         </Text>
         <Text style={[styles.subtitle, subtitleStyle]}>{dateRangeLabel}</Text>
       </View>

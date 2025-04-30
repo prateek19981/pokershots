@@ -195,6 +195,8 @@ export const ChartSection = memo((props: ChartSectionProps) => {
 
   const { datasets: filteredDatasets, chartDesc: filteredChartDesc, chartTitle: filteredChartTitle } = getChartDataByFilter()
 
+  const isWinRateFilterSelected = filterDetails.numOfOpponents.winrate
+
   return (
     <View style={styles.Container}>
       <View style={styles.Section}>
@@ -274,6 +276,7 @@ export const ChartSection = memo((props: ChartSectionProps) => {
               isLoadingChart={isLoading}
               average={getFilteredAverage()}
               chartName={chartName}
+              isWinRateFilterSelected={isWinRateFilterSelected}
             />
           )}
           {filteredChartDesc || (horizontalChart && chartDesc) ? (

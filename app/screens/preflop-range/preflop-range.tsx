@@ -48,7 +48,7 @@ export const PreflopRange = () => {
 
   return (
     <View style={styles.Container}>
-      {getIsWeb() ? <WebHeader title={'Preflop Range'} /> : <ScreenHeader title={'Preflop Range'} />}
+      {getIsWeb() ? <WebHeader title={'Preflop Hand Guide'} /> : <ScreenHeader title={'Preflop Hand Guide'} />}
       <View style={styles.FilterContainer}>
         <FilterButtonsNew
           applyFilter={applyFilter}

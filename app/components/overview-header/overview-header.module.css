@@ -5,36 +5,38 @@
     z-index: 10000;
     display: flex;
     gap:16px;
+    height:32px;
+    margin-bottom: 12px;
+
 }
 
 .left{
     display: flex;
     flex-direction: row;
-    border-top-left-radius: 16px;
-    border-top-right-radius: 16px;
+    justify-content: center;
+    border-radius: 48px;
     border-top:1px solid rgba(4, 27, 103, 0.16);
     border-left:1px solid rgba(4, 27, 103, 0.16);
     border-right:1px solid rgba(4, 27, 103, 0.16);
-    height:48px;
-    padding:15px 8px;
+    height:33px;
+    padding:5px 8px;
     background-color: #FAFBFF;
     cursor: pointer;
     position: relative;
-    top:5px
+    top: 9px;
+    border: 1px solid #041B6714;
 
 }
 
 .poy{
     padding-left:3px;
-    padding-right: 8px;
+    padding-right: 0px;
 }
 
 
 .poyTitle
 {
-    padding-right: 8px;
     margin:0;
-    border-right:1px solid #D3D3D4;
     font-size: 14px;
     display: flex;
     align-items: center;
@@ -55,15 +57,8 @@
 }
 
 .right{
-    border-top-left-radius: 16px;
-    border-top-right-radius: 16px;
-    border-top: 1px solid rgba(4, 27, 103, 0.16);
-    border-left:1px solid rgba(4, 27, 103, 0.16);
-    border-right:1px solid rgba(4, 27, 103, 0.16);
     height:48px;
     padding:0px 17px;
-    padding-top: 7px;
-    background-color:#FAFBFF;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -77,9 +72,9 @@
 
 .rightTitle
 {
-    font-size: 14px;
+    font-size: 16px;
     margin-bottom: 10px;
-    font-weight: 500;
+    font-weight: 700;
     
 
 }
@@ -87,6 +82,8 @@
 .Value{
     font-size: 16px;
     font-weight: 700;
+    margin-left: 2px;
+    margin-right: 2px;
     
 }
 
@@ -114,4 +111,9 @@
     align-items: center;
     border-radius: 150px;
     padding:3px;
+}
+
+img
+{
+    margin-bottom: 2px;
 }

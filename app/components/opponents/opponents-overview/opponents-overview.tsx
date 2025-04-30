@@ -16,6 +16,8 @@ export const OpponentsOverview = (props: OpponentsOverviewProps) => {
   const { info = {}, listTitle = '', opponentCount = 0 } = props
   const isWeb = getIsWeb()
 
+  const winningAmount = info?.winningAmount
+
   const OPPONENTS_OVERVIEW = [
     {
       title: 'Number Of Hands',
@@ -28,7 +30,7 @@ export const OpponentsOverview = (props: OpponentsOverviewProps) => {
     },
     {
       title: 'Winning Amount',
-      value: `${+info?.winningAmount !== 0 ? `${+info?.winningAmount}` : '-'}`,
+      value: parseInt(winningAmount) === 0 ? '-' : winningAmount,
       backgroundColor: colors.palette.green9B0,
       customInfoBoxContainerStyle: styles.CustomInfoBoxContainerStyle,
       customInfoBoxTitleStyle: styles.CustomInfoBoxTitleStyle,
