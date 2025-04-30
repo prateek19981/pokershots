@@ -314,7 +314,7 @@ export const RootRoutes = () => {
 
   useFonts(fontSources)
   const handleStateChange = (state) => {
-    if (state.routes[state.index].name === 'AnalyseTaggedHandsScreen') {
+    if (state.routes[state.index].name === 'AnalyseTaggedHandsScreen' || state.routes[state.index].name === 'SessionDetails') {
       setShowSensei(false)
     } else {
       setShowSensei(true)
@@ -382,7 +382,9 @@ export const RootRoutes = () => {
     }
     if (currentAuthToken || !Device.isWeb) {
       initialise()
+
     }
+
   }, [])
 
   if (appLoaded) {
