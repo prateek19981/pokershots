@@ -109,7 +109,6 @@ export const AskBaaziScreen: React.FC<Props> = ({
       return <></>
     }
   }, [messages.length])
-  console.log({ messages })
 
   return (
     <View style={styles.Container}>

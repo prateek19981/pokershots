@@ -196,8 +196,8 @@ export const styles = StyleSheet.create({
     paddingHorizontal: 6,
     paddingVertical: 8,
     borderRadius: 16,
-    backgroundColor: colors.palette.greyF2,
-    borderWidth: 1
+    backgroundColor: colors.palette.greyF2
+    // borderWidth: 1
   } as ViewStyle,
 
   SplashContainer: {

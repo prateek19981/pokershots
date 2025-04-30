@@ -117,7 +117,7 @@ const TabNavigator = () => {
   const { showMoreFilterModal, setShowMoreFilterModal } = useFilterStore()
   const { showChatbot, setShowChatbot } = useChatbotStore()
   const marginBottom = {
-    bottom: Device.isAndroid ? 24 : 20
+    bottom: 34
   }
 
   const [currentTab, setCurrentTab] = useState('PokerShotHome')
@@ -164,7 +164,7 @@ const TabNavigator = () => {
           tabBarActiveTintColor: palette.blue04,
           tabBarInactiveTintColor: palette.white,
           tabBarLabelStyle: styles.tabBarLabelStyle,
-          tabBarStyle: { ...styles.tabBarStyle, ...marginBottom },
+          tabBarStyle: { ...styles.tabBarStyle },
           tabBarIconStyle: styles.tabBarIcon,
           tabBarButton,
           headerShown: false
@@ -260,7 +260,6 @@ export const AppNavigator = ({ initPokerStack, showSensei = true }) => {
   const navigation = useNavigation()
   const { showChatbot, setShowChatbot } = useChatbotStore()
   const [screenName, setScreenName] = useState('')
-  console.log({ showSensei })
 
   useEffect(() => {
     if (Device.isWeb) {

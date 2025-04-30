@@ -10,7 +10,8 @@ export const styles = StyleSheet.create({
   Container: {
     flex: 1,
     backgroundColor: colors.palette.white,
-    borderTopLeftRadius: Device.isWeb ? 10 : 0
+    borderTopLeftRadius: Device.isWeb ? 10 : 0,
+    paddingBottom: 32
   },
 
   background: {
