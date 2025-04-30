@@ -10,7 +10,6 @@ export interface AppConfigType {
   Logger: LoggerType | null
   Device: any
   userId: number
-  onMessage: (event: object) => void
   init: (params: {
     initApi?: boolean
     Logger?: LoggerType
@@ -27,6 +26,7 @@ export interface AppConfigType {
   }
   partnerName?: string
   extraConfig?: Record<string, any>
+  onMessage: (event: object) => void
 }
 
 export const AppConfig: AppConfigType = {
