@@ -109,13 +109,6 @@ export const gameStatsMiniGameTypeFilters: StatsFilterInterface[] = [
     selected: false,
     title: '6 PLO',
     value: 20
-  },
-  {
-    desc: '',
-    key: 'super-holdem',
-    selected: false,
-    title: 'Super Holdem',
-    value: 21
   }
 ]
 

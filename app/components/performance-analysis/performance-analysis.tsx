@@ -57,7 +57,6 @@ export const PerformanceAnalysis = () => {
     (chartName: string) => {
       if (dropdownFilter[chartName].day) return DURATION_FILTER_VALUES.day
       if (dropdownFilter[chartName].month) return DURATION_FILTER_VALUES.month
-      if (dropdownFilter[chartName].year) return DURATION_FILTER_VALUES.year
       return DURATION_FILTER_VALUES.six_months
     },
     [dropdownFilter]

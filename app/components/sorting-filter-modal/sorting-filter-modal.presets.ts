@@ -9,8 +9,7 @@ export const gameTypeFilterValues = [
   { key: 'gameTypeTexas', title: 'Holdem' },
   { key: 'gameTypeSixPlo', title: '6 PLO' },
   { key: 'gameTypeFivePlo', title: '5 PLO' },
-  { key: 'gameTypeFourPlo', title: '4 PLO' },
-  { key: 'gameTypeSuperHoldem', title: 'Super Holdem' }
+  { key: 'gameTypeFourPlo', title: '4 PLO' }
 ]
 
 export const sortByValues = [

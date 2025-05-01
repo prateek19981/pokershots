@@ -154,8 +154,7 @@ export const ChartSection = memo((props: ChartSectionProps) => {
   const getDisplayTitle = useCallback(() => {
     if (dropdownFilter[chartName].day) return '1 Day'
     if (dropdownFilter[chartName].month) return '1 Month'
-    if (dropdownFilter[chartName].six_months) return '6 Months'
-    return '1 Year'
+    return '6 Months'
   }, [dropdownFilter[chartName]])
   const isOpponentChart = () => chartName === 'numOfOpponents'
 
@@ -239,7 +238,7 @@ export const ChartSection = memo((props: ChartSectionProps) => {
             icon={''}
             filterDetails={dropdownFilter[chartName]}
             applyFilter={handleDropdownFilterChange}
-            customDropDownStyles={getIsWeb() ? { position: 'relative', top: 53, right: 5, width: 202 } : {}}
+            customDropDownStyles={getIsWeb() ? { position: 'relative', top: 33, right: 5, width: 202 } : { height: '100%' }}
           />
           <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.ContentContainer}>
             <View style={styles.FilterContainer}>
