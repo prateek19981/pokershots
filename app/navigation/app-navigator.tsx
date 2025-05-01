@@ -382,7 +382,9 @@ export const RootRoutes = () => {
     }
     if (currentAuthToken || !Device.isWeb) {
       initialise()
+
     }
+
   }, [])
 
   if (appLoaded) {

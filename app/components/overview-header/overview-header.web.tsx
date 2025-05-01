@@ -18,13 +18,14 @@ export const OverViewHeader = (props) => {
           </div>
         </div>
         {/* <div className={classes.rank}>
+        {/* <div className={classes.rank}>
           <div className={classes.rankTitle}>
             {HEADER.RANK} <span className={classes.Value}>{skillScoreRank}</span> <TriangleView changeValue={rankDiff} />
           </div>
-          <div className={classes.arrowContainer}>
-            <SVGS.HeaderRightIcon height={16} width={16} />
-          </div>
         </div> */}
+        <div className={classes.arrowContainer}>
+          <SVGS.HeaderRightIcon height={16} width={16} />
+        </div>
       </View>
       <View id="right" style={[{ $$css: true, _: classes.right }, { fontFamily: fonts.bold }]}>
         <div id="img">
