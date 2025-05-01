@@ -28,9 +28,7 @@ export const OverViewHeader = (props) => {
         </div>
       </View>
       <View id="right" style={[{ $$css: true, _: classes.right }, { fontFamily: fonts.bold }]}>
-      <View id="right" style={[{ $$css: true, _: classes.right }, { fontFamily: fonts.bold }]}>
         <div id="img">
-          <img src={profilePicture.uri} width={32} height={32} />
           <img src={profilePicture.uri} width={32} height={32} />
         </div>
         <span className={classes.rightTitle}>{username}</span>
