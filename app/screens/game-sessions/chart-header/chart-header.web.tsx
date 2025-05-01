@@ -121,7 +121,7 @@ export const ProfitLossHeader = (props: IProfitLossHeader) => {
         {!isTournament && !isEvChartData ? (
           <View id="wrapper" style={styles.flex}>
             {isSessionDetails && (
-              <View label="Hands" id="hands-toggle" style={[styles.toggleButton, styles.activeButton]}>
+              <View label="Hands" id="hands-toggle" style={[styles.toggleButton, styles.activeButton,{height: 28}]}>
                 <Text style={styles.activeButtonText}>Hands</Text>
               </View>
             )}
