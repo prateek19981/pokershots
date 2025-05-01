@@ -129,9 +129,9 @@ export const styles = StyleSheet.create({
   nonHoveredDesktopSensei: {
     width: 110,
     height: 56,
-    position: 'relative',
-    bottom: -68,
-    marginRight: 5
+    // position: 'relative',
+    bottom: -68
+    // marginRight: 5
   },
   lottieViewWrapper: {
     elevation: 10,
