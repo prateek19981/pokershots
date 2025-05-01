@@ -12,7 +12,7 @@ export const styles = StyleSheet.create({
     maxWidth: 304,
     height: height,
     backgroundColor: colors.palette.white,
-    paddingVertical: 24,
+    paddingTop: 24,
     boxShadow: '4px 0px 12px rgba(0, 0, 0, 0.04)'
   },
   scrollContent: {
