@@ -357,7 +357,7 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
 
       case 'session':
         return (
-          <View>
+          <View style={styles.SessionsList}>
             {gameSessionData?.map((sessionItem, index) =>
               !sessionItem ? (
                 <></>

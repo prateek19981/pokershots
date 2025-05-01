@@ -188,29 +188,25 @@ export const SessionDetails: React.FC = () => {
 
   const selectedGameType = isTournament ? GAME_TYPES.TOURNAMENT : GAME_TYPES.CASH_GAME
 
-  const renderHandItem = useCallback(
-    (data, isDataFetching) =>
-      ({ item, index }: { item: HandRecord; index: number }): React.ReactElement => {
-        const isLastItem = index === data.length - 1
-
-        if (!item) return <></>
-
-        const handData = transformHandData(item)
-        return (
-          <View style={[styles.HandListItem, isLastItem && !isDataFetching && styles.LastItemContainer]}>
-            <HandListingCard
-              data={handData}
-              showHandPlayIcon={true}
-              isWeb={isWeb}
-              isTournament={isTournament}
-              selectedGameType={selectedGameType}
-              screenName={screenName}
-            />
-          </View>
-        )
-      },
-    []
-  )
+  // const renderHandItem = useCallback(
+  //   (data, isDataFetching) =>
+  //     ({ item, index }: { item: HandRecord; index: number }): React.ReactElement => {
+  //       const isLastItem =
+  //       return (
+  //         <View style={[styles.HandListItem, isLastItem && !isDataFetching && styles.LastItemContainer]}>
+  //           <HandListingCard
+  //             data={handData}
+  //             showHandPlayIcon={true}
+  //             isWeb={isWeb}
+  //             isTournament={isTournament}
+  //             selectedGameType={selectedGameType}
+  //             screenName={screenName}
+  //           />
+  //         </View>
+  //       )
+  //     },
+  //   []
+  // )
 
   const ListHeader = ({ count }): ReactElement => (
     <View style={styles.HeaderContainer}>
@@ -282,43 +278,95 @@ export const SessionDetails: React.FC = () => {
     setIsExpanded(value)
   }
 
-  const renderListHeaderComponents = () => (
-    <>
-      <View style={styles.SessionContainer}>{!!sessionData && <SessionListingCard data={sessionData} isTournament={isTournament} />}</View>
-      {!isTournament && (
-        <ProfitLossChart
-          sessionId={sessionData?.session_id}
-          tournamentId={sessionData?.tournament_id}
-          isTournament={isTournament}
-          handsCount={totalHandsCount || 0}
-          isHands={true}
-          shouldShowHandsLabel={true}
-          startDate={start_date}
-          endDate={end_date}
-          isExpanded={false}
-          onHandleExpand={onClickExpanded}
-          isEVchartClicked={isEVchartClicked}
-          sessionEndTime={sessionEndTime}
-          graphType="hands"
-          screenName={isTournament ? GA_SCREEN_NAMES.TOURNAMENTS_SESSION_DETAILS : GA_SCREEN_NAMES.CASH_GAME_SESSION_DETAILS}
-          tooltipLabelKey="session_detail"
-          isSessionDetails={true}
-        />
-      )}
-      <ListHeader count={totalHandsCount} />
-    </>
-  )
+  // const renderListHeaderComponents = () => (
+  //   <>
+  //     <ListHeader count={totalHandsCount} />
+  //   </>
+  // )
+
+  const renderItem = ({ item }) => {
+    switch (item.type) {
+      case 'header':
+        return (
+          <>
+            <View style={styles.SessionContainer}>
+              {!!sessionData && <SessionListingCard data={sessionData} isTournament={isTournament} />}
+            </View>
+            {!isTournament && (
+              <ProfitLossChart
+                sessionId={sessionData?.session_id}
+                tournamentId={sessionData?.tournament_id}
+                isTournament={isTournament}
+                handsCount={totalHandsCount || 0}
+                isHands={true}
+                shouldShowHandsLabel={true}
+                startDate={start_date}
+                endDate={end_date}
+                isExpanded={false}
+                onHandleExpand={onClickExpanded}
+                isEVchartClicked={isEVchartClicked}
+                sessionEndTime={sessionEndTime}
+                graphType="hands"
+                screenName={isTournament ? GA_SCREEN_NAMES.TOURNAMENTS_SESSION_DETAILS : GA_SCREEN_NAMES.CASH_GAME_SESSION_DETAILS}
+                tooltipLabelKey="session_detail"
+                isSessionDetails={true}
+              />
+            )}
+          </>
+        )
+
+      case 'stickyHeader':
+        return (
+          <>
+            <ListHeader count={totalHandsCount} />
+          </>
+        )
+
+      case 'hands':
+        return (
+          <View>
+            {handsListData?.map((sessionItem, index) => {
+              if (!sessionItem) return null
+
+              const handData = transformHandData(sessionItem)
+
+              return (
+                <View
+                  key={index}
+                  style={[styles.HandListItem, index === handsListData.length - 1 && !isDataLoading && styles.LastItemContainer]}
+                >
+                  <HandListingCard
+                    data={handData}
+                    showHandPlayIcon={true}
+                    isWeb={isWeb}
+                    isTournament={isTournament}
+                    selectedGameType={selectedGameType}
+                    screenName={screenName}
+                  />
+                </View>
+              )
+            })}
+          </View>
+        )
+
+      default:
+        return null
+    }
+  }
 
   const HandsListingContainer = (
     <CustomFlashList
       estimatedItemSize={HAND_SESSION_ITEM_HEIGHT}
-      data={handsListData}
-      renderItem={renderHandItem(handsListData, isDataLoading)}
+      // data={handsListData}
+      data={[{ type: 'header' }, { type: 'stickyHeader' }, { type: 'hands' }]}
+      // renderItem={renderHandItem(handsListData, isDataLoading)}
+      renderItem={renderItem}
       onEndReached={onEndReachedHandListing}
       onEndReachedThreshold={0.5}
       keyExtractor={(item, index): string => `${item?._index}_${index}`}
       contentContainerStyle={styles.FlatListContainer}
-      ListHeaderComponent={renderListHeaderComponents}
+      // ListHeaderComponent={renderListHeaderComponents}
+      stickyHeaderIndices={[1]}
       nestedScrollEnabled={true}
       ListEmptyComponent={renderEmptyComponent}
       ListFooterComponent={renderFooterComponent}
