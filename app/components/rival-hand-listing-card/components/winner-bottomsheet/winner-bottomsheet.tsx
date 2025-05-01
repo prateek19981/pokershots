@@ -36,7 +36,26 @@ export const WinnersBottomSheet: React.FC<WinnersBottomSheetProps> = ({ isVisibl
     return formatter.format(numAmount)
   }
 
-  const styles = makeStyles(false)
+  const winnerArrayLength = winnerArray?.length || 0
+
+  let dynamicHeight = 0
+
+  switch (winnerArrayLength) {
+    case 1:
+    case 2:
+      dynamicHeight = 0.3
+      break
+    case 3:
+      dynamicHeight = 0.4
+      break
+    case 4:
+      dynamicHeight = 0.5
+      break
+    default:
+      dynamicHeight = 0.6
+  }
+
+  const styles = makeStyles(false, dynamicHeight)
   if (!winnerArray || winnerArray.length === 0) return null
 
   const renderItem = ({ item, index }) => {
@@ -90,12 +109,14 @@ export const WinnersBottomSheet: React.FC<WinnersBottomSheetProps> = ({ isVisibl
           <Text style={styles.ModalTitle}>Winners</Text>
         </View>
         <View style={styles.ShadowLineBreak} />
-        <View>
+        <View style={styles.listContainer}>
           <CustomFlashList
             data={winnerArray}
             renderItem={renderItem}
             keyExtractor={(_, index) => index.toString()}
             keyboardShouldPersistTaps="handled"
+            contentContainerStyle={styles.flashListContent}
+            estimatedItemSize={100}
           />
         </View>
       </View>

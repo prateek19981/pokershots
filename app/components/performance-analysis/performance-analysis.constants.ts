@@ -86,7 +86,6 @@ export const SESSION_LENGTH = {
 export const DURATION_FILTER_VALUES = {
   month: '30',
   day: '1',
-  year: '365',
   six_months: '180'
 }
 
@@ -105,8 +104,7 @@ export const filterTitle = {
 export const DURATION_DROPDOWN_OPTIONS = [
   { title: '1 Day', key: 'day', label: '1 Day', enabled: true, order: 1 },
   { title: '1 Month', key: 'month', label: '1 Month', enabled: true, order: 2 },
-  { title: '6 Months', key: 'six_months', label: '6 Month', enabled: true, order: 3 },
-  { title: '1 Year', key: 'year', label: '1 Year', enabled: true, order: 4 }
+  { title: '6 Months', key: 'six_months', label: '6 Month', enabled: true, order: 3 }
 ]
 
 export const FILTERS_VS_KEYS = {

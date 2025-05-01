@@ -48,7 +48,14 @@ const transformHandData = (item: HandRecord) => ({
 })
 
 interface SessionDetailsParams {
-  params: { isTournament: boolean; sessionData: string; start_date: string; end_date: string; sessionEndTime?: number }
+  params: {
+    isTournament: boolean
+    sessionData: string
+    start_date: string
+    end_date: string
+    sessionEndTime?: number
+    tounamentSessionId?: string
+  }
 }
 
 const FILTER_MODAL_OPTIONS = [
@@ -93,7 +100,14 @@ const HANDS_PAGE_SIZE = 10
 export const SessionDetails: React.FC = () => {
   const { selectedValue, ModalComponent, openModal } = useSelectionModal({ options: FILTER_MODAL_OPTIONS, title: 'Select to Sort' })
   const route = useRoute() as SessionDetailsParams
-  const { isTournament, sessionData: stringifiedSessionData, start_date, end_date, sessionEndTime } = route.params || {}
+  const {
+    isTournament,
+    sessionData: stringifiedSessionData = '',
+    start_date,
+    end_date,
+    sessionEndTime,
+    tounamentSessionId
+  } = route.params || {}
   const [isExpanded, setIsExpanded] = useState(false)
   const [bookMarkedHandId, setBookMarkedHandId] = useState<string>('')
   const [editingTag, setEditingTag] = useState(false)
@@ -108,7 +122,7 @@ export const SessionDetails: React.FC = () => {
   type NavigationType = NativeStackNavigationProp<RootStackParamList, 'SessionDetails'>
   const navigation = useNavigation<NavigationType>()
   const [isFirstSelected, setIsFirstSelected] = useState(true)
-  const sessionData = JSON.parse(stringifiedSessionData) || {}
+  const sessionData = stringifiedSessionData === '' ? '' : JSON.parse(stringifiedSessionData) || {}
   const sortButtonRef = useRef(null)
 
   const screenName = isTournament ? GA_SCREEN_NAMES.TOURNAMENTS_SESSION_DETAILS : GA_SCREEN_NAMES.CASH_GAME_SESSION_DETAILS
@@ -228,7 +242,7 @@ export const SessionDetails: React.FC = () => {
     const sortingParams = getSortingParams(selectedSortCategory)
     const result = await Api.getTournamentHandDetails({
       user_id: AppConfig.userId,
-      tournament_id: sessionData?.tournament_id,
+      tournament_id: sessionData?.tournament_id || tounamentSessionId,
       from: pageParam,
       size: HANDS_PAGE_SIZE,
       ...sortingParams
@@ -236,13 +250,15 @@ export const SessionDetails: React.FC = () => {
     return result?.msg?.[0] || []
   }
 
+  const tournamentSessionId = sessionData?.tournament_id || tounamentSessionId
+
   const {
     data: tournamentHandsListPages,
     isLoading: isTournamentHandsListLoading,
     fetchNextPage: fetchTournamentNextPage,
     hasNextPage: hasTournamentNextPage
   } = useInfiniteQuery({
-    queryKey: [`tournament-hand-list-${sessionData?.tournament_id}-${selectedSortCategory}`],
+    queryKey: [`tournament-hand-list-${tournamentSessionId}-${selectedSortCategory}`],
     queryFn: ({ pageParam = 0 }) => fetchTournamentHandsList({ pageParam }),
     getNextPageParam: (lastPage, allPages) => {
       const totalCount = lastPage?.rec_count
@@ -412,23 +428,25 @@ export const SessionDetails: React.FC = () => {
   const renderListHeaderComponents = () => (
     <>
       {!!sessionData && <SessionHeader data={sessionData} isTournament={isTournament} />}
-      <ProfitLossChart
-        sessionId={sessionData?.session_id}
-        tournamentId={sessionData?.tournament_id}
-        isTournament={isTournament}
-        handsCount={totalHandsCount || 0}
-        isHands={true}
-        shouldShowHandsLabel={true}
-        startDate={start_date}
-        endDate={end_date}
-        isExpanded={false}
-        onHandleExpand={onClickExpanded}
-        sessionEndTime={sessionEndTime}
-        graphType="hands"
-        screenName={isTournament ? GA_SCREEN_NAMES.TOURNAMENTS_SESSION_DETAILS : GA_SCREEN_NAMES.CASH_GAME_SESSION_DETAILS}
-        isSessionDetails={true}
-        tooltipLabelKey="session_detail"
-      />
+      {!isTournament && (
+        <ProfitLossChart
+          sessionId={sessionData?.session_id}
+          tournamentId={sessionData?.tournament_id}
+          isTournament={isTournament}
+          handsCount={totalHandsCount || 0}
+          isHands={true}
+          shouldShowHandsLabel={true}
+          startDate={start_date}
+          endDate={end_date}
+          isExpanded={false}
+          onHandleExpand={onClickExpanded}
+          sessionEndTime={sessionEndTime}
+          graphType="hands"
+          screenName={isTournament ? GA_SCREEN_NAMES.TOURNAMENTS_SESSION_DETAILS : GA_SCREEN_NAMES.CASH_GAME_SESSION_DETAILS}
+          isSessionDetails={true}
+          tooltipLabelKey="session_detail"
+        />
+      )}
       <View style={{ width: '100%', borderWidth: 0.5, height: 0.1, borderColor: '#E9E9E9' }} />
       <ListHeader count={totalHandsCount} />
     </>

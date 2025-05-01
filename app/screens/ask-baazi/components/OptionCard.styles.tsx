@@ -14,8 +14,8 @@ export default StyleSheet.create({
     height: 36
   },
 
-  FirstItem: {marginTop: 0},
-  LastItem: {marginBottom: 0},
+  FirstItem: { marginTop: 0 },
+  LastItem: { marginBottom: 0 },
   OptionContainer: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -28,13 +28,13 @@ export default StyleSheet.create({
     fontWeight: '500'
   },
   TagIcon: {
-    height: 24,
-    width: 24
+    height: 16,
+    width: 16
   },
   optionCardContainer: {
     width: 237,
     borderRadius: 16,
-    paddingHorizontal: 16
+    padding: 16
   },
 
   optionCardContainerTitle: {

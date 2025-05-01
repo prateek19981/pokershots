@@ -11,6 +11,7 @@ export const styles = StyleSheet.create({
     alignContent: 'center',
     alignSelf: 'center',
     elevation: 10,
+    marginBottom: 32,
     backgroundColor: palette.blue04,
     borderRadius: 30,
     width: '70%',
@@ -79,7 +80,7 @@ export const styles = StyleSheet.create({
   helpButtonIcon: {
     backgroundColor: palette.transparent,
     width: 40,
-    height: 40,
+    height: 40 * Device.tableScale,
     justifyContent: 'center',
     alignItems: 'center',
     borderRadius: 30
@@ -128,9 +129,9 @@ export const styles = StyleSheet.create({
   nonHoveredDesktopSensei: {
     width: 110,
     height: 56,
-    position: 'relative',
-    bottom: -68,
-    marginRight: 5
+    // position: 'relative',
+    bottom: -68
+    // marginRight: 5
   },
   lottieViewWrapper: {
     elevation: 10,

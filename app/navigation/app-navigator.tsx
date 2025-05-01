@@ -57,7 +57,7 @@ const tabBarButton = (props) => (
     style={[styles.tabBarItemStyle, props.accessibilityState?.selected ? styles.activeTab : styles.inactiveTab]}
   />
 )
-export const FloatingHelpButton = ({ marginBottom, screenName = '', setShowChatbotHandInfo, handInfo = false }) => {
+export const FloatingHelpButton = ({ marginBottom = 0, screenName = '', setShowChatbotHandInfo, handInfo = false }) => {
   const navigation = useNavigation()
   console.log('inside floating button')
   const { showChatbot, setShowChatbot } = useChatbotStore()
@@ -117,7 +117,7 @@ const TabNavigator = () => {
   const { showMoreFilterModal, setShowMoreFilterModal } = useFilterStore()
   const { showChatbot, setShowChatbot } = useChatbotStore()
   const marginBottom = {
-    bottom: Device.isAndroid ? 24 : 20
+    bottom: 34
   }
 
   const [currentTab, setCurrentTab] = useState('PokerShotHome')
@@ -164,7 +164,7 @@ const TabNavigator = () => {
           tabBarActiveTintColor: palette.blue04,
           tabBarInactiveTintColor: palette.white,
           tabBarLabelStyle: styles.tabBarLabelStyle,
-          tabBarStyle: { ...styles.tabBarStyle, ...marginBottom },
+          tabBarStyle: { ...styles.tabBarStyle },
           tabBarIconStyle: styles.tabBarIcon,
           tabBarButton,
           headerShown: false
@@ -260,7 +260,6 @@ export const AppNavigator = ({ initPokerStack, showSensei = true }) => {
   const navigation = useNavigation()
   const { showChatbot, setShowChatbot } = useChatbotStore()
   const [screenName, setScreenName] = useState('')
-  console.log({ showSensei })
 
   useEffect(() => {
     if (Device.isWeb) {
@@ -345,7 +344,7 @@ export const RootRoutes = () => {
       console.log(`Scheduling token refresh in ${delay} ms, token expires at ${new Date(expirationTime).toLocaleTimeString()})`)
 
       refreshTimeoutId = window.setTimeout(() => {
-        window.postMessage({ type: 'REFRESH_TOKEN' }, '*')
+        window.parent?.postMessage({ type: 'REFRESH_TOKEN' }, '*')
       }, delay)
     }
   }
@@ -383,9 +382,7 @@ export const RootRoutes = () => {
     }
     if (currentAuthToken || !Device.isWeb) {
       initialise()
-
     }
-
   }, [])
 
   if (appLoaded) {

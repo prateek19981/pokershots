@@ -80,7 +80,8 @@ export const RivalHandsListingCard = (props: RivalHandsListingCardProps): JSX.El
     selectedGameType,
     screenName = '',
     setIsWinnersSheetVisible,
-    handleWinnerData
+    handleWinnerData,
+    isSelected
   } = props
   const {
     handId,
@@ -303,7 +304,9 @@ export const RivalHandsListingCard = (props: RivalHandsListingCardProps): JSX.El
       <DoubleDeckerCard
         topContainerComponent={<HeaderComponent />}
         mainInfoComponent={<MainInfoComponent />}
-        customStyles={styles.CustomStyles}
+        customStyles={{
+          ...styles.CustomStyles
+        }}
         onPress={navigateToHandInfo}
         mainInfoStyles={styles.MainInfo}
       />

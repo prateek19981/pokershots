@@ -17,11 +17,12 @@ export const OpponentsOverview = (props: OpponentsOverviewProps) => {
   const isWeb = getIsWeb()
 
   const winningAmount = info?.winningAmount
+  const numberOfHands = info?.numberOfHands
 
   const OPPONENTS_OVERVIEW = [
     {
       title: 'Number Of Hands',
-      value: info?.numberOfHands,
+      value: parseInt(numberOfHands) === 0 ? '-' : numberOfHands,
       backgroundColor: colors.palette.purpleAFF,
       customInfoBoxContainerStyle: styles.CustomInfoBoxContainerStyle,
       customInfoBoxTitleStyle: styles.CustomInfoBoxTitleStyle,

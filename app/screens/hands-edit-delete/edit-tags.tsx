@@ -114,9 +114,11 @@ export const EditTagsScreen: React.FC = (props) => {
 
   const reorderUserTags = async (): Promise<EditTagResponse> => {
     const tagOrderIds = draggableData.map((tag) => tag?.tag_id)
-    const payload = { user_id: AppConfig.userId,
+    const payload = {
+      user_id: AppConfig.userId,
       tag_order: tagOrderIds,
-      hand_type: selectedGameType === GAME_TYPES.CASH_GAME ? 'cash' : 'tour' }
+      hand_type: selectedGameType === GAME_TYPES.CASH_GAME ? 'cash' : 'tour'
+    }
     if (draggableData) {
       const result = await Api.reorderUserTags(payload)
       setPrevData(draggableData)
@@ -189,15 +191,15 @@ export const EditTagsScreen: React.FC = (props) => {
     if (deletingCount === 1) {
       return (
         <Text style={styles.ModalBody}>
-          Removing <Text style={styles.InnerTag}>{`"${deletingTagName}"`}</Text> will permanently delete {deletingCount} tagged hand from the list.
-          Do you want to continue?
+          Removing <Text style={styles.InnerTag}>{`"${deletingTagName}"`}</Text> will permanently delete {deletingCount} tagged hand from
+          the list. Do you want to continue?
         </Text>
       )
     }
     return (
       <Text style={styles.ModalBody}>
-        Removing <Text style={styles.InnerTag}>{`"${deletingTagName}"`}</Text> will permanently delete all {deletingCount} tagged hand(s) from the
-        list. Do you want to continue?
+        Removing <Text style={styles.InnerTag}>{`"${deletingTagName}"`}</Text> will permanently delete all {deletingCount} tagged hand(s)
+        from the list. Do you want to continue?
       </Text>
     )
   }
@@ -221,22 +223,14 @@ export const EditTagsScreen: React.FC = (props) => {
             onPress={() => handleTagUpdates(item, 'edit')}
             disabled={isInternalTag}
           >
-            {isInternalTag
-              ? null
-              : (
-                <CustomImage source={getImage('edit_icon')} resizeMode="contain" style={styles.UpdateIcon} />
-              )}
+            {isInternalTag ? null : <CustomImage source={getImage('edit_icon')} resizeMode="contain" style={styles.UpdateIcon} />}
           </CustomTouchableOpacity>
           <CustomTouchableOpacity
             style={[styles.ActionButton, isInternalTag && styles.DisabledSVG]}
             onPress={() => handleTagUpdates(item, 'delete')}
             disabled={isInternalTag}
           >
-            {!isInternalTag
-              ? (
-                <CustomImage source={getImage('delete_icon')} resizeMode="contain" style={styles.UpdateIcon} />
-              )
-              : null}
+            {!isInternalTag ? <CustomImage source={getImage('delete_icon')} resizeMode="contain" style={styles.UpdateIcon} /> : null}
           </CustomTouchableOpacity>
           <CustomTouchableOpacity style={styles.DragButton} onPressIn={drag}>
             <SVGS.DragIcon />
@@ -256,12 +250,14 @@ export const EditTagsScreen: React.FC = (props) => {
     setDraggableData(prevData)
   }
 
-  const onClickAppy = () => {
-    setIsSaving(true)
-    reorderTagsMutation.mutate()
-  }
-
   const hasChanged = JSON.stringify(prevData) !== JSON.stringify(draggableData)
+
+  const onClickAppy = () => {
+    if (hasChanged) {
+      setIsSaving(true)
+      reorderTagsMutation.mutate()
+    }
+  }
   if (isFetching) {
     return <ListShimmerCardLoader />
   }
