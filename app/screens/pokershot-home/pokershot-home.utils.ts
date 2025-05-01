@@ -78,7 +78,7 @@ export const getTournamentInfoOverviewBoxDataCurrent = ({
     {
       type: 'info-box',
       title: TOURNAMENT_INFO_BOX.TOTAL_CASHES,
-      value: getCommaSeparatedAmount(data?.total_cashes),
+      value: parseInt(data?.total_cashes) === 0 ? '-' : data?.total_cashes,
       backgroundColor: colors.palette.yellowFAF,
       width: '100%',
       height: '45%',
@@ -179,7 +179,7 @@ export const getTournamentInfoOverviewBoxDataLast = ({
     {
       type: 'info-box',
       title: TOURNAMENT_INFO_BOX.TOTAL_CASHES,
-      value: getCommaSeparatedAmount(data?.total_cashes),
+      value: parseInt(data?.total_cashes) === 0 ? '-' : data?.total_cashes,
       backgroundColor: colors.palette.yellowFAF,
       width: '100%',
       height: '45%',
@@ -248,7 +248,7 @@ export const getTournamentInfoBoxData = (
   },
   {
     title: TOURNAMENT_INFO_BOX.TOTAL_CASHES,
-    value: getCommaSeparatedAmount(data?.total_cashes),
+    value: parseInt(data?.total_cashes) === 0 ? '-' : data?.total_cashes,
     backgroundColor: colors.palette.yellowFAF,
     width,
     height,

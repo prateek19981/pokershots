@@ -401,7 +401,7 @@ export const styles = StyleSheet.create({
 
   SelectedCardArrow: {
     position: 'absolute',
-    right: -16,
+    right: -13,
     top: '50%',
     marginTop: -12,
     width: 0,
@@ -411,7 +411,7 @@ export const styles = StyleSheet.create({
     borderTopColor: 'transparent',
     borderBottomWidth: 12,
     borderBottomColor: 'transparent',
-    borderLeftWidth: 16,
+    borderLeftWidth: 12,
     borderLeftColor: colors.palette.black18,
     zIndex: 1,
     transform: [{ scale: '1.255' }]
@@ -419,7 +419,7 @@ export const styles = StyleSheet.create({
 
   SelectedCardArrowInner: {
     position: 'absolute',
-    right: -13,
+    right: -10,
     top: '50%',
     marginTop: -10,
     width: 0,
@@ -429,9 +429,9 @@ export const styles = StyleSheet.create({
     borderTopColor: 'transparent',
     borderBottomWidth: 10,
     borderBottomColor: 'transparent',
-    borderLeftWidth: 13,
+    borderLeftWidth: 10,
     borderLeftColor: colors.palette.white,
     zIndex: 2,
-    transform: [{ scale: '1.45' }]
+    transform: [{ scale: '1.55' }]
   } as ViewStyle
 })

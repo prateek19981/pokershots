@@ -31,7 +31,7 @@ interface AnimatedDropdownButtonProps {
 }
 
 const customProps = {
-  dropDownHeight: getIsWeb() ? 100 : 200,
+  dropDownHeight: getIsWeb() ? 100 : 150,
   dropDownWidth: 160
 }
 
@@ -47,7 +47,7 @@ export const DropdownButton = (props: AnimatedDropdownButtonProps) => {
     applyFilter = null,
     selectedType,
     CustomHeight,
-    customDropDownStyles={}
+    customDropDownStyles = {}
   } = props
   const [form, setForm] = useState<any>(cloneDeep(filterDetails))
   const [isSelected, setIsSelected] = useState(false)
@@ -63,7 +63,7 @@ export const DropdownButton = (props: AnimatedDropdownButtonProps) => {
     tooltipRef.current.toggleTooltip()
   }, [])
 
-  const renderPopover = (customDropDownStyles={}) => (
+  const renderPopover = (customDropDownStyles = {}) => (
     <View style={[styles.DropDownContentContainer, customDropDownStyles]}>
       {dropDownData.map(({ key, title, label }, index) => {
         const isSelectedOption = form[key] || selectedType === key

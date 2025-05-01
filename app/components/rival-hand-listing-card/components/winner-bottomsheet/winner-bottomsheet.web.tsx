@@ -60,7 +60,7 @@ export const WinnersBottomSheet: React.FC<WinnersBottomSheetProps> = ({ winnerAr
                 style={[styles.winnerItem, !isLastItem && styles.winnerItemBorder, isFirstItem && styles.winnerItemBorderTop]}
               >
                 <View style={styles.winnerInfoContainer}>
-                  <View>
+                  <View style={{ marginLeft: -20 }}>
                     <Text style={styles.winnerName}>{winner.player_username}</Text>
                     <View style={styles.winnerAmountContainer}>
                       <Text style={styles.winnerAmountTitle}>Won:</Text>

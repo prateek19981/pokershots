@@ -1,6 +1,6 @@
 import { colors, fonts } from '@poker-shots/theme'
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
-import { Device } from '@poker-shots/utils'
+import { Device, getIsWeb } from '@poker-shots/utils'
 import { HEADER_HEIGHT } from '../../components/screen-header/screen-header.styles'
 
 export const styles = StyleSheet.create({
@@ -188,7 +188,9 @@ export const styles = StyleSheet.create({
     fontSize: 10,
     fontWeight: '600',
     color: colors.palette.grey4D5,
-    marginVertical: 18
+    marginVertical: getIsWeb() ? 0 : 18,
+    marginBottom: getIsWeb() ? 12 : 0,
+    marginTop: getIsWeb() ? 8 : 0
   },
 
   ChartHeaderSubTextWin: {
