@@ -51,7 +51,8 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    padding: 16
+    padding: 16,
+    backgroundColor: colors.palette.white
   } as ViewStyle,
 
   WebHeaderContainer: {
@@ -141,5 +142,4 @@ export const styles = StyleSheet.create({
   ListHeaderContainer: {
     zIndex: 99999
   }
-
 })
