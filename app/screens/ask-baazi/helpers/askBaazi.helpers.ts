@@ -4,11 +4,6 @@ import { AppConfig } from '@poker-shots/services'
 import { coreEnv } from '../../../config/env.prod.ts'
 import { useChatbotHandHistoryModalStore } from '../../../store/chatbot-store.ts'
 
-const DEFAULT_API_PARAMS = {
-  user_id: AppConfig.userId,
-  hand_type: 'cash'
-}
-
 const getChatDataSource = (shouldUseParentData, selectedItemDetails, data) => {
   if (shouldUseParentData) {
     return selectedItemDetails
@@ -36,10 +31,14 @@ export const createChatData = (data = {}, sender, selectedItemDetails) => {
 }
 
 const getUpdatedParams = (selectedItemDetails, initialParamsToPass = {}, selectedGameType) => {
+  const DEFAULT_API_PARAMS = {
+    user_id: AppConfig.userId,
+    hand_type: 'cash'
+  }
   if (selectedItemDetails?.onSelectionProps?.params) {
     return { game_type: selectedGameType, ...selectedItemDetails?.onSelectionProps?.params, ...DEFAULT_API_PARAMS, ...initialParamsToPass }
   } else {
-    return {game_type: selectedGameType, ...DEFAULT_API_PARAMS, ...initialParamsToPass }
+    return { game_type: selectedGameType, ...DEFAULT_API_PARAMS, ...initialParamsToPass }
   }
 }
 
