@@ -32,8 +32,6 @@ interface SidebarProps {
 
 const Sidebar: React.FC<SidebarProps> = (props) => {
 
-  const { preSelectedItem, preSelectedSection, preExpanded } = props
-
   const navigation = useNavigation()
   const [expanded, setExpanded] = useState<Record<string, boolean>>({ [DEFAULT_SCREEN.section]: false, ...props.preExpanded })
   const [selectedItem, setSelectedItem] = useState<string>(DEFAULT_SCREEN.title)
@@ -46,17 +44,20 @@ const Sidebar: React.FC<SidebarProps> = (props) => {
     }
   }, [])
 
-  useEffect(() => {
-    if (preSelectedItem) {
-      setSelectedItem(preSelectedItem)
-    }
-    if (preSelectedSection) {
-      setSelectedSection(preSelectedSection)
-    }
-    if (preExpanded) {
-      setExpanded(preExpanded)
-    }
-  }, [preSelectedItem, preSelectedSection, preExpanded])
+  // useEffect(() => {
+  //   if (isFirstRender.current) {
+  //     if (preSelectedItem) {
+  //       isFirstRender.current = false
+  //       setSelectedItem(preSelectedItem)
+  //     }
+  //     if (preSelectedSection) {
+  //       setSelectedSection(preSelectedSection)
+  //     }
+  //     if (preExpanded) {
+  //       setExpanded(preExpanded)
+  //     }
+  //   }
+  // }, [preSelectedItem, preSelectedSection, preExpanded])
 
   useEffect(() => {
     if (DEFAULT_SCREEN.navigationParams) {

@@ -276,11 +276,7 @@ export const AppNavigator = ({ initPokerStack, showSensei = true }) => {
     <View style={[styles.rootContainer, Platform.OS === 'web' && styles.webContainer]}>
       <View style={styles.mainContainer}>
         {Platform.OS === 'web' && (
-          <Sidebar
-            preSelectedItem={screenName === 'AnalyseTaggedHandsScreen' ? 'Analyse Tagged Hands' : ''}
-            preSelectedSection={screenName === 'AnalyseTaggedHandsScreen' ? 'Study Zone' : ''}
-            preExpanded={screenName === 'AnalyseTaggedHandsScreen' ? { 'Study Zone': true } : {}}
-          />
+          <Sidebar />
         )}
 
         {Platform.OS === 'web' && !showChatbot && showSensei && (
