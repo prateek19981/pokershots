@@ -29,11 +29,6 @@ export const TIME_OF_DAY = {
     {
       title: 'Session Timings',
       backgroundColor: colors.palette.orange671
-    },
-    {
-      title: 'Average',
-      backgroundColor: colors.palette.blue176,
-      dottedLine: true
     }
   ]
 }
@@ -74,11 +69,6 @@ export const SESSION_LENGTH = {
     {
       title: 'Session Lengths',
       backgroundColor: colors.palette.green149
-    },
-    {
-      title: 'Average',
-      backgroundColor: colors.palette.blue176,
-      dottedLine: true
     }
   ]
 }

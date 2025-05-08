@@ -108,28 +108,31 @@ export const CustomBarChart = (props: CustomBarChartProps) => {
         <YAxisLabels {...props} classifyDataset={classifyDataset} />
 
         {/* Scrollable Chart */}
-        <ScrollView horizontal contentContainerStyle={{ minWidth: CHART_WIDTH }} showsHorizontalScrollIndicator={true}   style={[
-          customStyle,
-          getIsWeb() && {
-            scrollbarColor: 'rgba(218, 218, 218, 0.4) transparent',
-            WebkitScrollbarColor: 'red transparent',
-            WebkitScrollbarTrackColor: 'transparent'
-          } as any
-        ]}>
+        <ScrollView
+          horizontal
+          contentContainerStyle={{ minWidth: CHART_WIDTH }}
+          showsHorizontalScrollIndicator={true}
+          style={[
+            customStyle,
+            getIsWeb() &&
+              ({
+                scrollbarColor: 'rgba(218, 218, 218, 0.4) transparent',
+                WebkitScrollbarColor: 'red transparent',
+                WebkitScrollbarTrackColor: 'transparent'
+              } as any)
+          ]}
+        >
           <View style={[styles.OverlayContainer, { width: CHART_WIDTH, position: 'relative' }, customChartStyle]}>
             {/* Vertical Grid Line */}
             <View style={styles.VerticalGridLine} />
-
             {/* Horizontal grid lines */}
             <HorizontalGridLines {...props} />
-            <Svg height="1" width={chartWidth} style={{ position: 'absolute', top: topCalc, height: '100%', width: '100%' }}>
-              {chartName !== 'numOfOpponents' || isWinRateFilterSelected
-                ? (
-                  <Line x1="0" y1="5" x2={CHART_WIDTH} y2="5" stroke={colors.palette.black80} strokeWidth="1" strokeDasharray="2,5" />
-                )
-                : null}
-            </Svg>
-
+            {/* <Svg height="1" width={chartWidth} style={{ position: 'absolute', top: topCalc, height: '100%', width: '100%' }}>
+              {chartName !== 'numOfOpponents' || isWinRateFilterSelected ? (
+                <Line x1="0" y1="5" x2={CHART_WIDTH} y2="5" stroke={colors.palette.black80} strokeWidth="1" strokeDasharray="2,5" />
+              ) : null}
+            </Svg> */}
+            {/* --removed average line */}
             {datasets?.[0].data?.map((value, index) => {
               const barHeight = `${
                 (value >= 0 ? (value / maxValue) * usableHeightPercentage : (value / minValue) * usableHeightPercentage) / 2
@@ -139,41 +142,39 @@ export const CustomBarChart = (props: CustomBarChartProps) => {
               return (
                 <Fragment key={index}>
                   {/* Rounded Vertical Bars */}
-                  {classifyDataset === CLASSIFY_NUMBERS.mixed
-                    ? (
-                      <CustomTouchableOpacity
-                        onPress={() => {
-                          handlePress(index, leftPosition, value, 'mixed')
-                        }}
-                        style={[
-                          value >= 0 ? styles.RoundedBarMixedPositive : styles.RoundedBarMixedNegative,
-                          {
-                            backgroundColor: customChartConfig?.barColor || colors.palette.blue176,
-                            left: index * (BAR_WIDTH + dynamicSpacing),
-                            width: customChartConfig?.barWidth || BAR_WIDTH,
-                            height: barHeight,
-                            top: value < 0 && chartHeight / 2,
-                            bottom: value > 0 && getIsWeb() ? 135 : 25
-                          }
-                        ]}
-                      />
-                    )
-                    : (
-                      <CustomTouchableOpacity
-                        onPress={() => handlePress(index, leftPosition, value, 'normal')}
-                        style={[
-                          value >= 0 ? styles.RoundedBarPositive : styles.RoundedBarNegative,
-                          {
-                            backgroundColor: customChartConfig?.barColor || colors.palette.blue176,
-                            left: index * (BAR_WIDTH + dynamicSpacing),
-                            width: customChartConfig?.barWidth || BAR_WIDTH,
-                            height: `${
-                              value >= 0 ? (value / maxValue) * usableHeightPercentage : (value / minValue) * usableHeightPercentage
-                            }%`
-                          }
-                        ]}
-                      />
-                    )}
+                  {classifyDataset === CLASSIFY_NUMBERS.mixed ? (
+                    <CustomTouchableOpacity
+                      onPress={() => {
+                        handlePress(index, leftPosition, value, 'mixed')
+                      }}
+                      style={[
+                        value >= 0 ? styles.RoundedBarMixedPositive : styles.RoundedBarMixedNegative,
+                        {
+                          backgroundColor: customChartConfig?.barColor || colors.palette.blue176,
+                          left: index * (BAR_WIDTH + dynamicSpacing),
+                          width: customChartConfig?.barWidth || BAR_WIDTH,
+                          height: barHeight,
+                          top: value < 0 && chartHeight / 2,
+                          bottom: value > 0 && getIsWeb() ? 135 : 25
+                        }
+                      ]}
+                    />
+                  ) : (
+                    <CustomTouchableOpacity
+                      onPress={() => handlePress(index, leftPosition, value, 'normal')}
+                      style={[
+                        value >= 0 ? styles.RoundedBarPositive : styles.RoundedBarNegative,
+                        {
+                          backgroundColor: customChartConfig?.barColor || colors.palette.blue176,
+                          left: index * (BAR_WIDTH + dynamicSpacing),
+                          width: customChartConfig?.barWidth || BAR_WIDTH,
+                          height: `${
+                            value >= 0 ? (value / maxValue) * usableHeightPercentage : (value / minValue) * usableHeightPercentage
+                          }%`
+                        }
+                      ]}
+                    />
+                  )}
 
                   {/* X-Axis labels */}
                   <Text
@@ -199,10 +200,10 @@ export const CustomBarChart = (props: CustomBarChartProps) => {
                             classifyDataset === CLASSIFY_NUMBERS.allNegative
                               ? toolTipPosition.top - 20
                               : classifyDataset === CLASSIFY_NUMBERS.mixed
-                                ? value < 0
-                                  ? toolTipPosition.top
-                                  : toolTipPosition.top + 67
-                                : usableHeightPercentage + value
+                              ? value < 0
+                                ? toolTipPosition.top
+                                : toolTipPosition.top + 67
+                              : usableHeightPercentage + value
                         }
                       ]}
                     >
