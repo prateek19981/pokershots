@@ -1,3 +1,4 @@
+import { Api, AppConfig } from '@poker-shots/services'
 import { jwtDecode } from 'jwt-decode'
 
 export const getTokenExpiryTime = (token) => {
@@ -9,4 +10,13 @@ export const getTokenExpiryTime = (token) => {
     console.error('Failed to decode token:', error)
     return Date.now() + 3600000
   }
+}
+
+export const fetchUserData = async () => {
+  const result = await Api.getUserInfo({})
+  const userData = result?.response?.data?.[0]
+  if (userData && userData.user_id) {
+    AppConfig.userId = userData.user_id
+  }
+  return userData
 }

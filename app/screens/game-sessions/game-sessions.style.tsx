@@ -205,6 +205,7 @@ export const styles = StyleSheet.create({
     color: colors.palette.redD5
   },
   IconContainer: {
+    marginTop: 15,
     width: 32,
     height: 32
   },

@@ -43,7 +43,7 @@ export const EditTagsScreen: React.FC = (props) => {
     queryFn: fetchAnalyzedTaggedHandsFilters
   })
 
-  const [draggableData, setDraggableData] = useState(filtersData || [])
+  const [draggableData, setDraggableData] = useState(filtersData || data)
   const [prevData, setPrevData] = useState(filtersData || [])
   const navigation = useNavigation()
   const [isInputFocussed, setIsInputFocussed] = useState(false)
@@ -55,7 +55,7 @@ export const EditTagsScreen: React.FC = (props) => {
   const platformBehaviour = Platform.OS === 'ios' ? 'padding' : 'height'
 
   useEffect(() => {
-    setDraggableData(filtersData || [])
+    setDraggableData(filtersData || data)
     setPrevData(filtersData || [])
   }, [filtersData])
 

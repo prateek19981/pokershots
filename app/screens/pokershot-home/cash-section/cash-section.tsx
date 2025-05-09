@@ -230,7 +230,7 @@ const CashComponentSectionComponent = (props: Props) => {
   }
 
   return (
-    <View>
+    <View style={styles.SectionStyle}>
       <AnimatedFlatList
         data={sections}
         renderItem={renderSection}
