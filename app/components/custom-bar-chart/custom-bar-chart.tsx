@@ -14,6 +14,12 @@ import { BAR_HEIGHT } from '../custom-horizontal-bar-chart/custom-horizontal-bar
 import Svg, { Line } from 'react-native-svg'
 import { getIsWeb } from '@poker-shots/utils'
 
+import Animated, {
+  useSharedValue,
+  useAnimatedScrollHandler,
+  useAnimatedStyle
+} from 'react-native-reanimated'
+
 export interface LegendConfigInterface {
   title: string
   backgroundColor: string
@@ -77,6 +83,11 @@ export const CustomBarChart = (props: CustomBarChartProps) => {
       ? chartHeight - (averagePositionPositive / 100) * chartHeight || 1 // For positive average
       : (averagePositionNegative / 100) * chartHeight || 1 // For negative average
 
+  const scrollX = useSharedValue(0)
+  const [scrollViewWidth, setScrollViewWidth] = useState(1)
+  const [contentWidth, setContentWidth] = useState(1)
+  const showCustomScrollIndicator = getIsWeb()
+
   const handlePress = (index, leftPosition, value, type) => {
     if (type === 'mixed') {
       setSelectedBar((prev) => (prev === index ? null : index))
@@ -86,6 +97,26 @@ export const CustomBarChart = (props: CustomBarChartProps) => {
       setTooltipPosition({ left: leftPosition, top: value > 0 ? 20 : 100 })
     }
   }
+
+  /** Function to handle scroll function */
+  const scrollHandler = useAnimatedScrollHandler({
+    onScroll: (event) => {
+      scrollX.value = event?.contentOffset?.x
+    }
+  })
+
+  const indicatorWidth = scrollViewWidth * (scrollViewWidth / contentWidth)
+
+  const animatedIndicatorStyle = useAnimatedStyle(() => {
+    const maxScroll = contentWidth - scrollViewWidth
+    const maxTranslate = scrollViewWidth - indicatorWidth
+    const translateX =
+      maxScroll > 0 ? (scrollX.value / maxScroll) * maxTranslate : 0
+
+    return {
+      transform: [{ translateX }]
+    }
+  })
 
   if (isLoadingChart)
     return (
@@ -108,10 +139,16 @@ export const CustomBarChart = (props: CustomBarChartProps) => {
         <YAxisLabels {...props} classifyDataset={classifyDataset} />
 
         {/* Scrollable Chart */}
-        <ScrollView
+        <Animated.ScrollView
           horizontal
           contentContainerStyle={{ minWidth: CHART_WIDTH }}
-          showsHorizontalScrollIndicator={true}
+          showsHorizontalScrollIndicator={!showCustomScrollIndicator}
+          onLayout={(e) =>
+            setScrollViewWidth(e.nativeEvent.layout.width)
+          }
+          onContentSizeChange={(w) => setContentWidth(w)}
+          onScroll={scrollHandler}
+          scrollEventThrottle={16}
           style={[
             customStyle,
             getIsWeb() &&
@@ -142,39 +179,41 @@ export const CustomBarChart = (props: CustomBarChartProps) => {
               return (
                 <Fragment key={index}>
                   {/* Rounded Vertical Bars */}
-                  {classifyDataset === CLASSIFY_NUMBERS.mixed ? (
-                    <CustomTouchableOpacity
-                      onPress={() => {
-                        handlePress(index, leftPosition, value, 'mixed')
-                      }}
-                      style={[
-                        value >= 0 ? styles.RoundedBarMixedPositive : styles.RoundedBarMixedNegative,
-                        {
-                          backgroundColor: customChartConfig?.barColor || colors.palette.blue176,
-                          left: index * (BAR_WIDTH + dynamicSpacing),
-                          width: customChartConfig?.barWidth || BAR_WIDTH,
-                          height: barHeight,
-                          top: value < 0 && chartHeight / 2,
-                          bottom: value > 0 && getIsWeb() ? 135 : 25
-                        }
-                      ]}
-                    />
-                  ) : (
-                    <CustomTouchableOpacity
-                      onPress={() => handlePress(index, leftPosition, value, 'normal')}
-                      style={[
-                        value >= 0 ? styles.RoundedBarPositive : styles.RoundedBarNegative,
-                        {
-                          backgroundColor: customChartConfig?.barColor || colors.palette.blue176,
-                          left: index * (BAR_WIDTH + dynamicSpacing),
-                          width: customChartConfig?.barWidth || BAR_WIDTH,
-                          height: `${
-                            value >= 0 ? (value / maxValue) * usableHeightPercentage : (value / minValue) * usableHeightPercentage
-                          }%`
-                        }
-                      ]}
-                    />
-                  )}
+                  {classifyDataset === CLASSIFY_NUMBERS.mixed
+                    ? (
+                      <CustomTouchableOpacity
+                        onPress={() => {
+                          handlePress(index, leftPosition, value, 'mixed')
+                        }}
+                        style={[
+                          value >= 0 ? styles.RoundedBarMixedPositive : styles.RoundedBarMixedNegative,
+                          {
+                            backgroundColor: customChartConfig?.barColor || colors.palette.blue176,
+                            left: index * (BAR_WIDTH + dynamicSpacing),
+                            width: customChartConfig?.barWidth || BAR_WIDTH,
+                            height: barHeight,
+                            top: value < 0 && chartHeight / 2,
+                            bottom: value > 0 && getIsWeb() ? 135 : 25
+                          }
+                        ]}
+                      />
+                    )
+                    : (
+                      <CustomTouchableOpacity
+                        onPress={() => handlePress(index, leftPosition, value, 'normal')}
+                        style={[
+                          value >= 0 ? styles.RoundedBarPositive : styles.RoundedBarNegative,
+                          {
+                            backgroundColor: customChartConfig?.barColor || colors.palette.blue176,
+                            left: index * (BAR_WIDTH + dynamicSpacing),
+                            width: customChartConfig?.barWidth || BAR_WIDTH,
+                            height: `${
+                              value >= 0 ? (value / maxValue) * usableHeightPercentage : (value / minValue) * usableHeightPercentage
+                            }%`
+                          }
+                        ]}
+                      />
+                    )}
 
                   {/* X-Axis labels */}
                   <Text
@@ -200,10 +239,10 @@ export const CustomBarChart = (props: CustomBarChartProps) => {
                             classifyDataset === CLASSIFY_NUMBERS.allNegative
                               ? toolTipPosition.top - 20
                               : classifyDataset === CLASSIFY_NUMBERS.mixed
-                              ? value < 0
-                                ? toolTipPosition.top
-                                : toolTipPosition.top + 67
-                              : usableHeightPercentage + value
+                                ? value < 0
+                                  ? toolTipPosition.top
+                                  : toolTipPosition.top + 67
+                                : usableHeightPercentage + value
                         }
                       ]}
                     >
@@ -214,8 +253,26 @@ export const CustomBarChart = (props: CustomBarChartProps) => {
               )
             })}
           </View>
-        </ScrollView>
+        </Animated.ScrollView>
       </View>
+      {showCustomScrollIndicator
+        ? <View style={styles.scrollIndicatorContainer}>
+          <View
+            style={[
+              styles.scrollIndicatorWrapper,
+              { width: scrollViewWidth }
+            ]}
+          >
+            <Animated.View
+              style={[
+                styles.scrollIndicator,
+                { width: indicatorWidth },
+                animatedIndicatorStyle
+              ]}
+            />
+          </View>
+        </View>
+        : <></>}
 
       <ChartLegends {...props} />
     </>
