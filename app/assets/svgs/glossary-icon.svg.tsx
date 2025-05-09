@@ -1,13 +1,17 @@
 import React from 'react'
-import Svg, { Path } from 'react-native-svg'
-import {IconProps} from './../../constants/interface.svg'
+import Svg, { Rect, Path } from 'react-native-svg'
+import { IconProps } from './../../constants/interface.svg'
 
-const GlossaryIcon: React.FC<IconProps> = ({ width = 18, height = 19, fill = '#081E69' }) => (
-  <Svg width={width} height={height} fill="none" viewBox="0 0 18 19">
-    <Path fill={fill} d="M12.263 3.773H2.83v1.415h9.433zM12.263 6.604H2.83v1.415h9.433z" />
+const GlossaryIcon: React.FC<IconProps> = ({ width = 24, height = 24, fill = '#081E69' }) => (
+  <Svg width={width} height={height} viewBox="0 0 24 24" fill="none">
+    <Rect x="5.6" y="3.6" width="12.8" height="16.8" rx="1.4" stroke={fill} strokeWidth="1.2" />
+    <Path d="M8 7H16" stroke={fill} strokeWidth="1.2" strokeLinecap="round" />
+    <Path d="M8 9.5H16" stroke={fill} strokeWidth="1.2" strokeLinecap="round" />
+    <Path d="M8 12H16" stroke={fill} strokeWidth="1.2" strokeLinecap="round" />
     <Path
-      fill={fill}
-      d="m16.687 4.15-1.594 1.594V0H0v18.867h15.093V7.745l2.595-2.594zm-3.009 3.01-2.274 2.273H2.83v1.415h7.16l-2.963 2.963-.179 1.18 1.18-.18 5.65-5.65v8.29H1.415V1.416h12.263z"
+      d="M20.9492 7.15034C20.9881 7.1893 20.9886 7.25283 20.9498 7.2919L13.1323 15.1094L12.9507 15.1488L12.9908 14.9679L20.8083 7.15034C20.8473 7.11166 20.9102 7.11166 20.9492 7.15034Z"
+      fill="black"
+      stroke={fill}
     />
   </Svg>
 )
