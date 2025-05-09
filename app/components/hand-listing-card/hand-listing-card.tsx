@@ -90,6 +90,7 @@ export const HandListingCard = (props: HandListingCardProps): JSX.Element => {
   const [replayerData, setReplayerData] = useState({})
   const [fetchingReplayerData, setFetchingReplayerData] = useState(false)
   const [isTagCreationErrorModalVisible, setIsTagCreationErrorModalVisible] = useState(false)
+  const [errorMessage, setErrorMessage] = useState('')
 
   // const tripleBoardCards: CardType[] = doubleBoardCards.length || tableRitCards.length ? ['5H', 'TC', '2C', '8S', '9H'] : []
   const updatedWinLoss = extractNumericValue(winLoss)
@@ -318,12 +319,14 @@ export const HandListingCard = (props: HandListingCardProps): JSX.Element => {
         handId={handId}
         isTournament={isTournament}
         onSaveBookmark={handleSaveBookmark}
+        setErrorMessage={setErrorMessage}
       />
 
       <TagCreationErrorModal
         onUpdateIsTagCreationErrorModalVisible={onUpdateIsTagCreationErrorModalVisible}
         isTagCreationErrorModalVisible={isTagCreationErrorModalVisible}
         selectedGameType={selectedGameType}
+        errorMessage={errorMessage}
       />
     </>
   )

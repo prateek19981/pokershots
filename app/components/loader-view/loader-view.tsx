@@ -10,8 +10,16 @@ const styles = StyleSheet.create({
   }
 })
 
-export const LoaderView = ({ color = colors.palette.blue67 }: { color?: string }) => (
-  <View style={styles.loaderContainer}>
-    <ActivityIndicator size="large" color={color} />
-  </View>
-)
+interface LoaderViewProps {
+  color?: string
+  size?: string
+}
+
+export const LoaderView = (props: LoaderViewProps) => {
+  const { color, size = 'large' } = props
+  return (
+    <View style={styles.loaderContainer}>
+      <ActivityIndicator size={size} color={color} />
+    </View>
+  )
+}
