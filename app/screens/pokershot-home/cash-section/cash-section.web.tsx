@@ -98,6 +98,7 @@ export const CashComponentSection: React.FC<CashComponentSectionProps> = ({ sect
             openDateSelector={toggleDateSelector}
             selectedOption={filters.filterType}
             dateRangeLabel={getDateRangeLabel(filters)}
+            containerStyle={styles.DateSelector}
           />
           {isTournament ? (
             <HomeDetailCardOverview
@@ -152,7 +153,12 @@ export const CashComponentSection: React.FC<CashComponentSectionProps> = ({ sect
       }
       return (
         <View style={styles.SummaryContainer}>
-          <DateSelection isLast={true} selectedOption={filters.filterType} dateRangeLabel={getDateRangeLabel(lastSectionFilter)} />
+          <DateSelection
+            isLast={true}
+            selectedOption={filters.filterType}
+            dateRangeLabel={getDateRangeLabel(lastSectionFilter)}
+            containerStyle={styles.DateSelector}
+          />
           {isTournament ? (
             <HomeDetailCardOverview
               showTimePlayed={true}

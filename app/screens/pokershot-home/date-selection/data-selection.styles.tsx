@@ -9,6 +9,7 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
     padding: 16,
+    paddingLeft: 0,
     paddingRight: 30,
     backgroundColor: colors.palette.white,
     marginTop: getIsWeb() ? 30 : 0
