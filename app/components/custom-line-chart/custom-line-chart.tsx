@@ -2,8 +2,8 @@ import { colors } from '@poker-shots/theme'
 import { EmptyMessage } from '@poker-shots/components'
 import { Device } from '@poker-shots/utils'
 import React from 'react'
-import { Text, View } from 'react-native'
-import {  ScrollLineChart } from 'react-native-chart-kit'
+import { ScrollView, Text, View } from 'react-native'
+import { LineChart } from 'react-native-chart-kit'
 import { styles } from './custom-line-chart.styles'
 import { ActivityIndicator } from 'react-native'
 import { Svg, Line } from 'react-native-svg'
@@ -113,24 +113,23 @@ export const CustomLineChart = (props: CustomLineChartProps) => {
 
   const chartConfig = isEvChartData
     ? {
-      ...customChartConfig,
-      propsForDots: {
-        r: '0', // Adjust this to make dots smaller (e.g., '4' for larger dots)
-        stroke: colors.palette.white,
-        strokeWidth: 1
+        ...customChartConfig,
+        propsForDots: {
+          r: '0', // Adjust this to make dots smaller (e.g., '4' for larger dots)
+          stroke: colors.palette.white,
+          strokeWidth: 1
+        }
       }
-    }
     : customChartConfig
 
   return (
     <View style={[styles.contentContainerStyle, isExpanded && { width: chartWidth }]}>
       {customHeader?.()}
-      {isLoading
-        ? (
+      <ScrollView horizontal>
+        {isLoading ? (
           <ActivityIndicator />
-        )
-        : (
-          <ScrollLineChart
+        ) : (
+          <LineChart
             data={{
               labels: labels,
               datasets: datasets
@@ -147,6 +146,7 @@ export const CustomLineChart = (props: CustomLineChartProps) => {
             decorator={decorator(chartWidth, chartHeight, datasets, average)}
           />
         )}
+      </ScrollView>
       <Text style={[styles.textStyle, styles.containerStyles]}>{sessionCount >= 0 ? xTitle : <ActivityIndicator />}</Text>
     </View>
   )
