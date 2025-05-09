@@ -149,7 +149,7 @@ export const AnalyseTaggedHands = (props) => {
     return analyzedTaggedHands
   }, [analyzedTaggedHandsList])
 
-  const totalHands = selectedFilter[0] ? getAnalyzedTaggedHandsData.length : 0
+  const totalHands = selectedFilter[0] ? analyzedTaggedHandsList?.pages?.[0]?.aggregatedData?.number_of_hands || 0 : 0
 
   // const renderItem = useCallback(
   //   (tagsData, isTagsDataLoading) =>
