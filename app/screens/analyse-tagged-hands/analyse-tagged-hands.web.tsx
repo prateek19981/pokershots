@@ -79,8 +79,8 @@ export const AnalyseTaggedHands = (props) => {
     handleWinnerData,
     isTagBookmarked,
     onClickHandId,
-    setEditingTag,
     isDataLoading,
+    onBookmarkClick,
     data
   } = props
   const [selectedSortCategory, setSelectedSortCategory] = useState<SORT_CATEGORIES>(SORT_CATEGORIES.LATEST_TO_OLDEST)
@@ -99,14 +99,6 @@ export const AnalyseTaggedHands = (props) => {
       screenName: GA_SCREEN_NAMES.ANALYSE_TAGGED_HANDS
     })
     setIsSortModalOpen(!isSortModalOpen)
-  }
-
-  const onBookmarkClick = () => {
-    createGAEvent(GA_EVENT_NAMES.BOOKMARK_HAND_BUTTON_CLICKED, {
-      screenName: GA_SCREEN_NAMES.ANALYSE_TAGGED_HANDS
-    })
-    window.updateIsInSidebarBackdrop(true)
-    setEditingTag(true)
   }
 
   const fetchAnalyzedTaggedHands = async ({ pageParam }): Promise<AnalyzedTaggedHandsResponse> => {
@@ -148,7 +140,7 @@ export const AnalyseTaggedHands = (props) => {
     return analyzedTaggedHands
   }, [analyzedTaggedHandsList, handData])
 
-  const totalHands = getAnalyzedTaggedHandsData.length
+  const totalHands = analyzedTaggedHandsList?.pages?.[0]?.aggregatedData?.number_of_hands || 0
 
   const onClickHand = (data) => {
     setHandData(data)

@@ -115,6 +115,15 @@ export const AnalyseTaggedHandsWrapper = (props: AnalyseTaggedHandsWrapperProps)
     </CustomTouchableOpacity>
   )
 
+  const onBookmarkClick = (handIdData) => {
+    createGAEvent(GA_EVENT_NAMES.BOOKMARK_HAND_BUTTON_CLICKED, {
+      screenName: GA_SCREEN_NAMES.ANALYSE_TAGGED_HANDS
+    })
+    window.updateIsInSidebarBackdrop(true)
+    setEditingTag(true)
+    setHandId(handIdData)
+  }
+
   return (
     <>
       <View style={styles.Container}>
@@ -162,6 +171,7 @@ export const AnalyseTaggedHandsWrapper = (props: AnalyseTaggedHandsWrapperProps)
                     setEditingTag={setEditingTag}
                     isDataLoading={isDataLoading}
                     data={data}
+                    onBookmarkClick={onBookmarkClick}
                   />
                 )
               }
