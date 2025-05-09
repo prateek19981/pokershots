@@ -36,8 +36,14 @@ export const styles = StyleSheet.create({
     height: Device.verticalScale(40),
     backgroundColor: colors.palette.transparent
   } as ViewStyle,
+
   SectionContainer: {
     flex: 1,
     backgroundColor: 'white'
+  },
+
+  SectionStyle: {
+    height: '100%',
+    backgroundColor: colors.palette.white
   }
 })
