@@ -1,7 +1,7 @@
 import React, { useCallback, useRef, useEffect, useState, JSX } from 'react'
 import { View, TextInput, ActivityIndicator } from 'react-native'
 import styles from './search-and-compare.module.css'
-import {  CustomFlashList, SearchListingCard, NetworkError } from '@poker-shots/components'
+import { CustomFlashList, SearchListingCard, NetworkError } from '@poker-shots/components'
 import { debounce, SearchListingProps } from '@poker-shots/utils'
 import { Api } from '@poker-shots/services'
 import { colors } from '@poker-shots/theme'
@@ -12,7 +12,15 @@ import { APIResult } from '@poker-shots/types'
 import { SVGS } from '../../assets/svgs'
 import WebHeader from '../../components/web-header'
 
-export const SearchAndCompare = (): JSX.Element => {
+interface SearchAndCompareProps {
+  route?: {
+    params?: {
+      fromInsights?: boolean
+    }
+  }
+}
+
+export const SearchAndCompare = ({ route }: SearchAndCompareProps): JSX.Element => {
   const [searchValue, setSearchValue] = useState<string>('')
   const [searchResults, setSearchResults] = useState<SearchListingProps[]>([])
   const searchInputRef = useRef<TextInput>(null)
@@ -33,9 +41,7 @@ export const SearchAndCompare = (): JSX.Element => {
     getNextPageParam: (lastPage) => {
       if ('msg' in lastPage) {
         const { pagination } = lastPage.msg
-        return pagination?.nextOffset < pagination?.totalCount && pagination?.nextOffset !== 0
-          ? pagination.nextOffset
-          : undefined
+        return pagination?.nextOffset < pagination?.totalCount && pagination?.nextOffset !== 0 ? pagination.nextOffset : undefined
       }
       return undefined
     },
@@ -74,11 +80,13 @@ export const SearchAndCompare = (): JSX.Element => {
 
   const renderSearchComponent = (): JSX.Element => (
     <div className={styles.searchContainer} onClick={() => searchInputRef.current?.focus()}>
-      <div className={styles.searchIcon}><SVGS.SearchIcon /></div>
+      <div className={styles.searchIcon}>
+        <SVGS.SearchIcon />
+      </div>
       <input
         ref={searchInputRef}
         className={styles.searchInput}
-        type='text'
+        type="text"
         value={searchValue}
         placeholder="Search by username..."
         onChange={(e) => {
@@ -125,7 +133,7 @@ export const SearchAndCompare = (): JSX.Element => {
   if (isError && !data) return <NetworkError onRetry={refetch} />
   return (
     <div className={styles.container}>
-      <WebHeader title="Search Opponents" rightComponent={renderSearchComponent()} />
+      <WebHeader title="Search Opponents" rightComponent={renderSearchComponent()} shouldSHowBackButton={route?.params?.fromInsights} />
       <div className={styles.listContainer}>
         <div className={styles.scrollView}>
           <CustomFlashList

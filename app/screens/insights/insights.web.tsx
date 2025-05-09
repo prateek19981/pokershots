@@ -1,11 +1,11 @@
 import React, { useEffect, useState } from 'react'
-import { View} from 'react-native'
+import { View } from 'react-native'
 import { INSIGHTS_TABS } from '../../constants'
 import { ScreensMap } from '@poker-shots/constants'
 import { styles } from './insights.styles'
 import { CustomTouchableOpacity, Opponents, PerformanceAnalysis } from '../../components'
 import { useNavigation } from '@react-navigation/native'
-import {TABS_VS_LABLES} from './insights.constants'
+import { TABS_VS_LABLES } from './insights.constants'
 import WebHeader from '../../components/web-header'
 import { SVGS } from '@poker-shots/assets'
 
@@ -18,7 +18,9 @@ export const InsightScreen = (props: InsightScreenProps) => {
   const [selectedTab, setSelectedTab] = useState(tabName)
 
   useEffect(() => {
-    if (tabName){setSelectedTab(tabName)}
+    if (tabName) {
+      setSelectedTab(tabName)
+    }
   }, [tabName])
 
   const navigation = useNavigation()
@@ -40,21 +42,28 @@ export const InsightScreen = (props: InsightScreenProps) => {
 
   useEffect(() => {
     if (tabName) {
-      navigation.setParams({ tabName: null }) // Reset tabName to avoid loops
+      navigation.setParams({ tabName: null })
       navigation.navigate(tabName)
     }
   }, [tabName, navigation])
 
-  const currentTab = TABS.find(tab => tab.name === selectedTab)
-  const {initialProps: webInitialProps, component: WebScreen} = currentTab || {}
+  const currentTab = TABS.find((tab) => tab.name === selectedTab)
+  const { initialProps: webInitialProps, component: WebScreen } = currentTab || {}
 
   const navigateToSearch = () => {
-    navigation.navigate(ScreensMap.SearchAndCompare.name)
+    navigation.navigate(ScreensMap.SearchAndCompare.name, { fromInsights: true })
   }
 
   return (
     <View style={styles.MainContainer}>
-      <WebHeader title={ TABS_VS_LABLES[selectedTab]}  rightComponent={<CustomTouchableOpacity style={styles.SearchIcon} onPress={navigateToSearch}><SVGS.SearchIcon width={24} height={24} /></CustomTouchableOpacity>} />
+      <WebHeader
+        title={TABS_VS_LABLES[selectedTab]}
+        rightComponent={
+          <CustomTouchableOpacity style={styles.SearchIcon} onPress={navigateToSearch}>
+            <SVGS.SearchIcon width={24} height={24} />
+          </CustomTouchableOpacity>
+        }
+      />
       <WebScreen {...webInitialProps} />
     </View>
   )

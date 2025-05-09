@@ -275,9 +275,7 @@ export const AppNavigator = ({ initPokerStack, showSensei = true }) => {
   return (
     <View style={[styles.rootContainer, Platform.OS === 'web' && styles.webContainer]}>
       <View style={styles.mainContainer}>
-        {Platform.OS === 'web' && (
-          <Sidebar />
-        )}
+        {Platform.OS === 'web' && <Sidebar />}
 
         {Platform.OS === 'web' && !showChatbot && showSensei && (
           <View style={{ position: 'absolute', bottom: 100, right: 20, zIndex: 9999 }}>
@@ -378,9 +376,7 @@ export const RootRoutes = () => {
     }
     if (currentAuthToken || !Device.isWeb) {
       initialise()
-
     }
-
   }, [])
 
   if (appLoaded) {

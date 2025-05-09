@@ -1,4 +1,4 @@
-import React, { useCallback } from 'react'
+import React from 'react'
 import { View } from 'react-native'
 import { Text } from '@rneui/base'
 import { styles } from './chart-header.style'
@@ -49,8 +49,7 @@ export const ProfitLossHeader = (props: IProfitLossHeader) => {
     isEvChart,
     setIsEvChart,
     endDate,
-    tooltipMessage,
-    isSessionDetails
+    tooltipMessage
   } = props || {}
   const onChangeEvChart = () => {
     setIsEvChart?.(!isEvChart)
@@ -162,11 +161,6 @@ export const ProfitLossHeader = (props: IProfitLossHeader) => {
           ) : null}
           {!isTournament && !isEvChartData ? (
             <View style={styles.evChartToggleContainer}>
-              {isSessionDetails && (
-                <View style={[styles.btnView, styles.activeButton]}>
-                  <Text style={styles.handsText}>Hands</Text>
-                </View>
-              )}
               <Text style={[styles.evChartText, disableEvToggle && styles.disabledEvChart]}>EV Chart</Text>
               <CheckBox
                 checkedIcon={<Icon name={'checkbox-checked'} size={20} color={colors.palette.blue06} />}
