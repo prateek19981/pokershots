@@ -10,6 +10,10 @@ export const styles = StyleSheet.create({
     flex: 1
   } as ViewStyle,
 
+  DateSelector: {
+    paddingLeft: 16
+  },
+
   TournamentBannerImage: {
     width: 90,
     height: 90,
@@ -34,6 +38,6 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
   SectionContainer: {
     flex: 1,
-    backgroundColor:'white'
+    backgroundColor: 'white'
   }
 })
