@@ -101,7 +101,7 @@ export const Opponents = () => {
 
   return (
     <>
-      <View style={[webStyles.CompareHeader,{ $$css: true, _: classes.shadow }]}>{renderToggleComponent()}</View>
+      <View style={[webStyles.CompareHeader, { $$css: true, _: classes.shadow }]}>{renderToggleComponent()}</View>
       <View style={webStyles.Container}>
         <View>
           {listHeaderComponent()}
