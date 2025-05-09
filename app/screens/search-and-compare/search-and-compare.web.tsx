@@ -21,6 +21,7 @@ interface SearchAndCompareProps {
 }
 
 export const SearchAndCompare = ({ route }: SearchAndCompareProps): JSX.Element => {
+  const { fromInsights } = route?.params || {}
   const [searchValue, setSearchValue] = useState<string>('')
   const [searchResults, setSearchResults] = useState<SearchListingProps[]>([])
   const searchInputRef = useRef<TextInput>(null)
@@ -133,7 +134,7 @@ export const SearchAndCompare = ({ route }: SearchAndCompareProps): JSX.Element 
   if (isError && !data) return <NetworkError onRetry={refetch} />
   return (
     <div className={styles.container}>
-      <WebHeader title="Search Opponents" rightComponent={renderSearchComponent()} shouldSHowBackButton={route?.params?.fromInsights} />
+      <WebHeader title="Search Opponents" rightComponent={renderSearchComponent()} shouldSHowBackButton={fromInsights} />
       <div className={styles.listContainer}>
         <div className={styles.scrollView}>
           <CustomFlashList
