@@ -37,10 +37,10 @@ export const AskBaaziScreen: React.FC<Props> = ({
   initialUrl = '/v2/sensei/home-options',
   paramsToPass = undefined,
   selectedGameType,
-  setShowChatbot = (p0: boolean) => {},
-  setShowChatbot2 = (p0: boolean) => {},
+  setShowChatbot = (p0: boolean) => { },
+  setShowChatbot2 = (p0: boolean) => { },
   handInfo = false,
-  setShowChatbotHandInfo = (p0: boolean) => {}
+  setShowChatbotHandInfo = (p0: boolean) => { }
 }) => {
   const navigation = useNavigation()
   const { query = {} } = route?.params ?? {}
@@ -141,7 +141,7 @@ export const AskBaaziScreen: React.FC<Props> = ({
               }
             />
           )}
-          {!handInfo && <ImageBackground source={getImage('sensei_banner')} style={styles.background} resizeMode="stretch" />}
+          {!handInfo && <ImageBackground source={getImage('sensei_banner')} style={styles.background} resizeMode="cover" />}
         </View>
       ) : (
         <>
@@ -157,7 +157,7 @@ export const AskBaaziScreen: React.FC<Props> = ({
           streamingMessage.length > 0 &&
           renderChatItem({
             chatItemData: { data: streamingMessage.join('') },
-            onChatItemClick: () => {},
+            onChatItemClick: () => { },
             typeOfMessage: CHAT_TYPE.MARK_DOWN_TEXT,
             extraProps: { shouldShowPulsatingDot: true }
           })}

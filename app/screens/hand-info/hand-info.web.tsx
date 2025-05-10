@@ -70,7 +70,7 @@ export const HandInfo: React.FC<IHandInfo> = (props) => {
   return (
     <View style={[styles.ContainerWeb, isRedirectFromBanner && styles.ContainerWebInBanner]}>
       {!showChatbot2 && (
-        <View style={{ position: 'absolute', bottom: 100, right: 20, zIndex: 9999 }}>
+        <View style={{ position: 'absolute', bottom: 40, right: 32, zIndex: 9999 }}>
           <FloatingHelpButton marginBottom={0} screenName={screenName} setShowChatbotHandInfo={setShowChatbot2} />
         </View>
       )}

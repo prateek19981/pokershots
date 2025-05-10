@@ -5,6 +5,7 @@ import { isWeb } from 'react-native-reanimated/src/reanimated2/PlatformChecker.t
 
 export const HEADER_HEIGHT = (Device.isIOS ? 44 : 50) + Device.statusBarHeight
 const CONTAINER_HEIGHT = HEADER_HEIGHT + (Device.isWeb ? 165 : Device.verticalScale(40)) + 36 + 16
+const SENSEI_BANNER_ASPECT_RATIO = 1.3235294118
 // Stylesheet
 export const styles = StyleSheet.create({
   Container: {
@@ -15,10 +16,10 @@ export const styles = StyleSheet.create({
   },
 
   background: {
-    width: '100%',
+    width: isWeb() ? 360 : '100%', // 360 width from figma
     minHeight: CONTAINER_HEIGHT,
     backgroundColor: colors.palette.white,
-    height: isWeb() ? 212 : 272
+    height: isWeb() ? 360 / SENSEI_BANNER_ASPECT_RATIO : Device.screenWidth / SENSEI_BANNER_ASPECT_RATIO
   },
 
   card: {
