@@ -41,14 +41,16 @@ export const WinnersBottomSheet: React.FC<WinnersBottomSheetProps> = ({ winnerAr
   return (
     <>
       <View style={styles.ModalContent}>
-        <View style={styles.ModalHeader}>
-          <Text style={styles.ModalTitle}>Winners</Text>
-          <button onClick={onClose} style={styles.closeButton}>
-            <SVGS.CancelIcon />
-          </button>
+        <View style={styles.InnerContainer}>
+          <View style={styles.ModalHeader}>
+            <Text style={styles.ModalTitle}>Winners</Text>
+            <button onClick={onClose} style={styles.closeButton}>
+              <SVGS.CancelIcon />
+            </button>
+          </View>
         </View>
         <View style={styles.ShadowLineBreak} />
-        <ScrollView>
+        <ScrollView style={styles.ScrollInnerContainer}>
           {winnerArray.map((winner, index) => {
             const transformedCards = transformCardMapping(winner.player_cards)
             const isLastItem = index === winnerArray.length - 1
