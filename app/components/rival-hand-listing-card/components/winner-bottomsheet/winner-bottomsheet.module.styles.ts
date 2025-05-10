@@ -13,6 +13,16 @@ export const makeStyles = (isDark: boolean, isWeb: boolean) =>
       gap: 4
     },
 
+    ScrollInnerContainer: {
+      padding: 20,
+      paddingTop: 0
+    },
+
+    InnerContainer: {
+      padding: 20,
+      paddingBottom: 0
+    },
+
     closeButton: {
       width: 24,
       height: 24,
@@ -44,7 +54,6 @@ export const makeStyles = (isDark: boolean, isWeb: boolean) =>
     ModalContent: {
       width: 360,
       maxHeight: 322,
-      padding: 20,
       flexDirection: 'column',
       borderTopLeftRadius: 16,
       borderTopRightRadius: 16,
