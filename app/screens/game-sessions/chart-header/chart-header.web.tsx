@@ -55,8 +55,6 @@ export const ProfitLossHeader = (props: IProfitLossHeader) => {
     setIsEvChart?.(!isEvChart)
   }
 
-  console.log('isSessionDetails', isSessionDetails)
-
   const disableEvToggle = shouldShowEVToggle(endDate)
 
   return (
@@ -121,7 +119,7 @@ export const ProfitLossHeader = (props: IProfitLossHeader) => {
         {!isTournament && !isEvChartData ? (
           <View id="wrapper" style={styles.flex}>
             {isSessionDetails && (
-              <View label="Hands" id="hands-toggle" style={[styles.toggleButton, styles.activeButton,{height: 28}]}>
+              <View label="Hands" id="hands-toggle" style={[styles.toggleButton, styles.activeButton, { height: 28 }]}>
                 <Text style={styles.activeButtonText}>Hands</Text>
               </View>
             )}

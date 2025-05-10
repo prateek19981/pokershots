@@ -59,7 +59,8 @@ const CashComponentSectionComponent = (props: Props) => {
   const navigateToSessionDetailsPage = (isTournament) =>
     navigation.navigate(ScreensMap.SessionDetails.name, {
       isTournament,
-      tounamentSessionId: tournamentSummaryData?.tour_banner_data?.tournament_id
+      tounamentSessionId: tournamentSummaryData?.tour_banner_data?.tournament_id,
+      tounamentSessionData: tournamentSummaryData?.tour_banner_data
     })
 
   const navigateToSessionDetails = useCallback(

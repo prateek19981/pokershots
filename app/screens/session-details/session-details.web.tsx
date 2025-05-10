@@ -55,6 +55,7 @@ interface SessionDetailsParams {
     end_date: string
     sessionEndTime?: number
     tounamentSessionId?: string
+    tounamentSessionData?: any
   }
 }
 
@@ -106,7 +107,8 @@ export const SessionDetails: React.FC = () => {
     start_date,
     end_date,
     sessionEndTime,
-    tounamentSessionId
+    tounamentSessionId,
+    tounamentSessionData
   } = route.params || {}
   const [isExpanded, setIsExpanded] = useState(false)
   const [bookMarkedHandId, setBookMarkedHandId] = useState<string>('')
@@ -122,7 +124,10 @@ export const SessionDetails: React.FC = () => {
   type NavigationType = NativeStackNavigationProp<RootStackParamList, 'SessionDetails'>
   const navigation = useNavigation<NavigationType>()
   const [isFirstSelected, setIsFirstSelected] = useState(true)
+
   const sessionData = stringifiedSessionData === '' ? '' : JSON.parse(stringifiedSessionData) || {}
+  const updatedSessionData = sessionData || tounamentSessionData
+
   const sortButtonRef = useRef(null)
 
   const screenName = isTournament ? GA_SCREEN_NAMES.TOURNAMENTS_SESSION_DETAILS : GA_SCREEN_NAMES.CASH_GAME_SESSION_DETAILS
@@ -191,10 +196,10 @@ export const SessionDetails: React.FC = () => {
 
     const result = await Api.getHandsList({
       user_id: AppConfig.userId,
-      session_id: sessionData?.session_id,
+      session_id: updatedSessionData?.session_id,
       from: pageParam,
       size: HANDS_PAGE_SIZE,
-      session_end_time: sessionData?.session_end_time || Date.now(),
+      session_end_time: updatedSessionData?.session_end_time || Date.now(),
       ...sortingParams
     })
     return result?.msg?.[0] as HandDetailsResponse
@@ -206,7 +211,7 @@ export const SessionDetails: React.FC = () => {
     fetchNextPage,
     hasNextPage
   } = useInfiniteQuery({
-    queryKey: [`cashgame-hand-list-${sessionData?.session_id}-${selectedSortCategory}`],
+    queryKey: [`cashgame-hand-list-${updatedSessionData?.session_id}-${selectedSortCategory}`],
     queryFn: ({ pageParam = 0 }) => fetchHandsList({ pageParam }),
     getNextPageParam: (lastPage, allPages) => {
       const totalCount = lastPage?.rec_count
@@ -242,7 +247,7 @@ export const SessionDetails: React.FC = () => {
     const sortingParams = getSortingParams(selectedSortCategory)
     const result = await Api.getTournamentHandDetails({
       user_id: AppConfig.userId,
-      tournament_id: sessionData?.tournament_id || tounamentSessionId,
+      tournament_id: updatedSessionData?.tournament_id || tounamentSessionId,
       from: pageParam,
       size: HANDS_PAGE_SIZE,
       ...sortingParams
@@ -250,7 +255,7 @@ export const SessionDetails: React.FC = () => {
     return result?.msg?.[0] || []
   }
 
-  const tournamentSessionId = sessionData?.tournament_id || tounamentSessionId
+  const tournamentSessionId = updatedSessionData?.tournament_id || tounamentSessionId
 
   const {
     data: tournamentHandsListPages,
@@ -409,8 +414,8 @@ export const SessionDetails: React.FC = () => {
 
   const onClickExpanded = (value) => {
     navigation.navigate(ScreensMap.FullScreenChart.name, {
-      sessionId: sessionData?.session_id,
-      tournamentId: sessionData?.tournament_id,
+      sessionId: updatedSessionData?.session_id,
+      tournamentId: updatedSessionData?.tournament_id,
       isHands: true,
       startDate: start_date,
       endDate: end_date,
@@ -427,11 +432,11 @@ export const SessionDetails: React.FC = () => {
 
   const renderListHeaderComponents = () => (
     <>
-      {!!sessionData && <SessionHeader data={sessionData} isTournament={isTournament} />}
+      {!!updatedSessionData && <SessionHeader data={updatedSessionData} isTournament={isTournament} />}
       {!isTournament && (
         <ProfitLossChart
-          sessionId={sessionData?.session_id}
-          tournamentId={sessionData?.tournament_id}
+          sessionId={updatedSessionData?.session_id}
+          tournamentId={updatedSessionData?.tournament_id}
           isTournament={isTournament}
           handsCount={totalHandsCount || 0}
           isHands={true}

@@ -38,6 +38,7 @@ import { Shadow } from 'react-native-shadow-2'
 import { HEADER_HEIGHT } from '../../components/screen-header/screen-header.styles'
 import { colors } from '@poker-shots/theme'
 import { createGAEvent, GA_EVENT_NAMES, GA_FILTER_NAME, GA_SCREEN_NAMES } from '../../utils/ga-events'
+import { SummaryBottomSheet } from './components/summaryBottomSheet'
 
 const INFO_BOX_WIDTH = (Device.screenWidth - 48) / 2
 const INFO_BOX_HEIGHT = 85
@@ -130,6 +131,7 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
   const navigation = useNavigation<NavigationType>()
   const [isEVchartClicked, setIsEVchartClicked] = useState(false)
   const [isDataLoading, setIsDataLoading] = useState(false)
+  const [showSummaryBottomSheet, setShowSummaryBottomSheet] = useState(false)
   const { filters, setFilterType, playerData, isLoading } = usePokerShotSummaryFilter({
     defaultSelection: preFillFilters.filterType,
     defaultStartDate: preFillFilters.startDate,
@@ -292,6 +294,10 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
     }
   }
 
+  const handleInfoClick = () => {
+    setShowSummaryBottomSheet(true)
+  }
+
   const renderItemSeperator = (): React.ReactElement => <View style={styles.ItemSeperator} />
 
   const gameSessionData = useMemo(() => {
@@ -392,6 +398,8 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
       showHomeDetailsContainer={false}
       customHomeDetailCardStyle={styles.Padding}
       boxContainerStyle={{ flex: 1 }}
+      shouldShowHeader={true}
+      handleInfoClick={handleInfoClick}
     />
   )
 
@@ -457,7 +465,7 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
           <View
             style={[
               styles.FilterContainer,
-              filterSortingDetails.isVisible && styles.DisabledFilterContainer // Add a styles for disabled state
+              (filterSortingDetails.isVisible || showSummaryBottomSheet) && styles.DisabledFilterContainer // Add a styles for disabled state
             ]}
           >
             <FilterButtonsNew
@@ -495,6 +503,12 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
         isVisible={filterSortingDetails.isVisible}
         filterDetails={filterSortingDetails}
         onModalClose={filterSortingDetails.hideFilters}
+      />
+      <SummaryBottomSheet
+        isVisible={showSummaryBottomSheet}
+        onClose={() => setShowSummaryBottomSheet(false)}
+        isTournament={isTournament}
+        title="Summary details"
       />
     </View>
   )

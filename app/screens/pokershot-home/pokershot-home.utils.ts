@@ -61,7 +61,8 @@ export const getTournamentInfoOverviewBoxDataCurrent = ({
       width: '100%',
       height: '45%',
       customInfoBoxTitleStyle,
-      customInfoBoxValueStyle
+      customInfoBoxValueStyle,
+      toolTipKey: 'no_of_tournaments'
     },
     {
       type: 'info-box',
@@ -71,7 +72,8 @@ export const getTournamentInfoOverviewBoxDataCurrent = ({
       width: '100%',
       height: '45%',
       customInfoBoxTitleStyle,
-      customInfoBoxValueStyle
+      customInfoBoxValueStyle,
+      toolTipKey: 'tournament_won'
     }
   ],
   [
@@ -83,7 +85,8 @@ export const getTournamentInfoOverviewBoxDataCurrent = ({
       width: '100%',
       height: '45%',
       customInfoBoxTitleStyle,
-      customInfoBoxValueStyle
+      customInfoBoxValueStyle,
+      toolTipKey: 'total_cashes'
     },
     {
       type: 'info-box',
@@ -93,7 +96,8 @@ export const getTournamentInfoOverviewBoxDataCurrent = ({
       width: '100%',
       height: '45%',
       customInfoBoxTitleStyle,
-      customInfoBoxValueStyle
+      customInfoBoxValueStyle,
+      toolTipKey: 'itm'
     }
   ],
   [
@@ -105,7 +109,8 @@ export const getTournamentInfoOverviewBoxDataCurrent = ({
       width: '100%',
       height: '45%',
       customInfoBoxTitleStyle,
-      customInfoBoxValueStyle
+      customInfoBoxValueStyle,
+      toolTipKey: 'roi'
     },
     {
       type: 'info-box',
@@ -115,7 +120,8 @@ export const getTournamentInfoOverviewBoxDataCurrent = ({
       width: '100%',
       height: '45%',
       customInfoBoxTitleStyle,
-      customInfoBoxValueStyle
+      customInfoBoxValueStyle,
+      toolTipKey: 'ft_finish'
     }
   ],
   [
@@ -162,7 +168,8 @@ export const getTournamentInfoOverviewBoxDataLast = ({
       width: '100%',
       height: '45%',
       customInfoBoxTitleStyle,
-      customInfoBoxValueStyle
+      customInfoBoxValueStyle,
+      toolTipKey: 'no_of_tournaments'
     },
     {
       type: 'info-box',
@@ -172,7 +179,8 @@ export const getTournamentInfoOverviewBoxDataLast = ({
       width: '100%',
       height: '45%',
       customInfoBoxTitleStyle,
-      customInfoBoxValueStyle
+      customInfoBoxValueStyle,
+      toolTipKey: 'tournament_won'
     }
   ],
   [
@@ -184,7 +192,8 @@ export const getTournamentInfoOverviewBoxDataLast = ({
       width: '100%',
       height: '45%',
       customInfoBoxTitleStyle,
-      customInfoBoxValueStyle
+      customInfoBoxValueStyle,
+      toolTipKey: 'total_cashes'
     },
     {
       type: 'info-box',
@@ -194,7 +203,8 @@ export const getTournamentInfoOverviewBoxDataLast = ({
       width: '100%',
       height: '45%',
       customInfoBoxTitleStyle,
-      customInfoBoxValueStyle
+      customInfoBoxValueStyle,
+      toolTipKey: 'itm'
     }
   ],
   [
@@ -206,7 +216,8 @@ export const getTournamentInfoOverviewBoxDataLast = ({
       width: '100%',
       height: '45%',
       customInfoBoxTitleStyle,
-      customInfoBoxValueStyle
+      customInfoBoxValueStyle,
+      toolTipKey: 'roi'
     },
     {
       type: 'info-box',
@@ -216,7 +227,8 @@ export const getTournamentInfoOverviewBoxDataLast = ({
       width: '100%',
       height: '45%',
       customInfoBoxTitleStyle,
-      customInfoBoxValueStyle
+      customInfoBoxValueStyle,
+      toolTipKey: 'ft_finish'
     }
   ]
 ]
@@ -235,7 +247,8 @@ export const getTournamentInfoBoxData = (
     width,
     height,
     customInfoBoxTitleStyle,
-    customInfoBoxValueStyle
+    customInfoBoxValueStyle,
+    toolTipKey: 'no_of_tournaments'
   },
   {
     title: TOURNAMENT_INFO_BOX.TOURNAMENTS_WON,
@@ -244,7 +257,8 @@ export const getTournamentInfoBoxData = (
     width,
     height,
     customInfoBoxTitleStyle,
-    customInfoBoxValueStyle
+    customInfoBoxValueStyle,
+    toolTipKey: 'tournament_won'
   },
   {
     title: TOURNAMENT_INFO_BOX.TOTAL_CASHES,
@@ -253,7 +267,8 @@ export const getTournamentInfoBoxData = (
     width,
     height,
     customInfoBoxTitleStyle,
-    customInfoBoxValueStyle
+    customInfoBoxValueStyle,
+    toolTipKey: 'total_cashes'
   },
   {
     title: TOURNAMENT_INFO_BOX.ITM,
@@ -262,7 +277,8 @@ export const getTournamentInfoBoxData = (
     width,
     height,
     customInfoBoxTitleStyle,
-    customInfoBoxValueStyle
+    customInfoBoxValueStyle,
+    toolTipKey: 'itm'
   },
   {
     title: TOURNAMENT_INFO_BOX.ROI,
@@ -271,7 +287,8 @@ export const getTournamentInfoBoxData = (
     width,
     height,
     customInfoBoxTitleStyle,
-    customInfoBoxValueStyle
+    customInfoBoxValueStyle,
+    toolTipKey: 'roi'
   },
   {
     title: TOURNAMENT_INFO_BOX.FT_FINISH,
@@ -280,7 +297,8 @@ export const getTournamentInfoBoxData = (
     width,
     height,
     customInfoBoxTitleStyle,
-    customInfoBoxValueStyle
+    customInfoBoxValueStyle,
+    toolTipKey: 'ft_finish'
   }
 ]
 
@@ -319,7 +337,8 @@ export const getCashInfoOverviewBoxDataCurrent = ({
       customInfoBoxContainerStyle,
       isDecorator: false,
       decoratorStyle: { width: 40, height: 20, position: 'relative', top: 145 },
-      isDecorator2: true
+      isDecorator2: true,
+      toolTipKey: 'session_played'
     }
   ]
   const middleCards = [
@@ -334,7 +353,8 @@ export const getCashInfoOverviewBoxDataCurrent = ({
       backgroundColor: colors.palette.green9B0,
       customInfoBoxTitleStyle,
       customInfoBoxValueStyle,
-      customInfoBoxContainerStyle
+      customInfoBoxContainerStyle,
+      toolTipKey: 'top_hand'
     },
     {
       type: 'info-box',
@@ -347,7 +367,8 @@ export const getCashInfoOverviewBoxDataCurrent = ({
       backgroundColor: colors.palette.yellowFAF,
       customInfoBoxTitleStyle,
       customInfoBoxValueStyle,
-      customInfoBoxContainerStyle
+      customInfoBoxContainerStyle,
+      toolTipKey: 'hands_played'
     }
   ]
   const rightCardSectionWithSupremeHand = [
@@ -372,7 +393,8 @@ export const getCashInfoOverviewBoxDataCurrent = ({
       backgroundColor: colors.palette.redFFC,
       customInfoBoxTitleStyle,
       customInfoBoxValueStyle,
-      customInfoBoxContainerStyle
+      customInfoBoxContainerStyle,
+      toolTipKey: 'win_rate'
     }
   ]
   const rightCardSectionWithoutSupremeHand = [
@@ -385,7 +407,8 @@ export const getCashInfoOverviewBoxDataCurrent = ({
       backgroundColor: colors.palette.redFFC,
       customInfoBoxTitleStyle,
       customInfoBoxValueStyle,
-      customInfoBoxContainerStyle
+      customInfoBoxContainerStyle,
+      toolTipKey: 'win_rate'
     }
   ]
 
@@ -416,7 +439,8 @@ export const getCashInfoOverviewBoxDataLast = ({
       customInfoBoxTitleStyle,
       customInfoBoxValueStyle,
       customInfoBoxContainerStyle,
-      isDecorator2: true
+      isDecorator2: true,
+      toolTipKey: 'session_played'
     }
   ]
   const middleCardsWithMegaSplash = [
@@ -431,7 +455,8 @@ export const getCashInfoOverviewBoxDataLast = ({
       backgroundColor: colors.palette.green9B0,
       customInfoBoxTitleStyle,
       customInfoBoxValueStyle,
-      customInfoBoxContainerStyle
+      customInfoBoxContainerStyle,
+      toolTipKey: 'top_hand'
     },
     {
       type: 'info-box',
@@ -444,7 +469,8 @@ export const getCashInfoOverviewBoxDataLast = ({
       backgroundColor: colors.palette.yellowFAF,
       customInfoBoxTitleStyle,
       customInfoBoxValueStyle,
-      customInfoBoxContainerStyle
+      customInfoBoxContainerStyle,
+      toolTipKey: 'hands_played'
     }
   ]
   const middleCardsWithoutMegaSplash = [
@@ -459,7 +485,8 @@ export const getCashInfoOverviewBoxDataLast = ({
       backgroundColor: colors.palette.green9B0,
       customInfoBoxTitleStyle,
       customInfoBoxValueStyle,
-      customInfoBoxContainerStyle
+      customInfoBoxContainerStyle,
+      toolTipKey: 'top_hand'
     }
   ]
 
@@ -485,7 +512,8 @@ export const getCashInfoOverviewBoxDataLast = ({
       backgroundColor: colors.palette.redFFC,
       customInfoBoxTitleStyle,
       customInfoBoxValueStyle,
-      customInfoBoxContainerStyle
+      customInfoBoxContainerStyle,
+      toolTipKey: 'win_rate'
     }
   ]
 
@@ -499,7 +527,8 @@ export const getCashInfoOverviewBoxDataLast = ({
       backgroundColor: colors.palette.redFFC,
       customInfoBoxTitleStyle,
       customInfoBoxValueStyle,
-      customInfoBoxContainerStyle
+      customInfoBoxContainerStyle,
+      toolTipKey: 'win_rate'
     },
     {
       type: 'info-box',
@@ -512,7 +541,8 @@ export const getCashInfoOverviewBoxDataLast = ({
       backgroundColor: colors.palette.yellowFAF,
       customInfoBoxTitleStyle,
       customInfoBoxValueStyle,
-      customInfoBoxContainerStyle
+      customInfoBoxContainerStyle,
+      toolTipKey: 'hands_played'
     }
   ]
 
@@ -537,7 +567,8 @@ export const getCashInfoBoxData = (
     backgroundColor: colors.palette.purpleAFF,
     customInfoBoxTitleStyle,
     customInfoBoxValueStyle,
-    customInfoBoxContainerStyle
+    customInfoBoxContainerStyle,
+    toolTipKey: 'session_played'
   },
   {
     title: CASH_INFO_BOX.TOP_HAND,
@@ -549,7 +580,8 @@ export const getCashInfoBoxData = (
     backgroundColor: colors.palette.green9B0,
     customInfoBoxTitleStyle,
     customInfoBoxValueStyle,
-    customInfoBoxContainerStyle
+    customInfoBoxContainerStyle,
+    toolTipKey: 'top_hand'
   },
   {
     title: CASH_INFO_BOX.HANDS_PLAYED,
@@ -561,7 +593,8 @@ export const getCashInfoBoxData = (
     backgroundColor: colors.palette.yellowFAF,
     customInfoBoxTitleStyle,
     customInfoBoxValueStyle,
-    customInfoBoxContainerStyle
+    customInfoBoxContainerStyle,
+    toolTipKey: 'hands_played'
   },
   {
     title: CASH_INFO_BOX.WIN_RATE,
@@ -571,6 +604,7 @@ export const getCashInfoBoxData = (
     backgroundColor: colors.palette.redFFC,
     customInfoBoxTitleStyle,
     customInfoBoxValueStyle,
-    customInfoBoxContainerStyle
+    customInfoBoxContainerStyle,
+    toolTipKey: 'win_rate'
   }
 ]

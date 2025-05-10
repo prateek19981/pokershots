@@ -37,6 +37,8 @@ interface IHomeDetailCardProps {
   onPressBanner?: () => void
   isTournament?: boolean
   isLast?: boolean
+  shouldShowHeader?: boolean
+  handleInfoClick?: any
 }
 
 export const HomeDetailCard: React.FC<IHomeDetailCardProps> = ({
@@ -63,7 +65,9 @@ export const HomeDetailCard: React.FC<IHomeDetailCardProps> = ({
   boxContainerStyle,
   onPressBanner,
   isTournament,
-  isLast
+  isLast,
+  shouldShowHeader = false,
+  handleInfoClick
 }) => {
   const styles = makeStyles(shadow)
   const TimePlayedComponent = useMemo(() => {
@@ -121,7 +125,12 @@ export const HomeDetailCard: React.FC<IHomeDetailCardProps> = ({
               <View style={styles.detailCardHeader}>{TimePlayedComponent}</View>
             </>
           )}
-          <CustomInfoBox infoBoxes={infoBoxes} boxContainerStyle={boxContainerStyle} />
+          <CustomInfoBox
+            infoBoxes={infoBoxes}
+            boxContainerStyle={boxContainerStyle}
+            shouldShowHeader={shouldShowHeader}
+            handleInfoClick={handleInfoClick}
+          />
         </View>
       </TouchableWithoutFeedback>
       {!!showBanner && (
