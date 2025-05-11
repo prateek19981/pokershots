@@ -12,7 +12,7 @@ import { CURRENT_CARD_BANNER, TOURNAMENT_BANNER, LAST_CARD_BANNER } from './cash
 import { NativeStackNavigationProp } from '@react-navigation/native-stack'
 import { ShimmerCardLoader } from '../../../components/shimmer-cards'
 import { Section, getTournamentInfoBoxData, getCashInfoBoxData } from '../pokershot-home.utils'
-import Animated, { useAnimatedScrollHandler } from 'react-native-reanimated'
+import Animated, { runOnJS, useAnimatedScrollHandler } from 'react-native-reanimated'
 import { GAME_TYPES } from '../../analyse-tagged-hands/analyse-tagged-hands.props'
 import { usePokerShotHomeStore } from '../../../navigation/pokershots-home-navigator/pokershots-home-navigator'
 
@@ -34,14 +34,24 @@ interface Props {
   sections: any[]
   isTournament: boolean
   scrollY: any
+  onScrollStart: () => void
+  onScrollEnd: (lastScrollPosition) => void
 }
 
 const CashComponentSectionComponent = (props: Props) => {
-  const { sections, isTournament = false, scrollY } = props
+  const { sections, isTournament = false, scrollY, onScrollStart, onScrollEnd } = props
 
   const scrollHandler = useAnimatedScrollHandler({
     onScroll: (event) => {
       scrollY.value = event.contentOffset.y
+      runOnJS(onScrollStart)()
+
+    },
+    onEndDrag: () => {
+      runOnJS(onScrollEnd)(scrollY.value)
+    },
+    onMomentumEnd: () => {
+      runOnJS(onScrollEnd)(scrollY.value)
     }
   })
 

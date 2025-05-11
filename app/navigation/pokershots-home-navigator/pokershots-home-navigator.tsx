@@ -47,7 +47,7 @@ export const usePokerShotHomeStore = create<PokerShotHomeStore>()(
 )
 
 export const PokerShotsHomeNavigator = (props) => {
-  const { tabs, tabName } = props
+  const { tabs, tabName, onTabChanged } = props
   const navigation = useNavigation()
   const topTabBarScreenOptions = tabOptions(colors, false)
   const { selectedTab, setSelectedTab } = usePokerShotHomeStore()
@@ -83,7 +83,11 @@ export const PokerShotsHomeNavigator = (props) => {
                 setSelectedTab(key)
               }
             },
-            tabPress: () => {
+            tabPress: (data) => {
+              const selectedTabKey = data?.target
+              // CASH_GAME is key for cash game
+              const tabIndex = selectedTabKey?.includes('CASH_GAME') ? 0 : 1
+              onTabChanged?.(tabIndex)
               createGAEvent(GA_EVENT_NAMES.TAB_CLICKED, {
                 filterName: GA_FILTER_NAME.CASH_GAMES_TOURNAMENT_TAB,
                 filterValue: key,

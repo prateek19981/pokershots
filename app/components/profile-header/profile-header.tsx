@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { forwardRef, useImperativeHandle } from 'react'
 import { SVGS } from '@poker-shots/assets'
 import { CustomImageSource, ScreenHeader } from '@poker-shots/components'
 import { colors } from '@poker-shots/theme'
@@ -7,7 +7,7 @@ import { styles } from './profile-header.style'
 import { useNavigation } from '@react-navigation/native'
 import { AppConfig } from '../../services/app-initialization'
 import { ScreensMap } from '@poker-shots/constants'
-import Animated, { useAnimatedStyle, interpolate, Extrapolation, SharedValue } from 'react-native-reanimated'
+import Animated, { useAnimatedStyle, interpolate, Extrapolation, SharedValue, useDerivedValue, useSharedValue, withTiming } from 'react-native-reanimated'
 import { Device } from '@poker-shots/utils'
 
 interface ProfileCardProps {
@@ -23,6 +23,7 @@ interface ProfileCardProps {
   height?: number
   handleLayout?: (event: any) => void
   scrollY: SharedValue<number>
+  isScrolling: SharedValue<boolean>
 }
 
 interface TriangleProps {
@@ -44,15 +45,37 @@ export const TriangleView: React.FC<TriangleProps> = ({ changeValue }) => {
   )
 }
 
-export const ProfileHeader: React.FC<ProfileCardProps> = ({ height = 0, handleLayout, userDetails, scrollY }) => {
+export const ProfileHeader: React.FC<ProfileCardProps> = forwardRef(({ height = 0, handleLayout, userDetails, scrollY, isScrolling }, ref) => {
   const heightWidthRatio = height / Device.screenWidth
   const width = Device.screenWidth
   const initialHeight = width * heightWidthRatio
   const topHeight = Device.isIOS ? Device.insetBottom + Device.insetTop : HEADER_HEIGHT
 
+  const headerScrollValue = useSharedValue(scrollY.value)
+
+  // to update header position when scrolling
+  useDerivedValue(() => {
+    if (isScrolling.value)
+      headerScrollValue.value = scrollY.value
+  })
+
+  // to update header position when scrolling is stopped or tab switched
+  const adjustScrollPosition = () => {
+    if (scrollY.value > initialHeight / 2) {
+      headerScrollValue.value = withTiming(initialHeight, { duration: 300 })
+    } else {
+      headerScrollValue.value = withTiming(0, { duration: 300 })
+    }
+
+  }
+
+  useImperativeHandle(ref, () => ({
+    adjustScrollPosition: adjustScrollPosition
+  }))
+
   const animatedStyle = useAnimatedStyle(() => {
     const newHeight = interpolate(
-      scrollY.value,
+      headerScrollValue.value,
       [0, initialHeight],
       [initialHeight, initialHeight - (height - topHeight)], // Shrink to 50%
       Extrapolation.CLAMP
@@ -67,8 +90,8 @@ export const ProfileHeader: React.FC<ProfileCardProps> = ({ height = 0, handleLa
 
   const headerOpacityStyle = useAnimatedStyle(() => {
     const opacity = interpolate(
-      scrollY.value,
-      [0, 100], // Changed to use a percentage of initialHeight for smoother transition
+      headerScrollValue.value,
+      [0, initialHeight], // Changed to use a percentage of initialHeight for smoother transition
       [0, 1],
       Extrapolation.CLAMP
     )
@@ -118,4 +141,4 @@ export const ProfileHeader: React.FC<ProfileCardProps> = ({ height = 0, handleLa
       </ImageBackground>
     </Animated.View>
   )
-}
+})
