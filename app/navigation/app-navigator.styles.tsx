@@ -57,33 +57,28 @@ export const styles = StyleSheet.create({
     backgroundColor: palette.transparent
   },
   helpButton: {
+    left: '82%', // Bottom bar width 70% + bottom bar margin 8% + helpbutton Container padding: '4%
     position: 'absolute',
     bottom: Device.isWeb ? -68 : 0, // Position above the tab bar
-    right: Device.isWeb ? '2%' : '8%', // Position on the right,
-    flexDirection: 'row',
-    justifyContent: 'center',
-    alignItems: 'center',
-    gap: Device.isWeb ? 8 : 0,
-    paddingHorizontal: Device.isWeb ? 8 : 0,
-    backgroundColor: Device.isWeb ? palette.white : 'transparent',
-    paddingVertical: Device.isWeb ? 8 : 0,
-    borderRadius: Device.isWeb ? 80 : 0,
-    elevation: 10,
-    shadowColor: palette.shadowColor,
-    shadowOpacity: 0.2,
-    shadowRadius: 5,
-    zIndex: 999,
-    shadowOffset: { width: 0, height: 5 },
-    marginRight: 10
+    zIndex: 999
+  },
+
+  senseiLottieMobileIcon: {
+    height: 50,
+    width: 50,
+    position: 'absolute'
   },
 
   helpButtonIcon: {
-    backgroundColor: palette.transparent,
+    backgroundColor: palette.white,
     width: 40,
     height: 40 * Device.tableScale,
     justifyContent: 'center',
     alignItems: 'center',
-    borderRadius: 30
+    borderRadius: 30,
+    overflow: 'hidden',
+    borderWidth: 1,
+    borderColor: palette.white
   },
 
   helpButtonText: {
