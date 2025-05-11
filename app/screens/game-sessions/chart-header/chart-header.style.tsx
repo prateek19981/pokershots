@@ -78,7 +78,7 @@ export const styles = StyleSheet.create({
   },
   toggleButton: {
     borderWidth: 1,
-    borderColor: colors.palette.grayF1,
+    borderColor: colors.palette.grayBE,
     justifyContent: 'center',
     borderRadius: 8,
     paddingHorizontal: 12,
@@ -94,7 +94,7 @@ export const styles = StyleSheet.create({
   buttonText: {
     color: colors.palette.gre7A7,
     fontSize: 10,
-    fontWeight: '400'
+    fontWeight: '600'
   },
   activeButtonText: {
     fontSize: 10,

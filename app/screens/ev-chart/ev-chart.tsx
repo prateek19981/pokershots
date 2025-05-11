@@ -7,7 +7,8 @@ import {
   HomeDetailCard,
   SessionListingCard,
   CustomFlashList,
-  CustomTouchableOpacity
+  CustomTouchableOpacity,
+  EmptyMessage
 } from '@poker-shots/components'
 import { create } from 'zustand'
 import { immer } from 'zustand/middleware/immer'
@@ -279,7 +280,11 @@ export const EvChartsScreen: React.FC<IEVChart> = ({ route }) => {
 
   const renderItem = ({ item }: { item: SessionData }): React.ReactElement => (
     <View style={styles.ListComponent}>
-      {!!item && <SessionListingCard data={item} isTournament={isTournament} onItemPresss={onSessionListItemPressed(item, filters)} />}
+      {!item ? (
+        <EmptyMessage message="No Session Found" />
+      ) : (
+        <SessionListingCard data={item} isTournament={isTournament} onItemPresss={onSessionListItemPressed(item, filters)} />
+      )}
     </View>
   )
 

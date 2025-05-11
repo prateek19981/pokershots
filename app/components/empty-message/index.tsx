@@ -5,7 +5,7 @@ import { colors } from '@poker-shots/theme'
 
 type NoDataComponentProps = {
   message?: string // Optional custom message
-};
+}
 
 export const EmptyMessage: React.FC<NoDataComponentProps> = ({ message }) => (
   <View style={styles.container}>

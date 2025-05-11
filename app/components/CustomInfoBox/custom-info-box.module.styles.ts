@@ -61,8 +61,8 @@ export const webStyles = StyleSheet.create({
     justifyContent: 'space-between',
     borderRadius: 16,
     paddingHorizontal: 16,
-    paddingVertical: 20,
-    cursor: 'pointer'
+    paddingVertical: 20
+    // cursor: 'pointer'
   } as ViewStyle,
   Content: {
     flexDirection: 'row',
@@ -106,10 +106,9 @@ export const webStyles = StyleSheet.create({
     display: 'flex',
     flexDirection: 'column',
     justifyContent: 'space-between',
-    gap: 8,
-    cursor: 'pointer'
-  } as ViewStyle as ViewStyle
-  ,
+    gap: 8
+    // cursor: 'pointer'
+  } as ViewStyle as ViewStyle,
   svg: {
     marginTop: 'auto',
     marginRight: 'auto',
