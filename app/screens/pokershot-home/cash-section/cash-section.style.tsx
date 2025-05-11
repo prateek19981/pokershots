@@ -11,7 +11,8 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   DateSelector: {
-    paddingLeft: 16
+    paddingLeft: 16,
+    paddingRight: 32
   },
 
   TournamentBannerImage: {
