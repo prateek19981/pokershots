@@ -16,8 +16,10 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   TagTextContainer: {
+    flexDirection: 'row',
     justifyContent: 'center',
     alignItems: 'center',
+    gap: 4,
     paddingVertical: 7,
     backgroundColor: colors.palette.greyF2
   } as ViewStyle,

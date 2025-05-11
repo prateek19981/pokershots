@@ -67,7 +67,7 @@ export const styles = StyleSheet.create({
     gap: 20
   },
   extendedBottomSection: {
-    justifyContent: 'flex-end'
+    // justifyContent: 'flex-end'
   },
   buttonGroupContainer: {
     flex: 1,
@@ -179,5 +179,20 @@ export const styles = StyleSheet.create({
     borderRadius: 8,
     paddingHorizontal: 12,
     paddingVertical: 8
+  },
+
+  peakProfit: {
+    flexDirection: 'row'
+  },
+
+  peakProfitLabel: {
+    color: colors.palette.grey5B5B,
+    fontSize: 14
+  },
+
+  peakProfitValue: {
+    color: colors.palette.black00,
+    fontWeight: '600',
+    fontSize: 14
   }
 })

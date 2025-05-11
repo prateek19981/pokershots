@@ -26,6 +26,7 @@ export const EditTagsScreen: React.FC = (props) => {
   const fetchAnalyzedTaggedHandsFilters = async (): Promise<AnalyzedTaggedHandsFilterResponse> => {
     const payload = {
       user_id: AppConfig.userId,
+      get_all_tags: true,
       hand_type: selectedGameType === GAME_TYPES.CASH_GAME ? 'cash' : 'tour',
       is_rival_hand: false
     }

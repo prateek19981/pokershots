@@ -78,7 +78,6 @@ export const RivalHandsListingCard = (props: RivalHandsListingCardProps): JSX.El
     isWeb,
     isTournament,
     onHandleHandClick = () => {},
-    isTagBookmarked,
     onBookmarkClick,
     isSelected,
     customSelectedCardArrow,
@@ -160,7 +159,7 @@ export const RivalHandsListingCard = (props: RivalHandsListingCardProps): JSX.El
 
   const MainInfoComponent = (): JSX.Element => {
     const maskedHandId = getMaskedHandId(handId)
-    const isHandTaggedOrBookmarked = isHandTagged || isTagBookmarked
+    const isHandTaggedOrBookmarked = isHandTagged
     const tagMarkedIcon = isHandTaggedOrBookmarked ? 'bookmarked_icon' : 'bookmark_icon'
 
     return (

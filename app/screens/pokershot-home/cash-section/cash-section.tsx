@@ -13,6 +13,7 @@ import { NativeStackNavigationProp } from '@react-navigation/native-stack'
 import { ShimmerCardLoader } from '../../../components/shimmer-cards'
 import { Section, getTournamentInfoBoxData, getCashInfoBoxData } from '../pokershot-home.utils'
 import Animated, { useAnimatedScrollHandler } from 'react-native-reanimated'
+import { GAME_TYPES } from '../../analyse-tagged-hands/analyse-tagged-hands.props'
 
 const getLastWeekSelection = (filterType) => {
   if (filterType === ToggleConstants.weekly) {
@@ -76,7 +77,11 @@ const CashComponentSectionComponent = (props: Props) => {
 
   const navigateToHandInfo = useCallback(
     (data) => {
-      navigation.navigate(ScreensMap.HandInfoScreen.name, { handData: data, isTournament })
+      navigation.navigate(ScreensMap.HandInfoScreen.name, {
+        handData: data,
+        selectedGameType: isTournament ? GAME_TYPES.TOURNAMENT : GAME_TYPES.CASH_GAME,
+        isTournament
+      })
     },
     [navigation, isTournament]
   )
