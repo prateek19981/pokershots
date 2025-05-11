@@ -132,7 +132,7 @@ export const Tooltip: FC<TooltipProps> = memo(
     const getTooltipStyle = (): ViewStyle => {
       if (elementHeight > 0 || elementWidth > 0) {
         // Ensure height is a number
-        const tooltipHeight = typeof height === 'number' ? height : 150 // fallback to 150 if not a number
+        const tooltipHeight = typeof height === 'number' ? height : 100 // fallback to 150 if not a number
 
         const spaceBelow = Device.screenHeight - (yOffset + elementHeight)
         const spaceAbove = yOffset
