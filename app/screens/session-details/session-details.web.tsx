@@ -25,6 +25,7 @@ import { ScrollView } from 'react-native-gesture-handler'
 import { SortingModal } from '../../components/sorting-modal-button/components/sorting-modal/sorting-modal.web'
 import { SORT_CATEGORIES, SORT_CATEGORY_LIST } from './session-details.prop'
 import { createGAEvent, GA_EVENT_NAMES, GA_SCREEN_NAMES } from '../../utils/ga-events'
+import { SenseiLauncher } from '../hand-info/components/sensei-launcher/sensei-launcher.web'
 
 const HAND_SESSION_ITEM_HEIGHT = 178
 
@@ -482,17 +483,20 @@ export const SessionDetails: React.FC = () => {
               info={{ handData: { ...handData }, selectedGameType }}
               selectedSortCategory={selectedSortCategory}
               screenName={screenName}
+              senseiHidden={true}
             />
           </View>
         )}
       </View>
+
     </>
   )
 
   return (
     <>
       <ScrollView style={styles.mainContainer}>
-        <View style={{ position: 'sticky', top: 0, zIndex: 1000000 }}>
+        {/* CAUTION: maxHeight 60 below is also used to position sensei launcher in sensei-launcher.web.tsx */}
+        <View style={{ position: 'sticky', top: 0, zIndex: 1000000, maxHeight: 60 }}>
           <WebHeader title={isTournament ? 'Tournament Details' : 'Sessions Details'} shouldSHowBackButton={true} />
         </View>
 
@@ -507,6 +511,11 @@ export const SessionDetails: React.FC = () => {
             selectedSortCategory={selectedSortCategory}
           /> */}
       </ScrollView>
+      <SenseiLauncher
+        info={{ handData: { ...handData }, selectedGameType }}
+        selectedSortCategory={selectedSortCategory}
+        screenName={screenName}
+      />
       <WebModal title="Edit/Reorder Tags" isOpen={isModalOpen} headerStyles={styles.ExtendedHeader} onClose={closeModal}>
         <ReorderModal data={tagsData} closeModal={closeModal} isFetching={isFetching} selectedGameType={selectedGameType} />
       </WebModal>

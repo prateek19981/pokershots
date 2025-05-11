@@ -136,8 +136,8 @@ export const AskBaaziScreen: React.FC<Props> = ({
               autoPlay
               style={
                 !getIsWeb()
-                  ? { width: 90, height: 90, position: 'absolute', top: 160, right: 28, zIndex: 99999 }
-                  : { width: 65, height: 65, position: 'absolute', top: 128, right: 30, zIndex: 99999 }
+                  ? { width: 90, height: 90, position: 'absolute', top: 180, right: 28, zIndex: 99999 }
+                  : { width: 65, height: 65, position: 'absolute', top: 172, right: 26, zIndex: 99999 }
               }
             />
           )}
