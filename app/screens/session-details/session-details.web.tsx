@@ -495,17 +495,7 @@ export const SessionDetails: React.FC = () => {
         <View style={{ position: 'sticky', top: 0, zIndex: 1000000 }}>
           <WebHeader title={isTournament ? 'Tournament Details' : 'Sessions Details'} shouldSHowBackButton={true} />
         </View>
-
         {HandsListingContainer}
-        {/* {ModalComponent} */}
-        {/* {isSortModalOpen &&
-          <SortingModal
-            sortCategoriesList={SORT_CATEGORY_LIST}
-            onOpenSortingModal={onOpenSortModal}
-            onCloseSortingModal={onCloseSortModal}
-            updateSelectedSortCategory={updateSelectedSortCategory}
-            selectedSortCategory={selectedSortCategory}
-          /> */}
       </ScrollView>
       <WebModal title="Edit/Reorder Tags" isOpen={isModalOpen} headerStyles={styles.ExtendedHeader} onClose={closeModal}>
         <ReorderModal data={tagsData} closeModal={closeModal} isFetching={isFetching} selectedGameType={selectedGameType} />
