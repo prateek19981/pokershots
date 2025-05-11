@@ -308,8 +308,6 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
     return gameSessionsList?.pages?.flatMap((page) => page?.records) || []
   }, [isTournament, tournamentSessionsList, gameSessionsList])
 
-  console.log(gameSessionData, 'gameSessionData')
-
   const totalSessionsCount = useMemo(() => {
     if (isTournament) {
       return tournamentSessionsList?.pages[0]?.length || 0

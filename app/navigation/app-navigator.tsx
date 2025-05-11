@@ -59,7 +59,6 @@ const tabBarButton = (props) => (
 )
 export const FloatingHelpButton = ({ marginBottom = 0, screenName = '', setShowChatbotHandInfo, handInfo = false }) => {
   const navigation = useNavigation()
-  console.log('inside floating button')
   const { showChatbot, setShowChatbot } = useChatbotStore()
   const [isHovered, setIsHovered] = useState(false)
   const handleOnpress = () => {

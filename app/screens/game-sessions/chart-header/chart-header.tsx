@@ -32,6 +32,7 @@ interface IProfitLossHeader {
   endDate?: any
   tooltipMessage?: any
   isSessionDetails?: boolean
+  tooltipLabelKey?: string
 }
 
 export const ProfitLossHeader = (props: IProfitLossHeader) => {
@@ -49,7 +50,8 @@ export const ProfitLossHeader = (props: IProfitLossHeader) => {
     isEvChart,
     setIsEvChart,
     endDate,
-    tooltipMessage
+    tooltipMessage,
+    tooltipLabelKey
   } = props || {}
   const onChangeEvChart = () => {
     setIsEvChart?.(!isEvChart)
@@ -77,6 +79,7 @@ export const ProfitLossHeader = (props: IProfitLossHeader) => {
               backgroundColor={colors.palette.white}
               closeOnlyOnBackdropPress={true}
               withPointer
+              tooltipLabelKey={tooltipLabelKey}
               overlayColor={colors.palette.transparent}
               popover={<Text style={styles.InfoText}>{tooltipMessage}</Text>}
               direction={'down'}

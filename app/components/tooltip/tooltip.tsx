@@ -37,6 +37,7 @@ interface TooltipProps {
   children: React.ReactNode
   ref?: Ref<TooltipRef>
   isExpanded?: boolean
+  tooltipLabelKey?: string
 }
 
 export const Tooltip: FC<TooltipProps> = memo(
@@ -51,7 +52,6 @@ export const Tooltip: FC<TooltipProps> = memo(
     const {
       withOverlay = true,
       overlayColor = colors.palette.white250,
-      // highlightColor = 'transparent',
       withPointer = true,
       toggleOnPress = true,
       toggleAction = 'onPress',
@@ -66,7 +66,8 @@ export const Tooltip: FC<TooltipProps> = memo(
       onOpen,
       statusBarTranslucent,
       direction = 'auto',
-      isExpanded = false
+      isExpanded = false,
+      tooltipLabelKey
     } = props
 
     const Triangle = ({ style, isDown }): JSX.Element => (
@@ -136,8 +137,6 @@ export const Tooltip: FC<TooltipProps> = memo(
         const spaceBelow = Device.screenHeight - (yOffset + elementHeight)
         const spaceAbove = yOffset
         let tooltipDirection: 'up' | 'down' = 'down'
-
-        console.log(spaceBelow, spaceAbove, 'space-left', tooltipHeight)
         if (direction === 'auto') {
           // Check if text would be truncated at bottom
           const wouldBeTruncated = spaceBelow < tooltipHeight
@@ -179,15 +178,24 @@ export const Tooltip: FC<TooltipProps> = memo(
 
         const isUpward = tooltipDirection === 'up' ? 20 : 0
 
+        const isGameSession =
+          tooltipLabelKey === 'game_session' || (tooltipLabelKey === 'session_detail' && !isExpanded)
+            ? 270
+            : tooltipLabelKey === 'game_session' || (tooltipLabelKey === 'session_detail' && isExpanded)
+            ? 150
+            : 0
+        const isExpandedWithSessionDetail =
+          tooltipLabelKey === 'game_session' || (tooltipLabelKey === 'session_detail' && isExpanded) ? -105 : isExpanded ? 165 : x
+
         const top = isExpanded ? y - 40 : y + isUpward
-        const left = isExpanded ? 165 : x
+        const left = isExpandedWithSessionDetail
 
         return StyleSheet.flatten([
           {
             position: 'absolute',
             [I18nManager.isRTL ? 'right' : 'left']: x,
             top,
-            left,
+            left: left + isGameSession,
             width,
             height: tooltipHeight,
             backgroundColor,
@@ -273,10 +281,8 @@ export const Tooltip: FC<TooltipProps> = memo(
 
     const RenderModalContent = (): JSX.Element => {
       if (closeOnlyOnBackdropPress) {
-        console.log('on press')
         return <RenderStaticModalContent />
       } else {
-        console.log('on toggling')
         return <RenderTogglingModalContent />
       }
     }
