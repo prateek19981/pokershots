@@ -118,7 +118,7 @@ export const AnalyseTaggedHands = (props) => {
 
   useEffect(() => {
     setSelectedFilter([data?.[0]?.tag_id])
-  }, [])
+  }, [data])
 
   const {
     data: analyzedTaggedHandsList,
