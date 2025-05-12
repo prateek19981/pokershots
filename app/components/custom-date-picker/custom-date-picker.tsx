@@ -12,8 +12,9 @@ interface IDateRangeDetails {
   endDate: Moment | null
   displayedDate: Moment
   isOpen: boolean
+  type: 'CASH' | 'TOUR' | ''
   applyFilter: (filter: Partial<IDateRangeDetails>) => void
-  openDateSelector: () => void
+  openDateSelector: (type: 'CASH' | 'TOUR' | '') => void
   closeDateSelector: () => void
   resetDate: () => void
 }
@@ -34,6 +35,7 @@ export const useDateRangeStore = create<IDateRangeDetails>()(
     endDate: null,
     displayedDate: moment(),
     isOpen: false,
+    type: '',
     applyFilter: (payload) =>
       set((state) => {
         if (payload.startDate) {
@@ -46,11 +48,12 @@ export const useDateRangeStore = create<IDateRangeDetails>()(
           state.displayedDate = payload.displayedDate
         }
       }),
-    openDateSelector: () => {
+    openDateSelector: (type) => {
       set((state) => {
         state.isOpen = true
         state.startDate = null
         state.endDate = null
+        state.type = type
       })
     },
     closeDateSelector: () => {
