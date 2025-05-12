@@ -85,7 +85,7 @@ export const FloatingHelpButton = ({ marginBottom = 0, screenName = '', setShowC
               source={require('../assets/animations/mobile_sensei_foreground.json')}
               autoPlay={true}
               loop={true}
-              style={styles.senseiLottieMobileIcon}
+              style={styles.senseiForegroundLottieMobileIcon}
             />
           </View>
         </CustomTouchableOpacity>

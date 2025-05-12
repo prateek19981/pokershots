@@ -110,9 +110,8 @@ export const ProfitLossChart = ({
   )
   const dateRange = useMemo(() => {
     if (startDate && endDate) {
-      return `${moment(startDate)?.format('DD MMM')} - ${
-        moment(endDate).isSame(moment(), 'day') ? 'Today' : moment(endDate)?.format("DD MMM' YY")
-      }`
+      return `${moment(startDate)?.format('DD MMM')} - ${moment(endDate).isSame(moment(), 'day') ? 'Today' : moment(endDate)?.format('DD MMM\' YY')
+        }`
     }
     return ''
   }, [startDate, endDate])
@@ -145,24 +144,24 @@ export const ProfitLossChart = ({
     () => ({
       datasets: !(isEvChartData || isEvChart)
         ? [
-            {
-              data: profitLossData?.graphData?.map((tophand) => parseInt(tophand)) ?? [],
-              color: (opacity = 1) => colors.palette.blue04, // Blue Line
-              strokeWidth: 1
-            }
-          ]
+          {
+            data: profitLossData?.graphData?.map((tophand) => parseInt(tophand)) ?? [],
+            color: (opacity = 1) => colors.palette.blue04, // Blue Line
+            strokeWidth: 1
+          }
+        ]
         : [
-            {
-              data: profitLossData?.avGraphData?.length > 0 ? profitLossData?.avGraphData?.map((tophand) => parseInt(tophand)) : [],
-              color: (opacity = 1) => colors.palette.blue04, // Green
-              strokeWidth: 1
-            },
-            {
-              data: profitLossData?.evGraphData?.length > 0 ? profitLossData?.evGraphData?.map((tophand) => parseInt(tophand)) : [],
-              color: (opacity = 1) => colors.palette.green22, // Red
-              strokeWidth: 1
-            }
-          ],
+          {
+            data: profitLossData?.avGraphData?.length > 0 ? profitLossData?.avGraphData?.map((tophand) => parseInt(tophand)) : [],
+            color: (opacity = 1) => colors.palette.blue04, // Green
+            strokeWidth: 1
+          },
+          {
+            data: profitLossData?.evGraphData?.length > 0 ? profitLossData?.evGraphData?.map((tophand) => parseInt(tophand)) : [],
+            color: (opacity = 1) => colors.palette.green22, // Red
+            strokeWidth: 1
+          }
+        ],
       labels: profitLossData?.labels?.map((label) => `${label}`) ?? [],
       YAxisLabels: profitLossData?.YAxisLabels ?? [0]
     }),
@@ -239,27 +238,29 @@ export const ProfitLossChart = ({
           isSessionDetails={isSessionDetails}
           tooltipMessage={getToolTipMessage({ isEv: isEvChart, key: tooltipLabelKey, isTournament })}
         />
-        {isEmptyData || !isValidDataset(graphDataSet.datasets) ? (
-          <EmptyMessage />
-        ) : (
-          <CustomLineChart
-            chartWidth={lineChartWidth}
-            datasets={graphDataSet.datasets}
-            labels={graphDataSet.labels}
-            withShadow={true}
-            yAxisPrefix={isBB ? 'BB' : '₹'}
-            customChartStyle={styles.chartContainer}
-            xTitle={getXTitle(type)}
-            yTitle="y title"
-            sessionCount={sessionCount || handsCount}
-            isLoading={isLoading}
-            customHeader={ChartHeader}
-            average={average}
-            isExpanded={isExpanded}
-            isEvChartData={isEvChartData}
-            YAxisLabels={graphDataSet?.YAxisLabels}
-          />
-        )}
+        {isEmptyData || !isValidDataset(graphDataSet.datasets)
+          ? (
+            <EmptyMessage />
+          )
+          : (
+            <CustomLineChart
+              chartWidth={lineChartWidth}
+              datasets={graphDataSet.datasets}
+              labels={graphDataSet.labels}
+              withShadow={true}
+              yAxisPrefix={isBB ? 'BB' : '₹'}
+              customChartStyle={styles.chartContainer}
+              xTitle={getXTitle(type)}
+              yTitle="y title"
+              sessionCount={sessionCount || handsCount}
+              isLoading={isLoading}
+              customHeader={ChartHeader}
+              average={average}
+              isExpanded={isExpanded}
+              isEvChartData={isEvChartData}
+              YAxisLabels={graphDataSet?.YAxisLabels}
+            />
+          )}
       </View>
     )
   }, [

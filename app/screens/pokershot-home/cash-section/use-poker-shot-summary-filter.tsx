@@ -15,7 +15,7 @@ type FilterState = {
 type UseFilterResult = {
   filters: FilterState
   setFilterType: (filterType: keyof typeof ToggleConstants) => void
-  toggleDateSelector: () => void
+  toggleDateSelector: (isReset: boolean) => void
   updateFilters: (newFilters: Partial<FilterState>) => void
   playerData: PlayerData | undefined
   tournamentSummaryData: TournamentData | undefined
@@ -38,6 +38,7 @@ export interface FilterProps {
   defaultSelection?: keyof typeof ToggleConstants
   defaultStartDate?: string
   defaultEndDate?: string
+  type?: 'CASH' | 'TOUR'
 }
 
 function getDateRange(filters) {
@@ -91,7 +92,8 @@ function getDateRange(filters) {
 export const usePokerShotSummaryFilter = ({
   defaultSelection = ToggleConstants.weekly,
   defaultStartDate = '',
-  defaultEndDate = ''
+  defaultEndDate = '',
+  type = 'CASH'
 }: FilterProps = {}): UseFilterResult => {
   const [filters, setFilters] = useState<FilterState>({
     filterType: defaultSelection,
@@ -99,10 +101,10 @@ export const usePokerShotSummaryFilter = ({
     endDate: defaultEndDate
   })
 
-  const { startDate: datePickerStartDate, endDate: datePickerEndDate, openDateSelector, isOpen, resetDate } = useDateRangeStore()
+  const { startDate: datePickerStartDate, type: typeSelected, endDate: datePickerEndDate, openDateSelector, isOpen, resetDate } = useDateRangeStore()
 
-  const toggleDateSelector = () => {
-    if (datePickerStartDate && datePickerEndDate) {
+  const toggleDateSelector = (isReset = false) => {
+    if (isReset || filters.filterType == ToggleConstants.custom && filters.startDate && filters.endDate) {
       const { startDate, endDate } = getDateRange({ filterType: ToggleConstants.weekly })
       setFilters({
         filterType: ToggleConstants.weekly,
@@ -111,7 +113,7 @@ export const usePokerShotSummaryFilter = ({
       })
       resetDate()
     } else {
-      openDateSelector()
+      openDateSelector(type)
     }
   }
 
@@ -158,14 +160,14 @@ export const usePokerShotSummaryFilter = ({
   })
 
   useEffect(() => {
-    if (!isOpen && datePickerStartDate && datePickerEndDate) {
+    if (!isOpen && datePickerStartDate && datePickerEndDate && typeSelected == type) {
       setFilters({
         filterType: ToggleConstants.custom,
         startDate: datePickerStartDate?.format('YYYY-MM-DD') || '',
         endDate: datePickerEndDate?.format('YYYY-MM-DD') || ''
       })
     }
-  }, [datePickerStartDate, datePickerEndDate, isOpen])
+  }, [datePickerStartDate, datePickerEndDate, isOpen, typeSelected])
 
   useEffect(() => {
     const { startDate, endDate } = getDateRange({ filterType: defaultSelection, startDate: defaultStartDate, endDate: defaultEndDate })

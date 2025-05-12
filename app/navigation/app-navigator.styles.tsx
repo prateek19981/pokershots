@@ -68,14 +68,19 @@ export const styles = StyleSheet.create({
     width: 50,
     position: 'absolute'
   },
+  senseiForegroundLottieMobileIcon: {
+    height: 40,
+    width: 40,
+    position: 'absolute'
+  },
 
   helpButtonIcon: {
     backgroundColor: palette.white,
-    width: 40,
+    width: 40 * Device.tableScale,
     height: 40 * Device.tableScale,
     justifyContent: 'center',
     alignItems: 'center',
-    borderRadius: 30,
+    borderRadius: 20 * Device.tableScale,
     overflow: 'hidden',
     borderWidth: 1,
     borderColor: palette.white
