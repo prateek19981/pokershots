@@ -179,7 +179,7 @@ export const HandListingCard = (props: HandListingCardProps): JSX.Element => {
 
   const MainInfoComponent = (): JSX.Element => {
     const maskedHandId = getMaskedHandId(handId)
-    const isHandTaggedOrBookmarked = isHandTagged || isTagBookmarked
+    const isHandTaggedOrBookmarked = isHandTagged
     const tagMarkedIcon = isHandTaggedOrBookmarked ? 'bookmarked_icon' : 'bookmark_icon'
 
     return (
