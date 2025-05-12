@@ -226,6 +226,7 @@ export const ProfitLossChart = ({
           isTournament={isTournament}
           toggleBB={onBBToggle}
           isBB={isBB}
+          peakProfitLoss={profitLossData?.peakProfitLoss}
           type={type}
           switchType={(v) => onSwitchChart(v)}
           dateRange={dateRange}

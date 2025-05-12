@@ -190,6 +190,8 @@ export const palette = {
   grey06: 'rgba(0, 0, 0, 0.06)',
   grey8282: '#828282',
   grey676: '#676973',
+  grey3A3A: '#3A3A3A',
+  grey5B5B: '#5B5B5B',
 
   whiteFF: '#FFFAFA',
   whiteDF: '#DFDFDF',

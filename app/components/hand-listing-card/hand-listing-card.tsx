@@ -22,6 +22,7 @@ import { TagCreationErrorModal } from './tag-creation-error-modal/tag-creation-e
 import { getMaskedHandId } from './hand-listing-card.helper'
 import { createGAEvent, GA_EVENT_NAMES } from '../../utils/ga-events'
 import { extractNumericValue } from './hand-listing-card.helper'
+import { GAME_TYPES } from '../../screens/analyse-tagged-hands/analyse-tagged-hands.props'
 
 const CARD_DIMENSIONS = {
   cardHeight: 30,
@@ -81,7 +82,6 @@ export const HandListingCard = (props: HandListingCardProps): JSX.Element => {
     isHandTagged,
     profit_loss_bb
   } = data
-
   const styles = makeStyles(false)
 
   const navigation = useNavigation<NavigationType>()
@@ -114,7 +114,7 @@ export const HandListingCard = (props: HandListingCardProps): JSX.Element => {
   }
 
   const onHandPlayPressed = () => {
-    if (!isTournament) {
+    if (showHandPlayIcon) {
       setFetchingReplayerData(true)
     }
   }
@@ -171,7 +171,7 @@ export const HandListingCard = (props: HandListingCardProps): JSX.Element => {
 
   const navigateToHandInfo = () => {
     if (!isWeb) {
-      navigation.navigate(ScreensMap.HandInfoScreen.name, { handData: data, selectedGameType, screenName, isTournament })
+      navigation.navigate(ScreensMap.HandInfoScreen.name, { handData: data, selectedGameType, isTournament })
       createGAEvent(GA_EVENT_NAMES.HAND_CARD_CLICKED, { screenName })
     }
     return onHandleHandClick(data)
@@ -179,7 +179,7 @@ export const HandListingCard = (props: HandListingCardProps): JSX.Element => {
 
   const MainInfoComponent = (): JSX.Element => {
     const maskedHandId = getMaskedHandId(handId)
-    const isHandTaggedOrBookmarked = isHandTagged || isTagBookmarked
+    const isHandTaggedOrBookmarked = isHandTagged
     const tagMarkedIcon = isHandTaggedOrBookmarked ? 'bookmarked_icon' : 'bookmark_icon'
 
     return (
@@ -254,20 +254,19 @@ export const HandListingCard = (props: HandListingCardProps): JSX.Element => {
           />
 
           {/* Replay Hand Section */}
-          {showHandPlayIcon ? (
-            <CustomTouchableOpacity
-              hitSlop={HAND_HISTORY_HIT_SLOP}
-              style={[styles.HandPlayButton, isTournament && styles.DisabledHandReplayStyle]}
-              onPress={onHandPlayPressed}
-            >
-              {fetchingReplayerData ? (
-                <ActivityIndicator size={'small'} />
-              ) : (
-                <CustomImage source={getImage('session_listing_play_icon')} resizeMode="contain" style={styles.ReplayButtonIcon} />
-              )}
-              <Text style={styles.ReplayText}>Replay Hand</Text>
-            </CustomTouchableOpacity>
-          ) : null}
+
+          <CustomTouchableOpacity
+            hitSlop={HAND_HISTORY_HIT_SLOP}
+            style={[styles.HandPlayButton, !showHandPlayIcon && styles.DisabledHandReplayStyle]}
+            onPress={onHandPlayPressed}
+          >
+            {fetchingReplayerData ? (
+              <ActivityIndicator size={'small'} />
+            ) : (
+              <CustomImage source={getImage('session_listing_play_icon')} resizeMode="contain" style={styles.ReplayButtonIcon} />
+            )}
+            <Text style={styles.ReplayText}>Replay Hand</Text>
+          </CustomTouchableOpacity>
         </View>
       </CustomTouchableOpacity>
     )
@@ -317,7 +316,7 @@ export const HandListingCard = (props: HandListingCardProps): JSX.Element => {
         editingTag={editingTag}
         onUpdateIsEditingTag={onUpdateIsEditingTag}
         handId={handId}
-        isTournament={isTournament}
+        isTournament={selectedGameType === GAME_TYPES.TOURNAMENT}
         onSaveBookmark={handleSaveBookmark}
         setErrorMessage={setErrorMessage}
       />

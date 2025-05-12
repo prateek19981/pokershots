@@ -69,13 +69,13 @@ export const HandInfo: React.FC<IHandInfo> = (props) => {
 
   return (
     <View style={[styles.ContainerWeb, isRedirectFromBanner && styles.ContainerWebInBanner]}>
-      {!showChatbot2 && (
+      {/* {!showChatbot2 && (
         <View style={{ position: 'absolute', bottom: 100, right: 20, zIndex: 9999 }}>
           <FloatingHelpButton marginBottom={0} screenName={screenName} setShowChatbotHandInfo={setShowChatbot2} />
         </View>
-      )}
+      )} */}
       <HandInfoNavigator tagsDetails={tagsDetails} handInfoDetails={data?.[0]} screenName={screenName} />
-      {showChatbot2 && (
+      {/* {showChatbot2 && (
         <View style={[styles.Chatbot, styles.ChatbotHandInfo]}>
           <AskBaaziScreen
             paramsToPass={{ hand_id: handData?.handId, user_id: AppConfig.userId, model_type: 'bedrock' }}
@@ -86,7 +86,7 @@ export const HandInfo: React.FC<IHandInfo> = (props) => {
             setShowChatbotHandInfo={setShowChatbot2}
           />
         </View>
-      )}
+      )} */}
     </View>
   )
 }

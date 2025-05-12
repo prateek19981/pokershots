@@ -284,7 +284,7 @@ export const AnalyseTaggedHands = (props) => {
 
       case 'hands':
         return (
-          <View>
+          <View style={styles.FlatListContainer}>
             {getAnalyzedTaggedHandsData?.map((sessionItem, index) =>
               !sessionItem ? (
                 <></>
@@ -305,7 +305,7 @@ export const AnalyseTaggedHands = (props) => {
                   {activeTab !== 'rival_hands' ? (
                     <HandListingCard
                       data={sessionItem}
-                      showHandPlayIcon={true}
+                      showHandPlayIcon={selectedGameType === GAME_TYPES.CASH_GAME}
                       isWeb={isWeb}
                       selectedGameType={selectedGameType}
                       screenName={GA_SCREEN_NAMES.ANALYSE_TAGGED_HANDS}
@@ -313,7 +313,7 @@ export const AnalyseTaggedHands = (props) => {
                   ) : (
                     <RivalHandsListingCard
                       data={sessionItem}
-                      showHandPlayIcon={true}
+                      showHandPlayIcon={selectedGameType === GAME_TYPES.CASH_GAME}
                       isWeb={isWeb}
                       selectedGameType={selectedGameType}
                       screenName={GA_SCREEN_NAMES.ANALYSE_TAGGED_HANDS}
@@ -367,7 +367,7 @@ export const AnalyseTaggedHands = (props) => {
           onEndReachedThreshold={0.5}
           keyExtractor={keyExtractor}
           nestedScrollEnabled={true}
-          contentContainerStyle={styles.FlatListContainer}
+          // contentContainerStyle={styles.FlatListContainer}
           ListFooterComponent={renderFooterComponent}
           stickyHeaderIndices={[1]}
         />

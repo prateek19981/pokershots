@@ -44,6 +44,7 @@ export const AnalyseTaggedHandsWrapper = (props: AnalyseTaggedHandsWrapperProps)
   const [winnerArray, setWinnerArray] = useState([])
   const [isTagCreationErrorModalVisible, setIsTagCreationErrorModalVisible] = useState(false)
   const [editingTag, setEditingTag] = useState(false)
+  const [errorMessage, setErrorMessage] = useState('')
   const [isTagBookmarked, setIsTagBookmarked] = useState(false)
   const [handId, setHandId] = useState()
 
@@ -81,7 +82,7 @@ export const AnalyseTaggedHandsWrapper = (props: AnalyseTaggedHandsWrapperProps)
     setIsTagCreationErrorModalVisible(true)
   }
 
-  const handleSaveBookmark = (isBookMarked = false) => {
+  const handleSaveBookmark = (handId, isBookMarked = false) => {
     setIsTagBookmarked(isBookMarked)
   }
 
@@ -192,6 +193,7 @@ export const AnalyseTaggedHandsWrapper = (props: AnalyseTaggedHandsWrapperProps)
             isTournament={selectedGameType === GAME_TYPES.TOURNAMENT}
             onSaveBookmark={handleSaveBookmark}
             onUpdateIsEditingTag={onUpdateIsEditingTag}
+            setErrorMessage={setErrorMessage}
           />
         </WebModal>
         <WebModal isOpen={isTagCreationErrorModalVisible} onClose={onCloseIsTagCreationErrorModalVisible} shouldShowDeleteIcon={false}>
@@ -199,6 +201,7 @@ export const AnalyseTaggedHandsWrapper = (props: AnalyseTaggedHandsWrapperProps)
             onCloseIsTagCreationErrorModalVisible={onCloseIsTagCreationErrorModalVisible}
             onOpenReorderModal={onOpenReorderModal}
             selectedGameType={selectedGameType}
+            errorMessage={errorMessage}
           />
         </WebModal>
       </View>

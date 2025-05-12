@@ -158,12 +158,11 @@ export const AnalyseTaggedHands = (props) => {
           {activeTab !== 'rival_hands' ? (
             <HandListingCard
               data={item}
-              showHandPlayIcon={true}
+              showHandPlayIcon={false}
               onClickHandId={onClickHandId}
               isWeb={isWeb}
               onHandleHandClick={onClickHand}
               onBookmarkClick={onBookmarkClick}
-              isTagBookmarked={isTagBookmarked}
               isSelected={isSelected}
               selectedGameType={selectedGameType}
               screenName={GA_SCREEN_NAMES.ANALYSE_TAGGED_HANDS}
@@ -171,12 +170,11 @@ export const AnalyseTaggedHands = (props) => {
           ) : (
             <RivalHandsListingCard
               data={item}
-              showHandPlayIcon={true}
+              showHandPlayIcon={false}
               onClickHandId={onClickHandId}
               isWeb={isWeb}
               onHandleHandClick={onClickHand}
               onBookmarkClick={onBookmarkClick}
-              isTagBookmarked={isTagBookmarked}
               isSelected={isSelected}
               selectedGameType={selectedGameType}
               screenName={GA_SCREEN_NAMES.ANALYSE_TAGGED_HANDS}
@@ -187,7 +185,7 @@ export const AnalyseTaggedHands = (props) => {
         </>
       )
     },
-    [handData, isWeb, onClickHandId, onClickHand, onBookmarkClick, isTagBookmarked, selectedGameType]
+    [handData, isWeb, onClickHandId, onClickHand, onBookmarkClick, selectedGameType, selectedFilter]
   )
 
   const keyExtractor = (item): string => item?.handId || ''
