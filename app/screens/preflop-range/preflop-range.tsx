@@ -1,6 +1,6 @@
 import React, { useRef, useCallback, useState, useEffect } from 'react'
 import { Text, View, ScrollView } from 'react-native'
-import { FilterButtonsNew, ScreenHeader } from '../../components'
+import { CustomTouchableOpacity, FilterButtonsNew, ScreenHeader } from '../../components'
 import { styles } from './preflop-range.styles'
 import { create } from 'zustand'
 import { immer } from 'zustand/middleware/immer'
@@ -9,6 +9,8 @@ import { FilterStore, FILTERS, IFilterDetails, defaultFilterDetails } from './pr
 import WebHeader from '../../components/web-header'
 import { getIsWeb } from '@poker-shots/utils'
 import { createGAEvent, GA_EVENT_NAMES, GA_FILTER_NAME, GA_SCREEN_NAMES } from '../../utils/ga-events'
+import { SVGS } from '@poker-shots/assets'
+import { PreflopGuideModal } from './components/preflop-guide-modal'
 
 const useFilterStore = create<FilterStore>()(
   immer((set) => ({
@@ -27,9 +29,10 @@ const useFilterStore = create<FilterStore>()(
 )
 
 export const PreflopRange = () => {
-  const [isModalVisible, setIsModalVisible] = React.useState(false)
+  const [isModalVisible, setIsModalVisible] = useState(false)
   const preflopModal = useRef<PreflopModalRef>(null)
   const { filterDetails, applyFilter } = useFilterStore()
+  const [showGuide, setShowGuide] = useState(false)
 
   const onItemPress = useCallback((firstCard: string, secondCard: string, cardType: string, position: string) => {
     window?.updateIsInSidebarBackdrop?.(true)
@@ -61,6 +64,9 @@ export const PreflopRange = () => {
       </View>
       <View style={styles.TagTextContainer}>
         <Text style={styles.TagText}>{'Preflop Ranges for Cash Games'}</Text>
+        <CustomTouchableOpacity onPress={() => setShowGuide(true)}>
+          <SVGS.GuideIcon />
+        </CustomTouchableOpacity>
       </View>
       <ScrollView
         horizontal={true}
@@ -72,6 +78,7 @@ export const PreflopRange = () => {
         <PreflopRangeChart isModalVisible={isModalVisible} filterDetails={filterDetails} onItemPress={onItemPress} />
       </ScrollView>
       <PreflopRangeModal ref={preflopModal} onHide={onModalHide} />
+      <PreflopGuideModal showGuide={showGuide} setShowGuide={setShowGuide} />
     </View>
   )
 }

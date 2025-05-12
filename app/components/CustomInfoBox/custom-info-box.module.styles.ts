@@ -1,6 +1,7 @@
 import { StyleSheet, TextStyle, ViewStyle, ImageStyle } from 'react-native'
-import { colors } from '@poker-shots/theme'
+import { colors, fonts } from '@poker-shots/theme'
 import { relative } from 'path'
+import { getShadowStyle } from '../custom-shadowed-view/custom-shadowed-view.styles'
 
 const CARD_WIDTH = 20
 const CARD_HEIGHT = 30
@@ -9,6 +10,27 @@ export const webStyles = StyleSheet.create({
   InfoBoxes: {
     flexDirection: 'row',
     width: '100%'
+  },
+
+  InnerContainer: {
+    flexDirection: 'row',
+    gap: 4
+  },
+
+  InfoView: {
+    width: 160,
+    height: 'auto',
+    backgroundColor: colors.palette.white,
+    elevation: 3,
+    ...getShadowStyle(4)
+  },
+  InfoText: {
+    fontFamily: fonts.medium,
+    fontWeight: '500',
+    fontSize: 12,
+    color: colors.palette.black212,
+    padding: 0,
+    lineHeight: 18
   },
   column: {
     flex: 1,
@@ -39,8 +61,8 @@ export const webStyles = StyleSheet.create({
     justifyContent: 'space-between',
     borderRadius: 16,
     paddingHorizontal: 16,
-    paddingVertical: 20,
-    cursor: 'pointer'
+    paddingVertical: 20
+    // cursor: 'pointer'
   } as ViewStyle,
   Content: {
     flexDirection: 'row',
@@ -84,14 +106,13 @@ export const webStyles = StyleSheet.create({
     display: 'flex',
     flexDirection: 'column',
     justifyContent: 'space-between',
-    gap: 8,
-    cursor: 'pointer'
-  } as ViewStyle as ViewStyle
-  ,
+    gap: 8
+    // cursor: 'pointer'
+  } as ViewStyle as ViewStyle,
   svg: {
     marginTop: 'auto',
     marginRight: 'auto',
-    position:'relative',
+    position: 'relative',
     right: 27,
     top: 25
   }

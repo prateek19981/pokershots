@@ -51,6 +51,7 @@ import CancelIcon from './cancel-icon.svg.tsx'
 import CancelIcon2 from './CancelIcon2.svg.tsx'
 import SessionsPlayed from './sessions-played-icon.svg.tsx'
 import RankConstant from './rank-constant-icon.svg.tsx'
+import GuideIcon from './guide-icon.svg.tsx'
 
 export const SVGS = {
   HeaderBackIcon,
@@ -105,5 +106,6 @@ export const SVGS = {
   CancelIcon,
   CancelIcon2,
   SessionsPlayed,
-  RankConstant
+  RankConstant,
+  GuideIcon
 }

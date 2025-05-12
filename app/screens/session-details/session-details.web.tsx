@@ -55,6 +55,7 @@ interface SessionDetailsParams {
     end_date: string
     sessionEndTime?: number
     tounamentSessionId?: string
+    tounamentSessionData?: any
   }
 }
 
@@ -106,10 +107,12 @@ export const SessionDetails: React.FC = () => {
     start_date,
     end_date,
     sessionEndTime,
-    tounamentSessionId
+    tounamentSessionId,
+    tounamentSessionData
   } = route.params || {}
   const [isExpanded, setIsExpanded] = useState(false)
   const [bookMarkedHandId, setBookMarkedHandId] = useState<string>('')
+  const [errorMessage, setErrorMessage] = useState('')
   const [editingTag, setEditingTag] = useState(false)
   const [isModalOpen, setIsModalOpen] = useState(false)
   const [isTagBookmarked, setIsTagBookmarked] = useState(false)
@@ -122,7 +125,10 @@ export const SessionDetails: React.FC = () => {
   type NavigationType = NativeStackNavigationProp<RootStackParamList, 'SessionDetails'>
   const navigation = useNavigation<NavigationType>()
   const [isFirstSelected, setIsFirstSelected] = useState(true)
+
   const sessionData = stringifiedSessionData === '' ? '' : JSON.parse(stringifiedSessionData) || {}
+  const updatedSessionData = sessionData || tounamentSessionData
+
   const sortButtonRef = useRef(null)
 
   const screenName = isTournament ? GA_SCREEN_NAMES.TOURNAMENTS_SESSION_DETAILS : GA_SCREEN_NAMES.CASH_GAME_SESSION_DETAILS
@@ -191,10 +197,10 @@ export const SessionDetails: React.FC = () => {
 
     const result = await Api.getHandsList({
       user_id: AppConfig.userId,
-      session_id: sessionData?.session_id,
+      session_id: updatedSessionData?.session_id,
       from: pageParam,
       size: HANDS_PAGE_SIZE,
-      session_end_time: sessionData?.session_end_time || Date.now(),
+      session_end_time: updatedSessionData?.session_end_time || Date.now(),
       ...sortingParams
     })
     return result?.msg?.[0] as HandDetailsResponse
@@ -206,7 +212,7 @@ export const SessionDetails: React.FC = () => {
     fetchNextPage,
     hasNextPage
   } = useInfiniteQuery({
-    queryKey: [`cashgame-hand-list-${sessionData?.session_id}-${selectedSortCategory}`],
+    queryKey: [`cashgame-hand-list-${updatedSessionData?.session_id}-${selectedSortCategory}`],
     queryFn: ({ pageParam = 0 }) => fetchHandsList({ pageParam }),
     getNextPageParam: (lastPage, allPages) => {
       const totalCount = lastPage?.rec_count
@@ -242,7 +248,7 @@ export const SessionDetails: React.FC = () => {
     const sortingParams = getSortingParams(selectedSortCategory)
     const result = await Api.getTournamentHandDetails({
       user_id: AppConfig.userId,
-      tournament_id: sessionData?.tournament_id || tounamentSessionId,
+      tournament_id: updatedSessionData?.tournament_id || tounamentSessionId,
       from: pageParam,
       size: HANDS_PAGE_SIZE,
       ...sortingParams
@@ -250,7 +256,7 @@ export const SessionDetails: React.FC = () => {
     return result?.msg?.[0] || []
   }
 
-  const tournamentSessionId = sessionData?.tournament_id || tounamentSessionId
+  const tournamentSessionId = updatedSessionData?.tournament_id || tounamentSessionId
 
   const {
     data: tournamentHandsListPages,
@@ -330,18 +336,16 @@ export const SessionDetails: React.FC = () => {
       if (!item) return <></>
       const handDataRecord = transformHandData(item)
       const isSelected = isFirstSelected && index == 0 ? true : handData?.handId == item?._source?.hand_id
-      const isHandBookmarked = bookMarkedHandId == String(item?._source?.hand_id)
       return (
         <View style={styles.HandListItem}>
           <HandListingCard
             data={handDataRecord}
-            showHandPlayIcon={true}
+            showHandPlayIcon={false}
             onItemPress={onHandItemPressed}
             onClickHandId={onClickHandId}
             isWeb={isWeb}
             onHandleHandClick={onClickHand}
             onBookmarkClick={onBookmarkClick}
-            isTagBookmarked={isHandBookmarked}
             isSelected={isSelected}
             customSelectedCardArrow={{ right: 3, zIndex: 4 }}
             customSelectedCardArrowInner={{ right: 7, transform: [{ scale: '1.55' }], zIndex: 5 }}
@@ -409,8 +413,8 @@ export const SessionDetails: React.FC = () => {
 
   const onClickExpanded = (value) => {
     navigation.navigate(ScreensMap.FullScreenChart.name, {
-      sessionId: sessionData?.session_id,
-      tournamentId: sessionData?.tournament_id,
+      sessionId: updatedSessionData?.session_id,
+      tournamentId: updatedSessionData?.tournament_id,
       isHands: true,
       startDate: start_date,
       endDate: end_date,
@@ -427,11 +431,11 @@ export const SessionDetails: React.FC = () => {
 
   const renderListHeaderComponents = () => (
     <>
-      {!!sessionData && <SessionHeader data={sessionData} isTournament={isTournament} />}
+      {!!updatedSessionData && <SessionHeader data={updatedSessionData} isTournament={isTournament} />}
       {!isTournament && (
         <ProfitLossChart
-          sessionId={sessionData?.session_id}
-          tournamentId={sessionData?.tournament_id}
+          sessionId={updatedSessionData?.session_id}
+          tournamentId={updatedSessionData?.tournament_id}
           isTournament={isTournament}
           handsCount={totalHandsCount || 0}
           isHands={true}
@@ -490,17 +494,7 @@ export const SessionDetails: React.FC = () => {
         <View style={{ position: 'sticky', top: 0, zIndex: 1000000 }}>
           <WebHeader title={isTournament ? 'Tournament Details' : 'Sessions Details'} shouldSHowBackButton={true} />
         </View>
-
         {HandsListingContainer}
-        {/* {ModalComponent} */}
-        {/* {isSortModalOpen &&
-          <SortingModal
-            sortCategoriesList={SORT_CATEGORY_LIST}
-            onOpenSortingModal={onOpenSortModal}
-            onCloseSortingModal={onCloseSortModal}
-            updateSelectedSortCategory={updateSelectedSortCategory}
-            selectedSortCategory={selectedSortCategory}
-          /> */}
       </ScrollView>
       <WebModal title="Edit/Reorder Tags" isOpen={isModalOpen} headerStyles={styles.ExtendedHeader} onClose={closeModal}>
         <ReorderModal data={tagsData} closeModal={closeModal} isFetching={isFetching} selectedGameType={selectedGameType} />
@@ -513,6 +507,7 @@ export const SessionDetails: React.FC = () => {
           isTournament={isTournament}
           onSaveBookmark={handleSaveBookmark}
           onUpdateIsEditingTag={onUpdateIsEditingTag}
+          setErrorMessage={setErrorMessage}
         />
       </WebModal>
       <WebModal isOpen={isTagCreationErrorModalVisible} onClose={onCloseIsTagCreationErrorModalVisible} shouldShowDeleteIcon={false}>
@@ -520,6 +515,7 @@ export const SessionDetails: React.FC = () => {
           onCloseIsTagCreationErrorModalVisible={onCloseIsTagCreationErrorModalVisible}
           onOpenReorderModal={onOpenReorderModal}
           selectedGameType={selectedGameType}
+          errorMessage={errorMessage}
         />
       </WebModal>
     </>

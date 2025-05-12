@@ -106,4 +106,6 @@ export type ProfitLossResponse = {
   avGraphData: number[]
   evGraphData: number[]
   YAxisLabels: number[]
+  peakProfitLoss: string
+  points_count: number
 }

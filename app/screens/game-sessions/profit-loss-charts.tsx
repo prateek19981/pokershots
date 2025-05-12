@@ -213,6 +213,7 @@ export const ProfitLossChart = ({
           isShowTypeButton={isShowTypeButton}
           isTournament={isTournament}
           toggleBB={onBBToggle}
+          peakProfitLoss={profitLossData?.peakProfitLoss}
           isBB={isBB}
           type={type}
           switchType={(v) => onSwitchChart(v)}
@@ -224,6 +225,7 @@ export const ProfitLossChart = ({
           isSessionDetails={isSessionDetails}
           isEvChartData={isEvChartData}
           endDate={endDate}
+          tooltipLabelKey={tooltipLabelKey}
           tooltipMessage={getToolTipMessage({ isEv: isEvChart, key: tooltipLabelKey, isTournament })}
         />
         {isEmptyData || !isValidDataset(graphDataSet.datasets) ? (

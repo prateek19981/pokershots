@@ -49,13 +49,13 @@ export const CashComponentSection: React.FC<CashComponentSectionProps> = ({ sect
 
   const getTimePlayer = useCallback((data) => data?.formattedTimePlayed, [])
 
-  const handleBannerPress = () => {
-    navigation.navigate(ScreensMap.HandInfoScreen.name, {
-      handData: playerData?.supremeHandBannerData,
-      isTournament,
-      isRedirectFromBanner: true
-    })
-  }
+  // const handleBannerPress = () => {
+  //   navigation.navigate(ScreensMap.HandInfoScreen.name, {
+  //     handData: playerData?.supremeHandBannerData,
+  //     isTournament,
+  //     isRedirectFromBanner: true
+  //   })
+  // }
 
   const navigateToSessionDetails = ({ isTournament, isLast }: { isTournament: boolean; isLast?: boolean }) =>
     navigation.navigate(ScreensMap.GameSessions.name, {
@@ -88,7 +88,8 @@ export const CashComponentSection: React.FC<CashComponentSectionProps> = ({ sect
       const navigateToSessionDetailsPage = (isTournament) =>
         navigation.navigate(ScreensMap.SessionDetails.name, {
           isTournament,
-          tounamentSessionId: tournamentSummaryData?.tour_banner_data?.tournament_id
+          tounamentSessionId: tournamentSummaryData?.tour_banner_data?.tournament_id,
+          tounamentSessionData: tournamentSummaryData?.tour_banner_data
         })
 
       return (
@@ -109,7 +110,7 @@ export const CashComponentSection: React.FC<CashComponentSectionProps> = ({ sect
                   isTournament: true
                 })
               }
-              onPressBanner={() => navigateToSessionDetailsPage(isTournament)}
+              onBannerPress={() => navigateToSessionDetailsPage(isTournament)}
               timePlayed={getTimePlayer(playerData)}
               infoBoxes={getTournamentInfoOverviewBoxDataCurrent({
                 data: tournamentSummaryData,
@@ -125,7 +126,7 @@ export const CashComponentSection: React.FC<CashComponentSectionProps> = ({ sect
             <HomeDetailCardOverview
               showTimePlayed={true}
               showBanner={playerData?.supremeHandVisible}
-              onPressBanner={() => {
+              onBannerPress={() => {
                 navigateToHandInfo(playerData?.supremeHandBannerData)
               }}
               onPress={() =>
@@ -138,7 +139,6 @@ export const CashComponentSection: React.FC<CashComponentSectionProps> = ({ sect
               bannerTitle={CURRENT_CARD_BANNER.title}
               bannerSubTitle={CURRENT_CARD_BANNER.subTitle}
               bannerImage={getImage(CURRENT_CARD_BANNER.image)}
-              onBannerPress={handleBannerPress}
               isTournament={isTournament}
               navigatePress={navigateToSessionDetails}
             />
@@ -191,7 +191,7 @@ export const CashComponentSection: React.FC<CashComponentSectionProps> = ({ sect
                   isLast: true
                 })
               }
-              onPressBanner={() => {
+              onBannerPress={() => {
                 navigateToHandInfo(playerData?.megaSplashBannerData)
               }}
               timePlayed={getTimePlayer(lastWeekPlayerData)}

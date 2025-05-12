@@ -37,6 +37,7 @@ interface TooltipProps {
   children: React.ReactNode
   ref?: Ref<TooltipRef>
   isExpanded?: boolean
+  tooltipLabelKey?: string
 }
 
 export const Tooltip: FC<TooltipProps> = memo(
@@ -51,7 +52,6 @@ export const Tooltip: FC<TooltipProps> = memo(
     const {
       withOverlay = true,
       overlayColor = colors.palette.white250,
-      // highlightColor = 'transparent',
       withPointer = true,
       toggleOnPress = true,
       toggleAction = 'onPress',
@@ -66,7 +66,8 @@ export const Tooltip: FC<TooltipProps> = memo(
       onOpen,
       statusBarTranslucent,
       direction = 'auto',
-      isExpanded = false
+      isExpanded = false,
+      tooltipLabelKey
     } = props
 
     const Triangle = ({ style, isDown }): JSX.Element => (
@@ -130,7 +131,31 @@ export const Tooltip: FC<TooltipProps> = memo(
 
     const getTooltipStyle = (): ViewStyle => {
       if (elementHeight > 0 || elementWidth > 0) {
-        const { x, y } = getTooltipCoordinate(
+        // Ensure height is a number
+        const tooltipHeight = typeof height === 'number' ? height : 100 // fallback to 150 if not a number
+
+        const spaceBelow = Device.screenHeight - (yOffset + elementHeight)
+        const spaceAbove = yOffset
+        let tooltipDirection: 'up' | 'down' = 'down'
+        if (direction === 'auto') {
+          // Check if text would be truncated at bottom
+          const wouldBeTruncated = spaceBelow < tooltipHeight
+
+          if (wouldBeTruncated && spaceAbove >= tooltipHeight) {
+            tooltipDirection = 'up'
+          } else if (spaceBelow >= tooltipHeight && spaceBelow >= 150) {
+            tooltipDirection = 'down'
+          } else if (spaceAbove >= tooltipHeight) {
+            tooltipDirection = 'up'
+          } else {
+            // Not enough space either way, pick the side with more space
+            tooltipDirection = spaceBelow > spaceAbove ? 'down' : 'up'
+          }
+        } else {
+          tooltipDirection = direction as 'up' | 'down'
+        }
+
+        let { x, y } = getTooltipCoordinate(
           xOffset,
           yOffset,
           elementWidth,
@@ -138,18 +163,43 @@ export const Tooltip: FC<TooltipProps> = memo(
           Device.screenWidth,
           Device.screenHeight,
           width,
-          height,
+          tooltipHeight,
           withPointer,
-          direction
+          tooltipDirection
         )
+
+        // Adjust y position based on direction
+        if (tooltipDirection === 'up') {
+          y = y - tooltipHeight - elementHeight - 70
+        }
+
+        // Clamp y so tooltip never goes off the screen
+        y = Math.max(0, Math.min(y, Device.screenHeight - tooltipHeight))
+
+        const isUpward = tooltipDirection === 'up' ? 20 : 0
+
+        const isGameSession =
+          tooltipLabelKey === 'game_session' || (tooltipLabelKey === 'session_detail' && !isExpanded)
+            ? 270
+            : tooltipLabelKey === 'game_session' || (tooltipLabelKey === 'session_detail' && isExpanded)
+            ? 150
+            : 0
+        const isExpandedWithSessionDetail =
+          tooltipLabelKey === 'game_session' || (tooltipLabelKey === 'session_detail' && isExpanded) ? -105 : isExpanded ? 165 : x
+
+        const top = isExpanded ? y - 40 : y + isUpward
+        const left = isExpandedWithSessionDetail
 
         return StyleSheet.flatten([
           {
+            position: 'absolute',
             [I18nManager.isRTL ? 'right' : 'left']: x,
-            top: y,
+            top,
+            left: left + isGameSession,
             width,
-            height,
-            backgroundColor
+            height: tooltipHeight,
+            backgroundColor,
+            zIndex: 9999
           },
           styles.ContainerDefaultStyle,
           containerStyle
@@ -162,22 +212,24 @@ export const Tooltip: FC<TooltipProps> = memo(
     const renderPointer = (tooltipY: FlexStyle['top']): JSX.Element | null => {
       const pastMiddleLine = yOffset > Number(tooltipY)
       if (elementHeight > 0 || elementWidth > 0) {
-
         const horizontalStyle = xOffset + getElementVisibleWidth(elementWidth, xOffset, Device.screenWidth) / 2 - 7.5
         const topWithPastMiddleLine = yOffset - 13
         const topWithoutPastMiddleLine = yOffset + elementHeight - 2
-        const topStyle = pastMiddleLine ? topWithPastMiddleLine  : topWithoutPastMiddleLine
-        const expandedGraphTop = pastMiddleLine ? topWithPastMiddleLine * 1.117 : topWithoutPastMiddleLine * .9045
-        const expandedGraphHorizintalStyle = horizontalStyle * .9518
+        const topStyle = pastMiddleLine ? topWithPastMiddleLine : topWithoutPastMiddleLine
+        const expandedGraphTop = pastMiddleLine ? topWithPastMiddleLine * 1.117 : topWithoutPastMiddleLine * 0.9045
+        const expandedGraphHorizintalStyle = horizontalStyle * 0.9518
 
         return (
           <View
-            style={[{
-              ...styles.DefaultAbsoluteStyle,
-              zIndex: Device.isAndroid ? 0 : 10,
-              top: isExpanded ? expandedGraphTop : topStyle,
-              [I18nManager.isRTL ? 'right' : 'left']: isExpanded ? expandedGraphHorizintalStyle : horizontalStyle
-            }, isExpanded && styles.ExpandIconArrowStyle]}
+            style={[
+              {
+                ...styles.DefaultAbsoluteStyle,
+                zIndex: Device.isAndroid ? 0 : 10,
+                top: isExpanded ? expandedGraphTop : topStyle,
+                [I18nManager.isRTL ? 'right' : 'left']: isExpanded ? expandedGraphHorizintalStyle : horizontalStyle
+              },
+              isExpanded && styles.ExpandIconArrowStyle
+            ]}
           >
             <Triangle style={[{ borderBottomColor: pointerColor || backgroundColor }, styles.BorderColor]} isDown={pastMiddleLine} />
           </View>
@@ -185,41 +237,6 @@ export const Tooltip: FC<TooltipProps> = memo(
       }
       return null
     }
-
-    // const getTooltipHighlightedButtonStyle = (): ViewStyle => {
-    //   if (elementHeight > 0 || elementWidth > 0) {
-    //     return {
-    //       position: 'absolute',
-    //       top: yOffset,
-    //       [I18nManager.isRTL ? 'right' : 'left']: xOffset,
-    //       backgroundColor: highlightColor,
-    //       overflow: 'visible',
-    //       width: elementWidth,
-    //       height: elementHeight
-    //     }
-    //   }
-    //   return {}
-    // }
-
-    // const renderTouchableHighlightedButton = () => (
-    //   <CustomCustomTouchableOpacity
-    //     testID="tooltipTouchableHighlightedButton"
-    //     onPress={toggleTooltip}
-    //     style={getTooltipHighlightedButtonStyle()}
-    //   >
-    //     {props.children}
-    //   </CustomCustomTouchableOpacity>
-    // )
-
-    // const renderStaticHighlightedButton = () => <View style={getTooltipHighlightedButtonStyle()}>{props.children}</View>
-
-    // const renderHighlightedButton = () => {
-    //   if (closeOnlyOnBackdropPress) {
-    //     return renderTouchableHighlightedButton()
-    //   } else {
-    //     return renderStaticHighlightedButton()
-    //   }
-    // }
 
     const renderContent = (withTooltip: boolean): React.ReactNode | null => {
       const { popover } = props
@@ -234,9 +251,7 @@ export const Tooltip: FC<TooltipProps> = memo(
           <View>
             {/* {renderHighlightedButton()} */}
             {withPointer && renderPointer(tooltipStyle.top)}
-            <View style={[tooltipStyle,  isExpanded && styles.ExpandIconStyle]}>
-              {popover}
-            </View>
+            <View style={[tooltipStyle, isExpanded && styles.ExpandIconStyle]}>{popover}</View>
           </View>
         )
       }

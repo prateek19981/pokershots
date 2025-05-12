@@ -20,6 +20,7 @@ interface IProfitLossHeader {
   isTournament: boolean
   isShowTypeButton: boolean
   toggleBB: () => void
+  peakProfitLoss: string
   isBB: boolean
   type: keyof typeof ButtonTypes
   switchType: (value: keyof typeof ButtonTypes) => void
@@ -32,6 +33,7 @@ interface IProfitLossHeader {
   endDate?: any
   tooltipMessage?: any
   isSessionDetails?: boolean
+  tooltipLabelKey?: string
 }
 
 export const ProfitLossHeader = (props: IProfitLossHeader) => {
@@ -39,6 +41,7 @@ export const ProfitLossHeader = (props: IProfitLossHeader) => {
     isTournament,
     toggleBB,
     isBB,
+    peakProfitLoss = '-',
     type,
     switchType,
     isShowTypeButton,
@@ -49,7 +52,9 @@ export const ProfitLossHeader = (props: IProfitLossHeader) => {
     isEvChart,
     setIsEvChart,
     endDate,
-    tooltipMessage
+    tooltipMessage,
+    isSessionDetails,
+    tooltipLabelKey
   } = props || {}
   const onChangeEvChart = () => {
     setIsEvChart?.(!isEvChart)
@@ -77,6 +82,7 @@ export const ProfitLossHeader = (props: IProfitLossHeader) => {
               backgroundColor={colors.palette.white}
               closeOnlyOnBackdropPress={true}
               withPointer
+              tooltipLabelKey={tooltipLabelKey}
               overlayColor={colors.palette.transparent}
               popover={<Text style={styles.InfoText}>{tooltipMessage}</Text>}
               direction={'down'}
@@ -159,6 +165,12 @@ export const ProfitLossHeader = (props: IProfitLossHeader) => {
               </CustomTouchableOpacity>
             </View>
           ) : null}
+          {isSessionDetails && (
+            <View style={styles.peakProfit}>
+              <Text style={styles.peakProfitLabel}>Peak Profit:</Text>
+              <Text style={styles.peakProfitValue}>{peakProfitLoss}</Text>
+            </View>
+          )}
           {!isTournament && !isEvChartData ? (
             <View style={styles.evChartToggleContainer}>
               <Text style={[styles.evChartText, disableEvToggle && styles.disabledEvChart]}>EV Chart</Text>

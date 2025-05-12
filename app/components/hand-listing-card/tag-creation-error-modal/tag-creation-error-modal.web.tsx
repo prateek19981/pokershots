@@ -19,10 +19,11 @@ interface TagCreationErrorModalProps {
   onCloseIsTagCreationErrorModalVisible?: () => void
   onOpenReorderModal?: () => void
   selectedGameType?: string
+  errorMessage?: string
 }
 
 export const TagCreationErrorModal: React.FC<TagCreationErrorModalProps> = (props) => {
-  const { onCloseIsTagCreationErrorModalVisible, onOpenReorderModal} = props
+  const { onCloseIsTagCreationErrorModalVisible, onOpenReorderModal, errorMessage } = props
 
   const handleClose = () => {
     onCloseIsTagCreationErrorModalVisible()
@@ -37,10 +38,10 @@ export const TagCreationErrorModal: React.FC<TagCreationErrorModalProps> = (prop
     <View style={styles.ModalContainer}>
       <View style={styles.ModalContent}>
         <View style={styles.ModalHeader}>
-          <SVGS.HandTagInfoIcon/>
+          <SVGS.HandTagInfoIcon />
         </View>
         <View style={styles.InfoContainer}>
-          <Text style={styles.Heading}>{HEADING}</Text>
+          <Text style={styles.Heading}>{errorMessage}</Text>
           <Text style={styles.Subheading}>{SUB_HEADING}</Text>
         </View>
         <View style={styles.ButtonContainer}>
