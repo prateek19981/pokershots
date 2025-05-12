@@ -22,10 +22,19 @@ interface IHandTaggingModalProps {
   onSaveBookmark?: any
   isTournament?: boolean
   onUpdateIsTagCreationErrorModalVisible?: () => void
+  setErrorMessage?: (value: string) => void
 }
 export const HandTaggingModal: React.FC<IHandTaggingModalProps> = (props: IHandTaggingModalProps) => {
   const queryClient = useQueryClient()
-  const { editingTag, onUpdateIsEditingTag, handId, isTournament, onSaveBookmark, onUpdateIsTagCreationErrorModalVisible } = props
+  const {
+    editingTag,
+    onUpdateIsEditingTag,
+    handId,
+    isTournament,
+    onSaveBookmark,
+    onUpdateIsTagCreationErrorModalVisible,
+    setErrorMessage
+  } = props
   const [isInputFocussed, setIsInputFocussed] = useState(false)
 
   const [openInput, setOpenInput] = useState(false)
@@ -88,7 +97,8 @@ export const HandTaggingModal: React.FC<IHandTaggingModalProps> = (props: IHandT
       // Refetch the 'get-user-tags' query after the mutation succeeds
       queryClient.invalidateQueries(['get-user-tags'])
     },
-    onError: () => {
+    onError: (e) => {
+      setErrorMessage(e?.message)
       onUpdateIsTagCreationErrorModalVisible()
       onUpdateIsEditingTag()
     }
@@ -118,32 +128,28 @@ export const HandTaggingModal: React.FC<IHandTaggingModalProps> = (props: IHandT
               <Text style={styles.ModalTitle}>Add Hand to existing tags</Text>
             </View>
             <button onClick={onUpdateIsEditingTag} style={styles.closeButton}>
-              <SVGS.CancelIcon/>
+              <SVGS.CancelIcon />
             </button>
           </View>
           <View style={styles.TagsContainer}>
-            {isLoading
-              ? (
-                <LoaderView />
-              )
-              : (
-                tagsData?.map((tag: Tag, id: number) => (
-                  <CustomTouchableOpacity onPress={() => onTagSelect(tag)} key={id} disabled={tag?.is_internal}>
-                    {selectedTags.includes(tag)
-                      ? (
-                        <View style={styles.TagHolderSelected}>
-                          <Text style={styles.SelectedTagText}>{tag.tag}</Text>
-                          <SVGS.CancelIcon2/>
-                        </View>
-                      )
-                      : (
-                        <View style={styles.TagHolder}>
-                          <Text style={styles.TagText}>{tag.tag}</Text>
-                        </View>
-                      )}
-                  </CustomTouchableOpacity>
-                ))
-              )}
+            {isLoading ? (
+              <LoaderView />
+            ) : (
+              tagsData?.map((tag: Tag, id: number) => (
+                <CustomTouchableOpacity onPress={() => onTagSelect(tag)} key={id} disabled={tag?.is_internal}>
+                  {selectedTags.includes(tag) ? (
+                    <View style={styles.TagHolderSelected}>
+                      <Text style={styles.SelectedTagText}>{tag.tag}</Text>
+                      <SVGS.CancelIcon2 />
+                    </View>
+                  ) : (
+                    <View style={styles.TagHolder}>
+                      <Text style={styles.TagText}>{tag.tag}</Text>
+                    </View>
+                  )}
+                </CustomTouchableOpacity>
+              ))
+            )}
           </View>
           <View style={styles.NewTagContainer}>
             <View style={styles.NewTagContainerHeader}>

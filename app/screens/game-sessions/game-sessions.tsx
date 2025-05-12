@@ -7,7 +7,8 @@ import {
   HomeDetailCard,
   SessionListingCard,
   CustomFlashList,
-  CustomTouchableOpacity
+  CustomTouchableOpacity,
+  EmptyMessage
 } from '@poker-shots/components'
 import { create } from 'zustand'
 import { immer } from 'zustand/middleware/immer'
@@ -314,23 +315,6 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
     return gameSessionsList?.pages?.[0]?.sessionCount || 0
   }, [isTournament, tournamentSessionsList, gameSessionsList])
 
-  // const renderItemSession =
-  //   (data, isDataFetching) =>
-  //   ({ item, index }: { item: SessionData; index: number }): React.ReactElement => {
-  //     const isLastItem = index === data.length - 1
-  //     return (
-  //       <View style={[styles.ListComponent, isLastItem && !isDataFetching && styles.LastItemContainer]}>
-  //         {!!item && (
-  //           <SessionListingCard
-  //             data={item}
-  //             isTournament={isTournament}
-  //             onItemPresss={onSessionListItemPressed(item, filters, sessionEndTime)}
-  //           />
-  //         )}
-  //       </View>
-  //     )
-  //   }
-
   const renderItem = ({ item }) => {
     switch (item.type) {
       case 'homeDetails':
@@ -365,10 +349,13 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
       case 'session':
         return (
           <View style={styles.SessionsList}>
-            {gameSessionData?.map((sessionItem, index) =>
-              !sessionItem ? (
-                <></>
-              ) : (
+            {!gameSessionData || gameSessionData.length === 0 || !gameSessionData[0] ? (
+              <View style={{ paddingBottom: 16, marginBottom: 40, position: 'relative', bottom: 45 }}>
+                {/* <Text style={{ color: colors.palette.gray90, fontSize: 16, border: '1px solid blue' }}>No Session Found</Text> */}
+                <EmptyMessage message="No Session Found" />
+              </View>
+            ) : (
+              gameSessionData?.map((sessionItem, index) => (
                 <View
                   key={index}
                   style={[styles.ListComponent, index === gameSessionData.length - 1 && !isDataLoading && styles.LastItemContainer]}
@@ -379,7 +366,7 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
                     onItemPresss={onSessionListItemPressed(sessionItem, filters, sessionEndTime)}
                   />
                 </View>
-              )
+              ))
             )}
           </View>
         )
@@ -402,33 +389,6 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
       handleInfoClick={handleInfoClick}
     />
   )
-
-  // const renderListHeaderComponents = () => (
-  //   <>
-  //     <View style={styles.ListHeaderContainer}>
-  //       {HomeDetailComponent}
-  //       <ProfitLossChart
-  //         startDate={filters.startDate}
-  //         endDate={filters.endDate}
-  //         isTournament={isTournament}
-  //         handsCount={handsCount}
-  //         sessionCount={totalSessionsCount}
-  //         shouldShowHandsLabel={false}
-  //         onHandleExpand={onClickExpanded}
-  //         isExpanded={false}
-  //         isEVchartClicked={isEVchartClicked}
-  //         sessionEndTime={sessionEndTime}
-  //       />
-  //     </View>
-  //     <View>
-  //       <MyCustomHeader
-  //         sessionCount={totalSessionsCount}
-  //         filterCount={filterSortingDetails?.numberOfFilters?.()}
-  //         showFilters={filterSortingDetails.showFilters}
-  //       />
-  //     </View>
-  //   </>
-  // )
 
   const renderFooterComponent = useCallback(() => {
     if (isSessionsLoading || isTournamentSessionsLoading) {
@@ -480,13 +440,7 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
         </Shadow>
       </View>
       <CustomFlashList
-        data={[
-          // {type: 'filters'},
-          { type: 'homeDetails' },
-          { type: 'stickyHeader' },
-          { type: 'session' }
-        ]}
-        // data={gameSessionData}
+        data={[{ type: 'homeDetails' }, { type: 'stickyHeader' }, { type: 'session' }]}
         renderItem={renderItem}
         estimatedItemSize={150}
         keyExtractor={(_, index) => index.toString()}
@@ -495,7 +449,6 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
         contentContainerStyle={styles.FlatListContainer}
         onEndReachedThreshold={0.5}
         nestedScrollEnabled={true}
-        // ListHeaderComponent={renderListHeaderComponents}
         ListFooterComponent={renderFooterComponent}
         stickyHeaderIndices={[1]}
       />

@@ -59,7 +59,6 @@ const tabBarButton = (props) => (
 )
 export const FloatingHelpButton = ({ marginBottom = 0, screenName = '', setShowChatbotHandInfo, handInfo = false }) => {
   const navigation = useNavigation()
-  console.log('inside floating button')
   const { showChatbot, setShowChatbot } = useChatbotStore()
   const [isHovered, setIsHovered] = useState(false)
   const handleOnpress = () => {
@@ -86,7 +85,7 @@ export const FloatingHelpButton = ({ marginBottom = 0, screenName = '', setShowC
               source={require('../assets/animations/mobile_sensei_foreground.json')}
               autoPlay={true}
               loop={true}
-              style={styles.senseiLottieMobileIcon}
+              style={styles.senseiForegroundLottieMobileIcon}
             />
           </View>
         </CustomTouchableOpacity>
@@ -242,7 +241,6 @@ const queryClient = new QueryClient({
 })
 
 export const getPokerShotStack = (PokerStack): JSX.Element => {
-
   useEffect(() => {
     // use below function to call functions needed on the main app loading
     fetchUserData()
@@ -255,7 +253,11 @@ export const getPokerShotStack = (PokerStack): JSX.Element => {
       <PokerStack.Screen name={ScreensMap.ChartsScreen.name} component={ScreensMap.ChartsScreen.component} />
       <PokerStack.Screen name={ScreensMap.GameSessions.name} component={ScreensMap.GameSessions.component} />
       <PokerStack.Screen name={ScreensMap.FAQScreen.name} component={ScreensMap.FAQScreen.component} />
-      <PokerStack.Screen name={ScreensMap.PreflopRange.name} component={ScreensMap.PreflopRange.component} options={{ headerShown: false }} />
+      <PokerStack.Screen
+        name={ScreensMap.PreflopRange.name}
+        component={ScreensMap.PreflopRange.component}
+        options={{ headerShown: false }}
+      />
       <PokerStack.Screen name={ScreensMap.SearchAndCompare.name} component={ScreensMap.SearchAndCompare.component} />
       <PokerStack.Screen name={ScreensMap.GameCareerMobile.name} component={ScreensMap.GameCareerMobile.component} />
       <PokerStack.Screen name={ScreensMap.EditDeleteTags.name} component={ScreensMap.EditDeleteTags.component} />

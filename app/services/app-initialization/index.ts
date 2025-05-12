@@ -46,7 +46,7 @@ export const AppConfig: AppConfigType = {
         commonRequestParams: {},
         getDecodedToken: async () => ({
           issuedAtTime: Date.now(),
-          expirationTime: await Date.now() + REFRESH_TOKEN_TIME
+          expirationTime: (await Date.now()) + REFRESH_TOKEN_TIME
         }),
         getNewIdToken: async () => await token
       })

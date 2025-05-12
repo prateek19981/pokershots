@@ -113,6 +113,7 @@ export const SessionDetails: React.FC = () => {
   } = route.params || {}
   const [isExpanded, setIsExpanded] = useState(false)
   const [bookMarkedHandId, setBookMarkedHandId] = useState<string>('')
+  const [errorMessage, setErrorMessage] = useState('')
   const [editingTag, setEditingTag] = useState(false)
   const [isModalOpen, setIsModalOpen] = useState(false)
   const [isTagBookmarked, setIsTagBookmarked] = useState(false)
@@ -336,18 +337,16 @@ export const SessionDetails: React.FC = () => {
       if (!item) return <></>
       const handDataRecord = transformHandData(item)
       const isSelected = isFirstSelected && index == 0 ? true : handData?.handId == item?._source?.hand_id
-      const isHandBookmarked = bookMarkedHandId == String(item?._source?.hand_id)
       return (
         <View style={styles.HandListItem}>
           <HandListingCard
             data={handDataRecord}
-            showHandPlayIcon={true}
+            showHandPlayIcon={false}
             onItemPress={onHandItemPressed}
             onClickHandId={onClickHandId}
             isWeb={isWeb}
             onHandleHandClick={onClickHand}
             onBookmarkClick={onBookmarkClick}
-            isTagBookmarked={isHandBookmarked}
             isSelected={isSelected}
             customSelectedCardArrow={{ right: 3, zIndex: 4 }}
             customSelectedCardArrowInner={{ right: 7, transform: [{ scale: '1.55' }], zIndex: 5 }}
@@ -499,17 +498,7 @@ export const SessionDetails: React.FC = () => {
         <View style={{ position: 'sticky', top: 0, zIndex: 1000000, maxHeight: 60 }}>
           <WebHeader title={isTournament ? 'Tournament Details' : 'Sessions Details'} shouldSHowBackButton={true} />
         </View>
-
         {HandsListingContainer}
-        {/* {ModalComponent} */}
-        {/* {isSortModalOpen &&
-          <SortingModal
-            sortCategoriesList={SORT_CATEGORY_LIST}
-            onOpenSortingModal={onOpenSortModal}
-            onCloseSortingModal={onCloseSortModal}
-            updateSelectedSortCategory={updateSelectedSortCategory}
-            selectedSortCategory={selectedSortCategory}
-          /> */}
       </ScrollView>
       <SenseiLauncher
         info={{ handData: { ...handData }, selectedGameType }}
@@ -527,6 +516,7 @@ export const SessionDetails: React.FC = () => {
           isTournament={isTournament}
           onSaveBookmark={handleSaveBookmark}
           onUpdateIsEditingTag={onUpdateIsEditingTag}
+          setErrorMessage={setErrorMessage}
         />
       </WebModal>
       <WebModal isOpen={isTagCreationErrorModalVisible} onClose={onCloseIsTagCreationErrorModalVisible} shouldShowDeleteIcon={false}>
@@ -534,6 +524,7 @@ export const SessionDetails: React.FC = () => {
           onCloseIsTagCreationErrorModalVisible={onCloseIsTagCreationErrorModalVisible}
           onOpenReorderModal={onOpenReorderModal}
           selectedGameType={selectedGameType}
+          errorMessage={errorMessage}
         />
       </WebModal>
     </>
