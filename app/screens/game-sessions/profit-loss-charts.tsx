@@ -100,9 +100,8 @@ export const ProfitLossChart = ({
 
   const dateRange = useMemo(() => {
     if (startDate && endDate) {
-      return `${moment(startDate)?.format('DD MMM')} - ${
-        moment(endDate).isSame(moment(), 'day') ? 'Today' : moment(endDate)?.format("DD MMM' YY")
-      }`
+      return `${moment(startDate)?.format('DD MMM')} - ${moment(endDate).isSame(moment(), 'day') ? 'Today' : moment(endDate)?.format('DD MMM\' YY')
+        }`
     }
     return ''
   }, [startDate, endDate])
@@ -228,27 +227,29 @@ export const ProfitLossChart = ({
           tooltipLabelKey={tooltipLabelKey}
           tooltipMessage={getToolTipMessage({ isEv: isEvChart, key: tooltipLabelKey, isTournament })}
         />
-        {isEmptyData || !isValidDataset(graphDataSet.datasets) ? (
-          <EmptyMessage />
-        ) : (
-          <CustomLineChart
-            chartWidth={lineChartWidth}
-            datasets={graphDataSet.datasets}
-            labels={graphDataSet.labels}
-            withShadow={true}
-            yAxisPrefix={isBB ? 'BB' : '₹'}
-            customChartStyle={styles.chartContainer}
-            xTitle={getXTitle(type)}
-            yTitle="y title"
-            sessionCount={sessionCount || handsCount}
-            isLoading={isLoading}
-            customHeader={ChartHeader}
-            average={average}
-            isExpanded={isExpanded}
-            isEvChartData={isEvChartData}
-            YAxisLabels={graphDataSet?.YAxisLabels}
-          />
-        )}
+        {isEmptyData || !isValidDataset(graphDataSet.datasets)
+          ? (
+            <EmptyMessage />
+          )
+          : (
+            <CustomLineChart
+              chartWidth={lineChartWidth}
+              datasets={graphDataSet.datasets}
+              labels={graphDataSet.labels}
+              withShadow={true}
+              yAxisPrefix={isBB ? 'BB' : '₹'}
+              customChartStyle={styles.chartContainer}
+              xTitle={getXTitle(type)}
+              yTitle="y title"
+              sessionCount={sessionCount || handsCount}
+              isLoading={isLoading}
+              customHeader={ChartHeader}
+              average={average}
+              isExpanded={isExpanded}
+              isEvChartData={isEvChartData}
+              YAxisLabels={graphDataSet?.YAxisLabels}
+            />
+          )}
       </View>
     )
   }, [isLoading, graphDataSet, isTournament, isBB, type, isEmptyData, isExpanded])
