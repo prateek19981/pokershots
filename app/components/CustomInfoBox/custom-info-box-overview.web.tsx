@@ -3,9 +3,13 @@ import { View, Text, ViewStyle, StyleProp, TextStyle } from 'react-native'
 import { IconCard } from '../icon-card'
 import { getImage, SVGS } from '@poker-shots/assets'
 import { transformCardMapping, Device } from '@poker-shots/utils'
+import { MaterialCommunityIcons as MaterialIcon } from '@expo/vector-icons'
 import { CustomImage, CustomTouchableOpacity } from '@poker-shots/components'
 import { webStyles } from './custom-info-box.module.styles'
+import { Tooltip } from '../tooltip'
 import { DetailCardBanner } from '../DetailCardBanner/detail-card-banner'
+import { colors } from '@poker-shots/theme'
+import { KEY_VS_MESSAGE } from './custom-info-box-overview.constants'
 export interface InfoBoxItemInterface {
   title: string
   value: string | number | null
@@ -20,6 +24,8 @@ export interface InfoBoxItemInterface {
   isDecorator?: boolean
   valueStyling?: any
   type?: string
+  toolTipKey?: string
+  isTournament?: boolean
 }
 
 interface CustomInfoBoxProps {
@@ -44,7 +50,9 @@ const InfoBoxItem = (props: InfoBoxItemInterface) => {
     valueStyling,
     onPress = () => {},
     decoratorStyle = {},
-    isDecorator2 = false
+    isDecorator2 = false,
+    toolTipKey = '',
+    isTournament
   } = props
 
   const cards: Array<any> = []
@@ -70,7 +78,22 @@ const InfoBoxItem = (props: InfoBoxItemInterface) => {
   return (
     <CustomTouchableOpacity style={[webStyles.InfoBoxOverview, customStyles, customInfoBoxContainerStyle]} id="three" onPress={onPress}>
       <View style={webStyles.Content}>
-        <Text style={[webStyles.InfoBoxTitle, customInfoBoxTitleStyle]}>{title}</Text>
+        <View style={webStyles.InnerContainer}>
+          <Text style={[webStyles.InfoBoxTitle, customInfoBoxTitleStyle]}>{title}</Text>
+          <Tooltip
+            skipAndroidStatusBar={true}
+            pointerColor={colors.palette.white}
+            containerStyle={webStyles.InfoView}
+            backgroundColor={colors.palette.white}
+            closeOnlyOnBackdropPress={true}
+            withPointer
+            overlayColor={colors.palette.transparent}
+            popover={<Text style={webStyles.InfoText}>{KEY_VS_MESSAGE[toolTipKey]}</Text>}
+            direction={'down'}
+          >
+            <MaterialIcon name="information-outline" size={16} color={colors.palette.grey909} />
+          </Tooltip>
+        </View>
         {!!chipContent && (
           <View style={webStyles.Chip}>
             <Text style={webStyles.ChipText}>{chipContent}</Text>
@@ -109,6 +132,8 @@ const RenderItem = ({ item, onPress = () => {}, onPressBanner = () => {}, isTour
         decoratorStyle={item?.decoratorStyle}
         onPress={onPress}
         isDecorator2={item?.isDecorator2}
+        toolTipKey={item?.toolTipKey}
+        isTournament={isTournament}
       />
     )
   } else if (item.type === 'banner') {
