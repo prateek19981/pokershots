@@ -6,6 +6,7 @@ import { create } from 'zustand'
 import { immer } from 'zustand/middleware/immer'
 import { colors } from '../../theme/colors'
 import { WritableDraft } from 'immer'
+import { useFilterSortingStore } from '../../store/filter-sorting-store'
 
 interface IDateRangeDetails {
   startDate: Moment | null
@@ -79,10 +80,13 @@ export const useDateRangeStore = create<IDateRangeDetails>()(
 
 export const DateRangeSelector = () => {
   const { startDate, setStartDateAndRemoveEndDate, endDate, isOpen, closeDateSelector, displayedDate, applyFilter, resetDate } = useDateRangeStore()
+  const { resetFilter } = useFilterSortingStore()
+
   const onDateChange = (range: Partial<IDateRangeDetails>) => {
     if (startDate && endDate && range.startDate) {
       setStartDateAndRemoveEndDate(range.startDate)
     } else {
+      resetFilter()
       applyFilter(range)
     }
   }
