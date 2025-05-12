@@ -1,5 +1,5 @@
 import { colors } from '@poker-shots/theme'
-import { Device } from '@poker-shots/utils'
+import { Device, getIsWeb } from '@poker-shots/utils'
 import { StyleSheet } from 'react-native'
 import { isWeb } from 'react-native-reanimated/src/reanimated2/PlatformChecker.ts'
 
@@ -132,5 +132,12 @@ export const styles = StyleSheet.create({
     bottom: 44,
     left: 44,
     right: 44
+  },
+  circles: {
+    width: 150,
+    height: 150,
+    position: 'absolute',
+    top: getIsWeb() ? 150 : 165,
+    left: getIsWeb() ? 220 : 250
   }
 })
