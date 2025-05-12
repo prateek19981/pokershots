@@ -1,12 +1,13 @@
 import { colors, fonts } from '@poker-shots/theme'
 import { Device, getIsWeb } from '@poker-shots/utils'
-import React from 'react'
+import React, { useRef } from 'react'
 import { ScrollView, Text, View } from 'react-native'
 import { LineChart } from 'react-native-chart-kit'
 import { styles } from './custom-line-chart.styles'
 import { ActivityIndicator } from 'react-native'
 import { Svg, Line } from 'react-native-svg'
-import Animated, { useAnimatedScrollHandler, useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
+import Animated, { runOnJS, useAnimatedScrollHandler, useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
+import { Gesture, GestureDetector } from 'react-native-gesture-handler'
 
 const screenWidth = Device.screenWidth
 
@@ -151,11 +152,29 @@ export const CustomLineChart = (props: CustomLineChartProps) => {
     opacity: scrollX.value > threshold ? 1 : 0
   }))
 
+  const scrollRef = useRef<Animated.ScrollView>(null)
+
   const scrollHandler = useAnimatedScrollHandler({
     onScroll: (event) => {
       scrollX.value = event.contentOffset.x
     }
   })
+
+  const scrollToOffset = (offset: number) => {
+    scrollRef.current?.scrollTo({ x: offset, animated: false })
+  }
+
+  const panGesture = Gesture.Pan()
+    .onUpdate((event) => {
+      const rawOffset = scrollX.value - event.translationY
+
+      const clampedOffset = Math.max(
+        0,
+        Math.min(rawOffset, chartWidthExtended - chartWidth)
+      )
+
+      runOnJS(scrollToOffset)(clampedOffset)
+    })
 
   const HeaderComponent = () => <Animated.View style={[styles.YAxisStyles, duplicateYAxisStyle]}>
     {YAxisLabels.map((val, idx) => (
@@ -164,6 +183,32 @@ export const CustomLineChart = (props: CustomLineChartProps) => {
   </Animated.View>
 
   const Wrapper = isExpanded ? ScrollView : React.Fragment
+
+  const ChartContent = <View style={styles.RootContainer}>
+    <HeaderComponent />
+    <Animated.ScrollView scrollEventThrottle={16} ref={scrollRef}
+      onScroll={scrollHandler} horizontal={true} scrollEnabled={!isExpanded} contentContainerStyle={{ width: getIsWeb() ? chartWidth : chartWidthExtended }} style={{ height: chartHeight }}>
+      {/* Right Y-axis (fades in after scroll threshold) */}
+      <LineChart
+        data={{
+          labels: labels,
+          datasets: finalDatasets
+        }}
+        width={chartWidthExtended}
+        height={chartHeight}
+        yAxisLabel={yAxisLabel}
+        formatYLabel={() => `${yAxisPrefix}${yLabelIterator.next().value}`}
+        fromZero={false} // allow negative Y-axis values
+        segments={4}
+        chartConfig={chartConfig}
+        withShadow={false}
+        withVerticalLines={false}
+        style={customChartStyle}
+        decorator={decorator(chartWidthExtended, chartHeight, finalDatasets, average)}
+      />
+
+    </Animated.ScrollView>
+  </View>
 
   return (
     <View style={[styles.contentContainerStyle, isExpanded && { width: chartWidth }]}>
@@ -174,32 +219,7 @@ export const CustomLineChart = (props: CustomLineChartProps) => {
             <ActivityIndicator />
           )
           : (
-            <View style={styles.RootContainer}>
-              <HeaderComponent />
-              <Animated.ScrollView scrollEventThrottle={16}
-                onScroll={scrollHandler} horizontal={true} contentContainerStyle={{ width: getIsWeb() ? chartWidth : chartWidthExtended }} style={{ height: chartHeight }}>
-                {/* Right Y-axis (fades in after scroll threshold) */}
-
-                <LineChart
-                  data={{
-                    labels: labels,
-                    datasets: finalDatasets
-                  }}
-                  width={chartWidthExtended}
-                  height={chartHeight}
-                  yAxisLabel={yAxisLabel}
-                  formatYLabel={() => `${yAxisPrefix}${yLabelIterator.next().value}`}
-                  fromZero={false} // allow negative Y-axis values
-                  segments={4}
-                  chartConfig={chartConfig}
-                  withShadow={false}
-                  withVerticalLines={false}
-                  style={customChartStyle}
-                  decorator={decorator(chartWidthExtended, chartHeight, finalDatasets, average)}
-                />
-
-              </Animated.ScrollView>
-            </View>
+            isExpanded ? <GestureDetector gesture={panGesture} >{ChartContent}</GestureDetector> : <>{ChartContent}</>
           )}
       </Wrapper>
       <Text style={[styles.textStyle, styles.containerStyles]}>{sessionCount >= 0 ? xTitle : <ActivityIndicator />}</Text>

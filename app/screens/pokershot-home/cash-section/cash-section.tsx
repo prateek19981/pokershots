@@ -1,4 +1,4 @@
-import React, { useCallback, memo } from 'react'
+import React, { useCallback, memo, useEffect } from 'react'
 import { View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { HomeDetailCard, NetworkError } from '@poker-shots/components'
@@ -14,6 +14,7 @@ import { ShimmerCardLoader } from '../../../components/shimmer-cards'
 import { Section, getTournamentInfoBoxData, getCashInfoBoxData } from '../pokershot-home.utils'
 import Animated, { useAnimatedScrollHandler } from 'react-native-reanimated'
 import { GAME_TYPES } from '../../analyse-tagged-hands/analyse-tagged-hands.props'
+import { usePokerShotHomeStore } from '../../../navigation/pokershots-home-navigator/pokershots-home-navigator'
 
 const getLastWeekSelection = (filterType) => {
   if (filterType === ToggleConstants.weekly) {
@@ -50,8 +51,22 @@ const CashComponentSectionComponent = (props: Props) => {
     filters: lastSectionFilter,
     playerData: lastWeekPlayerData,
     tournamentSummaryData: lastWeekTournamentSummaryData,
-    isLoading: isLastLoading
+    isLoading: isLastLoading,
+    toggleDateSelector: toogleTourDateSelector
   } = usePokerShotSummaryFilter({ defaultSelection: getLastWeekSelection(filters.filterType), type: isTournament ? 'TOUR' : 'CASH' })
+
+  const { selectedTab } = usePokerShotHomeStore()
+
+  useEffect(() => {
+    if (selectedTab === 'CASH_GAME' && isTournament) {
+      toggleDateSelector(true)
+      toogleTourDateSelector(true)
+    }
+    if (selectedTab === 'TOURNAMENTS' && !isTournament) {
+      toggleDateSelector(true)
+      toogleTourDateSelector(true)
+    }
+  }, [selectedTab])
 
   const navigation = useNavigation<NavigationType>()
 

@@ -8,6 +8,8 @@ import { useNavigation } from '@react-navigation/native'
 import { makeTopTabBarScreenOptions } from '../navigator-styles'
 import { getIsWeb } from '@poker-shots/utils'
 import { createGAEvent, GA_EVENT_NAMES, GA_FILTER_NAME, GA_SCREEN_NAMES } from '../../utils/ga-events'
+import { immer } from 'zustand/middleware/immer'
+import { create } from 'zustand'
 
 const Tab = createMaterialTopTabNavigator()
 const TAB_BAR_DEFAULT_HEIGHT = getIsWeb() ? 77 : 46
@@ -23,11 +25,32 @@ const tabOptions = (colors, isDark) =>
       marginLeft: (Device.screenWidth / 2 - Device.screenWidth / 3.5) / 2
     }
   })
+interface PokerShotHomeStore {
+  selectedTab: string
+  setSelectedTab: (tab: string) => void
+}
+
+export const FILTER_TYPE = {
+  CASH: 'CASH_GAME',
+  TOURNAMENT: 'TOURNAMENTS'
+}
+
+export const usePokerShotHomeStore = create<PokerShotHomeStore>()(
+  immer((set) => ({
+    selectedTab: FILTER_TYPE.CASH,
+    setSelectedTab: (tab: string) =>
+      set((state) => {
+        state.selectedTab = tab
+      })
+
+  }))
+)
 
 export const PokerShotsHomeNavigator = (props) => {
   const { tabs, tabName } = props
   const navigation = useNavigation()
   const topTabBarScreenOptions = tabOptions(colors, false)
+  const { selectedTab, setSelectedTab } = usePokerShotHomeStore()
 
   useEffect(() => {
     if (tabName) {
@@ -55,6 +78,11 @@ export const PokerShotsHomeNavigator = (props) => {
             )
           }}
           listeners={{
+            state: () => {
+              if (key !== selectedTab) {
+                setSelectedTab(key)
+              }
+            },
             tabPress: () => {
               createGAEvent(GA_EVENT_NAMES.TAB_CLICKED, {
                 filterName: GA_FILTER_NAME.CASH_GAMES_TOURNAMENT_TAB,
