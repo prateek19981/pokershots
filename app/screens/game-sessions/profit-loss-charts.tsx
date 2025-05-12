@@ -128,12 +128,12 @@ export const ProfitLossChart = ({
 
     const evDataSet = [
       {
-        data: profitLossData?.avGraphData?.length > 0 ? profitLossData?.avGraphData?.map((tophand) => parseInt(tophand)) : [0, 0],
+        data: profitLossData?.avGraphData?.length > 0 ? profitLossData?.avGraphData?.map((tophand) => parseInt(tophand) || 0) : [0, 0],
         color: (opacity = 1) => colors.palette.blue04, // Green
         strokeWidth: 1
       },
       {
-        data: profitLossData?.evGraphData?.length > 0 ? profitLossData?.evGraphData?.map((tophand) => parseInt(tophand)) : [0, 0],
+        data: profitLossData?.evGraphData?.length > 0 ? profitLossData?.evGraphData?.map((tophand) => parseInt(tophand) || 0) : [0, 0],
         color: (opacity = 1) => colors.palette.green22, // Red
         strokeWidth: 1
       }
@@ -166,7 +166,7 @@ export const ProfitLossChart = ({
   )
 
   const isValidDataset = (datasets) => {
-    if (isEvChartData || datasets.length > 1) {
+    if (isEvChart || isEvChartData || datasets.length > 1) {
       const avGraphData = datasets[0]?.data?.length === 0
       const evGraphData = datasets[1]?.data?.length === 0
       return !(avGraphData && evGraphData)
