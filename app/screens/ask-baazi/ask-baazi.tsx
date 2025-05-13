@@ -65,14 +65,18 @@ export const AskBaaziScreen: React.FC<Props> = ({
 
   // Load chat history on component mount
   useEffect(() => {
-    const urlToCallInitially = intentParams?.initialUrl || initialUrl
+    let urlToCallInitially = intentParams?.initialUrl || initialUrl
     const initialParamsToPass = intentParams?.paramsToPass || paramsToPass
+    if (handInfo) {
+      urlToCallInitially = '/v1/ask-baazi/stream-request'
+    }
+
     handleSend({
       apiUrl: urlToCallInitially,
       initialParamsToPass,
       selectedGameType: selectedGameType || gametype
     })
-  }, [])
+  }, [handInfo])
 
   useEffect(() => {
     i = 0
@@ -130,7 +134,9 @@ export const AskBaaziScreen: React.FC<Props> = ({
               getIsWeb() && { transform: [{ rotate: '270deg' }, { translateX: 184 }, { translateY: 148 }], right: 10, padding: 10 }
             ]}
           >
-            {handInfo && <ScreenHeader title={'Sensei'} handInfo={handInfo} />}
+            {handInfo && (
+              <ScreenHeader title={'Sensei'} handInfo={handInfo} containerStyle={{ position: 'relative', top: -132, left: -128 }} />
+            )}
             <IconHeader
               onPress={goBack}
               icon={'header-back'}

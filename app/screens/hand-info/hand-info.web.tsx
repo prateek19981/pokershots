@@ -72,9 +72,9 @@ export const HandInfo: React.FC<IHandInfo> = (props) => {
     <View style={[styles.ContainerWeb, isRedirectFromBanner && styles.ContainerWebInBanner]}>
       {!senseiHidden && !showChatbot2 && (
         <View style={{ position: 'absolute', bottom: 40, right: 32, zIndex: 9999 }}>
-          <FloatingHelpButton marginBottom={0} screenName={screenName} setShowChatbotHandInfo={setShowChatbot2} />
+          <FloatingHelpButton marginBottom={0} screenName={screenName} setShowChatbotHandInfo={setShowChatbot2} handInfo={true} />
         </View>
-      )} */}
+      )}
       <HandInfoNavigator tagsDetails={tagsDetails} handInfoDetails={data?.[0]} screenName={screenName} />
       {!senseiHidden && showChatbot2 && (
         <View style={[styles.Chatbot, styles.ChatbotHandInfo]}>
@@ -87,7 +87,7 @@ export const HandInfo: React.FC<IHandInfo> = (props) => {
             setShowChatbotHandInfo={setShowChatbot2}
           />
         </View>
-      )} */}
+      )}
     </View>
   )
 }
