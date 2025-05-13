@@ -56,6 +56,7 @@ export const AskBaaziScreen: React.FC<Props> = ({
     isLoadingMessages
   } = useWebSocket(paramsToPass?.user_id || intentParams?.user_id || AppConfig?.userId)
   const scrollViewRef = useRef(null)
+  const streamingMessageRef = useRef(streamingMessage)
 
   // Load chat history on component mount
   useEffect(() => {
@@ -81,10 +82,14 @@ export const AskBaaziScreen: React.FC<Props> = ({
     navigation.goBack()
   }, [])
 
+  useEffect(() => {
+    streamingMessageRef.current = streamingMessage
+  }, [streamingMessage])
+
   const onChatItemClick = (item) => {
     handleSend({
       selectedItemDetails: item,
-      streamingMessage: streamingMessage,
+      streamingMessage: streamingMessageRef.current,
       setStreamingMessages,
       setHandHistoryData,
       setShowChatbotHandHistoryModal,
