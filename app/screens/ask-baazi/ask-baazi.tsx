@@ -1,5 +1,5 @@
-import React, { useCallback, useEffect, useMemo, useState } from 'react'
-import { ImageBackground, Text, View } from 'react-native'
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { ImageBackground, Text, View, Image } from 'react-native'
 import { renderChatItem } from './hooks/useChatAdapter.tsx'
 import { useModalManager } from './hooks/useModalManager.ts'
 import { useChatComs } from './hooks/useChatComs.tsx'
@@ -11,7 +11,6 @@ import { TRANSLATIONS } from '../../constants/Translations.ts'
 import { getImage } from '@poker-shots/assets'
 import { Device } from '@poker-shots/utils'
 import { ScrollView } from 'react-native-gesture-handler'
-import { useRef } from 'react'
 import { HandListingCardsModal } from './components/handListingCardsModal/HandListingCardsModal.tsx'
 import { CHAT_TYPE } from './constants.ts'
 import { isWeb } from 'react-native-reanimated/src/reanimated2/PlatformChecker.ts'
@@ -22,25 +21,30 @@ import { AppConfig } from '@poker-shots/services'
 import LottieView from 'lottie-react-native'
 import { IconHeader } from '../../components/icon-header'
 import PlatformLottieView from '../../components/platform-aware-lottie/PlatformLottie.tsx'
+
 interface Props {
   route?: ObjectType
   askQuery?: ObjectType
   initialUrl?: string
   selectedGameType?: string
+  paramsToPass?: any
+  setShowChatbot?: (p0: boolean) => void
+  setShowChatbot2?: (p0: boolean) => void
+  handInfo?: boolean
+  setShowChatbotHandInfo?: (p0: boolean) => void
 }
 
 let i = 0
 
-// create a sample json that is expected and prefill with context value.
 export const AskBaaziScreen: React.FC<Props> = ({
   route,
   initialUrl = '/v2/sensei/home-options',
   paramsToPass = undefined,
   selectedGameType,
-  setShowChatbot = (p0: boolean) => {},
-  setShowChatbot2 = (p0: boolean) => {},
+  setShowChatbot = () => {},
+  setShowChatbot2 = () => {},
   handInfo = false,
-  setShowChatbotHandInfo = (p0: boolean) => {}
+  setShowChatbotHandInfo = () => {}
 }) => {
   const navigation = useNavigation()
   const { query = {} } = route?.params ?? {}
@@ -49,20 +53,30 @@ export const AskBaaziScreen: React.FC<Props> = ({
   const { messages, handleSend } = useChatComs()
   const { showChatbotHandHistoryModal, setShowChatbotHandHistoryModal, handHistoryData, setHandHistoryData, setSelectedTag } =
     useChatbotHandHistoryModalStore()
+
   const {
     messages: streamingMessage,
     isConnected,
     setMessages: setStreamingMessages,
     isLoadingMessages
   } = useWebSocket(paramsToPass?.user_id || intentParams?.user_id || AppConfig?.userId)
+
   const scrollViewRef = useRef(null)
 
   // Load chat history on component mount
   useEffect(() => {
-    const urlToCallInitially = intentParams?.initialUrl || initialUrl
+    let urlToCallInitially = intentParams?.initialUrl || initialUrl
     const initialParamsToPass = intentParams?.paramsToPass || paramsToPass
-    handleSend({ apiUrl: urlToCallInitially, initialParamsToPass, selectedGameType: selectedGameType || gametype })
-  }, [])
+    if (handInfo) {
+      urlToCallInitially = '/v1/ask-baazi/stream-request'
+    }
+
+    handleSend({
+      apiUrl: urlToCallInitially,
+      initialParamsToPass,
+      selectedGameType: selectedGameType || gametype
+    })
+  }, [handInfo])
 
   useEffect(() => {
     i = 0
@@ -79,9 +93,9 @@ export const AskBaaziScreen: React.FC<Props> = ({
       return
     }
     navigation.goBack()
-  }, [])
+  }, [handInfo, setShowChatbotHandInfo, setShowChatbot, navigation])
 
-  const onChatItemClick = (item) => {
+  const onChatItemClick = (item: any) => {
     handleSend({
       selectedItemDetails: item,
       streamingMessage: streamingMessage,
@@ -120,7 +134,9 @@ export const AskBaaziScreen: React.FC<Props> = ({
               getIsWeb() && { transform: [{ rotate: '270deg' }, { translateX: 184 }, { translateY: 148 }], right: 10, padding: 10 }
             ]}
           >
-            {handInfo && <ScreenHeader title={'Sensei'} handInfo={handInfo} />}
+            {handInfo && (
+              <ScreenHeader title={'Sensei'} handInfo={handInfo} containerStyle={{ position: 'relative', top: -132, left: -128 }} />
+            )}
             <IconHeader
               onPress={goBack}
               icon={'header-back'}
@@ -131,27 +147,30 @@ export const AskBaaziScreen: React.FC<Props> = ({
             />
           </CustomTouchableOpacity>
           {!handInfo && (
-            <PlatformLottieView
-              source={require('../../assets/animations/sensei.json')}
-              autoPlay
-              style={
-                !getIsWeb()
-                  ? { width: 90, height: 90, position: 'absolute', top: 160, right: 28, zIndex: 99999 }
-                  : { width: 65, height: 65, position: 'absolute', top: 128, right: 30, zIndex: 99999 }
-              }
-            />
+            <View style={{ borderBottomEndRadius: 16 }}>
+              <ImageBackground source={getImage('sensei_banner')} style={styles.background} resizeMode="cover">
+                <ImageBackground source={getImage('sensei_circles')} style={styles.circles} resizeMode="contain">
+                  <PlatformLottieView
+                    source={require('../../assets/animations/sensei.json')}
+                    autoPlay
+                    style={
+                      !getIsWeb()
+                        ? { width: 65, height: 65, position: 'absolute', top: 43, right: 42, zIndex: 99999 }
+                        : { width: 65, height: 65, position: 'absolute', top: 43, right: 42, zIndex: 99999 }
+                    }
+                  />
+                </ImageBackground>
+              </ImageBackground>
+            </View>
           )}
-          {!handInfo && <ImageBackground source={getImage('sensei_banner')} style={styles.background} resizeMode="stretch" />}
         </View>
       ) : (
         <>
           {!Device.isWeb && <ScreenHeader title="Sensei" />}
-          {/* Chat history */}
           {Device.isWeb && <ChatBotHeader />}
         </>
       )}
       <ScrollView ref={scrollViewRef} onContentSizeChange={() => scrollViewRef.current?.scrollToEnd({ animated: true })}>
-        {/* {renderChatItems(messages, updateModalState, onChatItemClick )} */}
         {chatItems}
         {streamingMessage &&
           streamingMessage.length > 0 &&
@@ -162,13 +181,6 @@ export const AskBaaziScreen: React.FC<Props> = ({
             extraProps: { shouldShowPulsatingDot: true }
           })}
       </ScrollView>
-      {/* Chat Input */}
-      {/* <View style={styles.InputContainer}>
-        <CustomTouchableOpacity activeOpacity={0.5} style={styles.BackButtonContainer} onPress={goBack}>
-          <BackIcon />
-          <Text style={styles.BackButtonText}>{TRANSLATIONS.ASK_BAAZI.back_to_menu}</Text>
-        </CustomTouchableOpacity>
-      </View> */}
       {showChatbotHandHistoryModal && <HandListingCardsModal onChatItemClick={onChatItemClick} />}
     </View>
   )
