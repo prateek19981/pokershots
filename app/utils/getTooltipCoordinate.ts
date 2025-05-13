@@ -86,6 +86,11 @@ const getTooltipCoordinate = (
   const vFour = getPointDistance(center, pFour)
 
   // Quadrant areas.
+  // type Areas = {
+  //   area: number,
+  //   id: number,
+  // };
+
   const areas = [getArea(vOne, vFour), getArea(vOne, vTwo), getArea(vTwo, vThree), getArea(vThree, vFour)].map((each, index) => ({
     area: each,
     id: index
@@ -109,18 +114,9 @@ const getTooltipCoordinate = (
     [-tooltipWidth, 0]
   ]
 
-  // Strictly pick quadrant for up or down
-  let qIndex
-  if (direction === 'up') {
-    // Pick the quadrant with the highest y above (0 or 1)
-    qIndex = areas.slice(0, 2).reduce((max, curr) => (curr.area > max.area ? curr : max)).id
-  } else if (direction === 'down') {
-    // Pick the quadrant with the highest y below (2 or 3)
-    qIndex = areas.slice(2, 4).reduce((max, curr) => (curr.area > max.area ? curr : max)).id
-  } else {
-    // auto: pick the largest area
-    qIndex = areas.reduce((max, curr) => (curr.area > max.area ? curr : max)).id
-  }
+  // Determine quadrant based on preferred direction
+  const targetAreas = directionQuadrants[direction] ? areas.filter((a) => directionQuadrants[direction].includes(a.id)) : areas
+  const qIndex = targetAreas.reduce((max, curr) => (curr.area > max.area ? curr : max)).id
 
   const getWithPointerOffsetY = () => (withPointer ? 10 * directionCorrection[qIndex][1] : 0)
   const getWithPointerOffsetX = () => (withPointer ? center[0] - 18 * directionCorrection[qIndex][0] : center[0])
