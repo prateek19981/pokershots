@@ -71,7 +71,7 @@ export const FloatingHelpButton = ({ marginBottom = 0, screenName = '', setShowC
   }
 
   return (
-    <View id="customview" style={handInfo && styles.handInfoVariant}>
+    <View id="customview">
       {!Device.isWeb && (
         <CustomTouchableOpacity style={[!handInfo && styles.helpButton, marginBottom]} onPress={handleOnpress} id="touchable">
           <View style={styles.helpButtonIcon} id="helpButton">
