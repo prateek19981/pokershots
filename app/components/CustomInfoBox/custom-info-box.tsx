@@ -50,8 +50,6 @@ const InfoBoxItem = (props: InfoBoxItemInterface) => {
     boxContainerStyle
   } = props
 
-  console.log('2')
-
   const cards: Array<any> = []
   const overlap = true
 
@@ -91,7 +89,6 @@ const InfoBoxItem = (props: InfoBoxItemInterface) => {
 
 export const CustomInfoBox: FC<CustomInfoBoxProps> = (props) => {
   const { infoBoxes, customInfoBoxesContainerStyle = {}, boxContainerStyle = {}, shouldShowHeader = false, handleInfoClick } = props
-  console.log('12')
 
   const infoBoxesRows = useMemo(
     () =>
