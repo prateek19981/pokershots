@@ -140,7 +140,23 @@ export const AskBaaziScreen: React.FC<Props> = ({
             ]}
           >
             {handInfo && (
-              <ScreenHeader title={'Sensei'} handInfo={handInfo} containerStyle={{ position: 'relative', top: -132, left: -87 }} />
+              <ScreenHeader
+                title={'Sensei'}
+                handInfo={handInfo}
+                containerStyle={{ position: 'relative', top: -132, left: -87 }}
+                onBackButtonPress={goBack}
+                isSenseiHeader={true}
+                rightComponent={
+                  <IconHeader
+                    onPress={goBack}
+                    icon={'header-back'}
+                    size={getIsWeb() ? 16 : 34}
+                    color="white"
+                    style={[styles.IconBack, { transform: [{ rotate: '270deg' }], position: 'relative', bottom: 10 }]}
+                    hitSlop={styles.IconBackHitSlop}
+                  />
+                }
+              />
             )}
             <IconHeader
               onPress={goBack}
