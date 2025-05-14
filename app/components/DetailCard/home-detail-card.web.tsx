@@ -4,7 +4,7 @@ import { makeStyles } from './home-detail-card.style'
 import { DetailCardBanner } from '../DetailCardBanner'
 import { CustomImageSource } from '../custom-image'
 import { CustomInfoBox } from '../CustomInfoBox'
-import {InfoBoxItemInterface} from '../CustomInfoBox/custom-info-box'
+import { InfoBoxItemInterface } from '../CustomInfoBox/custom-info-box'
 import { SVGS } from '@poker-shots/assets'
 
 interface IHomeDetailCardProps {
@@ -32,6 +32,7 @@ interface IHomeDetailCardProps {
   customHomeDetailCardStyle?: StyleProp<ViewStyle>
   isWeb?: boolean
   isTournament?: boolean
+  shouldShowInfoIcon?: boolean
 }
 
 export const HomeDetailCard: React.FC<IHomeDetailCardProps> = ({
@@ -55,8 +56,11 @@ export const HomeDetailCard: React.FC<IHomeDetailCardProps> = ({
   customBannerImageStyle,
   customHomeDetailCardStyle,
   isWeb,
-  isTournament
+  isTournament,
+  shouldShowInfoIcon
 }) => {
+  console.log('shouldShowInfoIcon', shouldShowInfoIcon)
+
   const styles = makeStyles(shadow)
   const TimePlayedComponent = useMemo(() => {
     const components: ReactElement[] = []
@@ -74,27 +78,28 @@ export const HomeDetailCard: React.FC<IHomeDetailCardProps> = ({
     }
     return (
       <View style={styles.TimePlayedContainer}>
-        {components.length
-          ? (
-            components.map((component, index) => <View key={index}>{component}</View>)
-          )
-          : (
-            <>
-              <Text style={styles.TimePlayed}>0</Text>
-              <Text style={styles.TimePlayedSufix}>m</Text>
-            </>
-          )}
+        {components.length ? (
+          components.map((component, index) => <View key={index}>{component}</View>)
+        ) : (
+          <>
+            <Text style={styles.TimePlayed}>0</Text>
+            <Text style={styles.TimePlayedSufix}>m</Text>
+          </>
+        )}
       </View>
     )
   }, [timePlayed])
 
-  if (isWeb){
-    return ( <CustomInfoBox infoBoxes={infoBoxes} />)
+  if (isWeb) {
+    return <CustomInfoBox infoBoxes={infoBoxes} shouldShowInfoIcon={shouldShowInfoIcon} />
   }
 
   return (
     <TouchableWithoutFeedback onPress={onPress}>
-      <View style={[styles.detailsContainer, !showHomeDetailsContainer && styles.containerWithoutStyles, customHomeDetailCardStyle]} id="web">
+      <View
+        style={[styles.detailsContainer, !showHomeDetailsContainer && styles.containerWithoutStyles, customHomeDetailCardStyle]}
+        id="web"
+      >
         {showTimePlayed && (
           <>
             <View style={styles.detailCardHeader}>
@@ -104,7 +109,12 @@ export const HomeDetailCard: React.FC<IHomeDetailCardProps> = ({
             <View style={styles.detailCardHeader}>{TimePlayedComponent}</View>
           </>
         )}
-        <CustomInfoBox infoBoxes={infoBoxes} customInfoBoxesContainerStyle={styles.customInfoBoxesContainerStyle} isTournament={isTournament}/>
+        <CustomInfoBox
+          infoBoxes={infoBoxes}
+          customInfoBoxesContainerStyle={styles.customInfoBoxesContainerStyle}
+          isTournament={isTournament}
+          shouldShowInfoIcon={shouldShowInfoIcon}
+        />
         {!!showBanner && (
           <DetailCardBanner
             bannerTitle={bannerTitle}

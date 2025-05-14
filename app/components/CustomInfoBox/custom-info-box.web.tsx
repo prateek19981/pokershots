@@ -23,12 +23,14 @@ export interface InfoBoxItemInterface {
   isDecorator?: boolean
   valueStyling?: any
   toolTipKey?: any
+  shouldShowInfoIcon?: boolean
 }
 
 interface CustomInfoBoxProps {
   infoBoxes: Array<InfoBoxItemInterface>
   customInfoBoxesContainerStyle?: StyleProp<ViewStyle>
   isTournament: boolean
+  shouldShowInfoIcon?: boolean
 }
 
 const InfoBoxItem = (props: InfoBoxItemInterface) => {
@@ -45,7 +47,8 @@ const InfoBoxItem = (props: InfoBoxItemInterface) => {
     isTopHand = false,
     isDecorator = false,
     valueStyling,
-    toolTipKey
+    toolTipKey,
+    shouldShowInfoIcon
   } = props
 
   const cards: Array<any> = []
@@ -72,19 +75,21 @@ const InfoBoxItem = (props: InfoBoxItemInterface) => {
       <View style={webStyles.Content}>
         <View style={webStyles.InnerContainer}>
           <Text style={[webStyles.InfoBoxTitle, customInfoBoxTitleStyle]}>{title}</Text>
-          <Tooltip
-            skipAndroidStatusBar={true}
-            pointerColor={colors.palette.white}
-            containerStyle={webStyles.InfoView}
-            backgroundColor={colors.palette.white}
-            closeOnlyOnBackdropPress={true}
-            withPointer
-            overlayColor={colors.palette.transparent}
-            popover={<Text style={webStyles.InfoText}>{KEY_VS_MESSAGE[toolTipKey]}</Text>}
-            direction={'down'}
-          >
-            <MaterialIcon name="information-outline" size={16} color={colors.palette.grey909} />
-          </Tooltip>
+          {shouldShowInfoIcon && (
+            <Tooltip
+              skipAndroidStatusBar={true}
+              pointerColor={colors.palette.white}
+              containerStyle={webStyles.InfoView}
+              backgroundColor={colors.palette.white}
+              closeOnlyOnBackdropPress={true}
+              withPointer
+              overlayColor={colors.palette.transparent}
+              popover={<Text style={webStyles.InfoText}>{KEY_VS_MESSAGE[toolTipKey]}</Text>}
+              direction={'down'}
+            >
+              <MaterialIcon name="information-outline" size={16} color={colors.palette.grey909} />
+            </Tooltip>
+          )}
         </View>
         {!!chipContent && (
           <View style={webStyles.Chip}>
@@ -101,7 +106,7 @@ const InfoBoxItem = (props: InfoBoxItemInterface) => {
 }
 
 export const CustomInfoBox: FC<CustomInfoBoxProps> = (props) => {
-  const { infoBoxes, customInfoBoxesContainerStyle, isTournament = false } = props
+  const { infoBoxes, customInfoBoxesContainerStyle, isTournament = false, shouldShowInfoIcon = true } = props
 
   return (
     <View style={[webStyles.InfoBoxes, isTournament && customInfoBoxesContainerStyle]}>
@@ -124,6 +129,7 @@ export const CustomInfoBox: FC<CustomInfoBoxProps> = (props) => {
                     customInfoBoxTitleStyle={infoBox?.customInfoBoxTitleStyle}
                     customInfoBoxValueStyle={infoBox?.customInfoBoxValueStyle}
                     toolTipKey={infoBox?.toolTipKey}
+                    shouldShowInfoIcon={shouldShowInfoIcon}
                   />
                 )
             )}
@@ -145,6 +151,7 @@ export const CustomInfoBox: FC<CustomInfoBoxProps> = (props) => {
                     customInfoBoxTitleStyle={infoBox?.customInfoBoxTitleStyle}
                     customInfoBoxValueStyle={infoBox?.customInfoBoxValueStyle}
                     toolTipKey={infoBox?.toolTipKey}
+                    shouldShowInfoIcon={shouldShowInfoIcon}
                   />
                 )
             )}
@@ -165,6 +172,7 @@ export const CustomInfoBox: FC<CustomInfoBoxProps> = (props) => {
             customInfoBoxTitleStyle={infoBox?.customInfoBoxTitleStyle}
             customInfoBoxValueStyle={infoBox?.customInfoBoxValueStyle}
             toolTipKey={infoBox?.toolTipKey}
+            shouldShowInfoIcon={shouldShowInfoIcon}
           />
         ))
       )}
