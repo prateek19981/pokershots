@@ -62,6 +62,7 @@ export const AskBaaziScreen: React.FC<Props> = ({
   } = useWebSocket(paramsToPass?.user_id || intentParams?.user_id || AppConfig?.userId)
 
   const scrollViewRef = useRef(null)
+  const streamingMessageRef = useRef(streamingMessage)
 
   // Load chat history on component mount
   useEffect(() => {
@@ -95,10 +96,14 @@ export const AskBaaziScreen: React.FC<Props> = ({
     navigation.goBack()
   }, [handInfo, setShowChatbotHandInfo, setShowChatbot, navigation])
 
+  useEffect(() => {
+    streamingMessageRef.current = streamingMessage
+  }, [streamingMessage])
+
   const onChatItemClick = (item: any) => {
     handleSend({
       selectedItemDetails: item,
-      streamingMessage: streamingMessage,
+      streamingMessage: streamingMessageRef.current,
       setStreamingMessages,
       setHandHistoryData,
       setShowChatbotHandHistoryModal,
@@ -126,50 +131,52 @@ export const AskBaaziScreen: React.FC<Props> = ({
 
   return (
     <View style={styles.Container}>
-      {i === 0 ? (
-        <View>
-          <CustomTouchableOpacity
-            style={[
-              { position: 'absolute', zIndex: 99999999, top: 50, left: 12 },
-              getIsWeb() && { transform: [{ rotate: '270deg' }, { translateX: 184 }, { translateY: 148 }], right: 10, padding: 10 }
-            ]}
-          >
-            {handInfo && (
-              <ScreenHeader title={'Sensei'} handInfo={handInfo} containerStyle={{ position: 'relative', top: -132, left: -128 }} />
-            )}
-            <IconHeader
-              onPress={goBack}
-              icon={'header-back'}
-              size={getIsWeb() ? 16 : 34}
-              color="white"
-              style={styles.IconBack}
-              hitSlop={styles.IconBackHitSlop}
-            />
-          </CustomTouchableOpacity>
-          {!handInfo && (
-            <View style={{ borderBottomEndRadius: 16 }}>
-              <ImageBackground source={getImage('sensei_banner')} style={styles.background} resizeMode="cover">
-                <ImageBackground source={getImage('sensei_circles')} style={styles.circles} resizeMode="contain">
-                  <PlatformLottieView
-                    source={require('../../assets/animations/sensei.json')}
-                    autoPlay
-                    style={
-                      !getIsWeb()
-                        ? { width: 65, height: 65, position: 'absolute', top: 43, right: 42, zIndex: 99999 }
-                        : { width: 65, height: 65, position: 'absolute', top: 43, right: 42, zIndex: 99999 }
-                    }
-                  />
+      {i === 0
+        ? (
+          <View>
+            <CustomTouchableOpacity
+              style={[
+                { position: 'absolute', zIndex: 99999999, top: 50, left: 12 },
+                getIsWeb() && { transform: [{ rotate: '270deg' }, { translateX: 184 }, { translateY: 148 }], right: 10, padding: 10 }
+              ]}
+            >
+              {handInfo && (
+                <ScreenHeader title={'Sensei'} handInfo={handInfo} containerStyle={{ position: 'relative', top: -132, left: -128 }} />
+              )}
+              <IconHeader
+                onPress={goBack}
+                icon={'header-back'}
+                size={getIsWeb() ? 16 : 34}
+                color="white"
+                style={styles.IconBack}
+                hitSlop={styles.IconBackHitSlop}
+              />
+            </CustomTouchableOpacity>
+            {!handInfo && (
+              <View style={{ borderBottomEndRadius: 16 }}>
+                <ImageBackground source={getImage('sensei_banner')} style={styles.background} resizeMode="cover">
+                  <ImageBackground source={getImage('sensei_circles')} style={styles.circles} resizeMode="contain">
+                    <PlatformLottieView
+                      source={require('../../assets/animations/sensei.json')}
+                      autoPlay
+                      style={
+                        !getIsWeb()
+                          ? { width: 65, height: 65, position: 'absolute', top: 43, right: 42, zIndex: 99999 }
+                          : { width: 65, height: 65, position: 'absolute', top: 43, right: 42, zIndex: 99999 }
+                      }
+                    />
+                  </ImageBackground>
                 </ImageBackground>
-              </ImageBackground>
-            </View>
-          )}
-        </View>
-      ) : (
-        <>
-          {!Device.isWeb && <ScreenHeader title="Sensei" />}
-          {Device.isWeb && <ChatBotHeader />}
-        </>
-      )}
+              </View>
+            )}
+          </View>
+        )
+        : (
+          <>
+            {!Device.isWeb && <ScreenHeader title="Sensei" />}
+            {Device.isWeb && <ChatBotHeader />}
+          </>
+        )}
       <ScrollView ref={scrollViewRef} onContentSizeChange={() => scrollViewRef.current?.scrollToEnd({ animated: true })}>
         {chatItems}
         {streamingMessage &&

@@ -32,6 +32,7 @@ export const useChatComs = () => {
     setShowChatbotHandHistoryModal,
     selectedGameType
   }) => {
+
     const messagesToAdd = await generateMessagesToAdd({
       apiUrl,
       selectedItemDetails,
@@ -46,7 +47,7 @@ export const useChatComs = () => {
     })
     setMessages((prev) => [...prev, ...messagesToAdd])
 
-    if (streamingMessage && streamingMessage.length > 0) {
+    if (streamingMessage?.length > 0) {
       setStreamingMessages([])
     }
 
