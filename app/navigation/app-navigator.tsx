@@ -335,16 +335,11 @@ export const RootRoutes = () => {
 
   const scheduleTokenRefresh = (token: string) => {
     if (Device.isWeb) {
-      // For testing: Set delay to 2 minutes (120000 ms)
-      // const delay = 120000
-
-      // Get the token's expiry time (in ms)
       const expirationTime = getTokenExpiryTime(token)
 
       const currentTime = Date.now()
       const buffer = 2000 // 2 seconds buffer after expiry
       let delay = expirationTime - currentTime + buffer
-
       // If the delay is negative, it means the token is already expired or about to expire.
       if (delay < 0) {
         delay = 0
@@ -362,16 +357,14 @@ export const RootRoutes = () => {
     if (Device.isWeb) {
       window.parent?.postMessage({ type: 'REFRESH_TOKEN' }, '*')
     }
-
   }, [])
 
   useEffect(() => {
     if (Device.isWeb) {
       const handleMessage = async (event: MessageEvent) => {
-        window.alert('event', event)
-        window.alert('event2', event.data.type)
+        window.alert(`event2: ${event.data.type}`)
         if (event?.data?.type === 'AUTH_TOKEN') {
-          window.alert('event3', event.data.authToken)
+          window.alert(`event3: ${event.data.authToken}`)
           const newToken = event.data.authToken
           // setAuthToken(newToken)
           await AppConfig.init({ authToken: newToken })
