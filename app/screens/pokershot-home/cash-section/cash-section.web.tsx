@@ -62,7 +62,7 @@ export const CashComponentSection: React.FC<CashComponentSectionProps> = ({ sect
       isTournament,
       tournamentSummaryData,
       preFillFilters: isLast
-        ? { ...filters, filterType: filters.filterType === ToggleConstants.weekly ? 'last_week' : 'last_month' }
+        ? { ...lastSectionFilter, filterType: lastSectionFilter.filterType === ToggleConstants.last_week ? 'last_week' : 'custom' }
         : filters
     })
 

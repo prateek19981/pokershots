@@ -3,8 +3,7 @@ export const FILTERS = [
   { title: 'Yesterday', key: 'yesterday', enabled: true, order: 2 },
   { title: 'Current Week', key: 'weekly', enabled: true, order: 3 },
   { title: 'Last Week', key: 'last_week', enabled: true, order: 4 },
-  {title: 'Last Month', key: 'last_month', enabled: true, order: 5 },
-  { title: 'Custom', key: 'custom', enabled: true, order: 6 }
+  { title: 'Custom', key: 'custom', enabled: true, order: 5 }
 ]
 
 export interface IFilterDetails {
