@@ -105,6 +105,6 @@ export const styles = StyleSheet.create({
   ChatbotHandInfo: {
     position: 'absolute',
     bottom: -45,
-    height: 537
+    height: getIsWeb() ? 455 : 537
   }
 })
