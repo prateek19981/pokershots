@@ -362,9 +362,7 @@ export const RootRoutes = () => {
   useEffect(() => {
     if (Device.isWeb) {
       const handleMessage = async (event: MessageEvent) => {
-        // window.alert(`event2: ${event.data.type}`)
         if (event?.data?.type === 'AUTH_TOKEN') {
-          window.alert(`event3: ${event.data.authToken}`)
           const newToken = event.data.authToken
           // setAuthToken(newToken)
           await AppConfig.init({ authToken: newToken })
