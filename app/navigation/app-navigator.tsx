@@ -355,12 +355,6 @@ export const RootRoutes = () => {
 
   useEffect(() => {
     if (Device.isWeb) {
-      window.parent?.postMessage({ type: 'REFRESH_TOKEN' }, '*')
-    }
-  }, [])
-
-  useEffect(() => {
-    if (Device.isWeb) {
       const handleMessage = async (event: MessageEvent) => {
         window.alert(`event2: ${event.data.type}`)
         if (event?.data?.type === 'AUTH_TOKEN') {
