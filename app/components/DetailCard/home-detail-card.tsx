@@ -39,6 +39,7 @@ interface IHomeDetailCardProps {
   isLast?: boolean
   shouldShowHeader?: boolean
   handleInfoClick?: any
+  shouldShowInfoIcon?: boolean
 }
 
 export const HomeDetailCard: React.FC<IHomeDetailCardProps> = ({
