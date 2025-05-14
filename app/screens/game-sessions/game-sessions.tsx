@@ -142,7 +142,7 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
 
   const [isExpanded, setIsExpanded] = useState(false)
 
-  const onClickExpanded = (value, isEvChart) => {
+  const onClickExpanded = (value, isEvChart, graphType) => {
     navigation.navigate(ScreensMap.FullScreenChart.name, {
       startDate: filters.startDate,
       endDate: filters.endDate,
@@ -153,6 +153,7 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
       isEVchartClicked: isEvChart,
       onClickShrink,
       sessionEndTime,
+      graphType,
       tooltipLabelKey: 'game_session'
     })
     setIsExpanded(value)

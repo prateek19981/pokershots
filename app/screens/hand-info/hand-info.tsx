@@ -133,7 +133,7 @@ export const HandInfo: React.FC<IHandInfo> = (props) => {
         intent: 'analyze_hand',
         intentParams: {
           initialUrl: '/v1/ask-baazi/stream-request',
-          paramsToPass: { hand_id: handData?.handId, user_id: AppConfig.userId, model_type: 'bedrock' }
+          paramsToPass: { hand_id: handData?.handId || handData?.hand_id, user_id: AppConfig.userId, model_type: 'bedrock' }
         },
         selectedGameType,
         type: CHAT_TYPE.TEXT
