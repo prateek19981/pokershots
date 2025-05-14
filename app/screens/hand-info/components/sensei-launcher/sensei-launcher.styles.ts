@@ -1,6 +1,6 @@
 import { StyleSheet } from 'react-native'
 import { palette } from '@poker-shots/theme'
-import { Device } from '@poker-shots/utils'
+import { Device, getIsWeb } from '@poker-shots/utils'
 
 const TAB_WIDTH = Device.screenWidth / 2
 const TAB_INDICATOR_WIDTH = 80
@@ -25,6 +25,6 @@ export const styles = StyleSheet.create({
   ChatbotHandInfo: {
     position: 'absolute',
     bottom: -45,
-    height: 537
+    height: getIsWeb() ? 455 : 537
   }
 })
