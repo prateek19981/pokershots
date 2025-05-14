@@ -1,5 +1,7 @@
 import { colors } from '@poker-shots/theme'
+import { Device } from '@poker-shots/utils'
 import { StyleSheet } from 'react-native'
+import { isWeb } from 'react-native-reanimated/src/reanimated2/PlatformChecker'
 
 export const styles = StyleSheet.create({
   bubbleContainer: {
@@ -17,8 +19,8 @@ export const styles = StyleSheet.create({
     paddingHorizontal: 16,
     paddingVertical: 8,
     borderRadius: 12,
-    maxWidth: '80%',
-    width: 'auto'
+    maxWidth: isWeb() ? '80%' : Device.windowWidth * 0.8
+    // width: '100%'
   },
   userBubble: {
     backgroundColor: colors.palette.blue04,
