@@ -12,7 +12,7 @@ export const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: colors.palette.white,
     borderTopLeftRadius: Device.isWeb ? 10 : 0,
-    paddingBottom: 32
+    paddingBottom: 24
   },
 
   background: {
