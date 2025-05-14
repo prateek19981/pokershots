@@ -16,8 +16,9 @@ export const styles = StyleSheet.create({
   bubble: {
     paddingHorizontal: 16,
     paddingVertical: 8,
-    borderRadius: 12
-    // width: '100%'
+    borderRadius: 12,
+    maxWidth: '80%',
+    width: 'auto'
   },
   userBubble: {
     backgroundColor: colors.palette.blue04,
