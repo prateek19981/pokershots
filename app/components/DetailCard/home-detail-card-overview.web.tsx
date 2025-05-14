@@ -17,6 +17,7 @@ interface IHomeDetailCardProps {
     hours: number
     minutes: number
   }
+  shouldShowInfoIcon?: boolean
   infoBoxes: InfoBoxItemInterface[]
   onPress?: () => void
   showTimePlayed?: boolean
@@ -62,7 +63,8 @@ export const HomeDetailCardOverview: React.FC<IHomeDetailCardProps> = ({
   isTournament,
   onBannerPress = () => {},
   navigatePress = () => {},
-  isLast
+  isLast,
+  shouldShowInfoIcon = true
 }) => {
   const styles = makeStyles(shadow)
   const TimePlayedComponent = useMemo(() => {
@@ -123,7 +125,13 @@ export const HomeDetailCardOverview: React.FC<IHomeDetailCardProps> = ({
           <View style={styles.detailCardHeader}>{TimePlayedComponent}</View>
         </>
       )}
-      <CustomInfoBoxOverview infoBoxes={infoBoxes} onPress={handlePress} onBannerPress={onBannerPress} isTournament={isTournament} />
+      <CustomInfoBoxOverview
+        infoBoxes={infoBoxes}
+        onPress={handlePress}
+        onBannerPress={onBannerPress}
+        isTournament={isTournament}
+        shouldShowInfoIcon={shouldShowInfoIcon}
+      />
     </View>
   )
 }
