@@ -321,6 +321,7 @@ export const RootRoutes = () => {
   const [appLoaded, setAppLoaded] = useState(false)
   const [showSensei, setShowSensei] = useState(true)
   // const [authToken, setAuthToken] = useState('')
+  const currentAuthToken = useRef(null)
 
   useFonts(fontSources)
   const handleStateChange = (state) => {
@@ -331,8 +332,6 @@ export const RootRoutes = () => {
     }
   }
   let refreshTimeoutId: number
-
-  let currentAuthToken = ''
 
   const scheduleTokenRefresh = (token: string) => {
     if (Device.isWeb) {
@@ -361,8 +360,18 @@ export const RootRoutes = () => {
 
   useEffect(() => {
     if (Device.isWeb) {
+      window.parent?.postMessage({ type: 'REFRESH_TOKEN' }, '*')
+    }
+
+  }, [])
+
+  useEffect(() => {
+    if (Device.isWeb) {
       const handleMessage = async (event: MessageEvent) => {
+        window.alert('event', event)
+        window.alert('event2', event.data.type)
         if (event?.data?.type === 'AUTH_TOKEN') {
+          window.alert('event3', event.data.authToken)
           const newToken = event.data.authToken
           // setAuthToken(newToken)
           await AppConfig.init({ authToken: newToken })
@@ -379,18 +388,18 @@ export const RootRoutes = () => {
   useEffect(() => {
     if (Device.isWeb) {
       const params = new URLSearchParams(window.location.search)
-      currentAuthToken = params.get('authToken') || ''
+      currentAuthToken.current = params.get('authToken') || ''
       // setAuthToken(currentAuthToken)
-      scheduleTokenRefresh(currentAuthToken)
-      localStorage.setItem('authToken', currentAuthToken)
+      scheduleTokenRefresh(currentAuthToken.current)
+      localStorage.setItem('authToken', currentAuthToken.current)
     }
 
     const initialise = async () => {
       await initIcons()
-      await AppConfig.init({ authToken: currentAuthToken })
+      await AppConfig.init({ authToken: currentAuthToken.current })
       setAppLoaded(true)
     }
-    if (currentAuthToken || !Device.isWeb) {
+    if (currentAuthToken.current || !Device.isWeb) {
       initialise()
     }
   }, [])
