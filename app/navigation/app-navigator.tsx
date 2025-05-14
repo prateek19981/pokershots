@@ -321,7 +321,6 @@ export const RootRoutes = () => {
   const [appLoaded, setAppLoaded] = useState(false)
   const [showSensei, setShowSensei] = useState(true)
   // const [authToken, setAuthToken] = useState('')
-  const currentAuthToken = useRef(null)
 
   useFonts(fontSources)
   const handleStateChange = (state) => {
@@ -333,13 +332,20 @@ export const RootRoutes = () => {
   }
   let refreshTimeoutId: number
 
+  let currentAuthToken = ''
+
   const scheduleTokenRefresh = (token: string) => {
     if (Device.isWeb) {
+      // For testing: Set delay to 2 minutes (120000 ms)
+      // const delay = 120000
+
+      // Get the token's expiry time (in ms)
       const expirationTime = getTokenExpiryTime(token)
 
       const currentTime = Date.now()
       const buffer = 2000 // 2 seconds buffer after expiry
       let delay = expirationTime - currentTime + buffer
+
       // If the delay is negative, it means the token is already expired or about to expire.
       if (delay < 0) {
         delay = 0
@@ -358,7 +364,7 @@ export const RootRoutes = () => {
       const handleMessage = async (event: MessageEvent) => {
         // window.alert(`event2: ${event.data.type}`)
         if (event?.data?.type === 'AUTH_TOKEN') {
-          // window.alert(`event3: ${event.data.authToken}`)
+          window.alert(`event3: ${event.data.authToken}`)
           const newToken = event.data.authToken
           // setAuthToken(newToken)
           await AppConfig.init({ authToken: newToken })
@@ -375,18 +381,18 @@ export const RootRoutes = () => {
   useEffect(() => {
     if (Device.isWeb) {
       const params = new URLSearchParams(window.location.search)
-      currentAuthToken.current = params.get('authToken') || ''
+      currentAuthToken = params.get('authToken') || ''
       // setAuthToken(currentAuthToken)
-      scheduleTokenRefresh(currentAuthToken.current)
-      localStorage.setItem('authToken', currentAuthToken.current)
+      scheduleTokenRefresh(currentAuthToken)
+      localStorage.setItem('authToken', currentAuthToken)
     }
 
     const initialise = async () => {
       await initIcons()
-      await AppConfig.init({ authToken: currentAuthToken.current })
+      await AppConfig.init({ authToken: currentAuthToken })
       setAppLoaded(true)
     }
-    if (currentAuthToken.current || !Device.isWeb) {
+    if (currentAuthToken || !Device.isWeb) {
       initialise()
     }
   }, [])
