@@ -199,7 +199,7 @@ export const AskBaaziScreen: React.FC<Props> = ({
             chatItemData: { data: streamingMessage.join('') },
             onChatItemClick: () => {},
             typeOfMessage: CHAT_TYPE.MARK_DOWN_TEXT,
-            extraProps: { shouldShowPulsatingDot: true }
+            extraProps: { shouldShowPulsatingDot: true, shouldAddMinWidth: true }
           })}
       </ScrollView>
       {showChatbotHandHistoryModal && <HandListingCardsModal onChatItemClick={onChatItemClick} />}
