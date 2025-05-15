@@ -11,7 +11,8 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.grayF9
   },
   EmptyListContainer: {
-    paddingBottom: 16, marginBottom: 16
+    paddingBottom: 16,
+    marginBottom: 16
   },
   DisabledFilterContainer: {
     opacity: 0.1,
@@ -77,11 +78,11 @@ export const styles = StyleSheet.create({
 
   ListComponent: {
     paddingHorizontal: 16,
-    paddingBottom: 16
+    marginTop: 16
   } as ViewStyle,
 
   HeaderContainer: {
-    padding: Device.verticalScale(8),
+    paddingTop: Device.verticalScale(8),
     paddingHorizontal: 16,
     flexDirection: 'row',
     alignItems: 'center',

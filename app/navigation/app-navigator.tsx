@@ -248,7 +248,7 @@ export const getPokerShotStack = (PokerStack): JSX.Element => {
 
   return (
     <>
-      {/* <PokerStack.Screen name={ScreensMap.PokerShotHome.name} component={ScreensMap.PokerShotHome.component} /> */}
+      {getIsWeb() && <PokerStack.Screen name={ScreensMap.PokerShotHome.name} component={ScreensMap.PokerShotHome.component} />}
       <PokerStack.Screen name={ScreensMap.EvChartsScreen.name} component={ScreensMap.EvChartsScreen.component} />
       <PokerStack.Screen name={ScreensMap.ChartsScreen.name} component={ScreensMap.ChartsScreen.component} />
       <PokerStack.Screen name={ScreensMap.GameSessions.name} component={ScreensMap.GameSessions.component} />

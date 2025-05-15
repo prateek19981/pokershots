@@ -4,7 +4,7 @@ import { useMemo, useState } from 'react'
 import { ProfitLossResponse } from './game-sessions.props'
 import { ButtonTypes, ProfitLossHeader } from './chart-header/chart-header'
 import { SVGS } from '@poker-shots/assets'
-import { CustomLineChart, CustomTouchableOpacity, EmptyMessage, ShimmerCardLoader } from '@poker-shots/components'
+import { CustomLineChart, CustomTouchableOpacity, EmptyMessage } from '@poker-shots/components'
 import React from 'react'
 import { Device } from '@poker-shots/utils'
 import moment from 'moment'
@@ -57,9 +57,10 @@ export const ProfitLossChart = ({
   tooltipLabelKey?: string
   isSessionDetails?: boolean
 }) => {
-  const [isBB, toggleBB] = useState(isBBToggled)
-  const [type, switchType] = useState<keyof typeof ButtonTypes>(ButtonTypes.sessions)
+  const [isBB, toggleBB] = useState(false)
+  const [type, switchType] = useState<keyof typeof ButtonTypes>(graphType || ButtonTypes.sessions)
   const [isEvChart, setIsEvChart] = useState(isEvChartData || isEVchartClicked)
+
   const isShowTypeButton = !sessionId
   const fetchProfitLossData = async (): Promise<ProfitLossResponse> => {
     const payload = {
@@ -150,7 +151,7 @@ export const ProfitLossChart = ({
       labels: profitLossData?.labels?.map((label) => `${label}`) ?? [0],
       YAxisLabels: profitLossData?.YAxisLabels ?? [0]
     }
-  }, [profitLossData, isEvChart, isEvChartData])
+  }, [profitLossData, isEvChart, isEvChartData, type])
 
   const ChartHeader = () => (
     <View style={[styles.ChartHearderContainer, isExpanded ? styles.VerticalChartHearder : styles.HorizontalChartHeader]}>
