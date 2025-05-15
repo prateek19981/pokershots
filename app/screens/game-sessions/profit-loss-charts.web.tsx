@@ -142,7 +142,7 @@ export const ProfitLossChart = ({
   const average = useMemo(() => profitLossData?.avgProfitLoss, [profitLossData])
   const totalProfitLoss = useMemo(() => profitLossData?.formattedSumProfitLoss, [profitLossData])
   const isWinning = totalProfitLoss > 0 || parseInt(totalProfitLoss, 10) > 0
-  const totalGraphPoints = profitLossData?.points_count
+  const totalGraphPoints = useMemo(() => profitLossData?.points_count, [profitLossData]) || 0
   const graphDataSet = useMemo(
     () => ({
       datasets: !(isEvChartData || isEvChart)

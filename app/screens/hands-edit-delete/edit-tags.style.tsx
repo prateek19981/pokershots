@@ -124,6 +124,9 @@ export const styles = StyleSheet.create({
     marginTop: 4,
     marginLeft: 16
   },
+  Backdrop: {
+    ...StyleSheet.absoluteFillObject
+  },
   ModalContainer: {
     flex: 1,
     backgroundColor: colors.palette.black05,

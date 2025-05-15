@@ -1,6 +1,6 @@
 import { CustomImage, CustomTouchableOpacity, EmptyMessage, ListShimmerCardLoader, LoaderView, ScreenHeader } from '@poker-shots/components'
 import React, { useCallback, useEffect, useState } from 'react'
-import { View, Text, TextInput, Modal, KeyboardAvoidingView, Platform } from 'react-native'
+import { View, Text, TextInput, Modal, KeyboardAvoidingView, Platform, TouchableWithoutFeedback } from 'react-native'
 import { EditTagResponse, Tag } from './edit-tags.props'
 import { Api, AppConfig } from '@poker-shots/services'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
@@ -297,8 +297,11 @@ export const EditTagsScreen: React.FC = (props) => {
       </View>
 
       {editingTag && (
-        <Modal visible={!!editingTag} animationType="slide" transparent>
+        <Modal visible={!!editingTag} transparent>
           <KeyboardAvoidingView style={styles.ModalContainer} behavior={platformBehaviour}>
+            <TouchableWithoutFeedback onPress={() => handleTagUpdates(null, 'cancel')}>
+              <View style={styles.Backdrop} />
+            </TouchableWithoutFeedback>
             <View style={styles.ModalContent}>
               <Text style={styles.ModalTitle}>Edit Your Tag</Text>
               <TextInput
@@ -325,8 +328,11 @@ export const EditTagsScreen: React.FC = (props) => {
       )}
 
       {deletingTag && (
-        <Modal visible={!!deletingTag} animationType="slide" transparent>
+        <Modal visible={!!deletingTag} transparent>
           <View style={styles.ModalContainer}>
+            <TouchableWithoutFeedback onPress={() => handleTagUpdates(null, 'cancel')}>
+              <View style={styles.Backdrop} />
+            </TouchableWithoutFeedback>
             <View style={styles.ModalContent}>
               <View style={styles.ModalDelete}>
                 <CustomImage source={getImage('delete_icon')} resizeMode="contain" style={styles.ConfirmDelete} />

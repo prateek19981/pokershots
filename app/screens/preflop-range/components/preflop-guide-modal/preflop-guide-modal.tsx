@@ -1,6 +1,6 @@
 import { colors } from '@poker-shots/theme'
 import React from 'react'
-import { Modal, Text, View } from 'react-native'
+import { Modal, Text, TouchableWithoutFeedback, View } from 'react-native'
 import { styles } from './preflop-guide-modal.styles'
 import { GuideContent, GuideHeading } from './preflop-guide-modal.props'
 import { CustomTouchableOpacity } from '@poker-shots/components'
@@ -15,8 +15,11 @@ export const PreflopGuideModal: React.FC<PreflopGuideModalProps> = (props: Prefl
   const { showGuide, setShowGuide } = props
   const isWeb = Device.isWeb
   return !isWeb ? (
-    <Modal visible={!!showGuide} animationType="slide" transparent>
+    <Modal visible={!!showGuide} transparent>
       <View style={styles.ModalContainer}>
+        <TouchableWithoutFeedback onPress={() => setShowGuide(false)}>
+          <View style={styles.Backdrop} />
+        </TouchableWithoutFeedback>
         <View style={styles.ModalContent}>
           <View>
             <Text style={styles.GuideHeading}>{GuideHeading}</Text>

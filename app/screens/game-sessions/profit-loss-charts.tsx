@@ -32,6 +32,7 @@ export const ProfitLossChart = ({
   graphType,
   screenName = '',
   filterName = '',
+  isBBToggled = false,
   tooltipLabelKey = '',
   isSessionDetails = false
 }: {
@@ -49,13 +50,14 @@ export const ProfitLossChart = ({
   isEvChartData?: boolean
   isEVchartClicked?: boolean
   sessionEndTime?: number
+  isBBToggled?: boolean
   graphType?: string
   screenName?: string
   filterName?: string
   tooltipLabelKey?: string
   isSessionDetails?: boolean
 }) => {
-  const [isBB, toggleBB] = useState(false)
+  const [isBB, toggleBB] = useState(isBBToggled)
   const [type, switchType] = useState<keyof typeof ButtonTypes>(ButtonTypes.sessions)
   const [isEvChart, setIsEvChart] = useState(isEvChartData || isEVchartClicked)
   const isShowTypeButton = !sessionId
@@ -117,7 +119,7 @@ export const ProfitLossChart = ({
   const isEmptyData = useMemo(() => profitLossData?.labels?.length === 0, [profitLossData])
   const average = useMemo(() => profitLossData?.avgProfitLoss, [profitLossData])
   const totalProfitLoss = useMemo(() => profitLossData?.formattedSumProfitLoss, [profitLossData])
-  const totalGraphPoints = useMemo(() => profitLossData?.points_count, [profitLossData])
+  const totalGraphPoints = useMemo(() => profitLossData?.points_count, [profitLossData]) || 0
 
   const isWinning = totalProfitLoss > 0 || parseInt(totalProfitLoss, 10) > 0
 
@@ -157,7 +159,7 @@ export const ProfitLossChart = ({
       </Text>
       <CustomTouchableOpacity
         onPress={() => {
-          onHandleExpand(!isExpanded, isEvChart, graphType || type)
+          onHandleExpand(!isExpanded, isEvChart, graphType || type, isBB)
           createGAEvent(GA_EVENT_NAMES.EXPAND_EV_CHART_BUTTON_CLICKED, {
             filterValue: !isExpanded,
             screenName: screenName || (isTournament ? GA_SCREEN_NAMES.TOURNAMENTS : GA_SCREEN_NAMES.CASH_GAME)

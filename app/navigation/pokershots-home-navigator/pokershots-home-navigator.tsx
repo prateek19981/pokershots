@@ -42,7 +42,6 @@ export const usePokerShotHomeStore = create<PokerShotHomeStore>()(
       set((state) => {
         state.selectedTab = tab
       })
-
   }))
 )
 
