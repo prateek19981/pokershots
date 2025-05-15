@@ -86,6 +86,7 @@ export const AnalyseTaggedHands = (props) => {
   const [selectedFilter, setSelectedFilter] = useState<string[]>([])
   const [isDataLoading, setIsDataLoading] = useState(false)
   const sortingModalRef = useRef(null)
+  const [filterVersion, setFilterVersion] = useState(0)
   const navigation = useNavigation()
 
   const isFilterChanged = JSON.stringify(selectedSortCategory) !== JSON.stringify('Latest to oldest')
@@ -138,7 +139,7 @@ export const AnalyseTaggedHands = (props) => {
     fetchNextPage,
     hasNextPage
   } = useInfiniteQuery<AnalyzedTaggedHandsResponse>({
-    queryKey: [`analyzed-tagged-hands-${selectedFilter}-${selectedSortCategory}-${selectedGameType}-${activeTab}`],
+    queryKey: [`analyzed-tagged-hands-${selectedFilter}-${selectedSortCategory}-${selectedGameType}-${activeTab}-${filterVersion}`],
     queryFn: ({ pageParam = 0 }) => fetchAnalyzedTaggedHands({ pageParam }),
     getNextPageParam: (lastPage) => lastPage?.nextOffset ?? undefined,
     initialPageParam: 0
@@ -340,6 +341,7 @@ export const AnalyseTaggedHands = (props) => {
       screenName: GA_SCREEN_NAMES.ANALYSE_TAGGED_HANDS
     })
     setSelectedFilter(filter)
+    setFilterVersion((prev) => prev + 1)
   }
 
   return (
