@@ -37,6 +37,7 @@ interface TooltipProps {
   children: React.ReactNode
   ref?: Ref<TooltipRef>
   isExpanded?: boolean
+  isDropdownTriangle?: boolean
 }
 
 export const Tooltip: FC<TooltipProps> = memo(
@@ -64,7 +65,8 @@ export const Tooltip: FC<TooltipProps> = memo(
       onClose,
       onOpen,
       statusBarTranslucent,
-      isExpanded = false
+      isExpanded = false,
+      isDropdownTriangle = false
     } = props
 
     const Triangle = ({ style, isDown }): JSX.Element => (
@@ -159,7 +161,7 @@ export const Tooltip: FC<TooltipProps> = memo(
             [I18nManager.isRTL ? 'right' : 'left']: isExpanded && !getIsWeb() ? x - 50 : x,
             top: isExpanded && !getIsWeb() ? y - 30 : y,
             width,
-            height: tooltipHeight,
+            height: isDropdownTriangle ? height : tooltipHeight,
             backgroundColor
           },
           styles.ContainerDefaultStyle,
@@ -180,7 +182,7 @@ export const Tooltip: FC<TooltipProps> = memo(
         const expandedGraphTop = pastMiddleLine ? topWithPastMiddleLine * 1.117 : topWithoutPastMiddleLine * 0.9045
         const expandedGraphHorizintalStyle = horizontalStyle * 0.9518
 
-        if (isExpanded) {
+        if (isExpanded || isDropdownTriangle) {
           return <></>
         }
 

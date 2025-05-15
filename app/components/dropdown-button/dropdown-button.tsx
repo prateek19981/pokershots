@@ -104,6 +104,7 @@ export const DropdownButton = (props: AnimatedDropdownButtonProps) => {
       onClose={() => setIsSelected(false)}
       onOpen={() => setIsSelected(true)}
       isExpanded={false}
+      isDropdownTriangle={true}
     >
       <View
         key={'button-' + index}
