@@ -15,7 +15,7 @@ export const MarkdownMessageWithDot = ({ data, sender, extraProps = {} }) => {
   }, [])
 
   return (
-    <MessageBubble sender={sender}>
+    <MessageBubble sender={sender} shouldAddMinWidth={extraProps.shouldAddMinWidth}>
       <>
         <Markdown>{data}</Markdown>
         {showPulsatingDot && <PulsatingDot />}

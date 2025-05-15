@@ -19,8 +19,7 @@ export const styles = StyleSheet.create({
     paddingHorizontal: 16,
     paddingVertical: 8,
     borderRadius: 12,
-    maxWidth: isWeb() ? '80%' : Device.windowWidth * 0.8,
-    minWidth: isWeb() ? '80%' : Device.windowWidth * 0.8
+    maxWidth: isWeb() ? '80%' : Device.windowWidth * 0.8
     // width: '100%'
   },
   userBubble: {
@@ -41,5 +40,8 @@ export const styles = StyleSheet.create({
   },
   botText: {
     color: colors.palette.black
+  },
+  addMinWidth: {
+    minWidth: Device.windowWidth * 0.8
   }
 })
