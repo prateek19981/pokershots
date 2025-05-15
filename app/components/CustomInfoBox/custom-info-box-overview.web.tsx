@@ -24,6 +24,7 @@ export interface InfoBoxItemInterface {
   isDecorator?: boolean
   valueStyling?: any
   type?: string
+  shouldShowInfoIcon?: boolean
   toolTipKey?: string
   isTournament?: boolean
 }
@@ -32,6 +33,7 @@ interface CustomInfoBoxProps {
   infoBoxes: Array<any>
   customInfoBoxesContainerStyle?: StyleProp<ViewStyle>
   onBannerPress?: any
+  shouldShowInfoIcon?: boolean
 }
 
 const InfoBoxItem = (props: InfoBoxItemInterface) => {
@@ -52,7 +54,8 @@ const InfoBoxItem = (props: InfoBoxItemInterface) => {
     decoratorStyle = {},
     isDecorator2 = false,
     toolTipKey = '',
-    isTournament
+    isTournament,
+    shouldShowInfoIcon = true
   } = props
 
   const cards: Array<any> = []
@@ -74,25 +77,28 @@ const InfoBoxItem = (props: InfoBoxItemInterface) => {
   }
 
   const customStyles = { height, width, backgroundColor }
+
   // In InfoBoxItem component, modify the return statement
   return (
     <CustomTouchableOpacity style={[webStyles.InfoBoxOverview, customStyles, customInfoBoxContainerStyle]} id="three" onPress={onPress}>
       <View style={webStyles.Content}>
         <View style={webStyles.InnerContainer}>
           <Text style={[webStyles.InfoBoxTitle, customInfoBoxTitleStyle]}>{title}</Text>
-          <Tooltip
-            skipAndroidStatusBar={true}
-            pointerColor={colors.palette.white}
-            containerStyle={webStyles.InfoView}
-            backgroundColor={colors.palette.white}
-            closeOnlyOnBackdropPress={true}
-            withPointer
-            overlayColor={colors.palette.transparent}
-            popover={<Text style={webStyles.InfoText}>{KEY_VS_MESSAGE[toolTipKey]}</Text>}
-            direction={'down'}
-          >
-            <MaterialIcon name="information-outline" size={16} color={colors.palette.grey909} />
-          </Tooltip>
+          {shouldShowInfoIcon && (
+            <Tooltip
+              skipAndroidStatusBar={true}
+              pointerColor={colors.palette.white}
+              containerStyle={webStyles.InfoView}
+              backgroundColor={colors.palette.white}
+              closeOnlyOnBackdropPress={true}
+              withPointer
+              overlayColor={colors.palette.transparent}
+              popover={<Text style={webStyles.InfoText}>{KEY_VS_MESSAGE[toolTipKey]}</Text>}
+              direction={'down'}
+            >
+              <MaterialIcon name="information-outline" size={16} color={colors.palette.grey909} />
+            </Tooltip>
+          )}
         </View>
         {!!chipContent && (
           <View style={webStyles.Chip}>
@@ -114,7 +120,7 @@ const InfoBoxItem = (props: InfoBoxItemInterface) => {
 }
 
 // Component to render a specific item based on its type
-const RenderItem = ({ item, onPress = () => {}, onPressBanner = () => {}, isTournament }) => {
+const RenderItem = ({ item, onPress = () => {}, onPressBanner = () => {}, isTournament, shouldShowInfoIcon = true }) => {
   if (item.type === 'info-box') {
     return (
       <InfoBoxItem
@@ -134,6 +140,7 @@ const RenderItem = ({ item, onPress = () => {}, onPressBanner = () => {}, isTour
         isDecorator2={item?.isDecorator2}
         toolTipKey={item?.toolTipKey}
         isTournament={isTournament}
+        shouldShowInfoIcon={shouldShowInfoIcon}
       />
     )
   } else if (item.type === 'banner') {
@@ -156,16 +163,23 @@ const RenderItem = ({ item, onPress = () => {}, onPressBanner = () => {}, isTour
 }
 
 // Component to render a column of items
-const InfoBoxColumn = ({ columnItems, onPress, onPressBanner, isTournament = false }) => (
+const InfoBoxColumn = ({ columnItems, onPress, onPressBanner, isTournament = false, shouldShowInfoIcon = ture }) => (
   <View style={webStyles.InfoBoxColumn} id="one">
     {columnItems.map((item, index) => (
-      <RenderItem key={`item-${index}`} item={item} onPress={onPress} onPressBanner={onPressBanner} isTournament={isTournament} />
+      <RenderItem
+        key={`item-${index}`}
+        item={item}
+        onPress={onPress}
+        onPressBanner={onPressBanner}
+        isTournament={isTournament}
+        shouldShowInfoIcon={shouldShowInfoIcon}
+      />
     ))}
   </View>
 )
 
 export const CustomInfoBoxOverview: FC<CustomInfoBoxProps> = (props) => {
-  const { infoBoxes, customInfoBoxesContainerStyle, onPress, onBannerPress, isTournament = false } = props
+  const { infoBoxes, customInfoBoxesContainerStyle, onPress, onBannerPress, isTournament = false, shouldShowInfoIcon = true } = props
 
   return (
     <View style={[webStyles.infoBoxesOverview, customInfoBoxesContainerStyle]} id="info-boxes-container">
@@ -176,6 +190,7 @@ export const CustomInfoBoxOverview: FC<CustomInfoBoxProps> = (props) => {
           onPress={onPress}
           onPressBanner={onBannerPress}
           isTournament={isTournament}
+          shouldShowInfoIcon={shouldShowInfoIcon}
         />
       ))}
     </View>

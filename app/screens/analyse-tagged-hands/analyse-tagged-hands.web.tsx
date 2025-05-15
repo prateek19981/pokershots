@@ -223,7 +223,11 @@ export const AnalyseTaggedHands = (props) => {
           <ShimmerCardLoader />
         ) : (
           <View style={webStyles.InfoBoxContinerStyle}>
-            <CustomInfoBox infoBoxes={analyzedHandsInfoBoxData} customInfoBoxesContainerStyle={styles.InfoBoxContinerStyle} />
+            <CustomInfoBox
+              infoBoxes={analyzedHandsInfoBoxData}
+              customInfoBoxesContainerStyle={styles.InfoBoxContinerStyle}
+              shouldShowInfoIcon={false}
+            />
           </View>
         )
       ) : null}

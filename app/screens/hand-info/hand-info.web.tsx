@@ -25,10 +25,11 @@ interface IHandInfo {
     isRedirectFromBanner?: any
   }
   screenName?: string
+  senseiHidden?: boolean // hand info is used at sessiondetails where sensie launcher is separate so hiding it from here.
 }
 
 export const HandInfo: React.FC<IHandInfo> = (props) => {
-  const { route = null, info = null, selectedSortCategory, screenName = '' } = props
+  const { route = null, info = null, selectedSortCategory, screenName = '', senseiHidden = false } = props
   const { handData, selectedGameType, isRedirectFromBanner = false } = route?.params || info || {}
   const { showChatbot, setShowChatbot } = useChatbotStore()
   const [showChatbot2, setShowChatbot2] = useState(false)
@@ -69,13 +70,13 @@ export const HandInfo: React.FC<IHandInfo> = (props) => {
 
   return (
     <View style={[styles.ContainerWeb, isRedirectFromBanner && styles.ContainerWebInBanner]}>
-      {/* {!showChatbot2 && (
-        <View style={{ position: 'absolute', bottom: 100, right: 20, zIndex: 9999 }}>
-          <FloatingHelpButton marginBottom={0} screenName={screenName} setShowChatbotHandInfo={setShowChatbot2} />
+      {!senseiHidden && !showChatbot2 && (
+        <View style={{ position: 'absolute', bottom: 40, right: 32, zIndex: 9999 }}>
+          <FloatingHelpButton marginBottom={0} screenName={screenName} setShowChatbotHandInfo={setShowChatbot2} handInfo={true} />
         </View>
-      )} */}
+      )}
       <HandInfoNavigator tagsDetails={tagsDetails} handInfoDetails={data?.[0]} screenName={screenName} />
-      {/* {showChatbot2 && (
+      {!senseiHidden && showChatbot2 && (
         <View style={[styles.Chatbot, styles.ChatbotHandInfo]}>
           <AskBaaziScreen
             paramsToPass={{ hand_id: handData?.handId, user_id: AppConfig.userId, model_type: 'bedrock' }}
@@ -86,7 +87,7 @@ export const HandInfo: React.FC<IHandInfo> = (props) => {
             setShowChatbotHandInfo={setShowChatbot2}
           />
         </View>
-      )} */}
+      )}
     </View>
   )
 }

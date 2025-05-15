@@ -94,7 +94,9 @@ const ScreenHeaderComponent: React.FunctionComponent<ScreenHeaderProps> = (props
     linearGradientProps = {},
     titleIcon = null,
     statusBarProps = DefaultStatusBarProps,
-    handInfo = false
+    handInfo = false,
+    onBackButtonPress = () => {},
+    isSenseiHeader = false
   } = props
 
   return (
@@ -102,10 +104,15 @@ const ScreenHeaderComponent: React.FunctionComponent<ScreenHeaderProps> = (props
       ViewComponent={isLinearGradient ? LinearGradient : View}
       linearGradientProps={isLinearGradient ? linearGradientProps : {}}
       barStyle={barStyle}
-      containerStyle={[styles.Container, isModal && Device.isIOS ? styles.IosModalContainer : null, containerStyle, handInfo && styles.Wrapper]}
+      containerStyle={[
+        styles.Container,
+        isModal && Device.isIOS ? styles.IosModalContainer : null,
+        containerStyle,
+        handInfo && styles.Wrapper
+      ]}
       statusBarProps={statusBarProps}
-      leftComponent={leftComponent || <HeaderLeftComponent {...props} />}
-      rightComponent={<HeaderRightComponent rightComponent={rightComponent} />}
+      leftComponent={leftComponent || (!isSenseiHeader && <HeaderLeftComponent {...props} />)}
+      rightComponent={rightComponent || <HeaderRightComponent rightComponent={rightComponent} />}
       centerContainerStyle={styles.CenterContainer}
       leftContainerStyle={[styles.LeftContainer]}
       centerComponent={

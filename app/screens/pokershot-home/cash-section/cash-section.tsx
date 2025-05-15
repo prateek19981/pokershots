@@ -93,7 +93,7 @@ const CashComponentSectionComponent = (props: Props) => {
       navigation.navigate(ScreensMap.GameSessions.name, {
         isTournament,
         preFillFilters: isLast
-          ? { ...lastSectionFilter, filterType: lastSectionFilter.filterType === ToggleConstants.last_week ? 'last_week' : 'last_month' }
+          ? { ...lastSectionFilter, filterType: lastSectionFilter.filterType === ToggleConstants.last_week ? 'last_week' : 'custom' }
           : filters
       }),
     [navigation, tournamentSummaryData, filters]

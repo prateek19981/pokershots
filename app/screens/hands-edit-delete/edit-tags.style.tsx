@@ -67,7 +67,6 @@ export const styles = StyleSheet.create({
 
   TagContainer: {
     flexGrow: 1,
-    marginTop: 16,
     paddingHorizontal: 16
   },
 
@@ -77,7 +76,7 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.white,
     paddingHorizontal: 16,
     paddingVertical: 16,
-    marginBottom: 16,
+    marginVertical: 8,
     borderRadius: 16,
     borderWidth: 0.5,
     borderColor: colors.palette.greyE9E,

@@ -342,6 +342,7 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
       showHomeDetailsContainer={false}
       customHomeDetailCardStyle={{ ...styles.Padding, ...{ marginTop: 32, width: '100%' } }}
       isTournament={isTournament}
+      shouldShowInfoIcon={true}
     />
   )
   const renderListHeaderComponents = () => (
