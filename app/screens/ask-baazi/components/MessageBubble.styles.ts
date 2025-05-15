@@ -7,19 +7,20 @@ export const styles = StyleSheet.create({
   bubbleContainer: {
     margin: 8,
     flexDirection: 'row',
-    justifyContent: 'flex-start'
+    justifyContent: 'flex-start',
   },
   userContainer: {
     justifyContent: 'flex-end'
   },
   botContainer: {
-    justifyContent: 'flex-start'
+    justifyContent: 'flex-start',
   },
   bubble: {
     paddingHorizontal: 16,
     paddingVertical: 8,
     borderRadius: 12,
-    maxWidth: isWeb() ? '80%' : Device.windowWidth * 0.8
+    maxWidth: isWeb() ? '80%' : Device.windowWidth * 0.8,
+    minWidth: isWeb() ? '80%' : Device.windowWidth * 0.8
     // width: '100%'
   },
   userBubble: {
