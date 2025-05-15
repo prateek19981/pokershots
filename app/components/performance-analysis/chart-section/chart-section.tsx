@@ -238,6 +238,7 @@ export const ChartSection = memo((props: ChartSectionProps) => {
             filterDetails={dropdownFilter[chartName]}
             applyFilter={handleDropdownFilterChange}
             customDropDownStyles={getIsWeb() ? { position: 'relative', top: 33, right: 5, width: 202 } : { height: '100%' }}
+            CustomButtonStyle={styles.CustomMarginRight}
           />
           <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.ContentContainer}>
             <View style={styles.FilterContainer}>

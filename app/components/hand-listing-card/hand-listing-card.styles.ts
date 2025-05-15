@@ -2,400 +2,405 @@ import { colors } from '@poker-shots/theme'
 import { Device } from '@poker-shots/utils'
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 
-export const makeStyles = (isDark: boolean) => StyleSheet.create({
-  FlexContainerBetween: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center'
-  } as ViewStyle,
+export const makeStyles = (isDark: boolean) =>
+  StyleSheet.create({
+    FlexContainerBetween: {
+      flexDirection: 'row',
+      justifyContent: 'space-between',
+      alignItems: 'center'
+    } as ViewStyle,
 
-  ModalInputFocused: {
-    borderColor: isDark ? colors.palette.blue111 : colors.palette.blue67
-  } as ViewStyle,
+    ModalInputFocused: {
+      borderColor: isDark ? colors.palette.blue111 : colors.palette.blue67
+    } as ViewStyle,
 
-  FlexCardsContainer: {
-    flexDirection: 'row',
-    alignItems: 'flex-end',
-    justifyContent: isDark ? 'center' : 'space-evenly'
-  } as ViewStyle,
+    FlexCardsContainer: {
+      flexDirection: 'row',
+      alignItems: 'flex-end',
+      justifyContent: isDark ? 'center' : 'space-evenly'
+    } as ViewStyle,
 
-  NewTagContainerHeaderOpen: {
-    justifyContent: 'flex-start'
-  } as ViewStyle,
+    NewTagContainerHeaderOpen: {
+      justifyContent: 'flex-start'
+    } as ViewStyle,
 
-  NewTagContainerHeader: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
-    marginVertical: isDark ? 0 : 8,
-    justifyContent: isDark ? 'center' : 'flex-start'
-  } as ViewStyle,
+    NewTagContainerHeader: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: 8,
+      marginVertical: isDark ? 0 : 8,
+      justifyContent: isDark ? 'center' : 'flex-start'
+    } as ViewStyle,
 
-  IconContainer: {
-    flexDirection: 'row',
-    justifyContent: 'center',
-    alignItems: 'center',
-    gap: 8
-  },
+    IconContainer: {
+      flexDirection: 'row',
+      justifyContent: 'center',
+      alignItems: 'center',
+      gap: 8
+    },
 
-  DateContainer: {
-    flexDirection: 'row',
-    justifyContent: 'center',
-    alignItems: 'center',
-    gap: 4
-  },
-  placeHolderStyles: {
-    fontWeight: '500',
-    fontSize: 14
-  },
-  IconStyle: {
-    height: 20,
-    width: 20
-  },
+    DateContainer: {
+      flexDirection: 'row',
+      justifyContent: 'center',
+      alignItems: 'center',
+      gap: 4
+    },
+    placeHolderStyles: {
+      fontWeight: '500',
+      fontSize: 14
+    },
+    IconStyle: {
+      height: 20,
+      width: 20
+    },
 
-  copyIcon: {
-    width: 12,
-    height: 20,
-    color: colors.palette.gre7A7
-  },
+    copyIcon: {
+      width: 12,
+      height: 20,
+      color: colors.palette.gre7A7
+    },
 
-  touchableContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 4
-  },
-  CardsView: {
-    alignItems: 'center',
-    gap: 16
-  } as ViewStyle,
+    touchableContainer: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: 4
+    },
+    CardsView: {
+      alignItems: 'center',
+      gap: 16
+    } as ViewStyle,
 
-  DoubleCardsView: {
-    gap: 14
-  } as ViewStyle,
+    DoubleCardsView: {
+      gap: 14
+    } as ViewStyle,
 
-  TripleCardsView: {
-    gap: 20
-  } as ViewStyle,
+    TripleCardsView: {
+      gap: 20
+    } as ViewStyle,
 
-  AmountSectionIcon: {
-    width: 24,
-    height: 24
-  } as ImageStyle,
+    AmountSectionIcon: {
+      width: 24,
+      height: 24
+    } as ImageStyle,
 
-  ReplayButtonIcon: {
-    width: 20,
-    height: 20
-  } as ImageStyle,
+    ReplayButtonIcon: {
+      width: 20,
+      height: 20
+    } as ImageStyle,
 
-  CustomStyles: {
-    marginBottom: 16
-  } as ViewStyle,
+    CustomStyles: {
+      marginBottom: 16
+    } as ViewStyle,
 
-  CopyIcon: {
-    marginLeft: 4
-  } as ViewStyle,
+    CopyIcon: {
+      marginLeft: 4
+    } as ViewStyle,
 
-  HandId: {
-    fontSize: 11,
-    lineHeight: 13,
-    fontWeight: '500',
-    color: colors.palette.black212
-  } as TextStyle,
+    HandId: {
+      fontSize: 11,
+      lineHeight: 13,
+      fontWeight: '500',
+      color: colors.palette.black212
+    } as TextStyle,
 
-  Date: {
-    fontSize: 10,
-    lineHeight: 13,
-    fontWeight: '400',
-    color: colors.palette.grey909
-  } as TextStyle,
+    Date: {
+      fontSize: 10,
+      lineHeight: 13,
+      fontWeight: '400',
+      color: colors.palette.grey909
+    } as TextStyle,
 
-  DividerContainer: {
-    overflow: 'hidden',
-    height: 2,
-    marginVertical: 16
-  } as ViewStyle,
+    DividerContainer: {
+      overflow: 'hidden',
+      height: 2,
+      marginVertical: 16
+    } as ViewStyle,
 
-  DashedDivider: {
-    borderStyle: 'dashed',
-    borderWidth: 0.5,
-    borderColor: colors.palette.greyD3D
-  } as ViewStyle,
+    DashedDivider: {
+      borderStyle: 'dashed',
+      borderWidth: 0.5,
+      borderColor: colors.palette.greyD3D
+    } as ViewStyle,
 
-  Label: {
-    fontWeight: '600',
-    fontSize: 12,
-    lineHeight: 14,
-    color: colors.palette.grey373
-  },
+    Label: {
+      fontWeight: '600',
+      fontSize: 12,
+      lineHeight: 14,
+      color: colors.palette.grey373
+    },
 
-  GradientLine: {
-    width: 0.5,
-    height: 65
-  } as ViewStyle,
+    GradientLine: {
+      width: 0.5,
+      height: 65
+    } as ViewStyle,
 
-  CardMargin: {} as ViewStyle,
+    CardMargin: {} as ViewStyle,
 
-  HandPlayButton: {
-    height: 32,
-    borderRadius: 8,
-    borderColor: colors.palette.white,
-    backgroundColor: colors.palette.blue100,
-    justifyContent: 'center',
-    alignItems: 'center',
-    paddingHorizontal: 16,
-    paddingVertical: 4,
-    flexDirection: 'row'
-  } as ViewStyle,
+    HandPlayButton: {
+      height: 32,
+      borderRadius: 8,
+      borderColor: colors.palette.white,
+      backgroundColor: colors.palette.blue100,
+      justifyContent: 'center',
+      alignItems: 'center',
+      paddingHorizontal: 16,
+      paddingVertical: 4,
+      flexDirection: 'row'
+    } as ViewStyle,
 
-  DisabledHandReplayStyle: {
-    opacity: 0.5
-  },
+    DisabledHandReplayStyle: {
+      opacity: 0.5
+    },
 
-  ReplayText: {
-    color: colors.palette.white,
-    marginLeft: 4,
-    fontSize: 12
-  } as TextStyle,
+    ReplayText: {
+      color: colors.palette.white,
+      marginLeft: 4,
+      fontSize: 12
+    } as TextStyle,
 
-  SplashText: {
-    textAlign: 'center',
-    color: colors.palette.brown432,
-    fontSize: 10
-  } as TextStyle,
+    SplashText: {
+      textAlign: 'center',
+      color: colors.palette.brown432,
+      fontSize: 10
+    } as TextStyle,
 
-  SplashTextAmount: {} as TextStyle,
+    SplashTextAmount: {} as TextStyle,
 
-  VerticalDivider: {
-    height: 24,
-    width: 1,
-    borderRadius: 20,
-    backgroundColor: colors.palette.greyE9E
-  } as ViewStyle,
+    VerticalDivider: {
+      height: 24,
+      width: 1,
+      borderRadius: 20,
+      backgroundColor: colors.palette.greyE9E
+    } as ViewStyle,
 
-  HeaderContainer: {
-    flexDirection: 'row',
-    gap: 8,
-    paddingHorizontal: 16,
-    paddingVertical: 8,
-    borderRadius: 16,
-    backgroundColor: colors.palette.greyF2
-  } as ViewStyle,
+    HeaderContainer: {
+      flexDirection: 'row',
+      gap: 8,
+      paddingHorizontal: 16,
+      paddingVertical: 8,
+      borderRadius: 16,
+      backgroundColor: colors.palette.greyF2
+    } as ViewStyle,
 
-  SplashContainer: {
-    paddingHorizontal: 4,
-    backgroundColor: colors.palette.yellowED,
-    borderRadius: 4,
-    borderWidth: 0.5,
-    borderColor: colors.palette.brown432,
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 2
-  } as ViewStyle,
+    SplashContainer: {
+      paddingHorizontal: 4,
+      backgroundColor: colors.palette.yellowED,
+      borderRadius: 4,
+      borderWidth: 0.5,
+      borderColor: colors.palette.brown432,
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: 2
+    } as ViewStyle,
 
-  SplashAmount: {
-    fontSize: 10,
-    fontWeight: '700',
-    color: colors.palette.brown763
-  } as TextStyle,
+    SplashAmount: {
+      fontSize: 10,
+      fontWeight: '700',
+      color: colors.palette.brown763
+    } as TextStyle,
 
-  MainInfo: {
-    padding: 16,
-    elevation: 2
-  } as ViewStyle,
+    MainInfo: {
+      padding: 16,
+      elevation: 2
+    } as ViewStyle,
 
-  TagIcon: {
-    height: 20,
-    width: 20
-  } as ImageStyle,
+    TagIcon: {
+      height: 20,
+      width: 20
+    } as ImageStyle,
 
-  ModalHeader: {
-    flexDirection: 'row',
-    justifyContent: isDark ? 'center' : 'flex-start',
-    alignItems: 'center',
-    gap: 4
-  },
+    ModalHeader: {
+      flexDirection: 'row',
+      justifyContent: isDark ? 'center' : 'flex-start',
+      alignItems: 'center',
+      gap: 4
+    },
 
-  ModalContainer: {
-    flex: 1,
-    backgroundColor: colors.palette.black05,
-    justifyContent: 'flex-end',
-    alignItems: 'center'
-  },
+    Backdrop: {
+      ...StyleSheet.absoluteFillObject
+    },
 
-  ModalContent: {
-    backgroundColor: isDark ? colors.palette.backgroundBlue : colors.palette.white,
-    width: '100%',
-    padding: 20,
-    flexDirection: 'column',
-    gap: 20,
-    borderTopLeftRadius: 16,
-    borderTopRightRadius: 16
-  },
+    ModalContainer: {
+      flex: 1,
+      backgroundColor: colors.palette.black05,
+      justifyContent: 'flex-end',
+      alignItems: 'center'
+    },
 
-  ModalContentContainer: {
-    borderTopLeftRadius: 16,
-    borderTopRightRadius: 16,
-    backgroundColor: isDark ? colors.palette.backgroundBlue : colors.palette.white,
-    width: '100%'
-  },
+    ModalContent: {
+      backgroundColor: isDark ? colors.palette.backgroundBlue : colors.palette.white,
+      width: '100%',
+      padding: 20,
+      flexDirection: 'column',
+      gap: 20,
+      borderTopLeftRadius: 16,
+      borderTopRightRadius: 16
+    },
 
-  ModalTitle: {
-    fontSize: 18,
-    fontWeight: 'bold',
-    color: isDark ? colors.palette.white : colors.palette.black
-  },
+    ModalContentContainer: {
+      borderTopLeftRadius: 16,
+      borderTopRightRadius: 16,
+      backgroundColor: isDark ? colors.palette.backgroundBlue : colors.palette.white,
+      width: '100%'
+    },
 
-  TagAndNewTagContainer: {
-    backgroundColor: isDark ? colors.palette.black1A1 : colors.palette.transparent,
-    borderRadius: isDark ? 16 : 0
-  } as ViewStyle,
+    ModalTitle: {
+      fontSize: 18,
+      fontWeight: 'bold',
+      color: isDark ? colors.palette.white : colors.palette.black
+    },
 
-  TagsContainer: {
-    flexDirection: 'row',
-    gap: 8,
-    flexWrap: 'wrap',
-    backgroundColor: isDark ? colors.palette.black252 : colors.palette.white,
-    padding: isDark ? 16 : 0,
-    borderRadius: isDark ? 16 : 0
-  },
+    TagAndNewTagContainer: {
+      backgroundColor: isDark ? colors.palette.black1A1 : colors.palette.transparent,
+      borderRadius: isDark ? 16 : 0
+    } as ViewStyle,
 
-  TagHolder: {
-    justifyContent: 'center',
-    alignItems: 'center',
-    borderRadius: 8,
-    padding: 8,
-    borderWidth: isDark ? 0 : 1,
-    width: 'auto',
-    color: colors.palette.grey909,
-    borderColor: isDark ? colors.palette.transparent : colors.palette.greyE9E,
-    backgroundColor: isDark ? colors.palette.backgroundBlue : colors.palette.white
-  },
+    TagsContainer: {
+      flexDirection: 'row',
+      gap: 8,
+      flexWrap: 'wrap',
+      backgroundColor: isDark ? colors.palette.black252 : colors.palette.white,
+      padding: isDark ? 16 : 0,
+      borderRadius: isDark ? 16 : 0
+    },
 
-  TagText: {
-    fontSize: 12,
-    color: isDark ? colors.palette.grayBE : colors.palette.grey909
-  },
+    TagHolder: {
+      justifyContent: 'center',
+      alignItems: 'center',
+      borderRadius: 8,
+      padding: 8,
+      borderWidth: isDark ? 0 : 1,
+      width: 'auto',
+      color: colors.palette.grey909,
+      borderColor: isDark ? colors.palette.transparent : colors.palette.greyE9E,
+      backgroundColor: isDark ? colors.palette.backgroundBlue : colors.palette.white
+    },
 
-  SelectedTagText: {
-    fontSize: 12,
-    fontWeight: isDark ? '400' : '500',
-    color: isDark ? colors.palette.white : colors.palette.blue04
-  },
+    TagText: {
+      fontSize: 12,
+      color: isDark ? colors.palette.grayBE : colors.palette.grey909
+    },
 
-  CrossIcon: {
-    color: isDark ? colors.palette.white : colors.palette.blue04
-  },
+    SelectedTagText: {
+      fontSize: 12,
+      fontWeight: isDark ? '400' : '500',
+      color: isDark ? colors.palette.white : colors.palette.blue04
+    },
 
-  TagHolderSelected: {
-    flexDirection: 'row',
-    justifyContent: 'center',
-    alignItems: 'center',
-    gap: 4,
-    backgroundColor: isDark ? colors.palette.transparent : colors.palette.blueF4,
-    borderColor: isDark ? colors.palette.white : colors.palette.blue04,
-    borderWidth: 1,
-    height: 32,
-    borderRadius: 8,
-    paddingHorizontal: Device.horizontalScale(8)
-  },
+    CrossIcon: {
+      color: isDark ? colors.palette.white : colors.palette.blue04
+    },
 
-  NewTagContainer: {
-    flexDirection: 'column',
-    padding: isDark ? 16 : 0
-  },
+    TagHolderSelected: {
+      flexDirection: 'row',
+      justifyContent: 'center',
+      alignItems: 'center',
+      gap: 4,
+      backgroundColor: isDark ? colors.palette.transparent : colors.palette.blueF4,
+      borderColor: isDark ? colors.palette.white : colors.palette.blue04,
+      borderWidth: 1,
+      height: 32,
+      borderRadius: 8,
+      paddingHorizontal: Device.horizontalScale(8)
+    },
 
-  NewTagHeading: {
-    fontSize: 16,
-    fontWeight: '500',
-    color: isDark ? colors.palette.white :  colors.palette.blue04,
-    fontStyle: 'normal',
-    lineHeight: 24
-  },
+    NewTagContainer: {
+      flexDirection: 'column',
+      padding: isDark ? 16 : 0
+    },
 
-  ModalInput: {
-    borderWidth: 1,
-    borderColor: isDark ? colors.palette.blue111 : colors.palette.greyCC,
-    padding: 12,
-    marginBottom: 8,
-    borderRadius: 8,
-    color: isDark ? colors.palette.white : colors.palette.blue04,
-    marginTop: isDark ? 12 : 0,
-    backgroundColor: isDark ? colors.palette.blue111 : colors.palette.transparent,
-    fontSize: 14
-  },
+    NewTagHeading: {
+      fontSize: 16,
+      fontWeight: '500',
+      color: isDark ? colors.palette.white : colors.palette.blue04,
+      fontStyle: 'normal',
+      lineHeight: 24
+    },
 
-  ModalButtonContainer: {
-    marginTop: 8,
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    width: '100%',
-    paddingTop: isDark ? 0 : 8,
-    paddingHorizontal: 16,
-    paddingBottom: Device.insetBottom / 2 + 16
-  },
+    ModalInput: {
+      borderWidth: 1,
+      borderColor: isDark ? colors.palette.blue111 : colors.palette.greyCC,
+      padding: 12,
+      marginBottom: 8,
+      borderRadius: 8,
+      color: isDark ? colors.palette.white : colors.palette.blue04,
+      marginTop: isDark ? 12 : 0,
+      backgroundColor: isDark ? colors.palette.blue111 : colors.palette.transparent,
+      fontSize: 14
+    },
 
-  TagLengthText: {
-    alignSelf: 'flex-end',
-    color: isDark ? colors.palette.white : colors.palette.black,
-    fontSize: 10
-  },
+    ModalButtonContainer: {
+      marginTop: 8,
+      flexDirection: 'row',
+      justifyContent: 'space-between',
+      width: '100%',
+      paddingTop: isDark ? 0 : 8,
+      paddingHorizontal: 16,
+      paddingBottom: Device.insetBottom / 2 + 16
+    },
 
-  ModalButton: {
-    flex: 1,
-    backgroundColor: isDark ? colors.palette.green0F : colors.palette.blue04,
-    paddingVertical: 12,
-    paddingHorizontal: 20,
-    borderRadius: 8,
-    marginLeft: 12,
-    height: 48,
-    borderColor: colors.palette.blue04
-  },
+    TagLengthText: {
+      alignSelf: 'flex-end',
+      color: isDark ? colors.palette.white : colors.palette.black,
+      fontSize: 10
+    },
 
-  disabledModalButton: {
-    flex: 1,
-    backgroundColor: isDark ? colors.palette.green0F : colors.palette.greyE9E,
-    paddingVertical: 12,
-    paddingHorizontal: 20,
-    borderRadius: 8,
-    marginLeft: 12,
-    height: 48,
-    opacity: isDark ? 0.6 : 1
-  },
+    ModalButton: {
+      flex: 1,
+      backgroundColor: isDark ? colors.palette.green0F : colors.palette.blue04,
+      paddingVertical: 12,
+      paddingHorizontal: 20,
+      borderRadius: 8,
+      marginLeft: 12,
+      height: 48,
+      borderColor: colors.palette.blue04
+    },
 
-  EditModal: {
-    flex: 1,
-    backgroundColor: isDark ? colors.palette.black1A1 : colors.palette.white,
-    paddingVertical: 12,
-    paddingHorizontal: 20,
-    borderRadius: 8,
-    height: 48,
-    borderWidth: 1,
-    color: isDark ? colors.palette.white : colors.palette.blue04,
-    borderColor: isDark ? colors.palette.black1A1 : colors.palette.blue04
-  },
+    disabledModalButton: {
+      flex: 1,
+      backgroundColor: isDark ? colors.palette.green0F : colors.palette.greyE9E,
+      paddingVertical: 12,
+      paddingHorizontal: 20,
+      borderRadius: 8,
+      marginLeft: 12,
+      height: 48,
+      opacity: isDark ? 0.6 : 1
+    },
 
-  BtnCancel: {
-    fontSize: 16,
-    textAlign: 'center',
-    color: isDark ? colors.palette.white : colors.palette.blue04,
-    borderColor: isDark ? colors.palette.white : colors.palette.blue04
-  },
+    EditModal: {
+      flex: 1,
+      backgroundColor: isDark ? colors.palette.black1A1 : colors.palette.white,
+      paddingVertical: 12,
+      paddingHorizontal: 20,
+      borderRadius: 8,
+      height: 48,
+      borderWidth: 1,
+      color: isDark ? colors.palette.white : colors.palette.blue04,
+      borderColor: isDark ? colors.palette.black1A1 : colors.palette.blue04
+    },
 
-  btnDelete: {
-    color: colors.palette.white,
-    fontSize: 16,
-    textAlign: 'center'
-  },
+    BtnCancel: {
+      fontSize: 16,
+      textAlign: 'center',
+      color: isDark ? colors.palette.white : colors.palette.blue04,
+      borderColor: isDark ? colors.palette.white : colors.palette.blue04
+    },
 
-  ModalButtonText: {
-    color: colors.palette.white,
-    fontSize: 16,
-    textAlign: 'center'
-  },
-  disabledModalButtonText: {
-    color: isDark ? colors.palette.white : colors.palette.black,
-    fontSize: 16,
-    textAlign: 'center',
-    fontWeight: '500'
-  }
-})
+    btnDelete: {
+      color: colors.palette.white,
+      fontSize: 16,
+      textAlign: 'center'
+    },
+
+    ModalButtonText: {
+      color: colors.palette.white,
+      fontSize: 16,
+      textAlign: 'center'
+    },
+    disabledModalButtonText: {
+      color: isDark ? colors.palette.white : colors.palette.black,
+      fontSize: 16,
+      textAlign: 'center',
+      fontWeight: '500'
+    }
+  })

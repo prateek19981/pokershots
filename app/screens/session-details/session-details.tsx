@@ -262,7 +262,7 @@ export const SessionDetails: React.FC = () => {
     setIsEVchartClicked(data)
   }
 
-  const onClickExpanded = (value, isEvChart) => {
+  const onClickExpanded = (value, isEvChart, graphType, isBBToggled) => {
     navigation.navigate(ScreensMap.FullScreenChart.name, {
       sessionId: updatedSessionData?.session_id,
       tournamentId: updatedSessionData?.tournament_id || tounamentSessionId,
@@ -272,6 +272,7 @@ export const SessionDetails: React.FC = () => {
       isTournament,
       handsCount: totalHandsCount || 0,
       setIsExpanded,
+      isBBToggled,
       shouldShowHandsLabel: true,
       isEVchartClicked: isEvChart,
       onClickShrink,

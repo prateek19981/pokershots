@@ -51,7 +51,7 @@ export const HandInfo: React.FC<IHandInfo> = (props) => {
     })
     return result?.msg as HandInfoDetailsResponse
   }
-  console.log({isRival})
+  console.log({ isRival })
 
   const onUpdateIsEditingTag = () => {
     setEditingTag(false)
@@ -134,7 +134,12 @@ export const HandInfo: React.FC<IHandInfo> = (props) => {
         intent: 'analyze_hand',
         intentParams: {
           initialUrl: '/v1/ask-baazi/stream-request',
-          paramsToPass: { hand_id: handData?.handId, user_id: AppConfig.userId, model_type: 'bedrock', is_rival_hand: isRival }
+          paramsToPass: {
+            hand_id: handData?.handId || handData?.hand_id,
+            user_id: AppConfig.userId,
+            model_type: 'bedrock',
+            is_rival_hand: isRival
+          }
         },
         selectedGameType,
         type: CHAT_TYPE.TEXT
@@ -156,13 +161,11 @@ export const HandInfo: React.FC<IHandInfo> = (props) => {
           style={[styles.Button, styles.ReplayHandButtonContainer, isTournament && styles.DisabledHandReplayStyle]}
           onPress={handleHandReplay}
         >
-          {fetchingReplayerData
-            ? (
-              <ActivityIndicator size={'small'} />
-            )
-            : (
-              <Icon name={'play-circle'} size={20} color={colors.palette.white} />
-            )}
+          {fetchingReplayerData ? (
+            <ActivityIndicator size={'small'} />
+          ) : (
+            <Icon name={'play-circle'} size={20} color={colors.palette.white} />
+          )}
           <Text style={styles.ReplayHandTitle}>Replay Hand</Text>
         </CustomTouchableOpacity>
       </View>

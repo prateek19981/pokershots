@@ -14,6 +14,10 @@ export const styles = StyleSheet.create({
     width: isWeb ? 360 : '100%'
   } as ViewStyle,
 
+  Backdrop: {
+    ...StyleSheet.absoluteFillObject
+  },
+
   ModalContent: {
     backgroundColor: colors.palette.white,
     width: '100%',

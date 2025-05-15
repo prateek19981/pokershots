@@ -79,8 +79,8 @@ export interface TournamentSessionsResponse {
   data: TournamentSessionsData
 }
 export interface TournamentSessionsData {
-  rec_count: number
-  record: TournamentRecord[]
+  total_records: number
+  records: TournamentRecord[]
 }
 
 export interface TournamentRecord {
