@@ -187,8 +187,8 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
     const result = await Api.getTournamentSessions({
       start_date: filters.startDate ?? preFillFilters.startDate,
       end_date: filters.endDate ?? preFillFilters.endDate,
-      user_id: 4253662,
-      sortkey: AppConfig.userId,
+      user_id: AppConfig.userId,
+      sortkey: sortKey,
       from: pageParam,
       size: 10,
       stakes,
