@@ -187,8 +187,8 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
     const result = await Api.getTournamentSessions({
       start_date: filters.startDate ?? preFillFilters.startDate,
       end_date: filters.endDate ?? preFillFilters.endDate,
-      user_id: 4253662,
-      sortkey: AppConfig.userId,
+      user_id: AppConfig.userId,
+      sortkey: sortKey,
       from: pageParam,
       size: 10,
       stakes,
@@ -246,10 +246,11 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
     return baseFilters.map((filter) =>
       filter.key === 'custom'
         ? {
-          ...filter,
-          title: `${moment(preFillFilters.startDate)?.format('DD MMM\' YY')} - ${moment(preFillFilters.endDate).isSame(moment(), 'day') ? 'Today' : moment(preFillFilters.endDate)?.format('DD MMM\' YY')
+            ...filter,
+            title: `${moment(preFillFilters.startDate)?.format("DD MMM' YY")} - ${
+              moment(preFillFilters.endDate).isSame(moment(), 'day') ? 'Today' : moment(preFillFilters.endDate)?.format("DD MMM' YY")
             }`
-        }
+          }
         : filter
     )
   }, [preFillFilters])
@@ -353,10 +354,7 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
           <CustomFlashList
             data={gameSessionData?.filter(Boolean)}
             renderItem={({ item: sessionItem, index }) => (
-              <View
-                key={index}
-                style={styles.ListComponent}
-              >
+              <View key={index} style={styles.ListComponent}>
                 <SessionListingCard
                   data={sessionItem}
                   isTournament={isTournament}
@@ -366,13 +364,16 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
             )}
             keyExtractor={(_, index) => index.toString()}
             showsVerticalScrollIndicator={false}
-            ListEmptyComponent={isSessionsLoading
-              ? <ListShimmerCardLoader />
-              : <View style={styles.EmptyListContainer}>
-                <EmptyMessage message="No Session Found" />
-              </View>}
+            ListEmptyComponent={
+              isSessionsLoading ? (
+                <ListShimmerCardLoader />
+              ) : (
+                <View style={styles.EmptyListContainer}>
+                  <EmptyMessage message="No Session Found" />
+                </View>
+              )
+            }
           />
-
         )
 
       default:
@@ -380,21 +381,19 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
     }
   }
 
-  const HomeDetailComponent = isLoading
-    ? (
-      <ShimmerCardLoader />
-    )
-    : (
-      <HomeDetailCard
-        showTimePlayed={false}
-        infoBoxes={sessionsInfoBoxData}
-        showHomeDetailsContainer={false}
-        customHomeDetailCardStyle={styles.Padding}
-        boxContainerStyle={{ flex: 1 }}
-        shouldShowHeader={true}
-        handleInfoClick={handleInfoClick}
-      />
-    )
+  const HomeDetailComponent = isLoading ? (
+    <ShimmerCardLoader />
+  ) : (
+    <HomeDetailCard
+      showTimePlayed={false}
+      infoBoxes={sessionsInfoBoxData}
+      showHomeDetailsContainer={false}
+      customHomeDetailCardStyle={styles.Padding}
+      boxContainerStyle={{ flex: 1 }}
+      shouldShowHeader={true}
+      handleInfoClick={handleInfoClick}
+    />
+  )
 
   const renderFooterComponent = useCallback(() => {
     if (isSessionsLoading || isTournamentSessionsLoading) {
