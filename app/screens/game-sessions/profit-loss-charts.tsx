@@ -32,6 +32,7 @@ export const ProfitLossChart = ({
   graphType,
   screenName = '',
   filterName = '',
+  isBBToggled = false,
   tooltipLabelKey = '',
   isSessionDetails = false
 }: {
@@ -49,6 +50,7 @@ export const ProfitLossChart = ({
   isEvChartData?: boolean
   isEVchartClicked?: boolean
   sessionEndTime?: number
+  isBBToggled?: boolean
   graphType?: string
   screenName?: string
   filterName?: string
@@ -59,11 +61,8 @@ export const ProfitLossChart = ({
   const [type, switchType] = useState<keyof typeof ButtonTypes>(graphType || ButtonTypes.sessions)
   const [isEvChart, setIsEvChart] = useState(isEvChartData || isEVchartClicked)
 
-  console.log(type, 'TYPE of button', graphType, isTournament)
-
   const isShowTypeButton = !sessionId
   const fetchProfitLossData = async (): Promise<ProfitLossResponse> => {
-    console.log(type, 'TYPE OF GRAPH inside api call', graphType)
     const payload = {
       user_id: AppConfig.userId,
       start_date: startDate,
@@ -89,13 +88,14 @@ export const ProfitLossChart = ({
     const result = await Api.getProfitLossTournaments(payload)
     return result?.msg as ProfitLossResponse
   }
-  const getXTitle = (type) => {
-    const handsCountTitleText = handsCount ? `Hands (${handsCount})` : ''
+  const getXTitle = (count) => {
+    const graphTypeTitle = graphType || type
+    const handsCountTitleText = graphTypeTitle === 'hands' ? `Hands (${count})` : ''
     if (isHands) {
       return handsCountTitleText
     }
-    if (type == 'sessions') {
-      return `Sessions (${sessionCount})`
+    if (graphTypeTitle == 'sessions') {
+      return `Sessions (${count})`
     } else {
       return handsCountTitleText
     }
@@ -111,13 +111,16 @@ export const ProfitLossChart = ({
   }, [startDate, endDate])
 
   const { data: profitLossData, isLoading } = useQuery<ProfitLossResponse>({
-    queryKey: [`cashgame-profit-loss-${startDate}-${endDate}-${type}-${isBB}-${sessionId}-${tournamentId}-${isEvChart}-${isTournament}`],
+    queryKey: [
+      `cashgame-profit-loss-${startDate}-${endDate}-${type}-${graphType}-${isBB}-${sessionId}-${tournamentId}-${isEvChart}-${isTournament}`
+    ],
     queryFn: isTournament ? fetchProfitLossDataTournament : fetchProfitLossData
   })
 
   const isEmptyData = useMemo(() => profitLossData?.labels?.length === 0, [profitLossData])
   const average = useMemo(() => profitLossData?.avgProfitLoss, [profitLossData])
   const totalProfitLoss = useMemo(() => profitLossData?.formattedSumProfitLoss, [profitLossData])
+  const totalGraphPoints = useMemo(() => profitLossData?.points_count, [profitLossData]) || 0
 
   const isWinning = totalProfitLoss > 0 || parseInt(totalProfitLoss, 10) > 0
 
@@ -157,7 +160,7 @@ export const ProfitLossChart = ({
       </Text>
       <CustomTouchableOpacity
         onPress={() => {
-          onHandleExpand(!isExpanded, isEvChart, type)
+          onHandleExpand(!isExpanded, isEvChart, graphType || type, isBB)
           createGAEvent(GA_EVENT_NAMES.EXPAND_EV_CHART_BUTTON_CLICKED, {
             filterValue: !isExpanded,
             screenName: screenName || (isTournament ? GA_SCREEN_NAMES.TOURNAMENTS : GA_SCREEN_NAMES.CASH_GAME)
@@ -241,9 +244,9 @@ export const ProfitLossChart = ({
             withShadow={true}
             yAxisPrefix={isBB ? 'BB' : '₹'}
             customChartStyle={styles.chartContainer}
-            xTitle={getXTitle(type)}
+            xTitle={getXTitle(totalGraphPoints)}
             yTitle="y title"
-            sessionCount={sessionCount || handsCount}
+            sessionCount={totalGraphPoints}
             isLoading={isLoading}
             customHeader={ChartHeader}
             average={average}

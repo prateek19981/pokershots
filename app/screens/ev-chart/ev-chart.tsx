@@ -173,9 +173,9 @@ export const EvChartsScreen: React.FC<IEVChart> = ({ route }) => {
       start_date: filters.startDate,
       end_date: filters.endDate,
       user_id: AppConfig.userId,
-      from: 0,
-      size: 10,
       sortkey: sortKey,
+      from: pageParam,
+      size: 10,
       stakes,
       gameType,
       order
@@ -210,8 +210,8 @@ export const EvChartsScreen: React.FC<IEVChart> = ({ route }) => {
     queryKey: [`tournament-sessions-${filters.startDate}-${filters.endDate}`, JSON.stringify(filterParams)],
     queryFn: ({ pageParam = 0 }) => fetchTournamentSessions({ pageParam }),
     getNextPageParam: (lastPage, allPages) => {
-      const totalCount = lastPage?.rec_count
-      const nextOffset = allPages?.flatMap((page) => page?.record).length
+      const totalCount = lastPage?.total_records
+      const nextOffset = allPages?.flatMap((page) => page?.records).length
       return nextOffset < totalCount ? nextOffset : undefined
     },
     initialPageParam: 0,
@@ -294,14 +294,14 @@ export const EvChartsScreen: React.FC<IEVChart> = ({ route }) => {
 
   const gameSessionData = useMemo(() => {
     if (isTournament) {
-      return tournamentSessionsList?.pages[0] || []
+      return tournamentSessionsList?.pages?.flatMap((page) => page?.records) || []
     }
     return gameSessionsList?.pages?.flatMap((page) => page?.records) || []
   }, [isTournament, tournamentSessionsList, gameSessionsList])
 
   const totalSessionsCount = useMemo(() => {
     if (isTournament) {
-      return tournamentSessionsList?.pages[0]?.length || 0
+      return tournamentSessionsList?.pages[0]?.total_records || 0
     }
     return gameSessionsList?.pages?.[0]?.sessionCount || 0
   }, [isTournament, tournamentSessionsList, gameSessionsList])

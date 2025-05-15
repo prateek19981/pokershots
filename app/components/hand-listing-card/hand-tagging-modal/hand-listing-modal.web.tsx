@@ -73,6 +73,7 @@ export const HandTaggingModal: React.FC<IHandTaggingModalProps> = (props: IHandT
 
   const handleCancelEdit = () => {
     onUpdateIsEditingTag()
+    setOpenInput(false)
     setNewTag('')
   }
 
@@ -86,6 +87,7 @@ export const HandTaggingModal: React.FC<IHandTaggingModalProps> = (props: IHandT
     }
     const result = await Api.createUpdateUserTag(payload)
     onUpdateIsEditingTag()
+    setOpenInput(false)
     setNewTag('')
     onSaveBookmark(handId, selectedTags.length !== 0)
     return result?.msg as SaveTagResponse
@@ -99,6 +101,8 @@ export const HandTaggingModal: React.FC<IHandTaggingModalProps> = (props: IHandT
     },
     onError: (e) => {
       setErrorMessage(e?.message)
+      setOpenInput(false)
+      setNewTag('')
       onUpdateIsTagCreationErrorModalVisible()
       onUpdateIsEditingTag()
     }

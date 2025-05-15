@@ -18,6 +18,7 @@ export const FullScreenChart = (props) => {
     tournamentId = '',
     isEvChartData = false,
     isEVchartClicked = false,
+    isBBToggled,
     onClickShrink,
     sessionEndTime,
     graphType,
@@ -48,6 +49,7 @@ export const FullScreenChart = (props) => {
         onHandleExpand={onClickExpand}
         isExpanded={true}
         isEvChartData={isEvChartData}
+        isBBToggled={isBBToggled}
         isEVchartClicked={isEVchartClicked}
         sessionEndTime={sessionEndTime}
         graphType={graphType}
