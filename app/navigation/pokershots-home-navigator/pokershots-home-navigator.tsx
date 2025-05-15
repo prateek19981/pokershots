@@ -81,13 +81,11 @@ export const PokerShotsHomeNavigator = (props) => {
             state: () => {
               if (key !== selectedTab) {
                 setSelectedTab(key)
+                const tabIndex = key?.includes('CASH_GAME') ? 0 : 1
+                onTabChanged?.(tabIndex)
               }
             },
-            tabPress: (data) => {
-              const selectedTabKey = data?.target
-              // CASH_GAME is key for cash game
-              const tabIndex = selectedTabKey?.includes('CASH_GAME') ? 0 : 1
-              onTabChanged?.(tabIndex)
+            tabPress: () => {
               createGAEvent(GA_EVENT_NAMES.TAB_CLICKED, {
                 filterName: GA_FILTER_NAME.CASH_GAMES_TOURNAMENT_TAB,
                 filterValue: key,

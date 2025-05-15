@@ -1,24 +1,25 @@
 import { colors } from '@poker-shots/theme'
-import { Device } from '@poker-shots/utils'
+import { Device, getIsWeb } from '@poker-shots/utils'
 import { StyleSheet } from 'react-native'
 import { isWeb } from 'react-native-reanimated/src/reanimated2/PlatformChecker.ts'
 
 export const HEADER_HEIGHT = (Device.isIOS ? 44 : 50) + Device.statusBarHeight
 const CONTAINER_HEIGHT = HEADER_HEIGHT + (Device.isWeb ? 165 : Device.verticalScale(40)) + 36 + 16
+const SENSEI_BANNER_ASPECT_RATIO = 1.3235294118
 // Stylesheet
 export const styles = StyleSheet.create({
   Container: {
     flex: 1,
     backgroundColor: colors.palette.white,
     borderTopLeftRadius: Device.isWeb ? 10 : 0,
-    paddingBottom: 32
+    paddingBottom: 24
   },
 
   background: {
-    width: '100%',
+    width: isWeb() ? 360 : '100%', // 360 width from figma
     minHeight: CONTAINER_HEIGHT,
     backgroundColor: colors.palette.white,
-    height: isWeb() ? 212 : 272
+    height: isWeb() ? 360 / SENSEI_BANNER_ASPECT_RATIO : Device.screenWidth / SENSEI_BANNER_ASPECT_RATIO
   },
 
   card: {
@@ -131,5 +132,12 @@ export const styles = StyleSheet.create({
     bottom: 44,
     left: 44,
     right: 44
+  },
+  circles: {
+    width: 150,
+    height: 150,
+    position: 'absolute',
+    top: getIsWeb() ? 150 : 165,
+    left: getIsWeb() ? 220 : 250
   }
 })

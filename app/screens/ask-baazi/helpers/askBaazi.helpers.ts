@@ -87,7 +87,13 @@ export const generateMessagesToAdd = async ({
     if (urlToCall === '/v2/sensei/analyze-tag-hands') {
       setSelectedTag(apiResponse?.response?.data?.title)
       setShowChatbotHandHistoryModal(true)
-      return selectedProps ? [selectedProps] : []
+      if (selectedProps) {
+        if (streamedDataMessage) {
+          return [streamedDataMessage, selectedProps]
+        }
+        return [selectedProps]
+      }
+      return []
     }
 
     let chatMessage
