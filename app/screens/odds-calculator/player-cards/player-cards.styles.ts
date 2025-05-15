@@ -86,10 +86,7 @@ export const styles = StyleSheet.create({
     paddingTop: Device.verticalScale(2),
     paddingHorizontal: 2 * Device.tableScale,
     borderTopWidth: 1,
-    borderColor: colors.palette.grey4B4B,
-    // marginBottom: 10
-    borderWidth: 1,
-    borderColor: 'red'
+    borderColor: colors.palette.grey4B4B
   } as ViewStyle,
 
   StatContainer: {

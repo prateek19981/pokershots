@@ -2,7 +2,7 @@ import { Device } from '@baazi-games/rn-utils-device'
 import React, { FC, ForwardedRef, forwardRef, Fragment, JSX, memo, Ref, useEffect, useImperativeHandle, useRef, useState } from 'react'
 import { FlexStyle, I18nManager, Modal, StyleProp, StyleSheet, View, ViewStyle } from 'react-native'
 import { colors } from '../../theme'
-import { delay } from '../../utils'
+import { delay, getIsWeb } from '../../utils'
 import { CustomSafeAreaAssets } from '../custom-safe-area-view'
 
 import getTooltipCoordinate, { getElementVisibleWidth } from '../../utils/getTooltipCoordinate'
@@ -157,8 +157,8 @@ export const Tooltip: FC<TooltipProps> = memo(
 
         return StyleSheet.flatten([
           {
-            [I18nManager.isRTL ? 'right' : 'left']: x,
-            top: y,
+            [I18nManager.isRTL ? 'right' : 'left']: isExpanded && !getIsWeb() ? x - 50 : x,
+            top: isExpanded && !getIsWeb() ? y - 30 : y,
             width,
             height: tooltipHeight,
             backgroundColor
