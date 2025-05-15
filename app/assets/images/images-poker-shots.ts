@@ -68,7 +68,7 @@ export const STATIC_IMAGE_CONFIG_BASE_URL = `${config.STATIC_IMAGE_CONFIG_BASE_U
 
 export const remoteImageMap: Record<ImageType, { uri: string } | null> = {
   splash_icon: getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/splash-the-pot/splash-icon.webp`),
-  profile_bg: getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/profile-header/profile-bg.webp`),
+  profile_bg: getSource(require('../images/home/profile-bg.webp')),
   sensei_banner: getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/sensei-header/sensai_banner_without_circle.webp`),
   sensei_circles: getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/sensei-header/Sensei_elemt circle.webp`),
 
