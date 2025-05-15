@@ -25,6 +25,12 @@ export const styles = StyleSheet.create({
     gap: 15
   } as ViewStyle,
 
+  clearButton: {
+    padding: 4,
+    justifyContent: 'center',
+    alignItems: 'center'
+  } as ViewStyle,
+
   SearchPlaceholder: {
     color: colors.palette.white
   } as TextStyle,
