@@ -132,12 +132,13 @@ export const AskBaaziScreen: React.FC<Props> = ({
   return (
     <View style={styles.Container}>
       {i === 0 ? (
-        <View>
+        <View style={{ width: '100%' }}>
           <CustomTouchableOpacity
             style={[
               { position: 'absolute', zIndex: 99999999, top: 50, left: 12 },
               getIsWeb() && { transform: [{ rotate: '270deg' }, { translateX: 184 }, { translateY: 148 }], right: 10, padding: 10 }
             ]}
+            onPress={goBack}
           >
             {handInfo && (
               <ScreenHeader
@@ -168,21 +169,40 @@ export const AskBaaziScreen: React.FC<Props> = ({
             />
           </CustomTouchableOpacity>
           {!handInfo && (
-            <View style={{ borderBottomEndRadius: 16 }}>
-              <ImageBackground source={getImage('sensei_banner')} style={styles.background} resizeMode="cover">
-                <ImageBackground source={getImage('sensei_circles')} style={styles.circles} resizeMode="contain">
-                  <PlatformLottieView
-                    source={require('../../assets/animations/sensei.json')}
-                    autoPlay
-                    style={
-                      !getIsWeb()
-                        ? { width: 65, height: 65, position: 'absolute', top: 43, right: 42, zIndex: 99999 }
-                        : { width: 65, height: 65, position: 'absolute', top: 43, right: 42, zIndex: 99999 }
-                    }
-                  />
+            <>
+              <View style={{ 
+                width: '100%', 
+                borderBottomLeftRadius: 30,
+                borderBottomRightRadius: 30,
+                overflow: 'hidden'
+              }}>
+                <ImageBackground 
+                  source={getImage('sensei_banner')} 
+                  style={styles.background} 
+                  resizeMode="cover"
+                  imageStyle={{ borderBottomLeftRadius: 30, borderBottomRightRadius: 30 }}
+                >
+                  <ImageBackground 
+                    source={getImage('sensei_circles')} 
+                    style={styles.circles} 
+                    resizeMode="contain"
+                  >
+                    <PlatformLottieView
+                      source={require('../../assets/animations/sensei.json')}
+                      autoPlay
+                      style={{
+                        width: 65,
+                        height: 65,
+                        position: 'absolute',
+                        top: 43,
+                        right: 42,
+                        zIndex: 99999
+                      }}
+                    />
+                  </ImageBackground>
                 </ImageBackground>
-              </ImageBackground>
-            </View>
+              </View>
+            </>
           )}
         </View>
       ) : (
