@@ -37,7 +37,8 @@ export const styles = StyleSheet.create({
 
   SearchInput: {
     fontSize: 14,
-    color: colors.palette.white
+    color: colors.palette.white,
+    flex: 1
   } as ViewStyle,
 
   EmptyContainer: {
@@ -48,8 +49,9 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   ListContainer: {
-    flexGrow: 1,
-    backgroundColor: colors.palette.white
+    flex: 1,
+    backgroundColor: colors.palette.white,
+    position: 'relative'
   } as ViewStyle,
 
   InnerList: {

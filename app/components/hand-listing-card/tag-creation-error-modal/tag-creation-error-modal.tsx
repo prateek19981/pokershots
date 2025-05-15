@@ -1,6 +1,6 @@
 // Library
 import React from 'react'
-import { Text, View, Modal } from 'react-native'
+import { Text, View, Modal, TouchableWithoutFeedback } from 'react-native'
 import { CustomTouchableOpacity } from '../../custom-touchable-opacity'
 import { useNavigation } from '@react-navigation/native'
 import { Api, AppConfig } from '@poker-shots/services'
@@ -70,8 +70,11 @@ export const TagCreationErrorModal: React.FC<TagCreationErrorModalProps> = (prop
   }
 
   return (
-    <Modal visible={!!isTagCreationErrorModalVisible} animationType="slide" transparent onRequestClose={handleClose}>
+    <Modal visible={!!isTagCreationErrorModalVisible} transparent onRequestClose={handleClose}>
       <View style={styles.ModalContainer}>
+        <TouchableWithoutFeedback onPress={handleClose}>
+          <View style={styles.Backdrop} />
+        </TouchableWithoutFeedback>
         <View style={styles.ModalContent}>
           {!isDarkTheme ? (
             <View style={styles.ModalHeader}>

@@ -25,7 +25,7 @@ export const styles = StyleSheet.create({
 
   fullScreenContainer: {
     width: Device.screenHeight - 30,
-    marginTop: 32
+    marginTop: 16
   },
   header: {
     flexDirection: 'row',

@@ -1,7 +1,7 @@
 import React, { ReactElement, useCallback, useMemo, useState } from 'react'
-import { View, Text } from 'react-native'
+import { View, Text, FlatList } from 'react-native'
 import { styles } from './session-details.style'
-import { ScreenHeader, SessionListingCard, CustomFlashList, HandListingCard, CustomTouchableOpacity } from '@poker-shots/components'
+import { ScreenHeader, SessionListingCard, CustomFlashList, HandListingCard, CustomTouchableOpacity, EmptyMessage } from '@poker-shots/components'
 import { Api, AppConfig } from '@poker-shots/services'
 import { useInfiniteQuery } from '@tanstack/react-query'
 import { HandDetailsResponse, HandRecord } from './session-details.prop'
@@ -262,7 +262,7 @@ export const SessionDetails: React.FC = () => {
     setIsEVchartClicked(data)
   }
 
-  const onClickExpanded = (value, isEvChart) => {
+  const onClickExpanded = (value, isEvChart, graphType, isBBToggled) => {
     navigation.navigate(ScreensMap.FullScreenChart.name, {
       sessionId: updatedSessionData?.session_id,
       tournamentId: updatedSessionData?.tournament_id || tounamentSessionId,
@@ -272,6 +272,7 @@ export const SessionDetails: React.FC = () => {
       isTournament,
       handsCount: totalHandsCount || 0,
       setIsExpanded,
+      isBBToggled,
       shouldShowHandsLabel: true,
       isEVchartClicked: isEvChart,
       onClickShrink,
@@ -321,23 +322,20 @@ export const SessionDetails: React.FC = () => {
 
       case 'stickyHeader':
         return (
-          <>
-            <ListHeader count={totalHandsCount} />
-          </>
+          <ListHeader count={totalHandsCount} />
         )
 
       case 'hands':
         return (
-          <View>
-            {handsListData?.map((sessionItem, index) => {
+          <CustomFlashList
+            data={handsListData}
+            renderItem={({ item: sessionItem, index }) => {
               if (!sessionItem) return null
-
               const handData = transformHandData(sessionItem)
-
               return (
                 <View
                   key={index}
-                  style={[styles.HandListItem, index === handsListData.length - 1 && !isDataLoading && styles.LastItemContainer]}
+                  style={styles.HandListItem}
                 >
                   <HandListingCard
                     data={handData}
@@ -349,8 +347,15 @@ export const SessionDetails: React.FC = () => {
                   />
                 </View>
               )
-            })}
-          </View>
+            }}
+            keyExtractor={(item, index) => `${item?.handId}_${index}`}
+            contentContainerStyle={styles.ListComponent}
+            ListEmptyComponent={isHandsListLoading
+              ? <ListShimmerCardLoader />
+              : <View style={styles.EmptyListContainer}>
+                <EmptyMessage message="No Hands Found" />
+              </View>}
+          />
         )
 
       default:
@@ -359,17 +364,13 @@ export const SessionDetails: React.FC = () => {
   }
 
   const HandsListingContainer = (
-    <CustomFlashList
-      estimatedItemSize={HAND_SESSION_ITEM_HEIGHT}
-      // data={handsListData}
+    <FlatList
       data={[{ type: 'header' }, { type: 'stickyHeader' }, { type: 'hands' }]}
-      // renderItem={renderHandItem(handsListData, isDataLoading)}
       renderItem={renderItem}
       onEndReached={onEndReachedHandListing}
       onEndReachedThreshold={0.5}
       keyExtractor={(item, index): string => `${item?._index}_${index}`}
       contentContainerStyle={styles.FlatListContainer}
-      // ListHeaderComponent={renderListHeaderComponents}
       stickyHeaderIndices={[1]}
       nestedScrollEnabled={true}
       ListEmptyComponent={renderEmptyComponent}

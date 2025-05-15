@@ -30,6 +30,7 @@ interface CustomInfoBoxProps {
   boxContainerStyle?: StyleProp<ViewStyle>
   shouldShowHeader?: boolean
   handleInfoClick?: any
+  shouldShowInfoIcon?: boolean
 }
 
 const InfoBoxItem = (props: InfoBoxItemInterface) => {

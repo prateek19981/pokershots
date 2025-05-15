@@ -79,14 +79,13 @@ export const useDateRangeStore = create<IDateRangeDetails>()(
 )
 
 export const DateRangeSelector = () => {
-  const { startDate, setStartDateAndRemoveEndDate, endDate, isOpen, closeDateSelector, displayedDate, applyFilter, resetDate } = useDateRangeStore()
-  const { resetFilter } = useFilterSortingStore()
+  const { startDate, setStartDateAndRemoveEndDate, endDate, isOpen, closeDateSelector, displayedDate, applyFilter, resetDate } =
+    useDateRangeStore()
 
   const onDateChange = (range: Partial<IDateRangeDetails>) => {
     if (startDate && endDate && range.startDate) {
       setStartDateAndRemoveEndDate(range.startDate)
     } else {
-      resetFilter()
       applyFilter(range)
     }
   }

@@ -2,7 +2,7 @@ import { Device } from '@baazi-games/rn-utils-device'
 import React, { FC, ForwardedRef, forwardRef, Fragment, JSX, memo, Ref, useEffect, useImperativeHandle, useRef, useState } from 'react'
 import { FlexStyle, I18nManager, Modal, StyleProp, StyleSheet, View, ViewStyle } from 'react-native'
 import { colors } from '../../theme'
-import { delay } from '../../utils'
+import { delay, getIsWeb } from '../../utils'
 import { CustomSafeAreaAssets } from '../custom-safe-area-view'
 
 import getTooltipCoordinate, { getElementVisibleWidth } from '../../utils/getTooltipCoordinate'
@@ -37,7 +37,6 @@ interface TooltipProps {
   children: React.ReactNode
   ref?: Ref<TooltipRef>
   isExpanded?: boolean
-  tooltipLabelKey?: string
 }
 
 export const Tooltip: FC<TooltipProps> = memo(
@@ -65,9 +64,7 @@ export const Tooltip: FC<TooltipProps> = memo(
       onClose,
       onOpen,
       statusBarTranslucent,
-      direction = 'auto',
-      isExpanded = false,
-      tooltipLabelKey
+      isExpanded = false
     } = props
 
     const Triangle = ({ style, isDown }): JSX.Element => (
@@ -131,31 +128,20 @@ export const Tooltip: FC<TooltipProps> = memo(
 
     const getTooltipStyle = (): ViewStyle => {
       if (elementHeight > 0 || elementWidth > 0) {
-        // Ensure height is a number
-        const tooltipHeight = typeof height === 'number' ? height : 100 // fallback to 150 if not a number
-
-        const spaceBelow = Device.screenHeight - (yOffset + elementHeight)
         const spaceAbove = yOffset
+        const spaceBelow = Device.screenHeight - (yOffset + elementHeight)
+        const tooltipHeight = typeof height === 'number' ? 167 : 40
         let tooltipDirection: 'up' | 'down' = 'down'
-        if (direction === 'auto') {
-          // Check if text would be truncated at bottom
-          const wouldBeTruncated = spaceBelow < tooltipHeight
 
-          if (wouldBeTruncated && spaceAbove >= tooltipHeight) {
-            tooltipDirection = 'up'
-          } else if (spaceBelow >= tooltipHeight && spaceBelow >= 150) {
-            tooltipDirection = 'down'
-          } else if (spaceAbove >= tooltipHeight) {
-            tooltipDirection = 'up'
-          } else {
-            // Not enough space either way, pick the side with more space
-            tooltipDirection = spaceBelow > spaceAbove ? 'down' : 'up'
-          }
-        } else {
-          tooltipDirection = direction as 'up' | 'down'
+        if (spaceBelow < tooltipHeight && spaceAbove > spaceBelow) {
+          tooltipDirection = 'up'
         }
 
-        let { x, y } = getTooltipCoordinate(
+        if (isExpanded) {
+          tooltipDirection = 'down'
+        }
+
+        const { x, y } = getTooltipCoordinate(
           xOffset,
           yOffset,
           elementWidth,
@@ -168,38 +154,13 @@ export const Tooltip: FC<TooltipProps> = memo(
           tooltipDirection
         )
 
-        // Adjust y position based on direction
-        if (tooltipDirection === 'up') {
-          y = y - tooltipHeight - elementHeight - 70
-        }
-
-        // Clamp y so tooltip never goes off the screen
-        y = Math.max(0, Math.min(y, Device.screenHeight - tooltipHeight))
-
-        const isUpward = tooltipDirection === 'up' ? 20 : 0
-
-        const isGameSession =
-          tooltipLabelKey === 'game_session' || (tooltipLabelKey === 'session_detail' && !isExpanded)
-            ? 270
-            : tooltipLabelKey === 'game_session' || (tooltipLabelKey === 'session_detail' && isExpanded)
-            ? 150
-            : 0
-        const isExpandedWithSessionDetail =
-          tooltipLabelKey === 'game_session' || (tooltipLabelKey === 'session_detail' && isExpanded) ? -105 : isExpanded ? 165 : x
-
-        const top = isExpanded ? y - 40 : y + isUpward
-        const left = isExpandedWithSessionDetail
-
         return StyleSheet.flatten([
           {
-            position: 'absolute',
-            [I18nManager.isRTL ? 'right' : 'left']: x,
-            top,
-            left: left + isGameSession,
+            [I18nManager.isRTL ? 'right' : 'left']: isExpanded && !getIsWeb() ? x - 50 : x,
+            top: isExpanded && !getIsWeb() ? y - 30 : y,
             width,
             height: tooltipHeight,
-            backgroundColor,
-            zIndex: 9999
+            backgroundColor
           },
           styles.ContainerDefaultStyle,
           containerStyle
@@ -219,12 +180,16 @@ export const Tooltip: FC<TooltipProps> = memo(
         const expandedGraphTop = pastMiddleLine ? topWithPastMiddleLine * 1.117 : topWithoutPastMiddleLine * 0.9045
         const expandedGraphHorizintalStyle = horizontalStyle * 0.9518
 
+        if (isExpanded) {
+          return <></>
+        }
+
         return (
           <View
             style={[
               {
                 ...styles.DefaultAbsoluteStyle,
-                zIndex: Device.isAndroid ? 0 : 10,
+                zIndex: Device.isAndroid ? 10 : 10,
                 top: isExpanded ? expandedGraphTop : topStyle,
                 [I18nManager.isRTL ? 'right' : 'left']: isExpanded ? expandedGraphHorizintalStyle : horizontalStyle
               },
@@ -249,7 +214,6 @@ export const Tooltip: FC<TooltipProps> = memo(
       if (tooltipStyle) {
         return (
           <View>
-            {/* {renderHighlightedButton()} */}
             {withPointer && renderPointer(tooltipStyle.top)}
             <View style={[tooltipStyle, isExpanded && styles.ExpandIconStyle]}>{popover}</View>
           </View>

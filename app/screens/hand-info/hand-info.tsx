@@ -36,7 +36,7 @@ interface IHandInfo {
 
 export const HandInfo: React.FC<IHandInfo> = (props) => {
   const { route = null, info = null, screenName = '' } = props
-  const { handData, selectedGameType, isTournament } = route?.params || info || {}
+  const { handData, selectedGameType, isTournament, isRival } = route?.params || info || {}
 
   const [replayerData, setReplayerData] = useState({})
   const [fetchingReplayerData, setFetchingReplayerData] = useState(false)
@@ -51,6 +51,7 @@ export const HandInfo: React.FC<IHandInfo> = (props) => {
     })
     return result?.msg as HandInfoDetailsResponse
   }
+  console.log({ isRival })
 
   const onUpdateIsEditingTag = () => {
     setEditingTag(false)
@@ -133,7 +134,12 @@ export const HandInfo: React.FC<IHandInfo> = (props) => {
         intent: 'analyze_hand',
         intentParams: {
           initialUrl: '/v1/ask-baazi/stream-request',
-          paramsToPass: { hand_id: handData?.handId, user_id: AppConfig.userId, model_type: 'bedrock' }
+          paramsToPass: {
+            hand_id: handData?.handId || handData?.hand_id,
+            user_id: AppConfig.userId,
+            model_type: 'bedrock',
+            is_rival_hand: isRival
+          }
         },
         selectedGameType,
         type: CHAT_TYPE.TEXT

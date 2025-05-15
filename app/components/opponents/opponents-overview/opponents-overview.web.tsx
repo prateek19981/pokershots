@@ -67,6 +67,7 @@ export const OpponentsOverview = (props: OpponentsOverviewProps) => {
         showTimePlayed={false}
         customHomeDetailCardStyle={webStyles.Padding}
         isWeb={isWeb}
+        shouldShowInfoIcon={false}
       />
       {opponentCount ? <Text style={webStyles.Title}>{listTitle}</Text> : null}
     </>

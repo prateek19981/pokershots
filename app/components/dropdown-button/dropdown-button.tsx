@@ -28,6 +28,7 @@ interface AnimatedDropdownButtonProps {
   applyFilter?: (filter: { [key: string]: any }) => void
   selectedType?: any
   CustomHeight?: any
+  CustomMargin?: any
 }
 
 const customProps = {
@@ -47,7 +48,8 @@ export const DropdownButton = (props: AnimatedDropdownButtonProps) => {
     applyFilter = null,
     selectedType,
     CustomHeight,
-    customDropDownStyles = {}
+    customDropDownStyles = {},
+    CustomButtonStyle = {}
   } = props
   const [form, setForm] = useState<any>(cloneDeep(filterDetails))
   const [isSelected, setIsSelected] = useState(false)
@@ -103,7 +105,10 @@ export const DropdownButton = (props: AnimatedDropdownButtonProps) => {
       onOpen={() => setIsSelected(true)}
       isExpanded={false}
     >
-      <View key={'button-' + index} style={[styles.ButtonBorder, styles.ButtonBorderNormal, styles.ButtonBorderSelected]}>
+      <View
+        key={'button-' + index}
+        style={[styles.ButtonBorder, styles.ButtonBorderNormal, styles.ButtonBorderSelected, CustomButtonStyle]}
+      >
         {icon ? <CustomImage source={icon} style={[styles.FilterIconStyle, iconStyle]} /> : null}
         <Text style={styles.TableButtonTitleSelected}>{displayTitle}</Text>
         <View style={{ transform: [{ rotate: isSelected ? '180deg' : '0deg' }] }}>

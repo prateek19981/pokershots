@@ -1,7 +1,7 @@
 import React, { useCallback, useRef, useEffect, useState, JSX } from 'react'
 import { View, TextInput, ActivityIndicator } from 'react-native'
 import { styles } from './search-and-compare.styles'
-import { ScreenHeader, CustomFlashList, SearchListingCard, NetworkError } from '@poker-shots/components'
+import { ScreenHeader, CustomFlashList, SearchListingCard, NetworkError, CustomTouchableOpacity } from '@poker-shots/components'
 import { debounce, SearchListingProps } from '@poker-shots/utils'
 import { Api } from '@poker-shots/services'
 import Icon from '@expo/vector-icons/EvilIcons'
@@ -72,6 +72,7 @@ export const SearchAndCompare = (): JSX.Element => {
           placeholderTextColor={colors.palette.greyE9E}
           selectionColor={colors.palette.greyE9E}
           onChangeText={(text) => debouncedSearch(text)}
+          clearButtonMode="while-editing"
         />
       </View>
     </View>
@@ -100,7 +101,7 @@ export const SearchAndCompare = (): JSX.Element => {
   if (isError && !data) return <NetworkError onRetry={refetch} />
   return (
     <View style={styles.Container}>
-      <ScreenHeader title="Search and Compare" />
+      <ScreenHeader title="Search Opponent" />
       {renderSearchComponent()}
       <View style={styles.ListContainer}>
         <CustomFlashList

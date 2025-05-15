@@ -1,20 +1,18 @@
 import { colors, fonts } from '@poker-shots/theme'
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { Device, getIsWeb } from '@poker-shots/utils'
-import { HEADER_HEIGHT } from '../../components/screen-header/screen-header.styles'
 
 export const styles = StyleSheet.create({
   mainContainer: {
     backgroundColor: colors.palette.white,
-    height: '100%'
+    flex: 1
   },
   chartContainer: {
     backgroundColor: colors.palette.grayF9
   },
-  FlatListContainer: {
-    paddingBottom: 40,
-    position: 'relative',
-    top: 74
+  EmptyListContainer: {
+    paddingBottom: 16,
+    marginBottom: 16
   },
   DisabledFilterContainer: {
     opacity: 0.1,
@@ -75,20 +73,16 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   SessionsList: {
-    gap: 16
+    // gap: 16
   },
 
   ListComponent: {
-    paddingHorizontal: 16
+    paddingHorizontal: 16,
+    marginTop: 16
   } as ViewStyle,
 
-  LastItemContainer: {
-    marginBottom: 50,
-    paddingBottom: 100
-  },
-
   HeaderContainer: {
-    padding: Device.verticalScale(8),
+    paddingTop: Device.verticalScale(8),
     paddingHorizontal: 16,
     flexDirection: 'row',
     alignItems: 'center',
@@ -241,7 +235,8 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.grayF9
   },
   verticalHeader: {
-    width: Device.screenHeight
+    width: Device.screenHeight,
+    paddingVertical: 16
   },
 
   sessionDetailsHeader: {

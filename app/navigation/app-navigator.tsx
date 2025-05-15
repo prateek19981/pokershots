@@ -71,7 +71,7 @@ export const FloatingHelpButton = ({ marginBottom = 0, screenName = '', setShowC
   }
 
   return (
-    <View id="customview" style={handInfo && styles.handInfoVariant}>
+    <View id="customview">
       {!Device.isWeb && (
         <CustomTouchableOpacity style={[!handInfo && styles.helpButton, marginBottom]} onPress={handleOnpress} id="touchable">
           <View style={styles.helpButtonIcon} id="helpButton">
@@ -248,7 +248,7 @@ export const getPokerShotStack = (PokerStack): JSX.Element => {
 
   return (
     <>
-      <PokerStack.Screen name={ScreensMap.PokerShotHome.name} component={ScreensMap.PokerShotHome.component} />
+      {getIsWeb() && <PokerStack.Screen name={ScreensMap.PokerShotHome.name} component={ScreensMap.PokerShotHome.component} />}
       <PokerStack.Screen name={ScreensMap.EvChartsScreen.name} component={ScreensMap.EvChartsScreen.component} />
       <PokerStack.Screen name={ScreensMap.ChartsScreen.name} component={ScreensMap.ChartsScreen.component} />
       <PokerStack.Screen name={ScreensMap.GameSessions.name} component={ScreensMap.GameSessions.component} />
