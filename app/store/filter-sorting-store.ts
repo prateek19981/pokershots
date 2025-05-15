@@ -1,4 +1,4 @@
-import { create } from 'zustand'
+import { useState, useCallback } from 'react'
 import { SortByEnum } from '../components/sorting-filter-modal/sorting-filter-modal.presets'
 
 export const TOURNEY_STATUS = {
@@ -29,175 +29,98 @@ export const defaultFilterValues = {
   totalFilterCount: 0
 } as const
 
-export interface IFilterStateType {
-  isVisible: boolean
-  sortBy: SortByEnum
+export const useFilterSortingStore = () => {
+  const [state, setState] = useState({ ...defaultFilterValues })
 
-  gameTypeTexas: boolean
-  gameTypeSixPlo: boolean
-  gameTypeFivePlo: boolean
-  gameTypeFourPlo: boolean
-  gameTypeSuperHoldem: boolean
+  const showFilters = useCallback(() => {
+    setState((prev) => ({ ...prev, isVisible: true }))
+  }, [])
 
-  minBuyIn: number
-  maxBuyIn: number
+  const hideFilters = useCallback(() => {
+    setState((prev) => ({ ...prev, isVisible: false }))
+  }, [])
 
-  stakeLow: boolean
-  stakeMid: boolean
-  stakeHigh: boolean
+  const stakeCounter = useCallback(() => {
+    const { stakeLow, stakeMid, stakeHigh } = state
+    return [stakeLow, stakeMid, stakeHigh].filter(Boolean).length
+  }, [state])
 
-  totalFilterCount: 0
-}
+  const formatCounter = useCallback(() => {
+    const { gameTypeTexas, gameTypeSixPlo, gameTypeFivePlo, gameTypeFourPlo, gameTypeSuperHoldem } = state
+    return [gameTypeTexas, gameTypeSixPlo, gameTypeFivePlo, gameTypeFourPlo, gameTypeSuperHoldem].filter(Boolean).length
+  }, [state])
 
-export interface IFilterStoreType extends IFilterStateType {
-  showFilters: () => void
-  hideFilters: () => void
-  resetFilter: () => void
-  applyFilter: (filterData: { [key: string]: any }) => void
-  numberOfFilters: () => number
-  formatCounter: () => number
-  sortCounter: () => number
-  stakeCounter: () => number
-  getRequestParams: (isTournament: boolean) => { sortKey: string; order: string; gameType: string[]; stakes: string[] }
-}
+  const sortCounter = useCallback(() => {
+    const isSortByChanged = JSON.stringify(defaultFilterValues.sortBy) !== JSON.stringify(state.sortBy)
+    return isSortByChanged ? 1 : 0
+  }, [state.sortBy])
 
-export type SortingFilterType = typeof defaultFilterValues
+  const numberOfFilters = useCallback(() => stakeCounter() + formatCounter() + sortCounter(), [stakeCounter, formatCounter, sortCounter])
 
-export const useFilterSortingStore = create<IFilterStoreType>((set, get) => ({
-  // Initial State
-  ...defaultFilterValues,
+  const resetFilter = useCallback(() => {
+    setState({ ...defaultFilterValues })
+  }, [])
 
-  showFilters: () => {
-    set({
-      isVisible: true
-    })
-  },
+  const applyFilter = useCallback((filterData: { [key: string]: any }) => {
+    setState((prev) => ({ ...prev, ...filterData, isVisible: false }))
+  }, [])
 
-  hideFilters: () => {
-    set({
-      isVisible: false
-    })
-  },
+  const getRequestParams = useCallback(
+    (isTournament: boolean) => {
+      const stakes: string[] = []
+      let sortKey = ''
+      let order = ''
 
-  isFormatFilterEnabled: () => {
-    const {
-      gameTypeTexas,
-      gameTypeSixPlo,
-      gameTypeFivePlo,
-      gameTypeFourPlo,
-      gameTypeSuperHoldem
-    } = get()
-    return (
-      (gameTypeTexas ||
-        gameTypeSixPlo ||
-        gameTypeFivePlo ||
-        gameTypeFourPlo ||
-        gameTypeSuperHoldem)
-    )
-  },
+      const timeKey = isTournament ? 'tournament_start_time' : 'session_start_time'
+      const prizeKey = isTournament ? 'amount_won' : 'win_amount'
 
-  isStakeFilterEnabled: () => {
-    const { stakeLow,
-      stakeMid,
-      stakeHigh } = get()
-    return stakeLow ||
-      stakeMid ||
-      stakeHigh
-  },
+      if (state.stakeLow) stakes.push('1BB', '2BB', '5BB', '10BB', '25BB')
+      if (state.stakeMid) stakes.push('50BB', '100BB', '200BB')
+      if (state.stakeHigh) stakes.push('250BB', '500BB', '1000BB', '2000BB')
+      if (stakes.length === 0) stakes.push('all')
 
-  stakeCounter: () => {
-    const { stakeLow,
-      stakeMid,
-      stakeHigh } = get()
-    return [stakeLow,
-      stakeMid,
-      stakeHigh].filter(Boolean).length
-  },
+      switch (state.sortBy) {
+        case SortByEnum.TIME_DESCENDING:
+          sortKey = timeKey
+          order = 'desc'
+          break
+        case SortByEnum.TIME_ASCENDING:
+          sortKey = timeKey
+          order = 'asc'
+          break
+        case SortByEnum.PRIZE_HIGH_TO_LOW:
+          sortKey = prizeKey
+          order = 'desc'
+          break
+        case SortByEnum.PRIZE_LOW_TO_HIGH:
+          sortKey = prizeKey
+          order = 'asc'
+          break
+      }
 
-  formatCounter: () => {
-    const { gameTypeTexas,
-      gameTypeSixPlo,
-      gameTypeFivePlo,
-      gameTypeFourPlo,
-      gameTypeSuperHoldem } = get()
-    return [gameTypeTexas,
-      gameTypeSixPlo,
-      gameTypeFivePlo,
-      gameTypeFourPlo,
-      gameTypeSuperHoldem].filter(Boolean).length
-  },
+      const gameType: string[] = []
+      if (state.gameTypeTexas) gameType.push('1')
+      if (state.gameTypeSuperHoldem) gameType.push('21')
+      if (state.gameTypeFourPlo) gameType.push('2')
+      if (state.gameTypeFivePlo) gameType.push('17')
+      if (state.gameTypeSixPlo) gameType.push('20')
+      if (gameType.length === 0) gameType.push('all')
 
-  sortCounter: () => {
-    const {sortBy} = get()
-    const isSortBychanged = JSON.stringify(defaultFilterValues?.sortBy) !== JSON.stringify(sortBy)
-    return isSortBychanged ? 1 : 0
-  },
+      return { sortKey, order, gameType, stakes }
+    },
+    [state]
+  )
 
-  numberOfFilters: () => {
-    const { stakeCounter, formatCounter, sortCounter } = get()
-    return stakeCounter() + formatCounter() + sortCounter()
-  },
-
-  // Actions
-  resetFilter: () => set(defaultFilterValues),
-  applyFilter: (filterData: { [key: string]: any }) =>
-    set((state) => ({ ...state, ...filterData, isVisible: false })),
-
-  getRequestParams: (isTournament) => {
-    const filterSortingDetails = get()
-    const stakes: string[] = []
-    let sortKey = ''
-    let order = ''
-    const timeKey = isTournament ? 'tournament_start_time' : 'session_start_time'
-    const prizeKey =  isTournament ? 'amount_won' : 'win_amount'
-    if (filterSortingDetails.stakeLow) {
-      stakes.push('1BB', '2BB', '5BB', '10BB', '25BB')
-    }
-    if (filterSortingDetails.stakeMid) {
-      stakes.push('50BB', '100BB', '200BB')
-    }
-    if (filterSortingDetails.stakeHigh) {
-      stakes.push('250BB', '500BB', '1000BB', '2000BB')
-    }
-    if (stakes.length == 0) {
-      stakes.push('all')
-    }
-    if (filterSortingDetails.sortBy == SortByEnum.TIME_DESCENDING) {
-      order = 'desc'
-      sortKey = timeKey
-    }
-    if (filterSortingDetails.sortBy == SortByEnum.TIME_ASCENDING) {
-      order = 'asc'
-      sortKey = timeKey
-    }
-    if (filterSortingDetails.sortBy == SortByEnum.PRIZE_HIGH_TO_LOW) {
-      order = 'desc'
-      sortKey = prizeKey
-    }
-    if (filterSortingDetails.sortBy == SortByEnum.PRIZE_LOW_TO_HIGH) {
-      order = 'asc'
-      sortKey = prizeKey
-    }
-    const gameType: string[] = []
-    if (filterSortingDetails.gameTypeTexas) {
-      gameType.push('1')
-    }
-    if (filterSortingDetails.gameTypeSuperHoldem) {
-      gameType.push('21')
-    }
-    if (filterSortingDetails.gameTypeFourPlo) {
-      gameType.push('2')
-    }
-    if (filterSortingDetails.gameTypeFivePlo) {
-      gameType.push('17')
-    }
-    if (filterSortingDetails.gameTypeSixPlo) {
-      gameType.push('20')
-    }
-    if (gameType.length == 0) {
-      gameType.push('all')
-    }
-
-    return { sortKey, order, gameType, stakes }
+  return {
+    ...state,
+    showFilters,
+    hideFilters,
+    resetFilter,
+    applyFilter,
+    numberOfFilters,
+    stakeCounter,
+    formatCounter,
+    sortCounter,
+    getRequestParams
   }
-}))
+}

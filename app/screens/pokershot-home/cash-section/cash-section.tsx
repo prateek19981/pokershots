@@ -92,7 +92,6 @@ const CashComponentSectionComponent = (props: Props) => {
     ({ isTournament, isLast }: { isTournament: boolean; isLast?: boolean }) =>
       navigation.navigate(ScreensMap.GameSessions.name, {
         isTournament,
-        tournamentSummaryData,
         preFillFilters: isLast
           ? { ...lastSectionFilter, filterType: lastSectionFilter.filterType === ToggleConstants.last_week ? 'last_week' : 'custom' }
           : filters
@@ -267,7 +266,7 @@ const CashComponentSectionComponent = (props: Props) => {
         onScroll={scrollHandler}
         scrollEventThrottle={16}
         keyExtractor={(item, index) => `${index}_${item.label}`}
-        contentContainerStyle={{ paddingBottom: 100 }}
+        contentContainerStyle={{ paddingBottom: 150 }}
       />
     </View>
   )

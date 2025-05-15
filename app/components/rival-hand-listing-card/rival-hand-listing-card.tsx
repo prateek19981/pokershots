@@ -172,7 +172,7 @@ export const RivalHandsListingCard = (props: RivalHandsListingCardProps): JSX.El
 
   const navigateToHandInfo = () => {
     if (!isWeb) {
-      navigation.navigate(ScreensMap.HandInfoScreen.name, { handData: data, selectedGameType, screenName, isTournament })
+      navigation.navigate(ScreensMap.HandInfoScreen.name, { handData: data, selectedGameType, screenName, isTournament, isRival: true })
       createGAEvent(GA_EVENT_NAMES.HAND_CARD_CLICKED, { screenName })
     }
     return onHandleHandClick(data)

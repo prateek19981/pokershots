@@ -1,12 +1,12 @@
 import { CustomImage, CustomTouchableOpacity, EmptyMessage, ListShimmerCardLoader, LoaderView, ScreenHeader } from '@poker-shots/components'
 import React, { useCallback, useEffect, useState } from 'react'
-import { View, Text, TextInput, Modal, KeyboardAvoidingView, Platform } from 'react-native'
+import { View, Text, TextInput, Modal, KeyboardAvoidingView, Platform, TouchableWithoutFeedback } from 'react-native'
 import { EditTagResponse, Tag } from './edit-tags.props'
 import { Api, AppConfig } from '@poker-shots/services'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { getImage, SVGS } from '@poker-shots/assets'
 import { styles } from './edit-tags.style'
-import DraggableFlatList from 'react-native-draggable-flatlist'
+import DraggableFlatList, { ScaleDecorator } from 'react-native-draggable-flatlist'
 import { useNavigation } from '@react-navigation/native'
 import { AnalyzedTaggedHandsFilterResponse, GAME_TYPES } from '../analyse-tagged-hands/analyse-tagged-hands.props'
 import { colors } from '@poker-shots/theme'
@@ -213,6 +213,7 @@ export const EditTagsScreen: React.FC = (props) => {
   const renderItem = useCallback(({ item, index, drag }) => {
     const isInternalTag = item?.is_internal
     return (
+      <ScaleDecorator>
       <View key={index} style={styles.TagItem}>
         <View style={styles.TagNameContainer}>
           <CustomImage source={getImage(!isInternalTag ? 'tag_icon' : 'pb_logo')} resizeMode="contain" style={styles.TagIcon} />
@@ -238,6 +239,7 @@ export const EditTagsScreen: React.FC = (props) => {
           </CustomTouchableOpacity>
         </View>
       </View>
+    </ScaleDecorator>
     )
   }, [])
 
@@ -267,7 +269,7 @@ export const EditTagsScreen: React.FC = (props) => {
     <View style={styles.Container}>
       <View style={styles.DraggableContainer}>
         <ScreenHeader title={'Edit/Reorder Tags'} />
-        <View>
+        <View style={styles.Flex}>
           <DraggableFlatList
             data={draggableData || []}
             renderItem={renderItem}
@@ -277,6 +279,7 @@ export const EditTagsScreen: React.FC = (props) => {
             contentContainerStyle={styles.TagContainer}
             showsVerticalScrollIndicator={false}
             ListEmptyComponent={EmptyView}
+            bounces={false}
           />
         </View>
       </View>
@@ -297,8 +300,11 @@ export const EditTagsScreen: React.FC = (props) => {
       </View>
 
       {editingTag && (
-        <Modal visible={!!editingTag} animationType="slide" transparent>
+        <Modal visible={!!editingTag} transparent>
           <KeyboardAvoidingView style={styles.ModalContainer} behavior={platformBehaviour}>
+            <TouchableWithoutFeedback onPress={() => handleTagUpdates(null, 'cancel')}>
+              <View style={styles.Backdrop} />
+            </TouchableWithoutFeedback>
             <View style={styles.ModalContent}>
               <Text style={styles.ModalTitle}>Edit Your Tag</Text>
               <TextInput
@@ -325,8 +331,11 @@ export const EditTagsScreen: React.FC = (props) => {
       )}
 
       {deletingTag && (
-        <Modal visible={!!deletingTag} animationType="slide" transparent>
+        <Modal visible={!!deletingTag} transparent>
           <View style={styles.ModalContainer}>
+            <TouchableWithoutFeedback onPress={() => handleTagUpdates(null, 'cancel')}>
+              <View style={styles.Backdrop} />
+            </TouchableWithoutFeedback>
             <View style={styles.ModalContent}>
               <View style={styles.ModalDelete}>
                 <CustomImage source={getImage('delete_icon')} resizeMode="contain" style={styles.ConfirmDelete} />

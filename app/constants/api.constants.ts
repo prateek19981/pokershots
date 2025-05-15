@@ -37,7 +37,7 @@ export const API_PATH = {
   GET_STATS: '/v2/stats/',
   GET_OFP_STATS: '/v1/stats/open-face-poker',
   GET_TOURNAMENT_OVERVIEW: 'tournament/v1/overview',
-  GET_TOURNAMENT_SESSIONS: '/tournament/v3/tournamentdetails',
+  GET_TOURNAMENT_SESSIONS: '/tournament/v4/tournamentdetails',
   GET_TOURNAMENT_HAND_DETAIL: '/tournament/v1/tournamenthanddetails',
   GET_ODDS: '/tools/v1/poker-odds',
   GET_ANALYZED_TAGGED_HANDS_FILTERS: 'v2/analyze-tag-hands/filters',

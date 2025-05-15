@@ -36,10 +36,10 @@ import { ProfitLossChart } from './profit-loss-charts'
 import moment from 'moment'
 import { Device } from '@poker-shots/utils'
 import { Shadow } from 'react-native-shadow-2'
-import { HEADER_HEIGHT } from '../../components/screen-header/screen-header.styles'
 import { colors } from '@poker-shots/theme'
 import { createGAEvent, GA_EVENT_NAMES, GA_FILTER_NAME, GA_SCREEN_NAMES } from '../../utils/ga-events'
 import { SummaryBottomSheet } from './components/summaryBottomSheet'
+import { FlatList } from 'react-native'
 
 const INFO_BOX_WIDTH = (Device.screenWidth - 48) / 2
 const INFO_BOX_HEIGHT = 85
@@ -127,13 +127,13 @@ interface IGameSessions {
 }
 
 export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
-  const { isTournament, tournamentSummaryData, preFillFilters } = route?.params || {}
+  const { isTournament, preFillFilters } = route?.params || {}
   const filterSortingDetails = useFilterSortingStore()
   const navigation = useNavigation<NavigationType>()
   const [isEVchartClicked, setIsEVchartClicked] = useState(false)
   const [isDataLoading, setIsDataLoading] = useState(false)
   const [showSummaryBottomSheet, setShowSummaryBottomSheet] = useState(false)
-  const { filters, setFilterType, playerData, isLoading } = usePokerShotSummaryFilter({
+  const { filters, setFilterType, playerData, tournamentSummaryData, isLoading } = usePokerShotSummaryFilter({
     defaultSelection: preFillFilters.filterType,
     defaultStartDate: preFillFilters.startDate,
     defaultEndDate: preFillFilters.endDate
@@ -142,17 +142,19 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
 
   const [isExpanded, setIsExpanded] = useState(false)
 
-  const onClickExpanded = (value, isEvChart) => {
+  const onClickExpanded = (value, isEvChart, graphType, isBBToggled) => {
     navigation.navigate(ScreensMap.FullScreenChart.name, {
       startDate: filters.startDate,
       endDate: filters.endDate,
       isTournament,
       handsCount,
+      isBBToggled,
       totalSessionsCount,
       setIsExpanded,
       isEVchartClicked: isEvChart,
       onClickShrink,
       sessionEndTime,
+      graphType,
       tooltipLabelKey: 'game_session'
     })
     setIsExpanded(value)
@@ -176,6 +178,7 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
       limit: 10,
       ...filterParams
     })
+
     return result?.msg[0] as CashgameSessionsData
   }
 
@@ -184,10 +187,10 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
     const result = await Api.getTournamentSessions({
       start_date: filters.startDate ?? preFillFilters.startDate,
       end_date: filters.endDate ?? preFillFilters.endDate,
-      user_id: AppConfig.userId,
-      from: 0,
+      user_id: 4253662,
+      sortkey: AppConfig.userId,
+      from: pageParam,
       size: 10,
-      sortkey: sortKey,
       stakes,
       gameType,
       order
@@ -222,8 +225,8 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
     queryKey: [`tournament-sessions-${filters.startDate}-${filters.endDate}`, JSON.stringify(filterParams)],
     queryFn: ({ pageParam = 0 }) => fetchTournamentSessions({ pageParam }),
     getNextPageParam: (lastPage, allPages) => {
-      const totalCount = lastPage?.rec_count
-      const nextOffset = allPages?.flatMap((page) => page?.record).length
+      const totalCount = lastPage?.total_records
+      const nextOffset = allPages?.flatMap((page) => page?.records).length
       return nextOffset < totalCount ? nextOffset : undefined
     },
     initialPageParam: 0,
@@ -303,14 +306,14 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
 
   const gameSessionData = useMemo(() => {
     if (isTournament) {
-      return tournamentSessionsList?.pages[0] || []
+      return tournamentSessionsList?.pages?.flatMap((page) => page?.records) || []
     }
     return gameSessionsList?.pages?.flatMap((page) => page?.records) || []
   }, [isTournament, tournamentSessionsList, gameSessionsList])
 
   const totalSessionsCount = useMemo(() => {
     if (isTournament) {
-      return tournamentSessionsList?.pages[0]?.length || 0
+      return tournamentSessionsList?.pages[0]?.total_records || 0
     }
     return gameSessionsList?.pages?.[0]?.sessionCount || 0
   }, [isTournament, tournamentSessionsList, gameSessionsList])
@@ -348,27 +351,29 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
 
       case 'session':
         return (
-          <View style={styles.SessionsList}>
-            {!gameSessionData || gameSessionData.length === 0 || !gameSessionData[0] ? (
-              <View style={{ paddingBottom: 16, marginBottom: 40, position: 'relative', bottom: 45 }}>
-                {/* <Text style={{ color: colors.palette.gray90, fontSize: 16, border: '1px solid blue' }}>No Session Found</Text> */}
-                <EmptyMessage message="No Session Found" />
+          <CustomFlashList
+            data={gameSessionData?.filter(Boolean)}
+            renderItem={({ item: sessionItem, index }) => (
+              <View key={index} style={styles.ListComponent}>
+                <SessionListingCard
+                  data={sessionItem}
+                  isTournament={isTournament}
+                  onItemPresss={onSessionListItemPressed(sessionItem, filters, sessionEndTime)}
+                />
               </View>
-            ) : (
-              gameSessionData?.map((sessionItem, index) => (
-                <View
-                  key={index}
-                  style={[styles.ListComponent, index === gameSessionData.length - 1 && !isDataLoading && styles.LastItemContainer]}
-                >
-                  <SessionListingCard
-                    data={sessionItem}
-                    isTournament={isTournament}
-                    onItemPresss={onSessionListItemPressed(sessionItem, filters, sessionEndTime)}
-                  />
-                </View>
-              ))
             )}
-          </View>
+            keyExtractor={(_, index) => index.toString()}
+            showsVerticalScrollIndicator={false}
+            ListEmptyComponent={
+              isSessionsLoading ? (
+                <ListShimmerCardLoader />
+              ) : (
+                <View style={styles.EmptyListContainer}>
+                  <EmptyMessage message="No Session Found" />
+                </View>
+              )
+            }
+          />
         )
 
       default:
@@ -439,14 +444,12 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
           </View>
         </Shadow>
       </View>
-      <CustomFlashList
+      <FlatList
         data={[{ type: 'homeDetails' }, { type: 'stickyHeader' }, { type: 'session' }]}
         renderItem={renderItem}
-        estimatedItemSize={150}
         keyExtractor={(_, index) => index.toString()}
-        ItemSeparatorComponent={renderItemSeperator}
+        // ItemSeparatorComponent={renderItemSeperator}
         onEndReached={onEndReachedHandListing}
-        contentContainerStyle={styles.FlatListContainer}
         onEndReachedThreshold={0.5}
         nestedScrollEnabled={true}
         ListFooterComponent={renderFooterComponent}

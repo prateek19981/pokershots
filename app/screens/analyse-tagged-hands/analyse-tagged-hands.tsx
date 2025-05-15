@@ -1,5 +1,5 @@
 import React, { useState, useRef, useCallback, useMemo, useEffect } from 'react'
-import { View, Text } from 'react-native'
+import { View, Text, FlatList } from 'react-native'
 import {
   HandListingCard,
   CustomFlashList,
@@ -9,7 +9,8 @@ import {
   SortingModalButton,
   ListShimmerCardLoader,
   LoaderView,
-  ShimmerCardLoader
+  ShimmerCardLoader,
+  EmptyMessage
 } from '@poker-shots/components'
 import { styles, HAND_SESSION_ITEM_HEGHT, INFO_BOX_HEIGHT, INFO_BOX_WIDTH } from './analyse-tagged-hands.styles'
 import {
@@ -76,7 +77,7 @@ export const AnalyseTaggedHands = (props) => {
     setSelectedGameType,
     handleHandsData,
     handleHandsDataFetching,
-    activeTab,
+    tabKey,
     isWinnersSheetVisible,
     setIsWinnersSheetVisible,
     handleWinnerData
@@ -86,6 +87,7 @@ export const AnalyseTaggedHands = (props) => {
   const [selectedFilter, setSelectedFilter] = useState<string[]>([])
   const [isDataLoading, setIsDataLoading] = useState(false)
   const sortingModalRef = useRef(null)
+  const [filterVersion, setFilterVersion] = useState(0)
   const navigation = useNavigation()
 
   const isFilterChanged = JSON.stringify(selectedSortCategory) !== JSON.stringify('Latest to oldest')
@@ -95,7 +97,7 @@ export const AnalyseTaggedHands = (props) => {
     const payload = {
       user_id: AppConfig.userId,
       hand_type: selectedGameType === GAME_TYPES.CASH_GAME ? 'cash' : 'tour',
-      is_rival_hand: activeTab === 'rival_hands' ? true : false
+      is_rival_hand: tabKey === 'rival_hands' ? true : false
     }
     const result = await Api.getAnalyzedTaggedHandsFilters(payload)
     return result?.msg as AnalyzedTaggedHandsFilterResponse
@@ -110,7 +112,7 @@ export const AnalyseTaggedHands = (props) => {
         filter: selectedFilter[0],
         hand_type: selectedGameType === GAME_TYPES.CASH_GAME ? 'cash' : 'tour',
         offset: pageParam,
-        is_rival_hand: activeTab === 'rival_hands' ? true : false,
+        is_rival_hand: tabKey === 'rival_hands' ? true : false,
         ...sortingParams
       }
       const result = await Api.getAnalyzedTaggedHands(payload)
@@ -119,7 +121,7 @@ export const AnalyseTaggedHands = (props) => {
   }
 
   const { data, isLoading, isFetching } = useQuery<AnalyzedTaggedHandsFilterResponse>({
-    queryKey: [`analyzed-tagged-hands-filters-${selectedGameType}-${activeTab}`],
+    queryKey: [`analyzed-tagged-hands-filters-${selectedGameType}-${tabKey}`],
     queryFn: fetchAnalyzedTaggedHandsFilters
   })
 
@@ -138,7 +140,7 @@ export const AnalyseTaggedHands = (props) => {
     fetchNextPage,
     hasNextPage
   } = useInfiniteQuery<AnalyzedTaggedHandsResponse>({
-    queryKey: [`analyzed-tagged-hands-${selectedFilter}-${selectedSortCategory}-${selectedGameType}-${activeTab}`],
+    queryKey: [`analyzed-tagged-hands-${selectedFilter}-${selectedSortCategory}-${selectedGameType}-${tabKey}-${filterVersion}`],
     queryFn: ({ pageParam = 0 }) => fetchAnalyzedTaggedHands({ pageParam }),
     getNextPageParam: (lastPage) => lastPage?.nextOffset ?? undefined,
     initialPageParam: 0
@@ -154,7 +156,7 @@ export const AnalyseTaggedHands = (props) => {
   // const renderItem = useCallback(
   //   (tagsData, isTagsDataLoading) =>
   //     ({ item, index }): React.ReactElement => {
-  //       const isRivalHand = activeTab === 'rival_hands'
+  //       const isRivalHand = tabKey === 'rival_hands'
   //       const isLastItem = index === tagsData.length - 1
 
   //       if (!item) return <></>
@@ -171,7 +173,7 @@ export const AnalyseTaggedHands = (props) => {
   //               : undefined)
   //           }
   //         >
-  //           {activeTab !== 'rival_hands' ? (
+  //           {tabKey !== 'rival_hands' ? (
   //             <HandListingCard
   //               data={item}
   //               showHandPlayIcon={true}
@@ -194,7 +196,7 @@ export const AnalyseTaggedHands = (props) => {
   //         </View>
   //       )
   //     },
-  //   [activeTab]
+  //   [tabKey]
   // )
 
   const onSortingModalShow = useRef(() => {
@@ -229,13 +231,17 @@ export const AnalyseTaggedHands = (props) => {
 
   const renderListHeaderComponent = () => (
     <>
-      {activeTab !== 'rival_hands' ? (
-        isHandsLoading ? (
-          <ShimmerCardLoader />
-        ) : (
-          <CustomInfoBox infoBoxes={analyzedHandsInfoBoxData} customInfoBoxesContainerStyle={styles.InfoBoxContinerStyle} />
+      {tabKey !== 'rival_hands'
+        ? (
+          isHandsLoading
+            ? (
+              <ShimmerCardLoader />
+            )
+            : (
+              <CustomInfoBox infoBoxes={analyzedHandsInfoBoxData} customInfoBoxesContainerStyle={styles.InfoBoxContinerStyle} />
+            )
         )
-      ) : null}
+        : null}
     </>
   )
 
@@ -285,24 +291,23 @@ export const AnalyseTaggedHands = (props) => {
       case 'hands':
         return (
           <View style={styles.FlatListContainer}>
-            {getAnalyzedTaggedHandsData?.map((sessionItem, index) =>
-              !sessionItem ? (
-                <></>
-              ) : (
-                <View
-                  key={index}
-                  style={
-                    index === getAnalyzedTaggedHandsData.length - 1 &&
-                    (!isHandsLoading
-                      ? activeTab === 'rival_hands'
-                        ? styles.RivalLastItemContainer
-                        : styles.LastItemContainer
-                      : activeTab === 'rival_hands'
+            <CustomFlashList
+              data={getAnalyzedTaggedHandsData.filter(Boolean)}
+              renderItem={({ item: sessionItem, index }) => <View
+                key={index}
+                style={
+                  index === getAnalyzedTaggedHandsData.length - 1 &&
+                  (!isHandsLoading
+                    ? tabKey === 'rival_hands'
+                      ? styles.RivalLastItemContainer
+                      : styles.LastItemContainer
+                    : tabKey === 'rival_hands'
                       ? styles.RivalLastItemContainer
                       : undefined)
-                  }
-                >
-                  {activeTab !== 'rival_hands' ? (
+                }
+              >
+                {tabKey !== 'rival_hands'
+                  ? (
                     <HandListingCard
                       data={sessionItem}
                       showHandPlayIcon={selectedGameType === GAME_TYPES.CASH_GAME}
@@ -310,7 +315,8 @@ export const AnalyseTaggedHands = (props) => {
                       selectedGameType={selectedGameType}
                       screenName={GA_SCREEN_NAMES.ANALYSE_TAGGED_HANDS}
                     />
-                  ) : (
+                  )
+                  : (
                     <RivalHandsListingCard
                       data={sessionItem}
                       showHandPlayIcon={selectedGameType === GAME_TYPES.CASH_GAME}
@@ -322,9 +328,16 @@ export const AnalyseTaggedHands = (props) => {
                       handleWinnerData={handleWinnerData}
                     />
                   )}
-                </View>
-              )
-            )}
+              </View>}
+              keyExtractor={keyExtractor}
+              showsVerticalScrollIndicator={false}
+              showsHorizontalScrollIndicator={false}
+              ListEmptyComponent={isHandsLoading ? null : <View style={{ paddingBottom: 16, marginBottom: 16 }}>
+                {/* <Text style={{ color: colors.palette.gray90, fontSize: 16, border: '1px solid blue' }}>No Session Found</Text> */}
+                <EmptyMessage message="No Session Found" />
+              </View>}
+              onEndReachedThreshold={0.5}
+            />
           </View>
         )
 
@@ -340,6 +353,7 @@ export const AnalyseTaggedHands = (props) => {
       screenName: GA_SCREEN_NAMES.ANALYSE_TAGGED_HANDS
     })
     setSelectedFilter(filter)
+    setFilterVersion((prev) => prev + 1)
   }
 
   return (
@@ -347,27 +361,27 @@ export const AnalyseTaggedHands = (props) => {
       <View style={styles.Container}>
         {/* <ScreenHeader title={AnalyseTaggedHandsStatic.screenHeaderTitle} rightComponent={<ScreenHeaderRightComponent />} /> */}
         <View style={styles.FilterContainer}>
-          {isLoading ? (
-            <LoaderView />
-          ) : (
-            <FilterComponent
-              filterItems={transformAnalyzedTaggedHandsFilters}
-              activeFilter={selectedFilter[0]}
-              onSelect={onFilterChange}
-              onGameTypeChange={updateGameType}
-              selectedGameType={selectedGameType}
-            />
-          )}
+          {isLoading
+            ? (
+              <LoaderView />
+            )
+            : (
+              <FilterComponent
+                filterItems={transformAnalyzedTaggedHandsFilters}
+                activeFilter={selectedFilter[0]}
+                onSelect={onFilterChange}
+                onGameTypeChange={updateGameType}
+                selectedGameType={selectedGameType}
+              />
+            )}
         </View>
-        <CustomFlashList
-          estimatedItemSize={HAND_SESSION_ITEM_HEGHT}
+        <FlatList
           data={[{ type: 'header' }, { type: 'stickyHeader' }, { type: 'hands' }]}
           renderItem={renderItem}
           onEndReached={onEndReachedHandListing}
           onEndReachedThreshold={0.5}
           keyExtractor={keyExtractor}
           nestedScrollEnabled={true}
-          // contentContainerStyle={styles.FlatListContainer}
           ListFooterComponent={renderFooterComponent}
           stickyHeaderIndices={[1]}
         />
