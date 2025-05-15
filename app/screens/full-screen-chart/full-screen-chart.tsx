@@ -25,6 +25,8 @@ export const FullScreenChart = (props) => {
   } = props?.route?.params || {}
   const navigation = useNavigation()
 
+  console.log(graphType, 'GRAPH TYPE from full screen chart')
+
   const onClickExpand = (isExpanded, isEvChart) => {
     setIsExpanded(false)
     onClickShrink(isEvChart)

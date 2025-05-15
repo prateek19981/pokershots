@@ -1,4 +1,4 @@
-import { colors, fonts } from '@poker-shots/theme'
+import { colors } from '@poker-shots/theme'
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { HEADER_HEIGHT } from '../../../components/screen-header/screen-header.styles'
 import { Device } from '../../../utils/device'
@@ -86,7 +86,10 @@ export const styles = StyleSheet.create({
     paddingTop: Device.verticalScale(2),
     paddingHorizontal: 2 * Device.tableScale,
     borderTopWidth: 1,
-    borderColor: colors.palette.grey4B4B
+    borderColor: colors.palette.grey4B4B,
+    // marginBottom: 10
+    borderWidth: 1,
+    borderColor: 'red'
   } as ViewStyle,
 
   StatContainer: {

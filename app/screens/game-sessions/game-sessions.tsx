@@ -142,7 +142,8 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
 
   const [isExpanded, setIsExpanded] = useState(false)
 
-  const onClickExpanded = (value, isEvChart) => {
+  const onClickExpanded = (value, isEvChart, type) => {
+    console.log(type, 'inside onClickExpanded')
     navigation.navigate(ScreensMap.FullScreenChart.name, {
       startDate: filters.startDate,
       endDate: filters.endDate,
@@ -153,7 +154,8 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
       isEVchartClicked: isEvChart,
       onClickShrink,
       sessionEndTime,
-      tooltipLabelKey: 'game_session'
+      tooltipLabelKey: 'game_session',
+      graphType: type
     })
     setIsExpanded(value)
   }
@@ -351,7 +353,6 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
           <View style={styles.SessionsList}>
             {!gameSessionData || gameSessionData.length === 0 || !gameSessionData[0] ? (
               <View style={{ paddingBottom: 16, marginBottom: 40, position: 'relative', bottom: 45 }}>
-                {/* <Text style={{ color: colors.palette.gray90, fontSize: 16, border: '1px solid blue' }}>No Session Found</Text> */}
                 <EmptyMessage message="No Session Found" />
               </View>
             ) : (

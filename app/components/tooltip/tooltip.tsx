@@ -137,6 +137,11 @@ export const Tooltip: FC<TooltipProps> = memo(
         if (spaceBelow < tooltipHeight && spaceAbove > spaceBelow) {
           tooltipDirection = 'up'
         }
+
+        if (isExpanded) {
+          tooltipDirection = 'down'
+        }
+
         const { x, y } = getTooltipCoordinate(
           xOffset,
           yOffset,
@@ -183,7 +188,7 @@ export const Tooltip: FC<TooltipProps> = memo(
             style={[
               {
                 ...styles.DefaultAbsoluteStyle,
-                zIndex: Device.isAndroid ? 0 : 10,
+                zIndex: Device.isAndroid ? 10 : 10,
                 top: isExpanded ? expandedGraphTop : topStyle,
                 [I18nManager.isRTL ? 'right' : 'left']: isExpanded ? expandedGraphHorizintalStyle : horizontalStyle
               },

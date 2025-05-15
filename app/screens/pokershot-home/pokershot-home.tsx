@@ -31,6 +31,7 @@ export const PokerShotHome: FC<PokerShotsHomeProps> = (props) => {
     const userData = result?.response?.data?.[0]
     if (userData && userData.user_id) {
       AppConfig.userId = userData.user_id
+      // AppConfig.userId = 14666
     }
     return userData
   }
@@ -61,7 +62,7 @@ export const PokerShotHome: FC<PokerShotsHomeProps> = (props) => {
 
   const onTabChanged = (tabIndex) => {
     if (tabIndex) {
-      scrollY.value =  lastTournamentScrollPosition.current
+      scrollY.value = lastTournamentScrollPosition.current
     } else {
       scrollY.value = lastCashScrollPosition.current
     }
@@ -94,14 +95,32 @@ export const PokerShotHome: FC<PokerShotsHomeProps> = (props) => {
         type: 'CASH_GAME',
         IconComponent: SVGS.CashGames,
         label: 'Cash Games',
-        component: (props) => <CashComponentSection {...props} sections={sections} isTournament={false} scrollY={scrollY} onScrollEnd={(lastScrollPosition) => onScrollEnd(lastScrollPosition, 'cash')} onScrollStart={onScrollStart} />
+        component: (props) => (
+          <CashComponentSection
+            {...props}
+            sections={sections}
+            isTournament={false}
+            scrollY={scrollY}
+            onScrollEnd={(lastScrollPosition) => onScrollEnd(lastScrollPosition, 'cash')}
+            onScrollStart={onScrollStart}
+          />
+        )
       },
       {
         key: 'TOURNAMENTS',
         type: 'TOURNAMENTS',
         IconComponent: SVGS.TournamentIcon,
         label: 'Tournaments',
-        component: (props) => <CashComponentSection {...props} sections={sections} isTournament={true} scrollY={scrollY} onScrollEnd={(lastScrollPosition) => onScrollEnd(lastScrollPosition, 'tournament')} onScrollStart={onScrollStart} />
+        component: (props) => (
+          <CashComponentSection
+            {...props}
+            sections={sections}
+            isTournament={true}
+            scrollY={scrollY}
+            onScrollEnd={(lastScrollPosition) => onScrollEnd(lastScrollPosition, 'tournament')}
+            onScrollStart={onScrollStart}
+          />
+        )
       }
     ],
     [scrollY, isScrolling]
@@ -119,12 +138,19 @@ export const PokerShotHome: FC<PokerShotsHomeProps> = (props) => {
     <View style={styles.container}>
       {!getIsWeb() && (
         <View onLayout={handleLayout}>
-          <ProfileHeader ref={profileHeaderRef} height={profileHeaderHeight} handleLayout={handleLayout} userDetails={userDetails} scrollY={scrollY} isScrolling={isScrolling}/>
+          <ProfileHeader
+            ref={profileHeaderRef}
+            height={profileHeaderHeight}
+            handleLayout={handleLayout}
+            userDetails={userDetails}
+            scrollY={scrollY}
+            isScrolling={isScrolling}
+          />
         </View>
       )}
 
       {getIsWeb() && <OverViewHeader userDetails={userDetails} />}
-      <PokerShotsHomeNavigator tabs={tabs} tabName={tabName} onTabChanged={onTabChanged}/>
+      <PokerShotsHomeNavigator tabs={tabs} tabName={tabName} onTabChanged={onTabChanged} />
     </View>
   )
 }
