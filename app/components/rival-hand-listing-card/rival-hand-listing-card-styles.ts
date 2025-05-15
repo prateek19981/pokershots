@@ -126,7 +126,7 @@ export const makeStyles = (isDark: boolean, dynamicHeight = 0.6) =>
     } as ImageStyle,
 
     CustomStyles: {
-      borderWidth: 1,
+      // borderWidth: 1,
       borderColor: colors.palette.black18,
       borderRadius: 16,
       backgroundColor: colors.palette.greyF2,
