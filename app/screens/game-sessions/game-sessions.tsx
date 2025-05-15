@@ -36,10 +36,10 @@ import { ProfitLossChart } from './profit-loss-charts'
 import moment from 'moment'
 import { Device } from '@poker-shots/utils'
 import { Shadow } from 'react-native-shadow-2'
-import { HEADER_HEIGHT } from '../../components/screen-header/screen-header.styles'
 import { colors } from '@poker-shots/theme'
 import { createGAEvent, GA_EVENT_NAMES, GA_FILTER_NAME, GA_SCREEN_NAMES } from '../../utils/ga-events'
 import { SummaryBottomSheet } from './components/summaryBottomSheet'
+import { FlatList } from 'react-native'
 
 const INFO_BOX_WIDTH = (Device.screenWidth - 48) / 2
 const INFO_BOX_HEIGHT = 85
@@ -351,26 +351,29 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
 
       case 'session':
         return (
-          <View style={styles.SessionsList}>
-            {!gameSessionData || gameSessionData.length === 0 || !gameSessionData[0] ? (
-              <View style={{ paddingBottom: 16, marginBottom: 40, position: 'relative', bottom: 45 }}>
-                <EmptyMessage message="No Session Found" />
+          <CustomFlashList
+            data={gameSessionData?.filter(Boolean)}
+            renderItem={({ item: sessionItem, index }) => (
+              <View key={index} style={styles.ListComponent}>
+                <SessionListingCard
+                  data={sessionItem}
+                  isTournament={isTournament}
+                  onItemPresss={onSessionListItemPressed(sessionItem, filters, sessionEndTime)}
+                />
               </View>
-            ) : (
-              gameSessionData?.map((sessionItem, index) => (
-                <View
-                  key={index}
-                  style={[styles.ListComponent, index === gameSessionData.length - 1 && !isDataLoading && styles.LastItemContainer]}
-                >
-                  <SessionListingCard
-                    data={sessionItem}
-                    isTournament={isTournament}
-                    onItemPresss={onSessionListItemPressed(sessionItem, filters, sessionEndTime)}
-                  />
-                </View>
-              ))
             )}
-          </View>
+            keyExtractor={(_, index) => index.toString()}
+            showsVerticalScrollIndicator={false}
+            ListEmptyComponent={
+              isSessionsLoading ? (
+                <ListShimmerCardLoader />
+              ) : (
+                <View style={styles.EmptyListContainer}>
+                  <EmptyMessage message="No Session Found" />
+                </View>
+              )
+            }
+          />
         )
 
       default:
@@ -441,14 +444,12 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
           </View>
         </Shadow>
       </View>
-      <CustomFlashList
+      <FlatList
         data={[{ type: 'homeDetails' }, { type: 'stickyHeader' }, { type: 'session' }]}
         renderItem={renderItem}
-        estimatedItemSize={150}
         keyExtractor={(_, index) => index.toString()}
         // ItemSeparatorComponent={renderItemSeperator}
         onEndReached={onEndReachedHandListing}
-        contentContainerStyle={styles.FlatListContainer}
         onEndReachedThreshold={0.5}
         nestedScrollEnabled={true}
         ListFooterComponent={renderFooterComponent}

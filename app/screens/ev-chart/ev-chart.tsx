@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react'
-import { View, Text } from 'react-native'
+import { View, Text, FlatList } from 'react-native'
 import { styles } from './ev-chart.styles'
 import {
   ScreenHeader,
@@ -231,11 +231,10 @@ export const EvChartsScreen: React.FC<IEVChart> = ({ route }) => {
     return baseFilters.map((filter) =>
       filter.key === 'custom'
         ? {
-            ...filter,
-            title: `${moment(filters.startDate)?.format("DD MMM' YY")} - ${
-              moment(filters.endDate).isSame(moment(), 'day') ? 'Today' : moment(filters.endDate)?.format("DD MMM' YY")
+          ...filter,
+          title: `${moment(filters.startDate)?.format('DD MMM\' YY')} - ${moment(filters.endDate).isSame(moment(), 'day') ? 'Today' : moment(filters.endDate)?.format('DD MMM\' YY')
             }`
-          }
+        }
         : filter
     )
   }, [filters])
@@ -282,11 +281,13 @@ export const EvChartsScreen: React.FC<IEVChart> = ({ route }) => {
 
   const renderItem = ({ item }: { item: SessionData }): React.ReactElement => (
     <View style={styles.ListComponent}>
-      {!item ? (
-        <EmptyMessage message="No Session Found" />
-      ) : (
-        <SessionListingCard data={item} isTournament={isTournament} onItemPresss={onSessionListItemPressed(item, filters)} />
-      )}
+      {!item
+        ? (
+          <EmptyMessage message="No Session Found" />
+        )
+        : (
+          <SessionListingCard data={item} isTournament={isTournament} onItemPresss={onSessionListItemPressed(item, filters)} />
+        )}
     </View>
   )
 
@@ -308,6 +309,18 @@ export const EvChartsScreen: React.FC<IEVChart> = ({ route }) => {
 
   const renderListHeaderComponents = () => (
     <>
+      <View style={styles.container}>
+        <View style={styles.FilterContainer}>
+          <FilterButtonsNew
+            filters={adjustedFilters}
+            filterDetails={filterDetails}
+            showViewAll={false}
+            applyFilter={applyFilter}
+            filterName={GA_FILTER_NAME.PERIOD}
+            screenName={GA_SCREEN_NAMES.EV_CHART}
+          />
+        </View>
+      </View>
       <ProfitLossChart
         startDate={filters.startDate}
         endDate={filters.endDate}
@@ -343,28 +356,20 @@ export const EvChartsScreen: React.FC<IEVChart> = ({ route }) => {
     return (
       <View style={styles.mainContainer}>
         <ScreenHeader title={'EV Chart'} />
-        <View style={styles.container}>
-          <View style={styles.FilterContainer}>
-            <FilterButtonsNew
-              filters={adjustedFilters}
-              filterDetails={filterDetails}
-              showViewAll={false}
-              applyFilter={applyFilter}
-              filterName={GA_FILTER_NAME.PERIOD}
-              screenName={GA_SCREEN_NAMES.EV_CHART}
-            />
-          </View>
-        </View>
-        <CustomFlashList
+        <FlatList
           data={gameSessionData}
           renderItem={renderItem}
-          estimatedItemSize={150}
           keyExtractor={(_, index) => index.toString()}
           ItemSeparatorComponent={renderItemSeperator}
           onEndReached={onEndReachedHandListing}
           contentContainerStyle={styles.FlatListContainer}
           onEndReachedThreshold={0.5}
           nestedScrollEnabled={true}
+          ListEmptyComponent={isLoading
+            ? <ListShimmerCardLoader />
+            : <View style={styles.EmptyListContainer}>
+              <EmptyMessage message="No Session Found" />
+            </View>}
           ListHeaderComponent={renderListHeaderComponents}
           ListFooterComponent={renderFooterComponent}
         />

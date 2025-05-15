@@ -269,7 +269,7 @@ export const EditTagsScreen: React.FC = (props) => {
     <View style={styles.Container}>
       <View style={styles.DraggableContainer}>
         <ScreenHeader title={'Edit/Reorder Tags'} />
-        <View>
+        <View style={styles.Flex}>
           <DraggableFlatList
             data={draggableData || []}
             renderItem={renderItem}

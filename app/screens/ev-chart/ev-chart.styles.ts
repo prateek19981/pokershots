@@ -12,9 +12,11 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.backgroundBlue
   },
   FlatListContainer: {
-    paddingBottom: 150,
-    position: 'relative',
-    top: 74
+    paddingBottom: Device.statusBarHeight + Device.tabBarHeight
+  },
+
+  EmptyListContainer: {
+    paddingBottom: 16, marginBottom: 16
   },
 
   InfoBoxTitle: {

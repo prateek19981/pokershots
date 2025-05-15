@@ -197,7 +197,7 @@ export const CustomLineChart = (props: CustomLineChartProps) => {
         width={chartWidthExtended}
         height={chartHeight}
         yAxisLabel={yAxisLabel}
-        formatYLabel={() => `${yAxisPrefix}${yLabelIterator.next().value}`}
+        formatYLabel={() => `${yLabelIterator.next().value ? yAxisPrefix + '' + yLabelIterator.next().value : ''}`}
         fromZero={false} // allow negative Y-axis values
         segments={4}
         chartConfig={chartConfig}

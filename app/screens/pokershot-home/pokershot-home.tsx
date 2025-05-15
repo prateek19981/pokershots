@@ -67,9 +67,9 @@ export const PokerShotHome: FC<PokerShotsHomeProps> = (props) => {
     }
 
     // TODO: This is hack - need to update. Remove settimeout // UI was not updating
-    setTimeout(() => {
-      profileHeaderRef.current?.adjustScrollPosition()
-    }, 500)
+    // setTimeout(() => {
+    //   profileHeaderRef.current?.adjustScrollPosition()
+    // }, 500)
   }
 
   const onScrollEnd = (lastScrollPosition, type: 'cash' | 'tournament') => {
@@ -79,7 +79,7 @@ export const PokerShotHome: FC<PokerShotsHomeProps> = (props) => {
       lastTournamentScrollPosition.current = lastScrollPosition
     }
 
-    profileHeaderRef.current?.adjustScrollPosition()
+    // profileHeaderRef.current?.adjustScrollPosition()
     isScrolling.value = false
   }
 

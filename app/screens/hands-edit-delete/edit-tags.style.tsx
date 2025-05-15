@@ -31,6 +31,10 @@ export const styles = StyleSheet.create({
     fontWeight: '600'
   },
 
+  Flex: {
+    flex: 1
+  },
+
   DisabledSVG: {
     opacity: 0.5
   },
@@ -66,8 +70,9 @@ export const styles = StyleSheet.create({
   },
 
   TagContainer: {
-    flexGrow: 1,
-    paddingHorizontal: 16
+    marginTop: 16,
+    padding: 16,
+    minHeight: '100%'
   },
 
   TagItem: {
@@ -167,8 +172,7 @@ export const styles = StyleSheet.create({
   },
   ButtonContainer: {
     padding: 4,
-    justifyContent: 'flex-end',
-    marginTop: 8
+    justifyContent: 'flex-end'
   },
 
   ModalButtonContainer: {
@@ -267,7 +271,6 @@ export const styles = StyleSheet.create({
     justifyContent: 'flex-end'
   },
   DraggableContainer: {
-    flexGrow: 1,
-    height: '60%'
+    flexGrow: 1
   }
 })

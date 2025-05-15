@@ -266,7 +266,7 @@ const CashComponentSectionComponent = (props: Props) => {
         onScroll={scrollHandler}
         scrollEventThrottle={16}
         keyExtractor={(item, index) => `${index}_${item.label}`}
-        contentContainerStyle={{ paddingBottom: 100 }}
+        contentContainerStyle={{ paddingBottom: 150 }}
       />
     </View>
   )
