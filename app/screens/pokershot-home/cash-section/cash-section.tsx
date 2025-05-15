@@ -89,15 +89,15 @@ const CashComponentSectionComponent = (props: Props) => {
     })
 
   const navigateToSessionDetails = useCallback(
-    ({ isTournament, isLast }: { isTournament: boolean; isLast?: boolean }) =>
+    ({ isTournament, isLast, filterData = {} }: { isTournament: boolean; isLast?: boolean, filterData: any }) => {
+
       navigation.navigate(ScreensMap.GameSessions.name, {
         isTournament,
         preFillFilters: isLast
-          ? { ...lastSectionFilter, filterType: lastSectionFilter.filterType === ToggleConstants.last_week ? 'last_week' : 'custom' }
+          ? { ...filters, ...filterData, filterType: lastSectionFilter.filterType === ToggleConstants.last_week ? 'last_week' : 'custom' }
           : filters
-      }),
-    [navigation, tournamentSummaryData, filters]
-  )
+      })
+    }, [navigation, tournamentSummaryData, filters])
 
   const navigateToHandInfo = useCallback(
     (data) => {
@@ -190,7 +190,8 @@ const CashComponentSectionComponent = (props: Props) => {
                 onPress={() =>
                   navigateToSessionDetails({
                     isTournament: true,
-                    isLast: true
+                    isLast: true,
+                    filterData: lastSectionFilter || {}
                   })
                 }
                 timePlayed={getTimePlayer(lastWeekPlayerData)}
@@ -211,7 +212,8 @@ const CashComponentSectionComponent = (props: Props) => {
                 onPress={() =>
                   navigateToSessionDetails({
                     isTournament: false,
-                    isLast: true
+                    isLast: true,
+                    filterData: lastSectionFilter || {}
                   })
                 }
                 onPressBanner={() => {

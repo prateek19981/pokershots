@@ -1,7 +1,14 @@
 import React, { ReactElement, useCallback, useMemo, useState } from 'react'
 import { View, Text, FlatList } from 'react-native'
 import { styles } from './session-details.style'
-import { ScreenHeader, SessionListingCard, CustomFlashList, HandListingCard, CustomTouchableOpacity, EmptyMessage } from '@poker-shots/components'
+import {
+  ScreenHeader,
+  SessionListingCard,
+  CustomFlashList,
+  HandListingCard,
+  CustomTouchableOpacity,
+  EmptyMessage
+} from '@poker-shots/components'
 import { Api, AppConfig } from '@poker-shots/services'
 import { useInfiniteQuery } from '@tanstack/react-query'
 import { HandDetailsResponse, HandRecord } from './session-details.prop'
@@ -321,9 +328,7 @@ export const SessionDetails: React.FC = () => {
         )
 
       case 'stickyHeader':
-        return (
-          <ListHeader count={totalHandsCount} />
-        )
+        return <ListHeader count={totalHandsCount} />
 
       case 'hands':
         return (
@@ -333,10 +338,7 @@ export const SessionDetails: React.FC = () => {
               if (!sessionItem) return null
               const handData = transformHandData(sessionItem)
               return (
-                <View
-                  key={index}
-                  style={styles.HandListItem}
-                >
+                <View key={index} style={styles.HandListItem}>
                   <HandListingCard
                     data={handData}
                     showHandPlayIcon={selectedGameType === GAME_TYPES.CASH_GAME}
@@ -350,11 +352,15 @@ export const SessionDetails: React.FC = () => {
             }}
             keyExtractor={(item, index) => `${item?.handId}_${index}`}
             contentContainerStyle={styles.ListComponent}
-            ListEmptyComponent={isHandsListLoading
-              ? <ListShimmerCardLoader />
-              : <View style={styles.EmptyListContainer}>
-                <EmptyMessage message="No Hands Found" />
-              </View>}
+            ListEmptyComponent={
+              isHandsListLoading || isTournamentHandsListLoading ? (
+                <ListShimmerCardLoader />
+              ) : (
+                <View style={styles.EmptyListContainer}>
+                  <EmptyMessage message="No Hands Found" />
+                </View>
+              )
+            }
           />
         )
 

@@ -19,7 +19,8 @@ export const styles = StyleSheet.create({
   },
 
   EmptyListContainer: {
-    paddingBottom: 16, marginBottom: 16
+    paddingBottom: 16,
+    marginBottom: 16
   },
 
   HandItemContainer: {
@@ -47,7 +48,7 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   ListComponent: {
-    paddingHorizontal: Device.horizontalScale(10)
+    // paddingHorizontal: Device.horizontalScale(10)
   } as ViewStyle,
 
   HeaderContainer: {
