@@ -9,12 +9,12 @@ type MessageBubbleProps = {
   children?: ReactElement<any, any>
 }
 
-const MessageBubble: React.FC<MessageBubbleProps> = ({ text, sender, children }) => {
+const MessageBubble: React.FC<MessageBubbleProps> = ({ text, sender, children, shouldAddMinWidth = false }) => {
   const isUser = sender === SENDER_TYPE.user
 
   return (
     <View style={[styles.bubbleContainer, isUser ? styles.userContainer : styles.botContainer]}>
-      <View style={[styles.bubble, isUser ? styles.userBubble : styles.botBubble]}>
+      <View style={[styles.bubble, isUser ? styles.userBubble : styles.botBubble, shouldAddMinWidth && styles.addMinWidth]}>
         {!!text && <Text style={[styles.messageText, isUser ? styles.userText : styles.botText]}>
           {text}
         </Text>}
