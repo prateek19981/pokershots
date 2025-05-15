@@ -130,10 +130,9 @@ export const Tooltip: FC<TooltipProps> = memo(
       if (elementHeight > 0 || elementWidth > 0) {
         const spaceAbove = yOffset
         const spaceBelow = Device.screenHeight - (yOffset + elementHeight)
-        const tooltipHeight = typeof height === 'number' ? 146 : 40
+        const tooltipHeight = typeof height === 'number' ? 167 : 40
         let tooltipDirection: 'up' | 'down' = 'down'
 
-        console.log({ spaceAbove, spaceBelow, tooltipHeight, tooltipDirection, elementHeight })
         if (spaceBelow < tooltipHeight && spaceAbove > spaceBelow) {
           tooltipDirection = 'up'
         }
@@ -181,7 +180,9 @@ export const Tooltip: FC<TooltipProps> = memo(
         const expandedGraphTop = pastMiddleLine ? topWithPastMiddleLine * 1.117 : topWithoutPastMiddleLine * 0.9045
         const expandedGraphHorizintalStyle = horizontalStyle * 0.9518
 
-        console.log(isExpanded, 'isExpanded', pastMiddleLine)
+        if (isExpanded) {
+          return <></>
+        }
 
         return (
           <View
