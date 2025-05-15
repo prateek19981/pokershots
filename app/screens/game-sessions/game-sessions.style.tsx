@@ -79,8 +79,7 @@ export const styles = StyleSheet.create({
   },
 
   ListComponent: {
-    paddingHorizontal: 16,
-    marginTop: -16
+    paddingHorizontal: 16
   } as ViewStyle,
 
   LastItemContainer: {
