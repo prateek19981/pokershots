@@ -131,8 +131,7 @@ export const makeStyles = (isDark: boolean, dynamicHeight = 0.6) =>
       borderRadius: 16,
       backgroundColor: colors.palette.greyF2,
       marginBottom: 16,
-      position: 'relative',
-      right: 6
+      position: 'relative'
     } as ViewStyle,
 
     CopyIcon: {

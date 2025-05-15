@@ -1,5 +1,6 @@
 import { StyleSheet } from 'react-native'
 import { colors } from '../../theme'
+import { Device } from '@poker-shots/utils'
 
 export const styles = StyleSheet.create({
   MainContainer: {
@@ -15,8 +16,7 @@ export const styles = StyleSheet.create({
     alignItems: 'center'
   },
   ContentContainer: {
-    paddingTop: 15,
-    paddingBottom: 50
+    paddingTop: 15
   },
   DragButton: {
     position: 'absolute',

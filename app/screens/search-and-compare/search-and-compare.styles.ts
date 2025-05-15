@@ -48,8 +48,9 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   ListContainer: {
-    flexGrow: 1,
-    backgroundColor: colors.palette.white
+    flex: 1,
+    backgroundColor: colors.palette.white,
+    position: 'relative'
   } as ViewStyle,
 
   InnerList: {

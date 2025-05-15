@@ -1,8 +1,7 @@
-import { colors, palette } from '@poker-shots/theme'
+import { colors } from '@poker-shots/theme'
 import { Device } from '@poker-shots/utils'
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 
-const HAND_HISTORY_LIST_PADDING_BOTTOM = 100
 export const styles = StyleSheet.create({
   mainContainer: {
     flex: 1,
@@ -17,6 +16,10 @@ export const styles = StyleSheet.create({
   SessionContainer: {
     backgroundColor: colors.screenBackgroundColorHigh,
     padding: 16
+  },
+
+  EmptyListContainer: {
+    paddingBottom: 16, marginBottom: 16
   },
 
   HandItemContainer: {
@@ -103,8 +106,7 @@ export const styles = StyleSheet.create({
   },
 
   FlatListContainer: {
-    paddingTop: 10,
-    paddingBottom: HAND_HISTORY_LIST_PADDING_BOTTOM
+    paddingTop: 10
   } as ViewStyle,
 
   shimmerContainerStyles: {
@@ -132,11 +134,6 @@ export const styles = StyleSheet.create({
 
   HandListItem: {
     paddingHorizontal: 16
-  },
-
-  LastItemContainer: {
-    marginBottom: 50,
-    paddingBottom: 100
   },
 
   ListHeaderContainer: {
