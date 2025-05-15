@@ -1,4 +1,4 @@
-import { colors, fonts } from '@poker-shots/theme'
+import { colors } from '@poker-shots/theme'
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { HEADER_HEIGHT } from '../../../components/screen-header/screen-header.styles'
 import { Device } from '../../../utils/device'

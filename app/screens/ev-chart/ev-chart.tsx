@@ -122,10 +122,10 @@ interface IEVChart {
 }
 
 export const EvChartsScreen: React.FC<IEVChart> = ({ route }) => {
-  const { isTournament, tournamentSummaryData } = route?.params || {}
+  const { isTournament } = route?.params || {}
   const filterSortingDetails = useFilterSortingStore()
   const navigation = useNavigation<NavigationType>()
-  const { filters, setFilterType, playerData, isLoading } = usePokerShotSummaryFilter()
+  const { filters, setFilterType, playerData } = usePokerShotSummaryFilter()
   const sessionEndTime = playerData?.sessionEndTime
   const [isExpanded, setIsExpanded] = useState(false)
   const [isEVchartClicked, setIsEVchartClicked] = useState(false)
@@ -134,7 +134,8 @@ export const EvChartsScreen: React.FC<IEVChart> = ({ route }) => {
     setIsEVchartClicked(data)
   }
 
-  const onClickExpanded = (value) => {
+  const onClickExpanded = (value, _data, type) => {
+    console.log(value, 'VALUE OF EXPANDED')
     navigation.navigate(ScreensMap.FullScreenChart.name, {
       startDate: filters.startDate,
       endDate: filters.endDate,
@@ -146,7 +147,8 @@ export const EvChartsScreen: React.FC<IEVChart> = ({ route }) => {
       isEvChartData: true,
       onClickShrink,
       sessionEndTime,
-      tooltipLabelKey: 'ev_chart'
+      tooltipLabelKey: 'ev_chart',
+      graphType: type
     })
     setIsExpanded(value)
   }

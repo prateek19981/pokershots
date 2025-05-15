@@ -37,7 +37,8 @@ export const styles = StyleSheet.create({
 
   SearchInput: {
     fontSize: 14,
-    color: colors.palette.white
+    color: colors.palette.white,
+    flex: 1
   } as ViewStyle,
 
   EmptyContainer: {
