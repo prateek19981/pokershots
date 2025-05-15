@@ -6,7 +6,7 @@ import { Api, AppConfig } from '@poker-shots/services'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { getImage, SVGS } from '@poker-shots/assets'
 import { styles } from './edit-tags.style'
-import DraggableFlatList from 'react-native-draggable-flatlist'
+import DraggableFlatList, { ScaleDecorator } from 'react-native-draggable-flatlist'
 import { useNavigation } from '@react-navigation/native'
 import { AnalyzedTaggedHandsFilterResponse, GAME_TYPES } from '../analyse-tagged-hands/analyse-tagged-hands.props'
 import { colors } from '@poker-shots/theme'
@@ -213,6 +213,7 @@ export const EditTagsScreen: React.FC = (props) => {
   const renderItem = useCallback(({ item, index, drag }) => {
     const isInternalTag = item?.is_internal
     return (
+      <ScaleDecorator>
       <View key={index} style={styles.TagItem}>
         <View style={styles.TagNameContainer}>
           <CustomImage source={getImage(!isInternalTag ? 'tag_icon' : 'pb_logo')} resizeMode="contain" style={styles.TagIcon} />
@@ -238,6 +239,7 @@ export const EditTagsScreen: React.FC = (props) => {
           </CustomTouchableOpacity>
         </View>
       </View>
+    </ScaleDecorator>
     )
   }, [])
 
@@ -277,6 +279,7 @@ export const EditTagsScreen: React.FC = (props) => {
             contentContainerStyle={styles.TagContainer}
             showsVerticalScrollIndicator={false}
             ListEmptyComponent={EmptyView}
+            bounces={false}
           />
         </View>
       </View>

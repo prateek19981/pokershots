@@ -34,7 +34,7 @@ const renderBackCards = (
         key={`back-card-${i}`}
         cardType={'CB'}
         deckType={backCardType}
-        contentFit={'stretch'}
+        contentFit={'cover'}
         style={[
           styles.BackCardIcon,
           styles.AbsolutePosition,
@@ -65,7 +65,13 @@ export const OverlapCardHolder = (props: OverlapCardHolderProps): JSX.Element =>
   const backCardType: DeckType = 'classic'
   const frontCardType: DeckType = 'tabIcons'
   const processedCards = useMemo(() => {
-    const updatedCards = [...cards]
+    let updatedCards: typeof cards = []
+
+    try {
+      updatedCards = JSON.parse(JSON.stringify(cards))
+    } catch (error) {
+      return [...cards]
+    }
 
     for (let row = 0; row < cards.length; row++) {
       if (row >= 1) {
@@ -101,7 +107,7 @@ export const OverlapCardHolder = (props: OverlapCardHolderProps): JSX.Element =>
             key={`key${row}-${i}`}
             cardType={backCard}
             deckType={backCard === 'CB' ? backCardType : frontCardType}
-            contentFit={'stretch'}
+            contentFit={'cover'}
             style={[
               backCard === 'CB' ? styles.BackCardIcon : styles.CardIcon,
               styles.AbsolutePosition,
