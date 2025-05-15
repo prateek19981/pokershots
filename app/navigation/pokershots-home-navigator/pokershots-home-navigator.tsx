@@ -21,8 +21,8 @@ const tabOptions = (colors, isDark) =>
       height: 2,
       borderTopStartRadius: 6,
       borderTopEndRadius: 6,
-      width: Device.screenWidth / 3.4,
-      marginLeft: (Device.screenWidth / 2 - Device.screenWidth / 3.5) / 2
+      width: Device.screenWidth / 4,
+      marginLeft: (Device.screenWidth / 2 - Device.screenWidth / 4) / 2
     }
   })
 interface PokerShotHomeStore {
