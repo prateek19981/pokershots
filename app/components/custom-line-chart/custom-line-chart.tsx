@@ -72,9 +72,9 @@ const defaultChartConfig = {
 const decorator = (chartWidth: number, chartHeight: number, datasets: any[], average: number, YAxisLabels) => () => {
   const minY = Math.min(...YAxisLabels)
   const maxY = Math.max(...YAxisLabels)
-  console.log({minY})
-  console.log({maxY})
-  console.log({average})
+  console.log({ minY })
+  console.log({ maxY })
+  console.log({ average })
   const yPosition = (maxY - average) / (maxY - minY) * (chartHeight - 20)
 
   return (
@@ -145,7 +145,7 @@ export const CustomLineChart = (props: CustomLineChartProps) => {
   const finalDatasets = [actualDataset, dummyDataset, ...datasets.slice(1)]
 
   // Dynamically extend width based on real data only
-  const chartWidthExtended = chartWidth * (Math.max(Math.floor(actualDataset.data.length / (getIsWeb() ? 30 : 30)), 1))
+  const chartWidthExtended = isExpanded || getIsWeb() ? chartWidth * (Math.max(Math.ceil(actualDataset.data.length / 30), 1)) : chartWidth
 
   const scrollX = useSharedValue(0)
   const threshold = 40 // Customize threshold (in px)

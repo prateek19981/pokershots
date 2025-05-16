@@ -314,7 +314,8 @@ export const AnalyseTaggedHands = (props) => {
                   ) : (
                     <RivalHandsListingCard
                       data={sessionItem}
-                      showHandPlayIcon={selectedGameType === GAME_TYPES.CASH_GAME}
+                      // change later when cash game replayer fixed for rival hand
+                      showHandPlayIcon={false}
                       isWeb={isWeb}
                       selectedGameType={selectedGameType}
                       screenName={GA_SCREEN_NAMES.ANALYSE_TAGGED_HANDS}
