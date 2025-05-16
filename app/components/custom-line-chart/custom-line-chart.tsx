@@ -146,10 +146,10 @@ export const CustomLineChart = (props: CustomLineChartProps) => {
   const chartWidthExtended = chartWidth * (Math.max(Math.floor(actualDataset.data.length / (getIsWeb() ? 30 : 30)), 1))
 
   const scrollX = useSharedValue(0)
-  const threshold = 50 // Customize threshold (in px)
+  const threshold = 40 // Customize threshold (in px)
 
   const duplicateYAxisStyle = useAnimatedStyle(() => ({
-    opacity: scrollX.value > threshold ? 1 : 0
+    opacity: scrollX.value > threshold ? 1 : scrollX.value / threshold
   }))
 
   const scrollRef = useRef<Animated.ScrollView>(null)
