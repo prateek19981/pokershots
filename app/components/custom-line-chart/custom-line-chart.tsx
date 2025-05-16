@@ -206,7 +206,6 @@ export const CustomLineChart = (props: CustomLineChartProps) => {
         withShadow={false}
         withVerticalLines={false}
         style={customChartStyle}
-        decorator={decorator(chartWidthExtended, chartHeight, finalDatasets, average, YAxisLabels)}
       />
 
     </Animated.ScrollView>
