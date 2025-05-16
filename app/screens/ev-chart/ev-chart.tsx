@@ -125,7 +125,7 @@ export const EvChartsScreen: React.FC<IEVChart> = ({ route }) => {
   const { isTournament } = route?.params || {}
   const filterSortingDetails = useFilterSortingStore()
   const navigation = useNavigation<NavigationType>()
-  const { filters, setFilterType, playerData } = usePokerShotSummaryFilter()
+  const { filters, setFilterType, playerData, isLoading } = usePokerShotSummaryFilter()
   const sessionEndTime = playerData?.sessionEndTime
   const [isExpanded, setIsExpanded] = useState(false)
   const [isEVchartClicked, setIsEVchartClicked] = useState(false)
@@ -231,10 +231,11 @@ export const EvChartsScreen: React.FC<IEVChart> = ({ route }) => {
     return baseFilters.map((filter) =>
       filter.key === 'custom'
         ? {
-          ...filter,
-          title: `${moment(filters.startDate)?.format('DD MMM\' YY')} - ${moment(filters.endDate).isSame(moment(), 'day') ? 'Today' : moment(filters.endDate)?.format('DD MMM\' YY')
+            ...filter,
+            title: `${moment(filters.startDate)?.format("DD MMM' YY")} - ${
+              moment(filters.endDate).isSame(moment(), 'day') ? 'Today' : moment(filters.endDate)?.format("DD MMM' YY")
             }`
-        }
+          }
         : filter
     )
   }, [filters])
@@ -281,13 +282,11 @@ export const EvChartsScreen: React.FC<IEVChart> = ({ route }) => {
 
   const renderItem = ({ item }: { item: SessionData }): React.ReactElement => (
     <View style={styles.ListComponent}>
-      {!item
-        ? (
-          <EmptyMessage message="No Session Found" />
-        )
-        : (
-          <SessionListingCard data={item} isTournament={isTournament} onItemPresss={onSessionListItemPressed(item, filters)} />
-        )}
+      {!item ? (
+        <EmptyMessage message="No Session Found" />
+      ) : (
+        <SessionListingCard data={item} isTournament={isTournament} onItemPresss={onSessionListItemPressed(item, filters)} />
+      )}
     </View>
   )
 
@@ -365,11 +364,15 @@ export const EvChartsScreen: React.FC<IEVChart> = ({ route }) => {
           contentContainerStyle={styles.FlatListContainer}
           onEndReachedThreshold={0.5}
           nestedScrollEnabled={true}
-          ListEmptyComponent={isLoading
-            ? <ListShimmerCardLoader />
-            : <View style={styles.EmptyListContainer}>
-              <EmptyMessage message="No Session Found" />
-            </View>}
+          ListEmptyComponent={
+            isLoading ? (
+              <ListShimmerCardLoader />
+            ) : (
+              <View style={styles.EmptyListContainer}>
+                <EmptyMessage message="No Session Found" />
+              </View>
+            )
+          }
           ListHeaderComponent={renderListHeaderComponents}
           ListFooterComponent={renderFooterComponent}
         />
