@@ -97,7 +97,7 @@ const CashComponentSectionComponent = (props: Props) => {
           ? { ...filters, ...filterData, filterType: lastSectionFilter.filterType === ToggleConstants.last_week ? 'last_week' : 'custom' }
           : filters
       })
-    }, [navigation, tournamentSummaryData, filters])
+    }, [navigation, tournamentSummaryData, filters, lastSectionFilter])
 
   const navigateToHandInfo = useCallback(
     (data) => {
