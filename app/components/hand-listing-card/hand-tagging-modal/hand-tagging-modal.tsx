@@ -92,7 +92,7 @@ export const HandTaggingModal: React.FC<IHandTaggingModalProps> = (props: IHandT
       hand_type: isTournament ? 'tour' : 'cash',
       added_tag_ids: selectedTags.map(getSelectedTagIds),
       is_rival_hand: isRivalHand,
-      ...(newTag && { created_tag: newTag.trim() })
+      ...(newTag && { created_tag: newTag?.trim() })
     }
     const result = await Api.createUpdateUserTag(payload)
     onUpdateIsEditingTag(false)
@@ -131,7 +131,7 @@ export const HandTaggingModal: React.FC<IHandTaggingModalProps> = (props: IHandT
     }
   }
   const hasSelectedTagsChanged = JSON.stringify(prevTagsData) === JSON.stringify(selectedTags)
-  const isButtonDisabled = hasSelectedTagsChanged && newTag.trim().length === 0
+  const isButtonDisabled = hasSelectedTagsChanged && newTag?.trim()?.length === 0
 
   return (
     <Modal visible={!!editingTag} transparent onRequestClose={handleCancelEdit}>
