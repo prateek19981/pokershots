@@ -168,7 +168,7 @@ export const styles = StyleSheet.create({
   },
 
   VerticalChartHearder: {
-    width: Device.screenHeight,
+    width: Device.screenHeight - Device.tabBarHeight - Device.statusBarHeight,
     paddingLeft: 16,
     paddingRight: 72
   },
@@ -222,9 +222,9 @@ export const styles = StyleSheet.create({
     width: 20
   } as ImageStyle,
   ChartHeaderContainer: {
-    justifyContent: 'flex-start',
     backgroundColor: colors.palette.grayF9,
-    paddingVertical: 16
+    paddingVertical: 16,
+    justifyContent: 'center'
   },
   evChartHeaderContainer: {
     paddingTop: 0,
@@ -235,8 +235,9 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.grayF9
   },
   verticalHeader: {
-    width: Device.screenHeight,
-    paddingVertical: 16
+    width: Device.screenHeight - Device.tabBarHeight - Device.statusBarHeight,
+    maxWidth: Device.screenHeight - Device.tabBarHeight - Device.statusBarHeight,
+    left: Device.tabBarHeight - Device.statusBarHeight
   },
 
   sessionDetailsHeader: {
