@@ -15,7 +15,7 @@ export const styles = StyleSheet.create({
     marginBottom: 16
   },
   DisabledFilterContainer: {
-    opacity: 0.1,
+    opacity: Device.isIOS ? 0.1 : 0.4,
     pointerEvents: 'none', // This helps visually indicate it's disabled
     position: 'relative',
     backgroundColor: colors.screenBackgroundColorLow
