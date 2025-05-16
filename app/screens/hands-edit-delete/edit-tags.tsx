@@ -11,6 +11,8 @@ import { useNavigation } from '@react-navigation/native'
 import { AnalyzedTaggedHandsFilterResponse, GAME_TYPES } from '../analyse-tagged-hands/analyse-tagged-hands.props'
 import { colors } from '@poker-shots/theme'
 
+const TAG_LENGTH_LIMIT = 10
+
 export const EditTagsScreen: React.FC = (props) => {
   const { data, selectedGameType } = props?.route?.params || {}
 
@@ -68,7 +70,7 @@ export const EditTagsScreen: React.FC = (props) => {
       const result = await Api.editUserTag({
         user_id: AppConfig.userId,
         tag_id: tagState.editingTag.tag_id,
-        tag_name: tagState.newTagName,
+        tag_name: (tagState.newTagName).trim(),
         hand_type: selectedGameType === GAME_TYPES.CASH_GAME ? 'cash' : 'tour'
       })
       handleTagStateUpdate({
@@ -214,32 +216,32 @@ export const EditTagsScreen: React.FC = (props) => {
     const isInternalTag = item?.is_internal
     return (
       <ScaleDecorator>
-      <View key={index} style={styles.TagItem}>
-        <View style={styles.TagNameContainer}>
-          <CustomImage source={getImage(!isInternalTag ? 'tag_icon' : 'pb_logo')} resizeMode="contain" style={styles.TagIcon} />
-          <Text style={styles.TagText}>{item.tag}</Text>
+        <View key={index} style={styles.TagItem}>
+          <View style={styles.TagNameContainer}>
+            <CustomImage source={getImage(!isInternalTag ? 'tag_icon' : 'pb_logo')} resizeMode="contain" style={styles.TagIcon} />
+            <Text style={styles.TagText}>{item.tag}</Text>
+          </View>
+          <View style={styles.ActionContainer}>
+            <CustomTouchableOpacity
+              style={[styles.ActionButton, isInternalTag && styles.DisabledSVG]}
+              onPress={() => handleTagUpdates(item, 'edit')}
+              disabled={isInternalTag}
+            >
+              {isInternalTag ? null : <CustomImage source={getImage('edit_icon')} resizeMode="contain" style={styles.UpdateIcon} />}
+            </CustomTouchableOpacity>
+            <CustomTouchableOpacity
+              style={[styles.ActionButton, isInternalTag && styles.DisabledSVG]}
+              onPress={() => handleTagUpdates(item, 'delete')}
+              disabled={isInternalTag}
+            >
+              {!isInternalTag ? <CustomImage source={getImage('delete_icon')} resizeMode="contain" style={styles.UpdateIcon} /> : null}
+            </CustomTouchableOpacity>
+            <CustomTouchableOpacity style={styles.DragButton} onPressIn={drag}>
+              <SVGS.DragIcon />
+            </CustomTouchableOpacity>
+          </View>
         </View>
-        <View style={styles.ActionContainer}>
-          <CustomTouchableOpacity
-            style={[styles.ActionButton, isInternalTag && styles.DisabledSVG]}
-            onPress={() => handleTagUpdates(item, 'edit')}
-            disabled={isInternalTag}
-          >
-            {isInternalTag ? null : <CustomImage source={getImage('edit_icon')} resizeMode="contain" style={styles.UpdateIcon} />}
-          </CustomTouchableOpacity>
-          <CustomTouchableOpacity
-            style={[styles.ActionButton, isInternalTag && styles.DisabledSVG]}
-            onPress={() => handleTagUpdates(item, 'delete')}
-            disabled={isInternalTag}
-          >
-            {!isInternalTag ? <CustomImage source={getImage('delete_icon')} resizeMode="contain" style={styles.UpdateIcon} /> : null}
-          </CustomTouchableOpacity>
-          <CustomTouchableOpacity style={styles.DragButton} onPressIn={drag}>
-            <SVGS.DragIcon />
-          </CustomTouchableOpacity>
-        </View>
-      </View>
-    </ScaleDecorator>
+      </ScaleDecorator>
     )
   }, [])
 
@@ -264,6 +266,8 @@ export const EditTagsScreen: React.FC = (props) => {
   if (isFetching) {
     return <ListShimmerCardLoader />
   }
+
+  const isSaveDisabled = newTagName.trim().length <= 0
 
   return (
     <View style={styles.Container}>
@@ -307,22 +311,28 @@ export const EditTagsScreen: React.FC = (props) => {
             </TouchableWithoutFeedback>
             <View style={styles.ModalContent}>
               <Text style={styles.ModalTitle}>Edit Your Tag</Text>
-              <TextInput
-                style={[styles.ModalInput, isInputFocussed && styles.ModalInputFocused]}
-                value={newTagName}
-                onChangeText={(text) => handleTagStateUpdate({ newTagName: text })}
-                placeholder="Tag name"
-                selectionColor={colors.palette.blue67}
-                onFocus={() => setIsInputFocussed(true)}
-                onBlur={() => setIsInputFocussed(false)}
-                autoFocus={isInputFocussed}
-              />
+              <View>
+                <TextInput
+                  maxLength={TAG_LENGTH_LIMIT}
+                  style={[styles.ModalInput, isInputFocussed && styles.ModalInputFocused]}
+                  value={newTagName}
+                  onChangeText={(text) => handleTagStateUpdate({ newTagName: text })}
+                  placeholder="Tag name"
+                  selectionColor={colors.palette.blue67}
+                  onFocus={() => setIsInputFocussed(true)}
+                  onBlur={() => setIsInputFocussed(false)}
+                  autoFocus={isInputFocussed}
+                />
+                <View>
+                  <Text style={styles.TagLengthText}>{`${newTagName.length}/10`}</Text>
+                </View>
+              </View>
               <View style={styles.ModalButtonContainer}>
                 <CustomTouchableOpacity style={styles.EditModal} onPress={() => handleTagUpdates(null, 'cancel')}>
                   <Text style={styles.BtnCancel}>Cancel</Text>
                 </CustomTouchableOpacity>
-                <CustomTouchableOpacity style={styles.ModalButton} onPress={() => handleTagUpdates(editingTag, 'save')}>
-                  <Text style={styles.ModalButtonText}>{isEditingTagLoading ? 'Saving tag...' : 'Save'}</Text>
+                <CustomTouchableOpacity disabled={isSaveDisabled} style={isSaveDisabled ? styles.disabledSaveButton : styles.ModalButton} onPress={() => handleTagUpdates(editingTag, 'save')}>
+                  <Text style={isSaveDisabled ? styles.disabledModalButtonText : styles.ModalButtonText}>{isEditingTagLoading ? 'Saving tag...' : 'Save'}</Text>
                 </CustomTouchableOpacity>
               </View>
             </View>
