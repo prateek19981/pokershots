@@ -171,7 +171,7 @@ export const styles = StyleSheet.create({
   VerticalChartHearder: {
     width: Device.screenHeight - Device.tabBarHeight - Device.statusBarHeight,
     paddingLeft: 16,
-    paddingRight: 72
+    paddingRight: 30
   },
 
   HorizontalChartHeader: {
