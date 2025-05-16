@@ -74,9 +74,9 @@ export const useFilterSortingStore = () => {
       const timeKey = isTournament ? 'tournament_start_time' : 'session_start_time'
       const prizeKey = isTournament ? 'amount_won' : 'win_amount'
 
-      if (state.stakeLow) stakes.push('1BB', '2BB', '5BB', '10BB', '25BB')
-      if (state.stakeMid) stakes.push('50BB', '100BB', '200BB')
-      if (state.stakeHigh) stakes.push('250BB', '500BB', '1000BB', '2000BB')
+      if (state.stakeLow) isTournament ? stakes.push('Low') : stakes.push('1BB', '2BB', '5BB', '10BB', '25BB')
+      if (state.stakeMid) isTournament ? stakes.push('Mid') : stakes.push('50BB', '100BB', '200BB')
+      if (state.stakeHigh) isTournament ? stakes.push('High') : stakes.push('250BB', '500BB', '1000BB', '2000BB')
       if (stakes.length === 0) stakes.push('all')
 
       switch (state.sortBy) {

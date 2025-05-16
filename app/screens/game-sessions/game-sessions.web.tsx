@@ -210,8 +210,8 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
       sortkey: sortKey,
       from: pageParam,
       size: 10,
-      stakes,
-      gameType,
+      buyin_filter: stakes,
+      minigames_type_id: gameType,
       order
     })
     return result?.msg as TournamentSessionsData

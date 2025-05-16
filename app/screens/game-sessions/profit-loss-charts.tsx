@@ -57,7 +57,7 @@ export const ProfitLossChart = ({
   tooltipLabelKey?: string
   isSessionDetails?: boolean
 }) => {
-  const [isBB, toggleBB] = useState(false)
+  const [isBB, toggleBB] = useState(isBBToggled)
   const [type, switchType] = useState<keyof typeof ButtonTypes>(graphType || ButtonTypes.sessions)
   const [isEvChart, setIsEvChart] = useState(isEvChartData || isEVchartClicked)
 
