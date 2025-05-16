@@ -72,22 +72,16 @@ const defaultChartConfig = {
 const decorator = (chartWidth: number, chartHeight: number, datasets: any[], average: number, YAxisLabels) => () => {
   const minY = Math.min(...YAxisLabels)
   const maxY = Math.max(...YAxisLabels)
-  console.log({ minY })
-  console.log({ maxY })
-  console.log({ average })
-  const yPosition = (maxY - average) / (maxY - minY) * (chartHeight - 20)
+  let yPosition = 0
+  if (average > 10) {
+    yPosition = ((maxY - average) / (maxY - minY)) * chartHeight + 15
+  } else {
+    yPosition = ((maxY - average) / (maxY - minY)) * chartHeight - 12
+  }
 
   return (
     <Svg height="100%" width="100%">
-      <Line
-        x1="60"
-        y1={yPosition}
-        x2={chartWidth}
-        y2={yPosition}
-        stroke={colors.palette.black80}
-        strokeDasharray="6 6"
-        strokeWidth="1"
-      />
+      <Line x1="60" y1={yPosition} x2={chartWidth} y2={yPosition} stroke={colors.palette.black80} strokeDasharray="6 6" strokeWidth="1" />
     </Svg>
   )
 }
@@ -119,13 +113,13 @@ export const CustomLineChart = (props: CustomLineChartProps) => {
 
   const chartConfig = isEvChartData
     ? {
-      ...customChartConfig,
-      propsForDots: {
-        r: '0', // Adjust this to make dots smaller (e.g., '4' for larger dots)
-        stroke: colors.palette.white,
-        strokeWidth: 1
+        ...customChartConfig,
+        propsForDots: {
+          r: '0', // Adjust this to make dots smaller (e.g., '4' for larger dots)
+          stroke: colors.palette.white,
+          strokeWidth: 1
+        }
       }
-    }
     : customChartConfig
 
   // Assume: YAxisLabels = [-1000, -500, 0, 500, 1000]
@@ -145,7 +139,7 @@ export const CustomLineChart = (props: CustomLineChartProps) => {
   const finalDatasets = [actualDataset, dummyDataset, ...datasets.slice(1)]
 
   // Dynamically extend width based on real data only
-  const chartWidthExtended = isExpanded || getIsWeb() ? chartWidth * (Math.max(Math.ceil(actualDataset.data.length / 30), 1)) : chartWidth
+  const chartWidthExtended = isExpanded || getIsWeb() ? chartWidth * Math.max(Math.ceil(actualDataset.data.length / 30), 1) : chartWidth
 
   const scrollX = useSharedValue(0)
   const threshold = 40 // Customize threshold (in px)
@@ -166,63 +160,72 @@ export const CustomLineChart = (props: CustomLineChartProps) => {
     scrollRef.current?.scrollTo({ x: offset, animated: false })
   }
 
-  const panGesture = Gesture.Pan()
-    .onUpdate((event) => {
-      const rawOffset = scrollX.value - event.translationY
+  const panGesture = Gesture.Pan().onUpdate((event) => {
+    const rawOffset = scrollX.value - event.translationY
 
-      const clampedOffset = Math.max(
-        0,
-        Math.min(rawOffset, chartWidthExtended - chartWidth)
-      )
+    const clampedOffset = Math.max(0, Math.min(rawOffset, chartWidthExtended - chartWidth))
 
-      runOnJS(scrollToOffset)(clampedOffset)
-    })
+    runOnJS(scrollToOffset)(clampedOffset)
+  })
 
-  const HeaderComponent = () => <Animated.View style={[styles.YAxisStyles, duplicateYAxisStyle]}>
-    {YAxisLabels.map((val, idx) => (
-      <Text key={idx} style={styles.YAxisLabels}>{yAxisPrefix}{val}</Text>
-    ))}
-  </Animated.View>
+  const HeaderComponent = () => (
+    <Animated.View style={[styles.YAxisStyles, duplicateYAxisStyle]}>
+      {YAxisLabels.map((val, idx) => (
+        <Text key={idx} style={styles.YAxisLabels}>
+          {yAxisPrefix}
+          {val}
+        </Text>
+      ))}
+    </Animated.View>
+  )
 
   const Wrapper = isExpanded ? ScrollView : React.Fragment
 
-  const ChartContent = <View style={styles.RootContainer}>
-    <HeaderComponent />
-    <Animated.ScrollView scrollEventThrottle={16} ref={scrollRef}
-      onScroll={scrollHandler} horizontal={true} scrollEnabled={!isExpanded} contentContainerStyle={{ width: getIsWeb() ? chartWidth : chartWidthExtended }} style={{ height: chartHeight }}>
-      {/* Right Y-axis (fades in after scroll threshold) */}
-      <LineChart
-        data={{
-          labels: labels,
-          datasets: finalDatasets
-        }}
-        width={chartWidthExtended}
-        height={chartHeight}
-        yAxisLabel={yAxisLabel}
-        formatYLabel={() => `${yAxisPrefix}${yLabelIterator.next().value}`}
-        fromZero={false} // allow negative Y-axis values
-        segments={4}
-        chartConfig={chartConfig}
-        withShadow={false}
-        withVerticalLines={false}
-        style={customChartStyle}
-        decorator={decorator(chartWidthExtended, chartHeight, finalDatasets, average, YAxisLabels)}
-      />
-
-    </Animated.ScrollView>
-  </View>
+  const ChartContent = (
+    <View style={styles.RootContainer}>
+      <HeaderComponent />
+      <Animated.ScrollView
+        scrollEventThrottle={16}
+        ref={scrollRef}
+        onScroll={scrollHandler}
+        horizontal={true}
+        scrollEnabled={!isExpanded}
+        contentContainerStyle={{ width: getIsWeb() ? chartWidth : chartWidthExtended }}
+        style={{ height: chartHeight }}
+      >
+        {/* Right Y-axis (fades in after scroll threshold) */}
+        <LineChart
+          data={{
+            labels: labels,
+            datasets: finalDatasets
+          }}
+          width={chartWidthExtended}
+          height={chartHeight}
+          yAxisLabel={yAxisLabel}
+          formatYLabel={() => `${yAxisPrefix}${yLabelIterator.next().value}`}
+          fromZero={false} // allow negative Y-axis values
+          segments={4}
+          chartConfig={chartConfig}
+          withShadow={false}
+          withVerticalLines={false}
+          style={customChartStyle}
+          decorator={decorator(chartWidthExtended, chartHeight, finalDatasets, average, YAxisLabels)}
+        />
+      </Animated.ScrollView>
+    </View>
+  )
 
   return (
     <View style={[styles.contentContainerStyle, isExpanded && { width: chartWidth }]}>
       {customHeader?.()}
       <Wrapper style={[styles.containerStyles, isExpanded && { width: chartWidth, height: chartHeight }]}>
-        {isLoading
-          ? (
-            <ActivityIndicator />
-          )
-          : (
-            isExpanded ? <GestureDetector gesture={panGesture} >{ChartContent}</GestureDetector> : <>{ChartContent}</>
-          )}
+        {isLoading ? (
+          <ActivityIndicator />
+        ) : isExpanded ? (
+          <GestureDetector gesture={panGesture}>{ChartContent}</GestureDetector>
+        ) : (
+          <>{ChartContent}</>
+        )}
       </Wrapper>
       <Text style={[styles.textStyle, styles.containerStyles]}>{sessionCount >= 0 ? xTitle : <ActivityIndicator />}</Text>
     </View>
