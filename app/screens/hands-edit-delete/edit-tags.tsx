@@ -70,7 +70,7 @@ export const EditTagsScreen: React.FC = (props) => {
       const result = await Api.editUserTag({
         user_id: AppConfig.userId,
         tag_id: tagState.editingTag.tag_id,
-        tag_name: (tagState.newTagName).trim(),
+        tag_name: tagState.newTagName.trim(),
         hand_type: selectedGameType === GAME_TYPES.CASH_GAME ? 'cash' : 'tour'
       })
       handleTagStateUpdate({
@@ -296,7 +296,11 @@ export const EditTagsScreen: React.FC = (props) => {
             </CustomTouchableOpacity>
           </View>
           <View style={styles.ApplyButton}>
-            <CustomTouchableOpacity style={!hasChanged ? styles.DisabledButton : styles.ApplyChangesButtonContainer} onPress={onClickAppy}>
+            <CustomTouchableOpacity
+              disabled={!hasChanged}
+              style={!hasChanged ? styles.DisabledButton : styles.ApplyChangesButtonContainer}
+              onPress={onClickAppy}
+            >
               <Text style={[styles.ApplyFilter, !hasChanged && styles.DisabledText]}>Save</Text>
             </CustomTouchableOpacity>
           </View>
@@ -331,8 +335,14 @@ export const EditTagsScreen: React.FC = (props) => {
                 <CustomTouchableOpacity style={styles.EditModal} onPress={() => handleTagUpdates(null, 'cancel')}>
                   <Text style={styles.BtnCancel}>Cancel</Text>
                 </CustomTouchableOpacity>
-                <CustomTouchableOpacity disabled={isSaveDisabled} style={isSaveDisabled ? styles.disabledSaveButton : styles.ModalButton} onPress={() => handleTagUpdates(editingTag, 'save')}>
-                  <Text style={isSaveDisabled ? styles.disabledModalButtonText : styles.ModalButtonText}>{isEditingTagLoading ? 'Saving tag...' : 'Save'}</Text>
+                <CustomTouchableOpacity
+                  disabled={isSaveDisabled}
+                  style={isSaveDisabled ? styles.disabledSaveButton : styles.ModalButton}
+                  onPress={() => handleTagUpdates(editingTag, 'save')}
+                >
+                  <Text style={isSaveDisabled ? styles.disabledModalButtonText : styles.ModalButtonText}>
+                    {isEditingTagLoading ? 'Saving tag...' : 'Save'}
+                  </Text>
                 </CustomTouchableOpacity>
               </View>
             </View>

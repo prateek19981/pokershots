@@ -77,12 +77,13 @@ export const styles = StyleSheet.create({
   },
 
   ListComponent: {
-    paddingHorizontal: 16,
-    marginTop: 16
+    paddingHorizontal: 16
+    // paddingTop: 16
   } as ViewStyle,
 
   HeaderContainer: {
     paddingTop: Device.verticalScale(8),
+    paddingBottom: 16,
     paddingHorizontal: 16,
     flexDirection: 'row',
     alignItems: 'center',

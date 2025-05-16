@@ -47,12 +47,12 @@ export const ReorderModal = forwardRef((props: ReorderModal, ref: Ref<ReorderMod
   const renderItem = useCallback(
     ({ item, drag, isActive }) => (
       <ScaleDecorator>
-       <CustomTouchableOpacity onPressIn={drag} disabled={isActive}>
-         <View key={item.key} style={styles.DraggableItemContainer}>
-           <Text style={styles.DraggableItemText}>{item?.data?.title}</Text>
-           <SVGS.DragIcon />
-         </View>
-       </CustomTouchableOpacity>
+        <CustomTouchableOpacity onPressIn={drag} disabled={isActive}>
+          <View key={item.key} style={styles.DraggableItemContainer}>
+            <Text style={styles.DraggableItemText}>{item?.data?.title}</Text>
+            <SVGS.DragIcon />
+          </View>
+        </CustomTouchableOpacity>
       </ScaleDecorator>
     ),
     []
@@ -105,6 +105,7 @@ export const ReorderModal = forwardRef((props: ReorderModal, ref: Ref<ReorderMod
               </View>
               <View style={styles.ApplyButton}>
                 <CustomTouchableOpacity
+                  disabled={!hasChanged}
                   style={!hasChanged ? styles.DisabledButton : styles.ApplyChangesButtonContainer}
                   onPress={handleApply}
                 >

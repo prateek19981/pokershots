@@ -15,7 +15,8 @@ export const styles = StyleSheet.create({
     shadowRadius: 4,
     shadowOpacity: 0.2,
     width: '100%',
-    zIndex: -999
+    zIndex: -999,
+    marginBottom: 16
   } as ViewStyle,
 
   GameFormatContainer: {
@@ -30,7 +31,7 @@ export const styles = StyleSheet.create({
     position: 'absolute',
     right: 0,
     top: -20
-  }as ViewStyle,
+  } as ViewStyle,
 
   GameFormatText: {
     fontSize: 10,
