@@ -8,6 +8,7 @@ import { ActivityIndicator } from 'react-native'
 import { Svg, Line } from 'react-native-svg'
 import Animated, { runOnJS, useAnimatedScrollHandler, useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
 import { Gesture, GestureDetector } from 'react-native-gesture-handler'
+import { YAxisLabels } from '../custom-bar-chart/y-axis-labels'
 
 const screenWidth = Device.screenWidth
 
@@ -68,12 +69,13 @@ const defaultChartConfig = {
   fillShadowGradientTo: colors.palette.white00
 }
 
-const decorator = (chartWidth: number, chartHeight: number, datasets: any[], average: number) => () => {
-  const minY = Math.min(...datasets[0].data)
-  const maxY = Math.max(...datasets[0].data)
-
-  // Map average value to chart Y-coordinate
-  const yPosition = (minY === 0 && maxY === 0) || datasets[0].data.length === 0 ? 0 : ((maxY - average) / (maxY - minY)) * chartHeight
+const decorator = (chartWidth: number, chartHeight: number, datasets: any[], average: number, YAxisLabels) => () => {
+  const minY = Math.min(...YAxisLabels)
+  const maxY = Math.max(...YAxisLabels)
+  console.log({minY})
+  console.log({maxY})
+  console.log({average})
+  const yPosition = (maxY - average) / (maxY - minY) * (chartHeight - 20)
 
   return (
     <Svg height="100%" width="100%">
@@ -82,8 +84,8 @@ const decorator = (chartWidth: number, chartHeight: number, datasets: any[], ave
         y1={yPosition}
         x2={chartWidth}
         y2={yPosition}
-        stroke={colors.palette.black80} // Color of the line
-        strokeDasharray="6 6" // Dotted line pattern
+        stroke={colors.palette.black80}
+        strokeDasharray="6 6"
         strokeWidth="1"
       />
     </Svg>
@@ -146,10 +148,10 @@ export const CustomLineChart = (props: CustomLineChartProps) => {
   const chartWidthExtended = chartWidth * (Math.max(Math.floor(actualDataset.data.length / (getIsWeb() ? 30 : 30)), 1))
 
   const scrollX = useSharedValue(0)
-  const threshold = 50 // Customize threshold (in px)
+  const threshold = 40 // Customize threshold (in px)
 
   const duplicateYAxisStyle = useAnimatedStyle(() => ({
-    opacity: scrollX.value > threshold ? 1 : 0
+    opacity: scrollX.value > threshold ? 1 : scrollX.value / threshold
   }))
 
   const scrollRef = useRef<Animated.ScrollView>(null)
@@ -204,7 +206,7 @@ export const CustomLineChart = (props: CustomLineChartProps) => {
         withShadow={false}
         withVerticalLines={false}
         style={customChartStyle}
-        decorator={decorator(chartWidthExtended, chartHeight, finalDatasets, average)}
+        decorator={decorator(chartWidthExtended, chartHeight, finalDatasets, average, YAxisLabels)}
       />
 
     </Animated.ScrollView>

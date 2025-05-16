@@ -231,17 +231,13 @@ export const AnalyseTaggedHands = (props) => {
 
   const renderListHeaderComponent = () => (
     <>
-      {tabKey !== 'rival_hands'
-        ? (
-          isHandsLoading
-            ? (
-              <ShimmerCardLoader />
-            )
-            : (
-              <CustomInfoBox infoBoxes={analyzedHandsInfoBoxData} customInfoBoxesContainerStyle={styles.InfoBoxContinerStyle} />
-            )
+      {tabKey !== 'rival_hands' ? (
+        isHandsLoading ? (
+          <ShimmerCardLoader />
+        ) : (
+          <CustomInfoBox infoBoxes={analyzedHandsInfoBoxData} customInfoBoxesContainerStyle={styles.InfoBoxContinerStyle} />
         )
-        : null}
+      ) : null}
     </>
   )
 
@@ -293,21 +289,21 @@ export const AnalyseTaggedHands = (props) => {
           <View style={styles.FlatListContainer}>
             <CustomFlashList
               data={getAnalyzedTaggedHandsData.filter(Boolean)}
-              renderItem={({ item: sessionItem, index }) => <View
-                key={index}
-                style={
-                  index === getAnalyzedTaggedHandsData.length - 1 &&
-                  (!isHandsLoading
-                    ? tabKey === 'rival_hands'
-                      ? styles.RivalLastItemContainer
-                      : styles.LastItemContainer
-                    : tabKey === 'rival_hands'
+              renderItem={({ item: sessionItem, index }) => (
+                <View
+                  key={index}
+                  style={
+                    index === getAnalyzedTaggedHandsData.length - 1 &&
+                    (!isHandsLoading
+                      ? tabKey === 'rival_hands'
+                        ? styles.RivalLastItemContainer
+                        : styles.LastItemContainer
+                      : tabKey === 'rival_hands'
                       ? styles.RivalLastItemContainer
                       : undefined)
-                }
-              >
-                {tabKey !== 'rival_hands'
-                  ? (
+                  }
+                >
+                  {tabKey !== 'rival_hands' ? (
                     <HandListingCard
                       data={sessionItem}
                       showHandPlayIcon={selectedGameType === GAME_TYPES.CASH_GAME}
@@ -315,8 +311,7 @@ export const AnalyseTaggedHands = (props) => {
                       selectedGameType={selectedGameType}
                       screenName={GA_SCREEN_NAMES.ANALYSE_TAGGED_HANDS}
                     />
-                  )
-                  : (
+                  ) : (
                     <RivalHandsListingCard
                       data={sessionItem}
                       showHandPlayIcon={selectedGameType === GAME_TYPES.CASH_GAME}
@@ -328,14 +323,19 @@ export const AnalyseTaggedHands = (props) => {
                       handleWinnerData={handleWinnerData}
                     />
                   )}
-              </View>}
+                </View>
+              )}
               keyExtractor={keyExtractor}
               showsVerticalScrollIndicator={false}
               showsHorizontalScrollIndicator={false}
-              ListEmptyComponent={isHandsLoading ? null : <View style={{ paddingBottom: 16, marginBottom: 16 }}>
-                {/* <Text style={{ color: colors.palette.gray90, fontSize: 16, border: '1px solid blue' }}>No Session Found</Text> */}
-                <EmptyMessage message="No Session Found" />
-              </View>}
+              ListEmptyComponent={
+                isHandsLoading ? null : (
+                  <View style={{ paddingBottom: 16, marginBottom: 16 }}>
+                    {/* <Text style={{ color: colors.palette.gray90, fontSize: 16, border: '1px solid blue' }}>No Session Found</Text> */}
+                    <EmptyMessage message="No Hands Found" />
+                  </View>
+                )
+              }
               onEndReachedThreshold={0.5}
             />
           </View>
@@ -361,19 +361,17 @@ export const AnalyseTaggedHands = (props) => {
       <View style={styles.Container}>
         {/* <ScreenHeader title={AnalyseTaggedHandsStatic.screenHeaderTitle} rightComponent={<ScreenHeaderRightComponent />} /> */}
         <View style={styles.FilterContainer}>
-          {isLoading
-            ? (
-              <LoaderView />
-            )
-            : (
-              <FilterComponent
-                filterItems={transformAnalyzedTaggedHandsFilters}
-                activeFilter={selectedFilter[0]}
-                onSelect={onFilterChange}
-                onGameTypeChange={updateGameType}
-                selectedGameType={selectedGameType}
-              />
-            )}
+          {isLoading ? (
+            <LoaderView />
+          ) : (
+            <FilterComponent
+              filterItems={transformAnalyzedTaggedHandsFilters}
+              activeFilter={selectedFilter[0]}
+              onSelect={onFilterChange}
+              onGameTypeChange={updateGameType}
+              selectedGameType={selectedGameType}
+            />
+          )}
         </View>
         <FlatList
           data={[{ type: 'header' }, { type: 'stickyHeader' }, { type: 'hands' }]}

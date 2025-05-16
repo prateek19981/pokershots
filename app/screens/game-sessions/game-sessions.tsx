@@ -191,8 +191,8 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
       sortkey: sortKey,
       from: pageParam,
       size: 10,
-      stakes,
-      gameType,
+      buyin_filter: stakes,
+      minigames_type_id: gameType,
       order
     })
 
@@ -365,7 +365,7 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
             keyExtractor={(_, index) => index.toString()}
             showsVerticalScrollIndicator={false}
             ListEmptyComponent={
-              isSessionsLoading ? (
+              isSessionsLoading || isTournamentSessionsLoading ? (
                 <ListShimmerCardLoader />
               ) : (
                 <View style={styles.EmptyListContainer}>
