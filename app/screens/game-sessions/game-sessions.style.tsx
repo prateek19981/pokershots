@@ -201,7 +201,7 @@ export const styles = StyleSheet.create({
   },
   IconContainer: {
     marginTop: 15,
-    width: 32,
+    // width: 32,
     height: 32
   },
   Width: {
