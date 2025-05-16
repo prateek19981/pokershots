@@ -1,6 +1,6 @@
 {
   "name": "@baazi-games/poker-shots",
-  "version": "1.0.70",
+  "version": "1.0.71",
   "description": "Poker shots app",
   "main": "App.tsx",
   "scripts": {
