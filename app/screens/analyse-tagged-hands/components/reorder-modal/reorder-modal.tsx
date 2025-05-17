@@ -14,6 +14,8 @@ import { GAME_TYPES } from '../../analyse-tagged-hands.props'
 
 const isWeb = Device.isWeb
 
+const TAG_LENGTH_LIMIT = 10
+
 export const ReorderModal = (props) => {
   const { data, closeModal, isFetching = false, selectedGameType } = props
 
@@ -85,7 +87,7 @@ export const ReorderModal = (props) => {
         user_id: AppConfig.userId,
         tag_id: tagState.editingTag.tag_id,
         hand_type: selectedGameType === GAME_TYPES.CASH_GAME ? 'cash' : 'tour',
-        tag_name: tagState.newTagName
+        tag_name: (tagState.newTagName).trim()
       })
       return result?.msg as EditTagResponse
     }
@@ -198,6 +200,8 @@ export const ReorderModal = (props) => {
   function getUpdatedLabel(str) {
     return str.length > 12 ? str.slice(0, 12) + '...' : str
   }
+
+  const isSaveDisabled = newTagName.trim().length <= 0
 
   const renderItem = useCallback(({ item, index, drag }) => {
     const isInternalTag = item?.is_internal
@@ -317,20 +321,26 @@ export const ReorderModal = (props) => {
       {isEditModalOpen && (
         <WebModal title="Edit your tag" isOpen={isEditModalOpen} headerStyles={styles.EditExtendedHeader} onClose={onCloseEditModal}>
           <View style={styles.ModalContent}>
-            <TextInput
-              style={[styles.ModalInput, isInputFocussed && { $$css: true, _: classes.modalInputFocused }]}
-              value={newTagName}
-              onChangeText={(text) => handleTagStateUpdate({ newTagName: text })}
-              placeholder="Tag name"
-              onFocus={() => setIsInputFocussed(true)}
-              onBlur={() => setIsInputFocussed(false)}
-            />
+            <View>
+              <TextInput
+                maxLength={TAG_LENGTH_LIMIT}
+                style={[styles.ModalInput, isInputFocussed && { $$css: true, _: classes.modalInputFocused }]}
+                value={newTagName}
+                onChangeText={(text) => handleTagStateUpdate({ newTagName: text })}
+                placeholder="Tag name"
+                onFocus={() => setIsInputFocussed(true)}
+                onBlur={() => setIsInputFocussed(false)}
+              />
+              <View>
+                <Text style={styles.TagLengthText}>{`${newTagName.length}/10`}</Text>
+              </View>
+            </View>
             <View style={styles.ModalButtonContainer}>
               <CustomTouchableOpacity style={styles.EditModal} onPress={onCloseEditModal}>
                 <Text style={styles.BtnCancel}>Cancel</Text>
               </CustomTouchableOpacity>
-              <CustomTouchableOpacity style={styles.ModalButton} onPress={() => handleTagUpdates(editingTag, 'save')}>
-                <Text style={styles.ModalButtonText}>{isEditingTagLoading ? 'Saving tag...' : 'Save'}</Text>
+              <CustomTouchableOpacity disabled={isSaveDisabled} style={isSaveDisabled ? styles.disabledSaveButton : styles.ModalButton} onPress={() => handleTagUpdates(editingTag, 'save')}>
+                <Text style={isSaveDisabled ? styles.disabledModalButtonText : styles.ModalButtonText}>{isEditingTagLoading ? 'Saving tag...' : 'Save'}</Text>
               </CustomTouchableOpacity>
             </View>
           </View>
