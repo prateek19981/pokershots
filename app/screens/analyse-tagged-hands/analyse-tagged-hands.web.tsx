@@ -9,7 +9,8 @@ import {
   SortingModalButton,
   ListShimmerCardLoader,
   LoaderView,
-  ShimmerCardLoader
+  ShimmerCardLoader,
+  EmptyMessage
 } from '@poker-shots/components'
 import { styles, HAND_SESSION_ITEM_HEGHT, INFO_BOX_HEIGHT, INFO_BOX_WIDTH } from './analyse-tagged-hands.styles'
 import {
@@ -77,7 +78,6 @@ export const AnalyseTaggedHands = (props) => {
     activeTab,
     setIsWinnersSheetVisible,
     handleWinnerData,
-    isTagBookmarked,
     onClickHandId,
     isDataLoading,
     onBookmarkClick,
@@ -309,6 +309,13 @@ export const AnalyseTaggedHands = (props) => {
             contentContainerStyle={styles.FlatListContainer}
             ListFooterComponent={renderFooterComponent}
             containerStyle={webStyles.HandItemContainer}
+            ListEmptyComponent={
+              isHandsLoading ? null : (
+                <View style={{ paddingBottom: 16, marginBottom: 16 }}>
+                  <EmptyMessage message="No Hands Found" />
+                </View>
+              )
+            }
           />
           {handData && (
             <View style={webStyles.HandItemInfoContainer}>
