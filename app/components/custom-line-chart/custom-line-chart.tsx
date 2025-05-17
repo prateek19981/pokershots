@@ -1,6 +1,6 @@
 import { colors, fonts } from '@poker-shots/theme'
 import { Device, getIsWeb } from '@poker-shots/utils'
-import React, { useRef } from 'react'
+import React, { useEffect, useRef } from 'react'
 import { ScrollView, Text, View } from 'react-native'
 import { LineChart } from 'react-native-chart-kit'
 import { styles } from './custom-line-chart.styles'
@@ -113,13 +113,13 @@ export const CustomLineChart = (props: CustomLineChartProps) => {
 
   const chartConfig = isEvChartData
     ? {
-        ...customChartConfig,
-        propsForDots: {
-          r: '0', // Adjust this to make dots smaller (e.g., '4' for larger dots)
-          stroke: colors.palette.white,
-          strokeWidth: 1
-        }
+      ...customChartConfig,
+      propsForDots: {
+        r: '0', // Adjust this to make dots smaller (e.g., '4' for larger dots)
+        stroke: colors.palette.white,
+        strokeWidth: 1
       }
+    }
     : customChartConfig
 
   // Assume: YAxisLabels = [-1000, -500, 0, 500, 1000]
@@ -167,6 +167,13 @@ export const CustomLineChart = (props: CustomLineChartProps) => {
 
     runOnJS(scrollToOffset)(clampedOffset)
   })
+
+  useEffect(() => {
+    if (getIsWeb()) {
+      scrollRef.current?.scrollTo({ x: 0, animated: false })
+      scrollX.value = 0
+    }
+  }, [datasets])
 
   const HeaderComponent = () => (
     <Animated.View style={[styles.YAxisStyles, duplicateYAxisStyle]}>
@@ -219,13 +226,17 @@ export const CustomLineChart = (props: CustomLineChartProps) => {
     <View style={[styles.contentContainerStyle, isExpanded && { width: chartWidth }]}>
       {customHeader?.()}
       <Wrapper style={[styles.containerStyles, isExpanded && { width: chartWidth, height: chartHeight }]}>
-        {isLoading ? (
-          <ActivityIndicator />
-        ) : isExpanded ? (
-          <GestureDetector gesture={panGesture}>{ChartContent}</GestureDetector>
-        ) : (
-          <>{ChartContent}</>
-        )}
+        {isLoading
+          ? (
+            <ActivityIndicator />
+          )
+          : isExpanded
+            ? (
+              <GestureDetector gesture={panGesture}>{ChartContent}</GestureDetector>
+            )
+            : (
+              <>{ChartContent}</>
+            )}
       </Wrapper>
       <Text style={[styles.textStyle, styles.containerStyles]}>{sessionCount >= 0 ? xTitle : <ActivityIndicator />}</Text>
     </View>

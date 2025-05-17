@@ -94,21 +94,19 @@ export const ProfitLossChart = ({
     const result = await Api.getProfitLossTournaments(payload)
     return result?.msg as ProfitLossResponse
   }
-  const getXTitle = useMemo(
-    () => (count) => {
-      const graphTypeTitle = graphType || type
-      const handsCountTitleText = graphTypeTitle === 'hands' ? `Hands (${count})` : ''
-      if (isHands) {
-        return handsCountTitleText
-      }
-      if (graphTypeTitle == 'sessions') {
-        return `Sessions (${count})`
-      } else {
-        return handsCountTitleText
-      }
-    },
-    [handsCount, isHands, sessionCount, type]
-  )
+  const getXTitle = (count) => {
+    const graphTypeTitle = graphType || type
+    const handsCountTitleText = graphTypeTitle === 'hands' ? `Hands (${count})` : ''
+    if (isHands) {
+      return handsCountTitleText
+    }
+    if (graphTypeTitle == 'sessions') {
+      return `Sessions (${count})`
+    } else {
+      return handsCountTitleText
+    }
+  }
+
   const dateRange = useMemo(() => {
     if (startDate && endDate) {
       return `${moment(startDate)?.format('DD MMM')} - ${
