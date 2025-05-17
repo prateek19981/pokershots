@@ -434,5 +434,11 @@ export const styles = StyleSheet.create({
 
   DisabledHandReplayStyle: {
     opacity: 0.5
+  },
+
+  TagLengthText: {
+    alignSelf: 'flex-end',
+    color: colors.palette.black,
+    fontSize: 10
   }
 })
