@@ -14,6 +14,8 @@ interface PreflopGuideModalProps {
 export const PreflopGuideModal: React.FC<PreflopGuideModalProps> = (props: PreflopGuideModalProps) => {
   const { showGuide, setShowGuide } = props
   const isWeb = Device.isWeb
+
+  // TODO: Need to convert this into Swipe modal and use ref to open and hide the modal
   return !isWeb ? (
     <Modal visible={!!showGuide} transparent>
       <View style={styles.ModalContainer}>

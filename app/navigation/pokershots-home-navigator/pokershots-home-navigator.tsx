@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react'
+import React, { useCallback, useEffect } from 'react'
 import { Text, View } from 'react-native'
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
 import { styles } from './pokershots-home-navigator.styles'
@@ -58,6 +58,17 @@ export const PokerShotsHomeNavigator = (props) => {
     }
   }, [tabName, navigation])
 
+  const handleTabChange = useCallback(
+    (key: string) => {
+      if (key !== selectedTab) {
+        setSelectedTab(key)
+        const tabIndex = key?.includes(FILTER_TYPE.CASH) ? 0 : 1
+        onTabChanged?.(tabIndex)
+      }
+    },
+    [selectedTab]
+  )
+
   return (
     <Tab.Navigator
       screenOptions={topTabBarScreenOptions}
@@ -78,13 +89,13 @@ export const PokerShotsHomeNavigator = (props) => {
           }}
           listeners={{
             state: () => {
-              if (key !== selectedTab) {
-                setSelectedTab(key)
-                const tabIndex = key?.includes('CASH_GAME') ? 0 : 1
-                onTabChanged?.(tabIndex)
-              }
+              handleTabChange(key)
             },
             tabPress: () => {
+              if (getIsWeb()) {
+                handleTabChange(key)
+              }
+
               createGAEvent(GA_EVENT_NAMES.TAB_CLICKED, {
                 filterName: GA_FILTER_NAME.CASH_GAMES_TOURNAMENT_TAB,
                 filterValue: key,
