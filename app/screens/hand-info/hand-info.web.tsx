@@ -79,7 +79,7 @@ export const HandInfo: React.FC<IHandInfo> = (props) => {
       {!senseiHidden && showChatbot2 && (
         <View style={[styles.Chatbot, styles.ChatbotHandInfo]}>
           <AskBaaziScreen
-            paramsToPass={{ hand_id: handData?.hand_id, user_id: AppConfig.userId, model_type: 'bedrock' }}
+            paramsToPass={{ hand_id: handData?.hand_id || handData?.handId, user_id: AppConfig.userId, model_type: 'bedrock' }}
             initialUrl={'/v1/ask-baazi/stream-request'}
             selectedGameType={selectedGameType}
             setShowChatbot={setShowChatbot}

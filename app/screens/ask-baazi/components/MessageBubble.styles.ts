@@ -7,20 +7,19 @@ export const styles = StyleSheet.create({
   bubbleContainer: {
     margin: 8,
     flexDirection: 'row',
-    justifyContent: 'flex-start',
+    justifyContent: 'flex-start'
   },
   userContainer: {
     justifyContent: 'flex-end'
   },
   botContainer: {
-    justifyContent: 'flex-start',
+    justifyContent: 'flex-start'
   },
   bubble: {
     paddingHorizontal: 16,
     paddingVertical: 8,
     borderRadius: 12,
     maxWidth: isWeb() ? '80%' : Device.windowWidth * 0.8
-    // width: '100%'
   },
   userBubble: {
     backgroundColor: colors.palette.blue04,
@@ -33,7 +32,8 @@ export const styles = StyleSheet.create({
   },
   messageText: {
     fontSize: 12,
-    fontWeight: '500'
+    fontWeight: '500',
+    flexWrap: 'wrap'
   },
   userText: {
     color: colors.palette.white
@@ -42,6 +42,6 @@ export const styles = StyleSheet.create({
     color: colors.palette.black
   },
   addMinWidth: {
-    minWidth: Device.windowWidth * 0.8
+    minWidth: 300
   }
 })
