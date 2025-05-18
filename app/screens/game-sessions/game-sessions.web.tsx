@@ -9,7 +9,8 @@ import {
   HomeDetailCard,
   SessionListingCard,
   CustomFlashList,
-  CustomTouchableOpacity
+  CustomTouchableOpacity,
+  EmptyMessage
 } from '@poker-shots/components'
 import { create } from 'zustand'
 import { immer } from 'zustand/middleware/immer'
@@ -406,6 +407,15 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
           onEndReachedThreshold={0.5}
           nestedScrollEnabled={true}
           ListFooterComponent={renderFooterComponent}
+          ListEmptyComponent={
+            isSessionsLoading || isTournamentSessionsLoading ? (
+              <ListShimmerCardLoader />
+            ) : (
+              <View>
+                <EmptyMessage message="No Session Found" />
+              </View>
+            )
+          }
         />
       </ScrollView>
     </View>

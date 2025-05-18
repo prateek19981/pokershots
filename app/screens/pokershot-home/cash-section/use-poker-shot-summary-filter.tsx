@@ -101,10 +101,17 @@ export const usePokerShotSummaryFilter = ({
     endDate: defaultEndDate
   })
 
-  const { startDate: datePickerStartDate, type: typeSelected, endDate: datePickerEndDate, openDateSelector, isOpen, resetDate } = useDateRangeStore()
+  const {
+    startDate: datePickerStartDate,
+    type: typeSelected,
+    endDate: datePickerEndDate,
+    openDateSelector,
+    isOpen,
+    resetDate
+  } = useDateRangeStore()
 
   const toggleDateSelector = (isReset = false) => {
-    if (isReset || filters.filterType == ToggleConstants.custom && filters.startDate && filters.endDate) {
+    if (isReset || (filters.filterType == ToggleConstants.custom && filters.startDate && filters.endDate)) {
       const { startDate, endDate } = getDateRange({ filterType: ToggleConstants.weekly })
       setFilters({
         filterType: ToggleConstants.weekly,

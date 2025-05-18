@@ -20,7 +20,7 @@ import {
   getTournamentInfoOverviewBoxDataLast
 } from '../pokershot-home.utils'
 import { HomeDetailCardOverview } from '../../../components/DetailCard/home-detail-card-overview.web'
-import { useOverviewStore } from '../../../store/overview-store'
+import { FILTER_TYPE, usePokerShotHomeStore } from '../../../navigation/pokershots-home-navigator/pokershots-home-navigator'
 
 const getLastWeekSelection = (filterType) => {
   if (filterType === ToggleConstants.weekly) {
@@ -38,11 +38,14 @@ export const CashComponentSection: React.FC<CashComponentSectionProps> = ({ sect
   const { filters, setFilterType, toggleDateSelector, playerData, tournamentSummaryData, isLoading, isError, refetch } =
     usePokerShotSummaryFilter({ type: isTournament ? 'TOUR' : 'CASH' })
 
+  const { selectedTab } = usePokerShotHomeStore()
+
   const {
     filters: lastSectionFilter,
     playerData: lastWeekPlayerData,
     tournamentSummaryData: lastWeekTournamentSummaryData,
-    isLoading: isLastLoading
+    isLoading: isLastLoading,
+    toggleDateSelector: toogleTourDateSelector
   } = usePokerShotSummaryFilter({ defaultSelection: getLastWeekSelection(filters.filterType), type: isTournament ? 'TOUR' : 'CASH' })
 
   const navigation = useNavigation<NavigationType>()
@@ -56,6 +59,15 @@ export const CashComponentSection: React.FC<CashComponentSectionProps> = ({ sect
   //     isRedirectFromBanner: true
   //   })
   // }
+
+  useEffect(() => {
+    const shouldToggle = (selectedTab === FILTER_TYPE.CASH && isTournament) || (selectedTab === FILTER_TYPE.TOURNAMENT && !isTournament)
+
+    if (shouldToggle) {
+      toggleDateSelector(true)
+      toogleTourDateSelector(true)
+    }
+  }, [selectedTab])
 
   const navigateToSessionDetails = ({ isTournament, isLast }: { isTournament: boolean; isLast?: boolean }) =>
     navigation.navigate(ScreensMap.GameSessions.name, {
