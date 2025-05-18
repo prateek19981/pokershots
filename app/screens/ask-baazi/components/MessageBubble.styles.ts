@@ -32,8 +32,7 @@ export const styles = StyleSheet.create({
   },
   messageText: {
     fontSize: 12,
-    fontWeight: '500',
-    flexWrap: 'wrap'
+    fontWeight: '500'
   },
   userText: {
     color: colors.palette.white
@@ -42,6 +41,6 @@ export const styles = StyleSheet.create({
     color: colors.palette.black
   },
   addMinWidth: {
-    minWidth: 300
+    minWidth: !isWeb() ? Device.windowWidth * 0.8 : 300
   }
 })
