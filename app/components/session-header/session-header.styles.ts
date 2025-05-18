@@ -10,7 +10,10 @@ export const styles = StyleSheet.create({
     paddingHorizontal: Device.horizontalScale(12),
     borderBottomWidth: 0.5, // Add this
     borderBottomColor: colors.palette.greyD3D, // Adjust color as per your design
-    paddingBottom: 8 //
+    minHeight: 48,
+    flex: 1,
+    paddingBottom: 0,
+    justifyContent: 'center'
   } as ViewStyle,
 
   GameFormatContainer: {
@@ -24,7 +27,7 @@ export const styles = StyleSheet.create({
     position: 'absolute',
     right: 0,
     top: -20
-  }as ViewStyle,
+  } as ViewStyle,
 
   GameFormatText: {
     fontSize: 10,

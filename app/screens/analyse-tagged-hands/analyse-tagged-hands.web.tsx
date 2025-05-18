@@ -1,5 +1,5 @@
 import React, { useState, useRef, useCallback, useMemo, useEffect } from 'react'
-import { View, Text } from 'react-native'
+import { View, Text, ScrollView, FlatList, Animated } from 'react-native'
 import {
   HandListingCard,
   CustomFlashList,
@@ -29,6 +29,7 @@ import { webStyles } from './analyse-tagged-hands.module.styles'
 import { HandInfo } from '../hand-info'
 import { createGAEvent, GA_EVENT_NAMES, GA_FILTER_NAME, GA_SCREEN_NAMES } from '../../utils/ga-events'
 import { RivalHandsListingCard } from '../../components/rival-hand-listing-card'
+import { useCollapsibleHeader } from './hooks/useCollapsibleHeader'
 
 const PBLogoComponent = () => <CustomImage source={getImage('pb_logo')} style={styles.FilterItemImage} />
 
@@ -89,6 +90,7 @@ export const AnalyseTaggedHands = (props) => {
   const isWeb = getIsWeb()
   const [isSortModalOpen, setIsSortModalOpen] = useState(false)
   const sortButtonRef = useRef(null)
+  const { animatedHeaderStyle, onScroll } = useCollapsibleHeader(160) // or dynamic height
 
   const onCloseSortModal = () => {
     setIsSortModalOpen(false)
@@ -155,33 +157,35 @@ export const AnalyseTaggedHands = (props) => {
       const isSelected = handData?.handId === item?.handId
       return (
         <>
-          {activeTab !== 'rival_hands' ? (
-            <HandListingCard
-              data={item}
-              showHandPlayIcon={false}
-              onClickHandId={onClickHandId}
-              isWeb={isWeb}
-              onHandleHandClick={onClickHand}
-              onBookmarkClick={onBookmarkClick}
-              isSelected={isSelected}
-              selectedGameType={selectedGameType}
-              screenName={GA_SCREEN_NAMES.ANALYSE_TAGGED_HANDS}
-            />
-          ) : (
-            <RivalHandsListingCard
-              data={item}
-              showHandPlayIcon={false}
-              onClickHandId={onClickHandId}
-              isWeb={isWeb}
-              onHandleHandClick={onClickHand}
-              onBookmarkClick={onBookmarkClick}
-              isSelected={isSelected}
-              selectedGameType={selectedGameType}
-              screenName={GA_SCREEN_NAMES.ANALYSE_TAGGED_HANDS}
-              handleWinnerData={handleWinnerData}
-              setIsWinnersSheetVisible={setIsWinnersSheetVisible}
-            />
-          )}
+          {activeTab !== 'rival_hands'
+            ? (
+              <HandListingCard
+                data={item}
+                showHandPlayIcon={false}
+                onClickHandId={onClickHandId}
+                isWeb={isWeb}
+                onHandleHandClick={onClickHand}
+                onBookmarkClick={onBookmarkClick}
+                isSelected={isSelected}
+                selectedGameType={selectedGameType}
+                screenName={GA_SCREEN_NAMES.ANALYSE_TAGGED_HANDS}
+              />
+            )
+            : (
+              <RivalHandsListingCard
+                data={item}
+                showHandPlayIcon={false}
+                onClickHandId={onClickHandId}
+                isWeb={isWeb}
+                onHandleHandClick={onClickHand}
+                onBookmarkClick={onBookmarkClick}
+                isSelected={isSelected}
+                selectedGameType={selectedGameType}
+                screenName={GA_SCREEN_NAMES.ANALYSE_TAGGED_HANDS}
+                handleWinnerData={handleWinnerData}
+                setIsWinnersSheetVisible={setIsWinnersSheetVisible}
+              />
+            )}
         </>
       )
     },
@@ -217,38 +221,26 @@ export const AnalyseTaggedHands = (props) => {
   )
 
   const renderListHeaderComponent = () => (
-    <>
-      {activeTab !== 'rival_hands' ? (
-        isHandsLoading ? (
-          <ShimmerCardLoader />
-        ) : (
-          <View style={webStyles.InfoBoxContinerStyle}>
-            <CustomInfoBox
-              infoBoxes={analyzedHandsInfoBoxData}
-              customInfoBoxesContainerStyle={styles.InfoBoxContinerStyle}
-              shouldShowInfoIcon={false}
-            />
-          </View>
+    <View>
+      {activeTab !== 'rival_hands'
+        ? (
+          isHandsLoading
+            ? (
+              <ShimmerCardLoader />
+            )
+            : (
+              <View style={webStyles.InfoBoxContinerStyle}>
+                <CustomInfoBox
+                  infoBoxes={analyzedHandsInfoBoxData}
+                  customInfoBoxesContainerStyle={styles.InfoBoxContinerStyle}
+                  shouldShowInfoIcon={false}
+                />
+              </View>
+            )
         )
-      ) : null}
-      <View style={webStyles.HandsAndSortButtonContainer}>
-        <Text style={styles.HandsText}>{`${AnalyseTaggedHandsStatic.HandsText} (${totalHands})`}</Text>
-        <SortingModalButton
-          ref={sortButtonRef}
-          selectedSortCategory={selectedSortCategory}
-          onSortingModalShow={toggleSortModal}
-          isSortModalOpen={isSortModalOpen}
-        />
-        <SortingModal
-          sortCategoriesList={sortCategoriesList}
-          selectedSortCategory={selectedSortCategory}
-          updateSelectedSortCategory={updateSelectedSortCategory}
-          isOpen={isSortModalOpen}
-          onClose={onCloseSortModal}
-          buttonRef={sortButtonRef}
-        />
-      </View>
-    </>
+        : null}
+
+    </View>
   )
 
   const renderFooterComponent = useCallback(() => {
@@ -280,12 +272,13 @@ export const AnalyseTaggedHands = (props) => {
   }
 
   return (
-    <>
-      <View style={webStyles.Container}>
-        <View style={styles.FilterContainer}>
-          {isDataLoading ? (
+    <ScrollView style={webStyles.Container} stickyHeaderIndices={[0]}>
+      <View style={styles.FilterContainer}>
+        {isDataLoading
+          ? (
             <LoaderView />
-          ) : (
+          )
+          : (
             <FilterComponent
               filterItems={transformAnalyzedTaggedHandsFilters}
               activeFilter={selectedFilter[0]}
@@ -294,44 +287,75 @@ export const AnalyseTaggedHands = (props) => {
               selectedGameType={selectedGameType}
             />
           )}
-        </View>
+      </View>
 
+      {/* Animated Header */}
+      <Animated.View style={animatedHeaderStyle}>
         {renderListHeaderComponent()}
-        <View style={webStyles.ItemContainer}>
-          <CustomFlashList
-            estimatedItemSize={HAND_SESSION_ITEM_HEGHT}
-            data={getAnalyzedTaggedHandsData}
-            renderItem={renderItem}
-            onEndReached={onEndReachedHandListing}
-            onEndReachedThreshold={0.5}
-            keyExtractor={keyExtractor}
-            nestedScrollEnabled={true}
-            contentContainerStyle={styles.FlatListContainer}
-            ListFooterComponent={renderFooterComponent}
-            containerStyle={webStyles.HandItemContainer}
-            ListEmptyComponent={
-              isHandsLoading ? null : (
+      </Animated.View>
+
+      <View style={webStyles.ItemContainer}>
+        <FlatList
+          data={getAnalyzedTaggedHandsData}
+          renderItem={renderItem}
+          keyExtractor={keyExtractor}
+          onEndReached={onEndReachedHandListing}
+          onEndReachedThreshold={0.5}
+          estimatedItemSize={HAND_SESSION_ITEM_HEGHT}
+          stickyHeaderIndices={[0]}
+          nestedScrollEnabled
+          contentContainerStyle={webStyles.ContentContainerStyle}
+          ListFooterComponent={renderFooterComponent}
+          ListFooterComponentStyle={webStyles.footerComponentStyle}
+          ListEmptyComponent={
+            isHandsLoading
+              ? null
+              : (
                 <View style={{ paddingBottom: 16, marginBottom: 16 }}>
                   <EmptyMessage message="No Hands Found" />
                 </View>
               )
-            }
-          />
-          {handData && (
-            <View style={webStyles.HandItemInfoContainer}>
-              <HandInfo
-                info={{
-                  handData: handData,
-                  selectedGameType,
-                  isTournament: selectedGameType === GAME_TYPES.TOURNAMENT
-                }}
-                screenName={GA_SCREEN_NAMES.ANALYSE_TAGGED_HANDS}
-                isRival={activeTab === 'rival_hands' ? true : false}
+          }
+          ListHeaderComponent={() => (
+            <Animated.View style={webStyles.HandsAndSortButtonContainer}>
+              <View style={webStyles.fakeLeftPadding} />{/** hack to cover padding area white white patch to avoid list shown under */}
+              <Text style={styles.HandsText}>{`${AnalyseTaggedHandsStatic.HandsText} (${totalHands})`}</Text>
+              <SortingModalButton
+                ref={sortButtonRef}
+                selectedSortCategory={selectedSortCategory}
+                onSortingModalShow={toggleSortModal}
+                isSortModalOpen={isSortModalOpen}
               />
-            </View>
+              <SortingModal
+                sortCategoriesList={sortCategoriesList}
+                selectedSortCategory={selectedSortCategory}
+                updateSelectedSortCategory={updateSelectedSortCategory}
+                isOpen={isSortModalOpen}
+                onClose={onCloseSortModal}
+                buttonRef={sortButtonRef}
+              />
+              <View style={webStyles.fakeRightPadding} />{/** hack to cover padding area white white patch to avoid list shown under */}
+            </Animated.View>
           )}
-        </View>
+          onScroll={onScroll}
+          scrollEventThrottle={16}
+          containerStyle={webStyles.HandItemContainer}
+        />
+
+        {handData && (
+          <View style={webStyles.HandItemInfoContainer}>
+            <HandInfo
+              info={{
+                handData: handData,
+                selectedGameType,
+                isTournament: selectedGameType === GAME_TYPES.TOURNAMENT
+              }}
+              screenName={GA_SCREEN_NAMES.ANALYSE_TAGGED_HANDS}
+              customContainerStyle={webStyles.customHandInfoContainer}
+              isRival={activeTab === 'rival_hands' ? true : false}
+            />
+          </View>
+        )}
       </View>
-    </>
-  )
+    </ScrollView>)
 }

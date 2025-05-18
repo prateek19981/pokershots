@@ -34,24 +34,23 @@ export const webStyles = StyleSheet.create({
   },
   HandsAndSortButtonContainer: {
     position: 'relative',
-    paddingTop: 24,
-    paddingHorizontal: 16,
-    paddingBottom: 16,
+    height: 48,
+    verticalAlign: 'middle',
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    width: '50%',
-    zIndex: 9999
+    width: '100%',
+    zIndex: 9999,
+    backgroundColor: colors.palette.white
   },
   HandItemContainer: {
     width: '50%'
   },
   HandItemInfoContainer: {
-    marginTop: 46,
     width: '50%',
     position: 'relative',
-    bottom: 47,
     height: '100%'
+
   },
   EditIcon: {
     flexDirection: 'row',
@@ -64,7 +63,28 @@ export const webStyles = StyleSheet.create({
   },
   ItemContainer: {
     flexDirection: 'row',
-    flex: 1
-  }
+    maxHeight: '100vh',
+    zIndex: 1
+  },
+
+  ContentContainerStyle: {
+    paddingHorizontal: 16
+  },
+  fakeLeftPadding: {
+    height: 48,
+    position: 'absolute',
+    left: -16,
+    width: 16,
+    backgroundColor: colors.palette.white
+  },
+  fakeRightPadding: {
+    height: 48,
+    position: 'absolute',
+    right: -16,
+    width: 16,
+    backgroundColor: colors.palette.white
+  },
+  customHandInfoContainer: { bottom: 0 },
+  footerComponentStyle: { left: -16 }
 
 })
