@@ -327,7 +327,8 @@ export const RootRoutes = () => {
     if (
       state.routes[state.index].name === 'AnalyseTaggedHandsScreen' ||
       state.routes[state.index].name === 'SessionDetails' ||
-      state.routes[state.index].name === 'OddsCalculator'
+      state.routes[state.index].name === 'OddsCalculator' ||
+      state.routes[state.index].name === 'HandInfoScreen'
     ) {
       setShowSensei(false)
     } else {
