@@ -234,7 +234,7 @@ export const getTournamentInfoOverviewBoxDataLast = ({
 ]
 
 export const getTournamentInfoBoxData = (
-  data: TournamentData,
+  data: TournamentData | undefined,
   width?: number,
   height?: number,
   customInfoBoxTitleStyle?: StyleProp<TextStyle>,

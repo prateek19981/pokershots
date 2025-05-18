@@ -72,7 +72,6 @@ export const CashComponentSection: React.FC<CashComponentSectionProps> = ({ sect
   const navigateToSessionDetails = ({ isTournament, isLast }: { isTournament: boolean; isLast?: boolean }) =>
     navigation.navigate(ScreensMap.GameSessions.name, {
       isTournament,
-      tournamentSummaryData,
       preFillFilters: isLast
         ? { ...lastSectionFilter, filterType: lastSectionFilter.filterType === ToggleConstants.last_week ? 'last_week' : 'custom' }
         : filters
