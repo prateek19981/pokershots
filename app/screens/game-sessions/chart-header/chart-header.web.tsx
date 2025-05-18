@@ -59,7 +59,6 @@ export const ProfitLossHeader = (props: IProfitLossHeader) => {
   }
 
   const disableEvToggle = shouldShowEVToggle(endDate)
-
   return (
     <View style={[styles.container, isExpanded && styles.fullScreenContainer, customStyles]}>
       {/* Header Section */}

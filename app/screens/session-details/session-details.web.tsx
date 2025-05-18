@@ -1,7 +1,7 @@
 import React, { ReactElement, useRef, useCallback, useEffect, useMemo, useState } from 'react'
 import { View, Text } from 'react-native'
 import { styles } from './session-details.style'
-import { CustomFlashList, HandListingCard } from '@poker-shots/components'
+import { CustomFlashList, EmptyMessage, HandListingCard } from '@poker-shots/components'
 import { Api, AppConfig } from '@poker-shots/services'
 import { useInfiniteQuery, useQuery } from '@tanstack/react-query'
 import { HandDetailsResponse, HandRecord } from './session-details.prop'
@@ -475,6 +475,15 @@ export const SessionDetails: React.FC = () => {
           containerStyle={styles.HandItemContainer}
           key={`hand-list-${handData?.hand_id}`}
           extraData={[handData?.hand_id, isTagBookmarked]}
+          ListEmptyComponent={
+            isHandsListLoading || isTournamentHandsListLoading ? (
+              <ListShimmerCardLoader />
+            ) : (
+              <View>
+                <EmptyMessage message="No Hand Found" />
+              </View>
+            )
+          }
         />
         {handData && Object.keys(handData).length !== 0 && (
           <View style={styles.HandItemContainer}>
@@ -487,7 +496,6 @@ export const SessionDetails: React.FC = () => {
           </View>
         )}
       </View>
-
     </>
   )
 

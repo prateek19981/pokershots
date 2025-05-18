@@ -107,7 +107,7 @@ export const ProfitLossChart = ({
         return handsCountTitleText
       }
     },
-    [handsCount, isHands, sessionCount]
+    [handsCount, isHands, sessionCount, type]
   )
   const dateRange = useMemo(() => {
     if (startDate && endDate) {
