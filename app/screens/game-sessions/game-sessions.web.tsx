@@ -138,7 +138,7 @@ const MyCustomHeader = ({
             <Text>{filterValue.title}</Text>
           </FilterButton>
         ))}
-        <SortingFilterModal />
+        <SortingFilterModal filterDetails={sortingFilterState} />
       </View>
     </View>
   )
@@ -163,10 +163,10 @@ interface IGameSessions {
   }
 }
 export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
-  const { isTournament, tournamentSummaryData, preFillFilters } = route?.params || {}
+  const { isTournament, preFillFilters } = route?.params || {}
   const filterSortingDetails = useFilterSortingStore()
   const navigation = useNavigation<NavigationType>()
-  const { filters, setFilterType, playerData, isLoading } = usePokerShotSummaryFilter({
+  const { filters, setFilterType, playerData, tournamentSummaryData, isLoading } = usePokerShotSummaryFilter({
     defaultSelection: preFillFilters.filterType,
     defaultStartDate: preFillFilters.startDate,
     defaultEndDate: preFillFilters.endDate
@@ -186,6 +186,7 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
     })
     setIsExpanded(value)
   }
+
   const sessionsInfoBoxData = isTournament
     ? getTournamentInfoBoxData(tournamentSummaryData, INFO_BOX_WIDTH, INFO_BOX_HEIGHT, styles.InfoBoxTitle, styles.InfoBoxValue)
     : getCashInfoBoxData(playerData, styles.InfoBoxTitle, styles.InfoBoxValue, styles.CustomContainer, INFO_BOX_WIDTH, INFO_BOX_HEIGHT)
