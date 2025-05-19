@@ -63,7 +63,7 @@ export const webStyles = StyleSheet.create({
   },
   ItemContainer: {
     flexDirection: 'row',
-    maxHeight: '100vh',
+    maxHeight: '80vh',
     zIndex: 1
   },
 

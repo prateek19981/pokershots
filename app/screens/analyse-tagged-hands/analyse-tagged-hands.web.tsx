@@ -82,7 +82,8 @@ export const AnalyseTaggedHands = (props) => {
     onClickHandId,
     isDataLoading,
     onBookmarkClick,
-    data
+    data,
+    setSenseiParams
   } = props
   const [selectedSortCategory, setSelectedSortCategory] = useState<SORT_CATEGORIES>(SORT_CATEGORIES.LATEST_TO_OLDEST)
   const [selectedFilter, setSelectedFilter] = useState<string[]>([])
@@ -121,6 +122,19 @@ export const AnalyseTaggedHands = (props) => {
   useEffect(() => {
     setSelectedFilter([data?.[0]?.tag_id])
   }, [data])
+
+  useEffect(() => {
+    setSenseiParams({
+      info: {
+        handData: handData,
+        selectedGameType,
+        isTournament: selectedGameType === GAME_TYPES.TOURNAMENT
+      },
+      screenName: GA_SCREEN_NAMES.ANALYSE_TAGGED_HANDS,
+      customContainerStyle: webStyles.customHandInfoContainer,
+      isRival: activeTab === 'rival_hands' ? true : false
+    })
+  }, [activeTab, handData, selectedGameType, setSenseiParams])
 
   const {
     data: analyzedTaggedHandsList,
@@ -290,9 +304,9 @@ export const AnalyseTaggedHands = (props) => {
       </View>
 
       {/* Animated Header */}
-      <Animated.View style={animatedHeaderStyle}>
+      {activeTab !== 'rival_hands' && <Animated.View style={animatedHeaderStyle}>
         {renderListHeaderComponent()}
-      </Animated.View>
+      </Animated.View>}
 
       <View style={webStyles.ItemContainer}>
         <FlatList
@@ -317,7 +331,7 @@ export const AnalyseTaggedHands = (props) => {
               )
           }
           ListHeaderComponent={() => (
-            <Animated.View style={webStyles.HandsAndSortButtonContainer}>
+            <View style={webStyles.HandsAndSortButtonContainer}>
               <View style={webStyles.fakeLeftPadding} />{/** hack to cover padding area white white patch to avoid list shown under */}
               <Text style={styles.HandsText}>{`${AnalyseTaggedHandsStatic.HandsText} (${totalHands})`}</Text>
               <SortingModalButton
@@ -335,7 +349,7 @@ export const AnalyseTaggedHands = (props) => {
                 buttonRef={sortButtonRef}
               />
               <View style={webStyles.fakeRightPadding} />{/** hack to cover padding area white white patch to avoid list shown under */}
-            </Animated.View>
+            </View>
           )}
           onScroll={onScroll}
           scrollEventThrottle={16}
@@ -344,6 +358,7 @@ export const AnalyseTaggedHands = (props) => {
 
         {handData && (
           <View style={webStyles.HandItemInfoContainer}>
+            {/* if you are modifying the params here then also modify in useeffect above as same params are used to call another sensei instance */}
             <HandInfo
               info={{
                 handData: handData,
@@ -353,9 +368,11 @@ export const AnalyseTaggedHands = (props) => {
               screenName={GA_SCREEN_NAMES.ANALYSE_TAGGED_HANDS}
               customContainerStyle={webStyles.customHandInfoContainer}
               isRival={activeTab === 'rival_hands' ? true : false}
+              senseiHidden
             />
           </View>
         )}
+
       </View>
     </ScrollView>)
 }

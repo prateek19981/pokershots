@@ -59,16 +59,6 @@ export const HandInfo: React.FC<IHandInfo> = (props) => {
     return <LoaderView />
   }
 
-  const askQuery = {
-    data: 'analyse hand',
-    intent: 'analyze_hand',
-    intentParams: {
-      hand_id: handData?.handId || handData?.hand_id,
-      user_id: AppConfig.userId
-    },
-    type: CHAT_TYPE.TEXT
-  }
-
   return (
     <View style={[styles.ContainerWeb, isRedirectFromBanner && styles.ContainerWebInBanner, customContainerStyle]}>
       {!senseiHidden && !showChatbot2 && (
