@@ -395,6 +395,9 @@ export const RootRoutes = () => {
       await AppConfig.init({ authToken: currentAuthToken })
       setAppLoaded(true)
     }
+    if (window?.location?.href?.includes('localhost')) {
+      initialise()
+    }
     if (currentAuthToken || !Device.isWeb) {
       initialise()
     }
