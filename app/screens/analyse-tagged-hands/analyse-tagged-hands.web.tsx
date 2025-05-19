@@ -320,8 +320,13 @@ export const AnalyseTaggedHands = (props) => {
           {handData && (
             <View style={webStyles.HandItemInfoContainer}>
               <HandInfo
-                info={{ handData: handData, selectedGameType, isTournament: selectedGameType === GAME_TYPES.TOURNAMENT }}
+                info={{
+                  handData: handData,
+                  selectedGameType,
+                  isTournament: selectedGameType === GAME_TYPES.TOURNAMENT
+                }}
                 screenName={GA_SCREEN_NAMES.ANALYSE_TAGGED_HANDS}
+                isRival={activeTab === 'rival_hands' ? true : false}
               />
             </View>
           )}

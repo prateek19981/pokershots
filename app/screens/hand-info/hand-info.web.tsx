@@ -29,7 +29,7 @@ interface IHandInfo {
 }
 
 export const HandInfo: React.FC<IHandInfo> = (props) => {
-  const { route = null, info = null, selectedSortCategory, screenName = '', senseiHidden = false } = props
+  const { route = null, info = null, selectedSortCategory, screenName = '', senseiHidden = false, isRival } = props
   const { handData, selectedGameType, isRedirectFromBanner = false } = route?.params || info || {}
   const { showChatbot, setShowChatbot } = useChatbotStore()
   const [showChatbot2, setShowChatbot2] = useState(false)
@@ -79,7 +79,12 @@ export const HandInfo: React.FC<IHandInfo> = (props) => {
       {!senseiHidden && showChatbot2 && (
         <View style={[styles.Chatbot, styles.ChatbotHandInfo]}>
           <AskBaaziScreen
-            paramsToPass={{ hand_id: handData?.hand_id || handData?.handId, user_id: AppConfig.userId, model_type: 'bedrock' }}
+            paramsToPass={{
+              hand_id: handData?.hand_id || handData?.handId,
+              user_id: AppConfig.userId,
+              model_type: 'bedrock',
+              is_rival_hand: isRival
+            }}
             initialUrl={'/v1/ask-baazi/stream-request'}
             selectedGameType={selectedGameType}
             setShowChatbot={setShowChatbot}
