@@ -41,6 +41,6 @@ export const styles = StyleSheet.create({
     color: colors.palette.black
   },
   addMinWidth: {
-    minWidth: !isWeb() ? Device.windowWidth * 0.8 : 300
+    minWidth: !isWeb() ? Device.windowWidth * 0.8 : '80%'
   }
 })
