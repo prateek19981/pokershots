@@ -138,7 +138,7 @@ const MyCustomHeader = ({
             <Text>{filterValue.title}</Text>
           </FilterButton>
         ))}
-        <SortingFilterModal />
+        <SortingFilterModal filterDetails={sortingFilterState} />
       </View>
     </View>
   )

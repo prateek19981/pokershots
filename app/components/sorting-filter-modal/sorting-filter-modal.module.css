@@ -1,5 +1,5 @@
 .container{
-    width:132px;
+    /* width:132px; */
     margin-left: auto;
 
 }
@@ -12,6 +12,7 @@
     cursor: pointer;
     display:flex;
     justify-content: space-between;
+    gap: 8px;
     align-items: center;
     background-color: #F2F2F2;
     color: #212427
