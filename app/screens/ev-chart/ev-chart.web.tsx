@@ -2,7 +2,7 @@ import React, { useCallback, useEffect, useMemo, useState } from 'react'
 import { View, Text } from 'react-native'
 import { styles } from './ev-chart.styles'
 import cloneDeep from 'lodash/cloneDeep'
-import { FilterButtonsNew, HomeDetailCard, SessionListingCard, CustomFlashList } from '@poker-shots/components'
+import { FilterButtonsNew, SessionListingCard, CustomFlashList, EmptyMessage } from '@poker-shots/components'
 import { create } from 'zustand'
 import { immer } from 'zustand/middleware/immer'
 import {
@@ -290,11 +290,17 @@ export const EvChartsScreen: React.FC<IEVChart> = ({ route }) => {
       fetchNextPage()
     }
   }
+
   const renderItem = ({ item }: { item: SessionData }): React.ReactElement => (
     <View style={styles.ListComponent}>
-      {!!item && <SessionListingCard data={item} isTournament={isTournament} onItemPresss={onSessionListItemPressed(item, filters)} />}
+      {!item ? (
+        <EmptyMessage message="No Session Found" />
+      ) : (
+        <SessionListingCard data={item} isTournament={isTournament} onItemPresss={onSessionListItemPressed(item, filters)} />
+      )}
     </View>
   )
+
   const renderItemSeperator = (): React.ReactElement => <View style={styles.ItemSeperatorWeb} />
   const gameSessionData = useMemo(() => {
     if (isTournament) {

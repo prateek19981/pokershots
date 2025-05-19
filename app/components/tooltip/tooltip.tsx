@@ -139,7 +139,7 @@ export const Tooltip: FC<TooltipProps> = memo(
           tooltipDirection = 'up'
         }
 
-        if (isExpanded) {
+        if (isExpanded || getIsWeb()) {
           tooltipDirection = 'down'
         }
 
@@ -161,7 +161,7 @@ export const Tooltip: FC<TooltipProps> = memo(
             [I18nManager.isRTL ? 'right' : 'left']: isExpanded && !getIsWeb() ? x - 50 : x,
             top: isExpanded && !getIsWeb() ? y - 30 : y,
             width,
-            height: isDropdownTriangle ? height : tooltipHeight,
+            height: isDropdownTriangle || getIsWeb() ? height : tooltipHeight,
             backgroundColor
           },
           styles.ContainerDefaultStyle,
