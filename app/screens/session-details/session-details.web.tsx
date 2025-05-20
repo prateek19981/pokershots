@@ -511,7 +511,8 @@ export const SessionDetails: React.FC = () => {
             top: 0,
             maxHeight: 60,
             zIndex: isScrolled ? 1000000 : 0,
-            backgroundColor: 'white'
+            backgroundColor: 'white',
+            transition: 'z-index 0.3s ease-in-out'
           }}
         >
           <WebHeader title={isTournament ? 'Tournament Details' : 'Sessions Details'} shouldSHowBackButton={true} />
