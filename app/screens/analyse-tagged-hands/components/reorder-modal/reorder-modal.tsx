@@ -10,14 +10,15 @@ import DraggableFlatList from 'react-native-draggable-flatlist'
 import WebModal from '../../../../components/web-modal'
 import { Device } from '@poker-shots/utils'
 import classes from './reorder-modal.module.css'
-import { GAME_TYPES } from '../../analyse-tagged-hands.props'
+import { useQuery } from '@tanstack/react-query'
+import { AnalyzedTaggedHandsFilterResponse, GAME_TYPES } from '../../analyse-tagged-hands.props'
 
 const isWeb = Device.isWeb
 
 const TAG_LENGTH_LIMIT = 10
 
 export const ReorderModal = (props) => {
-  const { data, closeModal, isFetching = false, selectedGameType } = props
+  const { data, closeModal, selectedGameType } = props
 
   const [isEditModalOpen, setIsEditModalOpen] = useState(false)
   const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false)
@@ -32,11 +33,32 @@ export const ReorderModal = (props) => {
     isDeletingTagLoading: false
   })
 
+  const fetchAnalyzedTaggedHandsFilters = async (): Promise<AnalyzedTaggedHandsFilterResponse> => {
+    const payload = {
+      user_id: AppConfig.userId,
+      get_all_tags: true,
+      hand_type: selectedGameType === GAME_TYPES.CASH_GAME ? 'cash' : 'tour',
+      is_rival_hand: false
+    }
+    const result = await Api.getAnalyzedTaggedHandsFilters(payload)
+    return result?.msg as AnalyzedTaggedHandsFilterResponse
+  }
+
+  const {
+    data: filtersData,
+    isLoading,
+    isFetching,
+    refetch
+  } = useQuery<AnalyzedTaggedHandsFilterResponse>({
+    queryKey: [`analyzed-tagged-hands-filters-${selectedGameType}`],
+    queryFn: fetchAnalyzedTaggedHandsFilters
+  })
+
   const { editingTag, deletingTag, newTagName, isEditingTagLoading, isDeletingTagLoading } = tagState
   const deletingCount = deletingTag?.hands_count
   const deletingTagName = deletingTag?.tag
 
-  const [draggableData, setDraggableData] = useState(data || [])
+  const [draggableData, setDraggableData] = useState(filtersData || data)
   const [prevData, setPrevData] = useState(data || [])
 
   const handleTagStateUpdate = (updates: Partial<typeof tagState>) => {
@@ -47,9 +69,9 @@ export const ReorderModal = (props) => {
   const onCloseDeleteModal = () => setIsDeleteModalOpen(false)
 
   useEffect(() => {
-    setDraggableData(data || [])
-    setPrevData(data || [])
-  }, [data])
+    setDraggableData(filtersData || data)
+    setPrevData(filtersData || [])
+  }, [filtersData])
 
   const reorderUserTags = async (): Promise<EditTagResponse> => {
     const tagOrderIds = draggableData.map((tag) => tag?.tag_id)
@@ -87,7 +109,7 @@ export const ReorderModal = (props) => {
         user_id: AppConfig.userId,
         tag_id: tagState.editingTag.tag_id,
         hand_type: selectedGameType === GAME_TYPES.CASH_GAME ? 'cash' : 'tour',
-        tag_name: (tagState.newTagName).trim()
+        tag_name: tagState.newTagName.trim()
       })
       return result?.msg as EditTagResponse
     }
@@ -222,11 +244,7 @@ export const ReorderModal = (props) => {
             }}
             disabled={isInternalTag}
           >
-            {isInternalTag
-              ? null
-              : (
-                <CustomImage source={getImage('edit_icon')} resizeMode="contain" style={styles.TagIcon} />
-              )}
+            {isInternalTag ? null : <CustomImage source={getImage('edit_icon')} resizeMode="contain" style={styles.TagIcon} />}
           </CustomTouchableOpacity>
           <CustomTouchableOpacity
             style={styles.ActionButton}
@@ -236,11 +254,7 @@ export const ReorderModal = (props) => {
             }}
             disabled={isInternalTag}
           >
-            {isInternalTag
-              ? null
-              : (
-                <CustomImage source={getImage('delete_icon')} resizeMode="contain" style={styles.TagIcon} />
-              )}
+            {isInternalTag ? null : <CustomImage source={getImage('delete_icon')} resizeMode="contain" style={styles.TagIcon} />}
           </CustomTouchableOpacity>
           <CustomTouchableOpacity style={styles.DragButton} onPressIn={drag}>
             <SVGS.DragIcon />
@@ -271,35 +285,33 @@ export const ReorderModal = (props) => {
   }
   return (
     <View style={{ $$css: true, _: classes.reorderModalContainerWrapper }}>
-      {isWeb
-        ? (
-          <ScrollView>
-            <DraggableFlatList
-              data={draggableData || []}
-              renderItem={renderItem}
-              activationDistance={10}
-              onDragEnd={({ data }) => setDraggableData(data)}
-              keyExtractor={(item, index) => `${index}_${item.id}`}
-              contentContainerStyle={styles.TagContainer}
-              showsVerticalScrollIndicator={false}
-              ListEmptyComponent={EmptyView}
-            />
-          </ScrollView>
-        )
-        : (
-          <View>
-            <DraggableFlatList
-              data={draggableData || []}
-              renderItem={renderItem}
-              activationDistance={10}
-              onDragEnd={({ data }) => setDraggableData(data)}
-              keyExtractor={(item, index) => `${index}_${item.id}`}
-              contentContainerStyle={styles.TagContainer}
-              showsVerticalScrollIndicator={false}
-              ListEmptyComponent={EmptyView}
-            />
-          </View>
-        )}
+      {isWeb ? (
+        <ScrollView>
+          <DraggableFlatList
+            data={draggableData || []}
+            renderItem={renderItem}
+            activationDistance={10}
+            onDragEnd={({ data }) => setDraggableData(data)}
+            keyExtractor={(item, index) => `${index}_${item.id}`}
+            contentContainerStyle={styles.TagContainer}
+            showsVerticalScrollIndicator={false}
+            ListEmptyComponent={EmptyView}
+          />
+        </ScrollView>
+      ) : (
+        <View>
+          <DraggableFlatList
+            data={draggableData || []}
+            renderItem={renderItem}
+            activationDistance={10}
+            onDragEnd={({ data }) => setDraggableData(data)}
+            keyExtractor={(item, index) => `${index}_${item.id}`}
+            contentContainerStyle={styles.TagContainer}
+            showsVerticalScrollIndicator={false}
+            ListEmptyComponent={EmptyView}
+          />
+        </View>
+      )}
 
       <View style={styles.ButtonContainer}>
         <View style={styles.ModalButtonInnerContainer}>
@@ -339,8 +351,14 @@ export const ReorderModal = (props) => {
               <CustomTouchableOpacity style={styles.EditModal} onPress={onCloseEditModal}>
                 <Text style={styles.BtnCancel}>Cancel</Text>
               </CustomTouchableOpacity>
-              <CustomTouchableOpacity disabled={isSaveDisabled} style={isSaveDisabled ? styles.disabledSaveButton : styles.ModalButton} onPress={() => handleTagUpdates(editingTag, 'save')}>
-                <Text style={isSaveDisabled ? styles.disabledModalButtonText : styles.ModalButtonText}>{isEditingTagLoading ? 'Saving tag...' : 'Save'}</Text>
+              <CustomTouchableOpacity
+                disabled={isSaveDisabled}
+                style={isSaveDisabled ? styles.disabledSaveButton : styles.ModalButton}
+                onPress={() => handleTagUpdates(editingTag, 'save')}
+              >
+                <Text style={isSaveDisabled ? styles.disabledModalButtonText : styles.ModalButtonText}>
+                  {isEditingTagLoading ? 'Saving tag...' : 'Save'}
+                </Text>
               </CustomTouchableOpacity>
             </View>
           </View>
