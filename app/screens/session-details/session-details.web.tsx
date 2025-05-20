@@ -425,6 +425,8 @@ export const SessionDetails: React.FC = () => {
     setIsExpanded(value)
   }
 
+  const extraProps = useMemo(() => [handData?.hand_id, isTagBookmarked], [handData?.hand_id, isTagBookmarked])
+
   const renderListHeaderComponents = () => (
     <>
       {!!updatedSessionData && <SessionHeader data={updatedSessionData} isTournament={isTournament} />}
@@ -469,7 +471,7 @@ export const SessionDetails: React.FC = () => {
           ListFooterComponent={renderFooterComponent}
           containerStyle={styles.HandItemContainer}
           key={`hand-list-${handData?.hand_id}`}
-          extraData={[handData?.hand_id, isTagBookmarked]}
+          extraData={extraProps}
           ListEmptyComponent={
             isHandsListLoading || isTournamentHandsListLoading ? (
               <ListShimmerCardLoader />

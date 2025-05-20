@@ -171,35 +171,33 @@ export const AnalyseTaggedHands = (props) => {
       const isSelected = handData?.handId === item?.handId
       return (
         <>
-          {activeTab !== 'rival_hands'
-            ? (
-              <HandListingCard
-                data={item}
-                showHandPlayIcon={false}
-                onClickHandId={onClickHandId}
-                isWeb={isWeb}
-                onHandleHandClick={onClickHand}
-                onBookmarkClick={onBookmarkClick}
-                isSelected={isSelected}
-                selectedGameType={selectedGameType}
-                screenName={GA_SCREEN_NAMES.ANALYSE_TAGGED_HANDS}
-              />
-            )
-            : (
-              <RivalHandsListingCard
-                data={item}
-                showHandPlayIcon={false}
-                onClickHandId={onClickHandId}
-                isWeb={isWeb}
-                onHandleHandClick={onClickHand}
-                onBookmarkClick={onBookmarkClick}
-                isSelected={isSelected}
-                selectedGameType={selectedGameType}
-                screenName={GA_SCREEN_NAMES.ANALYSE_TAGGED_HANDS}
-                handleWinnerData={handleWinnerData}
-                setIsWinnersSheetVisible={setIsWinnersSheetVisible}
-              />
-            )}
+          {activeTab !== 'rival_hands' ? (
+            <HandListingCard
+              data={item}
+              showHandPlayIcon={false}
+              onClickHandId={onClickHandId}
+              isWeb={isWeb}
+              onHandleHandClick={onClickHand}
+              onBookmarkClick={onBookmarkClick}
+              isSelected={isSelected}
+              selectedGameType={selectedGameType}
+              screenName={GA_SCREEN_NAMES.ANALYSE_TAGGED_HANDS}
+            />
+          ) : (
+            <RivalHandsListingCard
+              data={item}
+              showHandPlayIcon={false}
+              onClickHandId={onClickHandId}
+              isWeb={isWeb}
+              onHandleHandClick={onClickHand}
+              onBookmarkClick={onBookmarkClick}
+              isSelected={isSelected}
+              selectedGameType={selectedGameType}
+              screenName={GA_SCREEN_NAMES.ANALYSE_TAGGED_HANDS}
+              handleWinnerData={handleWinnerData}
+              setIsWinnersSheetVisible={setIsWinnersSheetVisible}
+            />
+          )}
         </>
       )
     },
@@ -236,24 +234,19 @@ export const AnalyseTaggedHands = (props) => {
 
   const renderListHeaderComponent = () => (
     <View>
-      {activeTab !== 'rival_hands'
-        ? (
-          isHandsLoading
-            ? (
-              <ShimmerCardLoader />
-            )
-            : (
-              <View style={webStyles.InfoBoxContinerStyle}>
-                <CustomInfoBox
-                  infoBoxes={analyzedHandsInfoBoxData}
-                  customInfoBoxesContainerStyle={styles.InfoBoxContinerStyle}
-                  shouldShowInfoIcon={false}
-                />
-              </View>
-            )
+      {activeTab !== 'rival_hands' ? (
+        isHandsLoading ? (
+          <ShimmerCardLoader />
+        ) : (
+          <View style={webStyles.InfoBoxContinerStyle}>
+            <CustomInfoBox
+              infoBoxes={analyzedHandsInfoBoxData}
+              customInfoBoxesContainerStyle={styles.InfoBoxContinerStyle}
+              shouldShowInfoIcon={false}
+            />
+          </View>
         )
-        : null}
-
+      ) : null}
     </View>
   )
 
@@ -288,25 +281,21 @@ export const AnalyseTaggedHands = (props) => {
   return (
     <ScrollView style={webStyles.Container} stickyHeaderIndices={[0]}>
       <View style={styles.FilterContainer}>
-        {isDataLoading
-          ? (
-            <LoaderView />
-          )
-          : (
-            <FilterComponent
-              filterItems={transformAnalyzedTaggedHandsFilters}
-              activeFilter={selectedFilter[0]}
-              onSelect={onFilterChange}
-              onGameTypeChange={updateGameType}
-              selectedGameType={selectedGameType}
-            />
-          )}
+        {isDataLoading ? (
+          <LoaderView />
+        ) : (
+          <FilterComponent
+            filterItems={transformAnalyzedTaggedHandsFilters}
+            activeFilter={selectedFilter[0]}
+            onSelect={onFilterChange}
+            onGameTypeChange={updateGameType}
+            selectedGameType={selectedGameType}
+          />
+        )}
       </View>
 
       {/* Animated Header */}
-      {activeTab !== 'rival_hands' && <Animated.View style={animatedHeaderStyle}>
-        {renderListHeaderComponent()}
-      </Animated.View>}
+      {activeTab !== 'rival_hands' && <Animated.View style={animatedHeaderStyle}>{renderListHeaderComponent()}</Animated.View>}
 
       <View style={webStyles.ItemContainer}>
         <FlatList
@@ -322,17 +311,16 @@ export const AnalyseTaggedHands = (props) => {
           ListFooterComponent={renderFooterComponent}
           ListFooterComponentStyle={webStyles.footerComponentStyle}
           ListEmptyComponent={
-            isHandsLoading
-              ? null
-              : (
-                <View style={{ paddingBottom: 16, marginBottom: 16 }}>
-                  <EmptyMessage message="No Hands Found" />
-                </View>
-              )
+            isHandsLoading ? null : (
+              <View style={{ paddingBottom: 16, marginBottom: 16 }}>
+                <EmptyMessage message="No Hands Found" />
+              </View>
+            )
           }
           ListHeaderComponent={() => (
             <View style={webStyles.HandsAndSortButtonContainer}>
-              <View style={webStyles.fakeLeftPadding} />{/** hack to cover padding area white white patch to avoid list shown under */}
+              <View style={webStyles.fakeLeftPadding} />
+              {/** hack to cover padding area white white patch to avoid list shown under */}
               <Text style={styles.HandsText}>{`${AnalyseTaggedHandsStatic.HandsText} (${totalHands})`}</Text>
               <SortingModalButton
                 ref={sortButtonRef}
@@ -348,7 +336,8 @@ export const AnalyseTaggedHands = (props) => {
                 onClose={onCloseSortModal}
                 buttonRef={sortButtonRef}
               />
-              <View style={webStyles.fakeRightPadding} />{/** hack to cover padding area white white patch to avoid list shown under */}
+              <View style={webStyles.fakeRightPadding} />
+              {/** hack to cover padding area white white patch to avoid list shown under */}
             </View>
           )}
           onScroll={onScroll}
@@ -372,7 +361,7 @@ export const AnalyseTaggedHands = (props) => {
             />
           </View>
         )}
-
       </View>
-    </ScrollView>)
+    </ScrollView>
+  )
 }

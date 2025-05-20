@@ -25,8 +25,8 @@ export const styles = StyleSheet.create({
 
   RankIconStyle: {
     position: 'absolute',
-    left: 845,
-    top: -25,
+    left: 841,
+    top: -32,
     zIndex: 999999
   } as ViewStyle,
 
