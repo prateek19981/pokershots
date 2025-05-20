@@ -25,8 +25,14 @@ export const styles = StyleSheet.create({
 
   RankIconStyle: {
     position: 'absolute',
-    right: 0,
-    top: -20
+    left: 841,
+    top: -32,
+    zIndex: 999999
+  } as ViewStyle,
+
+  TournamentHeaderContainer: {
+    // borderWidth: 1,
+    // borderColor: 'red'
   } as ViewStyle,
 
   GameFormatText: {
@@ -61,8 +67,7 @@ export const styles = StyleSheet.create({
     flexDirection: 'row'
   },
 
-  BottomContainer: {
-  } as ViewStyle,
+  BottomContainer: {} as ViewStyle,
 
   BottomContainerGoldRank: {
     borderColor: colors.palette.yellowF7

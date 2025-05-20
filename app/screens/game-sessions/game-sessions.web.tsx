@@ -313,7 +313,9 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
   }
   const renderItem = ({ item }: { item: SessionData }): React.ReactElement => (
     <View style={styles.ListComponent}>
-      {!!item && (
+      {!item ? (
+        <EmptyMessage message="No Session Found" />
+      ) : (
         <SessionListingCard
           data={item}
           isTournament={isTournament}

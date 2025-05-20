@@ -126,6 +126,7 @@ export const SessionDetails: React.FC = () => {
   type NavigationType = NativeStackNavigationProp<RootStackParamList, 'SessionDetails'>
   const navigation = useNavigation<NavigationType>()
   const [isFirstSelected, setIsFirstSelected] = useState(true)
+  const [isScrolled, setIsScrolled] = useState(false)
 
   const sessionData = stringifiedSessionData === '' ? '' : JSON.parse(stringifiedSessionData) || {}
   const updatedSessionData = sessionData || tounamentSessionData
@@ -302,10 +303,10 @@ export const SessionDetails: React.FC = () => {
   }, [isTournament, tournamentHandsListPages, handsListPages, handData])
 
   useEffect(() => {
-    if (handsListData.length > 0 && Object.keys(handData).length === 0) {
+    if (handsListData.length > 0 && Object.keys(handData || {}).length === 0) {
       setHandData(() => {
-        if (handsListData[0]._source) {
-          return { ...handsListData[0]._source }
+        if (handsListData?.[0]?._source) {
+          return { ...handsListData?.[0]?._source }
         }
         return undefined
       })
@@ -313,8 +314,8 @@ export const SessionDetails: React.FC = () => {
   }, [handsListData, handData])
 
   useEffect(() => {
-    if (handsListData.length > 0 && Object.keys(handData).length === 0) {
-      setHandData(handsListData[0]._source)
+    if (handsListData.length > 0 && Object.keys(handData || {}).length === 0) {
+      setHandData(handsListData?.[0]?._source)
     }
   }, [handsListData])
 
@@ -362,12 +363,6 @@ export const SessionDetails: React.FC = () => {
   const ListHeader = ({ count }): ReactElement => (
     <View style={styles.WebHeaderContainer}>
       <Text style={styles.HeaderTitle}>{`Hands ${count ? `(${count})` : ''}`}</Text>
-      {/* <CustomTouchableOpacity onPress={openModal}>
-        <View style={styles.FilterButton}>
-          <Text style={styles.FilterTitle}>{FILTER_MODAL_OPTIONS.find((el) => el.value === selectedValue)?.label}</Text>
-          <AntDesign size={16} name="down" />
-        </View>
-      </CustomTouchableOpacity> */}
       <SortingModalButton
         selectedSortCategory={selectedSortCategory}
         onSortingModalShow={toggleSortModal}
@@ -430,6 +425,8 @@ export const SessionDetails: React.FC = () => {
     setIsExpanded(value)
   }
 
+  const extraProps = useMemo(() => [handData?.hand_id, isTagBookmarked], [handData?.hand_id, isTagBookmarked])
+
   const renderListHeaderComponents = () => (
     <>
       {!!updatedSessionData && <SessionHeader data={updatedSessionData} isTournament={isTournament} />}
@@ -474,7 +471,7 @@ export const SessionDetails: React.FC = () => {
           ListFooterComponent={renderFooterComponent}
           containerStyle={styles.HandItemContainer}
           key={`hand-list-${handData?.hand_id}`}
-          extraData={[handData?.hand_id, isTagBookmarked]}
+          extraData={extraProps}
           ListEmptyComponent={
             isHandsListLoading || isTournamentHandsListLoading ? (
               <ListShimmerCardLoader />
@@ -499,11 +496,25 @@ export const SessionDetails: React.FC = () => {
     </>
   )
 
+  const handleScroll = (event) => {
+    const scrollY = event.nativeEvent.contentOffset.y
+    setIsScrolled(scrollY > 0)
+  }
+
   return (
     <>
-      <ScrollView style={styles.mainContainer}>
+      <ScrollView style={styles.mainContainer} onScroll={handleScroll} scrollEventThrottle={25}>
         {/* CAUTION: maxHeight 60 below is also used to position sensei launcher in sensei-launcher.web.tsx */}
-        <View style={{ position: 'sticky', top: 0, zIndex: 1000000, maxHeight: 60 }}>
+        <View
+          style={{
+            position: 'sticky',
+            top: 0,
+            maxHeight: 60,
+            zIndex: isScrolled ? 1000000 : 0,
+            backgroundColor: 'white',
+            transition: 'z-index 0.3s ease-in-out'
+          }}
+        >
           <WebHeader title={isTournament ? 'Tournament Details' : 'Sessions Details'} shouldSHowBackButton={true} />
         </View>
         {HandsListingContainer}
