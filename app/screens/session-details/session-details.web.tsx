@@ -71,27 +71,27 @@ const getSortingParams = (selectedValue) => {
   switch (selectedValue) {
     case 'Latest to oldest':
       return {
-        sort_by: 'hand_start_time',
+        sortKey: 'hand_start_time',
         order: 'desc'
       }
     case 'Oldest to latest':
       return {
-        sort_by: 'hand_start_time',
+        sortKey: 'hand_start_time',
         order: 'asc'
       }
     case 'Winnings: Min to Max':
       return {
-        sort_by: 'profit_loss',
+        sortKey: 'profit_loss',
         order: 'asc'
       }
     case 'Winnings: Max to Min':
       return {
-        sort_by: 'profit_loss',
+        sortKey: 'profit_loss',
         order: 'desc'
       }
     default:
       return {
-        sort_by: 'hand_start_time',
+        sortKey: 'hand_start_time',
         order: 'desc'
       }
   }
