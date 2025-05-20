@@ -1,6 +1,6 @@
-import { Device } from '@baazi-games/rn-utils-device'
+import { Device as MainDevice } from '@baazi-games/rn-utils-device'
 import React, { FC, ForwardedRef, forwardRef, Fragment, JSX, memo, Ref, useEffect, useImperativeHandle, useRef, useState } from 'react'
-import { FlexStyle, I18nManager, Modal, StyleProp, StyleSheet, View, ViewStyle } from 'react-native'
+import { FlexStyle, Dimensions, I18nManager, Modal, StyleProp, StyleSheet, View, ViewStyle } from 'react-native'
 import { colors } from '../../theme'
 import { delay, getIsWeb } from '../../utils'
 import { CustomSafeAreaAssets } from '../custom-safe-area-view'
@@ -48,6 +48,17 @@ export const Tooltip: FC<TooltipProps> = memo(
     const [elementWidth, setElementWidth] = useState(0)
     const [elementHeight, setElementHeight] = useState(0)
     const insets = CustomSafeAreaAssets.useSafeAreaInsets()
+    const Device = useRef(MainDevice)
+
+    useEffect(() => {
+      if (getIsWeb()) {
+        Device.current = {
+          ...MainDevice,
+          screenHeight: Dimensions.get('screen').height,
+          screenWidth: Dimensions.get('screen').width }
+      }
+      return
+    }, [])
 
     const {
       withOverlay = true,
@@ -80,7 +91,7 @@ export const Tooltip: FC<TooltipProps> = memo(
         renderedElement.current.measure(
           (_frameOffsetX, _frameOffsetY, newElementWidth = 0, newElementHeight = 0, pageOffsetX = 0, pageOffsetY = 0) => {
             setXOffset(pageOffsetX)
-            setYOffset(Device.isIOS ? pageOffsetY : pageOffsetY - insets.top)
+            setYOffset(Device.current.isIOS ? pageOffsetY : pageOffsetY - insets.top)
             setElementWidth(newElementWidth)
             setElementHeight(newElementHeight)
             // To prevent flickering of tooltip
@@ -131,7 +142,7 @@ export const Tooltip: FC<TooltipProps> = memo(
     const getTooltipStyle = (): ViewStyle => {
       if (elementHeight > 0 || elementWidth > 0) {
         const spaceAbove = yOffset
-        const spaceBelow = Device.screenHeight - (yOffset + elementHeight)
+        const spaceBelow = Device.current.screenHeight - (yOffset + elementHeight)
         const tooltipHeight = typeof height === 'number' ? 167 : 40
         let tooltipDirection: 'up' | 'down' = 'down'
 
@@ -148,8 +159,8 @@ export const Tooltip: FC<TooltipProps> = memo(
           yOffset,
           elementWidth,
           elementHeight,
-          Device.screenWidth,
-          Device.screenHeight,
+          Device.current.screenWidth,
+          Device.current.screenHeight,
           width,
           tooltipHeight,
           withPointer,
@@ -175,7 +186,7 @@ export const Tooltip: FC<TooltipProps> = memo(
     const renderPointer = (tooltipY: FlexStyle['top']): JSX.Element | null => {
       const pastMiddleLine = yOffset > Number(tooltipY)
       if (elementHeight > 0 || elementWidth > 0) {
-        const horizontalStyle = xOffset + getElementVisibleWidth(elementWidth, xOffset, Device.screenWidth) / 2 - 7.5
+        const horizontalStyle = xOffset + getElementVisibleWidth(elementWidth, xOffset, Device.current.screenWidth) / 2 - 7.5
         const topWithPastMiddleLine = yOffset - 13
         const topWithoutPastMiddleLine = yOffset + elementHeight - 2
         const topStyle = pastMiddleLine ? topWithPastMiddleLine : topWithoutPastMiddleLine
@@ -191,7 +202,7 @@ export const Tooltip: FC<TooltipProps> = memo(
             style={[
               {
                 ...styles.DefaultAbsoluteStyle,
-                zIndex: Device.isAndroid ? 10 : 10,
+                zIndex: Device.current.isAndroid ? 10 : 10,
                 top: isExpanded ? expandedGraphTop : topStyle,
                 [I18nManager.isRTL ? 'right' : 'left']: isExpanded ? expandedGraphHorizintalStyle : horizontalStyle
               },
