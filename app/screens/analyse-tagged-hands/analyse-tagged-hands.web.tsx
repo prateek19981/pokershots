@@ -182,6 +182,7 @@ export const AnalyseTaggedHands = (props) => {
               isSelected={isSelected}
               selectedGameType={selectedGameType}
               screenName={GA_SCREEN_NAMES.ANALYSE_TAGGED_HANDS}
+              key={`hand-list-${item?.handId}-${activeTab}-${handData?.handId}-${isSelected}`}
             />
           ) : (
             <RivalHandsListingCard
@@ -278,6 +279,37 @@ export const AnalyseTaggedHands = (props) => {
     setSelectedFilter(filter)
   }
 
+  const SortingHeader = ({ totalHands, selectedSortCategory, onSortChange }) => {
+    const [isSortModalOpen, setIsSortModalOpen] = useState(false)
+    const sortButtonRef = useRef(null)
+
+    const toggleSortModal = () => {
+      setIsSortModalOpen(!isSortModalOpen)
+    }
+
+    return (
+      <View style={webStyles.HandsAndSortButtonContainer}>
+        <View style={webStyles.fakeLeftPadding} />
+        <Text style={styles.HandsText}>{`${AnalyseTaggedHandsStatic.HandsText} (${totalHands})`}</Text>
+        <SortingModalButton
+          ref={sortButtonRef}
+          selectedSortCategory={selectedSortCategory}
+          onSortingModalShow={toggleSortModal}
+          isSortModalOpen={isSortModalOpen}
+        />
+        <SortingModal
+          sortCategoriesList={sortCategoriesList}
+          selectedSortCategory={selectedSortCategory}
+          updateSelectedSortCategory={onSortChange}
+          isOpen={isSortModalOpen}
+          onClose={() => setIsSortModalOpen(false)}
+          buttonRef={sortButtonRef}
+        />
+        <View style={webStyles.fakeRightPadding} />
+      </View>
+    )
+  }
+
   return (
     <ScrollView style={webStyles.Container} stickyHeaderIndices={[0]}>
       <View style={styles.FilterContainer}>
@@ -318,27 +350,7 @@ export const AnalyseTaggedHands = (props) => {
             )
           }
           ListHeaderComponent={() => (
-            <View style={webStyles.HandsAndSortButtonContainer}>
-              <View style={webStyles.fakeLeftPadding} />
-              {/** hack to cover padding area white white patch to avoid list shown under */}
-              <Text style={styles.HandsText}>{`${AnalyseTaggedHandsStatic.HandsText} (${totalHands})`}</Text>
-              <SortingModalButton
-                ref={sortButtonRef}
-                selectedSortCategory={selectedSortCategory}
-                onSortingModalShow={toggleSortModal}
-                isSortModalOpen={isSortModalOpen}
-              />
-              <SortingModal
-                sortCategoriesList={sortCategoriesList}
-                selectedSortCategory={selectedSortCategory}
-                updateSelectedSortCategory={updateSelectedSortCategory}
-                isOpen={isSortModalOpen}
-                onClose={onCloseSortModal}
-                buttonRef={sortButtonRef}
-              />
-              <View style={webStyles.fakeRightPadding} />
-              {/** hack to cover padding area white white patch to avoid list shown under */}
-            </View>
+            <SortingHeader totalHands={totalHands} selectedSortCategory={selectedSortCategory} onSortChange={updateSelectedSortCategory} />
           )}
           onScroll={onScroll}
           scrollEventThrottle={16}
