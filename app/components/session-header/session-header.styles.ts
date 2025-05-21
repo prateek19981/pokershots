@@ -18,7 +18,7 @@ export const styles = StyleSheet.create({
   GameFormatContainer: {
     justifyContent: 'center',
     alignItems: 'center',
-    width: Device.horizontalScale(30),
+    width: Device.horizontalScale(36),
     height: 20
   } as ViewStyle,
 
