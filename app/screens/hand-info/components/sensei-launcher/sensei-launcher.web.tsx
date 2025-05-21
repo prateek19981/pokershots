@@ -21,14 +21,14 @@ interface SenseiLauncherProps {
     isRedirectFromBanner?: any
   }
   screenName?: string
+  isRival?: boolean
 }
 
 export const SenseiLauncher: React.FC<SenseiLauncherProps> = (props) => {
-  const { route = null, info = null, screenName = '', handInfo } = props
+  const { route = null, info = null, screenName = '', isRival } = props
   const { handData, selectedGameType, isRedirectFromBanner = false } = route?.params || info || {}
   const { showChatbot, setShowChatbot } = useChatbotStore()
   const [showChatbot2, setShowChatbot2] = useState(false)
-  console.log('inside sensei launch')
 
   // 60 is session details header height to offset the launcher and 40 is bottom spacing.
   const helpBtnStyle = { position: 'fixed', bottom: 60 + 40, right: 20, zIndex: 9999 }
@@ -36,17 +36,17 @@ export const SenseiLauncher: React.FC<SenseiLauncherProps> = (props) => {
     <View>
       {!showChatbot2 && (
         <View style={helpBtnStyle}>
-          <FloatingHelpButton marginBottom={0} screenName={screenName} setShowChatbotHandInfo={setShowChatbot2} handInfo={handInfo} />
+          <FloatingHelpButton marginBottom={0} screenName={screenName} setShowChatbotHandInfo={setShowChatbot2} handInfo={true} />
         </View>
       )}
       {showChatbot2 && (
         <View style={[styles.Chatbot, styles.ChatbotHandInfo]}>
           <AskBaaziScreen
-            paramsToPass={{ hand_id: handData?.handId, user_id: AppConfig.userId, model_type: 'bedrock' }}
+            paramsToPass={{ hand_id: handData?.hand_id || handData?.handId, user_id: AppConfig.userId, model_type: 'bedrock', is_rival_hand: isRival }}
             initialUrl={'/v1/ask-baazi/stream-request'}
             selectedGameType={selectedGameType}
             setShowChatbot={setShowChatbot}
-            handInfo={handInfo}
+            handInfo={true}
             setShowChatbotHandInfo={setShowChatbot2}
           />
         </View>

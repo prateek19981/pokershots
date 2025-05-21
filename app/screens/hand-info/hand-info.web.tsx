@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import { View } from 'react-native'
+import { View, ViewStyle } from 'react-native'
 import { styles } from './hand-info.styles'
 import { LoaderView, TagsDetailsItem } from '@poker-shots/components'
 import { HandInfoNavigator } from '../../navigation/hand-info-navigator'
@@ -26,10 +26,11 @@ interface IHandInfo {
   }
   screenName?: string
   senseiHidden?: boolean // hand info is used at sessiondetails where sensie launcher is separate so hiding it from here.
+  customContainerStyle?: ViewStyle
 }
 
 export const HandInfo: React.FC<IHandInfo> = (props) => {
-  const { route = null, info = null, selectedSortCategory, screenName = '', senseiHidden = false } = props
+  const { route = null, info = null, selectedSortCategory, screenName = '', senseiHidden = false, isRival, customContainerStyle = {} } = props
   const { handData, selectedGameType, isRedirectFromBanner = false } = route?.params || info || {}
   const { showChatbot, setShowChatbot } = useChatbotStore()
   const [showChatbot2, setShowChatbot2] = useState(false)
@@ -58,18 +59,8 @@ export const HandInfo: React.FC<IHandInfo> = (props) => {
     return <LoaderView />
   }
 
-  const askQuery = {
-    data: 'analyse hand',
-    intent: 'analyze_hand',
-    intentParams: {
-      hand_id: handData?.handId || handData?.hand_id,
-      user_id: AppConfig.userId
-    },
-    type: CHAT_TYPE.TEXT
-  }
-
   return (
-    <View style={[styles.ContainerWeb, isRedirectFromBanner && styles.ContainerWebInBanner]}>
+    <View style={[styles.ContainerWeb, isRedirectFromBanner && styles.ContainerWebInBanner, customContainerStyle]}>
       {!senseiHidden && !showChatbot2 && (
         <View style={{ position: 'absolute', bottom: 40, right: 32, zIndex: 9999 }}>
           <FloatingHelpButton marginBottom={0} screenName={screenName} setShowChatbotHandInfo={setShowChatbot2} handInfo={true} />
@@ -79,7 +70,12 @@ export const HandInfo: React.FC<IHandInfo> = (props) => {
       {!senseiHidden && showChatbot2 && (
         <View style={[styles.Chatbot, styles.ChatbotHandInfo]}>
           <AskBaaziScreen
-            paramsToPass={{ hand_id: handData?.handId, user_id: AppConfig.userId, model_type: 'bedrock' }}
+            paramsToPass={{
+              hand_id: handData?.hand_id || handData?.handId,
+              user_id: AppConfig.userId,
+              model_type: 'bedrock',
+              is_rival_hand: isRival
+            }}
             initialUrl={'/v1/ask-baazi/stream-request'}
             selectedGameType={selectedGameType}
             setShowChatbot={setShowChatbot}

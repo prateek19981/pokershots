@@ -51,7 +51,6 @@ export const HandInfo: React.FC<IHandInfo> = (props) => {
     })
     return result?.msg as HandInfoDetailsResponse
   }
-  console.log({ isRival })
 
   const onUpdateIsEditingTag = () => {
     setEditingTag(false)

@@ -146,7 +146,7 @@ export const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: colors.palette.greyCC,
     padding: 12,
-    marginBottom: 16,
+    marginBottom: 8,
     borderRadius: 8
   },
   ButtonContainer: {
@@ -244,6 +244,30 @@ export const styles = StyleSheet.create({
     color: colors.palette.white,
     fontSize: 16,
     textAlign: 'center'
+  },
+
+  disabledSaveButton: {
+    flex: 1,
+    backgroundColor: colors.palette.greyE9E,
+    paddingVertical: 12,
+    paddingHorizontal: 20,
+    borderRadius: 8,
+    height: 48,
+    opacity: 1
+  },
+
+  disabledModalButtonText: {
+    color: colors.palette.black,
+    fontSize: 16,
+    textAlign: 'center',
+    fontWeight: '500'
+  },
+
+  TagLengthText: {
+    alignSelf: 'flex-end',
+    color: colors.palette.black,
+    fontSize: 10,
+    marginBottom: 16
   },
 
   ModalButtonText: {

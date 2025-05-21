@@ -91,7 +91,7 @@ export const SessionHeader: FC<SessionListPropType> = (props): JSX.Element => {
       <CustomTouchableOpacity onPress={onItemPresss}>
         <View style={styles.Container}>
           <View style={styles.GameDetailsContainer}>
-            <View>
+            <View style={styles.TournamentHeaderContainer}>
               {getRankIcon(data.rank)}
               <Text style={styles.TournamentHeaderText}>{data?.tournament_name || ''}</Text>
             </View>

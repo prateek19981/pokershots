@@ -1,15 +1,15 @@
 import React, { useState, useRef, useCallback, useMemo, useEffect } from 'react'
-import { View, Text } from 'react-native'
+import { View, Text, ScrollView, FlatList, Animated } from 'react-native'
 import {
   HandListingCard,
-  CustomFlashList,
   FilterComponent,
   CustomImage,
   CustomInfoBox,
   SortingModalButton,
   ListShimmerCardLoader,
   LoaderView,
-  ShimmerCardLoader
+  ShimmerCardLoader,
+  EmptyMessage
 } from '@poker-shots/components'
 import { styles, HAND_SESSION_ITEM_HEGHT, INFO_BOX_HEIGHT, INFO_BOX_WIDTH } from './analyse-tagged-hands.styles'
 import {
@@ -28,6 +28,8 @@ import { webStyles } from './analyse-tagged-hands.module.styles'
 import { HandInfo } from '../hand-info'
 import { createGAEvent, GA_EVENT_NAMES, GA_FILTER_NAME, GA_SCREEN_NAMES } from '../../utils/ga-events'
 import { RivalHandsListingCard } from '../../components/rival-hand-listing-card'
+import { useCollapsibleHeader } from './hooks/useCollapsibleHeader'
+import { ANALYSED_TAG_HAND_TABS } from './analyse-tagged-hands-wrapper.web'
 
 const PBLogoComponent = () => <CustomImage source={getImage('pb_logo')} style={styles.FilterItemImage} />
 
@@ -77,11 +79,11 @@ export const AnalyseTaggedHands = (props) => {
     activeTab,
     setIsWinnersSheetVisible,
     handleWinnerData,
-    isTagBookmarked,
     onClickHandId,
     isDataLoading,
     onBookmarkClick,
-    data
+    data,
+    setSenseiParams
   } = props
   const [selectedSortCategory, setSelectedSortCategory] = useState<SORT_CATEGORIES>(SORT_CATEGORIES.LATEST_TO_OLDEST)
   const [selectedFilter, setSelectedFilter] = useState<string[]>([])
@@ -89,6 +91,7 @@ export const AnalyseTaggedHands = (props) => {
   const isWeb = getIsWeb()
   const [isSortModalOpen, setIsSortModalOpen] = useState(false)
   const sortButtonRef = useRef(null)
+  const { animatedHeaderStyle, onScroll } = useCollapsibleHeader(160) // or dynamic height
 
   const onCloseSortModal = () => {
     setIsSortModalOpen(false)
@@ -109,7 +112,7 @@ export const AnalyseTaggedHands = (props) => {
       filter: selectedFilter[0],
       hand_type: selectedGameType === GAME_TYPES.CASH_GAME ? 'cash' : 'tour',
       offset: pageParam,
-      is_rival_hand: activeTab === 'rival_hands' ? true : false,
+      is_rival_hand: activeTab === ANALYSED_TAG_HAND_TABS.RIVAL_HANDS ? true : false,
       ...sortingParams
     }
     const result = await Api.getAnalyzedTaggedHands(payload)
@@ -119,6 +122,19 @@ export const AnalyseTaggedHands = (props) => {
   useEffect(() => {
     setSelectedFilter([data?.[0]?.tag_id])
   }, [data])
+
+  useEffect(() => {
+    setSenseiParams({
+      info: {
+        handData: handData,
+        selectedGameType,
+        isTournament: selectedGameType === GAME_TYPES.TOURNAMENT
+      },
+      screenName: GA_SCREEN_NAMES.ANALYSE_TAGGED_HANDS,
+      customContainerStyle: webStyles.customHandInfoContainer,
+      isRival: activeTab === ANALYSED_TAG_HAND_TABS.RIVAL_HANDS ? true : false
+    })
+  }, [activeTab, handData, selectedGameType, setSenseiParams])
 
   const {
     data: analyzedTaggedHandsList,
@@ -155,7 +171,7 @@ export const AnalyseTaggedHands = (props) => {
       const isSelected = handData?.handId === item?.handId
       return (
         <>
-          {activeTab !== 'rival_hands' ? (
+          {activeTab !== ANALYSED_TAG_HAND_TABS.RIVAL_HANDS ? (
             <HandListingCard
               data={item}
               showHandPlayIcon={false}
@@ -166,6 +182,7 @@ export const AnalyseTaggedHands = (props) => {
               isSelected={isSelected}
               selectedGameType={selectedGameType}
               screenName={GA_SCREEN_NAMES.ANALYSE_TAGGED_HANDS}
+              key={`hand-list-${item?.handId}-${activeTab}-${handData?.handId}-${isSelected}`}
             />
           ) : (
             <RivalHandsListingCard
@@ -217,8 +234,8 @@ export const AnalyseTaggedHands = (props) => {
   )
 
   const renderListHeaderComponent = () => (
-    <>
-      {activeTab !== 'rival_hands' ? (
+    <View>
+      {activeTab !== ANALYSED_TAG_HAND_TABS.RIVAL_HANDS ? (
         isHandsLoading ? (
           <ShimmerCardLoader />
         ) : (
@@ -231,24 +248,7 @@ export const AnalyseTaggedHands = (props) => {
           </View>
         )
       ) : null}
-      <View style={webStyles.HandsAndSortButtonContainer}>
-        <Text style={styles.HandsText}>{`${AnalyseTaggedHandsStatic.HandsText} (${totalHands})`}</Text>
-        <SortingModalButton
-          ref={sortButtonRef}
-          selectedSortCategory={selectedSortCategory}
-          onSortingModalShow={toggleSortModal}
-          isSortModalOpen={isSortModalOpen}
-        />
-        <SortingModal
-          sortCategoriesList={sortCategoriesList}
-          selectedSortCategory={selectedSortCategory}
-          updateSelectedSortCategory={updateSelectedSortCategory}
-          isOpen={isSortModalOpen}
-          onClose={onCloseSortModal}
-          buttonRef={sortButtonRef}
-        />
-      </View>
-    </>
+    </View>
   )
 
   const renderFooterComponent = useCallback(() => {
@@ -279,47 +279,103 @@ export const AnalyseTaggedHands = (props) => {
     setSelectedFilter(filter)
   }
 
-  return (
-    <>
-      <View style={webStyles.Container}>
-        <View style={styles.FilterContainer}>
-          {isDataLoading ? (
-            <LoaderView />
-          ) : (
-            <FilterComponent
-              filterItems={transformAnalyzedTaggedHandsFilters}
-              activeFilter={selectedFilter[0]}
-              onSelect={onFilterChange}
-              onGameTypeChange={updateGameType}
-              selectedGameType={selectedGameType}
-            />
-          )}
-        </View>
+  const SortingHeader = ({ totalHands, selectedSortCategory, onSortChange }) => {
+    const [isSortModalOpen, setIsSortModalOpen] = useState(false)
+    const sortButtonRef = useRef(null)
 
-        {renderListHeaderComponent()}
-        <View style={webStyles.ItemContainer}>
-          <CustomFlashList
-            estimatedItemSize={HAND_SESSION_ITEM_HEGHT}
-            data={getAnalyzedTaggedHandsData}
-            renderItem={renderItem}
-            onEndReached={onEndReachedHandListing}
-            onEndReachedThreshold={0.5}
-            keyExtractor={keyExtractor}
-            nestedScrollEnabled={true}
-            contentContainerStyle={styles.FlatListContainer}
-            ListFooterComponent={renderFooterComponent}
-            containerStyle={webStyles.HandItemContainer}
-          />
-          {handData && (
-            <View style={webStyles.HandItemInfoContainer}>
-              <HandInfo
-                info={{ handData: handData, selectedGameType, isTournament: selectedGameType === GAME_TYPES.TOURNAMENT }}
-                screenName={GA_SCREEN_NAMES.ANALYSE_TAGGED_HANDS}
-              />
-            </View>
-          )}
-        </View>
+    const toggleSortModal = () => {
+      setIsSortModalOpen(!isSortModalOpen)
+    }
+
+    return (
+      <View style={webStyles.HandsAndSortButtonContainer}>
+        <View style={webStyles.fakeLeftPadding} />
+        <Text style={styles.HandsText}>{`${AnalyseTaggedHandsStatic.HandsText} (${totalHands})`}</Text>
+        <SortingModalButton
+          ref={sortButtonRef}
+          selectedSortCategory={selectedSortCategory}
+          onSortingModalShow={toggleSortModal}
+          isSortModalOpen={isSortModalOpen}
+        />
+        <SortingModal
+          sortCategoriesList={sortCategoriesList}
+          selectedSortCategory={selectedSortCategory}
+          updateSelectedSortCategory={onSortChange}
+          isOpen={isSortModalOpen}
+          onClose={() => setIsSortModalOpen(false)}
+          buttonRef={sortButtonRef}
+        />
+        <View style={webStyles.fakeRightPadding} />
       </View>
-    </>
+    )
+  }
+
+  return (
+    <ScrollView style={webStyles.Container} stickyHeaderIndices={[0]}>
+      <View style={styles.FilterContainer}>
+        {isDataLoading ? (
+          <LoaderView />
+        ) : (
+          <FilterComponent
+            filterItems={transformAnalyzedTaggedHandsFilters}
+            activeFilter={selectedFilter[0]}
+            onSelect={onFilterChange}
+            onGameTypeChange={updateGameType}
+            selectedGameType={selectedGameType}
+          />
+        )}
+      </View>
+
+      {/* Animated Header */}
+      {activeTab !== ANALYSED_TAG_HAND_TABS.RIVAL_HANDS && (
+        <Animated.View style={animatedHeaderStyle}>{renderListHeaderComponent()}</Animated.View>
+      )}
+
+      <View style={webStyles.ItemContainer}>
+        <FlatList
+          data={getAnalyzedTaggedHandsData}
+          renderItem={renderItem}
+          keyExtractor={keyExtractor}
+          onEndReached={onEndReachedHandListing}
+          onEndReachedThreshold={0.5}
+          estimatedItemSize={HAND_SESSION_ITEM_HEGHT}
+          stickyHeaderIndices={[0]}
+          nestedScrollEnabled
+          contentContainerStyle={webStyles.ContentContainerStyle}
+          ListFooterComponent={renderFooterComponent}
+          ListFooterComponentStyle={webStyles.footerComponentStyle}
+          ListEmptyComponent={
+            isHandsLoading ? null : (
+              <View style={{ paddingBottom: 16, marginBottom: 16 }}>
+                <EmptyMessage message="No Hands Found" />
+              </View>
+            )
+          }
+          ListHeaderComponent={() => (
+            <SortingHeader totalHands={totalHands} selectedSortCategory={selectedSortCategory} onSortChange={updateSelectedSortCategory} />
+          )}
+          onScroll={onScroll}
+          scrollEventThrottle={16}
+          containerStyle={webStyles.HandItemContainer}
+        />
+
+        {handData && (
+          <View style={webStyles.HandItemInfoContainer}>
+            {/* if you are modifying the params here then also modify in useeffect above as same params are used to call another sensei instance */}
+            <HandInfo
+              info={{
+                handData: handData,
+                selectedGameType,
+                isTournament: selectedGameType === GAME_TYPES.TOURNAMENT
+              }}
+              screenName={GA_SCREEN_NAMES.ANALYSE_TAGGED_HANDS}
+              customContainerStyle={webStyles.customHandInfoContainer}
+              isRival={activeTab === ANALYSED_TAG_HAND_TABS.RIVAL_HANDS ? true : false}
+              senseiHidden
+            />
+          </View>
+        )}
+      </View>
+    </ScrollView>
   )
 }

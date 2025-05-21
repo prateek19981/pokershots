@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react'
+import React, { useState, useEffect, useMemo } from 'react'
 import { styles } from '../hand-listing-card.module.styles.ts'
 import { LoaderView } from '@poker-shots/components'
 import { Text, View, TextInput } from 'react-native'
@@ -83,7 +83,7 @@ export const HandTaggingModal: React.FC<IHandTaggingModalProps> = (props: IHandT
       hand_id: handId,
       hand_type: isTournament ? 'tour' : 'cash',
       added_tag_ids: selectedTags.map(getSelectedTagIds),
-      ...(newTag && { created_tag: newTag })
+      ...(newTag && { created_tag: newTag?.trim() })
     }
     const result = await Api.createUpdateUserTag(payload)
     onUpdateIsEditingTag()
@@ -122,7 +122,7 @@ export const HandTaggingModal: React.FC<IHandTaggingModalProps> = (props: IHandT
     }
   }
   const hasSelectedTagsChanged = JSON.stringify(prevTagsData) === JSON.stringify(selectedTags)
-  const isButtonDisabled = hasSelectedTagsChanged && newTag.length === 0
+  const isButtonDisabled = useMemo(() => hasSelectedTagsChanged && newTag?.trim()?.length === 0, [newTag, hasSelectedTagsChanged])
   return (
     <>
       <View style={{ backgroundColor: colors.palette.white, width: '100%' }}>
@@ -136,24 +136,28 @@ export const HandTaggingModal: React.FC<IHandTaggingModalProps> = (props: IHandT
             </button>
           </View>
           <View style={styles.TagsContainer}>
-            {isLoading ? (
-              <LoaderView />
-            ) : (
-              tagsData?.map((tag: Tag, id: number) => (
-                <CustomTouchableOpacity onPress={() => onTagSelect(tag)} key={id} disabled={tag?.is_internal}>
-                  {selectedTags.includes(tag) ? (
-                    <View style={styles.TagHolderSelected}>
-                      <Text style={styles.SelectedTagText}>{tag.tag}</Text>
-                      <SVGS.CancelIcon2 />
-                    </View>
-                  ) : (
-                    <View style={styles.TagHolder}>
-                      <Text style={styles.TagText}>{tag.tag}</Text>
-                    </View>
-                  )}
-                </CustomTouchableOpacity>
-              ))
-            )}
+            {isLoading
+              ? (
+                <LoaderView />
+              )
+              : (
+                tagsData?.map((tag: Tag, id: number) => (
+                  <CustomTouchableOpacity onPress={() => onTagSelect(tag)} key={id} disabled={tag?.is_internal}>
+                    {selectedTags.includes(tag)
+                      ? (
+                        <View style={styles.TagHolderSelected}>
+                          <Text style={styles.SelectedTagText}>{tag.tag}</Text>
+                          <SVGS.CancelIcon2 />
+                        </View>
+                      )
+                      : (
+                        <View style={styles.TagHolder}>
+                          <Text style={styles.TagText}>{tag.tag}</Text>
+                        </View>
+                      )}
+                  </CustomTouchableOpacity>
+                ))
+              )}
           </View>
           <View style={styles.NewTagContainer}>
             <View style={styles.NewTagContainerHeader}>
@@ -163,18 +167,23 @@ export const HandTaggingModal: React.FC<IHandTaggingModalProps> = (props: IHandT
               </CustomTouchableOpacity>
             </View>
             {openInput && (
-              <TextInput
-                style={[styles.ModalInput, isInputFocussed && { $$css: true, _: classes.modalInputFocused }]}
-                maxLength={30}
-                value={newTag}
-                onChangeText={(text) => {
-                  setNewTag(text)
-                }}
-                onFocus={() => setIsInputFocussed(true)}
-                onBlur={() => setIsInputFocussed(false)}
-                placeholder="Enter your tag name"
-                placeholderTextColor="rgba(100, 102, 104, 0.4)"
-              />
+              <View>
+                <TextInput
+                  style={[styles.ModalInput, isInputFocussed && { $$css: true, _: classes.modalInputFocused }]}
+                  maxLength={10}
+                  value={newTag}
+                  onChangeText={(text) => {
+                    setNewTag(text)
+                  }}
+                  onFocus={() => setIsInputFocussed(true)}
+                  onBlur={() => setIsInputFocussed(false)}
+                  placeholder="Enter your tag name"
+                  placeholderTextColor="rgba(100, 102, 104, 0.4)"
+                />
+                <View>
+                  <Text style={styles.TagLengthText}>{`${newTag.length}/10`}</Text>
+                </View>
+              </View>
             )}
           </View>
         </View>

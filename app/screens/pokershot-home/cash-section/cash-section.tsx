@@ -14,7 +14,7 @@ import { ShimmerCardLoader } from '../../../components/shimmer-cards'
 import { Section, getTournamentInfoBoxData, getCashInfoBoxData } from '../pokershot-home.utils'
 import Animated, { runOnJS, useAnimatedScrollHandler } from 'react-native-reanimated'
 import { GAME_TYPES } from '../../analyse-tagged-hands/analyse-tagged-hands.props'
-import { usePokerShotHomeStore } from '../../../navigation/pokershots-home-navigator/pokershots-home-navigator'
+import { FILTER_TYPE, usePokerShotHomeStore } from '../../../navigation/pokershots-home-navigator/pokershots-home-navigator'
 
 const getLastWeekSelection = (filterType) => {
   if (filterType === ToggleConstants.weekly) {
@@ -67,11 +67,9 @@ const CashComponentSectionComponent = (props: Props) => {
   const { selectedTab } = usePokerShotHomeStore()
 
   useEffect(() => {
-    if (selectedTab === 'CASH_GAME' && isTournament) {
-      toggleDateSelector(true)
-      toogleTourDateSelector(true)
-    }
-    if (selectedTab === 'TOURNAMENTS' && !isTournament) {
+    const shouldToggle = (selectedTab === FILTER_TYPE.CASH && isTournament) || (selectedTab === FILTER_TYPE.TOURNAMENT && !isTournament)
+
+    if (shouldToggle) {
       toggleDateSelector(true)
       toogleTourDateSelector(true)
     }
@@ -89,15 +87,16 @@ const CashComponentSectionComponent = (props: Props) => {
     })
 
   const navigateToSessionDetails = useCallback(
-    ({ isTournament, isLast, filterData = {} }: { isTournament: boolean; isLast?: boolean, filterData: any }) => {
-
+    ({ isTournament, isLast, filterData = {} }: { isTournament: boolean; isLast?: boolean; filterData: any }) => {
       navigation.navigate(ScreensMap.GameSessions.name, {
         isTournament,
         preFillFilters: isLast
           ? { ...filters, ...filterData, filterType: lastSectionFilter.filterType === ToggleConstants.last_week ? 'last_week' : 'custom' }
           : filters
       })
-    }, [navigation, tournamentSummaryData, filters, lastSectionFilter])
+    },
+    [navigation, tournamentSummaryData, filters, lastSectionFilter]
+  )
 
   const navigateToHandInfo = useCallback(
     (data) => {

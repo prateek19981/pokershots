@@ -49,6 +49,10 @@ export const PreflopRange = () => {
     setIsModalVisible(false) // Update state when modal is hidden
   }, [])
 
+  useEffect(() => {
+    window?.updateIsInSidebarBackdrop?.(showGuide)
+  }, [showGuide])
+
   return (
     <View style={styles.Container}>
       {getIsWeb() ? <WebHeader title={'Preflop Hand Guide'} /> : <ScreenHeader title={'Preflop Hand Guide'} />}
@@ -77,6 +81,7 @@ export const PreflopRange = () => {
       >
         <PreflopRangeChart isModalVisible={isModalVisible} filterDetails={filterDetails} onItemPress={onItemPress} />
       </ScrollView>
+
       <PreflopRangeModal ref={preflopModal} onHide={onModalHide} />
       <PreflopGuideModal showGuide={showGuide} setShowGuide={setShowGuide} />
     </View>

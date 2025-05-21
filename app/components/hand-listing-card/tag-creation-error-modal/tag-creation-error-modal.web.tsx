@@ -1,8 +1,7 @@
 // Library
-import React from 'react'
-import { Text, View, Modal } from 'react-native'
+import React, { useEffect } from 'react'
+import { Text, View } from 'react-native'
 import { CustomTouchableOpacity } from '../../custom-touchable-opacity'
-import { useNavigation } from '@react-navigation/native'
 
 // Assets
 import { SVGS } from '@poker-shots/assets'
@@ -11,8 +10,7 @@ import { SVGS } from '@poker-shots/assets'
 import { styles } from './tag-creation-error-modal.module.styles'
 
 // Constants
-import { HEADING, SUB_HEADING, CANCEL_BUTTON_TEXT, REMOVE_BUTTON_TEXT } from './tag-creation-error-modal.constants'
-import { ScreensMap } from '../../../constants/routes.constants'
+import { SUB_HEADING, CANCEL_BUTTON_TEXT, REMOVE_BUTTON_TEXT } from './tag-creation-error-modal.constants'
 
 interface TagCreationErrorModalProps {
   isTagCreationErrorModalVisible?: boolean
@@ -25,7 +23,12 @@ interface TagCreationErrorModalProps {
 export const TagCreationErrorModal: React.FC<TagCreationErrorModalProps> = (props) => {
   const { onCloseIsTagCreationErrorModalVisible, onOpenReorderModal, errorMessage } = props
 
+  useEffect(() => {
+    window.updateIsInSidebarBackdrop(true)
+  }, [])
+
   const handleClose = () => {
+    window.updateIsInSidebarBackdrop(false)
     onCloseIsTagCreationErrorModalVisible()
   }
 

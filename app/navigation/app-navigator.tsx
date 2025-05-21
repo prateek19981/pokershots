@@ -1,5 +1,5 @@
-import React, { useEffect, useState, JSX, useRef } from 'react'
-import { getFocusedRouteNameFromRoute, NavigationContainer, useNavigation, useRoute } from '@react-navigation/native'
+import React, { useEffect, useState, JSX } from 'react'
+import { getFocusedRouteNameFromRoute, NavigationContainer, useNavigation } from '@react-navigation/native'
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs'
 import { createNativeStackNavigator } from '@react-navigation/native-stack'
 import { ScreensMap, WebRoutesConfig } from '../constants/routes.constants'
@@ -324,7 +324,12 @@ export const RootRoutes = () => {
 
   useFonts(fontSources)
   const handleStateChange = (state) => {
-    if (state.routes[state.index].name === 'AnalyseTaggedHandsScreen' || state.routes[state.index].name === 'SessionDetails') {
+    if (
+      state.routes[state.index].name === 'AnalyseTaggedHandsScreen' ||
+      state.routes[state.index].name === 'SessionDetails' ||
+      state.routes[state.index].name === 'OddsCalculator' ||
+      state.routes[state.index].name === 'HandInfoScreen'
+    ) {
       setShowSensei(false)
     } else {
       setShowSensei(true)
@@ -389,6 +394,9 @@ export const RootRoutes = () => {
       await initIcons()
       await AppConfig.init({ authToken: currentAuthToken })
       setAppLoaded(true)
+    }
+    if (window?.location?.href?.includes('localhost')) {
+      initialise()
     }
     if (currentAuthToken || !Device.isWeb) {
       initialise()

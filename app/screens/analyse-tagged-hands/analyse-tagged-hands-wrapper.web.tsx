@@ -17,12 +17,18 @@ import { useQuery } from '@tanstack/react-query'
 import { Api, AppConfig } from '@poker-shots/services'
 import { webStyles } from './analyse-tagged-hands.module.styles'
 import { HandTaggingModal } from '../../components/hand-listing-card/hand-tagging-modal/hand-listing-modal.web'
+import { SenseiLauncher } from '../hand-info/components/sensei-launcher/sensei-launcher.web'
 
 const Tab = createMaterialTopTabNavigator()
 
+export const ANALYSED_TAG_HAND_TABS = {
+  MY_HANDS: 'my_hands',
+  RIVAL_HANDS: 'rival_hands'
+}
+
 const tabs: any[] = [
-  { name: 'My Hands', key: 'my_hands', component: AnalyseTaggedHands },
-  { name: 'Rival Hands', key: 'rival_hands', component: AnalyseTaggedHands }
+  { name: 'My Hands', key: ANALYSED_TAG_HAND_TABS.MY_HANDS, component: AnalyseTaggedHands },
+  { name: 'Rival Hands', key: ANALYSED_TAG_HAND_TABS.RIVAL_HANDS, component: AnalyseTaggedHands }
 ]
 
 interface AnalyseTaggedHandsWrapperProps {
@@ -47,6 +53,15 @@ export const AnalyseTaggedHandsWrapper = (props: AnalyseTaggedHandsWrapperProps)
   const [errorMessage, setErrorMessage] = useState('')
   const [isTagBookmarked, setIsTagBookmarked] = useState(false)
   const [handId, setHandId] = useState()
+  const [senseiParams, setSenseiParams] = useState({
+    info: {
+      handData: {},
+      selectedGameType: '',
+      isTournament: true
+    },
+    screenName: GA_SCREEN_NAMES.ANALYSE_TAGGED_HANDS,
+    isRival: false
+  })
 
   const onOpenReorderModal = () => {
     window.updateIsInSidebarBackdrop(true)
@@ -90,7 +105,7 @@ export const AnalyseTaggedHandsWrapper = (props: AnalyseTaggedHandsWrapperProps)
     const payload = {
       user_id: AppConfig.userId,
       hand_type: selectedGameType === GAME_TYPES.CASH_GAME ? 'cash' : 'tour',
-      is_rival_hand: activeTab === 'rival_hands' ? true : false
+      is_rival_hand: activeTab === ANALYSED_TAG_HAND_TABS.RIVAL_HANDS ? true : false
     }
     const result = await Api.getAnalyzedTaggedHandsFilters(payload)
     return result?.msg as AnalyzedTaggedHandsFilterResponse
@@ -173,6 +188,7 @@ export const AnalyseTaggedHandsWrapper = (props: AnalyseTaggedHandsWrapperProps)
                     isDataLoading={isDataLoading}
                     data={data}
                     onBookmarkClick={onBookmarkClick}
+                    setSenseiParams={setSenseiParams}
                   />
                 )
               }
@@ -204,6 +220,7 @@ export const AnalyseTaggedHandsWrapper = (props: AnalyseTaggedHandsWrapperProps)
             errorMessage={errorMessage}
           />
         </WebModal>
+        <SenseiLauncher {...senseiParams} />
       </View>
     </>
   )

@@ -35,15 +35,19 @@ export const styles = StyleSheet.create({
 
   TabText: {
     fontSize: 14,
-    lineHeight: 20,
     marginLeft: 4,
     fontWeight: '600',
-    color: colors.palette.greyB0B
+    color: colors.palette.greyB0B,
+    ...(!getIsWeb() && {
+      lineHeight: 20
+    })
   } as TextStyle,
 
   ActiveTabText: {
     color: colors.palette.blue04,
-    fontWeight: '900',
+    ...(!getIsWeb() && {
+      fontWeight: '900'
+    }),
     fontSize: 14
   } as TextStyle,
 

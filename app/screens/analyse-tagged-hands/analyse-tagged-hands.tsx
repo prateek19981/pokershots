@@ -12,7 +12,7 @@ import {
   ShimmerCardLoader,
   EmptyMessage
 } from '@poker-shots/components'
-import { styles, HAND_SESSION_ITEM_HEGHT, INFO_BOX_HEIGHT, INFO_BOX_WIDTH } from './analyse-tagged-hands.styles'
+import { styles, INFO_BOX_HEIGHT, INFO_BOX_WIDTH } from './analyse-tagged-hands.styles'
 import {
   AnalyseTaggedHandsStatic,
   SORT_CATEGORIES,
