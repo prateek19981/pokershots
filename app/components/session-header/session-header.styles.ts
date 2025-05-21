@@ -24,14 +24,9 @@ export const styles = StyleSheet.create({
 
   RankIconStyle: {
     position: 'absolute',
-    left: 841,
-    top: -32,
+    right: 0,
+    top: -12,
     zIndex: 999999
-  } as ViewStyle,
-
-  TournamentHeaderContainer: {
-    // borderWidth: 1,
-    // borderColor: 'red'
   } as ViewStyle,
 
   GameFormatText: {

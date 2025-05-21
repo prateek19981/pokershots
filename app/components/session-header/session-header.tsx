@@ -1,5 +1,5 @@
 import React, { FC, JSX } from 'react'
-import { Text, View, ViewStyle } from 'react-native'
+import { Text, View } from 'react-native'
 import { styles } from './session-header.styles'
 import { GameVariantColorPresets, GameVariants } from '../../constants/game.constants'
 import Svg, { Line } from 'react-native-svg'
@@ -9,12 +9,6 @@ import { SessionData } from '@poker-shots/screens'
 import { getImage } from '@poker-shots/assets'
 import { CustomTouchableOpacity } from '../custom-touchable-opacity'
 import { SVGS } from '@poker-shots/assets'
-
-const DashedLine = (): JSX.Element => (
-  <Svg height="5" width="100%">
-    <Line x1="0" y1="5" x2="100%" y2="5" stroke={colors.palette.greyD3D} strokeWidth="2" strokeDasharray="4 4" />
-  </Svg>
-)
 
 const RANK_TO_CONTAINER = {
   RANK_TO_HEADER_STYLE: {
@@ -90,11 +84,9 @@ export const SessionHeader: FC<SessionListPropType> = (props): JSX.Element => {
     return (
       <CustomTouchableOpacity onPress={onItemPresss}>
         <View style={styles.Container}>
+          {getRankIcon(data.rank)}
           <View style={styles.GameDetailsContainer}>
-            <View style={styles.TournamentHeaderContainer}>
-              {getRankIcon(data.rank)}
-              <Text style={styles.TournamentHeaderText}>{data?.tournament_name || ''}</Text>
-            </View>
+            <Text style={styles.TournamentHeaderText}>{data?.tournament_name || ''}</Text>
             <View style={styles.CardItem}>
               <SVGS.RankIcon width={24} height={24} />
               <Text style={styles.Value}>{data?.rank || '-'}</Text>

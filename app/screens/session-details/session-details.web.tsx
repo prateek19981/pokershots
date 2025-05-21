@@ -513,7 +513,7 @@ export const SessionDetails: React.FC = () => {
     <>
       {/* CAUTION: maxHeight 60 below is also used to position sensei launcher in sensei-launcher.web.tsx */}
 
-      <View style={[styles.stickyHeader, { zIndex: isScrolled ? 1000000 : 0 }]}>
+      <View style={[styles.stickyHeader, { zIndex: isScrolled && isModalOpen ? 1000000 : 0 }]}>
         <WebHeader title={isTournament ? 'Tournament Details' : 'Sessions Details'} shouldSHowBackButton={true} />
         {!!updatedSessionData && <SessionHeader data={updatedSessionData} isTournament={isTournament} />}
       </View>
