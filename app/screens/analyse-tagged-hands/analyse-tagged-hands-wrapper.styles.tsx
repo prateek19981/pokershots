@@ -40,7 +40,7 @@ export const styles = StyleSheet.create({
   Container: {
     flex: 1,
     backgroundColor: colors.palette.grayF9,
-    overflow: 'hidden'
+    overflow: getIsWeb() ? 'hidden' : 'scroll'
   } as ViewStyle,
 
   TabBarViewStyle: {
