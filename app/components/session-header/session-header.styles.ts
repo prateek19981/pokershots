@@ -12,7 +12,6 @@ export const styles = StyleSheet.create({
     borderBottomColor: colors.palette.greyD3D, // Adjust color as per your design
     minHeight: 48,
     flex: 1,
-    paddingBottom: 0,
     justifyContent: 'center'
   } as ViewStyle,
 

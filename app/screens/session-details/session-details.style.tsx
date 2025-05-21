@@ -25,7 +25,7 @@ export const styles = StyleSheet.create({
 
   HandItemContainer: {
     width: '50%',
-    height: 600
+    backgroundColor: colors.palette.white
   },
 
   ExtendedHeader: {
@@ -35,7 +35,8 @@ export const styles = StyleSheet.create({
 
   ItemContainer: {
     flexDirection: 'row',
-    flex: 1
+    maxHeight: '100vh',
+    zIndex: 1
   },
 
   SummaryContainer: {
@@ -64,7 +65,6 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
     padding: 16,
-    width: '50%',
     zIndex: 9999
   } as ViewStyle,
 
@@ -139,5 +139,30 @@ export const styles = StyleSheet.create({
 
   ListHeaderContainer: {
     zIndex: 99999
+  },
+
+  BorderStyle: {
+    width: '100%',
+    borderWidth: 0.5,
+    height: 0.1,
+    borderColor: colors.palette.greyE9E
+  },
+
+  HandsCountContainer: {
+    width: '100%',
+    zIndex: 9999,
+    backgroundColor: colors.palette.white
+  },
+
+  CustomHandInfoStyle: {
+    bottom: 0,
+    marginTop: 10
+  },
+
+  stickyHeader: {
+    position: 'sticky',
+    top: 0,
+    backgroundColor: colors.palette.white,
+    transition: 'z-index 0.3s ease-in-out'
   }
 })

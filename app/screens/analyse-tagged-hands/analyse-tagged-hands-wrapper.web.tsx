@@ -21,9 +21,14 @@ import { SenseiLauncher } from '../hand-info/components/sensei-launcher/sensei-l
 
 const Tab = createMaterialTopTabNavigator()
 
+export const ANALYSED_TAG_HAND_TABS = {
+  MY_HANDS: 'my_hands',
+  RIVAL_HANDS: 'rival_hands'
+}
+
 const tabs: any[] = [
-  { name: 'My Hands', key: 'my_hands', component: AnalyseTaggedHands },
-  { name: 'Rival Hands', key: 'rival_hands', component: AnalyseTaggedHands }
+  { name: 'My Hands', key: ANALYSED_TAG_HAND_TABS.MY_HANDS, component: AnalyseTaggedHands },
+  { name: 'Rival Hands', key: ANALYSED_TAG_HAND_TABS.RIVAL_HANDS, component: AnalyseTaggedHands }
 ]
 
 interface AnalyseTaggedHandsWrapperProps {
@@ -100,7 +105,7 @@ export const AnalyseTaggedHandsWrapper = (props: AnalyseTaggedHandsWrapperProps)
     const payload = {
       user_id: AppConfig.userId,
       hand_type: selectedGameType === GAME_TYPES.CASH_GAME ? 'cash' : 'tour',
-      is_rival_hand: activeTab === 'rival_hands' ? true : false
+      is_rival_hand: activeTab === ANALYSED_TAG_HAND_TABS.RIVAL_HANDS ? true : false
     }
     const result = await Api.getAnalyzedTaggedHandsFilters(payload)
     return result?.msg as AnalyzedTaggedHandsFilterResponse
@@ -166,28 +171,26 @@ export const AnalyseTaggedHandsWrapper = (props: AnalyseTaggedHandsWrapperProps)
               }}
             >
               {() =>
-                isLoading
-                  ? (
-                    <LoadProgress absoluteCenter={true} />
-                  )
-                  : (
-                    <Screen
-                      {...props}
-                      setIsWinnersSheetVisible={setIsWinnersSheetVisible}
-                      selectedGameType={selectedGameType}
-                      setSelectedGameType={setSelectedGameType}
-                      onOpenReorderModal={onOpenReorderModal}
-                      activeTab={activeTab}
-                      handleWinnerData={handleWinnerData}
-                      isTagBookmarked={isTagBookmarked}
-                      onClickHandId={onClickHandId}
-                      setEditingTag={setEditingTag}
-                      isDataLoading={isDataLoading}
-                      data={data}
-                      onBookmarkClick={onBookmarkClick}
-                      setSenseiParams={setSenseiParams}
-                    />
-                  )
+                isLoading ? (
+                  <LoadProgress absoluteCenter={true} />
+                ) : (
+                  <Screen
+                    {...props}
+                    setIsWinnersSheetVisible={setIsWinnersSheetVisible}
+                    selectedGameType={selectedGameType}
+                    setSelectedGameType={setSelectedGameType}
+                    onOpenReorderModal={onOpenReorderModal}
+                    activeTab={activeTab}
+                    handleWinnerData={handleWinnerData}
+                    isTagBookmarked={isTagBookmarked}
+                    onClickHandId={onClickHandId}
+                    setEditingTag={setEditingTag}
+                    isDataLoading={isDataLoading}
+                    data={data}
+                    onBookmarkClick={onBookmarkClick}
+                    setSenseiParams={setSenseiParams}
+                  />
+                )
               }
             </Tab.Screen>
           ))}

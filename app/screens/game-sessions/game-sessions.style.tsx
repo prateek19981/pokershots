@@ -245,5 +245,18 @@ export const styles = StyleSheet.create({
   },
   gameSessionContainer: {
     flex: 1
+  },
+  FlatListContainer: {
+    marginBottom: 108,
+    backgroundColor: colors.palette.white
+  },
+  StickyHeader: {
+    backgroundColor: colors.palette.white
+  },
+  BorderStyle: {
+    width: '100%',
+    borderWidth: 0.5,
+    height: 0.1,
+    borderColor: '#E9E9E9'
   }
 })
