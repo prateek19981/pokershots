@@ -5,6 +5,7 @@ import { Device } from '../utils'
 import { colors } from '../theme'
 
 export interface SessionData {
+  key?: string
   minigames_type_id: string
   session_start_time: string
   session_end_time: string

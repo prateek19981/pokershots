@@ -12,27 +12,21 @@ export const styles = StyleSheet.create({
     borderBottomColor: colors.palette.greyD3D, // Adjust color as per your design
     minHeight: 48,
     flex: 1,
-    paddingBottom: 0,
     justifyContent: 'center'
   } as ViewStyle,
 
   GameFormatContainer: {
     justifyContent: 'center',
     alignItems: 'center',
-    width: Device.horizontalScale(30),
+    width: Device.horizontalScale(36),
     height: 20
   } as ViewStyle,
 
   RankIconStyle: {
     position: 'absolute',
-    left: 841,
-    top: -32,
+    right: 0,
+    top: -12,
     zIndex: 999999
-  } as ViewStyle,
-
-  TournamentHeaderContainer: {
-    // borderWidth: 1,
-    // borderColor: 'red'
   } as ViewStyle,
 
   GameFormatText: {

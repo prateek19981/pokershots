@@ -2,7 +2,6 @@ import React, { useState, useRef, useCallback, useMemo, useEffect } from 'react'
 import { View, Text, ScrollView, FlatList, Animated } from 'react-native'
 import {
   HandListingCard,
-  CustomFlashList,
   FilterComponent,
   CustomImage,
   CustomInfoBox,
@@ -30,6 +29,7 @@ import { HandInfo } from '../hand-info'
 import { createGAEvent, GA_EVENT_NAMES, GA_FILTER_NAME, GA_SCREEN_NAMES } from '../../utils/ga-events'
 import { RivalHandsListingCard } from '../../components/rival-hand-listing-card'
 import { useCollapsibleHeader } from './hooks/useCollapsibleHeader'
+import { ANALYSED_TAG_HAND_TABS } from './analyse-tagged-hands-wrapper.web'
 
 const PBLogoComponent = () => <CustomImage source={getImage('pb_logo')} style={styles.FilterItemImage} />
 
@@ -112,7 +112,7 @@ export const AnalyseTaggedHands = (props) => {
       filter: selectedFilter[0],
       hand_type: selectedGameType === GAME_TYPES.CASH_GAME ? 'cash' : 'tour',
       offset: pageParam,
-      is_rival_hand: activeTab === 'rival_hands' ? true : false,
+      is_rival_hand: activeTab === ANALYSED_TAG_HAND_TABS.RIVAL_HANDS ? true : false,
       ...sortingParams
     }
     const result = await Api.getAnalyzedTaggedHands(payload)
@@ -132,7 +132,7 @@ export const AnalyseTaggedHands = (props) => {
       },
       screenName: GA_SCREEN_NAMES.ANALYSE_TAGGED_HANDS,
       customContainerStyle: webStyles.customHandInfoContainer,
-      isRival: activeTab === 'rival_hands' ? true : false
+      isRival: activeTab === ANALYSED_TAG_HAND_TABS.RIVAL_HANDS ? true : false
     })
   }, [activeTab, handData, selectedGameType, setSenseiParams])
 
@@ -171,7 +171,7 @@ export const AnalyseTaggedHands = (props) => {
       const isSelected = handData?.handId === item?.handId
       return (
         <>
-          {activeTab !== 'rival_hands' ? (
+          {activeTab !== ANALYSED_TAG_HAND_TABS.RIVAL_HANDS ? (
             <HandListingCard
               data={item}
               showHandPlayIcon={false}
@@ -235,7 +235,7 @@ export const AnalyseTaggedHands = (props) => {
 
   const renderListHeaderComponent = () => (
     <View>
-      {activeTab !== 'rival_hands' ? (
+      {activeTab !== ANALYSED_TAG_HAND_TABS.RIVAL_HANDS ? (
         isHandsLoading ? (
           <ShimmerCardLoader />
         ) : (
@@ -327,7 +327,9 @@ export const AnalyseTaggedHands = (props) => {
       </View>
 
       {/* Animated Header */}
-      {activeTab !== 'rival_hands' && <Animated.View style={animatedHeaderStyle}>{renderListHeaderComponent()}</Animated.View>}
+      {activeTab !== ANALYSED_TAG_HAND_TABS.RIVAL_HANDS && (
+        <Animated.View style={animatedHeaderStyle}>{renderListHeaderComponent()}</Animated.View>
+      )}
 
       <View style={webStyles.ItemContainer}>
         <FlatList
@@ -368,7 +370,7 @@ export const AnalyseTaggedHands = (props) => {
               }}
               screenName={GA_SCREEN_NAMES.ANALYSE_TAGGED_HANDS}
               customContainerStyle={webStyles.customHandInfoContainer}
-              isRival={activeTab === 'rival_hands' ? true : false}
+              isRival={activeTab === ANALYSED_TAG_HAND_TABS.RIVAL_HANDS ? true : false}
               senseiHidden
             />
           </View>

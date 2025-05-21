@@ -22,7 +22,7 @@ export const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     borderRadius: 2,
-    width: Device.horizontalScale(35),
+    width: Device.horizontalScale(36),
     height: 16
   } as ViewStyle,
 
