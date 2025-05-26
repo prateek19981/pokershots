@@ -164,7 +164,7 @@ export const ProfitLossChart = ({
             }
           ],
       labels: profitLossData?.labels?.map((label) => `${label}`) ?? [],
-      YAxisLabels: profitLossData?.YAxisLabels ?? [0]
+      YAxisLabels: profitLossData?.formattedYAxisLabels ?? [0]
     }),
     [profitLossData, isEvChartData, isEvChart, sessionCount]
   )
