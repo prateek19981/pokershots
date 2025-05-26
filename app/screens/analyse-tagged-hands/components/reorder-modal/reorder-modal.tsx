@@ -23,8 +23,7 @@ export const ReorderModal = (props) => {
   const [isEditModalOpen, setIsEditModalOpen] = useState(false)
   const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false)
   const [isInputFocussed, setIsInputFocussed] = useState(false)
-  const [saveEnabled, setSaveEnabled] = useState(false)
-  console.log({saveEnabled})
+  const [isSaveEnabled, setIsSaveEnabled] = useState(false)
 
   const queryClient = useQueryClient()
   const [tagState, setTagState] = useState({
@@ -36,15 +35,12 @@ export const ReorderModal = (props) => {
   })
 
   useEffect(() => {
-    console.log({tagState})
     const editingTag = tagState.editingTag?.tag
     const newTag = tagState?.newTagName
-    console.log({editingTag})
-    console.log({newTag})
-    newTagName.trim().length <= 0
-    setSaveEnabled((editingTag && editingTag.trim() !== newTag.trim()) && (editingTag && newTagName.trim().length >= 0))
+    const enableSave = (editingTag && editingTag.trim() !== newTag.trim()) && (editingTag && newTagName.trim().length >= 0)
+    setIsSaveEnabled(enableSave)
 
-  }, [tagState])
+  }, [tagState.editingTag, tagState?.newTagName])
 
   const fetchAnalyzedTaggedHandsFilters = async (): Promise<AnalyzedTaggedHandsFilterResponse> => {
     const payload = {
@@ -365,11 +361,11 @@ export const ReorderModal = (props) => {
                 <Text style={styles.BtnCancel}>Cancel</Text>
               </CustomTouchableOpacity>
               <CustomTouchableOpacity
-                disabled={!saveEnabled}
-                style={(!saveEnabled) ? styles.disabledSaveButton : styles.ModalButton}
+                disabled={!isSaveEnabled}
+                style={(!isSaveEnabled) ? styles.disabledSaveButton : styles.ModalButton}
                 onPress={() => handleTagUpdates(editingTag, 'save')}
               >
-                <Text style={!saveEnabled ? styles.disabledModalButtonText : styles.ModalButtonText}>
+                <Text style={!isSaveEnabled ? styles.disabledModalButtonText : styles.ModalButtonText}>
                   {isEditingTagLoading ? 'Saving tag...' : 'Save'}
                 </Text>
               </CustomTouchableOpacity>
