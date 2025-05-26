@@ -50,12 +50,23 @@ export const EditTagsScreen: React.FC = (props) => {
   const [prevData, setPrevData] = useState(filtersData || [])
   const navigation = useNavigation()
   const [isInputFocussed, setIsInputFocussed] = useState(false)
+  const [saveEnabled, setSaveEnabled] = useState(false)
 
   const handleTagStateUpdate = (updates: Partial<typeof tagState>) => {
     setTagState((prev) => ({ ...prev, ...updates }))
   }
 
   const platformBehaviour = Platform.OS === 'ios' ? 'padding' : 'height'
+  useEffect(() => {
+    console.log({tagState})
+    const editingTag = tagState.editingTag?.tag
+    const newTag = tagState?.newTagName
+    console.log({editingTag})
+    console.log({newTag})
+    newTagName.trim().length <= 0
+    setSaveEnabled((editingTag && editingTag.trim() !== newTag.trim()) && (editingTag && newTagName.trim().length >= 0))
+
+  }, [tagState])
 
   useEffect(() => {
     setDraggableData(filtersData || data)
@@ -336,11 +347,11 @@ export const EditTagsScreen: React.FC = (props) => {
                   <Text style={styles.BtnCancel}>Cancel</Text>
                 </CustomTouchableOpacity>
                 <CustomTouchableOpacity
-                  disabled={isSaveDisabled}
-                  style={isSaveDisabled ? styles.disabledSaveButton : styles.ModalButton}
+                  disabled={isSaveDisabled || !saveEnabled}
+                  style={(isSaveDisabled || !saveEnabled) ? styles.disabledSaveButton : styles.ModalButton}
                   onPress={() => handleTagUpdates(editingTag, 'save')}
                 >
-                  <Text style={isSaveDisabled ? styles.disabledModalButtonText : styles.ModalButtonText}>
+                  <Text style={(isSaveDisabled || !saveEnabled) ? styles.disabledModalButtonText : styles.ModalButtonText}>
                     {isEditingTagLoading ? 'Saving tag...' : 'Save'}
                   </Text>
                 </CustomTouchableOpacity>

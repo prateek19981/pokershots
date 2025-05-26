@@ -23,6 +23,8 @@ export const ReorderModal = (props) => {
   const [isEditModalOpen, setIsEditModalOpen] = useState(false)
   const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false)
   const [isInputFocussed, setIsInputFocussed] = useState(false)
+  const [saveEnabled, setSaveEnabled] = useState(false)
+  console.log({saveEnabled})
 
   const queryClient = useQueryClient()
   const [tagState, setTagState] = useState({
@@ -32,6 +34,17 @@ export const ReorderModal = (props) => {
     isEditingTagLoading: false,
     isDeletingTagLoading: false
   })
+
+  useEffect(() => {
+    console.log({tagState})
+    const editingTag = tagState.editingTag?.tag
+    const newTag = tagState?.newTagName
+    console.log({editingTag})
+    console.log({newTag})
+    newTagName.trim().length <= 0
+    setSaveEnabled((editingTag && editingTag.trim() !== newTag.trim()) && (editingTag && newTagName.trim().length >= 0))
+
+  }, [tagState])
 
   const fetchAnalyzedTaggedHandsFilters = async (): Promise<AnalyzedTaggedHandsFilterResponse> => {
     const payload = {
@@ -223,8 +236,6 @@ export const ReorderModal = (props) => {
     return str.length > 12 ? str.slice(0, 12) + '...' : str
   }
 
-  const isSaveDisabled = newTagName.trim().length <= 0
-
   const renderItem = useCallback(({ item, index, drag }) => {
     const isInternalTag = item?.is_internal
     const title = item.tag
@@ -285,33 +296,35 @@ export const ReorderModal = (props) => {
   }
   return (
     <View style={{ $$css: true, _: classes.reorderModalContainerWrapper }}>
-      {isWeb ? (
-        <ScrollView>
-          <DraggableFlatList
-            data={draggableData || []}
-            renderItem={renderItem}
-            activationDistance={10}
-            onDragEnd={({ data }) => setDraggableData(data)}
-            keyExtractor={(item, index) => `${index}_${item.id}`}
-            contentContainerStyle={styles.TagContainer}
-            showsVerticalScrollIndicator={false}
-            ListEmptyComponent={EmptyView}
-          />
-        </ScrollView>
-      ) : (
-        <View>
-          <DraggableFlatList
-            data={draggableData || []}
-            renderItem={renderItem}
-            activationDistance={10}
-            onDragEnd={({ data }) => setDraggableData(data)}
-            keyExtractor={(item, index) => `${index}_${item.id}`}
-            contentContainerStyle={styles.TagContainer}
-            showsVerticalScrollIndicator={false}
-            ListEmptyComponent={EmptyView}
-          />
-        </View>
-      )}
+      {isWeb
+        ? (
+          <ScrollView>
+            <DraggableFlatList
+              data={draggableData || []}
+              renderItem={renderItem}
+              activationDistance={10}
+              onDragEnd={({ data }) => setDraggableData(data)}
+              keyExtractor={(item, index) => `${index}_${item.id}`}
+              contentContainerStyle={styles.TagContainer}
+              showsVerticalScrollIndicator={false}
+              ListEmptyComponent={EmptyView}
+            />
+          </ScrollView>
+        )
+        : (
+          <View>
+            <DraggableFlatList
+              data={draggableData || []}
+              renderItem={renderItem}
+              activationDistance={10}
+              onDragEnd={({ data }) => setDraggableData(data)}
+              keyExtractor={(item, index) => `${index}_${item.id}`}
+              contentContainerStyle={styles.TagContainer}
+              showsVerticalScrollIndicator={false}
+              ListEmptyComponent={EmptyView}
+            />
+          </View>
+        )}
 
       <View style={styles.ButtonContainer}>
         <View style={styles.ModalButtonInnerContainer}>
@@ -352,11 +365,11 @@ export const ReorderModal = (props) => {
                 <Text style={styles.BtnCancel}>Cancel</Text>
               </CustomTouchableOpacity>
               <CustomTouchableOpacity
-                disabled={isSaveDisabled}
-                style={isSaveDisabled ? styles.disabledSaveButton : styles.ModalButton}
+                disabled={!saveEnabled}
+                style={(!saveEnabled) ? styles.disabledSaveButton : styles.ModalButton}
                 onPress={() => handleTagUpdates(editingTag, 'save')}
               >
-                <Text style={isSaveDisabled ? styles.disabledModalButtonText : styles.ModalButtonText}>
+                <Text style={!saveEnabled ? styles.disabledModalButtonText : styles.ModalButtonText}>
                   {isEditingTagLoading ? 'Saving tag...' : 'Save'}
                 </Text>
               </CustomTouchableOpacity>
