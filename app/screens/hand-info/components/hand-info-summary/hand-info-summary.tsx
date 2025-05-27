@@ -30,11 +30,13 @@ const HandRecord = ({
   rit = false,
   lastItem = false,
   isMuckEnabled = false,
-  big_blind
+  big_blind,
+  no_of_hole_cards
 }): JSX.Element => {
   const isWinning = player_won_amount > 0
   const isFolded = Array.isArray(player_cards) ? player_cards.includes('folded') : false
   const playerCards = transformCardMapping(player_cards)
+  const holeCards = no_of_hole_cards
 
   const styles = makeStyles(rit)
 
@@ -94,6 +96,7 @@ const HandRecord = ({
           isBoardCard={false}
           frontCardType={frontCardType}
           backCardType={backCardType}
+          holeCards={holeCards}
         />
       </View>
       {/* Add this line to create the border with padding - only for non-last items */}
