@@ -25,7 +25,8 @@ export default StyleSheet.create({
   optionItemText: {
     fontSize: 10,
     color: colors.palette.blueF7,
-    fontWeight: '500'
+    fontWeight: '500',
+    height: 16
   },
   TagIcon: {
     height: 16,
