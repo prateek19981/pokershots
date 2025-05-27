@@ -92,7 +92,7 @@ export const HandTaggingModal: React.FC<IHandTaggingModalProps> = (props: IHandT
       hand_type: isTournament ? 'tour' : 'cash',
       added_tag_ids: selectedTags.map(getSelectedTagIds),
       is_rival_hand: isRivalHand,
-      ...(newTag && { created_tag: newTag?.trim() })
+      ...(newTag?.trim()?.length > 0 && { created_tag: newTag?.trim() })
     }
     const result = await Api.createUpdateUserTag(payload)
     onUpdateIsEditingTag(false)
@@ -146,24 +146,28 @@ export const HandTaggingModal: React.FC<IHandTaggingModalProps> = (props: IHandT
             </View>
             <View style={styles.TagAndNewTagContainer}>
               <View style={styles.TagsContainer}>
-                {isLoading ? (
-                  <LoaderView color={colors.palette.black} size="medium" />
-                ) : (
-                  tagsData?.map((tag: Tag, id: number) => (
-                    <CustomTouchableOpacity onPress={() => onTagSelect(tag)} key={id} disabled={tag?.is_internal}>
-                      {selectedTags.includes(tag) ? (
-                        <View style={styles.TagHolderSelected}>
-                          <Text style={styles.SelectedTagText}>{tag.tag}</Text>
-                          <Entypo name="cross" size={16} style={styles.CrossIcon} />
-                        </View>
-                      ) : (
-                        <View style={styles.TagHolder}>
-                          <Text style={styles.TagText}>{tag.tag}</Text>
-                        </View>
-                      )}
-                    </CustomTouchableOpacity>
-                  ))
-                )}
+                {isLoading
+                  ? (
+                    <LoaderView color={colors.palette.black} size="medium" />
+                  )
+                  : (
+                    tagsData?.map((tag: Tag, id: number) => (
+                      <CustomTouchableOpacity onPress={() => onTagSelect(tag)} key={id} disabled={tag?.is_internal}>
+                        {selectedTags.includes(tag)
+                          ? (
+                            <View style={styles.TagHolderSelected}>
+                              <Text style={styles.SelectedTagText}>{tag.tag}</Text>
+                              <Entypo name="cross" size={16} style={styles.CrossIcon} />
+                            </View>
+                          )
+                          : (
+                            <View style={styles.TagHolder}>
+                              <Text style={styles.TagText}>{tag.tag}</Text>
+                            </View>
+                          )}
+                      </CustomTouchableOpacity>
+                    ))
+                  )}
               </View>
               <View style={styles.NewTagContainer}>
                 <View style={[styles.NewTagContainerHeader, openInput ? styles.NewTagContainerHeaderOpen : {}]}>

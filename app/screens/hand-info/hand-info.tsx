@@ -132,7 +132,7 @@ export const HandInfo: React.FC<IHandInfo> = (props) => {
         data: 'analyse hand',
         intent: 'analyze_hand',
         intentParams: {
-          initialUrl: '/v1/ask-baazi/stream-request',
+          initialUrl: '/v2/ask-baazi/stream-request',
           paramsToPass: {
             hand_id: handData?.handId || handData?.hand_id,
             user_id: AppConfig.userId,

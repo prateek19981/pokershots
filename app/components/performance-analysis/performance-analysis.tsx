@@ -31,6 +31,11 @@ interface ChartsDataInterface {
 
 export const PerformanceAnalysis = () => {
   const { filterDetails, dropdownFilter } = useChartsFilterStore()
+  const [data, setData] = useState<ChartsDataInterface[]>([])
+  const [hasStoredOrder, setHasStoredOrder] = useState(false)
+  const reorderModalRef = useRef(null)
+  const isWeb = getIsWeb()
+
   const fetchGraphOrderData = async () => {
     try {
       return (await AsyncStorage.getItem(STORAGE_KEY)) || ''
@@ -39,19 +44,6 @@ export const PerformanceAnalysis = () => {
       return ''
     }
   }
-  const [data, setData] = useState<ChartsDataInterface[]>([])
-  const reorderModalRef = useRef(null)
-
-  useEffect(() => {
-    const fetchData = async () => {
-      const result = await fetchGraphOrderData()
-      if (result) {
-        setData(JSON.parse(result))
-      }
-    }
-    fetchData()
-  }, [])
-  const isWeb = getIsWeb()
 
   const getTimeDuration = useCallback(
     (chartName: string) => {
@@ -63,7 +55,10 @@ export const PerformanceAnalysis = () => {
   )
 
   const getPerformanceBySession = async () => {
-    const result = await Api.getPerformanceBySession({ user_id: AppConfig.userId, period: getTimeDuration('sessionLength') })
+    const result = await Api.getPerformanceBySession({
+      user_id: AppConfig.userId,
+      period: getTimeDuration('sessionLength')
+    })
     return result
   }
 
@@ -80,12 +75,18 @@ export const PerformanceAnalysis = () => {
   }
 
   const getPerformanceByTime = async () => {
-    const result = await Api.getPerformanceByTime({ user_id: AppConfig.userId, period: getTimeDuration('timeOfDay') })
+    const result = await Api.getPerformanceByTime({ 
+      user_id: AppConfig.userId,
+      period: getTimeDuration('timeOfDay')
+    })
     return result
   }
 
   const getPerformanceByNumOfOpponents = async () => {
-    const result = await Api.getPerformanceByNumOfOpponents({ user_id: AppConfig.userId, period: getTimeDuration('numOfOpponents') })
+    const result = await Api.getPerformanceByNumOfOpponents({ 
+      user_id: AppConfig.userId, 
+      period: getTimeDuration('numOfOpponents') 
+    })
     return result
   }
 
@@ -182,8 +183,33 @@ export const PerformanceAnalysis = () => {
   )
 
   useEffect(() => {
-    if (!(loadingDeviceData && loadingSessionData && loadingDurationStats && loadingNumOfOpponentStats)) {
-      setData(getChartsData())
+    const loadStoredOrder = async () => {
+      try {
+        const storedOrder = await AsyncStorage.getItem(STORAGE_KEY)
+        if (storedOrder) {
+          setData(JSON.parse(storedOrder))
+          setHasStoredOrder(true)
+        }
+      } catch (error) {
+        console.error('Error fetching graph order:', error)
+      }
+    }
+    loadStoredOrder()
+  }, [])
+
+  useEffect(() => {
+    const allDataLoaded = !(loadingDeviceData || loadingSessionData || loadingDurationStats || loadingNumOfOpponentStats)
+    if (allDataLoaded) {
+      const chartsData = getChartsData()
+      if (hasStoredOrder && data.length > 0) {
+        const updatedData = data.map(storedItem => {
+          const freshData = chartsData.find(chart => chart.key === storedItem.key)
+          return freshData ? { ...storedItem, data: freshData.data, isLoading: freshData.isLoading } : storedItem
+        })
+        setData(updatedData)
+      } else {
+        setData(chartsData)
+      }
     }
   }, [
     loadingDeviceData,
@@ -193,7 +219,9 @@ export const PerformanceAnalysis = () => {
     numOfOpponentStats,
     durationStats,
     sessionData,
-    deviceData
+    deviceData,
+    hasStoredOrder,
+    getChartsData
   ])
 
   if (loadingDeviceData && loadingSessionData && loadingDurationStats && loadingNumOfOpponentStats) {
@@ -208,10 +236,12 @@ export const PerformanceAnalysis = () => {
     reorderModalRef.current?.show()
   }
 
-  const handleApplyReorder = async (data) => {
+  const handleApplyReorder = async (reorderedData) => {
     try {
-      await AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(data))
-      setData(data)
+      console.log('Saving reordered data:', reorderedData)
+      await AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(reorderedData))
+      setData(reorderedData)
+      setHasStoredOrder(true)
     } catch (error) {
       console.error('Error saving graph order:', error)
     }
@@ -233,15 +263,17 @@ export const PerformanceAnalysis = () => {
 
   return (
     <GestureHandlerRootView style={styles.MainContainer}>
-      <>
-        <CustomFlashList
-          data={data}
-          keyExtractor={(item) => item.key}
-          renderItem={renderItem}
-          contentContainerStyle={styles.ContentContainer}
-        />
-        <ReorderModal ref={reorderModalRef} chartsList={data} handleApplyReorder={handleApplyReorder} />
-      </>
+      <CustomFlashList
+        data={data}
+        keyExtractor={(item) => item.key}
+        renderItem={renderItem}
+        contentContainerStyle={styles.ContentContainer}
+      />
+      <ReorderModal 
+        ref={reorderModalRef} 
+        chartsList={data} 
+        handleApplyReorder={handleApplyReorder} 
+      />
     </GestureHandlerRootView>
   )
 }

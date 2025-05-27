@@ -69,7 +69,7 @@ export const AskBaaziScreen: React.FC<Props> = ({
     let urlToCallInitially = intentParams?.initialUrl || initialUrl
     const initialParamsToPass = intentParams?.paramsToPass || paramsToPass
     if (handInfo) {
-      urlToCallInitially = '/v1/ask-baazi/stream-request'
+      urlToCallInitially = '/v2/ask-baazi/stream-request'
     }
 
     handleSend({
