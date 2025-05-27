@@ -210,7 +210,6 @@ export const CustomLineChart = (props: CustomLineChartProps) => {
 
   const ChartContent = (
     <View style={styles.RootContainer}>
-      <HeaderComponent />
       <Animated.ScrollView
         scrollEventThrottle={16}
         ref={scrollRef}
@@ -239,6 +238,7 @@ export const CustomLineChart = (props: CustomLineChartProps) => {
           decorator={decorator(chartWidthExtended, chartHeight, finalDatasets, average, YAxisLabels)}
         />
       </Animated.ScrollView>
+      <HeaderComponent />
     </View>
   )
 
