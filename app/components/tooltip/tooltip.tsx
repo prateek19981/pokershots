@@ -50,11 +50,6 @@ export const Tooltip: FC<TooltipProps> = memo(
     const insets = CustomSafeAreaAssets.useSafeAreaInsets()
     const Device = useRef(MainDevice)
 
-    const onRequestClose = (): void => {
-      setIsVisible(false)
-      onClose?.()
-    }
-
     useEffect(() => {
       if (getIsWeb()) {
         Device.current = {
@@ -271,6 +266,11 @@ export const Tooltip: FC<TooltipProps> = memo(
     }
 
     useImperativeHandle(ref, () => ({ toggleTooltip }))
+
+    const onRequestClose = (): void => {
+      setIsVisible(false)
+      onClose?.()
+    }
 
     return (
       <View collapsable={false} ref={renderedElement}>
