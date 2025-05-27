@@ -94,20 +94,19 @@ export const ProfitLossChart = ({
     const result = await Api.getProfitLossTournaments(payload)
     return result?.msg as ProfitLossResponse
   }
-  const getXTitle = useMemo(
-    () => (type) => {
-      const handsCountTitleText = handsCount ? `Hands (${handsCount})` : ''
-      if (isHands) {
-        return handsCountTitleText
-      }
-      if (type == 'sessions') {
-        return `Sessions (${sessionCount})`
-      } else {
-        return handsCountTitleText
-      }
-    },
-    [handsCount, isHands, sessionCount]
-  )
+  const getXTitle = (count) => {
+    const graphTypeTitle = graphType || type
+    const handsCountTitleText = graphTypeTitle === 'hands' ? `Hands (${count})` : ''
+    if (isHands) {
+      return handsCountTitleText
+    }
+    if (graphTypeTitle == 'sessions') {
+      return `Sessions (${count})`
+    } else {
+      return handsCountTitleText
+    }
+  }
+
   const dateRange = useMemo(() => {
     if (startDate && endDate) {
       return `${moment(startDate)?.format('DD MMM')} - ${
@@ -141,6 +140,7 @@ export const ProfitLossChart = ({
   const average = useMemo(() => profitLossData?.avgProfitLoss, [profitLossData])
   const totalProfitLoss = useMemo(() => profitLossData?.formattedSumProfitLoss, [profitLossData])
   const isWinning = totalProfitLoss > 0 || parseInt(totalProfitLoss, 10) > 0
+  const totalGraphPoints = useMemo(() => profitLossData?.points_count, [profitLossData]) || 0
   const graphDataSet = useMemo(
     () => ({
       datasets: !(isEvChartData || isEvChart)
@@ -164,7 +164,7 @@ export const ProfitLossChart = ({
             }
           ],
       labels: profitLossData?.labels?.map((label) => `${label}`) ?? [],
-      YAxisLabels: profitLossData?.YAxisLabels ?? [0]
+      YAxisLabels: profitLossData?.formattedYAxisLabels ?? [0]
     }),
     [profitLossData, isEvChartData, isEvChart, sessionCount]
   )
@@ -226,6 +226,7 @@ export const ProfitLossChart = ({
           isTournament={isTournament}
           toggleBB={onBBToggle}
           isBB={isBB}
+          peakProfitLoss={profitLossData?.peakProfitLoss}
           type={type}
           switchType={(v) => onSwitchChart(v)}
           dateRange={dateRange}
@@ -248,9 +249,9 @@ export const ProfitLossChart = ({
             withShadow={true}
             yAxisPrefix={isBB ? 'BB' : '₹'}
             customChartStyle={styles.chartContainer}
-            xTitle={getXTitle(type)}
+            xTitle={getXTitle(totalGraphPoints)}
             yTitle="y title"
-            sessionCount={sessionCount || handsCount}
+            sessionCount={totalGraphPoints}
             isLoading={isLoading}
             customHeader={ChartHeader}
             average={average}

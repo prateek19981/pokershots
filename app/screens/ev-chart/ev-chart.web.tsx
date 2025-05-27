@@ -1,8 +1,8 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react'
-import { View, Text } from 'react-native'
+import { View, Text, FlatList } from 'react-native'
 import { styles } from './ev-chart.styles'
 import cloneDeep from 'lodash/cloneDeep'
-import { FilterButtonsNew, HomeDetailCard, SessionListingCard, CustomFlashList } from '@poker-shots/components'
+import { FilterButtonsNew, SessionListingCard, EmptyMessage } from '@poker-shots/components'
 import { create } from 'zustand'
 import { immer } from 'zustand/middleware/immer'
 import {
@@ -28,9 +28,11 @@ import classes from './ev-chart.module.css'
 import { gameTypeFilterValues } from '../../components/sorting-filter-modal/sorting-filter-modal.presets'
 import { buyInFilterValues } from '../../components/sorting-filter-modal/sorting-filter-modal.presets'
 import { FilterButton } from '@poker-shots/components'
-import { ScrollView } from 'react-native-gesture-handler'
 import WebHeader from '../../components/web-header'
 import { GA_SCREEN_NAMES, GA_FILTER_NAME, createGAEvent, GA_EVENT_NAMES } from '../../utils/ga-events'
+
+const STICKY_HEADER_KEY = 'sticky-header'
+const STICKY_ELEMENT = { key: STICKY_HEADER_KEY }
 
 const useFilterStore = create<FilterStore>()(
   immer((set) => ({
@@ -189,14 +191,14 @@ export const EvChartsScreen: React.FC<IEVChart> = ({ route }) => {
   const fetchTournamentSessions = async ({ pageParam }): Promise<TournamentSessionsData> => {
     const { order, gameType, sortKey, stakes } = filterSortingDetails.getRequestParams(isTournament)
     const result = await Api.getTournamentSessions({
-      start_date: filters.startDate ?? filters?.startDate,
-      end_date: filters.endDate ?? filters?.endDate,
+      start_date: filters.startDate,
+      end_date: filters.endDate,
       user_id: AppConfig.userId,
-      from: 0,
-      size: 10,
       sortkey: sortKey,
-      stakes,
-      gameType,
+      from: pageParam,
+      size: 10,
+      buyin_filter: stakes,
+      minigames_type_id: gameType,
       order
     })
     return result?.msg as TournamentSessionsData
@@ -226,8 +228,8 @@ export const EvChartsScreen: React.FC<IEVChart> = ({ route }) => {
     queryKey: [`tournament-sessions-${filters.startDate}-${filters.endDate}`, JSON.stringify(filterParams)],
     queryFn: ({ pageParam = 0 }) => fetchTournamentSessions({ pageParam }),
     getNextPageParam: (lastPage, allPages) => {
-      const totalCount = lastPage?.rec_count
-      const nextOffset = allPages?.flatMap((page) => page?.record).length
+      const totalCount = lastPage?.total_records
+      const nextOffset = allPages?.flatMap((page) => page?.records).length
       return nextOffset < totalCount ? nextOffset : undefined
     },
     initialPageParam: 0,
@@ -290,26 +292,51 @@ export const EvChartsScreen: React.FC<IEVChart> = ({ route }) => {
       fetchNextPage()
     }
   }
-  const renderItem = ({ item }: { item: SessionData }): React.ReactElement => (
-    <View style={styles.ListComponent}>
-      {!!item && <SessionListingCard data={item} isTournament={isTournament} onItemPresss={onSessionListItemPressed(item, filters)} />}
+
+  const renderItemSeperator = (): React.ReactElement => <View style={styles.ItemSeperatorWeb} />
+
+  const renderStickyElement = () => (
+    <View style={styles.StickyHeader}>
+      <MyCustomHeader
+        sessionCount={totalSessionsCount}
+        filterCount={filterSortingDetails?.numberOfFilters?.()}
+        showFilters={filterSortingDetails.showFilters}
+        filterDetails={filterSortingDetails}
+        resetFilters={filterSortingDetails?.resetFilter}
+      />
     </View>
   )
-  const renderItemSeperator = (): React.ReactElement => <View style={styles.ItemSeperatorWeb} />
+
+  const renderItem = ({ item }: { item: SessionData }): React.ReactElement => {
+    if (item?.key === STICKY_HEADER_KEY) {
+      return renderStickyElement()
+    }
+    return (
+      <View style={styles.ListComponent}>
+        {!item ? (
+          <EmptyMessage message="No Session Found" />
+        ) : (
+          <SessionListingCard data={item} isTournament={isTournament} onItemPresss={onSessionListItemPressed(item, filters)} />
+        )}
+      </View>
+    )
+  }
+
   const gameSessionData = useMemo(() => {
     if (isTournament) {
-      return tournamentSessionsList?.pages[0] || []
+      return tournamentSessionsList?.pages?.flatMap((page) => page?.records) || []
     }
     return gameSessionsList?.pages?.flatMap((page) => page?.records) || []
   }, [isTournament, tournamentSessionsList, gameSessionsList])
+
   const totalSessionsCount = useMemo(() => {
     if (isTournament) {
-      return tournamentSessionsList?.pages[0]?.length || 0
+      return tournamentSessionsList?.pages[0]?.total_records || 0
     }
     return gameSessionsList?.pages?.[0]?.sessionCount || 0
   }, [isTournament, tournamentSessionsList, gameSessionsList])
 
-  const renderListHeaderComponents = () => (
+  const renderEVChartInfoComponent = () => (
     <View style={styles.ListHeaderContainer}>
       <ProfitLossChart
         startDate={filters.startDate}
@@ -327,14 +354,7 @@ export const EvChartsScreen: React.FC<IEVChart> = ({ route }) => {
         filterName={GA_FILTER_NAME.ALL_IN_EXPECTED_VALUE}
         tooltipLabelKey="ev_chart"
       />
-      <View style={{ width: '100%', borderWidth: 0.5, height: 0.1, borderColor: '#E9E9E9' }} />
-      <MyCustomHeader
-        sessionCount={totalSessionsCount}
-        filterCount={filterSortingDetails?.numberOfFilters?.()}
-        showFilters={filterSortingDetails.showFilters}
-        filterDetails={filterSortingDetails}
-        resetFilters={filterSortingDetails?.resetFilter}
-      />
+      <View style={styles.BorderStyle} />
     </View>
   )
   const renderFooterComponent = useCallback(() => {
@@ -358,21 +378,21 @@ export const EvChartsScreen: React.FC<IEVChart> = ({ route }) => {
           />
         </View>
       </View>
-      <ScrollView contentContainerStyle={{ flex: 1 }}>
-        {renderListHeaderComponents()}
-        <CustomFlashList
-          data={gameSessionData}
-          renderItem={renderItem}
-          estimatedItemSize={estimatedItemSize}
-          keyExtractor={(_, index) => index.toString()}
-          ItemSeparatorComponent={renderItemSeperator}
-          onEndReached={onEndReachedHandListing}
-          contentContainerStyle={styles.FlatListContainer}
-          onEndReachedThreshold={0.5}
-          nestedScrollEnabled={true}
-          ListFooterComponent={renderFooterComponent}
-        />
-      </ScrollView>
+
+      <FlatList
+        data={[STICKY_ELEMENT, ...gameSessionData]}
+        renderItem={renderItem}
+        estimatedItemSize={estimatedItemSize}
+        keyExtractor={(_, index) => index.toString()}
+        ItemSeparatorComponent={renderItemSeperator}
+        ListHeaderComponent={renderEVChartInfoComponent}
+        onEndReached={onEndReachedHandListing}
+        contentContainerStyle={styles.FlatListContainer}
+        onEndReachedThreshold={0.5}
+        stickyHeaderIndices={[1]}
+        nestedScrollEnabled={true}
+        ListFooterComponent={renderFooterComponent}
+      />
     </View>
   )
 }

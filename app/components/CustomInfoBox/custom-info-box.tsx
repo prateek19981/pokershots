@@ -2,9 +2,11 @@ import React, { FC, useMemo } from 'react'
 import { View, Text, ViewStyle, StyleProp, TextStyle } from 'react-native'
 import { IconCard } from '../icon-card'
 import { getImage } from '@poker-shots/assets'
+import { MaterialCommunityIcons as MaterialIcon } from '@expo/vector-icons'
 import { transformCardMapping, Device } from '@poker-shots/utils'
 import { styles } from './custom-info-box.styles'
-import { CustomImage } from '@poker-shots/components'
+import { CustomImage, CustomTouchableOpacity } from '@poker-shots/components'
+import { colors } from '@poker-shots/theme'
 
 export interface InfoBoxItemInterface {
   title: string
@@ -26,6 +28,9 @@ interface CustomInfoBoxProps {
   infoBoxes: Array<InfoBoxItemInterface>
   customInfoBoxesContainerStyle?: StyleProp<ViewStyle>
   boxContainerStyle?: StyleProp<ViewStyle>
+  shouldShowHeader?: boolean
+  handleInfoClick?: any
+  shouldShowInfoIcon?: boolean
 }
 
 const InfoBoxItem = (props: InfoBoxItemInterface) => {
@@ -83,7 +88,7 @@ const InfoBoxItem = (props: InfoBoxItemInterface) => {
 }
 
 export const CustomInfoBox: FC<CustomInfoBoxProps> = (props) => {
-  const { infoBoxes, customInfoBoxesContainerStyle = {}, boxContainerStyle = {} } = props
+  const { infoBoxes, customInfoBoxesContainerStyle = {}, boxContainerStyle = {}, shouldShowHeader = false, handleInfoClick } = props
 
   const infoBoxesRows = useMemo(
     () =>
@@ -98,28 +103,38 @@ export const CustomInfoBox: FC<CustomInfoBoxProps> = (props) => {
   )
 
   return (
-    <View style={[styles.InfoBoxes, customInfoBoxesContainerStyle]}>
-      {infoBoxesRows.map((row, rowIndex) => (
-        <View key={`row-${rowIndex}`} style={styles.InfoBoxesContainer}>
-          {row.map((infoBox, index) => (
-            <InfoBoxItem
-              key={`infoBox-${rowIndex}-${index}`}
-              title={infoBox?.title}
-              value={infoBox?.value}
-              chipContent={infoBox?.chipContent}
-              isTopHand={infoBox?.isTopHand}
-              // isDecorator={infoBox?.isDecorator}
-              height={infoBox?.height}
-              width={infoBox?.width}
-              backgroundColor={infoBox?.backgroundColor}
-              customInfoBoxContainerStyle={infoBox?.customInfoBoxContainerStyle}
-              customInfoBoxTitleStyle={infoBox?.customInfoBoxTitleStyle}
-              customInfoBoxValueStyle={infoBox?.customInfoBoxValueStyle}
-              boxContainerStyle={boxContainerStyle}
-            />
-          ))}
+    <View>
+      {shouldShowHeader && (
+        <View style={styles.row}>
+          <Text style={styles.title}>{'Summary'}</Text>
+          <CustomTouchableOpacity onPress={handleInfoClick}>
+            <MaterialIcon name="information-outline" size={16} color={colors.palette.grey909} />
+          </CustomTouchableOpacity>
         </View>
-      ))}
+      )}
+      <View style={[styles.InfoBoxes, customInfoBoxesContainerStyle]}>
+        {infoBoxesRows?.map((row, rowIndex) => (
+          <View key={`row-${rowIndex}`} style={styles.InfoBoxesContainer}>
+            {row.map((infoBox, index) => (
+              <InfoBoxItem
+                key={`infoBox-${rowIndex}-${index}`}
+                title={infoBox?.title}
+                value={infoBox?.value}
+                chipContent={infoBox?.chipContent}
+                isTopHand={infoBox?.isTopHand}
+                // isDecorator={infoBox?.isDecorator}
+                height={infoBox?.height}
+                width={infoBox?.width}
+                backgroundColor={infoBox?.backgroundColor}
+                customInfoBoxContainerStyle={infoBox?.customInfoBoxContainerStyle}
+                customInfoBoxTitleStyle={infoBox?.customInfoBoxTitleStyle}
+                customInfoBoxValueStyle={infoBox?.customInfoBoxValueStyle}
+                boxContainerStyle={boxContainerStyle}
+              />
+            ))}
+          </View>
+        ))}
+      </View>
     </View>
   )
 }

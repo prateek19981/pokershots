@@ -10,21 +10,24 @@ export const styles = StyleSheet.create({
     paddingHorizontal: Device.horizontalScale(12),
     borderBottomWidth: 0.5, // Add this
     borderBottomColor: colors.palette.greyD3D, // Adjust color as per your design
-    paddingBottom: 8 //
+    minHeight: 48,
+    flex: 1,
+    justifyContent: 'center'
   } as ViewStyle,
 
   GameFormatContainer: {
     justifyContent: 'center',
     alignItems: 'center',
-    width: Device.horizontalScale(30),
+    width: Device.horizontalScale(36),
     height: 20
   } as ViewStyle,
 
   RankIconStyle: {
     position: 'absolute',
     right: 0,
-    top: -20
-  }as ViewStyle,
+    top: -12,
+    zIndex: 999999
+  } as ViewStyle,
 
   GameFormatText: {
     fontSize: 10,
@@ -58,8 +61,7 @@ export const styles = StyleSheet.create({
     flexDirection: 'row'
   },
 
-  BottomContainer: {
-  } as ViewStyle,
+  BottomContainer: {} as ViewStyle,
 
   BottomContainerGoldRank: {
     borderColor: colors.palette.yellowF7

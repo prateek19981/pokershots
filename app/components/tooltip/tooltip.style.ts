@@ -1,12 +1,9 @@
-import { getIsWeb } from '@poker-shots/utils'
 import { StyleSheet, ViewStyle } from 'react-native'
 import { colors } from '../../theme'
-import { getShadowStyle } from '../custom-shadowed-view/custom-shadowed-view.styles'
 
 export const styles = StyleSheet.create({
   Down: {
     transform: [{ rotate: '180deg' }]
-    // backgroundColor: colors.screenBackgroundColorLow,
   } as ViewStyle,
 
   Triangle: {
@@ -47,9 +44,7 @@ export const styles = StyleSheet.create({
     position: 'absolute'
   },
 
-  BorderColor: {
-   
-  },
+  BorderColor: {},
   ExpandIconStyle: {
     transform: [{ rotate: '90deg' }]
   },

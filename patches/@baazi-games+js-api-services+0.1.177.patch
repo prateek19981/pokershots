@@ -1,0 +1,36 @@
+diff --git a/node_modules/@baazi-games/js-api-services/src/network/api-service.ts b/node_modules/@baazi-games/js-api-services/src/network/api-service.ts
+index 759ed8d..189f543 100644
+--- a/node_modules/@baazi-games/js-api-services/src/network/api-service.ts
++++ b/node_modules/@baazi-games/js-api-services/src/network/api-service.ts
+@@ -1,5 +1,5 @@
+ import axios, { AxiosInstance } from 'axios'
+-import JSONbig from  'json-big'
++// import JSONbig from  'json-big'
+ 
+ import { config, updateDefaultConfig } from '../config'
+ 
+@@ -19,7 +19,7 @@ const isUnauthorizedResponse = (res) => {
+ const responseTransformer = (res, transformResponse) => {
+   if (typeof res === 'string' || res instanceof String) {
+     try {
+-      res = JSONbig.parse(`${res}`)
++      res = JSON.parse(`${res}`)
+       if (isUnauthorizedResponse(res)) {
+         return res
+       }
+@@ -163,13 +163,13 @@ class ApiService {
+   }
+ 
+   logRequest= async (request)=>{
+-    if(this.logger.onRequest){
++    if(this.logger?.onRequest){
+       this.logger?.onRequest(request)
+     }
+   }
+ 
+   logResponse= async (response)=>{
+-    if (this.logger.onResponse){
++    if (this.logger?.onResponse){
+       this.logger?.onResponse(response)
+     }
+   }

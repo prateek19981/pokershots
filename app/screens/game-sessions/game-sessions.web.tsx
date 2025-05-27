@@ -1,19 +1,13 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react'
-import { createPortal } from 'react-dom'
-import { View, Text } from 'react-native'
-import { styles } from './game-sessions.style'
+import WebHeader from '../../components/web-header'
 import cloneDeep from 'lodash/cloneDeep'
-import {
-  ScreenHeader,
-  FilterButtonsNew,
-  HomeDetailCard,
-  SessionListingCard,
-  CustomFlashList,
-  CustomTouchableOpacity
-} from '@poker-shots/components'
+import moment from 'moment'
+import classes from './game-sessions.module.css'
+import { View, Text, FlatList } from 'react-native'
+import { styles } from './game-sessions.style'
+import { FilterButtonsNew, HomeDetailCard, SessionListingCard, EmptyMessage } from '@poker-shots/components'
 import { create } from 'zustand'
 import { immer } from 'zustand/middleware/immer'
-import WebHeader from '../../components/web-header'
 import {
   FILTERS,
   defaultFilterDetails,
@@ -32,16 +26,15 @@ import { NativeStackNavigationProp } from '@react-navigation/native-stack'
 import { SortingFilterModal } from '../../components/sorting-filter-modal/sorting-filter-modal'
 import { IFilterStoreType, useFilterSortingStore, SortingFilterType } from '../../store/filter-sorting-store'
 import { ListShimmerCardLoader, ShimmerCardLoader } from '@poker-shots/components'
-import { getTournamentInfoBoxData, getCashInfoBoxData, getTournamentInfoDetailsBoxData } from '../pokershot-home'
+import { getTournamentInfoBoxData, getCashInfoBoxData } from '../pokershot-home'
 import { ProfitLossChart } from './profit-loss-charts'
-import moment from 'moment'
-import classes from './game-sessions.module.css'
 import { gameTypeFilterValues } from '../../components/sorting-filter-modal/sorting-filter-modal.presets'
 import { buyInFilterValues } from '../../components/sorting-filter-modal/sorting-filter-modal.presets'
 import { FilterButton } from '@poker-shots/components'
-import { ScrollView } from 'react-native-gesture-handler'
 import { createGAEvent, GA_EVENT_NAMES, GA_FILTER_NAME, GA_SCREEN_NAMES } from '../../utils/ga-events'
 
+const STICKY_HEADER_KEY = 'sticky-header'
+const STICKY_ELEMENT = { key: STICKY_HEADER_KEY }
 const INFO_BOX_WIDTH = '23.5%'
 const INFO_BOX_HEIGHT = 98
 const useFilterStore = create<FilterStore>()(
@@ -75,7 +68,6 @@ const MyCustomHeader = ({
   resetFilters?: () => void
   isTournament?: boolean
 }): React.ReactElement => {
-  const isFilterActive = filterCount > 0
   const [sortingFilterState, setSortingFilterState] = useState<SortingFilterType>(cloneDeep(filterDetails))
 
   const activeFilters = useMemo(() => {
@@ -137,7 +129,7 @@ const MyCustomHeader = ({
             <Text>{filterValue.title}</Text>
           </FilterButton>
         ))}
-        <SortingFilterModal />
+        <SortingFilterModal filterDetails={sortingFilterState} />
       </View>
     </View>
   )
@@ -162,16 +154,17 @@ interface IGameSessions {
   }
 }
 export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
-  const { isTournament, tournamentSummaryData, preFillFilters } = route?.params || {}
+  const { isTournament, preFillFilters } = route?.params || {}
   const filterSortingDetails = useFilterSortingStore()
   const navigation = useNavigation<NavigationType>()
-  const { filters, setFilterType, playerData, isLoading } = usePokerShotSummaryFilter({
+  const { filters, setFilterType, playerData, tournamentSummaryData, isLoading } = usePokerShotSummaryFilter({
     defaultSelection: preFillFilters.filterType,
     defaultStartDate: preFillFilters.startDate,
     defaultEndDate: preFillFilters.endDate
   })
   const sessionEndTime = playerData?.sessionEndTime
   const [isExpanded, setIsExpanded] = useState(false)
+
   const onClickExpanded = (value) => {
     navigation.navigate(ScreensMap.FullScreenChart.name, {
       startDate: filters.startDate,
@@ -185,6 +178,7 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
     })
     setIsExpanded(value)
   }
+
   const sessionsInfoBoxData = isTournament
     ? getTournamentInfoBoxData(tournamentSummaryData, INFO_BOX_WIDTH, INFO_BOX_HEIGHT, styles.InfoBoxTitle, styles.InfoBoxValue)
     : getCashInfoBoxData(playerData, styles.InfoBoxTitle, styles.InfoBoxValue, styles.CustomContainer, INFO_BOX_WIDTH, INFO_BOX_HEIGHT)
@@ -207,11 +201,11 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
       start_date: filters.startDate ?? preFillFilters.startDate,
       end_date: filters.endDate ?? preFillFilters.endDate,
       user_id: AppConfig.userId,
-      from: 0,
-      size: 10,
       sortkey: sortKey,
-      stakes,
-      gameType,
+      from: pageParam,
+      size: 10,
+      buyin_filter: stakes,
+      minigames_type_id: gameType,
       order
     })
     return result?.msg as TournamentSessionsData
@@ -241,8 +235,8 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
     queryKey: [`tournament-sessions-${filters.startDate}-${filters.endDate}`, JSON.stringify(filterParams)],
     queryFn: ({ pageParam = 0 }) => fetchTournamentSessions({ pageParam }),
     getNextPageParam: (lastPage, allPages) => {
-      const totalCount = lastPage?.rec_count
-      const nextOffset = allPages?.flatMap((page) => page?.record).length
+      const totalCount = lastPage?.total_records
+      const nextOffset = allPages?.flatMap((page) => page?.records).length
       return nextOffset < totalCount ? nextOffset : undefined
     },
     initialPageParam: 0,
@@ -309,43 +303,24 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
       fetchNextPage()
     }
   }
-  const renderItem = ({ item }: { item: SessionData }): React.ReactElement => (
-    <View style={styles.ListComponent}>
-      {!!item && (
-        <SessionListingCard
-          data={item}
+  const renderStickyElement = useCallback(
+    () => (
+      <View style={styles.StickyHeader}>
+        <MyCustomHeader
+          sessionCount={totalSessionsCount}
+          filterCount={filterSortingDetails?.numberOfFilters?.()}
+          showFilters={filterSortingDetails.showFilters}
+          filterDetails={filterSortingDetails}
           isTournament={isTournament}
-          onItemPresss={onSessionListItemPressed(item, filters, sessionEndTime)}
+          resetFilters={filterSortingDetails?.resetFilter}
         />
-      )}
-    </View>
+      </View>
+    ),
+    [totalSessionsCount, filterSortingDetails]
   )
-  const renderItemSeperator = (): React.ReactElement => <View style={styles.ItemSeperatorWeb} />
-  const gameSessionData = useMemo(() => {
-    if (isTournament) {
-      return tournamentSessionsList?.pages[0] || []
-    }
-    return gameSessionsList?.pages?.flatMap((page) => page?.records) || []
-  }, [isTournament, tournamentSessionsList, gameSessionsList])
-  const totalSessionsCount = useMemo(() => {
-    if (isTournament) {
-      return tournamentSessionsList?.pages[0]?.length || 0
-    }
-    return gameSessionsList?.pages?.[0]?.sessionCount || 0
-  }, [isTournament, tournamentSessionsList, gameSessionsList])
-  const HomeDetailComponent = isLoading ? (
-    <ShimmerCardLoader />
-  ) : (
-    <HomeDetailCard
-      showTimePlayed={false}
-      infoBoxes={sessionsInfoBoxData}
-      showHomeDetailsContainer={false}
-      customHomeDetailCardStyle={{ ...styles.Padding, ...{ marginTop: 32, width: '100%' } }}
-      isTournament={isTournament}
-    />
-  )
-  const renderListHeaderComponents = () => (
-    <View style={styles.ListHeaderContainer}>
+
+  const renderSessionInfoComponent = () => (
+    <View key="main-header" style={styles.ListHeaderContainer}>
       <View>{HomeDetailComponent}</View>
       <ProfitLossChart
         startDate={filters.startDate}
@@ -359,17 +334,55 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
         sessionEndTime={sessionEndTime}
         tooltipLabelKey="game_session"
       />
-      <View style={{ width: '100%', borderWidth: 0.5, height: 0.1, borderColor: '#E9E9E9' }} />
-      <MyCustomHeader
-        sessionCount={totalSessionsCount}
-        filterCount={filterSortingDetails?.numberOfFilters?.()}
-        showFilters={filterSortingDetails.showFilters}
-        filterDetails={filterSortingDetails}
-        isTournament={isTournament}
-        resetFilters={filterSortingDetails?.resetFilter}
-      />
+      <View style={styles.BorderStyle} />
     </View>
   )
+
+  const renderItem = ({ item }: { item: SessionData }): React.ReactElement => {
+    if (item?.key === STICKY_HEADER_KEY) {
+      return renderStickyElement()
+    }
+    return (
+      <View style={styles.ListComponent}>
+        {!item ? (
+          <EmptyMessage message="No Session Found" />
+        ) : (
+          <SessionListingCard
+            data={item}
+            isTournament={isTournament}
+            onItemPresss={onSessionListItemPressed(item, filters, sessionEndTime)}
+          />
+        )}
+      </View>
+    )
+  }
+
+  const renderItemSeperator = (): React.ReactElement => <View style={styles.ItemSeperatorWeb} />
+  const gameSessionData = useMemo(() => {
+    if (isTournament) {
+      return tournamentSessionsList?.pages?.flatMap((page) => page?.records) || []
+    }
+    return gameSessionsList?.pages?.flatMap((page) => page?.records) || []
+  }, [isTournament, tournamentSessionsList, gameSessionsList])
+  const totalSessionsCount = useMemo(() => {
+    if (isTournament) {
+      return tournamentSessionsList?.pages[0]?.total_records || 0
+    }
+    return gameSessionsList?.pages?.[0]?.sessionCount || 0
+  }, [isTournament, tournamentSessionsList, gameSessionsList])
+  const HomeDetailComponent = isLoading ? (
+    <ShimmerCardLoader />
+  ) : (
+    <HomeDetailCard
+      showTimePlayed={false}
+      infoBoxes={sessionsInfoBoxData}
+      showHomeDetailsContainer={false}
+      customHomeDetailCardStyle={{ ...styles.Padding, ...{ marginTop: 32, width: '100%' } }}
+      isTournament={isTournament}
+      shouldShowInfoIcon={true}
+    />
+  )
+
   const renderFooterComponent = useCallback(() => {
     if (isSessionsLoading || isTournamentSessionsLoading) {
       return <ListShimmerCardLoader />
@@ -392,21 +405,29 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
           />
         </View>
       </View>
-      <ScrollView contentContainerStyle={styles.gameSessionContainer}>
-        {renderListHeaderComponents()}
-        <CustomFlashList
-          data={gameSessionData}
-          renderItem={renderItem}
-          estimatedItemSize={estimatedItemSize}
-          keyExtractor={(_, index) => index.toString()}
-          ItemSeparatorComponent={renderItemSeperator}
-          onEndReached={onEndReachedHandListing}
-          contentContainerStyle={styles.FlatListContainer}
-          onEndReachedThreshold={0.5}
-          nestedScrollEnabled={true}
-          ListFooterComponent={renderFooterComponent}
-        />
-      </ScrollView>
+      <FlatList
+        data={[STICKY_ELEMENT, ...gameSessionData]}
+        renderItem={renderItem}
+        estimatedItemSize={estimatedItemSize}
+        keyExtractor={(_, index) => index.toString()}
+        ItemSeparatorComponent={renderItemSeperator}
+        onEndReached={onEndReachedHandListing}
+        ListHeaderComponent={renderSessionInfoComponent}
+        contentContainerStyle={styles.FlatListContainer}
+        onEndReachedThreshold={0.5}
+        nestedScrollEnabled={true}
+        stickyHeaderIndices={[1]}
+        ListFooterComponent={renderFooterComponent}
+        ListEmptyComponent={
+          isSessionsLoading || isTournamentSessionsLoading ? (
+            <ListShimmerCardLoader />
+          ) : (
+            <View>
+              <EmptyMessage message="No Session Found" />
+            </View>
+          )
+        }
+      />
     </View>
   )
 }

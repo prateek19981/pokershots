@@ -430,5 +430,15 @@ export const styles = StyleSheet.create({
     borderLeftColor: colors.palette.white,
     zIndex: 2,
     transform: [{ scale: '1.55' }]
-  } as ViewStyle
+  } as ViewStyle,
+
+  DisabledHandReplayStyle: {
+    opacity: 0.5
+  },
+
+  TagLengthText: {
+    alignSelf: 'flex-end',
+    color: colors.palette.black,
+    fontSize: 10
+  }
 })

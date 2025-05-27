@@ -69,7 +69,7 @@ export const OpponentsOverview = (props: OpponentsOverviewProps) => {
         customHomeDetailCardStyle={styles.Padding}
         isWeb={isWeb}
       />
-      {opponentCount ? <Text style={styles.Title}>{listTitle}</Text> : 0}
+      {opponentCount ? <Text style={styles.Title}>{listTitle}</Text> : null}
     </>
   )
 }

@@ -78,7 +78,6 @@ export const HandListingCard = (props: HandListingCardProps): JSX.Element => {
     isTournament,
     onHandleHandClick = () => {},
     onClickHandId = null,
-    isTagBookmarked,
     onBookmarkClick,
     isSelected,
     customSelectedCardArrow,
@@ -129,7 +128,7 @@ export const HandListingCard = (props: HandListingCardProps): JSX.Element => {
   }
 
   const onHandPlayPressed = () => {
-    if (!isTournament) {
+    if (showHandPlayIcon) {
       setFetchingReplayerData(true)
     }
   }
@@ -190,7 +189,7 @@ export const HandListingCard = (props: HandListingCardProps): JSX.Element => {
 
   const MainInfoComponent = (): JSX.Element => {
     const maskedHandId = getMaskedHandId(handId)
-    const isHandTaggedOrBookmarked = isHandTagged || isTagBookmarked
+    const isHandTaggedOrBookmarked = isHandTagged
     const tagMarkedIcon = isHandTaggedOrBookmarked ? 'bookmarked_icon' : 'bookmark_icon'
 
     return (
@@ -217,7 +216,14 @@ export const HandListingCard = (props: HandListingCardProps): JSX.Element => {
         <View style={styles.FlexCardsContainer}>
           {/* My Cards Section */}
           <View style={styles.CardsView}>
-            <View style={{ height: CARD_DIMENSIONS.cardHeight, width: playerCards.length * CARD_DIMENSIONS.cardWidth }}>
+            <View
+              style={{
+                height: CARD_DIMENSIONS.cardHeight,
+                width: playerCards.length * CARD_DIMENSIONS.cardWidth,
+                justifyContent: 'center',
+                alignItems: 'center'
+              }}
+            >
               <OverlapCardHolder
                 cards={[playerCards]}
                 cardHeight={CARD_DIMENSIONS.cardHeight}
@@ -234,7 +240,13 @@ export const HandListingCard = (props: HandListingCardProps): JSX.Element => {
 
           {/* Board Cards Section */}
           <View style={[styles.CardsView, doubleBoardCards.length || tableRitCards.length ? styles.DoubleCardsView : null]}>
-            <View style={{ width: tableCards.length ? tableCards.length * CARD_DIMENSIONS.cardWidth : 5 * CARD_DIMENSIONS.cardWidth }}>
+            <View
+              style={{
+                width: tableCards.length ? tableCards.length * CARD_DIMENSIONS.cardWidth : 5 * CARD_DIMENSIONS.cardWidth,
+                justifyContent: 'center',
+                alignItems: 'center'
+              }}
+            >
               <OverlapCardHolder
                 cards={[tableCards, doubleBoardCards.length ? doubleBoardCards : tableRitCards]}
                 cardHeight={CARD_DIMENSIONS.cardHeight}
@@ -265,16 +277,19 @@ export const HandListingCard = (props: HandListingCardProps): JSX.Element => {
           />
 
           {/* Replay Hand Section */}
-          {showHandPlayIcon ? (
-            <CustomTouchableOpacity hitSlop={HAND_HISTORY_HIT_SLOP} style={styles.HandPlayButton} onPress={onHandPlayPressed}>
-              {fetchingReplayerData ? (
-                <ActivityIndicator size={'small'} />
-              ) : (
-                <CustomImage source={getImage('session_listing_play_icon')} resizeMode="contain" style={styles.ReplayButtonIcon} />
-              )}
-              <Text style={styles.ReplayText}>Replay Hand</Text>
-            </CustomTouchableOpacity>
-          ) : null}
+
+          <CustomTouchableOpacity
+            hitSlop={HAND_HISTORY_HIT_SLOP}
+            style={[styles.HandPlayButton, !showHandPlayIcon && styles.DisabledHandReplayStyle]}
+            onPress={onHandPlayPressed}
+          >
+            {fetchingReplayerData ? (
+              <ActivityIndicator size={'small'} />
+            ) : (
+              <CustomImage source={getImage('session_listing_play_icon')} resizeMode="contain" style={styles.ReplayButtonIcon} />
+            )}
+            <Text style={styles.ReplayText}>Replay Hand</Text>
+          </CustomTouchableOpacity>
         </View>
       </CustomTouchableOpacity>
     )

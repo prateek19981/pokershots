@@ -1,5 +1,5 @@
 import React, { FC, JSX } from 'react'
-import { Text, View, ViewStyle } from 'react-native'
+import { Text, View } from 'react-native'
 import { styles } from './session-header.styles'
 import { GameVariantColorPresets, GameVariants } from '../../constants/game.constants'
 import Svg, { Line } from 'react-native-svg'
@@ -10,55 +10,52 @@ import { getImage } from '@poker-shots/assets'
 import { CustomTouchableOpacity } from '../custom-touchable-opacity'
 import { SVGS } from '@poker-shots/assets'
 
-const DashedLine = (): JSX.Element => (
-  <Svg height="5" width="100%">
-    <Line x1="0" y1="5" x2="100%" y2="5" stroke={colors.palette.greyD3D} strokeWidth="2" strokeDasharray="4 4" />
-  </Svg>
-)
-
 const RANK_TO_CONTAINER = {
-  'RANK_TO_HEADER_STYLE': {
+  RANK_TO_HEADER_STYLE: {
     1: { backgroundColor: colors.palette.yellowFBA9 },
     2: { backgroundColor: colors.palette.greyE9E },
     3: { backgroundColor: colors.palette.redAE34 }
   },
-  'RANK_TO_CONTAINER_STYLE': {
+  RANK_TO_CONTAINER_STYLE: {
     1: { borderColor: colors.palette.yellowF7 },
     2: { borderColor: colors.palette.grayBE },
     3: { borderColor: colors.palette.orange43 }
   },
-  'RANK_TO_ICON': {
-    1: <SVGS.FirstRankIcon style={styles.RankIconStyle}/>,
-    2: <SVGS.SecondRankIcon style={styles.RankIconStyle}/>,
-    3: <SVGS.ThirdRankIcon style={styles.RankIconStyle}/>
+  RANK_TO_ICON: {
+    1: <SVGS.FirstRankIcon style={styles.RankIconStyle} />,
+    2: <SVGS.SecondRankIcon style={styles.RankIconStyle} />,
+    3: <SVGS.ThirdRankIcon style={styles.RankIconStyle} />
   }
 }
 
 const getHeaderStyle = (rank: number) => RANK_TO_CONTAINER.RANK_TO_HEADER_STYLE[rank] || { backgroundColor: colors.palette.greyF2 }
 
-const getInformationContainerStyle = (rank: number) => RANK_TO_CONTAINER.RANK_TO_CONTAINER_STYLE[rank] || { borderColor: colors.palette.greyE9E }
+const getInformationContainerStyle = (rank: number) =>
+  RANK_TO_CONTAINER.RANK_TO_CONTAINER_STYLE[rank] || { borderColor: colors.palette.greyE9E }
 
 const getRankIcon = (rank: number) => RANK_TO_CONTAINER.RANK_TO_ICON[rank] || <></>
 
 const getAmountBlockIcon = (isPnl, isTournament, amount_won) => {
   if (isTournament) {
     if (Number(amount_won) === 1) {
-      return <View style={styles.TicketsIconContainer}>
-        <SVGS.TicketsIcon />
-      </View>
+      return (
+        <View style={styles.TicketsIconContainer}>
+          <SVGS.TicketsIcon />
+        </View>
+      )
     } else if (Number(amount_won) === 0) {
-      return <View>
-        <SVGS.NoProfitNoLossTournamentIcon />
-      </View>
+      return (
+        <View>
+          <SVGS.NoProfitNoLossTournamentIcon />
+        </View>
+      )
     }
   }
-  return isPnl
-    ? (
-      <CustomImage source={getImage('session_listing_profit')} resizeMode="contain" style={styles.AmountSectionIcon} />
-    )
-    : (
-      <CustomImage source={getImage('session_listing_loss')} resizeMode="contain" style={styles.AmountSectionIcon} />
-    )
+  return isPnl ? (
+    <CustomImage source={getImage('session_listing_profit')} resizeMode="contain" style={styles.AmountSectionIcon} />
+  ) : (
+    <CustomImage source={getImage('session_listing_loss')} resizeMode="contain" style={styles.AmountSectionIcon} />
+  )
 }
 
 interface TournamentSessionData {
@@ -83,15 +80,13 @@ export const SessionHeader: FC<SessionListPropType> = (props): JSX.Element => {
 
   const isPnl = isTournament ? !data?.profit_loss?.includes('-') : !data?.win_amount?.includes('-')
 
-  if (isTournament){
+  if (isTournament) {
     return (
       <CustomTouchableOpacity onPress={onItemPresss}>
         <View style={styles.Container}>
+          {getRankIcon(data.rank)}
           <View style={styles.GameDetailsContainer}>
-            <View>
-              {getRankIcon(data.rank)}
-              <Text style={styles.TournamentHeaderText}>{data?.tournament_name || ''}</Text>
-            </View>
+            <Text style={styles.TournamentHeaderText}>{data?.tournament_name || ''}</Text>
             <View style={styles.CardItem}>
               <SVGS.RankIcon width={24} height={24} />
               <Text style={styles.Value}>{data?.rank || '-'}</Text>
@@ -112,27 +107,25 @@ export const SessionHeader: FC<SessionListPropType> = (props): JSX.Element => {
                   <Text
                     style={[
                       styles.AmountText,
-                      isTournament && Number(data.amount_won) === 0 ? styles.BlackText // Add condition for black color
+                      isTournament && Number(data.amount_won) === 0
+                        ? styles.BlackText // Add condition for black color
                         : isPnl
-                          ? styles.GreenText
-                          : styles.RedText
+                        ? styles.GreenText
+                        : styles.RedText
                     ]}
                   >
                     {isTournament && Number(data.amount_won) === 0
                       ? '0' // Show "0" if amount_won is zero
                       : isTournament && Number(data.amount_won) !== 1
-                        ? data?.amount_won || '-'
-                        : data?.win_amount || '-'
-                    }
+                      ? data?.amount_won || '-'
+                      : data?.win_amount || '-'}
                   </Text>
 
-                  {isTournament && Number(data.amount_won) === 1 &&
-                                <Text style={styles.TicketText}>Ticket</Text>
-                  }
+                  {isTournament && Number(data.amount_won) === 1 && <Text style={styles.TicketText}>Ticket</Text>}
                 </View>
               </View>
             </View>
-            <Text style={styles.SessionDate}>{ data?.tournament_start_time || '-' }</Text>
+            <Text style={styles.SessionDate}>{data?.tournament_start_time || '-'}</Text>
           </View>
         </View>
       </CustomTouchableOpacity>
@@ -172,16 +165,7 @@ export const SessionHeader: FC<SessionListPropType> = (props): JSX.Element => {
             {getAmountBlockIcon(isPnl, isTournament, data.amount_won)}
             <View style={styles.AmountDetailsSection}>
               <View style={styles.AmountDetailTop}>
-                <Text
-                  style={[
-                    styles.AmountText,
-                    isPnl
-                      ? styles.GreenText
-                      : styles.RedText
-                  ]}
-                >
-                  {data?.win_amount || '-'}
-                </Text>
+                <Text style={[styles.AmountText, isPnl ? styles.GreenText : styles.RedText]}>{data?.win_amount || '-'}</Text>
                 <Text style={[styles.BbText, isPnl ? styles.GreenText : styles.RedText]}>{`(${data?.profit_loss_bb || '-'}BB)`}</Text>
               </View>
             </View>

@@ -150,5 +150,20 @@ export const styles = StyleSheet.create({
   },
   padding: {
     paddingVertical: 10
+  },
+  scrollIndicatorContainer: {
+    alignSelf: 'flex-end'
+  },
+  scrollIndicatorWrapper: {
+    height: 6,
+    backgroundColor: colors.palette.greyFCC,
+    borderRadius: 3,
+    marginTop: 4,
+    overflow: 'hidden'
+  },
+  scrollIndicator: {
+    height: 6,
+    backgroundColor: colors.palette.offWhite,
+    borderRadius: 3
   }
 })

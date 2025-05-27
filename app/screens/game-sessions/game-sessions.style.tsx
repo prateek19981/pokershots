@@ -1,23 +1,21 @@
 import { colors, fonts } from '@poker-shots/theme'
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { Device, getIsWeb } from '@poker-shots/utils'
-import { HEADER_HEIGHT } from '../../components/screen-header/screen-header.styles'
 
 export const styles = StyleSheet.create({
   mainContainer: {
     backgroundColor: colors.palette.white,
-    height: '100%'
+    flex: 1
   },
   chartContainer: {
     backgroundColor: colors.palette.grayF9
   },
-  FlatListContainer: {
-    paddingBottom: 40,
-    position: 'relative',
-    top: 74
+  EmptyListContainer: {
+    paddingBottom: 16,
+    marginBottom: 16
   },
   DisabledFilterContainer: {
-    opacity: 0.1,
+    opacity: Device.isIOS ? 0.1 : 0.4,
     pointerEvents: 'none', // This helps visually indicate it's disabled
     position: 'relative',
     backgroundColor: colors.screenBackgroundColorLow
@@ -75,20 +73,17 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   SessionsList: {
-    gap: 16
+    // gap: 16
   },
 
   ListComponent: {
     paddingHorizontal: 16
+    // paddingTop: 16
   } as ViewStyle,
 
-  LastItemContainer: {
-    marginBottom: 50,
-    paddingBottom: 100
-  },
-
   HeaderContainer: {
-    padding: Device.verticalScale(8),
+    paddingTop: Device.verticalScale(8),
+    paddingBottom: 16,
     paddingHorizontal: 16,
     flexDirection: 'row',
     alignItems: 'center',
@@ -174,9 +169,9 @@ export const styles = StyleSheet.create({
   },
 
   VerticalChartHearder: {
-    width: Device.screenHeight,
+    width: Device.screenHeight - Device.tabBarHeight - Device.statusBarHeight,
     paddingLeft: 16,
-    paddingRight: 72
+    paddingRight: 30
   },
 
   HorizontalChartHeader: {
@@ -205,7 +200,8 @@ export const styles = StyleSheet.create({
     color: colors.palette.redD5
   },
   IconContainer: {
-    width: 32,
+    marginTop: 15,
+    // width: 32,
     height: 32
   },
   Width: {
@@ -227,9 +223,9 @@ export const styles = StyleSheet.create({
     width: 20
   } as ImageStyle,
   ChartHeaderContainer: {
-    justifyContent: 'flex-start',
     backgroundColor: colors.palette.grayF9,
-    paddingVertical: 16
+    paddingVertical: 16,
+    justifyContent: 'center'
   },
   evChartHeaderContainer: {
     paddingTop: 0,
@@ -240,7 +236,8 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.grayF9
   },
   verticalHeader: {
-    width: Device.screenHeight
+    width: Device.screenHeight,
+    paddingLeft: Device.statusBarHeight
   },
 
   sessionDetailsHeader: {
@@ -248,5 +245,18 @@ export const styles = StyleSheet.create({
   },
   gameSessionContainer: {
     flex: 1
+  },
+  FlatListContainer: {
+    marginBottom: 108,
+    backgroundColor: colors.palette.white
+  },
+  StickyHeader: {
+    backgroundColor: colors.palette.white
+  },
+  BorderStyle: {
+    width: '100%',
+    borderWidth: 0.5,
+    height: 0.1,
+    borderColor: '#E9E9E9'
   }
 })

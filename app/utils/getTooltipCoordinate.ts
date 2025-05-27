@@ -91,12 +91,10 @@ const getTooltipCoordinate = (
   //   id: number,
   // };
 
-  const areas = [
-    getArea(vOne, vFour),
-    getArea(vOne, vTwo),
-    getArea(vTwo, vThree),
-    getArea(vThree, vFour)
-  ].map((each, index) => ({ area: each, id: index }))
+  const areas = [getArea(vOne, vFour), getArea(vOne, vTwo), getArea(vTwo, vThree), getArea(vThree, vFour)].map((each, index) => ({
+    area: each,
+    id: index
+  }))
 
   // dislocated points
   const dX = 0.001

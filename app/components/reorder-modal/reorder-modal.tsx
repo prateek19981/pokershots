@@ -1,7 +1,7 @@
 import React, { useRef, useState, useImperativeHandle, forwardRef, Ref, useEffect, useCallback } from 'react'
 import { View, Text } from 'react-native'
-import { SwipeModal, SwipeModalRef } from '@baazi-games/rn-components-swipe-modal'
-import DraggableFlatList from 'react-native-draggable-flatlist'
+import { ModalType, SwipeModal, SwipeModalRef } from '@baazi-games/rn-components-swipe-modal'
+import DraggableFlatList, { ScaleDecorator } from 'react-native-draggable-flatlist'
 import { CustomTouchableOpacity } from '@poker-shots/components'
 import { SVGS } from '@poker-shots/assets'
 import { styles } from './reorder-modal.styles'
@@ -46,12 +46,14 @@ export const ReorderModal = forwardRef((props: ReorderModal, ref: Ref<ReorderMod
 
   const renderItem = useCallback(
     ({ item, drag, isActive }) => (
-      <View key={item.key} style={styles.DraggableItemContainer}>
-        <Text style={styles.DraggableItemText}>{item?.data?.title}</Text>
+      <ScaleDecorator>
         <CustomTouchableOpacity onPressIn={drag} disabled={isActive}>
-          <SVGS.DragIcon />
+          <View key={item.key} style={styles.DraggableItemContainer}>
+            <Text style={styles.DraggableItemText}>{item?.data?.title}</Text>
+            <SVGS.DragIcon />
+          </View>
         </CustomTouchableOpacity>
-      </View>
+      </ScaleDecorator>
     ),
     []
   )
@@ -80,6 +82,7 @@ export const ReorderModal = forwardRef((props: ReorderModal, ref: Ref<ReorderMod
         onBackdropPress={hide}
         containerStyle={styles.ModalContainer}
         animationOffset={-500}
+        modalType={ModalType.ANIMATED}
       >
         <View style={styles.Container}>
           <View style={styles.HeaderContainer}>
@@ -102,6 +105,7 @@ export const ReorderModal = forwardRef((props: ReorderModal, ref: Ref<ReorderMod
               </View>
               <View style={styles.ApplyButton}>
                 <CustomTouchableOpacity
+                  disabled={!hasChanged}
                   style={!hasChanged ? styles.DisabledButton : styles.ApplyChangesButtonContainer}
                   onPress={handleApply}
                 >

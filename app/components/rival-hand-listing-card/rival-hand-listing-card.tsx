@@ -23,6 +23,7 @@ import { getMaskedHandId } from '../hand-listing-card/hand-listing-card.helper'
 import { createGAEvent, GA_EVENT_NAMES } from '../../utils/ga-events'
 import { WinnerSection } from './components/winner-section'
 import { transformCardMapping } from '@poker-shots/utils'
+import { GAME_TYPES } from '../../screens/analyse-tagged-hands/analyse-tagged-hands.props'
 
 const CARD_DIMENSIONS = {
   cardHeight: 30,
@@ -108,6 +109,7 @@ export const RivalHandsListingCard = (props: RivalHandsListingCardProps): JSX.El
 
   const navigation = useNavigation<NavigationType>()
   const [editingTag, setEditingTag] = useState(false)
+  const [errorMessage, setErrorMessage] = useState('')
   const [isTagBookmarked, setIsTagBookmarked] = useState(false)
   const [replayerData, setReplayerData] = useState({})
   const [fetchingReplayerData, setFetchingReplayerData] = useState(false)
@@ -170,7 +172,7 @@ export const RivalHandsListingCard = (props: RivalHandsListingCardProps): JSX.El
 
   const navigateToHandInfo = () => {
     if (!isWeb) {
-      navigation.navigate(ScreensMap.HandInfoScreen.name, { handData: data, selectedGameType, screenName, isTournament })
+      navigation.navigate(ScreensMap.HandInfoScreen.name, { handData: data, selectedGameType, screenName, isTournament, isRival: true })
       createGAEvent(GA_EVENT_NAMES.HAND_CARD_CLICKED, { screenName })
     }
     return onHandleHandClick(data)
@@ -205,7 +207,14 @@ export const RivalHandsListingCard = (props: RivalHandsListingCardProps): JSX.El
         <View style={styles.FlexCardsContainer}>
           {/* My Cards Section */}
           <View style={styles.CardsView}>
-            <View style={{ height: CARD_DIMENSIONS.cardHeight, width: updatedPlayerCards.length * CARD_DIMENSIONS.cardWidth }}>
+            <View
+              style={{
+                height: CARD_DIMENSIONS.cardHeight,
+                width: updatedPlayerCards.length * CARD_DIMENSIONS.cardWidth,
+                justifyContent: 'center',
+                alignItems: 'center'
+              }}
+            >
               <OverlapCardHolder
                 cards={[updatedPlayerCards]}
                 cardHeight={CARD_DIMENSIONS.cardHeight}
@@ -222,7 +231,13 @@ export const RivalHandsListingCard = (props: RivalHandsListingCardProps): JSX.El
 
           {/* Board Cards Section */}
           <View style={[styles.CardsView, doubleBoardCards.length || tableRitCards.length ? styles.DoubleCardsView : null]}>
-            <View style={{ width: tableCards.length ? tableCards.length * CARD_DIMENSIONS.cardWidth : 5 * CARD_DIMENSIONS.cardWidth }}>
+            <View
+              style={{
+                width: tableCards.length ? tableCards.length * CARD_DIMENSIONS.cardWidth : 5 * CARD_DIMENSIONS.cardWidth,
+                justifyContent: 'center',
+                alignItems: 'center'
+              }}
+            >
               <OverlapCardHolder
                 cards={[tableCards, doubleBoardCards.length ? doubleBoardCards : tableRitCards]}
                 cardHeight={CARD_DIMENSIONS.cardHeight}
@@ -316,15 +331,17 @@ export const RivalHandsListingCard = (props: RivalHandsListingCardProps): JSX.El
         editingTag={editingTag}
         onUpdateIsEditingTag={onUpdateIsEditingTag}
         handId={handId}
-        isTournament={isTournament}
+        isTournament={selectedGameType === GAME_TYPES.TOURNAMENT}
         onSaveBookmark={handleSaveBookmark}
         isRivalHand={true}
+        setErrorMessage={setErrorMessage}
       />
 
       <TagCreationErrorModal
         onUpdateIsTagCreationErrorModalVisible={onUpdateIsTagCreationErrorModalVisible}
         isTagCreationErrorModalVisible={isTagCreationErrorModalVisible}
         selectedGameType={selectedGameType}
+        errorMessage={errorMessage}
       />
     </>
   )

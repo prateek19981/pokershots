@@ -1,5 +1,5 @@
-import React, { useEffect, useState, JSX, useRef } from 'react'
-import { getFocusedRouteNameFromRoute, NavigationContainer, useNavigation, useRoute } from '@react-navigation/native'
+import React, { useEffect, useState, JSX } from 'react'
+import { getFocusedRouteNameFromRoute, NavigationContainer, useNavigation } from '@react-navigation/native'
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs'
 import { createNativeStackNavigator } from '@react-navigation/native-stack'
 import { ScreensMap, WebRoutesConfig } from '../constants/routes.constants'
@@ -22,7 +22,7 @@ import { PortalProvider } from '@gorhom/portal'
 import { createGAEvent, GA_EVENT_NAMES } from '../utils/ga-events'
 import PlatformLottieView from '../components/platform-aware-lottie/PlatformLottie'
 import { createNavigationContainerRef } from '@react-navigation/native'
-import { getTokenExpiryTime } from './app-navigator.helpers'
+import { fetchUserData, getTokenExpiryTime } from './app-navigator.helpers'
 
 // Bottom Tab Navigator
 const Tab = createBottomTabNavigator()
@@ -59,7 +59,6 @@ const tabBarButton = (props) => (
 )
 export const FloatingHelpButton = ({ marginBottom = 0, screenName = '', setShowChatbotHandInfo, handInfo = false }) => {
   const navigation = useNavigation()
-  console.log('inside floating button')
   const { showChatbot, setShowChatbot } = useChatbotStore()
   const [isHovered, setIsHovered] = useState(false)
   const handleOnpress = () => {
@@ -72,15 +71,21 @@ export const FloatingHelpButton = ({ marginBottom = 0, screenName = '', setShowC
   }
 
   return (
-    <View id="customview" style={handInfo && styles.handInfoVariant}>
+    <View id="customview">
       {!Device.isWeb && (
         <CustomTouchableOpacity style={[!handInfo && styles.helpButton, marginBottom]} onPress={handleOnpress} id="touchable">
           <View style={styles.helpButtonIcon} id="helpButton">
             <PlatformLottieView
-              source={require('../assets/animations/overview_logo.json')}
+              source={require('../assets/animations/mobile_sensei_background.json')}
               autoPlay={true}
               loop={true}
-              style={{ height: 90, width: 90 }}
+              style={styles.senseiLottieMobileIcon}
+            />
+            <PlatformLottieView
+              source={require('../assets/animations/mobile_sensei_foreground.json')}
+              autoPlay={true}
+              loop={true}
+              style={styles.senseiForegroundLottieMobileIcon}
             />
           </View>
         </CustomTouchableOpacity>
@@ -235,26 +240,37 @@ const queryClient = new QueryClient({
   }
 })
 
-export const getPokerShotStack = (PokerStack): JSX.Element => (
-  <>
-    <PokerStack.Screen name={ScreensMap.PokerShotHome.name} component={ScreensMap.PokerShotHome.component} />
-    <PokerStack.Screen name={ScreensMap.EvChartsScreen.name} component={ScreensMap.EvChartsScreen.component} />
-    <PokerStack.Screen name={ScreensMap.ChartsScreen.name} component={ScreensMap.ChartsScreen.component} />
-    <PokerStack.Screen name={ScreensMap.GameSessions.name} component={ScreensMap.GameSessions.component} />
-    <PokerStack.Screen name={ScreensMap.FAQScreen.name} component={ScreensMap.FAQScreen.component} />
-    <PokerStack.Screen name={ScreensMap.PreflopRange.name} component={ScreensMap.PreflopRange.component} options={{ headerShown: false }} />
-    <PokerStack.Screen name={ScreensMap.SearchAndCompare.name} component={ScreensMap.SearchAndCompare.component} />
-    <PokerStack.Screen name={ScreensMap.GameCareerMobile.name} component={ScreensMap.GameCareerMobile.component} />
-    <PokerStack.Screen name={ScreensMap.EditDeleteTags.name} component={ScreensMap.EditDeleteTags.component} />
-    <PokerStack.Screen name={ScreensMap.InsightsScreen.name} component={ScreensMap.InsightsScreen.component} />
-    <PokerStack.Screen name={ScreensMap.SessionDetails.name} component={ScreensMap.SessionDetails.component} />
-    <PokerStack.Screen name={ScreensMap.HandInfoScreen.name} component={ScreensMap.HandInfoScreen.component} />
-    <PokerStack.Screen name={ScreensMap.AnalyseTaggedHandsScreen.name} component={ScreensMap.AnalyseTaggedHandsScreen.component} />
-    <PokerStack.Screen name={ScreensMap.AskBaaziScreen.name} component={ScreensMap.AskBaaziScreen.component} />
-    <PokerStack.Screen name={ScreensMap.OddsCalculator.name} component={ScreensMap.OddsCalculator.component} />
-    <PokerStack.Screen name={ScreensMap.FullScreenChart.name} component={ScreensMap.FullScreenChart.component} />
-  </>
-)
+export const getPokerShotStack = (PokerStack): JSX.Element => {
+  useEffect(() => {
+    // use below function to call functions needed on the main app loading
+    fetchUserData()
+  }, [])
+
+  return (
+    <>
+      {getIsWeb() && <PokerStack.Screen name={ScreensMap.PokerShotHome.name} component={ScreensMap.PokerShotHome.component} />}
+      <PokerStack.Screen name={ScreensMap.EvChartsScreen.name} component={ScreensMap.EvChartsScreen.component} />
+      <PokerStack.Screen name={ScreensMap.ChartsScreen.name} component={ScreensMap.ChartsScreen.component} />
+      <PokerStack.Screen name={ScreensMap.GameSessions.name} component={ScreensMap.GameSessions.component} />
+      <PokerStack.Screen name={ScreensMap.FAQScreen.name} component={ScreensMap.FAQScreen.component} />
+      <PokerStack.Screen
+        name={ScreensMap.PreflopRange.name}
+        component={ScreensMap.PreflopRange.component}
+        options={{ headerShown: false }}
+      />
+      <PokerStack.Screen name={ScreensMap.SearchAndCompare.name} component={ScreensMap.SearchAndCompare.component} />
+      <PokerStack.Screen name={ScreensMap.GameCareerMobile.name} component={ScreensMap.GameCareerMobile.component} />
+      <PokerStack.Screen name={ScreensMap.EditDeleteTags.name} component={ScreensMap.EditDeleteTags.component} />
+      <PokerStack.Screen name={ScreensMap.InsightsScreen.name} component={ScreensMap.InsightsScreen.component} />
+      <PokerStack.Screen name={ScreensMap.SessionDetails.name} component={ScreensMap.SessionDetails.component} />
+      <PokerStack.Screen name={ScreensMap.HandInfoScreen.name} component={ScreensMap.HandInfoScreen.component} />
+      <PokerStack.Screen name={ScreensMap.AnalyseTaggedHandsScreen.name} component={ScreensMap.AnalyseTaggedHandsScreen.component} />
+      <PokerStack.Screen name={ScreensMap.AskBaaziScreen.name} component={ScreensMap.AskBaaziScreen.component} />
+      <PokerStack.Screen name={ScreensMap.OddsCalculator.name} component={ScreensMap.OddsCalculator.component} />
+      <PokerStack.Screen name={ScreensMap.FullScreenChart.name} component={ScreensMap.FullScreenChart.component} />
+    </>
+  )
+}
 
 export const AppNavigator = ({ initPokerStack, showSensei = true }) => {
   const navigation = useNavigation()
@@ -275,13 +291,7 @@ export const AppNavigator = ({ initPokerStack, showSensei = true }) => {
   return (
     <View style={[styles.rootContainer, Platform.OS === 'web' && styles.webContainer]}>
       <View style={styles.mainContainer}>
-        {Platform.OS === 'web' && (
-          <Sidebar
-            preSelectedItem={screenName === 'AnalyseTaggedHandsScreen' ? 'Analyse Tagged Hands' : ''}
-            preSelectedSection={screenName === 'AnalyseTaggedHandsScreen' ? 'Study Zone' : ''}
-            preExpanded={screenName === 'AnalyseTaggedHandsScreen' ? { 'Study Zone': true } : {}}
-          />
-        )}
+        {Platform.OS === 'web' && <Sidebar />}
 
         {Platform.OS === 'web' && !showChatbot && showSensei && (
           <View style={{ position: 'absolute', bottom: 100, right: 20, zIndex: 9999 }}>
@@ -314,7 +324,12 @@ export const RootRoutes = () => {
 
   useFonts(fontSources)
   const handleStateChange = (state) => {
-    if (state.routes[state.index].name === 'AnalyseTaggedHandsScreen' || state.routes[state.index].name === 'SessionDetails') {
+    if (
+      state.routes[state.index].name === 'AnalyseTaggedHandsScreen' ||
+      state.routes[state.index].name === 'SessionDetails' ||
+      state.routes[state.index].name === 'OddsCalculator' ||
+      state.routes[state.index].name === 'HandInfoScreen'
+    ) {
       setShowSensei(false)
     } else {
       setShowSensei(true)
@@ -380,11 +395,12 @@ export const RootRoutes = () => {
       await AppConfig.init({ authToken: currentAuthToken })
       setAppLoaded(true)
     }
+    if (window?.location?.href?.includes('localhost')) {
+      initialise()
+    }
     if (currentAuthToken || !Device.isWeb) {
       initialise()
-
     }
-
   }, [])
 
   if (appLoaded) {

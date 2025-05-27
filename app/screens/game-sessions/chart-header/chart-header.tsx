@@ -1,4 +1,4 @@
-import React, { useCallback } from 'react'
+import React from 'react'
 import { View } from 'react-native'
 import { Text } from '@rneui/base'
 import { styles } from './chart-header.style'
@@ -20,6 +20,7 @@ interface IProfitLossHeader {
   isTournament: boolean
   isShowTypeButton: boolean
   toggleBB: () => void
+  peakProfitLoss: string
   isBB: boolean
   type: keyof typeof ButtonTypes
   switchType: (value: keyof typeof ButtonTypes) => void
@@ -32,6 +33,7 @@ interface IProfitLossHeader {
   endDate?: any
   tooltipMessage?: any
   isSessionDetails?: boolean
+  tooltipLabelKey?: string
 }
 
 export const ProfitLossHeader = (props: IProfitLossHeader) => {
@@ -39,6 +41,7 @@ export const ProfitLossHeader = (props: IProfitLossHeader) => {
     isTournament,
     toggleBB,
     isBB,
+    peakProfitLoss = '-',
     type,
     switchType,
     isShowTypeButton,
@@ -50,12 +53,14 @@ export const ProfitLossHeader = (props: IProfitLossHeader) => {
     setIsEvChart,
     endDate,
     tooltipMessage,
-    isSessionDetails
+    isSessionDetails,
+    tooltipLabelKey
   } = props || {}
   const onChangeEvChart = () => {
     setIsEvChart?.(!isEvChart)
   }
 
+  console.log(type, 'CHART')
   const disableEvToggle = shouldShowEVToggle(endDate)
 
   return (
@@ -78,6 +83,7 @@ export const ProfitLossHeader = (props: IProfitLossHeader) => {
               backgroundColor={colors.palette.white}
               closeOnlyOnBackdropPress={true}
               withPointer
+              tooltipLabelKey={tooltipLabelKey}
               overlayColor={colors.palette.transparent}
               popover={<Text style={styles.InfoText}>{tooltipMessage}</Text>}
               direction={'down'}
@@ -160,13 +166,14 @@ export const ProfitLossHeader = (props: IProfitLossHeader) => {
               </CustomTouchableOpacity>
             </View>
           ) : null}
+          {isSessionDetails && (
+            <View style={styles.peakProfit}>
+              <Text style={styles.peakProfitLabel}>Peak Profit:</Text>
+              <Text style={styles.peakProfitValue}>{peakProfitLoss}</Text>
+            </View>
+          )}
           {!isTournament && !isEvChartData ? (
             <View style={styles.evChartToggleContainer}>
-              {isSessionDetails && (
-                <View style={[styles.btnView, styles.activeButton]}>
-                  <Text style={styles.handsText}>Hands</Text>
-                </View>
-              )}
               <Text style={[styles.evChartText, disableEvToggle && styles.disabledEvChart]}>EV Chart</Text>
               <CheckBox
                 checkedIcon={<Icon name={'checkbox-checked'} size={20} color={colors.palette.blue06} />}

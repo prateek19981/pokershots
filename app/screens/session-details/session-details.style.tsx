@@ -1,8 +1,7 @@
-import { colors, palette } from '@poker-shots/theme'
+import { colors } from '@poker-shots/theme'
 import { Device } from '@poker-shots/utils'
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 
-const HAND_HISTORY_LIST_PADDING_BOTTOM = 100
 export const styles = StyleSheet.create({
   mainContainer: {
     flex: 1,
@@ -19,9 +18,14 @@ export const styles = StyleSheet.create({
     padding: 16
   },
 
+  EmptyListContainer: {
+    paddingBottom: 16,
+    marginBottom: 16
+  },
+
   HandItemContainer: {
     width: '50%',
-    height: 600
+    backgroundColor: colors.palette.white
   },
 
   ExtendedHeader: {
@@ -31,7 +35,8 @@ export const styles = StyleSheet.create({
 
   ItemContainer: {
     flexDirection: 'row',
-    flex: 1
+    maxHeight: '100vh',
+    zIndex: 1
   },
 
   SummaryContainer: {
@@ -44,14 +49,15 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   ListComponent: {
-    paddingHorizontal: Device.horizontalScale(10)
+    // paddingHorizontal: Device.horizontalScale(10)
   } as ViewStyle,
 
   HeaderContainer: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    padding: 16
+    padding: 16,
+    backgroundColor: colors.palette.white
   } as ViewStyle,
 
   WebHeaderContainer: {
@@ -59,7 +65,6 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
     padding: 16,
-    width: '50%',
     zIndex: 9999
   } as ViewStyle,
 
@@ -102,8 +107,7 @@ export const styles = StyleSheet.create({
   },
 
   FlatListContainer: {
-    paddingTop: 10,
-    paddingBottom: HAND_HISTORY_LIST_PADDING_BOTTOM
+    paddingTop: 10
   } as ViewStyle,
 
   shimmerContainerStyles: {
@@ -133,13 +137,32 @@ export const styles = StyleSheet.create({
     paddingHorizontal: 16
   },
 
-  LastItemContainer: {
-    marginBottom: 50,
-    paddingBottom: 100
-  },
-
   ListHeaderContainer: {
     zIndex: 99999
-  }
+  },
 
+  BorderStyle: {
+    width: '100%',
+    borderWidth: 0.5,
+    height: 0.1,
+    borderColor: colors.palette.greyE9E
+  },
+
+  HandsCountContainer: {
+    width: '100%',
+    zIndex: 9999,
+    backgroundColor: colors.palette.white
+  },
+
+  CustomHandInfoStyle: {
+    bottom: 0,
+    marginTop: 10
+  },
+
+  stickyHeader: {
+    position: 'sticky',
+    top: 0,
+    backgroundColor: colors.palette.white,
+    transition: 'z-index 0.3s ease-in-out'
+  }
 })

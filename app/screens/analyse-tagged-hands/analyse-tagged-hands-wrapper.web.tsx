@@ -17,12 +17,18 @@ import { useQuery } from '@tanstack/react-query'
 import { Api, AppConfig } from '@poker-shots/services'
 import { webStyles } from './analyse-tagged-hands.module.styles'
 import { HandTaggingModal } from '../../components/hand-listing-card/hand-tagging-modal/hand-listing-modal.web'
+import { SenseiLauncher } from '../hand-info/components/sensei-launcher/sensei-launcher.web'
 
 const Tab = createMaterialTopTabNavigator()
 
+export const ANALYSED_TAG_HAND_TABS = {
+  MY_HANDS: 'my_hands',
+  RIVAL_HANDS: 'rival_hands'
+}
+
 const tabs: any[] = [
-  { name: 'My Hands', key: 'my_hands', component: AnalyseTaggedHands },
-  { name: 'Rival Hands', key: 'rival_hands', component: AnalyseTaggedHands }
+  { name: 'My Hands', key: ANALYSED_TAG_HAND_TABS.MY_HANDS, component: AnalyseTaggedHands },
+  { name: 'Rival Hands', key: ANALYSED_TAG_HAND_TABS.RIVAL_HANDS, component: AnalyseTaggedHands }
 ]
 
 interface AnalyseTaggedHandsWrapperProps {
@@ -44,8 +50,18 @@ export const AnalyseTaggedHandsWrapper = (props: AnalyseTaggedHandsWrapperProps)
   const [winnerArray, setWinnerArray] = useState([])
   const [isTagCreationErrorModalVisible, setIsTagCreationErrorModalVisible] = useState(false)
   const [editingTag, setEditingTag] = useState(false)
+  const [errorMessage, setErrorMessage] = useState('')
   const [isTagBookmarked, setIsTagBookmarked] = useState(false)
   const [handId, setHandId] = useState()
+  const [senseiParams, setSenseiParams] = useState({
+    info: {
+      handData: {},
+      selectedGameType: '',
+      isTournament: true
+    },
+    screenName: GA_SCREEN_NAMES.ANALYSE_TAGGED_HANDS,
+    isRival: false
+  })
 
   const onOpenReorderModal = () => {
     window.updateIsInSidebarBackdrop(true)
@@ -81,7 +97,7 @@ export const AnalyseTaggedHandsWrapper = (props: AnalyseTaggedHandsWrapperProps)
     setIsTagCreationErrorModalVisible(true)
   }
 
-  const handleSaveBookmark = (isBookMarked = false) => {
+  const handleSaveBookmark = (handId, isBookMarked = false) => {
     setIsTagBookmarked(isBookMarked)
   }
 
@@ -89,7 +105,7 @@ export const AnalyseTaggedHandsWrapper = (props: AnalyseTaggedHandsWrapperProps)
     const payload = {
       user_id: AppConfig.userId,
       hand_type: selectedGameType === GAME_TYPES.CASH_GAME ? 'cash' : 'tour',
-      is_rival_hand: activeTab === 'rival_hands' ? true : false
+      is_rival_hand: activeTab === ANALYSED_TAG_HAND_TABS.RIVAL_HANDS ? true : false
     }
     const result = await Api.getAnalyzedTaggedHandsFilters(payload)
     return result?.msg as AnalyzedTaggedHandsFilterResponse
@@ -114,6 +130,15 @@ export const AnalyseTaggedHandsWrapper = (props: AnalyseTaggedHandsWrapperProps)
       <Text style={styles.WebEditIconText}>{'Edit/Reorder'}</Text>
     </CustomTouchableOpacity>
   )
+
+  const onBookmarkClick = (handIdData) => {
+    createGAEvent(GA_EVENT_NAMES.BOOKMARK_HAND_BUTTON_CLICKED, {
+      screenName: GA_SCREEN_NAMES.ANALYSE_TAGGED_HANDS
+    })
+    window.updateIsInSidebarBackdrop(true)
+    setEditingTag(true)
+    setHandId(handIdData)
+  }
 
   return (
     <>
@@ -162,6 +187,8 @@ export const AnalyseTaggedHandsWrapper = (props: AnalyseTaggedHandsWrapperProps)
                     setEditingTag={setEditingTag}
                     isDataLoading={isDataLoading}
                     data={data}
+                    onBookmarkClick={onBookmarkClick}
+                    setSenseiParams={setSenseiParams}
                   />
                 )
               }
@@ -182,6 +209,7 @@ export const AnalyseTaggedHandsWrapper = (props: AnalyseTaggedHandsWrapperProps)
             isTournament={selectedGameType === GAME_TYPES.TOURNAMENT}
             onSaveBookmark={handleSaveBookmark}
             onUpdateIsEditingTag={onUpdateIsEditingTag}
+            setErrorMessage={setErrorMessage}
           />
         </WebModal>
         <WebModal isOpen={isTagCreationErrorModalVisible} onClose={onCloseIsTagCreationErrorModalVisible} shouldShowDeleteIcon={false}>
@@ -189,8 +217,10 @@ export const AnalyseTaggedHandsWrapper = (props: AnalyseTaggedHandsWrapperProps)
             onCloseIsTagCreationErrorModalVisible={onCloseIsTagCreationErrorModalVisible}
             onOpenReorderModal={onOpenReorderModal}
             selectedGameType={selectedGameType}
+            errorMessage={errorMessage}
           />
         </WebModal>
+        <SenseiLauncher {...senseiParams} />
       </View>
     </>
   )

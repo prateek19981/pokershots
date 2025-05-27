@@ -14,7 +14,7 @@ export const API_PATH = {
   GET_CASHGAME_SESSIONS: '/handhistory/v2/details',
   GET_OPPONENT_STATS: '/myperformance/v1/byopponents',
   GET_OPPONENT_OVERALL_STATS: '/myperformance/v1/byopponentsaggstats',
-  GET_HAND_INFO_DETAILS: '/cashgame/v1/handdetails',
+  GET_HAND_INFO_DETAILS: '/cashgame/v2/handdetails',
   GET_TOP_HANDS: '/cashgame/v1/top-hands',
   GET_PROFIT_LOSS: '/v1/profit-loss/graph',
   GET_PROFIT_LOSS_TOURNAMENT: '/v1/tournament/profit-loss/graph',
@@ -37,12 +37,12 @@ export const API_PATH = {
   GET_STATS: '/v2/stats/',
   GET_OFP_STATS: '/v1/stats/open-face-poker',
   GET_TOURNAMENT_OVERVIEW: 'tournament/v1/overview',
-  GET_TOURNAMENT_SESSIONS: '/tournament/v3/tournamentdetails',
+  GET_TOURNAMENT_SESSIONS: '/tournament/v4/tournamentdetails',
   GET_TOURNAMENT_HAND_DETAIL: '/tournament/v1/tournamenthanddetails',
   GET_ODDS: '/tools/v1/poker-odds',
   GET_ANALYZED_TAGGED_HANDS_FILTERS: 'v2/analyze-tag-hands/filters',
-  GET_ANALYZED_TAGGED_HANDS: 'v2/analyze-tag-hands',
-  GET_STREAM_DATA: '/v1/ask-baazi/stream-request'
+  GET_ANALYZED_TAGGED_HANDS: 'v3/analyze-tag-hands',
+  GET_STREAM_DATA: '/v2/ask-baazi/stream-request'
 }
 
 // Axios config

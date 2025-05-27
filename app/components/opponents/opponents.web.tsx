@@ -12,7 +12,7 @@ import classes from './opponents.module.css'
 
 export const Opponents = () => {
   const [toggleValue, setToggleValue] = useState(true)
-  const isWinner = toggleValue ? 'looser' : 'winner'
+  const isWinner = toggleValue ? 'winner' : 'looser'
 
   const fetchOpponentStats = async () => {
     const result = await Api.getOpponentStats({ user_id: AppConfig.userId, opponent: isWinner })
@@ -101,7 +101,7 @@ export const Opponents = () => {
 
   return (
     <>
-      <View style={[webStyles.CompareHeader,{ $$css: true, _: classes.shadow }]}>{renderToggleComponent()}</View>
+      <View style={[webStyles.CompareHeader, { $$css: true, _: classes.shadow }]}>{renderToggleComponent()}</View>
       <View style={webStyles.Container}>
         <View>
           {listHeaderComponent()}

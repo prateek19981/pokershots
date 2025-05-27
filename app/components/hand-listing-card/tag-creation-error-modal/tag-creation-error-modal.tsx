@@ -1,6 +1,6 @@
 // Library
 import React from 'react'
-import { Text, View, Modal } from 'react-native'
+import { Text, View, Modal, TouchableWithoutFeedback } from 'react-native'
 import { CustomTouchableOpacity } from '../../custom-touchable-opacity'
 import { useNavigation } from '@react-navigation/native'
 import { Api, AppConfig } from '@poker-shots/services'
@@ -30,12 +30,19 @@ interface TagCreationErrorModalProps {
   selectedGameType?: string
   onCloseIsTagCreationErrorModalVisible?: () => void
   isDarkTheme?: boolean
+  errorMessage?: string
   onOpenReorderModal?: () => void
 }
 
 export const TagCreationErrorModal: React.FC<TagCreationErrorModalProps> = (props) => {
   const navigation = useNavigation()
-  const { onUpdateIsTagCreationErrorModalVisible, isTagCreationErrorModalVisible, selectedGameType, isDarkTheme = false } = props
+  const {
+    onUpdateIsTagCreationErrorModalVisible,
+    isTagCreationErrorModalVisible,
+    selectedGameType,
+    errorMessage,
+    isDarkTheme = false
+  } = props
   const styles = makeStyles(isDarkTheme)
 
   const fetchAnalyzedTaggedHandsFilters = async (): Promise<AnalyzedTaggedHandsFilterResponse> => {
@@ -59,12 +66,15 @@ export const TagCreationErrorModal: React.FC<TagCreationErrorModalProps> = (prop
 
   const handleRemoveClick = () => {
     onUpdateIsTagCreationErrorModalVisible?.(false)
-    navigation.navigate(ScreensMap.EditDeleteTags.name, { data, isLoading, isFetching })
+    navigation.navigate(ScreensMap.EditDeleteTags.name, { data, selectedGameType })
   }
 
   return (
-    <Modal visible={!!isTagCreationErrorModalVisible} animationType="slide" transparent onRequestClose={handleClose}>
+    <Modal visible={!!isTagCreationErrorModalVisible} transparent onRequestClose={handleClose}>
       <View style={styles.ModalContainer}>
+        <TouchableWithoutFeedback onPress={handleClose}>
+          <View style={styles.Backdrop} />
+        </TouchableWithoutFeedback>
         <View style={styles.ModalContent}>
           {!isDarkTheme ? (
             <View style={styles.ModalHeader}>
@@ -72,7 +82,7 @@ export const TagCreationErrorModal: React.FC<TagCreationErrorModalProps> = (prop
             </View>
           ) : null}
           <View style={styles.InfoContainer}>
-            <Text style={styles.Heading}>{HEADING}</Text>
+            <Text style={styles.Heading}>{errorMessage || HEADING}</Text>
             <View style={isDarkTheme ? styles.SubHeadingContainer : {}}>
               <Text style={styles.Subheading}>{isDarkTheme ? SUB_HEADING_GAME_TABLE : SUB_HEADING}</Text>
             </View>

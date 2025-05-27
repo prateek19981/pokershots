@@ -1,4 +1,4 @@
-import React, { useCallback, memo } from 'react'
+import React, { useCallback, memo, useEffect } from 'react'
 import { View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { HomeDetailCard, NetworkError } from '@poker-shots/components'
@@ -12,7 +12,9 @@ import { CURRENT_CARD_BANNER, TOURNAMENT_BANNER, LAST_CARD_BANNER } from './cash
 import { NativeStackNavigationProp } from '@react-navigation/native-stack'
 import { ShimmerCardLoader } from '../../../components/shimmer-cards'
 import { Section, getTournamentInfoBoxData, getCashInfoBoxData } from '../pokershot-home.utils'
-import Animated, { useAnimatedScrollHandler } from 'react-native-reanimated'
+import Animated, { runOnJS, useAnimatedScrollHandler } from 'react-native-reanimated'
+import { GAME_TYPES } from '../../analyse-tagged-hands/analyse-tagged-hands.props'
+import { FILTER_TYPE, usePokerShotHomeStore } from '../../../navigation/pokershots-home-navigator/pokershots-home-navigator'
 
 const getLastWeekSelection = (filterType) => {
   if (filterType === ToggleConstants.weekly) {
@@ -32,25 +34,46 @@ interface Props {
   sections: any[]
   isTournament: boolean
   scrollY: any
+  onScrollStart: () => void
+  onScrollEnd: (lastScrollPosition) => void
 }
 
 const CashComponentSectionComponent = (props: Props) => {
-  const { sections, isTournament = false, scrollY } = props
+  const { sections, isTournament = false, scrollY, onScrollStart, onScrollEnd } = props
 
   const scrollHandler = useAnimatedScrollHandler({
     onScroll: (event) => {
       scrollY.value = event.contentOffset.y
+      runOnJS(onScrollStart)()
+    },
+    onEndDrag: () => {
+      runOnJS(onScrollEnd)(scrollY.value)
+    },
+    onMomentumEnd: () => {
+      runOnJS(onScrollEnd)(scrollY.value)
     }
   })
 
   const { filters, setFilterType, toggleDateSelector, playerData, tournamentSummaryData, isLoading, isError, refetch } =
-    usePokerShotSummaryFilter()
+    usePokerShotSummaryFilter({ type: isTournament ? 'TOUR' : 'CASH' })
   const {
     filters: lastSectionFilter,
     playerData: lastWeekPlayerData,
     tournamentSummaryData: lastWeekTournamentSummaryData,
-    isLoading: isLastLoading
-  } = usePokerShotSummaryFilter({ defaultSelection: getLastWeekSelection(filters.filterType), isTournament })
+    isLoading: isLastLoading,
+    toggleDateSelector: toogleTourDateSelector
+  } = usePokerShotSummaryFilter({ defaultSelection: getLastWeekSelection(filters.filterType), type: isTournament ? 'TOUR' : 'CASH' })
+
+  const { selectedTab } = usePokerShotHomeStore()
+
+  useEffect(() => {
+    const shouldToggle = (selectedTab === FILTER_TYPE.CASH && isTournament) || (selectedTab === FILTER_TYPE.TOURNAMENT && !isTournament)
+
+    if (shouldToggle) {
+      toggleDateSelector(true)
+      toogleTourDateSelector(true)
+    }
+  }, [selectedTab])
 
   const navigation = useNavigation<NavigationType>()
 
@@ -59,24 +82,29 @@ const CashComponentSectionComponent = (props: Props) => {
   const navigateToSessionDetailsPage = (isTournament) =>
     navigation.navigate(ScreensMap.SessionDetails.name, {
       isTournament,
-      tounamentSessionId: tournamentSummaryData?.tour_banner_data?.tournament_id
+      tounamentSessionId: tournamentSummaryData?.tour_banner_data?.tournament_id,
+      tounamentSessionData: tournamentSummaryData?.tour_banner_data
     })
 
   const navigateToSessionDetails = useCallback(
-    ({ isTournament, isLast }: { isTournament: boolean; isLast?: boolean }) =>
+    ({ isTournament, isLast, filterData = {} }: { isTournament: boolean; isLast?: boolean; filterData: any }) => {
       navigation.navigate(ScreensMap.GameSessions.name, {
         isTournament,
-        tournamentSummaryData,
         preFillFilters: isLast
-          ? { ...filters, filterType: filters.filterType === ToggleConstants.weekly ? 'last_week' : 'last_month' }
+          ? { ...filters, ...filterData, filterType: lastSectionFilter.filterType === ToggleConstants.last_week ? 'last_week' : 'custom' }
           : filters
-      }),
-    [navigation, tournamentSummaryData, filters]
+      })
+    },
+    [navigation, tournamentSummaryData, filters, lastSectionFilter]
   )
 
   const navigateToHandInfo = useCallback(
     (data) => {
-      navigation.navigate(ScreensMap.HandInfoScreen.name, { handData: data, isTournament })
+      navigation.navigate(ScreensMap.HandInfoScreen.name, {
+        handData: data,
+        selectedGameType: isTournament ? GAME_TYPES.TOURNAMENT : GAME_TYPES.CASH_GAME,
+        isTournament
+      })
     },
     [navigation, isTournament]
   )
@@ -161,7 +189,8 @@ const CashComponentSectionComponent = (props: Props) => {
                 onPress={() =>
                   navigateToSessionDetails({
                     isTournament: true,
-                    isLast: true
+                    isLast: true,
+                    filterData: lastSectionFilter || {}
                   })
                 }
                 timePlayed={getTimePlayer(lastWeekPlayerData)}
@@ -182,7 +211,8 @@ const CashComponentSectionComponent = (props: Props) => {
                 onPress={() =>
                   navigateToSessionDetails({
                     isTournament: false,
-                    isLast: true
+                    isLast: true,
+                    filterData: lastSectionFilter || {}
                   })
                 }
                 onPressBanner={() => {
@@ -230,14 +260,14 @@ const CashComponentSectionComponent = (props: Props) => {
   }
 
   return (
-    <View>
+    <View style={styles.SectionStyle}>
       <AnimatedFlatList
         data={sections}
         renderItem={renderSection}
         onScroll={scrollHandler}
         scrollEventThrottle={16}
         keyExtractor={(item, index) => `${index}_${item.label}`}
-        contentContainerStyle={{ paddingBottom: 100 }}
+        contentContainerStyle={{ paddingBottom: 150 }}
       />
     </View>
   )

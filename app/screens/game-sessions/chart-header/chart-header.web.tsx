@@ -20,6 +20,7 @@ interface IProfitLossHeader {
   isShowTypeButton: boolean
   toggleBB: () => void
   isBB: boolean
+  peakProfitLoss: string
   type: keyof typeof ButtonTypes
   switchType: (value: keyof typeof ButtonTypes) => void
   dateRange: string
@@ -27,6 +28,7 @@ interface IProfitLossHeader {
   isExpanded?: boolean
   customStyles?: object
   isEvChart?: boolean
+  isSessionDetails?: boolean
   setIsEvChart?: (value: boolean) => void
   isEvChartData?: boolean
   endDate?: any
@@ -37,6 +39,7 @@ export const ProfitLossHeader = (props: IProfitLossHeader) => {
     isTournament,
     toggleBB,
     isBB,
+    peakProfitLoss = '-',
     type,
     switchType,
     isShowTypeButton,
@@ -55,10 +58,7 @@ export const ProfitLossHeader = (props: IProfitLossHeader) => {
     setIsEvChart?.(!isEvChart)
   }
 
-  console.log('isSessionDetails', isSessionDetails)
-
   const disableEvToggle = shouldShowEVToggle(endDate)
-
   return (
     <View style={[styles.container, isExpanded && styles.fullScreenContainer, customStyles]}>
       {/* Header Section */}
@@ -118,13 +118,14 @@ export const ProfitLossHeader = (props: IProfitLossHeader) => {
             </CustomTouchableOpacity>
           </View>
         ) : null}
+        {isSessionDetails && (
+          <View style={styles.peakProfit}>
+            <Text style={styles.peakProfitLabel}>Peak Profit:</Text>
+            <Text style={styles.peakProfitValue}>{peakProfitLoss}</Text>
+          </View>
+        )}
         {!isTournament && !isEvChartData ? (
           <View id="wrapper" style={styles.flex}>
-            {isSessionDetails && (
-              <View label="Hands" id="hands-toggle" style={[styles.toggleButton, styles.activeButton,{height: 28}]}>
-                <Text style={styles.activeButtonText}>Hands</Text>
-              </View>
-            )}
             <View style={styles.evChartToggleContainer}>
               <Text style={[styles.evChartText, disableEvToggle && styles.disabledEvChart]}>EV Chart</Text>
               <CheckBox

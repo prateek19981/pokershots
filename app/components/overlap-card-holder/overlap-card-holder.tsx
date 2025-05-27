@@ -25,16 +25,17 @@ const renderBackCards = (
   cardHeight: number,
   cardOverlapLeftMargin: number,
   backCardType: DeckType,
-  cardDeckAlignment: string
+  cardDeckAlignment: string,
+  holeCards: number = 5
 ): React.ReactNode[] => {
   const backCards: React.ReactNode[] = []
-  for (let i = 0; i < 5; i++) {
+  for (let i = 0; i < holeCards; i++) {
     backCards.push(
       <IconCard
         key={`back-card-${i}`}
         cardType={'CB'}
         deckType={backCardType}
-        contentFit={'stretch'}
+        contentFit={'cover'}
         style={[
           styles.BackCardIcon,
           styles.AbsolutePosition,
@@ -58,14 +59,21 @@ export const OverlapCardHolder = (props: OverlapCardHolderProps): JSX.Element =>
     isBoardCard = false,
     noCardVisible = true,
     cardDeckAlignment = 'left',
-    isDoubleBoard = false
+    isDoubleBoard = false,
+    holeCards
     // backCardType = 'classic',
     // frontCardType = 'classic'
   } = props
   const backCardType: DeckType = 'classic'
   const frontCardType: DeckType = 'tabIcons'
   const processedCards = useMemo(() => {
-    const updatedCards = [...cards]
+    let updatedCards: typeof cards = []
+
+    try {
+      updatedCards = JSON.parse(JSON.stringify(cards))
+    } catch (error) {
+      return [...cards]
+    }
 
     for (let row = 0; row < cards.length; row++) {
       if (row >= 1) {
@@ -101,7 +109,7 @@ export const OverlapCardHolder = (props: OverlapCardHolderProps): JSX.Element =>
             key={`key${row}-${i}`}
             cardType={backCard}
             deckType={backCard === 'CB' ? backCardType : frontCardType}
-            contentFit={'stretch'}
+            contentFit={'cover'}
             style={[
               backCard === 'CB' ? styles.BackCardIcon : styles.CardIcon,
               styles.AbsolutePosition,
@@ -144,7 +152,7 @@ export const OverlapCardHolder = (props: OverlapCardHolderProps): JSX.Element =>
   if (cards[0]?.length <= 0) {
     if (noCardVisible) {
       const backCardsWidth = 92
-      const backCards = renderBackCards(cardWidth, cardHeight, cardOverlapLeftMargin, backCardType, cardDeckAlignment)
+      const backCards = renderBackCards(cardWidth, cardHeight, cardOverlapLeftMargin, backCardType, cardDeckAlignment, holeCards)
       return <View style={[styles.CardsContainer, { height: cardComponentHeight, width: backCardsWidth }, style]}>{backCards}</View>
     } else {
       return (

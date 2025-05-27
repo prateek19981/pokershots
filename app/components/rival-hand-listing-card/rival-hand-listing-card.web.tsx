@@ -78,7 +78,6 @@ export const RivalHandsListingCard = (props: RivalHandsListingCardProps): JSX.El
     isWeb,
     isTournament,
     onHandleHandClick = () => {},
-    isTagBookmarked,
     onBookmarkClick,
     isSelected,
     customSelectedCardArrow,
@@ -160,7 +159,7 @@ export const RivalHandsListingCard = (props: RivalHandsListingCardProps): JSX.El
 
   const MainInfoComponent = (): JSX.Element => {
     const maskedHandId = getMaskedHandId(handId)
-    const isHandTaggedOrBookmarked = isHandTagged || isTagBookmarked
+    const isHandTaggedOrBookmarked = isHandTagged
     const tagMarkedIcon = isHandTaggedOrBookmarked ? 'bookmarked_icon' : 'bookmark_icon'
 
     return (
@@ -187,7 +186,14 @@ export const RivalHandsListingCard = (props: RivalHandsListingCardProps): JSX.El
         <View style={styles.FlexCardsContainer}>
           {/* My Cards Section */}
           <View style={styles.CardsView}>
-            <View style={{ height: CARD_DIMENSIONS.cardHeight, width: updatedPlayerCards.length * CARD_DIMENSIONS.cardWidth }}>
+            <View
+              style={{
+                height: CARD_DIMENSIONS.cardHeight,
+                width: updatedPlayerCards.length * CARD_DIMENSIONS.cardWidth,
+                justifyContent: 'center',
+                alignItems: 'center'
+              }}
+            >
               <OverlapCardHolder
                 cards={[updatedPlayerCards]}
                 cardHeight={CARD_DIMENSIONS.cardHeight}
@@ -204,7 +210,13 @@ export const RivalHandsListingCard = (props: RivalHandsListingCardProps): JSX.El
 
           {/* Board Cards Section */}
           <View style={[styles.CardsView, doubleBoardCards.length || tableRitCards.length ? styles.DoubleCardsView : null]}>
-            <View style={{ width: tableCards.length ? tableCards.length * CARD_DIMENSIONS.cardWidth : 5 * CARD_DIMENSIONS.cardWidth }}>
+            <View
+              style={{
+                width: tableCards.length ? tableCards.length * CARD_DIMENSIONS.cardWidth : 5 * CARD_DIMENSIONS.cardWidth,
+                justifyContent: 'center',
+                alignItems: 'center'
+              }}
+            >
               <OverlapCardHolder
                 cards={[tableCards, doubleBoardCards.length ? doubleBoardCards : tableRitCards]}
                 cardHeight={CARD_DIMENSIONS.cardHeight}

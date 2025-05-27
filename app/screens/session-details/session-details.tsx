@@ -1,7 +1,14 @@
 import React, { ReactElement, useCallback, useMemo, useState } from 'react'
-import { View, Text } from 'react-native'
+import { View, Text, FlatList } from 'react-native'
 import { styles } from './session-details.style'
-import { ScreenHeader, SessionListingCard, CustomFlashList, HandListingCard, CustomTouchableOpacity } from '@poker-shots/components'
+import {
+  ScreenHeader,
+  SessionListingCard,
+  CustomFlashList,
+  HandListingCard,
+  CustomTouchableOpacity,
+  EmptyMessage
+} from '@poker-shots/components'
 import { Api, AppConfig } from '@poker-shots/services'
 import { useInfiniteQuery } from '@tanstack/react-query'
 import { HandDetailsResponse, HandRecord } from './session-details.prop'
@@ -46,6 +53,7 @@ interface SessionDetailsParams {
     end_date: string
     sessionEndTime?: number
     tounamentSessionId?: string
+    tounamentSessionData?: any
   }
 }
 
@@ -101,8 +109,10 @@ export const SessionDetails: React.FC = () => {
     start_date,
     end_date,
     sessionEndTime,
+    tounamentSessionData,
     tounamentSessionId
   } = route.params || {}
+
   const [isExpanded, setIsExpanded] = useState(false)
   const [isDataLoading, setIsDataLoading] = useState(false)
   const isWeb = getIsWeb()
@@ -110,6 +120,7 @@ export const SessionDetails: React.FC = () => {
   const navigation = useNavigation<NavigationType>()
 
   const sessionData = stringifiedSessionData === '' ? '' : JSON.parse(stringifiedSessionData) || {}
+  const updatedSessionData = sessionData || tounamentSessionData
 
   const screenName = isTournament ? GA_SCREEN_NAMES.TOURNAMENTS_SESSION_DETAILS : GA_SCREEN_NAMES.CASH_GAME_SESSION_DETAILS
 
@@ -118,10 +129,10 @@ export const SessionDetails: React.FC = () => {
     const sortingParams = getSortingParams(selectedValue)
     const result = await Api.getHandsList({
       user_id: AppConfig.userId,
-      session_id: sessionData?.session_id,
+      session_id: updatedSessionData?.session_id,
       from: pageParam,
       size: HANDS_PAGE_SIZE,
-      session_end_time: sessionData?.session_end_time || Date.now(),
+      session_end_time: updatedSessionData?.session_end_time || Date.now(),
       ...sortingParams
     })
     return result?.msg?.[0] as HandDetailsResponse
@@ -133,7 +144,7 @@ export const SessionDetails: React.FC = () => {
     fetchNextPage,
     hasNextPage
   } = useInfiniteQuery({
-    queryKey: [`cashgame-hand-list-${sessionData?.session_id}`, selectedValue],
+    queryKey: [`cashgame-hand-list-${updatedSessionData?.session_id}`, selectedValue],
     queryFn: ({ pageParam = 0 }) => fetchHandsList({ pageParam }),
     getNextPageParam: (lastPage, allPages) => {
       const totalCount = lastPage?.rec_count
@@ -147,7 +158,7 @@ export const SessionDetails: React.FC = () => {
     const sortingParams = getSortingParams(selectedValue)
     const result = await Api.getTournamentHandDetails({
       user_id: AppConfig.userId,
-      tournament_id: sessionData?.tournament_id || tounamentSessionId,
+      tournament_id: updatedSessionData?.tournament_id || tounamentSessionId,
       from: pageParam,
       size: HANDS_PAGE_SIZE,
       ...sortingParams
@@ -155,7 +166,7 @@ export const SessionDetails: React.FC = () => {
     return result?.msg?.[0] || []
   }
 
-  const tournamentSessionId = tounamentSessionId || sessionData?.tournament_id
+  const tournamentSessionId = tounamentSessionId || updatedSessionData?.tournament_id
   const {
     data: tournamentHandsListPages,
     isLoading: isTournamentHandsListLoading,
@@ -188,29 +199,25 @@ export const SessionDetails: React.FC = () => {
 
   const selectedGameType = isTournament ? GAME_TYPES.TOURNAMENT : GAME_TYPES.CASH_GAME
 
-  const renderHandItem = useCallback(
-    (data, isDataFetching) =>
-      ({ item, index }: { item: HandRecord; index: number }): React.ReactElement => {
-        const isLastItem = index === data.length - 1
-
-        if (!item) return <></>
-
-        const handData = transformHandData(item)
-        return (
-          <View style={[styles.HandListItem, isLastItem && !isDataFetching && styles.LastItemContainer]}>
-            <HandListingCard
-              data={handData}
-              showHandPlayIcon={true}
-              isWeb={isWeb}
-              isTournament={isTournament}
-              selectedGameType={selectedGameType}
-              screenName={screenName}
-            />
-          </View>
-        )
-      },
-    []
-  )
+  // const renderHandItem = useCallback(
+  //   (data, isDataFetching) =>
+  //     ({ item, index }: { item: HandRecord; index: number }): React.ReactElement => {
+  //       const isLastItem =
+  //       return (
+  //         <View style={[styles.HandListItem, isLastItem && !isDataFetching && styles.LastItemContainer]}>
+  //           <HandListingCard
+  //             data={handData}
+  //             showHandPlayIcon={true}
+  //             isWeb={isWeb}
+  //             isTournament={isTournament}
+  //             selectedGameType={selectedGameType}
+  //             screenName={screenName}
+  //           />
+  //         </View>
+  //       )
+  //     },
+  //   []
+  // )
 
   const ListHeader = ({ count }): ReactElement => (
     <View style={styles.HeaderContainer}>
@@ -262,16 +269,17 @@ export const SessionDetails: React.FC = () => {
     setIsEVchartClicked(data)
   }
 
-  const onClickExpanded = (value, isEvChart) => {
+  const onClickExpanded = (value, isEvChart, graphType, isBBToggled) => {
     navigation.navigate(ScreensMap.FullScreenChart.name, {
-      sessionId: sessionData?.session_id,
-      tournamentId: sessionData?.tournament_id || tounamentSessionId,
+      sessionId: updatedSessionData?.session_id,
+      tournamentId: updatedSessionData?.tournament_id || tounamentSessionId,
       isHands: true,
       startDate: start_date,
       endDate: end_date,
       isTournament,
       handsCount: totalHandsCount || 0,
       setIsExpanded,
+      isBBToggled,
       shouldShowHandsLabel: true,
       isEVchartClicked: isEvChart,
       onClickShrink,
@@ -282,43 +290,94 @@ export const SessionDetails: React.FC = () => {
     setIsExpanded(value)
   }
 
-  const renderListHeaderComponents = () => (
-    <>
-      <View style={styles.SessionContainer}>{!!sessionData && <SessionListingCard data={sessionData} isTournament={isTournament} />}</View>
-      {!isTournament && (
-        <ProfitLossChart
-          sessionId={sessionData?.session_id}
-          tournamentId={sessionData?.tournament_id}
-          isTournament={isTournament}
-          handsCount={totalHandsCount || 0}
-          isHands={true}
-          shouldShowHandsLabel={true}
-          startDate={start_date}
-          endDate={end_date}
-          isExpanded={false}
-          onHandleExpand={onClickExpanded}
-          isEVchartClicked={isEVchartClicked}
-          sessionEndTime={sessionEndTime}
-          graphType="hands"
-          screenName={isTournament ? GA_SCREEN_NAMES.TOURNAMENTS_SESSION_DETAILS : GA_SCREEN_NAMES.CASH_GAME_SESSION_DETAILS}
-          tooltipLabelKey="session_detail"
-          isSessionDetails={true}
-        />
-      )}
-      <ListHeader count={totalHandsCount} />
-    </>
-  )
+  // const renderListHeaderComponents = () => (
+  //   <>
+  //     <ListHeader count={totalHandsCount} />
+  //   </>
+  // )
+
+  const renderItem = ({ item }) => {
+    switch (item.type) {
+      case 'header':
+        return (
+          <>
+            <View style={styles.SessionContainer}>
+              {!!updatedSessionData && <SessionListingCard data={updatedSessionData} isTournament={isTournament} />}
+            </View>
+            {!isTournament && (
+              <ProfitLossChart
+                sessionId={updatedSessionData?.session_id}
+                tournamentId={updatedSessionData?.tournament_id}
+                isTournament={isTournament}
+                handsCount={totalHandsCount || 0}
+                isHands={true}
+                shouldShowHandsLabel={true}
+                startDate={start_date}
+                endDate={end_date}
+                isExpanded={false}
+                onHandleExpand={onClickExpanded}
+                isEVchartClicked={isEVchartClicked}
+                sessionEndTime={sessionEndTime}
+                graphType="hands"
+                screenName={isTournament ? GA_SCREEN_NAMES.TOURNAMENTS_SESSION_DETAILS : GA_SCREEN_NAMES.CASH_GAME_SESSION_DETAILS}
+                tooltipLabelKey="session_detail"
+                isSessionDetails={true}
+              />
+            )}
+          </>
+        )
+
+      case 'stickyHeader':
+        return <ListHeader count={totalHandsCount} />
+
+      case 'hands':
+        return (
+          <CustomFlashList
+            data={handsListData}
+            renderItem={({ item: sessionItem, index }) => {
+              if (!sessionItem) return null
+              const handData = transformHandData(sessionItem)
+              return (
+                <View key={index} style={styles.HandListItem}>
+                  <HandListingCard
+                    data={handData}
+                    showHandPlayIcon={selectedGameType === GAME_TYPES.CASH_GAME}
+                    isWeb={isWeb}
+                    isTournament={isTournament}
+                    selectedGameType={selectedGameType}
+                    screenName={screenName}
+                  />
+                </View>
+              )
+            }}
+            keyExtractor={(item, index) => `${item?.handId}_${index}`}
+            contentContainerStyle={styles.ListComponent}
+            ListEmptyComponent={
+              isHandsListLoading || isTournamentHandsListLoading ? (
+                <ListShimmerCardLoader />
+              ) : (
+                <View style={styles.EmptyListContainer}>
+                  <EmptyMessage message="No Hands Found" />
+                </View>
+              )
+            }
+          />
+        )
+
+      default:
+        return null
+    }
+  }
 
   const HandsListingContainer = (
-    <CustomFlashList
-      estimatedItemSize={HAND_SESSION_ITEM_HEIGHT}
-      data={handsListData}
-      renderItem={renderHandItem(handsListData, isDataLoading)}
+    <FlatList
+      data={[{ type: 'header' }, { type: 'stickyHeader' }, { type: 'hands' }]}
+      renderItem={renderItem}
       onEndReached={onEndReachedHandListing}
       onEndReachedThreshold={0.5}
       keyExtractor={(item, index): string => `${item?._index}_${index}`}
       contentContainerStyle={styles.FlatListContainer}
-      ListHeaderComponent={renderListHeaderComponents}
+      stickyHeaderIndices={[1]}
       nestedScrollEnabled={true}
       ListEmptyComponent={renderEmptyComponent}
       ListFooterComponent={renderFooterComponent}

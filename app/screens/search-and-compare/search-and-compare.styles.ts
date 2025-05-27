@@ -25,6 +25,12 @@ export const styles = StyleSheet.create({
     gap: 15
   } as ViewStyle,
 
+  clearButton: {
+    padding: 4,
+    justifyContent: 'center',
+    alignItems: 'center'
+  } as ViewStyle,
+
   SearchPlaceholder: {
     color: colors.palette.white
   } as TextStyle,
@@ -37,7 +43,8 @@ export const styles = StyleSheet.create({
 
   SearchInput: {
     fontSize: 14,
-    color: colors.palette.white
+    color: colors.palette.white,
+    flex: 1
   } as ViewStyle,
 
   EmptyContainer: {
@@ -48,8 +55,9 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   ListContainer: {
-    flexGrow: 1,
-    backgroundColor: colors.palette.white
+    flex: 1,
+    backgroundColor: colors.palette.white,
+    position: 'relative'
   } as ViewStyle,
 
   InnerList: {

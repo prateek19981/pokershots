@@ -1,8 +1,8 @@
-import { Device } from '@baazi-games/rn-utils-device'
+import { Device as MainDevice } from '@baazi-games/rn-utils-device'
 import React, { FC, ForwardedRef, forwardRef, Fragment, JSX, memo, Ref, useEffect, useImperativeHandle, useRef, useState } from 'react'
-import { FlexStyle, I18nManager, Modal, StyleProp, StyleSheet, View, ViewStyle } from 'react-native'
+import { FlexStyle, Dimensions, I18nManager, Modal, StyleProp, StyleSheet, View, ViewStyle } from 'react-native'
 import { colors } from '../../theme'
-import { delay } from '../../utils'
+import { delay, getIsWeb } from '../../utils'
 import { CustomSafeAreaAssets } from '../custom-safe-area-view'
 
 import getTooltipCoordinate, { getElementVisibleWidth } from '../../utils/getTooltipCoordinate'
@@ -37,6 +37,7 @@ interface TooltipProps {
   children: React.ReactNode
   ref?: Ref<TooltipRef>
   isExpanded?: boolean
+  isDropdownTriangle?: boolean
 }
 
 export const Tooltip: FC<TooltipProps> = memo(
@@ -47,11 +48,21 @@ export const Tooltip: FC<TooltipProps> = memo(
     const [elementWidth, setElementWidth] = useState(0)
     const [elementHeight, setElementHeight] = useState(0)
     const insets = CustomSafeAreaAssets.useSafeAreaInsets()
+    const Device = useRef(MainDevice)
+
+    useEffect(() => {
+      if (getIsWeb()) {
+        Device.current = {
+          ...MainDevice,
+          screenHeight: Dimensions.get('screen').height,
+          screenWidth: Dimensions.get('screen').width }
+      }
+      return
+    }, [])
 
     const {
       withOverlay = true,
       overlayColor = colors.palette.white250,
-      // highlightColor = 'transparent',
       withPointer = true,
       toggleOnPress = true,
       toggleAction = 'onPress',
@@ -65,8 +76,8 @@ export const Tooltip: FC<TooltipProps> = memo(
       onClose,
       onOpen,
       statusBarTranslucent,
-      direction = 'auto',
-      isExpanded = false
+      isExpanded = false,
+      isDropdownTriangle = false
     } = props
 
     const Triangle = ({ style, isDown }): JSX.Element => (
@@ -80,7 +91,7 @@ export const Tooltip: FC<TooltipProps> = memo(
         renderedElement.current.measure(
           (_frameOffsetX, _frameOffsetY, newElementWidth = 0, newElementHeight = 0, pageOffsetX = 0, pageOffsetY = 0) => {
             setXOffset(pageOffsetX)
-            setYOffset(Device.isIOS ? pageOffsetY : pageOffsetY - insets.top)
+            setYOffset(Device.current.isIOS ? pageOffsetY : pageOffsetY - insets.top)
             setElementWidth(newElementWidth)
             setElementHeight(newElementHeight)
             // To prevent flickering of tooltip
@@ -130,25 +141,38 @@ export const Tooltip: FC<TooltipProps> = memo(
 
     const getTooltipStyle = (): ViewStyle => {
       if (elementHeight > 0 || elementWidth > 0) {
+        const spaceAbove = yOffset
+        const spaceBelow = Device.current.screenHeight - (yOffset + elementHeight)
+        const tooltipHeight = typeof height === 'number' ? 167 : 40
+        let tooltipDirection: 'up' | 'down' = 'down'
+
+        if (spaceBelow < tooltipHeight && spaceAbove > spaceBelow) {
+          tooltipDirection = 'up'
+        }
+
+        if (isExpanded || getIsWeb()) {
+          tooltipDirection = 'down'
+        }
+
         const { x, y } = getTooltipCoordinate(
           xOffset,
           yOffset,
           elementWidth,
           elementHeight,
-          Device.screenWidth,
-          Device.screenHeight,
+          Device.current.screenWidth,
+          Device.current.screenHeight,
           width,
-          height,
+          tooltipHeight,
           withPointer,
-          direction
+          tooltipDirection
         )
 
         return StyleSheet.flatten([
           {
-            [I18nManager.isRTL ? 'right' : 'left']: x,
-            top: y,
+            [I18nManager.isRTL ? 'right' : 'left']: isExpanded && !getIsWeb() ? x - 50 : x,
+            top: isExpanded && !getIsWeb() ? y - 30 : y,
             width,
-            height,
+            height: isDropdownTriangle || getIsWeb() ? height : tooltipHeight,
             backgroundColor
           },
           styles.ContainerDefaultStyle,
@@ -162,22 +186,28 @@ export const Tooltip: FC<TooltipProps> = memo(
     const renderPointer = (tooltipY: FlexStyle['top']): JSX.Element | null => {
       const pastMiddleLine = yOffset > Number(tooltipY)
       if (elementHeight > 0 || elementWidth > 0) {
-
-        const horizontalStyle = xOffset + getElementVisibleWidth(elementWidth, xOffset, Device.screenWidth) / 2 - 7.5
+        const horizontalStyle = xOffset + getElementVisibleWidth(elementWidth, xOffset, Device.current.screenWidth) / 2 - 7.5
         const topWithPastMiddleLine = yOffset - 13
         const topWithoutPastMiddleLine = yOffset + elementHeight - 2
-        const topStyle = pastMiddleLine ? topWithPastMiddleLine  : topWithoutPastMiddleLine
-        const expandedGraphTop = pastMiddleLine ? topWithPastMiddleLine * 1.117 : topWithoutPastMiddleLine * .9045
-        const expandedGraphHorizintalStyle = horizontalStyle * .9518
+        const topStyle = pastMiddleLine ? topWithPastMiddleLine : topWithoutPastMiddleLine
+        const expandedGraphTop = pastMiddleLine ? topWithPastMiddleLine * 1.117 : topWithoutPastMiddleLine * 0.9045
+        const expandedGraphHorizintalStyle = horizontalStyle * 0.9518
+
+        if (isExpanded || isDropdownTriangle) {
+          return <></>
+        }
 
         return (
           <View
-            style={[{
-              ...styles.DefaultAbsoluteStyle,
-              zIndex: Device.isAndroid ? 0 : 10,
-              top: isExpanded ? expandedGraphTop : topStyle,
-              [I18nManager.isRTL ? 'right' : 'left']: isExpanded ? expandedGraphHorizintalStyle : horizontalStyle
-            }, isExpanded && styles.ExpandIconArrowStyle]}
+            style={[
+              {
+                ...styles.DefaultAbsoluteStyle,
+                zIndex: Device.current.isAndroid ? 10 : 10,
+                top: isExpanded ? expandedGraphTop : topStyle,
+                [I18nManager.isRTL ? 'right' : 'left']: isExpanded ? expandedGraphHorizintalStyle : horizontalStyle
+              },
+              isExpanded && styles.ExpandIconArrowStyle
+            ]}
           >
             <Triangle style={[{ borderBottomColor: pointerColor || backgroundColor }, styles.BorderColor]} isDown={pastMiddleLine} />
           </View>
@@ -185,41 +215,6 @@ export const Tooltip: FC<TooltipProps> = memo(
       }
       return null
     }
-
-    // const getTooltipHighlightedButtonStyle = (): ViewStyle => {
-    //   if (elementHeight > 0 || elementWidth > 0) {
-    //     return {
-    //       position: 'absolute',
-    //       top: yOffset,
-    //       [I18nManager.isRTL ? 'right' : 'left']: xOffset,
-    //       backgroundColor: highlightColor,
-    //       overflow: 'visible',
-    //       width: elementWidth,
-    //       height: elementHeight
-    //     }
-    //   }
-    //   return {}
-    // }
-
-    // const renderTouchableHighlightedButton = () => (
-    //   <CustomCustomTouchableOpacity
-    //     testID="tooltipTouchableHighlightedButton"
-    //     onPress={toggleTooltip}
-    //     style={getTooltipHighlightedButtonStyle()}
-    //   >
-    //     {props.children}
-    //   </CustomCustomTouchableOpacity>
-    // )
-
-    // const renderStaticHighlightedButton = () => <View style={getTooltipHighlightedButtonStyle()}>{props.children}</View>
-
-    // const renderHighlightedButton = () => {
-    //   if (closeOnlyOnBackdropPress) {
-    //     return renderTouchableHighlightedButton()
-    //   } else {
-    //     return renderStaticHighlightedButton()
-    //   }
-    // }
 
     const renderContent = (withTooltip: boolean): React.ReactNode | null => {
       const { popover } = props
@@ -232,11 +227,8 @@ export const Tooltip: FC<TooltipProps> = memo(
       if (tooltipStyle) {
         return (
           <View>
-            {/* {renderHighlightedButton()} */}
             {withPointer && renderPointer(tooltipStyle.top)}
-            <View style={[tooltipStyle,  isExpanded && styles.ExpandIconStyle]}>
-              {popover}
-            </View>
+            <View style={[tooltipStyle, isExpanded && styles.ExpandIconStyle]}>{popover}</View>
           </View>
         )
       }

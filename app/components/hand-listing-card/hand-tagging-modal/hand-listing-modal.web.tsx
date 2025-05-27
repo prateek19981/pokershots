@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react'
+import React, { useState, useEffect, useMemo } from 'react'
 import { styles } from '../hand-listing-card.module.styles.ts'
 import { LoaderView } from '@poker-shots/components'
 import { Text, View, TextInput } from 'react-native'
@@ -22,10 +22,19 @@ interface IHandTaggingModalProps {
   onSaveBookmark?: any
   isTournament?: boolean
   onUpdateIsTagCreationErrorModalVisible?: () => void
+  setErrorMessage?: (value: string) => void
 }
 export const HandTaggingModal: React.FC<IHandTaggingModalProps> = (props: IHandTaggingModalProps) => {
   const queryClient = useQueryClient()
-  const { editingTag, onUpdateIsEditingTag, handId, isTournament, onSaveBookmark, onUpdateIsTagCreationErrorModalVisible } = props
+  const {
+    editingTag,
+    onUpdateIsEditingTag,
+    handId,
+    isTournament,
+    onSaveBookmark,
+    onUpdateIsTagCreationErrorModalVisible,
+    setErrorMessage
+  } = props
   const [isInputFocussed, setIsInputFocussed] = useState(false)
 
   const [openInput, setOpenInput] = useState(false)
@@ -64,6 +73,7 @@ export const HandTaggingModal: React.FC<IHandTaggingModalProps> = (props: IHandT
 
   const handleCancelEdit = () => {
     onUpdateIsEditingTag()
+    setOpenInput(false)
     setNewTag('')
   }
 
@@ -73,10 +83,11 @@ export const HandTaggingModal: React.FC<IHandTaggingModalProps> = (props: IHandT
       hand_id: handId,
       hand_type: isTournament ? 'tour' : 'cash',
       added_tag_ids: selectedTags.map(getSelectedTagIds),
-      ...(newTag && { created_tag: newTag })
+      ...(newTag?.trim()?.length > 0 && { created_tag: newTag?.trim() })
     }
     const result = await Api.createUpdateUserTag(payload)
     onUpdateIsEditingTag()
+    setOpenInput(false)
     setNewTag('')
     onSaveBookmark(handId, selectedTags.length !== 0)
     return result?.msg as SaveTagResponse
@@ -88,7 +99,10 @@ export const HandTaggingModal: React.FC<IHandTaggingModalProps> = (props: IHandT
       // Refetch the 'get-user-tags' query after the mutation succeeds
       queryClient.invalidateQueries(['get-user-tags'])
     },
-    onError: () => {
+    onError: (e) => {
+      setErrorMessage(e?.message)
+      setOpenInput(false)
+      setNewTag('')
       onUpdateIsTagCreationErrorModalVisible()
       onUpdateIsEditingTag()
     }
@@ -108,7 +122,7 @@ export const HandTaggingModal: React.FC<IHandTaggingModalProps> = (props: IHandT
     }
   }
   const hasSelectedTagsChanged = JSON.stringify(prevTagsData) === JSON.stringify(selectedTags)
-  const isButtonDisabled = hasSelectedTagsChanged && newTag.length === 0
+  const isButtonDisabled = useMemo(() => hasSelectedTagsChanged && newTag?.trim()?.length === 0, [newTag, hasSelectedTagsChanged])
   return (
     <>
       <View style={{ backgroundColor: colors.palette.white, width: '100%' }}>
@@ -118,7 +132,7 @@ export const HandTaggingModal: React.FC<IHandTaggingModalProps> = (props: IHandT
               <Text style={styles.ModalTitle}>Add Hand to existing tags</Text>
             </View>
             <button onClick={onUpdateIsEditingTag} style={styles.closeButton}>
-              <SVGS.CancelIcon/>
+              <SVGS.CancelIcon />
             </button>
           </View>
           <View style={styles.TagsContainer}>
@@ -133,7 +147,7 @@ export const HandTaggingModal: React.FC<IHandTaggingModalProps> = (props: IHandT
                       ? (
                         <View style={styles.TagHolderSelected}>
                           <Text style={styles.SelectedTagText}>{tag.tag}</Text>
-                          <SVGS.CancelIcon2/>
+                          <SVGS.CancelIcon2 />
                         </View>
                       )
                       : (
@@ -153,18 +167,23 @@ export const HandTaggingModal: React.FC<IHandTaggingModalProps> = (props: IHandT
               </CustomTouchableOpacity>
             </View>
             {openInput && (
-              <TextInput
-                style={[styles.ModalInput, isInputFocussed && { $$css: true, _: classes.modalInputFocused }]}
-                maxLength={30}
-                value={newTag}
-                onChangeText={(text) => {
-                  setNewTag(text)
-                }}
-                onFocus={() => setIsInputFocussed(true)}
-                onBlur={() => setIsInputFocussed(false)}
-                placeholder="Enter your tag name"
-                placeholderTextColor="rgba(100, 102, 104, 0.4)"
-              />
+              <View>
+                <TextInput
+                  style={[styles.ModalInput, isInputFocussed && { $$css: true, _: classes.modalInputFocused }]}
+                  maxLength={10}
+                  value={newTag}
+                  onChangeText={(text) => {
+                    setNewTag(text)
+                  }}
+                  onFocus={() => setIsInputFocussed(true)}
+                  onBlur={() => setIsInputFocussed(false)}
+                  placeholder="Enter your tag name"
+                  placeholderTextColor="rgba(100, 102, 104, 0.4)"
+                />
+                <View>
+                  <Text style={styles.TagLengthText}>{`${newTag.length}/10`}</Text>
+                </View>
+              </View>
             )}
           </View>
         </View>

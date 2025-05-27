@@ -12,9 +12,13 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.backgroundBlue
   },
   FlatListContainer: {
-    paddingBottom: 150,
-    position: 'relative',
-    top: 74
+    marginBottom: 108,
+    backgroundColor: colors.palette.white
+  },
+
+  EmptyListContainer: {
+    paddingBottom: 16,
+    marginBottom: 16
   },
 
   InfoBoxTitle: {
@@ -190,7 +194,6 @@ export const styles = StyleSheet.create({
   },
   container: {
     zIndex: 100
-
   },
   ListHeaderContainer: {
     marginTop: HEADER_HEIGHT + 9,
@@ -216,5 +219,14 @@ export const styles = StyleSheet.create({
 
   sessionDetailsHeader: {
     paddingTop: 0
+  },
+  StickyHeader: {
+    backgroundColor: colors.palette.white
+  },
+  BorderStyle: {
+    width: '100%',
+    borderWidth: 0.5,
+    height: 0.1,
+    borderColor: '#E9E9E9'
   }
 })

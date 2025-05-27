@@ -20,8 +20,11 @@ interface PokerShotsHomeProps {
 export const PokerShotHome: FC<PokerShotsHomeProps> = (props) => {
   const { tabName } = props.route?.params || {}
   const [profileHeaderHeight, setProfileHeaderHeight] = useState(0)
-  const profileHeaderRef = useRef<View>(null)
   const scrollY = useSharedValue(0)
+  const isScrolling = useSharedValue(false)
+  const profileHeaderRef = useRef()
+  const lastCashScrollPosition = useRef(0)
+  const lastTournamentScrollPosition = useRef(0)
 
   const fetchUserData = async () => {
     const result = await Api.getUserInfo({})
@@ -56,6 +59,34 @@ export const PokerShotHome: FC<PokerShotsHomeProps> = (props) => {
     if (!profileHeaderHeight) setProfileHeaderHeight(height)
   }
 
+  const onTabChanged = (tabIndex) => {
+    if (tabIndex) {
+      scrollY.value = lastTournamentScrollPosition.current
+    } else {
+      scrollY.value = lastCashScrollPosition.current
+    }
+
+    // TODO: This is hack - need to update. Remove settimeout // UI was not updating
+    // setTimeout(() => {
+    //   profileHeaderRef.current?.adjustScrollPosition()
+    // }, 500)
+  }
+
+  const onScrollEnd = (lastScrollPosition, type: 'cash' | 'tournament') => {
+    if (type === 'cash') {
+      lastCashScrollPosition.current = lastScrollPosition
+    } else {
+      lastTournamentScrollPosition.current = lastScrollPosition
+    }
+
+    // profileHeaderRef.current?.adjustScrollPosition()
+    isScrolling.value = false
+  }
+
+  const onScrollStart = () => {
+    isScrolling.value = true
+  }
+
   const tabs = useMemo(
     () => [
       {
@@ -63,17 +94,35 @@ export const PokerShotHome: FC<PokerShotsHomeProps> = (props) => {
         type: 'CASH_GAME',
         IconComponent: SVGS.CashGames,
         label: 'Cash Games',
-        component: (props) => <CashComponentSection {...props} sections={sections} isTournament={false} scrollY={scrollY} />
+        component: (props) => (
+          <CashComponentSection
+            {...props}
+            sections={sections}
+            isTournament={false}
+            scrollY={scrollY}
+            onScrollEnd={(lastScrollPosition) => onScrollEnd(lastScrollPosition, 'cash')}
+            onScrollStart={onScrollStart}
+          />
+        )
       },
       {
         key: 'TOURNAMENTS',
         type: 'TOURNAMENTS',
         IconComponent: SVGS.TournamentIcon,
         label: 'Tournaments',
-        component: (props) => <CashComponentSection {...props} sections={sections} isTournament={true} scrollY={scrollY} />
+        component: (props) => (
+          <CashComponentSection
+            {...props}
+            sections={sections}
+            isTournament={true}
+            scrollY={scrollY}
+            onScrollEnd={(lastScrollPosition) => onScrollEnd(lastScrollPosition, 'tournament')}
+            onScrollStart={onScrollStart}
+          />
+        )
       }
     ],
-    [scrollY]
+    [scrollY, isScrolling]
   )
 
   if (isError) {
@@ -87,13 +136,20 @@ export const PokerShotHome: FC<PokerShotsHomeProps> = (props) => {
   return (
     <View style={styles.container}>
       {!getIsWeb() && (
-        <View ref={profileHeaderRef} onLayout={handleLayout}>
-          <ProfileHeader height={profileHeaderHeight} handleLayout={handleLayout} userDetails={userDetails} scrollY={scrollY} />
+        <View onLayout={handleLayout}>
+          <ProfileHeader
+            ref={profileHeaderRef}
+            height={profileHeaderHeight}
+            handleLayout={handleLayout}
+            userDetails={userDetails}
+            scrollY={scrollY}
+            isScrolling={isScrolling}
+          />
         </View>
       )}
 
       {getIsWeb() && <OverViewHeader userDetails={userDetails} />}
-      <PokerShotsHomeNavigator tabs={tabs} tabName={tabName} />
+      <PokerShotsHomeNavigator tabs={tabs} tabName={tabName} onTabChanged={onTabChanged} />
     </View>
   )
 }

@@ -1,7 +1,7 @@
 import React, { useCallback, useRef, useEffect, useState, JSX } from 'react'
-import { View, TextInput, ActivityIndicator } from 'react-native'
+import { View, TextInput, ActivityIndicator, Platform, TouchableOpacity } from 'react-native'
 import { styles } from './search-and-compare.styles'
-import { ScreenHeader, CustomFlashList, SearchListingCard, NetworkError } from '@poker-shots/components'
+import { ScreenHeader, CustomFlashList, SearchListingCard, NetworkError, CustomTouchableOpacity } from '@poker-shots/components'
 import { debounce, SearchListingProps } from '@poker-shots/utils'
 import { Api } from '@poker-shots/services'
 import Icon from '@expo/vector-icons/EvilIcons'
@@ -14,6 +14,7 @@ import { SVGS } from '../../assets/svgs'
 
 export const SearchAndCompare = (): JSX.Element => {
   const [searchValue, setSearchValue] = useState<string>('')
+  const [inputText, setInputText] = useState<string>('')
   const [searchResults, setSearchResults] = useState<SearchListingProps[]>([])
   const searchInputRef = useRef<TextInput>(null)
 
@@ -56,6 +57,11 @@ export const SearchAndCompare = (): JSX.Element => {
     }
   }, 300)
 
+  const handleClearText = () => {
+    setInputText('')
+    debouncedSearch('')
+  }
+
   const handleEndReached = (): void => {
     if (hasNextPage && !isLoading) {
       fetchNextPage()
@@ -71,8 +77,18 @@ export const SearchAndCompare = (): JSX.Element => {
           placeholder="Search by username..."
           placeholderTextColor={colors.palette.greyE9E}
           selectionColor={colors.palette.greyE9E}
-          onChangeText={(text) => debouncedSearch(text)}
+          onChangeText={(text) => {
+            setInputText(text)
+            debouncedSearch(text)
+          }}
+          value={inputText}
+          // clearButtonMode={Platform.OS === 'ios' ? 'while-editing' : 'never'}
         />
+        {(Platform.OS === 'android' || Platform.OS === 'ios') && inputText.length > 0 && (
+          <TouchableOpacity onPress={handleClearText} style={styles.clearButton}>
+            <Icon name="close" size={20} color={colors.palette.greyE9E} />
+          </TouchableOpacity>
+        )}
       </View>
     </View>
   )
@@ -100,7 +116,7 @@ export const SearchAndCompare = (): JSX.Element => {
   if (isError && !data) return <NetworkError onRetry={refetch} />
   return (
     <View style={styles.Container}>
-      <ScreenHeader title="Search and Compare" />
+      <ScreenHeader title="Search Opponent" />
       {renderSearchComponent()}
       <View style={styles.ListContainer}>
         <CustomFlashList

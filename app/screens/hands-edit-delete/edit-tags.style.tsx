@@ -31,6 +31,10 @@ export const styles = StyleSheet.create({
     fontWeight: '600'
   },
 
+  Flex: {
+    flex: 1
+  },
+
   DisabledSVG: {
     opacity: 0.5
   },
@@ -66,9 +70,9 @@ export const styles = StyleSheet.create({
   },
 
   TagContainer: {
-    flexGrow: 1,
     marginTop: 16,
-    paddingHorizontal: 16
+    padding: 16,
+    minHeight: '100%'
   },
 
   TagItem: {
@@ -77,7 +81,7 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.white,
     paddingHorizontal: 16,
     paddingVertical: 16,
-    marginBottom: 16,
+    marginVertical: 8,
     borderRadius: 16,
     borderWidth: 0.5,
     borderColor: colors.palette.greyE9E,
@@ -124,6 +128,9 @@ export const styles = StyleSheet.create({
     marginTop: 4,
     marginLeft: 16
   },
+  Backdrop: {
+    ...StyleSheet.absoluteFillObject
+  },
   ModalContainer: {
     flex: 1,
     backgroundColor: colors.palette.black05,
@@ -160,13 +167,12 @@ export const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: colors.palette.greyCC,
     padding: 12,
-    marginBottom: 16,
+    marginBottom: 8,
     borderRadius: 8
   },
   ButtonContainer: {
     padding: 4,
-    justifyContent: 'flex-end',
-    marginTop: 8
+    justifyContent: 'flex-end'
   },
 
   ModalButtonContainer: {
@@ -227,6 +233,30 @@ export const styles = StyleSheet.create({
     height: 48
   },
 
+  disabledSaveButton: {
+    flex: 1,
+    backgroundColor: colors.palette.greyE9E,
+    paddingVertical: 12,
+    paddingHorizontal: 20,
+    borderRadius: 8,
+    height: 48,
+    opacity: 1
+  },
+
+  disabledModalButtonText: {
+    color: colors.palette.black,
+    fontSize: 16,
+    textAlign: 'center',
+    fontWeight: '500'
+  },
+
+  TagLengthText: {
+    alignSelf: 'flex-end',
+    color: colors.palette.black,
+    fontSize: 10,
+    marginBottom: 16
+  },
+
   EditModal: {
     flex: 1,
     backgroundColor: colors.palette.white,
@@ -265,7 +295,6 @@ export const styles = StyleSheet.create({
     justifyContent: 'flex-end'
   },
   DraggableContainer: {
-    flexGrow: 1,
-    height: '60%'
+    flexGrow: 1
   }
 })

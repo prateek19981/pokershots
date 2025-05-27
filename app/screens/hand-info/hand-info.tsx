@@ -15,6 +15,7 @@ import { ScreensMap } from '../../constants/routes.constants'
 import { CHAT_TYPE } from '../ask-baazi/constants'
 import { TagCreationErrorModal } from '../../components/hand-listing-card/tag-creation-error-modal/tag-creation-error-modal'
 import { createGAEvent, GA_EVENT_NAMES } from '../../utils/ga-events'
+import { GAME_TYPES } from '../analyse-tagged-hands/analyse-tagged-hands.props'
 
 interface IHandInfo {
   route?: {
@@ -35,11 +36,12 @@ interface IHandInfo {
 
 export const HandInfo: React.FC<IHandInfo> = (props) => {
   const { route = null, info = null, screenName = '' } = props
-  const { handData, selectedGameType, isTournament } = route?.params || info || {}
+  const { handData, selectedGameType, isTournament, isRival } = route?.params || info || {}
 
   const [replayerData, setReplayerData] = useState({})
   const [fetchingReplayerData, setFetchingReplayerData] = useState(false)
   const [editingTag, setEditingTag] = useState(false)
+  const [errorMessage, setErrorMessage] = useState('')
   const [isTagCreationErrorModalVisible, setIsTagCreationErrorModalVisible] = useState(false)
   const fetchHandInfoDetails = async (): Promise<HandInfoDetailsResponse> => {
     const result = await Api.getHandInfoDetails({
@@ -58,11 +60,11 @@ export const HandInfo: React.FC<IHandInfo> = (props) => {
   }, [])
 
   const fetchHandReplayerData = async () => {
-    if (handData?.handId && handData?.sessionId) {
+    if ((handData?.handId || handData?.hand_id) && (handData?.sessionId || handData?.session_id)) {
       const result = await Api.getReplayerInfo({
-        hand_id: handData?.handId,
+        hand_id: handData?.handId || handData?.hand_id,
         game_type: 'zoompoker',
-        session_id: handData?.sessionId
+        session_id: handData?.sessionId || handData?.session_id
       })
 
       setReplayerData(result?.msg)
@@ -79,7 +81,7 @@ export const HandInfo: React.FC<IHandInfo> = (props) => {
   const tagsDetails: Array<TagsDetailsItem> = data?.[0]?.user_tag || []
 
   const { data: handReplayerData, error: errorInHandReplayerData } = useQuery({
-    queryKey: [`replayer-${handData?.handId}-${handData?.sessionId}`],
+    queryKey: [`replayer-${handData?.handId}-${handData?.sessionId}-${handData?.hand_id}-${handData?.session_id}`],
     queryFn: fetchHandReplayerData,
     enabled: fetchingReplayerData
   })
@@ -130,8 +132,13 @@ export const HandInfo: React.FC<IHandInfo> = (props) => {
         data: 'analyse hand',
         intent: 'analyze_hand',
         intentParams: {
-          initialUrl: '/v1/ask-baazi/stream-request',
-          paramsToPass: { hand_id: handData?.handId, user_id: AppConfig.userId, model_type: 'bedrock' }
+          initialUrl: '/v2/ask-baazi/stream-request',
+          paramsToPass: {
+            hand_id: handData?.handId || handData?.hand_id,
+            user_id: AppConfig.userId,
+            model_type: 'bedrock',
+            is_rival_hand: isRival
+          }
         },
         selectedGameType,
         type: CHAT_TYPE.TEXT
@@ -164,14 +171,17 @@ export const HandInfo: React.FC<IHandInfo> = (props) => {
       <HandTaggingModal
         editingTag={editingTag}
         onUpdateIsEditingTag={onUpdateIsEditingTag}
-        handId={handData?.handId}
+        handId={handData?.handId || handData?.hand_id}
+        isTournament={selectedGameType === GAME_TYPES.TOURNAMENT}
         onSaveBookmark={() => {}}
         onUpdateIsTagCreationErrorModalVisible={onUpdateIsTagCreationErrorModalVisible}
+        setErrorMessage={setErrorMessage}
       />
       <TagCreationErrorModal
         onUpdateIsTagCreationErrorModalVisible={onUpdateIsTagCreationErrorModalVisible}
         isTagCreationErrorModalVisible={isTagCreationErrorModalVisible}
         selectedGameType={selectedGameType}
+        errorMessage={errorMessage}
       />
     </View>
   )

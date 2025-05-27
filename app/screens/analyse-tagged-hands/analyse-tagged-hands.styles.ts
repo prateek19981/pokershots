@@ -34,7 +34,7 @@ export const styles = StyleSheet.create({
 
   Container: {
     flex: 1,
-    backgroundColor: colors.palette.grayF9,
+    backgroundColor: colors.palette.white,
     overflow: 'scroll'
   } as ViewStyle,
 
@@ -45,12 +45,12 @@ export const styles = StyleSheet.create({
 
   HandsAndSortButtonContainer: {
     padding: Device.verticalScale(8),
-    paddingHorizontal: 8,
+    paddingHorizontal: 16,
     paddingBottom: 16,
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    backgroundColor: colors.palette.grayF9
+    backgroundColor: colors.palette.white
   } as ViewStyle,
 
   HandsText: {

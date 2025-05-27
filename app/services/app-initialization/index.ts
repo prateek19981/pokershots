@@ -4,6 +4,7 @@ import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons'
 import { ApiService } from '@baazi-games/js-api-services'
 import { ErrorHandlerType, LoggerType } from '@poker-shots/utils'
 import { API_TOKEN } from '../../config/token'
+import { REFRESH_TOKEN_TIME } from '@poker-shots/constants'
 
 export interface AppConfigType {
   ErrorHandler: ErrorHandlerType | null
@@ -42,7 +43,12 @@ export const AppConfig: AppConfigType = {
       const token = authToken || API_TOKEN
       ApiService.getInstance(token).init({
         // For API calls pass the token in getInstance method
-        commonRequestParams: {}
+        commonRequestParams: {},
+        getDecodedToken: async () => ({
+          issuedAtTime: Date.now(),
+          expirationTime: (await Date.now()) + REFRESH_TOKEN_TIME
+        }),
+        getNewIdToken: async () => await token
       })
     }
     if (userId) {

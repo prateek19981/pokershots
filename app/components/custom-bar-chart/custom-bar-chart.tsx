@@ -14,6 +14,12 @@ import { BAR_HEIGHT } from '../custom-horizontal-bar-chart/custom-horizontal-bar
 import Svg, { Line } from 'react-native-svg'
 import { getIsWeb } from '@poker-shots/utils'
 
+import Animated, {
+  useSharedValue,
+  useAnimatedScrollHandler,
+  useAnimatedStyle
+} from 'react-native-reanimated'
+
 export interface LegendConfigInterface {
   title: string
   backgroundColor: string
@@ -77,6 +83,11 @@ export const CustomBarChart = (props: CustomBarChartProps) => {
       ? chartHeight - (averagePositionPositive / 100) * chartHeight || 1 // For positive average
       : (averagePositionNegative / 100) * chartHeight || 1 // For negative average
 
+  const scrollX = useSharedValue(0)
+  const [scrollViewWidth, setScrollViewWidth] = useState(1)
+  const [contentWidth, setContentWidth] = useState(1)
+  const showCustomScrollIndicator = getIsWeb()
+
   const handlePress = (index, leftPosition, value, type) => {
     if (type === 'mixed') {
       setSelectedBar((prev) => (prev === index ? null : index))
@@ -86,6 +97,26 @@ export const CustomBarChart = (props: CustomBarChartProps) => {
       setTooltipPosition({ left: leftPosition, top: value > 0 ? 20 : 100 })
     }
   }
+
+  /** Function to handle scroll function */
+  const scrollHandler = useAnimatedScrollHandler({
+    onScroll: (event) => {
+      scrollX.value = event?.contentOffset?.x
+    }
+  })
+
+  const indicatorWidth = scrollViewWidth * (scrollViewWidth / contentWidth)
+
+  const animatedIndicatorStyle = useAnimatedStyle(() => {
+    const maxScroll = contentWidth - scrollViewWidth
+    const maxTranslate = scrollViewWidth - indicatorWidth
+    const translateX =
+      maxScroll > 0 ? (scrollX.value / maxScroll) * maxTranslate : 0
+
+    return {
+      transform: [{ translateX }]
+    }
+  })
 
   if (isLoadingChart)
     return (
@@ -108,28 +139,37 @@ export const CustomBarChart = (props: CustomBarChartProps) => {
         <YAxisLabels {...props} classifyDataset={classifyDataset} />
 
         {/* Scrollable Chart */}
-        <ScrollView horizontal contentContainerStyle={{ minWidth: CHART_WIDTH }} showsHorizontalScrollIndicator={true}   style={[
-          customStyle,
-          getIsWeb() && {
-            scrollbarColor: 'rgba(218, 218, 218, 0.4) transparent',
-            WebkitScrollbarColor: 'red transparent',
-            WebkitScrollbarTrackColor: 'transparent'
-          } as any
-        ]}>
+        <Animated.ScrollView
+          horizontal
+          contentContainerStyle={{ minWidth: CHART_WIDTH }}
+          showsHorizontalScrollIndicator={!showCustomScrollIndicator}
+          onLayout={(e) =>
+            setScrollViewWidth(e.nativeEvent.layout.width)
+          }
+          onContentSizeChange={(w) => setContentWidth(w)}
+          onScroll={scrollHandler}
+          scrollEventThrottle={16}
+          style={[
+            customStyle,
+            getIsWeb() &&
+              ({
+                scrollbarColor: 'rgba(218, 218, 218, 0.4) transparent',
+                WebkitScrollbarColor: 'red transparent',
+                WebkitScrollbarTrackColor: 'transparent'
+              } as any)
+          ]}
+        >
           <View style={[styles.OverlayContainer, { width: CHART_WIDTH, position: 'relative' }, customChartStyle]}>
             {/* Vertical Grid Line */}
             <View style={styles.VerticalGridLine} />
-
             {/* Horizontal grid lines */}
             <HorizontalGridLines {...props} />
-            <Svg height="1" width={chartWidth} style={{ position: 'absolute', top: topCalc, height: '100%', width: '100%' }}>
-              {chartName !== 'numOfOpponents' || isWinRateFilterSelected
-                ? (
-                  <Line x1="0" y1="5" x2={CHART_WIDTH} y2="5" stroke={colors.palette.black80} strokeWidth="1" strokeDasharray="2,5" />
-                )
-                : null}
-            </Svg>
-
+            {/* <Svg height="1" width={chartWidth} style={{ position: 'absolute', top: topCalc, height: '100%', width: '100%' }}>
+              {chartName !== 'numOfOpponents' || isWinRateFilterSelected ? (
+                <Line x1="0" y1="5" x2={CHART_WIDTH} y2="5" stroke={colors.palette.black80} strokeWidth="1" strokeDasharray="2,5" />
+              ) : null}
+            </Svg> */}
+            {/* --removed average line */}
             {datasets?.[0].data?.map((value, index) => {
               const barHeight = `${
                 (value >= 0 ? (value / maxValue) * usableHeightPercentage : (value / minValue) * usableHeightPercentage) / 2
@@ -213,8 +253,26 @@ export const CustomBarChart = (props: CustomBarChartProps) => {
               )
             })}
           </View>
-        </ScrollView>
+        </Animated.ScrollView>
       </View>
+      {showCustomScrollIndicator
+        ? <View style={styles.scrollIndicatorContainer}>
+          <View
+            style={[
+              styles.scrollIndicatorWrapper,
+              { width: scrollViewWidth }
+            ]}
+          >
+            <Animated.View
+              style={[
+                styles.scrollIndicator,
+                { width: indicatorWidth },
+                animatedIndicatorStyle
+              ]}
+            />
+          </View>
+        </View>
+        : <></>}
 
       <ChartLegends {...props} />
     </>

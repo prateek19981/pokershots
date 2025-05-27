@@ -22,6 +22,7 @@ interface IHandTaggingModalProps {
   onSaveBookmark?: any
   isTournament?: boolean
   onUpdateIsTagCreationErrorModalVisible: (value: boolean) => void
+  setErrorMessage?: (value: string) => void
   isDarkTheme?: boolean
   isRivalHand?: boolean
 }
@@ -30,7 +31,17 @@ const TAG_LENGTH_LIMIT = 10
 
 export const HandTaggingModal: React.FC<IHandTaggingModalProps> = (props: IHandTaggingModalProps) => {
   const queryClient = useQueryClient()
-  const { editingTag, onUpdateIsEditingTag, handId, isTournament, onSaveBookmark, onUpdateIsTagCreationErrorModalVisible, isDarkTheme = false, isRivalHand } = props
+  const {
+    editingTag,
+    onUpdateIsEditingTag,
+    handId,
+    isTournament,
+    onSaveBookmark,
+    onUpdateIsTagCreationErrorModalVisible,
+    setErrorMessage,
+    isDarkTheme = false,
+    isRivalHand
+  } = props
   const [isInputFocussed, setIsInputFocussed] = useState(false)
 
   const [openInput, setOpenInput] = useState(false)
@@ -70,6 +81,7 @@ export const HandTaggingModal: React.FC<IHandTaggingModalProps> = (props: IHandT
 
   const handleCancelEdit = () => {
     onUpdateIsEditingTag(false)
+    setOpenInput(false)
     setNewTag('')
   }
 
@@ -80,10 +92,11 @@ export const HandTaggingModal: React.FC<IHandTaggingModalProps> = (props: IHandT
       hand_type: isTournament ? 'tour' : 'cash',
       added_tag_ids: selectedTags.map(getSelectedTagIds),
       is_rival_hand: isRivalHand,
-      ...(newTag && { created_tag: newTag })
+      ...(newTag?.trim()?.length > 0 && { created_tag: newTag?.trim() })
     }
     const result = await Api.createUpdateUserTag(payload)
     onUpdateIsEditingTag(false)
+    setOpenInput(false)
     onSaveBookmark(selectedTags.length !== 0 || newTag !== '')
     setNewTag('')
     return result?.msg as SaveTagResponse
@@ -95,7 +108,10 @@ export const HandTaggingModal: React.FC<IHandTaggingModalProps> = (props: IHandT
       // Refetch the 'get-user-tags' query after the mutation succeeds
       queryClient.invalidateQueries(['get-user-tags'])
     },
-    onError: () => {
+    onError: (e) => {
+      setErrorMessage(e?.message)
+      setOpenInput(false)
+      setNewTag('')
       onUpdateIsTagCreationErrorModalVisible(true)
       onUpdateIsEditingTag(false)
     }
@@ -115,88 +131,92 @@ export const HandTaggingModal: React.FC<IHandTaggingModalProps> = (props: IHandT
     }
   }
   const hasSelectedTagsChanged = JSON.stringify(prevTagsData) === JSON.stringify(selectedTags)
-  const isButtonDisabled = hasSelectedTagsChanged && newTag.length === 0
+  const isButtonDisabled = hasSelectedTagsChanged && newTag?.trim()?.length === 0
 
   return (
-    <Modal visible={!!editingTag} animationType="slide" transparent onRequestClose={handleCancelEdit}>
+    <Modal visible={!!editingTag} transparent onRequestClose={handleCancelEdit}>
       <KeyboardAvoidingView style={styles.ModalContainer} behavior={'padding'}>
-        <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
-          <View style={styles.ModalContentContainer}>
-            <View style={styles.ModalContent}>
-              <View style={styles.ModalHeader}>
-                <Text style={styles.ModalTitle}>Add Hand to existing tags</Text>
-              </View>
-              <View style={styles.TagAndNewTagContainer}>
-                <View style={styles.TagsContainer}>
-                  {isLoading
-                    ? (
-                      <LoaderView color={colors.palette.white} />
-                    )
-                    : (
-                      tagsData?.map((tag: Tag, id: number) => (
-                        <CustomTouchableOpacity onPress={() => onTagSelect(tag)} key={id} disabled={tag?.is_internal}>
-                          {selectedTags.includes(tag)
-                            ? (
-                              <View style={styles.TagHolderSelected}>
-                                <Text style={styles.SelectedTagText}>{tag.tag}</Text>
-                                <Entypo name="cross" size={16} style={styles.CrossIcon} />
-                              </View>
-                            )
-                            : (
-                              <View style={styles.TagHolder}>
-                                <Text style={styles.TagText}>{tag.tag}</Text>
-                              </View>
-                            )}
-                        </CustomTouchableOpacity>
-                      ))
-                    )}
-                </View>
-                <View style={styles.NewTagContainer}>
-                  <View style={[styles.NewTagContainerHeader, openInput ? styles.NewTagContainerHeaderOpen : {}]}>
-                    <CustomTouchableOpacity onPress={handleOpenInput} style={styles.touchableContainer}>
-                      <Text style={styles.NewTagHeading}>Create New Tag</Text>
-                      {!openInput && <AddHandTagIcon height={24} width={24} color={isDarkTheme ? colors.palette.white : colors.palette.blue04} />}
-                    </CustomTouchableOpacity>
-                  </View>
-                  {openInput && (
-                    <View>
-                      <TextInput
-                        style={[styles.ModalInput, isInputFocussed && styles.ModalInputFocused]}
-                        maxLength={TAG_LENGTH_LIMIT}
-                        value={newTag}
-                        onChangeText={(text) => {
-                          setNewTag(text)
-                        }}
-                        selectionColor={isDarkTheme ? colors.palette.white : colors.palette.blue04}
-                        onFocus={() => setIsInputFocussed(true)}
-                        onBlur={() => setIsInputFocussed(false)}
-                        placeholder="Enter your tag name"
-                        placeholderTextColor="rgba(100, 102, 104, 0.4)"
-                      />
-                      <View>
-                        <Text style={styles.TagLengthText}>{`${newTag.length}/10`}</Text>
-                      </View>
-                    </View>
+        <TouchableWithoutFeedback onPress={handleCancelEdit}>
+          <View style={styles.Backdrop} />
+        </TouchableWithoutFeedback>
+        <View style={styles.ModalContentContainer}>
+          <View style={styles.ModalContent}>
+            <View style={styles.ModalHeader}>
+              <Text style={styles.ModalTitle}>Add Hand to existing tags</Text>
+            </View>
+            <View style={styles.TagAndNewTagContainer}>
+              <View style={styles.TagsContainer}>
+                {isLoading
+                  ? (
+                    <LoaderView color={colors.palette.black} size="medium" />
+                  )
+                  : (
+                    tagsData?.map((tag: Tag, id: number) => (
+                      <CustomTouchableOpacity onPress={() => onTagSelect(tag)} key={id} disabled={tag?.is_internal}>
+                        {selectedTags.includes(tag)
+                          ? (
+                            <View style={styles.TagHolderSelected}>
+                              <Text style={styles.SelectedTagText}>{tag.tag}</Text>
+                              <Entypo name="cross" size={16} style={styles.CrossIcon} />
+                            </View>
+                          )
+                          : (
+                            <View style={styles.TagHolder}>
+                              <Text style={styles.TagText}>{tag.tag}</Text>
+                            </View>
+                          )}
+                      </CustomTouchableOpacity>
+                    ))
                   )}
+              </View>
+              <View style={styles.NewTagContainer}>
+                <View style={[styles.NewTagContainerHeader, openInput ? styles.NewTagContainerHeaderOpen : {}]}>
+                  <CustomTouchableOpacity onPress={handleOpenInput} style={styles.touchableContainer}>
+                    <Text style={styles.NewTagHeading}>Create New Tag</Text>
+                    {!openInput && (
+                      <AddHandTagIcon height={24} width={24} color={isDarkTheme ? colors.palette.white : colors.palette.blue04} />
+                    )}
+                  </CustomTouchableOpacity>
                 </View>
+                {openInput && (
+                  <View>
+                    <TextInput
+                      style={[styles.ModalInput, isInputFocussed && styles.ModalInputFocused]}
+                      maxLength={TAG_LENGTH_LIMIT}
+                      value={newTag}
+                      onChangeText={(text) => {
+                        setNewTag(text)
+                      }}
+                      placeholder="Enter your tag name"
+                      placeholderTextColor="rgba(100, 102, 104, 0.4)"
+                      selectionColor={isDarkTheme ? colors.palette.white : colors.palette.blue04}
+                      onFocus={() => setIsInputFocussed(true)}
+                      onBlur={() => setIsInputFocussed(false)}
+                      autoFocus={isInputFocussed}
+                    />
+                    <View>
+                      <Text style={styles.TagLengthText}>{`${newTag.length}/10`}</Text>
+                    </View>
+                  </View>
+                )}
               </View>
             </View>
-            <Shadow>
-              <View style={styles.ModalButtonContainer}>
-                <CustomTouchableOpacity style={styles.EditModal} onPress={handleCancelEdit}>
-                  <Text style={styles.BtnCancel}>Cancel</Text>
-                </CustomTouchableOpacity>
-                <CustomTouchableOpacity
-                  style={isButtonDisabled ? styles.disabledModalButton : styles.ModalButton}
-                  onPress={handleSaveTag}
-                  disabled={isButtonDisabled}
-                >
-                  <Text style={isButtonDisabled ? styles.disabledModalButtonText : styles.ModalButtonText}>Save</Text>
-                </CustomTouchableOpacity>
-              </View>
-            </Shadow>
           </View>
-        </TouchableWithoutFeedback>
+          <Shadow>
+            <View style={styles.ModalButtonContainer}>
+              <CustomTouchableOpacity style={styles.EditModal} onPress={handleCancelEdit}>
+                <Text style={styles.BtnCancel}>Cancel</Text>
+              </CustomTouchableOpacity>
+              <CustomTouchableOpacity
+                style={isButtonDisabled ? styles.disabledModalButton : styles.ModalButton}
+                onPress={handleSaveTag}
+                disabled={isButtonDisabled}
+              >
+                <Text style={isButtonDisabled ? styles.disabledModalButtonText : styles.ModalButtonText}>Save</Text>
+              </CustomTouchableOpacity>
+            </View>
+          </Shadow>
+        </View>
       </KeyboardAvoidingView>
     </Modal>
   )

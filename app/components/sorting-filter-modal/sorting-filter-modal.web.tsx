@@ -6,8 +6,14 @@ import { useState, useRef, useEffect } from 'react'
 import deepClone from 'lodash/cloneDeep'
 import { Icon } from '@baazi-games/rn-icomoon'
 import { fonts } from '@poker-shots/theme/fonts'
+import { IFilterStoreType } from '../../store/filter-sorting-store'
 
-export const SortingFilterModal = () => {
+type HomeTourneyFilterModalProps = {
+  filterDetails: IFilterStoreType
+}
+
+export const SortingFilterModal = (props: HomeTourneyFilterModalProps) => {
+  const { filterDetails } = props
   const filterSortingDetails = useFilterSortingStore()
   const [sortingFilterState, setSortingFilterState] = useState(deepClone(filterSortingDetails))
   const [showModal, setShowModal] = useState(false)
@@ -17,7 +23,7 @@ export const SortingFilterModal = () => {
   const containerRef = useRef(null)
 
   const handleToggleModal = () => {
-    setShowModal(prev => !prev)
+    setShowModal((prev) => !prev)
   }
 
   useEffect(() => {
@@ -30,7 +36,7 @@ export const SortingFilterModal = () => {
 
   const updateFilter = (sortBy) => {
     const newSortingFilterState = { ...sortingFilterState, sortBy }
-    sortingFilterState.applyFilter(newSortingFilterState)
+    filterDetails.applyFilter(newSortingFilterState)
     setSortingFilterState(newSortingFilterState)
     handleToggleModal()
   }
@@ -42,9 +48,12 @@ export const SortingFilterModal = () => {
   const getSortByText = () => {
     if (sortingFilterState?.sortBy.includes('Time:')) {
       return sortingFilterState?.sortBy.replace('Time:', '')
-    } else if (sortingFilterState?.sortBy.includes('Winnings:')) {
-      return sortingFilterState?.sortBy.replace('Winnings:', '')
     }
+
+    //  to make label consistent in mobile and desktop
+    // else if (sortingFilterState?.sortBy.includes('Winnings:')) {
+    //   return sortingFilterState?.sortBy.replace('Winnings:', '')
+    // }
     return sortingFilterState?.sortBy
   }
 
@@ -81,19 +90,8 @@ export const SortingFilterModal = () => {
         <div className={classes.modalContainer} ref={modalRef}>
           <ul className={classes.list}>
             {sortByValues.map((value, index) => (
-              <li
-                key={index}
-                className={classes.listItem}
-                onClick={() => handleFilterSelect(value)}
-              >
-                <Text
-                  style={[
-                    { $$css: true, _: classes.filterDropDownText },
-                    { fontFamily: fonts.regular }
-                  ]}
-                >
-                  {value.label}
-                </Text>
+              <li key={index} className={classes.listItem} onClick={() => handleFilterSelect(value)}>
+                <Text style={[{ $$css: true, _: classes.filterDropDownText }, { fontFamily: fonts.regular }]}>{value.label}</Text>
               </li>
             ))}
           </ul>

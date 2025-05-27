@@ -10,16 +10,20 @@ import DraggableFlatList from 'react-native-draggable-flatlist'
 import WebModal from '../../../../components/web-modal'
 import { Device } from '@poker-shots/utils'
 import classes from './reorder-modal.module.css'
-import { GAME_TYPES } from '../../analyse-tagged-hands.props'
+import { useQuery } from '@tanstack/react-query'
+import { AnalyzedTaggedHandsFilterResponse, GAME_TYPES } from '../../analyse-tagged-hands.props'
 
 const isWeb = Device.isWeb
 
+const TAG_LENGTH_LIMIT = 10
+
 export const ReorderModal = (props) => {
-  const { data, closeModal, isFetching = false, selectedGameType } = props
+  const { data, closeModal, selectedGameType } = props
 
   const [isEditModalOpen, setIsEditModalOpen] = useState(false)
   const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false)
   const [isInputFocussed, setIsInputFocussed] = useState(false)
+  const [isSaveEnabled, setIsSaveEnabled] = useState(false)
 
   const queryClient = useQueryClient()
   const [tagState, setTagState] = useState({
@@ -30,11 +34,40 @@ export const ReorderModal = (props) => {
     isDeletingTagLoading: false
   })
 
+  useEffect(() => {
+    const editingTag = tagState.editingTag?.tag
+    const newTag = tagState?.newTagName
+    const enableSave = (editingTag && editingTag.trim() !== newTag.trim()) && (editingTag && newTagName.trim().length >= 0)
+    setIsSaveEnabled(enableSave)
+
+  }, [tagState.editingTag, tagState?.newTagName])
+
+  const fetchAnalyzedTaggedHandsFilters = async (): Promise<AnalyzedTaggedHandsFilterResponse> => {
+    const payload = {
+      user_id: AppConfig.userId,
+      get_all_tags: true,
+      hand_type: selectedGameType === GAME_TYPES.CASH_GAME ? 'cash' : 'tour',
+      is_rival_hand: false
+    }
+    const result = await Api.getAnalyzedTaggedHandsFilters(payload)
+    return result?.msg as AnalyzedTaggedHandsFilterResponse
+  }
+
+  const {
+    data: filtersData,
+    isLoading,
+    isFetching,
+    refetch
+  } = useQuery<AnalyzedTaggedHandsFilterResponse>({
+    queryKey: [`analyzed-tagged-hands-filters-${selectedGameType}`],
+    queryFn: fetchAnalyzedTaggedHandsFilters
+  })
+
   const { editingTag, deletingTag, newTagName, isEditingTagLoading, isDeletingTagLoading } = tagState
   const deletingCount = deletingTag?.hands_count
   const deletingTagName = deletingTag?.tag
 
-  const [draggableData, setDraggableData] = useState(data || [])
+  const [draggableData, setDraggableData] = useState(filtersData || data)
   const [prevData, setPrevData] = useState(data || [])
 
   const handleTagStateUpdate = (updates: Partial<typeof tagState>) => {
@@ -45,9 +78,9 @@ export const ReorderModal = (props) => {
   const onCloseDeleteModal = () => setIsDeleteModalOpen(false)
 
   useEffect(() => {
-    setDraggableData(data || [])
-    setPrevData(data || [])
-  }, [data])
+    setDraggableData(filtersData || data)
+    setPrevData(filtersData || [])
+  }, [filtersData])
 
   const reorderUserTags = async (): Promise<EditTagResponse> => {
     const tagOrderIds = draggableData.map((tag) => tag?.tag_id)
@@ -85,7 +118,7 @@ export const ReorderModal = (props) => {
         user_id: AppConfig.userId,
         tag_id: tagState.editingTag.tag_id,
         hand_type: selectedGameType === GAME_TYPES.CASH_GAME ? 'cash' : 'tour',
-        tag_name: tagState.newTagName
+        tag_name: tagState.newTagName.trim()
       })
       return result?.msg as EditTagResponse
     }
@@ -218,11 +251,7 @@ export const ReorderModal = (props) => {
             }}
             disabled={isInternalTag}
           >
-            {isInternalTag
-              ? null
-              : (
-                <CustomImage source={getImage('edit_icon')} resizeMode="contain" style={styles.TagIcon} />
-              )}
+            {isInternalTag ? null : <CustomImage source={getImage('edit_icon')} resizeMode="contain" style={styles.TagIcon} />}
           </CustomTouchableOpacity>
           <CustomTouchableOpacity
             style={styles.ActionButton}
@@ -232,11 +261,7 @@ export const ReorderModal = (props) => {
             }}
             disabled={isInternalTag}
           >
-            {isInternalTag
-              ? null
-              : (
-                <CustomImage source={getImage('delete_icon')} resizeMode="contain" style={styles.TagIcon} />
-              )}
+            {isInternalTag ? null : <CustomImage source={getImage('delete_icon')} resizeMode="contain" style={styles.TagIcon} />}
           </CustomTouchableOpacity>
           <CustomTouchableOpacity style={styles.DragButton} onPressIn={drag}>
             <SVGS.DragIcon />
@@ -317,20 +342,32 @@ export const ReorderModal = (props) => {
       {isEditModalOpen && (
         <WebModal title="Edit your tag" isOpen={isEditModalOpen} headerStyles={styles.EditExtendedHeader} onClose={onCloseEditModal}>
           <View style={styles.ModalContent}>
-            <TextInput
-              style={[styles.ModalInput, isInputFocussed && { $$css: true, _: classes.modalInputFocused }]}
-              value={newTagName}
-              onChangeText={(text) => handleTagStateUpdate({ newTagName: text })}
-              placeholder="Tag name"
-              onFocus={() => setIsInputFocussed(true)}
-              onBlur={() => setIsInputFocussed(false)}
-            />
+            <View>
+              <TextInput
+                maxLength={TAG_LENGTH_LIMIT}
+                style={[styles.ModalInput, isInputFocussed && { $$css: true, _: classes.modalInputFocused }]}
+                value={newTagName}
+                onChangeText={(text) => handleTagStateUpdate({ newTagName: text })}
+                placeholder="Tag name"
+                onFocus={() => setIsInputFocussed(true)}
+                onBlur={() => setIsInputFocussed(false)}
+              />
+              <View>
+                <Text style={styles.TagLengthText}>{`${newTagName.length}/10`}</Text>
+              </View>
+            </View>
             <View style={styles.ModalButtonContainer}>
               <CustomTouchableOpacity style={styles.EditModal} onPress={onCloseEditModal}>
                 <Text style={styles.BtnCancel}>Cancel</Text>
               </CustomTouchableOpacity>
-              <CustomTouchableOpacity style={styles.ModalButton} onPress={() => handleTagUpdates(editingTag, 'save')}>
-                <Text style={styles.ModalButtonText}>{isEditingTagLoading ? 'Saving tag...' : 'Save'}</Text>
+              <CustomTouchableOpacity
+                disabled={!isSaveEnabled}
+                style={(!isSaveEnabled) ? styles.disabledSaveButton : styles.ModalButton}
+                onPress={() => handleTagUpdates(editingTag, 'save')}
+              >
+                <Text style={!isSaveEnabled ? styles.disabledModalButtonText : styles.ModalButtonText}>
+                  {isEditingTagLoading ? 'Saving tag...' : 'Save'}
+                </Text>
               </CustomTouchableOpacity>
             </View>
           </View>

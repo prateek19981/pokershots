@@ -25,7 +25,7 @@ export const styles = StyleSheet.create({
 
   fullScreenContainer: {
     width: Device.screenHeight - 30,
-    marginTop: 32
+    marginTop: 16
   },
   header: {
     flexDirection: 'row',
@@ -67,7 +67,7 @@ export const styles = StyleSheet.create({
     gap: 20
   },
   extendedBottomSection: {
-    justifyContent: 'flex-end'
+    // justifyContent: 'flex-end'
   },
   buttonGroupContainer: {
     flex: 1,
@@ -78,7 +78,7 @@ export const styles = StyleSheet.create({
   },
   toggleButton: {
     borderWidth: 1,
-    borderColor: colors.palette.grayF1,
+    borderColor: colors.palette.grayBE,
     justifyContent: 'center',
     borderRadius: 8,
     paddingHorizontal: 12,
@@ -94,7 +94,7 @@ export const styles = StyleSheet.create({
   buttonText: {
     color: colors.palette.gre7A7,
     fontSize: 10,
-    fontWeight: '400'
+    fontWeight: '600'
   },
   activeButtonText: {
     fontSize: 10,
@@ -179,5 +179,20 @@ export const styles = StyleSheet.create({
     borderRadius: 8,
     paddingHorizontal: 12,
     paddingVertical: 8
+  },
+
+  peakProfit: {
+    flexDirection: 'row'
+  },
+
+  peakProfitLabel: {
+    color: colors.palette.grey5B5B,
+    fontSize: 14
+  },
+
+  peakProfitValue: {
+    color: colors.palette.black00,
+    fontWeight: '600',
+    fontSize: 14
   }
 })

@@ -1,5 +1,7 @@
 import { colors } from '@poker-shots/theme'
+import { Device } from '@poker-shots/utils'
 import { StyleSheet } from 'react-native'
+import { isWeb } from 'react-native-reanimated/src/reanimated2/PlatformChecker'
 
 export const styles = StyleSheet.create({
   bubbleContainer: {
@@ -16,8 +18,8 @@ export const styles = StyleSheet.create({
   bubble: {
     paddingHorizontal: 16,
     paddingVertical: 8,
-    borderRadius: 12
-    // width: '100%'
+    borderRadius: 12,
+    maxWidth: isWeb() ? '80%' : Device.windowWidth * 0.8
   },
   userBubble: {
     backgroundColor: colors.palette.blue04,
@@ -37,5 +39,8 @@ export const styles = StyleSheet.create({
   },
   botText: {
     color: colors.palette.black
+  },
+  addMinWidth: {
+    minWidth: !isWeb() ? Device.windowWidth * 0.8 : '80%'
   }
 })

@@ -18,12 +18,15 @@ export const FullScreenChart = (props) => {
     tournamentId = '',
     isEvChartData = false,
     isEVchartClicked = false,
+    isBBToggled,
     onClickShrink,
     sessionEndTime,
     graphType,
     tooltipLabelKey
   } = props?.route?.params || {}
   const navigation = useNavigation()
+
+  console.log(graphType, 'GRAPH TYPE from full screen chart')
 
   const onClickExpand = (isExpanded, isEvChart) => {
     setIsExpanded(false)
@@ -46,6 +49,7 @@ export const FullScreenChart = (props) => {
         onHandleExpand={onClickExpand}
         isExpanded={true}
         isEvChartData={isEvChartData}
+        isBBToggled={isBBToggled}
         isEVchartClicked={isEVchartClicked}
         sessionEndTime={sessionEndTime}
         graphType={graphType}

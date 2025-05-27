@@ -13,6 +13,18 @@ export const styles = StyleSheet.create({
     marginTop: 16
   } as ViewStyle,
 
+  row: {
+    marginTop: 16,
+    flexDirection: 'row',
+    alignItems: 'center'
+  },
+  title: {
+    fontSize: 16,
+    fontWeight: '700',
+    color: colors.palette.black00,
+    marginRight: 4
+  },
+
   InfoBoxes: {
     flexDirection: 'column'
   },

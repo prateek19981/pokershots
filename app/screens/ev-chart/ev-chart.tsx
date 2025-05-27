@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react'
-import { View, Text } from 'react-native'
+import { View, Text, FlatList } from 'react-native'
 import { styles } from './ev-chart.styles'
 import {
   ScreenHeader,
@@ -7,7 +7,8 @@ import {
   HomeDetailCard,
   SessionListingCard,
   CustomFlashList,
-  CustomTouchableOpacity
+  CustomTouchableOpacity,
+  EmptyMessage
 } from '@poker-shots/components'
 import { create } from 'zustand'
 import { immer } from 'zustand/middleware/immer'
@@ -121,7 +122,7 @@ interface IEVChart {
 }
 
 export const EvChartsScreen: React.FC<IEVChart> = ({ route }) => {
-  const { isTournament, tournamentSummaryData } = route?.params || {}
+  const { isTournament } = route?.params || {}
   const filterSortingDetails = useFilterSortingStore()
   const navigation = useNavigation<NavigationType>()
   const { filters, setFilterType, playerData, isLoading } = usePokerShotSummaryFilter()
@@ -133,7 +134,8 @@ export const EvChartsScreen: React.FC<IEVChart> = ({ route }) => {
     setIsEVchartClicked(data)
   }
 
-  const onClickExpanded = (value) => {
+  const onClickExpanded = (value, _data, type) => {
+    console.log(value, 'VALUE OF EXPANDED')
     navigation.navigate(ScreensMap.FullScreenChart.name, {
       startDate: filters.startDate,
       endDate: filters.endDate,
@@ -145,7 +147,8 @@ export const EvChartsScreen: React.FC<IEVChart> = ({ route }) => {
       isEvChartData: true,
       onClickShrink,
       sessionEndTime,
-      tooltipLabelKey: 'ev_chart'
+      tooltipLabelKey: 'ev_chart',
+      graphType: type
     })
     setIsExpanded(value)
   }
@@ -170,11 +173,11 @@ export const EvChartsScreen: React.FC<IEVChart> = ({ route }) => {
       start_date: filters.startDate,
       end_date: filters.endDate,
       user_id: AppConfig.userId,
-      from: 0,
-      size: 10,
       sortkey: sortKey,
-      stakes,
-      gameType,
+      from: pageParam,
+      size: 10,
+      buyin_filter: stakes,
+      minigames_type_id: gameType,
       order
     })
 
@@ -207,8 +210,8 @@ export const EvChartsScreen: React.FC<IEVChart> = ({ route }) => {
     queryKey: [`tournament-sessions-${filters.startDate}-${filters.endDate}`, JSON.stringify(filterParams)],
     queryFn: ({ pageParam = 0 }) => fetchTournamentSessions({ pageParam }),
     getNextPageParam: (lastPage, allPages) => {
-      const totalCount = lastPage?.rec_count
-      const nextOffset = allPages?.flatMap((page) => page?.record).length
+      const totalCount = lastPage?.total_records
+      const nextOffset = allPages?.flatMap((page) => page?.records).length
       return nextOffset < totalCount ? nextOffset : undefined
     },
     initialPageParam: 0,
@@ -279,7 +282,11 @@ export const EvChartsScreen: React.FC<IEVChart> = ({ route }) => {
 
   const renderItem = ({ item }: { item: SessionData }): React.ReactElement => (
     <View style={styles.ListComponent}>
-      {!!item && <SessionListingCard data={item} isTournament={isTournament} onItemPresss={onSessionListItemPressed(item, filters)} />}
+      {!item ? (
+        <EmptyMessage message="No Session Found" />
+      ) : (
+        <SessionListingCard data={item} isTournament={isTournament} onItemPresss={onSessionListItemPressed(item, filters)} />
+      )}
     </View>
   )
 
@@ -287,20 +294,32 @@ export const EvChartsScreen: React.FC<IEVChart> = ({ route }) => {
 
   const gameSessionData = useMemo(() => {
     if (isTournament) {
-      return tournamentSessionsList?.pages[0] || []
+      return tournamentSessionsList?.pages?.flatMap((page) => page?.records) || []
     }
     return gameSessionsList?.pages?.flatMap((page) => page?.records) || []
   }, [isTournament, tournamentSessionsList, gameSessionsList])
 
   const totalSessionsCount = useMemo(() => {
     if (isTournament) {
-      return tournamentSessionsList?.pages[0]?.length || 0
+      return tournamentSessionsList?.pages[0]?.total_records || 0
     }
     return gameSessionsList?.pages?.[0]?.sessionCount || 0
   }, [isTournament, tournamentSessionsList, gameSessionsList])
 
   const renderListHeaderComponents = () => (
     <>
+      <View style={styles.container}>
+        <View style={styles.FilterContainer}>
+          <FilterButtonsNew
+            filters={adjustedFilters}
+            filterDetails={filterDetails}
+            showViewAll={false}
+            applyFilter={applyFilter}
+            filterName={GA_FILTER_NAME.PERIOD}
+            screenName={GA_SCREEN_NAMES.EV_CHART}
+          />
+        </View>
+      </View>
       <ProfitLossChart
         startDate={filters.startDate}
         endDate={filters.endDate}
@@ -336,28 +355,24 @@ export const EvChartsScreen: React.FC<IEVChart> = ({ route }) => {
     return (
       <View style={styles.mainContainer}>
         <ScreenHeader title={'EV Chart'} />
-        <View style={styles.container}>
-          <View style={styles.FilterContainer}>
-            <FilterButtonsNew
-              filters={adjustedFilters}
-              filterDetails={filterDetails}
-              showViewAll={false}
-              applyFilter={applyFilter}
-              filterName={GA_FILTER_NAME.PERIOD}
-              screenName={GA_SCREEN_NAMES.EV_CHART}
-            />
-          </View>
-        </View>
-        <CustomFlashList
+        <FlatList
           data={gameSessionData}
           renderItem={renderItem}
-          estimatedItemSize={150}
           keyExtractor={(_, index) => index.toString()}
           ItemSeparatorComponent={renderItemSeperator}
           onEndReached={onEndReachedHandListing}
           contentContainerStyle={styles.FlatListContainer}
           onEndReachedThreshold={0.5}
           nestedScrollEnabled={true}
+          ListEmptyComponent={
+            isLoading ? (
+              <ListShimmerCardLoader />
+            ) : (
+              <View style={styles.EmptyListContainer}>
+                <EmptyMessage message="No Session Found" />
+              </View>
+            )
+          }
           ListHeaderComponent={renderListHeaderComponents}
           ListFooterComponent={renderFooterComponent}
         />
