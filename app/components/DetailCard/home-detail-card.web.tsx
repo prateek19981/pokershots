@@ -59,8 +59,6 @@ export const HomeDetailCard: React.FC<IHomeDetailCardProps> = ({
   isTournament,
   shouldShowInfoIcon
 }) => {
-  console.log('shouldShowInfoIcon', shouldShowInfoIcon)
-
   const styles = makeStyles(shadow)
   const TimePlayedComponent = useMemo(() => {
     const components: ReactElement[] = []
