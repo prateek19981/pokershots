@@ -234,9 +234,7 @@ export const Tooltip: FC<TooltipProps> = memo(
         return (
           <View>
             {withPointer && renderPointer(tooltipStyle.top)}
-            <View onClick={onRequestClose} style={[tooltipStyle, isExpanded && styles.ExpandIconStyle]}>
-              {popover}
-            </View>
+            <View style={[tooltipStyle, isExpanded && styles.ExpandIconStyle]}>{popover}</View>
           </View>
         )
       }
