@@ -50,12 +50,18 @@ export const Tooltip: FC<TooltipProps> = memo(
     const insets = CustomSafeAreaAssets.useSafeAreaInsets()
     const Device = useRef(MainDevice)
 
+    const onRequestClose = (): void => {
+      setIsVisible(false)
+      onClose?.()
+    }
+
     useEffect(() => {
       if (getIsWeb()) {
         Device.current = {
           ...MainDevice,
           screenHeight: Dimensions.get('screen').height,
-          screenWidth: Dimensions.get('screen').width }
+          screenWidth: Dimensions.get('screen').width
+        }
       }
       return
     }, [])
@@ -228,7 +234,9 @@ export const Tooltip: FC<TooltipProps> = memo(
         return (
           <View>
             {withPointer && renderPointer(tooltipStyle.top)}
-            <View style={[tooltipStyle, isExpanded && styles.ExpandIconStyle]}>{popover}</View>
+            <View onClick={onRequestClose} style={[tooltipStyle, isExpanded && styles.ExpandIconStyle]}>
+              {popover}
+            </View>
           </View>
         )
       }
@@ -265,11 +273,6 @@ export const Tooltip: FC<TooltipProps> = memo(
     }
 
     useImperativeHandle(ref, () => ({ toggleTooltip }))
-
-    const onRequestClose = (): void => {
-      setIsVisible(false)
-      onClose?.()
-    }
 
     return (
       <View collapsable={false} ref={renderedElement}>

@@ -12,6 +12,8 @@ export const createGAEvent = (eventName: string, eventParams: any) => {
     }
   }
 
+  // console.log('Ga events has been triggered', gaEventData)
+
   if (Platform.OS === 'web') {
     window.parent?.postMessage(gaEventData)
   } else {
@@ -50,7 +52,13 @@ export const GA_EVENT_NAMES = {
   TAB_CLICKED: 'ps_tab_clicked',
   TOOLTIP_CLICKED: 'ps_tooltip_clicked',
   WEEK_MONTH_TOGGLE_CLICKED: 'ps_week_month_toggle',
-  WINNER_LOOSER_TOGGLE_CLICKED: 'ps_winner_looser_toggle'
+  WINNER_LOOSER_TOGGLE_CLICKED: 'ps_winner_looser_toggle',
+  SENSEI_BUTTON_CLICKED: 'ps_sensei_button_clicked',
+  SENSEI_OPTION_SELECTED: 'ps_sensei_option_selected',
+  SENSEI_TAG_CLICKED: 'ps_sensei_tag_clicked',
+  SENSEI_HANDID_CLICKED: 'ps_sensei_handId_clciked',
+  POKERSHOT_APP_LOADED: 'ps_pokerShot_app_loaded',
+  POKERSHOT_APP_UNLOADED: 'ps_pokerShot_app_unloaded'
 } as const
 
 // Common screen names
@@ -70,7 +78,9 @@ export const GA_SCREEN_NAMES = {
   PREFLOP_RANGE: 'Preflop Ranges',
   SEARCH_OPPONENTS: 'Search Opponents',
   TOURNAMENTS_SESSION_DETAILS: 'Tournaments Session Details',
-  TOURNAMENTS: 'Tournaments'
+  TOURNAMENTS: 'Tournaments',
+  MY_HANDS: 'My Hands',
+  RIVAL_HANDS: 'Rival Hands'
 } as const
 
 export const GA_FILTER_NAME = {

@@ -153,52 +153,6 @@ export const AnalyseTaggedHands = (props) => {
 
   const totalHands = selectedFilter[0] ? analyzedTaggedHandsList?.pages?.[0]?.aggregatedData?.number_of_hands || 0 : 0
 
-  // const renderItem = useCallback(
-  //   (tagsData, isTagsDataLoading) =>
-  //     ({ item, index }): React.ReactElement => {
-  //       const isRivalHand = tabKey === 'rival_hands'
-  //       const isLastItem = index === tagsData.length - 1
-
-  //       if (!item) return <></>
-  //       return (
-  //         <View
-  //           style={
-  //             isLastItem &&
-  //             (!isTagsDataLoading
-  //               ? isRivalHand
-  //                 ? styles.RivalLastItemContainer
-  //                 : styles.LastItemContainer
-  //               : isRivalHand
-  //               ? styles.RivalLastItemContainer
-  //               : undefined)
-  //           }
-  //         >
-  //           {tabKey !== 'rival_hands' ? (
-  //             <HandListingCard
-  //               data={item}
-  //               showHandPlayIcon={true}
-  //               isWeb={isWeb}
-  //               selectedGameType={selectedGameType}
-  //               screenName={GA_SCREEN_NAMES.ANALYSE_TAGGED_HANDS}
-  //             />
-  //           ) : (
-  //             <RivalHandsListingCard
-  //               data={item}
-  //               showHandPlayIcon={true}
-  //               isWeb={isWeb}
-  //               selectedGameType={selectedGameType}
-  //               screenName={GA_SCREEN_NAMES.ANALYSE_TAGGED_HANDS}
-  //               isWinnersSheetVisible={isWinnersSheetVisible}
-  //               setIsWinnersSheetVisible={setIsWinnersSheetVisible}
-  //               handleWinnerData={handleWinnerData}
-  //             />
-  //           )}
-  //         </View>
-  //       )
-  //     },
-  //   [tabKey]
-  // )
-
   const onSortingModalShow = useRef(() => {
     sortingModalRef.current?.show()
     createGAEvent(GA_EVENT_NAMES.SORT_BUTTON_CLICKED, {
