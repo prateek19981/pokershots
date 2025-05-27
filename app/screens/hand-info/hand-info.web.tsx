@@ -76,7 +76,7 @@ export const HandInfo: React.FC<IHandInfo> = (props) => {
               model_type: 'bedrock',
               is_rival_hand: isRival
             }}
-            initialUrl={'/v1/ask-baazi/stream-request'}
+            initialUrl={'/v2/ask-baazi/stream-request'}
             selectedGameType={selectedGameType}
             setShowChatbot={setShowChatbot}
             handInfo={true}

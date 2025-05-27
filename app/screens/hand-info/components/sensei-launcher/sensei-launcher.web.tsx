@@ -43,7 +43,7 @@ export const SenseiLauncher: React.FC<SenseiLauncherProps> = (props) => {
         <View style={[styles.Chatbot, styles.ChatbotHandInfo]}>
           <AskBaaziScreen
             paramsToPass={{ hand_id: handData?.hand_id || handData?.handId, user_id: AppConfig.userId, model_type: 'bedrock', is_rival_hand: isRival }}
-            initialUrl={'/v1/ask-baazi/stream-request'}
+            initialUrl={'/v2/ask-baazi/stream-request'}
             selectedGameType={selectedGameType}
             setShowChatbot={setShowChatbot}
             handInfo={true}
