@@ -216,7 +216,14 @@ export const HandListingCard = (props: HandListingCardProps): JSX.Element => {
         <View style={styles.FlexCardsContainer}>
           {/* My Cards Section */}
           <View style={styles.CardsView}>
-            <View style={{ height: CARD_DIMENSIONS.cardHeight, width: playerCards.length * CARD_DIMENSIONS.cardWidth }}>
+            <View
+              style={{
+                height: CARD_DIMENSIONS.cardHeight,
+                width: playerCards.length * CARD_DIMENSIONS.cardWidth,
+                justifyContent: 'center',
+                alignItems: 'center'
+              }}
+            >
               <OverlapCardHolder
                 cards={[playerCards]}
                 cardHeight={CARD_DIMENSIONS.cardHeight}
@@ -233,7 +240,13 @@ export const HandListingCard = (props: HandListingCardProps): JSX.Element => {
 
           {/* Board Cards Section */}
           <View style={[styles.CardsView, doubleBoardCards.length || tableRitCards.length ? styles.DoubleCardsView : null]}>
-            <View style={{ width: tableCards.length ? tableCards.length * CARD_DIMENSIONS.cardWidth : 5 * CARD_DIMENSIONS.cardWidth }}>
+            <View
+              style={{
+                width: tableCards.length ? tableCards.length * CARD_DIMENSIONS.cardWidth : 5 * CARD_DIMENSIONS.cardWidth,
+                justifyContent: 'center',
+                alignItems: 'center'
+              }}
+            >
               <OverlapCardHolder
                 cards={[tableCards, doubleBoardCards.length ? doubleBoardCards : tableRitCards]}
                 cardHeight={CARD_DIMENSIONS.cardHeight}
