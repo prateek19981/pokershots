@@ -83,7 +83,7 @@ export const HandTaggingModal: React.FC<IHandTaggingModalProps> = (props: IHandT
       hand_id: handId,
       hand_type: isTournament ? 'tour' : 'cash',
       added_tag_ids: selectedTags.map(getSelectedTagIds),
-      ...(newTag && { created_tag: newTag?.trim() })
+      ...(newTag?.trim()?.length > 0 && { created_tag: newTag?.trim() })
     }
     const result = await Api.createUpdateUserTag(payload)
     onUpdateIsEditingTag()
