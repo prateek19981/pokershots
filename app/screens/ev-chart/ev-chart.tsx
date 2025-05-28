@@ -135,7 +135,6 @@ export const EvChartsScreen: React.FC<IEVChart> = ({ route }) => {
   }
 
   const onClickExpanded = (value, _data, type) => {
-    console.log(value, 'VALUE OF EXPANDED')
     navigation.navigate(ScreensMap.FullScreenChart.name, {
       startDate: filters.startDate,
       endDate: filters.endDate,

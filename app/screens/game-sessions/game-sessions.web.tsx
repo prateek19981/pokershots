@@ -154,7 +154,7 @@ interface IGameSessions {
   }
 }
 export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
-  const { isTournament, preFillFilters } = route?.params || {}
+  const { isTournament, preFillFilters, screenNameRef } = route?.params || {}
   const filterSortingDetails = useFilterSortingStore()
   const navigation = useNavigation<NavigationType>()
   const { filters, setFilterType, playerData, tournamentSummaryData, isLoading } = usePokerShotSummaryFilter({
@@ -389,6 +389,10 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
     }
     if ((!isSessionsLoading && hasNextPage) || (!isTournamentSessionsLoading && hasNextTournamentPage)) return <ListShimmerCardLoader />
   }, [hasNextPage, hasNextTournamentPage, isSessionsLoading, isTournamentSessionsLoading])
+
+  useEffect(() => {
+    screenNameRef.current = isTournament ? GA_SCREEN_NAMES.TOURNAMENTS_SESSION_DETAILS : GA_SCREEN_NAMES.CASH_GAME_SESSION_DETAILS
+  }, [isTournament])
 
   return (
     <View style={styles.mainContainer}>

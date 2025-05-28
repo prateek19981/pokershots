@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
 import { AnalyseTaggedHands } from './analyse-tagged-hands'
 import { CustomTouchableOpacity, LoadProgress, ScreenHeader, TagsDetailsItem } from '@poker-shots/components'
@@ -6,7 +6,7 @@ import { styles, getTopTabBarScreenOptions } from './analyse-tagged-hands-wrappe
 import { Text, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { SVGS } from '@poker-shots/assets'
-import { createGAEvent, GA_EVENT_NAMES } from '../../utils/ga-events'
+import { createGAEvent, GA_EVENT_NAMES, GA_SCREEN_NAMES } from '../../utils/ga-events'
 import { colors, fonts } from '@poker-shots/theme'
 import { AnalyseTaggedHandsStatic } from './analyse-tagged-hands.props'
 import { ScreensMap } from '@poker-shots/constants'
@@ -29,6 +29,7 @@ interface AnalyseTaggedHandsWrapperProps {
 }
 
 export const AnalyseTaggedHandsWrapper = (props: AnalyseTaggedHandsWrapperProps) => {
+  const { screenNameRef } = props?.route?.params || {}
   const { isLoading = false, screenName = '' } = props
   const topTabBarScreenOptions = getTopTabBarScreenOptions(false, tabs, fonts)
   const [selectedGameType, setSelectedGameType] = useState('cashgame')
@@ -54,6 +55,10 @@ export const AnalyseTaggedHandsWrapper = (props: AnalyseTaggedHandsWrapperProps)
       <SVGS.EditIcon />
     </CustomTouchableOpacity>
   )
+
+  useEffect(() => {
+    screenNameRef.current = activeTab === 'my_hands' ? GA_SCREEN_NAMES.MY_HANDS : GA_SCREEN_NAMES.RIVAL_HANDS
+  }, [activeTab])
 
   const handleHandsData = (currentData) => {
     setHandsData(currentData)

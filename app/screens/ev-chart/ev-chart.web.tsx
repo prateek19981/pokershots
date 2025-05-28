@@ -392,6 +392,15 @@ export const EvChartsScreen: React.FC<IEVChart> = ({ route }) => {
         stickyHeaderIndices={[1]}
         nestedScrollEnabled={true}
         ListFooterComponent={renderFooterComponent}
+        ListEmptyComponent={
+          isLoading ? (
+            <ListShimmerCardLoader />
+          ) : (
+            <View style={styles.EmptyListContainer}>
+              <EmptyMessage message="No Session Found" />
+            </View>
+          )
+        }
       />
     </View>
   )

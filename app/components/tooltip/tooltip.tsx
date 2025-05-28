@@ -55,7 +55,8 @@ export const Tooltip: FC<TooltipProps> = memo(
         Device.current = {
           ...MainDevice,
           screenHeight: Dimensions.get('screen').height,
-          screenWidth: Dimensions.get('screen').width }
+          screenWidth: Dimensions.get('screen').width
+        }
       }
       return
     }, [])

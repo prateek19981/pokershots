@@ -110,8 +110,10 @@ export const SessionDetails: React.FC = () => {
     end_date,
     sessionEndTime,
     tounamentSessionId,
-    tounamentSessionData
+    tounamentSessionData,
+    screenNameRef
   } = route.params || {}
+
   const [isExpanded, setIsExpanded] = useState(false)
   const [bookMarkedHandId, setBookMarkedHandId] = useState<string>('')
   const [errorMessage, setErrorMessage] = useState('')
@@ -509,6 +511,10 @@ export const SessionDetails: React.FC = () => {
     setIsScrolled(scrollY > 0)
   }
 
+  useEffect(() => {
+    screenNameRef.current = isTournament ? 'Tournament Details' : 'Sessions Details'
+  }, [])
+
   return (
     <>
       {/* CAUTION: maxHeight 60 below is also used to position sensei launcher in sensei-launcher.web.tsx */}
@@ -524,6 +530,7 @@ export const SessionDetails: React.FC = () => {
         info={{ handData: { ...handData }, selectedGameType }}
         selectedSortCategory={selectedSortCategory}
         screenName={screenName}
+        screenNameRef={screenNameRef}
       />
       <WebModal title="Edit/Reorder Tags" isOpen={isModalOpen} headerStyles={styles.ExtendedHeader} onClose={closeModal}>
         <ReorderModal data={tagsData} closeModal={closeModal} isFetching={isFetching} selectedGameType={selectedGameType} />

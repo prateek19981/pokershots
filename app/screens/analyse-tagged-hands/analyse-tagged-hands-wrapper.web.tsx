@@ -41,6 +41,7 @@ interface AnalyseTaggedHandsWrapperProps {
 }
 
 export const AnalyseTaggedHandsWrapper = (props: AnalyseTaggedHandsWrapperProps) => {
+  const { screenNameRef } = props?.route?.params || {}
   const { isLoading = false, screenName = '' } = props
   const topTabBarScreenOptions = getTopTabBarScreenOptions(false, tabs, fonts)
   const [selectedGameType, setSelectedGameType] = useState('cashgame')
@@ -74,6 +75,10 @@ export const AnalyseTaggedHandsWrapper = (props: AnalyseTaggedHandsWrapperProps)
   useEffect(() => {
     window.updateIsInSidebarBackdrop(isWinnersSheetVisible)
   }, [isWinnersSheetVisible])
+
+  useEffect(() => {
+    screenNameRef.current = activeTab === ANALYSED_TAG_HAND_TABS.RIVAL_HANDS ? GA_SCREEN_NAMES.RIVAL_HANDS : GA_SCREEN_NAMES.MY_HANDS
+  }, [activeTab])
 
   const onClickHandId = (handId) => {
     setHandId(handId)
@@ -220,7 +225,7 @@ export const AnalyseTaggedHandsWrapper = (props: AnalyseTaggedHandsWrapperProps)
             errorMessage={errorMessage}
           />
         </WebModal>
-        <SenseiLauncher {...senseiParams} />
+        <SenseiLauncher {...senseiParams} screenNameRef={screenNameRef} />
       </View>
     </>
   )
