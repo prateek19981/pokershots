@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useEffect, useState } from 'react'
 import { View, Dimensions, Text } from 'react-native'
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
 import { colors } from '../../theme'
@@ -54,7 +54,12 @@ interface FAQScreenProps {
 
 export const FAQScreen = (props: FAQScreenProps) => {
   const topTabBarScreenOptions = tabOptions(colors, false)
-  const { tabName } = props.route?.params || {}
+  const { tabName, screenNameRef } = props.route?.params || {}
+  const [selectedTab, setSelectedTab] = useState(tabName || FAQ_TABS.faq.name)
+
+  useEffect(() => {
+    screenNameRef.current = selectedTab
+  }, [selectedTab])
 
   return (
     <View style={styles.MainContainer}>
@@ -80,6 +85,7 @@ export const FAQScreen = (props: FAQScreenProps) => {
                   tabValue: name,
                   screenName: GA_SCREEN_NAMES.FAQ
                 })
+                setSelectedTab(name)
               }
             }}
           >

@@ -9,6 +9,7 @@ import { PlayerStatsCard } from './player-stats-card/player-stats-card'
 import WebSwitch from '../webSwitch'
 import { createGAEvent, GA_EVENT_NAMES, GA_FILTER_NAME, GA_SCREEN_NAMES } from '../../utils/ga-events'
 import classes from './opponents.module.css'
+import { EmptyMessage } from '../empty-message'
 
 export const Opponents = () => {
   const [toggleValue, setToggleValue] = useState(true)
@@ -104,9 +105,15 @@ export const Opponents = () => {
       <View style={[webStyles.CompareHeader, { $$css: true, _: classes.shadow }]}>{renderToggleComponent()}</View>
       <View style={webStyles.Container}>
         <View>
-          {listHeaderComponent()}
+          {opponentCount > 0 && chartData?.length > 0 ? listHeaderComponent() : null}
           <View style={webStyles.ListContainer}>
-            {chartData?.length && chartData.map((item, index) => renderComponent({ item, index }))}
+            {opponentCount > 0 && chartData?.length > 0 ? (
+              chartData.map((item, index) => renderComponent({ item, index }))
+            ) : (
+              <View style={{ paddingBottom: 16, marginBottom: 16 }}>
+                <EmptyMessage message="No Data Available" />
+              </View>
+            )}
           </View>
         </View>
       </View>

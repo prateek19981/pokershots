@@ -25,7 +25,7 @@ interface SenseiLauncherProps {
 }
 
 export const SenseiLauncher: React.FC<SenseiLauncherProps> = (props) => {
-  const { route = null, info = null, screenName = '', isRival } = props
+  const { route = null, info = null, screenName = '', isRival, screenNameRef } = props
   const { handData, selectedGameType, isRedirectFromBanner = false } = route?.params || info || {}
   const { showChatbot, setShowChatbot } = useChatbotStore()
   const [showChatbot2, setShowChatbot2] = useState(false)
@@ -36,13 +36,24 @@ export const SenseiLauncher: React.FC<SenseiLauncherProps> = (props) => {
     <View>
       {!showChatbot2 && (
         <View style={helpBtnStyle}>
-          <FloatingHelpButton marginBottom={0} screenName={screenName} setShowChatbotHandInfo={setShowChatbot2} handInfo={true} />
+          <FloatingHelpButton
+            marginBottom={0}
+            screenName={screenName}
+            setShowChatbotHandInfo={setShowChatbot2}
+            handInfo={true}
+            screenNameRef={screenNameRef}
+          />
         </View>
       )}
       {showChatbot2 && (
         <View style={[styles.Chatbot, styles.ChatbotHandInfo]}>
           <AskBaaziScreen
-            paramsToPass={{ hand_id: handData?.hand_id || handData?.handId, user_id: AppConfig.userId, model_type: 'bedrock', is_rival_hand: isRival }}
+            paramsToPass={{
+              hand_id: handData?.hand_id || handData?.handId,
+              user_id: AppConfig.userId,
+              model_type: 'bedrock',
+              is_rival_hand: isRival
+            }}
             initialUrl={'/v2/ask-baazi/stream-request'}
             selectedGameType={selectedGameType}
             setShowChatbot={setShowChatbot}

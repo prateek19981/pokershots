@@ -21,6 +21,8 @@ import { AppConfig } from '@poker-shots/services'
 import LottieView from 'lottie-react-native'
 import { IconHeader } from '../../components/icon-header'
 import PlatformLottieView from '../../components/platform-aware-lottie/PlatformLottie.tsx'
+import { GA_EVENT_NAMES } from '../../utils/ga-events.ts'
+import { createGAEvent } from '../../utils/ga-events.ts'
 
 interface Props {
   route?: ObjectType
@@ -32,6 +34,7 @@ interface Props {
   setShowChatbot2?: (p0: boolean) => void
   handInfo?: boolean
   setShowChatbotHandInfo?: (p0: boolean) => void
+  screenNameRef?: any
 }
 
 let i = 0
@@ -44,10 +47,12 @@ export const AskBaaziScreen: React.FC<Props> = ({
   setShowChatbot = () => {},
   setShowChatbot2 = () => {},
   handInfo = false,
-  setShowChatbotHandInfo = () => {}
+  setShowChatbotHandInfo = () => {},
+  screenNameRef
 }) => {
   const navigation = useNavigation()
-  const { query = {} } = route?.params ?? {}
+  const { query = {}, screenNameRef: mobileScreenNameRef } = route?.params ?? {}
+
   const { intentParams, selectedGameType: gametype } = query
 
   const { messages, handleSend } = useChatComs()
@@ -110,6 +115,22 @@ export const AskBaaziScreen: React.FC<Props> = ({
       setSelectedTag,
       selectedGameType: selectedGameType || gametype
     })
+    if (item.tag) {
+      createGAEvent(GA_EVENT_NAMES.SENSEI_TAG_CLICKED, {
+        senseiOptionSelectedValue: item.title,
+        screenName: screenNameRef?.current || mobileScreenNameRef?.cuurent
+      })
+    } else if (item.handId) {
+      createGAEvent(GA_EVENT_NAMES.SENSEI_HANDID_CLICKED, {
+        senseiOptionSelectedValue: item.handId,
+        screenName: screenNameRef?.current || mobileScreenNameRef?.current
+      })
+    } else {
+      createGAEvent(GA_EVENT_NAMES.SENSEI_OPTION_SELECTED, {
+        senseiOptionSelectedValue: item.title,
+        screenName: screenNameRef?.current || mobileScreenNameRef?.current
+      })
+    }
     setShowChatbotHandHistoryModal(false)
     i++
   }
@@ -170,23 +191,21 @@ export const AskBaaziScreen: React.FC<Props> = ({
           </CustomTouchableOpacity>
           {!handInfo && (
             <>
-              <View style={{ 
-                width: '100%', 
-                borderBottomLeftRadius: 30,
-                borderBottomRightRadius: 30,
-                overflow: 'hidden'
-              }}>
-                <ImageBackground 
-                  source={getImage('sensei_banner')} 
-                  style={styles.background} 
+              <View
+                style={{
+                  width: '100%',
+                  borderBottomLeftRadius: 30,
+                  borderBottomRightRadius: 30,
+                  overflow: 'hidden'
+                }}
+              >
+                <ImageBackground
+                  source={getImage('sensei_banner')}
+                  style={styles.background}
                   resizeMode="cover"
                   imageStyle={{ borderBottomLeftRadius: 30, borderBottomRightRadius: 30 }}
                 >
-                  <ImageBackground 
-                    source={getImage('sensei_circles')} 
-                    style={styles.circles} 
-                    resizeMode="contain"
-                  >
+                  <ImageBackground source={getImage('sensei_circles')} style={styles.circles} resizeMode="contain">
                     <PlatformLottieView
                       source={require('../../assets/animations/sensei.json')}
                       autoPlay

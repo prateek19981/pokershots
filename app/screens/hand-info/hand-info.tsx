@@ -36,13 +36,14 @@ interface IHandInfo {
 
 export const HandInfo: React.FC<IHandInfo> = (props) => {
   const { route = null, info = null, screenName = '' } = props
-  const { handData, selectedGameType, isTournament, isRival } = route?.params || info || {}
+  const { handData, selectedGameType, isTournament, isRival, screenNameRef: mobileScreenNameRef } = route?.params || info || {}
 
   const [replayerData, setReplayerData] = useState({})
   const [fetchingReplayerData, setFetchingReplayerData] = useState(false)
   const [editingTag, setEditingTag] = useState(false)
   const [errorMessage, setErrorMessage] = useState('')
   const [isTagCreationErrorModalVisible, setIsTagCreationErrorModalVisible] = useState(false)
+  const [activeTab, setActiveTab] = useState('Summary')
   const fetchHandInfoDetails = async (): Promise<HandInfoDetailsResponse> => {
     const result = await Api.getHandInfoDetails({
       hand_id: handData?.handId || handData?.hand_id,
@@ -126,7 +127,7 @@ export const HandInfo: React.FC<IHandInfo> = (props) => {
   }
 
   const onAskBaaziBtnPress = () => {
-    createGAEvent(GA_EVENT_NAMES.ASK_BAAZI_BUTTON_CLICKED, { screenName: screenName || route?.params?.screenName })
+    createGAEvent(GA_EVENT_NAMES.SENSEI_BUTTON_CLICKED, { screenName: screenName || route?.params?.screenName || activeTab })
     navigation.navigate(ScreensMap.AskBaaziScreen.name, {
       query: {
         data: 'analyse hand',
@@ -149,7 +150,12 @@ export const HandInfo: React.FC<IHandInfo> = (props) => {
   return (
     <View style={styles.Container}>
       <ScreenHeader title={'Hand Info'} rightComponent={<ScreenHeaderRightComponent />} />
-      <HandInfoNavigator tagsDetails={tagsDetails} handInfoDetails={data?.[0]} screenName={screenName || route?.params?.screenName} />
+      <HandInfoNavigator
+        tagsDetails={tagsDetails}
+        handInfoDetails={data?.[0]}
+        screenName={screenName || route?.params?.screenName}
+        setActiveTab={setActiveTab}
+      />
       {/** Footer */}
       <View style={styles.HandInfoFooter}>
         <CustomTouchableOpacity style={styles.Button} onPress={onAskBaaziBtnPress}>

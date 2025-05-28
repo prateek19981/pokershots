@@ -21,10 +21,11 @@ interface HandInfoNavigatorProps {
   isLoading?: boolean
   tagsDetails?: Array<TagsDetailsItem>
   screenName?: string
+  setActiveTab?: (tab: string) => void
 }
 
 export const HandInfoNavigator = (props: HandInfoNavigatorProps) => {
-  const { isLoading = false, screenName = '' } = props
+  const { isLoading = false, screenName = '', setActiveTab } = props
   const topTabBarScreenOptions = getTopTabBarScreenOptions(false, tabs, fonts)
 
   return (
@@ -46,6 +47,7 @@ export const HandInfoNavigator = (props: HandInfoNavigatorProps) => {
           listeners={{
             tabPress: (e) => {
               createGAEvent(GA_EVENT_NAMES.HAND_ID_INFO_TAB_CLICKED, { tabValue: name, screenName })
+              setActiveTab(name)
             }
           }}
         >
