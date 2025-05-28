@@ -11,6 +11,8 @@ import { LinearGradient } from 'expo-linear-gradient'
 
 import { styles } from './screen-header.styles'
 import { CustomTouchableOpacity } from '../custom-touchable-opacity'
+import { GA_EVENT_NAMES } from '../../utils/ga-events'
+import { createGAEvent } from '../../utils/ga-events'
 
 export interface ScreenHeaderProps extends HeaderProps {
   title?: string
@@ -27,6 +29,7 @@ export interface ScreenHeaderProps extends HeaderProps {
   linearGradientProps?: object
   titleIcon?: string
   statusBarProps?: StatusBarProps
+  isHomeComponent?: boolean
 }
 
 const DefaultStatusBarProps: StatusBarProps = {
@@ -50,14 +53,17 @@ const BackButtonComponent = ({ backButtonColor, onBackButtonPress, isModal }) =>
 )
 
 const HeaderLeftComponent = (props: any) => {
-  const { showBackButton = true, backButtonColor = colors.headerTitleColor, onBackButtonPress, isModal } = props
+  const { showBackButton = true, backButtonColor = colors.headerTitleColor, onBackButtonPress, isModal, isHomeComponent = false } = props
   const navigation = useNavigation()
 
-  return (
-    showBackButton && (
-      <BackButtonComponent backButtonColor={backButtonColor} onBackButtonPress={onBackButtonPress || navigation.goBack} isModal={isModal} />
-    )
-  )
+  const backNavigation = () => {
+    if (isHomeComponent) {
+      createGAEvent(GA_EVENT_NAMES.POKERSHOT_APP_UNLOADED, { screenName: 'PokerShotHome' })
+    }
+    onBackButtonPress || navigation.goBack()
+  }
+
+  return showBackButton && <BackButtonComponent backButtonColor={backButtonColor} onBackButtonPress={backNavigation} isModal={isModal} />
 }
 
 const HeaderRightComponent = ({ rightComponent }) => <View style={styles.ContainerRight}>{rightComponent as ReactNode}</View>
@@ -96,7 +102,8 @@ const ScreenHeaderComponent: React.FunctionComponent<ScreenHeaderProps> = (props
     statusBarProps = DefaultStatusBarProps,
     handInfo = false,
     onBackButtonPress = () => {},
-    isSenseiHeader = false
+    isSenseiHeader = false,
+    isHomeComponent = false
   } = props
 
   return (

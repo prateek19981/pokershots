@@ -46,7 +46,7 @@ export const usePokerShotHomeStore = create<PokerShotHomeStore>()(
 )
 
 export const PokerShotsHomeNavigator = (props) => {
-  const { tabs, tabName, onTabChanged, screenNameRef } = props
+  const { tabs, tabName, onTabChanged, screenNameRef = { current: '' } } = props
   const navigation = useNavigation()
   const topTabBarScreenOptions = tabOptions(colors, false)
   const { selectedTab, setSelectedTab } = usePokerShotHomeStore()
@@ -57,7 +57,10 @@ export const PokerShotsHomeNavigator = (props) => {
       navigation.navigate(tabName)
     }
     const screenSelected = selectedTab === 'CASH_GAME' ? 'CashGame' : 'Tournaments'
-    screenNameRef.current = screenSelected
+
+    if (screenNameRef && typeof screenNameRef === 'object') {
+      screenNameRef.current = screenSelected
+    }
   }, [tabName, navigation, selectedTab])
 
   const handleTabChange = useCallback(
