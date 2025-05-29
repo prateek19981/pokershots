@@ -27,7 +27,7 @@ export const OverViewHeader = (props) => {
           <SVGS.HeaderRightIcon height={16} width={16} />
         </div>
       </View>
-      <View id="right" style={[{ $$css: true, _: classes.right }, { fontFamily: fonts.bold }]}>
+      <View id="right" style={[{ $$css: true, _: classes.right }, { fontFamily: fonts.regular }]}>
         <div id="img">
           <img src={profilePicture.uri} width={32} height={32} />
         </div>
