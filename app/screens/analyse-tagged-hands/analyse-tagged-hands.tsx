@@ -302,6 +302,7 @@ export const AnalyseTaggedHands = (props) => {
   }
 
   const onFilterChange = (filter: string[]) => {
+    setSelectedSortCategory(SORT_CATEGORIES.LATEST_TO_OLDEST)
     createGAEvent(GA_EVENT_NAMES.BUTTON_CLICKED, {
       filterName: GA_FILTER_NAME.ANALYSE_TAGGED_HANDS_FILTER,
       filterValue: filter.join(', '),
