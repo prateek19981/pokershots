@@ -37,7 +37,7 @@ export const ReorderModal = (props) => {
   useEffect(() => {
     const editingTag = tagState.editingTag?.tag
     const newTag = tagState?.newTagName
-    const enableSave = (editingTag && editingTag.trim() !== newTag.trim()) && (editingTag && newTagName.trim().length >= 0)
+    const enableSave = (editingTag && editingTag.trim() !== newTag.trim()) && (editingTag && newTagName.trim().length > 0)
     setIsSaveEnabled(enableSave)
 
   }, [tagState.editingTag, tagState?.newTagName])
