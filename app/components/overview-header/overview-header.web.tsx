@@ -14,7 +14,7 @@ export const OverViewHeader = (props) => {
       <View
         id="left"
         style={[{ $$css: true, _: classes.left }, { fontFamily: fonts.regular }]}
-        onClick={() => openCareerPageForWeb({ opponentUserId: user_id })}
+        onClick={() => openCareerPageForWeb({ userId: user_id })}
       >
         <div className={classes.poy}>
           <div className={classes.poyTitle}>
