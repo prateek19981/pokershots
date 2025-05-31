@@ -299,7 +299,7 @@ export const getPokerShotStack = (PokerStack, screenNameRef = { current: '' }): 
   )
 }
 
-export const AppNavigator = ({ initPokerStack, showSensei = true, screenNameRef }) => {
+export const AppNavigator = ({ initPokerStack, showSensei = true, screenNameRef = { current: '' } }) => {
   const navigation = useNavigation()
   const { showChatbot, setShowChatbot } = useChatbotStore()
   const [screenName, setScreenName] = useState('')
