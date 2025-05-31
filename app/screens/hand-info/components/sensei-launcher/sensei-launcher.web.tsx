@@ -1,5 +1,5 @@
 // this file is created from hand-info.web.tsx to extract sensei launcher out
-import React, { useState } from 'react'
+import React, { MouseEvent, useCallback, useEffect, useRef, useState } from 'react'
 import { View } from 'react-native'
 import { styles } from './sensei-launcher.styles'
 import { AppConfig } from '@poker-shots/services'
@@ -30,6 +30,23 @@ export const SenseiLauncher: React.FC<SenseiLauncherProps> = (props) => {
   const { showChatbot, setShowChatbot } = useChatbotStore()
   const [showChatbot2, setShowChatbot2] = useState(false)
 
+  const chatbotRef = useRef(null)
+
+  const handleClickOutside = useCallback((event: MouseEvent) => {
+    if (chatbotRef.current && !chatbotRef.current.contains(event.target as Node)) {
+      setShowChatbot2(false)
+    }
+  }, [])
+
+  useEffect(() => {
+    if (showChatbot2) {
+      document.addEventListener('mousedown', handleClickOutside)
+    }
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside)
+    }
+  }, [showChatbot2, handleClickOutside])
+
   // 60 is session details header height to offset the launcher and 40 is bottom spacing.
   const helpBtnStyle = { position: 'fixed', bottom: 60 + 40, right: 20, zIndex: 9999 }
   return (
@@ -46,7 +63,7 @@ export const SenseiLauncher: React.FC<SenseiLauncherProps> = (props) => {
         </View>
       )}
       {showChatbot2 && (
-        <View style={[styles.Chatbot, styles.ChatbotHandInfo]}>
+        <View ref={chatbotRef} style={[styles.Chatbot, styles.ChatbotHandInfo]}>
           <AskBaaziScreen
             paramsToPass={{
               hand_id: handData?.hand_id || handData?.handId,
