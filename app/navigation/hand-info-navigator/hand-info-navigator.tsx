@@ -47,7 +47,7 @@ export const HandInfoNavigator = (props: HandInfoNavigatorProps) => {
           listeners={{
             tabPress: (e) => {
               createGAEvent(GA_EVENT_NAMES.HAND_ID_INFO_TAB_CLICKED, { tabValue: name, screenName })
-              setActiveTab(name)
+              setActiveTab?.(name)
             }
           }}
         >
