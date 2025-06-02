@@ -24,7 +24,6 @@ import {
 import { styles } from './sidebar.styles'
 import { createGAEvent, GA_EVENT_NAMES } from '../../utils/ga-events'
 import { getScreenName } from './utils'
-import { current } from 'immer'
 
 interface SidebarProps {
   preSelectedItem?: string
