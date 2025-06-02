@@ -14,6 +14,7 @@ export interface SidebarSection {
   IconComponent?: React.FC<any>
   items?: SidebarItem[]
   navigationParams?: { screen: string; params?: { tabName?: string } }
+  isLastItem: boolean
 }
 
 export const DEFAULT_SCREEN: SidebarItem = {
@@ -45,7 +46,8 @@ export const SIDEBAR_MENU_ITEMS: SidebarSection[] = [
         IconComponent: SVGS.SearchOpponentsIcon,
         navigationParams: { screen: 'SearchAndCompare' }
       }
-    ]
+    ],
+    isLastItem: false
   },
   {
     section: 'Study Zone',
@@ -67,11 +69,13 @@ export const SIDEBAR_MENU_ITEMS: SidebarSection[] = [
         IconComponent: SVGS.OddsCalculatorIcon,
         navigationParams: { screen: 'OddsCalculator' }
       }
-    ]
+    ],
+    isLastItem: false
   },
   {
     section: 'FAQ’s',
     IconComponent: SVGS.Faq,
-    navigationParams: { screen: 'FAQScreen', params: { tabName: 'faq' } }
+    navigationParams: { screen: 'FAQScreen', params: { tabName: 'faq' } },
+    isLastItem: true
   }
 ]
