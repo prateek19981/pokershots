@@ -36,7 +36,7 @@ export const PlayerStatsCard = (props: PlayerStatsCardProps) => {
   const handleCareerClick = useCallback((e: any) => {
     e.preventDefault()
     e.stopPropagation()
-    openCareerPageForWeb()
+    openCareerPageForWeb({ userId: opponentUserId })
   }, [])
 
   const navigateToGameCareer = () => {

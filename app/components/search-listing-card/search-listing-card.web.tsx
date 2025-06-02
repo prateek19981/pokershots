@@ -40,7 +40,7 @@ const ListingCard = ({ data }: { data: SearchListingProps }): JSX.Element => {
       cardName: GA_FILTER_NAME.YOUR_OPPONENT_CARD,
       screenName: GA_SCREEN_NAMES.SEARCH_OPPONENTS
     })
-    openCareerPageForWeb()
+    openCareerPageForWeb({ userId: user_id })
   }
 
   const renderRank = useCallback((rank) => {
@@ -54,9 +54,7 @@ const ListingCard = ({ data }: { data: SearchListingProps }): JSX.Element => {
     }
     return (
       <View style={styles.TopRanks}>
-        <Text style={styles.Rank}>
-          {rank}
-        </Text>
+        <Text style={styles.Rank}>{rank}</Text>
       </View>
     )
   }, [])
