@@ -1,4 +1,4 @@
-import React, { useState, useRef, FC, useMemo } from 'react'
+import React, { useState, useRef, FC, useMemo, useEffect } from 'react'
 import { View } from 'react-native'
 import { ProfileHeader, LoaderView, NetworkError } from '@poker-shots/components'
 import { getAvatarImage, getImage, SVGS } from '@poker-shots/assets'
@@ -12,6 +12,7 @@ import { getIsWeb } from '@poker-shots/utils'
 import OverViewHeader from '../../components/overview-header'
 import { useSharedValue } from 'react-native-reanimated'
 import { sections } from './constants'
+import { createGAEvent, GA_EVENT_NAMES } from '../../utils/ga-events'
 
 interface PokerShotsHomeProps {
   route: any
