@@ -30,6 +30,8 @@ export const AllAvatarImages = [
   'image_avatar_26',
   'image_avatar_27',
   'image_avatar_28',
+  'image_avatar_29',
+  'image_avatar_30',
   'tutorial_image_avatar_101',
   'tutorial_image_avatar_102',
   'tutorial_image_avatar_103',
@@ -44,7 +46,13 @@ export const AllAvatarImages = [
   'image_avatar_1007',
   'image_avatar_1008',
   'image_avatar_1009',
-  'image_avatar_1010'
+  'image_avatar_1010',
+  'image_avatar_2001',
+  'image_avatar_2002',
+  'image_avatar_2003',
+  'image_avatar_2004',
+  'image_avatar_2005',
+  'image_avatar_2006'
 ] as const
 export type AvatarImageType = (typeof AllAvatarImages)[number]
 export const isValidAvatarImageType = (x: any): x is AvatarImageType => AllAvatarImages.includes(x)
@@ -111,6 +119,10 @@ const getAvatarResource = (key: AvatarImageType): CustomImageSourceType | null =
       return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/avatar-27.webp`)
     case 'image_avatar_28':
       return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/avatar-28.webp`)
+    case 'image_avatar_29':
+      return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/avatar-29.webp`)
+    case 'image_avatar_30':
+      return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/avatar-30.webp`)
     case 'tutorial_image_avatar_101':
       return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/tutorial_image_avatar_101.webp`)
     case 'tutorial_image_avatar_102':
@@ -141,6 +153,18 @@ const getAvatarResource = (key: AvatarImageType): CustomImageSourceType | null =
       return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/avatar-1009.webp`)
     case 'image_avatar_1010':
       return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/avatar-1010.webp`)
+    case 'image_avatar_2001':
+      return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/avatar-2001.webp`)
+    case 'image_avatar_2002':
+      return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/avatar-2002.webp`)
+    case 'image_avatar_2003':
+      return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/avatar-2003.webp`)
+    case 'image_avatar_2004':
+      return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/avatar-2004.webp`)
+    case 'image_avatar_2005':
+      return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/avatar-2005.webp`)
+    case 'image_avatar_2006':
+      return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/avatar-2006.webp`)
 
     default:
       return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/avatar-1.webp`)
