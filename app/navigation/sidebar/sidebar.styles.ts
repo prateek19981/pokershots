@@ -6,7 +6,6 @@ const { height } = Dimensions.get('window')
 
 export const styles = StyleSheet.create({
   sidebarContainer: {
-    // width: '100%',
     flex: 1,
     flexDirection: 'row',
     maxWidth: 304,
@@ -107,6 +106,10 @@ export const styles = StyleSheet.create({
   textContainer: {
     flexDirection: 'row'
   },
+
+  LastItem: {
+    paddingBottom: 7
+  },
   submenuContainer: {
     backgroundColor: colors.palette.blueF4,
     gap: 12,
@@ -127,5 +130,10 @@ export const styles = StyleSheet.create({
   },
   menuItemsContainer: {
     gap: 16
+  },
+  padBottom: {
+    // paddingBottom: 20,
+    // border: '1px solid red'
+    // marginBottom: 10
   }
 })

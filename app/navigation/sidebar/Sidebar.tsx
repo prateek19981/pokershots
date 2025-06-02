@@ -24,6 +24,7 @@ import {
 import { styles } from './sidebar.styles'
 import { createGAEvent, GA_EVENT_NAMES } from '../../utils/ga-events'
 import { getScreenName } from './utils'
+import { current } from 'immer'
 
 interface SidebarProps {
   preSelectedItem?: string
@@ -32,7 +33,7 @@ interface SidebarProps {
 }
 
 const Sidebar: React.FC<SidebarProps> = (props) => {
-  const { screenNameRef } = props
+  const { screenNameRef = { current: '' } } = props
 
   const navigation = useNavigation()
   const [expanded, setExpanded] = useState<Record<string, boolean>>({ [DEFAULT_SCREEN.section]: false, ...props.preExpanded })
@@ -71,12 +72,12 @@ const Sidebar: React.FC<SidebarProps> = (props) => {
 
   return (
     <View style={[styles.sidebarContainer, isInBackdrop ? { zIndex: 0 } : { zIndex: 9999 }]}>
-      <ScrollView contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
+      <View style={styles.scrollContent}>
         <View style={styles.logoContainer}>
           <SVGS.PokerShots style={styles.logo} />
           <Text style={styles.logoText}>PokerShots</Text>
         </View>
-        <View style={styles.menuItemsContainer}>
+        <ScrollView style={styles.menuItemsContainer}>
           {SIDEBAR_MENU_ITEMS.map((section: SidebarSection, index) => {
             const { isExpandable, isExpanded, isSectionActive, isExpandedSectionItemSelected } = getSectionState(
               section,
@@ -86,7 +87,7 @@ const Sidebar: React.FC<SidebarProps> = (props) => {
             )
 
             return (
-              <View key={section.section}>
+              <View key={section.section} style={section.isLastItem && styles.LastItem}>
                 <TouchableOpacity
                   style={[getSectionStyles({ isExpandable, isExpanded, isSectionActive }), isExpandable && { paddingTop: 12 }]}
                   onPress={() => {
@@ -107,7 +108,14 @@ const Sidebar: React.FC<SidebarProps> = (props) => {
                         />
                       )}
                     </View>
-                    <Text style={getSectionTextStyles({ isExpandable, isSectionActive, isExpandedSectionItemSelected })}>
+                    <Text
+                      style={getSectionTextStyles({
+                        isExpandable,
+                        isSectionActive,
+                        isExpandedSectionItemSelected,
+                        isLastIndex: section.isLastItem
+                      })}
+                    >
                       {section.section}
                     </Text>
                   </View>
@@ -156,8 +164,8 @@ const Sidebar: React.FC<SidebarProps> = (props) => {
               </View>
             )
           })}
-        </View>
-      </ScrollView>
+        </ScrollView>
+      </View>
     </View>
   )
 }
