@@ -37,7 +37,7 @@ interface CustomLineChartProps {
   average?: number
   isEvChartData?: boolean
   isExpanded?: boolean
-  YAxisLabels: string[] // Changed from number[] to string[]
+  YAxisLabels: number[]
 }
 
 const defaultChartConfig = {
@@ -69,24 +69,9 @@ const defaultChartConfig = {
   fillShadowGradientTo: colors.palette.white00
 }
 
-// Helper function to safely parse string to number, with fallback
-const parseNumericValue = (value: string | number): number => {
-  if (typeof value === 'number') return value
-  if (typeof value === 'string') {
-    // Remove common non-numeric characters and parse
-    const cleanValue = value.replace(/[^-+0-9.]/g, '')
-    const parsed = parseFloat(cleanValue)
-    return isNaN(parsed) ? 0 : parsed
-  }
-  return 0
-}
-
-const decorator = (chartWidth: number, chartHeight: number, datasets: any[], average: number, YAxisLabels: string[]) => () => {
-  // Convert string labels to numbers for calculation
-  const numericLabels = YAxisLabels.map(parseNumericValue)
-  const minY = Math.min(...numericLabels)
-  const maxY = Math.max(...numericLabels)
-
+const decorator = (chartWidth: number, chartHeight: number, datasets: any[], average: number, YAxisLabels) => () => {
+  const minY = Math.min(...YAxisLabels)
+  const maxY = Math.max(...YAxisLabels)
   let yPosition = 0
   if (average > 10) {
     yPosition = ((maxY - average) / (maxY - minY)) * chartHeight + 15
@@ -100,11 +85,9 @@ const decorator = (chartWidth: number, chartHeight: number, datasets: any[], ave
     </Svg>
   )
 }
-
-function* yLabel(YAxisLabels: string[]) {
+function* yLabel(YAxisLabels) {
   yield* YAxisLabels
 }
-
 export const CustomLineChart = (props: CustomLineChartProps) => {
   const {
     chartWidth = screenWidth,
@@ -130,27 +113,24 @@ export const CustomLineChart = (props: CustomLineChartProps) => {
 
   const chartConfig = isEvChartData
     ? {
-        ...customChartConfig,
-        propsForDots: {
-          r: '0', // Adjust this to make dots smaller (e.g., '4' for larger dots)
-          stroke: colors.palette.white,
-          strokeWidth: 1
-        }
+      ...customChartConfig,
+      propsForDots: {
+        r: '0', // Adjust this to make dots smaller (e.g., '4' for larger dots)
+        stroke: colors.palette.white,
+        strokeWidth: 1
       }
+    }
     : customChartConfig
 
-  // Convert string labels to numeric values for dummy dataset calculation
-  const numericYAxisLabels = YAxisLabels.map(parseNumericValue)
-
-  // Assume: YAxisLabels = ['-1000', '-500', '0', '500', '1000']
+  // Assume: YAxisLabels = [-1000, -500, 0, 500, 1000]
   const yLabelIterator = yLabel([...YAxisLabels].reverse())
 
   // Real dataset
   const actualDataset = { ...datasets[0] }
 
-  // Hidden dummy dataset (for Y-axis scaling only) - use numeric values
+  // Hidden dummy dataset (for Y-axis scaling only)
   const dummyDataset = {
-    data: numericYAxisLabels.length > 0 ? [numericYAxisLabels[0], numericYAxisLabels[numericYAxisLabels.length - 1]] : [0, 1],
+    data: [YAxisLabels[0], YAxisLabels[YAxisLabels.length - 1]],
     color: () => 'transparent',
     strokeWidth: 0,
     withDots: false
@@ -228,7 +208,7 @@ export const CustomLineChart = (props: CustomLineChartProps) => {
           width={chartWidthExtended}
           height={chartHeight}
           yAxisLabel={yAxisLabel}
-          formatYLabel={() => `${yAxisPrefix}${yLabelIterator.next().value || ''}`}
+          formatYLabel={() => `${yAxisPrefix}${yLabelIterator.next().value}`}
           fromZero={false} // allow negative Y-axis values
           segments={4}
           chartConfig={chartConfig}
@@ -246,13 +226,17 @@ export const CustomLineChart = (props: CustomLineChartProps) => {
     <View style={[styles.contentContainerStyle, isExpanded && { width: chartWidth }]}>
       {customHeader?.()}
       <Wrapper style={[styles.containerStyles, isExpanded && { width: chartWidth, height: chartHeight }]}>
-        {isLoading ? (
-          <ActivityIndicator />
-        ) : isExpanded ? (
-          <GestureDetector gesture={panGesture}>{ChartContent}</GestureDetector>
-        ) : (
-          <>{ChartContent}</>
-        )}
+        {isLoading
+          ? (
+            <ActivityIndicator />
+          )
+          : isExpanded
+            ? (
+              <GestureDetector gesture={panGesture}>{ChartContent}</GestureDetector>
+            )
+            : (
+              <>{ChartContent}</>
+            )}
       </Wrapper>
       <Text style={[styles.textStyle, styles.containerStyles]}>{sessionCount >= 0 ? xTitle : <ActivityIndicator />}</Text>
     </View>
