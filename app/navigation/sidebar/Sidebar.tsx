@@ -45,6 +45,11 @@ const Sidebar: React.FC<SidebarProps> = (props) => {
     window.updateIsInSidebarBackdrop = (backDropCondition) => {
       setIsInBackdrop(backDropCondition)
     }
+    createGAEvent(GA_EVENT_NAMES.POKERSHOT_APP_LOADED, { screenName: 'PokerShotHome' })
+
+    return () => {
+      createGAEvent(GA_EVENT_NAMES.POKERSHOT_APP_UNLOADED, { screenName: 'PokerShotHome' })
+    }
   }, [])
 
   useEffect(() => {
