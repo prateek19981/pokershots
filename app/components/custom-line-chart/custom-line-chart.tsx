@@ -37,7 +37,8 @@ interface CustomLineChartProps {
   average?: number
   isEvChartData?: boolean
   isExpanded?: boolean
-  YAxisLabels: number[]
+  YAxisLabels: string[]
+  YAxisLabelsValues: number[]
 }
 
 const defaultChartConfig = {
@@ -108,18 +109,21 @@ export const CustomLineChart = (props: CustomLineChartProps) => {
     customChartConfig = defaultChartConfig,
     chartHeight = 220,
     yAxisLabel = '',
-    YAxisLabels = []
+    YAxisLabels = [],
+    YAxisLabelsValues = []
   } = props
+
+  console.log('YAxisLabels', YAxisLabels)
 
   const chartConfig = isEvChartData
     ? {
-      ...customChartConfig,
-      propsForDots: {
-        r: '0', // Adjust this to make dots smaller (e.g., '4' for larger dots)
-        stroke: colors.palette.white,
-        strokeWidth: 1
+        ...customChartConfig,
+        propsForDots: {
+          r: '0', // Adjust this to make dots smaller (e.g., '4' for larger dots)
+          stroke: colors.palette.white,
+          strokeWidth: 1
+        }
       }
-    }
     : customChartConfig
 
   // Assume: YAxisLabels = [-1000, -500, 0, 500, 1000]
@@ -130,7 +134,7 @@ export const CustomLineChart = (props: CustomLineChartProps) => {
 
   // Hidden dummy dataset (for Y-axis scaling only)
   const dummyDataset = {
-    data: [YAxisLabels[0], YAxisLabels[YAxisLabels.length - 1]],
+    data: [YAxisLabelsValues[0], YAxisLabelsValues[YAxisLabelsValues.length - 1]],
     color: () => 'transparent',
     strokeWidth: 0,
     withDots: false
@@ -215,7 +219,7 @@ export const CustomLineChart = (props: CustomLineChartProps) => {
           withShadow={false}
           withVerticalLines={false}
           style={customChartStyle}
-          decorator={decorator(chartWidthExtended, chartHeight, finalDatasets, average, YAxisLabels)}
+          decorator={decorator(chartWidthExtended, chartHeight, finalDatasets, average, YAxisLabelsValues)}
         />
       </Animated.ScrollView>
       <HeaderComponent />
@@ -226,17 +230,13 @@ export const CustomLineChart = (props: CustomLineChartProps) => {
     <View style={[styles.contentContainerStyle, isExpanded && { width: chartWidth }]}>
       {customHeader?.()}
       <Wrapper style={[styles.containerStyles, isExpanded && { width: chartWidth, height: chartHeight }]}>
-        {isLoading
-          ? (
-            <ActivityIndicator />
-          )
-          : isExpanded
-            ? (
-              <GestureDetector gesture={panGesture}>{ChartContent}</GestureDetector>
-            )
-            : (
-              <>{ChartContent}</>
-            )}
+        {isLoading ? (
+          <ActivityIndicator />
+        ) : isExpanded ? (
+          <GestureDetector gesture={panGesture}>{ChartContent}</GestureDetector>
+        ) : (
+          <>{ChartContent}</>
+        )}
       </Wrapper>
       <Text style={[styles.textStyle, styles.containerStyles]}>{sessionCount >= 0 ? xTitle : <ActivityIndicator />}</Text>
     </View>
