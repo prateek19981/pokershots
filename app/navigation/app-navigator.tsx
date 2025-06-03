@@ -248,7 +248,9 @@ export const getPokerShotStack = (PokerStack, screenNameRef = { current: '' }): 
   useEffect(() => {
     // use below function to call functions needed on the main app loading
     fetchUserData()
-    createGAEvent(GA_EVENT_NAMES.POKERSHOT_APP_LOADED, { screenName: 'PokerShotHome' })
+    if (!Device.isWeb) {
+      createGAEvent(GA_EVENT_NAMES.POKERSHOT_APP_LOADED, { screenName: 'PokerShotHome' })
+    }
   }, [])
 
   return (

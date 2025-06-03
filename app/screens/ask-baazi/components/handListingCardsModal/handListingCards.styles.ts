@@ -1,4 +1,4 @@
-import { Device } from '@poker-shots/utils'
+import { Device, getIsWeb } from '@poker-shots/utils'
 import { colors, fonts } from '@poker-shots/theme'
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 
@@ -25,7 +25,9 @@ export const styles = StyleSheet.create({
     paddingHorizontal: 8,
     fontFamily: fonts.medium,
     fontWeight: 600,
-    backgroundColor: colors.palette.white
+    backgroundColor: colors.palette.white,
+    marginLeft: getIsWeb() ? -10 : 0,
+    marginRight: getIsWeb() ? -10 : 0
   } as ViewStyle,
 
   HeaderText: {
