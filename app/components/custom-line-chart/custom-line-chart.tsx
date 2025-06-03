@@ -113,8 +113,6 @@ export const CustomLineChart = (props: CustomLineChartProps) => {
     YAxisLabelsValues = []
   } = props
 
-  console.log('YAxisLabels', YAxisLabels)
-
   const chartConfig = isEvChartData
     ? {
         ...customChartConfig,
