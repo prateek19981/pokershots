@@ -30,6 +30,9 @@ import { createGAEvent, GA_EVENT_NAMES, GA_FILTER_NAME, GA_SCREEN_NAMES } from '
 import { RivalHandsListingCard } from '../../components/rival-hand-listing-card'
 import { useCollapsibleHeader } from './hooks/useCollapsibleHeader'
 import { ANALYSED_TAG_HAND_TABS } from './analyse-tagged-hands-wrapper.web'
+import { Dimensions } from 'react-native'
+
+const screenHeight = Dimensions.get('window').height
 
 const PBLogoComponent = () => <CustomImage source={getImage('pb_logo')} style={styles.FilterItemImage} />
 
@@ -311,7 +314,7 @@ export const AnalyseTaggedHands = (props) => {
     )
   }
 
-  return (
+  const renderContent = () => (
     <ScrollView style={webStyles.Container} stickyHeaderIndices={[0]}>
       <View style={styles.FilterContainer}>
         {isDataLoading ? (
@@ -338,6 +341,7 @@ export const AnalyseTaggedHands = (props) => {
           renderItem={renderItem}
           keyExtractor={keyExtractor}
           onEndReached={onEndReachedHandListing}
+          scrollEnabled={getAnalyzedTaggedHandsData?.length > 0}
           onEndReachedThreshold={0.5}
           estimatedItemSize={HAND_SESSION_ITEM_HEGHT}
           stickyHeaderIndices={[0]}
@@ -347,7 +351,19 @@ export const AnalyseTaggedHands = (props) => {
           ListFooterComponentStyle={webStyles.footerComponentStyle}
           ListEmptyComponent={
             isHandsLoading ? null : (
-              <View style={{ paddingBottom: 16, marginBottom: 16 }}>
+              <View
+                style={{
+                  minHeight:
+                    screenHeight -
+                    (200 + // filter bar height
+                      (activeTab !== ANALYSED_TAG_HAND_TABS.RIVAL_HANDS ? 100 : 0) + // info box
+                      100), // estimated margin/padding, SortingHeader etc.
+                  justifyContent: 'center',
+                  alignItems: 'center',
+                  paddingBottom: 16,
+                  marginBottom: 16
+                }}
+              >
                 <EmptyMessage message="No Hands Found" />
               </View>
             )
@@ -379,4 +395,88 @@ export const AnalyseTaggedHands = (props) => {
       </View>
     </ScrollView>
   )
+
+  const renderEmptyContent = () => (
+    <View style={webStyles.Container}>
+      <View style={styles.FilterContainer}>
+        {isDataLoading ? (
+          <LoaderView />
+        ) : (
+          <FilterComponent
+            filterItems={transformAnalyzedTaggedHandsFilters}
+            activeFilter={selectedFilter[0]}
+            onSelect={onFilterChange}
+            onGameTypeChange={updateGameType}
+            selectedGameType={selectedGameType}
+          />
+        )}
+      </View>
+
+      {/* Animated Header */}
+      {activeTab !== ANALYSED_TAG_HAND_TABS.RIVAL_HANDS && (
+        <Animated.View style={animatedHeaderStyle}>{renderListHeaderComponent()}</Animated.View>
+      )}
+
+      <View style={webStyles.ItemContainer}>
+        <FlatList
+          data={getAnalyzedTaggedHandsData}
+          renderItem={renderItem}
+          keyExtractor={keyExtractor}
+          onEndReached={onEndReachedHandListing}
+          scrollEnabled={getAnalyzedTaggedHandsData?.length > 0}
+          onEndReachedThreshold={0.5}
+          estimatedItemSize={HAND_SESSION_ITEM_HEGHT}
+          stickyHeaderIndices={[0]}
+          nestedScrollEnabled
+          contentContainerStyle={webStyles.ContentContainerStyle}
+          ListFooterComponent={renderFooterComponent}
+          ListFooterComponentStyle={webStyles.footerComponentStyle}
+          ListEmptyComponent={
+            isHandsLoading ? null : (
+              <View
+                style={{
+                  minHeight:
+                    screenHeight -
+                    (200 + // filter bar height
+                      (activeTab !== ANALYSED_TAG_HAND_TABS.RIVAL_HANDS ? 100 : 0) + // info box
+                      100), // / estimated margin/padding, SortingHeader etc.
+                  justifyContent: 'center',
+                  alignItems: 'center',
+                  paddingBottom: 16,
+                  marginBottom: 16
+                }}
+              >
+                <EmptyMessage message="No Hands Found" />
+              </View>
+            )
+          }
+          ListHeaderComponent={() => (
+            <SortingHeader totalHands={totalHands} selectedSortCategory={selectedSortCategory} onSortChange={updateSelectedSortCategory} />
+          )}
+          onScroll={onScroll}
+          scrollEventThrottle={16}
+          containerStyle={webStyles.HandItemContainer}
+        />
+
+        {handData && (
+          <View style={webStyles.HandItemInfoContainer}>
+            {/* if you are modifying the params here then also modify in useeffect above as same params are used to call another sensei instance */}
+            <HandInfo
+              info={{
+                handData: handData,
+                selectedGameType,
+                isTournament: selectedGameType === GAME_TYPES.TOURNAMENT
+              }}
+              screenName={GA_SCREEN_NAMES.ANALYSE_TAGGED_HANDS}
+              customContainerStyle={webStyles.customHandInfoContainer}
+              isRival={activeTab === ANALYSED_TAG_HAND_TABS.RIVAL_HANDS ? true : false}
+              senseiHidden
+            />
+          </View>
+        )}
+      </View>
+    </View>
+  )
+
+  return getAnalyzedTaggedHandsData?.length > 0 ? renderContent() : renderEmptyContent()
 }
