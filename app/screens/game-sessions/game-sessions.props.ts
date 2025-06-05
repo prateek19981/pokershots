@@ -108,4 +108,5 @@ export type ProfitLossResponse = {
   YAxisLabels: number[]
   peakProfitLoss: string
   points_count: number
+  formattedYAxisLabels?: string[]
 }
