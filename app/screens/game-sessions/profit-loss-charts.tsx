@@ -149,7 +149,8 @@ export const ProfitLossChart = ({
     return {
       datasets: !(isEvChartData || isEvChart) ? nonEvDataSet : evDataSet,
       labels: profitLossData?.labels?.map((label) => `${label}`) ?? [0],
-      YAxisLabels: profitLossData?.formattedYAxisLabels ?? [0]
+      YAxisLabels: profitLossData?.formattedYAxisLabels ?? ['0'],
+      YAxisLabelsValues: profitLossData?.YAxisLabels ?? [0]
     }
   }, [profitLossData, isEvChart, isEvChartData, type])
 
@@ -215,7 +216,6 @@ export const ProfitLossChart = ({
     const lineChartWidth = isExpanded
       ? Device.screenHeight - Device.tabBarHeight
       : Device.screenWidth * Math.ceil(graphDataSet.labels.length / 10)
-
     return (
       <View style={[styles.ChartHeaderContainer, isExpanded && styles.verticalHeader, isEvChartData && styles.evChartHeaderContainer]}>
         <ProfitLossHeader
@@ -256,6 +256,7 @@ export const ProfitLossChart = ({
             isExpanded={isExpanded}
             isEvChartData={isEvChartData}
             YAxisLabels={graphDataSet?.YAxisLabels}
+            YAxisLabelsValues={graphDataSet?.YAxisLabelsValues}
           />
         )}
       </View>

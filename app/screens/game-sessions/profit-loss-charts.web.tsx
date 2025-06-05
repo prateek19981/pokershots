@@ -164,7 +164,8 @@ export const ProfitLossChart = ({
             }
           ],
       labels: profitLossData?.labels?.map((label) => `${label}`) ?? [],
-      YAxisLabels: profitLossData?.formattedYAxisLabels ?? [0]
+      YAxisLabels: profitLossData?.formattedYAxisLabels ?? ['0'],
+      YAxisLabelsValues: profitLossData?.YAxisLabels ?? [0]
     }),
     [profitLossData, isEvChartData, isEvChart, sessionCount]
   )
@@ -258,6 +259,7 @@ export const ProfitLossChart = ({
             isExpanded={isExpanded}
             isEvChartData={isEvChartData}
             YAxisLabels={graphDataSet?.YAxisLabels}
+            YAxisLabelsValues={graphDataSet?.YAxisLabelsValues}
           />
         )}
       </View>
