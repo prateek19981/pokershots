@@ -244,7 +244,7 @@ const queryClient = new QueryClient({
   }
 })
 
-export const getPokerShotStack = (PokerStack, screenNameRef = { current: '' }): JSX.Element => {
+export const getPokerShotStack = (PokerStack, screenNameRef = { current: '' }, isAnalysedHandsScreen = false): JSX.Element => {
   useEffect(() => {
     // use below function to call functions needed on the main app loading
     fetchUserData()
@@ -255,6 +255,14 @@ export const getPokerShotStack = (PokerStack, screenNameRef = { current: '' }): 
 
   return (
     <>
+      {((getIsWeb() && isAnalysedHandsScreen) || !isAnalysedHandsScreen) && (
+        <PokerStack.Screen
+          name={ScreensMap.AnalyseTaggedHandsScreen.name}
+          component={ScreensMap.AnalyseTaggedHandsScreen.component}
+          initialParams={{ screenNameRef }}
+        />
+      )}
+
       {getIsWeb() && (
         <PokerStack.Screen
           name={ScreensMap.PokerShotHome.name}
@@ -262,6 +270,7 @@ export const getPokerShotStack = (PokerStack, screenNameRef = { current: '' }): 
           initialParams={{ screenNameRef }}
         />
       )}
+
       <PokerStack.Screen name={ScreensMap.EvChartsScreen.name} component={ScreensMap.EvChartsScreen.component} />
       <PokerStack.Screen name={ScreensMap.ChartsScreen.name} component={ScreensMap.ChartsScreen.component} />
       <PokerStack.Screen
@@ -285,11 +294,11 @@ export const getPokerShotStack = (PokerStack, screenNameRef = { current: '' }): 
         initialParams={{ screenNameRef }}
       />
       <PokerStack.Screen name={ScreensMap.HandInfoScreen.name} component={ScreensMap.HandInfoScreen.component} />
-      <PokerStack.Screen
+      {/* <PokerStack.Screen
         name={ScreensMap.AnalyseTaggedHandsScreen.name}
         component={ScreensMap.AnalyseTaggedHandsScreen.component}
         initialParams={{ screenNameRef }}
-      />
+      /> */}
       <PokerStack.Screen
         name={ScreensMap.AskBaaziScreen.name}
         component={ScreensMap.AskBaaziScreen.component}
@@ -301,7 +310,7 @@ export const getPokerShotStack = (PokerStack, screenNameRef = { current: '' }): 
   )
 }
 
-export const AppNavigator = ({ initPokerStack, showSensei = true, screenNameRef = { current: '' } }) => {
+export const AppNavigator = ({ initPokerStack, showSensei = true, screenNameRef = { current: '' }, isAnalysedHandsScreen = false }) => {
   const navigation = useNavigation()
   const { showChatbot, setShowChatbot } = useChatbotStore()
   const [screenName, setScreenName] = useState('')
@@ -320,7 +329,7 @@ export const AppNavigator = ({ initPokerStack, showSensei = true, screenNameRef 
   return (
     <View style={[styles.rootContainer, Platform.OS === 'web' && styles.webContainer]}>
       <View style={styles.mainContainer}>
-        {Platform.OS === 'web' && <Sidebar screenNameRef={screenNameRef} />}
+        {Platform.OS === 'web' && <Sidebar screenNameRef={screenNameRef} isAnalysedHandsScreen={isAnalysedHandsScreen} />}
 
         {Platform.OS === 'web' && !showChatbot && showSensei && (
           <View style={{ position: 'absolute', bottom: 100, right: 20, zIndex: 9999 }}>
@@ -337,7 +346,7 @@ export const AppNavigator = ({ initPokerStack, showSensei = true, screenNameRef 
         <DateRangeSelector />
         <Stack.Navigator screenOptions={{ headerShown: false }}>
           {Platform.OS !== 'web' && <Stack.Screen name="PokerShotMain" component={TabNavigator} initialParams={{ screenNameRef }} />}
-          {initPokerStack && getPokerShotStack(Stack, screenNameRef)}
+          {initPokerStack && getPokerShotStack(Stack, screenNameRef, isAnalysedHandsScreen)}
         </Stack.Navigator>
         {Platform.OS !== 'web' && <MoreInfoModal />}
       </View>
@@ -433,6 +442,8 @@ export const RootRoutes = () => {
       initialise()
     }
   }, [])
+  const isAnalysedHandsScreen =
+    Device.isWeb && (window.location.href.includes('AnalyseTaggedHandsScreen') || window.location.href.includes('analyse-tagged-hands'))
 
   if (appLoaded) {
     return (
@@ -447,7 +458,12 @@ export const RootRoutes = () => {
               onStateChange={handleStateChange}
               ref={navigationRef}
             >
-              <AppNavigator initPokerStack showSensei={showSensei} screenNameRef={screenNameRef} />
+              <AppNavigator
+                initPokerStack
+                showSensei={showSensei}
+                screenNameRef={screenNameRef}
+                isAnalysedHandsScreen={isAnalysedHandsScreen}
+              />
             </NavigationContainer>
           </PortalProvider>
         </GestureHandlerRootView>

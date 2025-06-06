@@ -32,7 +32,7 @@ interface SidebarProps {
 }
 
 const Sidebar: React.FC<SidebarProps> = (props) => {
-  const { screenNameRef = { current: '' } } = props
+  const { screenNameRef = { current: '' }, isAnalysedHandsScreen } = props
 
   const navigation = useNavigation()
   const [expanded, setExpanded] = useState<Record<string, boolean>>({ [DEFAULT_SCREEN.section]: false, ...props.preExpanded })
@@ -40,6 +40,14 @@ const Sidebar: React.FC<SidebarProps> = (props) => {
   const [selectedSection, setSelectedSection] = useState<string>(DEFAULT_SCREEN.section)
   const [isInBackdrop, setIsInBackdrop] = useState<boolean>(false)
   const pathname = window.location.pathname
+
+  useEffect(() => {
+    if (isAnalysedHandsScreen) {
+      setSelectedSection('Study Zone')
+      setSelectedItem('Analyse Tagged Hands')
+      setExpanded((prev) => ({ ...prev, 'Study Zone': true }))
+    }
+  }, [isAnalysedHandsScreen])
 
   useEffect(() => {
     window.updateIsInSidebarBackdrop = (backDropCondition) => {
