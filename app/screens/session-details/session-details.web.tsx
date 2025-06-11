@@ -350,7 +350,7 @@ export const SessionDetails: React.FC = () => {
         <View style={styles.HandListItem}>
           <HandListingCard
             data={handDataRecord}
-            showHandPlayIcon={true}
+            showHandPlayIcon={false}
             onItemPress={onHandItemPressed}
             onClickHandId={onClickHandId}
             isWeb={isWeb}
