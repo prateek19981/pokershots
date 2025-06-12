@@ -177,7 +177,7 @@ export const AnalyseTaggedHands = (props) => {
           {activeTab !== ANALYSED_TAG_HAND_TABS.RIVAL_HANDS ? (
             <HandListingCard
               data={item}
-              showHandPlayIcon={true}
+              showHandPlayIcon={false}
               onClickHandId={onClickHandId}
               isWeb={isWeb}
               onHandleHandClick={onClickHand}
@@ -185,12 +185,12 @@ export const AnalyseTaggedHands = (props) => {
               isSelected={isSelected}
               selectedGameType={selectedGameType}
               screenName={GA_SCREEN_NAMES.ANALYSE_TAGGED_HANDS}
-              key={`hand-list-${item?.handId}-${activeTab}-${handData?.handId}-${isSelected}`}
+              key={`hand-list-${item?.handId}`}
             />
           ) : (
             <RivalHandsListingCard
               data={item}
-              showHandPlayIcon={true}
+              showHandPlayIcon={false}
               onClickHandId={onClickHandId}
               isWeb={isWeb}
               onHandleHandClick={onClickHand}

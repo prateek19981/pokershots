@@ -70,235 +70,242 @@ interface RivalHandsListingCardProps {
 
 type NavigationType = NativeStackNavigationProp<RootStackParamList, 'HandInfoScreen'>
 
-export const RivalHandsListingCard = (props: RivalHandsListingCardProps): JSX.Element => {
-  const {
-    data,
-    showHandPlayIcon,
-    onItemPress,
-    isWeb,
-    isTournament,
-    onHandleHandClick = () => {},
-    onBookmarkClick,
-    isSelected,
-    customSelectedCardArrow,
-    customSelectedCardArrowInner,
-    screenName = '',
-    setIsWinnersSheetVisible,
-    handleWinnerData
-  } = props
-  const {
-    startDateTime,
-    playerCards,
-    tableCards,
-    tableRitCards,
-    doubleBoardCards,
-    bigBlind,
-    splashAmount,
-    megaSplashDropped,
-    bombAnte,
-    isBombPot,
-    isHandTagged,
-    handId,
-    totalPots,
-    total_pot_bb,
-    winnerArray
-  } = data
+export const RivalHandsListingCard = React.memo(
+  (props: RivalHandsListingCardProps): JSX.Element => {
+    const {
+      data,
+      showHandPlayIcon,
+      onItemPress,
+      isWeb,
+      isTournament,
+      onHandleHandClick = () => {},
+      onBookmarkClick,
+      isSelected,
+      customSelectedCardArrow,
+      customSelectedCardArrowInner,
+      screenName = '',
+      setIsWinnersSheetVisible,
+      handleWinnerData
+    } = props
+    const {
+      startDateTime,
+      playerCards,
+      tableCards,
+      tableRitCards,
+      doubleBoardCards,
+      bigBlind,
+      splashAmount,
+      megaSplashDropped,
+      bombAnte,
+      isBombPot,
+      isHandTagged,
+      handId,
+      totalPots,
+      total_pot_bb,
+      winnerArray
+    } = data
 
-  const topWinnerArrayCards = winnerArray?.[0]?.player_cards
-  const updatedPlayerCards = transformCardMapping(topWinnerArrayCards) || playerCards
+    const topWinnerArrayCards = winnerArray?.[0]?.player_cards
+    const updatedPlayerCards = transformCardMapping(topWinnerArrayCards) || playerCards
 
-  const navigation = useNavigation<NavigationType>()
-  const [replayerData, setReplayerData] = useState({})
-  const [fetchingReplayerData, setFetchingReplayerData] = useState(false)
+    const navigation = useNavigation<NavigationType>()
+    const [replayerData, setReplayerData] = useState({})
+    const [fetchingReplayerData, setFetchingReplayerData] = useState(false)
 
-  const copyHandIdToClipboard = async (handId: string) => {
-    Clipboard.setStringAsync(handId)
-    Clipboard.setStringAsync(handId)
-    createGAEvent(GA_EVENT_NAMES.HAND_ID_COPY_CLICKED, { screenName })
-  }
+    const copyHandIdToClipboard = async (handId: string) => {
+      Clipboard.setStringAsync(handId)
+      Clipboard.setStringAsync(handId)
+      createGAEvent(GA_EVENT_NAMES.HAND_ID_COPY_CLICKED, { screenName })
+    }
 
-  const fetchHandReplayerData = async () => {
-    const result = await Api.getReplayerInfo({
-      hand_id: data.handId,
-      game_type: data?.is_tournament ? 'tournament' : 'zoompoker',
-      session_id: data.sessionId
+    const fetchHandReplayerData = async () => {
+      const result = await Api.getReplayerInfo({
+        hand_id: data.handId,
+        game_type: data?.is_tournament ? 'tournament' : 'zoompoker',
+        session_id: data.sessionId
+      })
+
+      setReplayerData(result?.msg)
+      return result
+    }
+
+    useEffect(() => {
+      if (Object.keys(replayerData || {}).length) {
+        // pass replayerInfo into hand replayer
+        navigation.navigate('PokerTableReplayer', { handData: replayerData, isPokerShotsHandHistory: true, gameName: 'ring' })
+        setFetchingReplayerData(false)
+        setReplayerData({})
+      }
+    }, [replayerData])
+
+    const { data: handReplayerData, error: errorInHandReplayerData } = useQuery({
+      queryKey: [`replayer-${data.handId}-${data.sessionId}`],
+      queryFn: fetchHandReplayerData,
+      enabled: fetchingReplayerData
     })
 
-    setReplayerData(result?.msg)
-    return result
-  }
+    useEffect(() => {
+      if (errorInHandReplayerData) {
+        setFetchingReplayerData(false)
+        setReplayerData({})
+      }
+    }, [errorInHandReplayerData])
 
-  useEffect(() => {
-    if (Object.keys(replayerData || {}).length) {
-      // pass replayerInfo into hand replayer
-      navigation.navigate('PokerTableReplayer', { handData: replayerData, isPokerShotsHandHistory: true, gameName: 'ring' })
-      setFetchingReplayerData(false)
-      setReplayerData({})
+    const navigateToHandInfo = () => {
+      if (!isWeb) {
+        navigation.navigate(ScreensMap.HandInfoScreen.name, { handData: data, selectedGameType, isTournament })
+      }
+      return onHandleHandClick(data)
     }
-  }, [replayerData])
 
-  const { data: handReplayerData, error: errorInHandReplayerData } = useQuery({
-    queryKey: [`replayer-${data.handId}-${data.sessionId}`],
-    queryFn: fetchHandReplayerData,
-    enabled: fetchingReplayerData
-  })
+    const MainInfoComponent = (): JSX.Element => {
+      const maskedHandId = getMaskedHandId(handId)
+      const isHandTaggedOrBookmarked = isHandTagged
+      const tagMarkedIcon = isHandTaggedOrBookmarked ? 'bookmarked_icon' : 'bookmark_icon'
 
-  useEffect(() => {
-    if (errorInHandReplayerData) {
-      setFetchingReplayerData(false)
-      setReplayerData({})
-    }
-  }, [errorInHandReplayerData])
-
-  const navigateToHandInfo = () => {
-    if (!isWeb) {
-      navigation.navigate(ScreensMap.HandInfoScreen.name, { handData: data, selectedGameType, isTournament })
-    }
-    return onHandleHandClick(data)
-  }
-
-  const MainInfoComponent = (): JSX.Element => {
-    const maskedHandId = getMaskedHandId(handId)
-    const isHandTaggedOrBookmarked = isHandTagged
-    const tagMarkedIcon = isHandTaggedOrBookmarked ? 'bookmarked_icon' : 'bookmark_icon'
-
-    return (
-      <CustomTouchableOpacity onPress={navigateToHandInfo}>
-        <View style={styles.FlexContainerBetween}>
-          <View style={styles.IconContainer}>
-            <Text style={styles.HandId}>Hand Id: {maskedHandId}</Text>
-            <CustomTouchableOpacity onPress={() => copyHandIdToClipboard(handId)}>
-              <CustomImage source={getImage('copy_icon')} style={styles.copyIcon} />
-            </CustomTouchableOpacity>
-          </View>
-          <View style={styles.DateContainer}>
-            <Text style={styles.Date}>{startDateTime}</Text>
-            <CustomTouchableOpacity onPress={() => onBookmarkClick(handId)}>
-              <CustomImage source={getImage(tagMarkedIcon)} style={styles.IconStyle} />
-            </CustomTouchableOpacity>
-          </View>
-        </View>
-
-        <View style={styles.DividerContainer}>
-          <View style={styles.DashedDivider} />
-        </View>
-
-        <View style={styles.FlexCardsContainer}>
-          {/* My Cards Section */}
-          <View style={styles.CardsView}>
-            <View
-              style={{
-                height: CARD_DIMENSIONS.cardHeight,
-                width: updatedPlayerCards.length * CARD_DIMENSIONS.cardWidth,
-                justifyContent: 'center',
-                alignItems: 'center'
-              }}
-            >
-              <OverlapCardHolder
-                cards={[updatedPlayerCards]}
-                cardHeight={CARD_DIMENSIONS.cardHeight}
-                cardWidth={CARD_DIMENSIONS.cardWidth}
-                frontCardType="classic"
-                backCardType="classic"
-              />
+      return (
+        <CustomTouchableOpacity onPress={navigateToHandInfo}>
+          <View style={styles.FlexContainerBetween}>
+            <View style={styles.IconContainer}>
+              <Text style={styles.HandId}>Hand Id: {maskedHandId}</Text>
+              <CustomTouchableOpacity onPress={() => copyHandIdToClipboard(handId)}>
+                <CustomImage source={getImage('copy_icon')} style={styles.copyIcon} />
+              </CustomTouchableOpacity>
             </View>
-            <Text style={styles.Label}>Winning Cards</Text>
-          </View>
-
-          {/* Divider Line */}
-          <LinearGradient colors={[colors.palette.grey06, colors.palette.grey524, colors.palette.grey06]} style={styles.GradientLine} />
-
-          {/* Board Cards Section */}
-          <View style={[styles.CardsView, doubleBoardCards.length || tableRitCards.length ? styles.DoubleCardsView : null]}>
-            <View
-              style={{
-                width: tableCards.length ? tableCards.length * CARD_DIMENSIONS.cardWidth : 5 * CARD_DIMENSIONS.cardWidth,
-                justifyContent: 'center',
-                alignItems: 'center'
-              }}
-            >
-              <OverlapCardHolder
-                cards={[tableCards, doubleBoardCards.length ? doubleBoardCards : tableRitCards]}
-                cardHeight={CARD_DIMENSIONS.cardHeight}
-                cardWidth={CARD_DIMENSIONS.cardWidth}
-                isBoardCard
-                isDoubleBoard={doubleBoardCards.length > 0}
-                frontCardType="classic"
-                backCardType="classic"
-              />
+            <View style={styles.DateContainer}>
+              <Text style={styles.Date}>{startDateTime}</Text>
+              <CustomTouchableOpacity onPress={() => onBookmarkClick(handId)}>
+                <CustomImage source={getImage(tagMarkedIcon)} style={styles.IconStyle} />
+              </CustomTouchableOpacity>
             </View>
-            <Text style={styles.Label}>Board Cards</Text>
           </View>
-        </View>
 
-        <WinnerSection setIsWinnersSheetVisible={setIsWinnersSheetVisible} winnerArray={winnerArray} handleWinnerData={handleWinnerData} />
+          <View style={styles.DividerContainer}>
+            <View style={styles.DashedDivider} />
+          </View>
 
-        <View style={styles.FlexContainerBetween}>
-          {/* Profit/Loss Section */}
-          <VerticalItemInfo
-            icon={<CustomImage source={getImage('grouped_coins')} style={styles.GroupedCoins} />}
-            information={`${totalPots}`}
-            subInformation={`(${total_pot_bb}BB)`}
-            label="Total Pot"
-            primaryColor={colors.palette.black00}
-            secondaryColor={colors.palette.black00}
+          <View style={styles.FlexCardsContainer}>
+            {/* My Cards Section */}
+            <View style={styles.CardsView}>
+              <View
+                style={{
+                  height: CARD_DIMENSIONS.cardHeight,
+                  width: updatedPlayerCards.length * CARD_DIMENSIONS.cardWidth,
+                  justifyContent: 'center',
+                  alignItems: 'center'
+                }}
+              >
+                <OverlapCardHolder
+                  cards={[updatedPlayerCards]}
+                  cardHeight={CARD_DIMENSIONS.cardHeight}
+                  cardWidth={CARD_DIMENSIONS.cardWidth}
+                  frontCardType="classic"
+                  backCardType="classic"
+                />
+              </View>
+              <Text style={styles.Label}>Winning Cards</Text>
+            </View>
+
+            {/* Divider Line */}
+            <LinearGradient colors={[colors.palette.grey06, colors.palette.grey524, colors.palette.grey06]} style={styles.GradientLine} />
+
+            {/* Board Cards Section */}
+            <View style={[styles.CardsView, doubleBoardCards.length || tableRitCards.length ? styles.DoubleCardsView : null]}>
+              <View
+                style={{
+                  width: tableCards.length ? tableCards.length * CARD_DIMENSIONS.cardWidth : 5 * CARD_DIMENSIONS.cardWidth,
+                  justifyContent: 'center',
+                  alignItems: 'center'
+                }}
+              >
+                <OverlapCardHolder
+                  cards={[tableCards, doubleBoardCards.length ? doubleBoardCards : tableRitCards]}
+                  cardHeight={CARD_DIMENSIONS.cardHeight}
+                  cardWidth={CARD_DIMENSIONS.cardWidth}
+                  isBoardCard
+                  isDoubleBoard={doubleBoardCards.length > 0}
+                  frontCardType="classic"
+                  backCardType="classic"
+                />
+              </View>
+              <Text style={styles.Label}>Board Cards</Text>
+            </View>
+          </View>
+
+          <WinnerSection
+            setIsWinnersSheetVisible={setIsWinnersSheetVisible}
+            winnerArray={winnerArray}
+            handleWinnerData={handleWinnerData}
           />
 
-          {/* Replay Hand Section */}
-          {showHandPlayIcon ? (
-            <CustomTouchableOpacity hitSlop={HAND_HISTORY_HIT_SLOP} style={styles.HandPlayButton}>
-              {fetchingReplayerData ? (
-                <ActivityIndicator size={'small'} />
-              ) : (
-                <CustomImage source={getImage('session_listing_play_icon')} resizeMode="contain" style={styles.ReplayButtonIcon} />
-              )}
-              <Text style={styles.ReplayText}>Replay Hand</Text>
-            </CustomTouchableOpacity>
-          ) : null}
-        </View>
-      </CustomTouchableOpacity>
-    )
-  }
-  const HeaderComponent = (): JSX.Element | null => {
-    if (splashAmount || isBombPot) {
-      return (
-        <View style={styles.HeaderContainer}>
-          {isBombPot && (
-            <View style={styles.SplashContainer}>
-              <Text style={styles.SplashText}>BOMB POT: </Text>
-              <Text style={styles.SplashAmount}>{`${bombAnte / bigBlind}BB Ante`}</Text>
-            </View>
-          )}
-          {splashAmount && (
-            <View style={styles.SplashContainer}>
-              <Text style={styles.SplashText}>{`${megaSplashDropped ? 'MEGA ' : ''}SPLASH: `}</Text>
-              <Text style={styles.SplashAmount}>{convertNumberToCommasKLC(splashAmount, true, false)}</Text>
-            </View>
-          )}
-        </View>
+          <View style={styles.FlexContainerBetween}>
+            {/* Profit/Loss Section */}
+            <VerticalItemInfo
+              icon={<CustomImage source={getImage('grouped_coins')} style={styles.GroupedCoins} />}
+              information={`${totalPots}`}
+              subInformation={`(${total_pot_bb}BB)`}
+              label="Total Pot"
+              primaryColor={colors.palette.black00}
+              secondaryColor={colors.palette.black00}
+            />
+
+            {/* Replay Hand Section */}
+            {showHandPlayIcon ? (
+              <CustomTouchableOpacity hitSlop={HAND_HISTORY_HIT_SLOP} style={styles.HandPlayButton}>
+                {fetchingReplayerData ? (
+                  <ActivityIndicator size={'small'} />
+                ) : (
+                  <CustomImage source={getImage('session_listing_play_icon')} resizeMode="contain" style={styles.ReplayButtonIcon} />
+                )}
+                <Text style={styles.ReplayText}>Replay Hand</Text>
+              </CustomTouchableOpacity>
+            ) : null}
+          </View>
+        </CustomTouchableOpacity>
       )
     }
-    return null
-  }
+    const HeaderComponent = (): JSX.Element | null => {
+      if (splashAmount || isBombPot) {
+        return (
+          <View style={styles.HeaderContainer}>
+            {isBombPot && (
+              <View style={styles.SplashContainer}>
+                <Text style={styles.SplashText}>BOMB POT: </Text>
+                <Text style={styles.SplashAmount}>{`${bombAnte / bigBlind}BB Ante`}</Text>
+              </View>
+            )}
+            {splashAmount && (
+              <View style={styles.SplashContainer}>
+                <Text style={styles.SplashText}>{`${megaSplashDropped ? 'MEGA ' : ''}SPLASH: `}</Text>
+                <Text style={styles.SplashAmount}>{convertNumberToCommasKLC(splashAmount, true, false)}</Text>
+              </View>
+            )}
+          </View>
+        )
+      }
+      return null
+    }
 
-  return (
-    <>
-      <DoubleDeckerCard
-        topContainerComponent={<HeaderComponent />}
-        mainInfoComponent={<MainInfoComponent />}
-        customStyles={{
-          ...styles.CustomStyles,
-          ...(isSelected ? styles.SelectedCard : {})
-        }}
-        onPress={onItemPress || navigateToHandInfo}
-        mainInfoStyles={styles.MainInfo}
-      />
-      {isSelected && (
-        <>
-          <View style={{ ...styles.SelectedCardArrow, ...customSelectedCardArrow }} id="arrow" />
-          <View style={{ ...styles.SelectedCardArrowInner, ...customSelectedCardArrowInner }} />
-        </>
-      )}
-    </>
-  )
-}
+    return (
+      <>
+        <DoubleDeckerCard
+          topContainerComponent={<HeaderComponent />}
+          mainInfoComponent={<MainInfoComponent />}
+          customStyles={{
+            ...styles.CustomStyles,
+            ...(isSelected ? styles.SelectedCard : {})
+          }}
+          onPress={onItemPress || navigateToHandInfo}
+          mainInfoStyles={styles.MainInfo}
+        />
+        {isSelected && (
+          <>
+            <View style={{ ...styles.SelectedCardArrow, ...customSelectedCardArrow }} id="arrow" />
+            <View style={{ ...styles.SelectedCardArrowInner, ...customSelectedCardArrowInner }} />
+          </>
+        )}
+      </>
+    )
+  },
+  (prevProps, nextProps) => prevProps.data.handId === nextProps.data.handId && prevProps.isSelected === nextProps.isSelected
+)
