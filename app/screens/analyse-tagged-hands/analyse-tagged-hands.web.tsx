@@ -185,7 +185,7 @@ export const AnalyseTaggedHands = (props) => {
               isSelected={isSelected}
               selectedGameType={selectedGameType}
               screenName={GA_SCREEN_NAMES.ANALYSE_TAGGED_HANDS}
-              key={`hand-list-${item?.handId}-${activeTab}-${handData?.handId}-${isSelected}`}
+              key={`hand-list-${item?.handId}`}
             />
           ) : (
             <RivalHandsListingCard
