@@ -21,6 +21,8 @@ import {
 } from '../pokershot-home.utils'
 import { HomeDetailCardOverview } from '../../../components/DetailCard/home-detail-card-overview.web'
 import { FILTER_TYPE, usePokerShotHomeStore } from '../../../navigation/pokershots-home-navigator/pokershots-home-navigator'
+import { EmptyState } from '../../../components/empty-state'
+import { getIsPlayerDataEmpty, getIsPlayerDataEmptyForTournament } from './cash-section.helpers'
 
 const getLastWeekSelection = (filterType) => {
   if (filterType === ToggleConstants.weekly) {
@@ -133,6 +135,7 @@ export const CashComponentSection: React.FC<CashComponentSectionProps> = ({ sect
               isTournament={isTournament}
               navigatePress={navigateToSessionDetails}
               shouldShowInfoIcon={true}
+              data={tournamentSummaryData}
             />
           ) : (
             <HomeDetailCardOverview
@@ -154,6 +157,7 @@ export const CashComponentSection: React.FC<CashComponentSectionProps> = ({ sect
               isTournament={isTournament}
               navigatePress={navigateToSessionDetails}
               shouldShowInfoIcon={true}
+              data={playerData}
             />
           )}
         </View>
@@ -194,6 +198,7 @@ export const CashComponentSection: React.FC<CashComponentSectionProps> = ({ sect
               navigatePress={navigateToSessionDetails}
               isLast
               shouldShowInfoIcon={true}
+              data={lastWeekTournamentSummaryData}
             />
           ) : (
             <HomeDetailCardOverview
@@ -223,6 +228,7 @@ export const CashComponentSection: React.FC<CashComponentSectionProps> = ({ sect
               }}
               isLast
               shouldShowInfoIcon={true}
+              data={lastWeekPlayerData}
             />
           )}
           <View style={styles.EmptyView} />
@@ -235,6 +241,34 @@ export const CashComponentSection: React.FC<CashComponentSectionProps> = ({ sect
 
   if (isError) {
     return <NetworkError onRetry={refetch} />
+  }
+
+  const isPlayerCurrentDataEmpty = getIsPlayerDataEmpty(playerData)
+  const isPlayerLastDataEmpty = getIsPlayerDataEmpty(playerData)
+  const isPlayerCurrentDataEmptyForTournament = getIsPlayerDataEmptyForTournament(tournamentSummaryData)
+  const isPlayerLastDataEmptyForTournament = getIsPlayerDataEmptyForTournament(lastWeekTournamentSummaryData)
+  if (
+    (isPlayerCurrentDataEmpty && isPlayerLastDataEmpty) ||
+    (isPlayerCurrentDataEmptyForTournament && isPlayerLastDataEmptyForTournament && isTournament)
+  ) {
+    const message = isTournament ? 'No Tournament sessions recorded yet' : 'No Cash Game sessions recorded yet'
+    const subMessage = isTournament
+      ? 'Join a tournament to see your progress here'
+      : 'Play your first session to start tracking your journey'
+    const emptyStateIcon = !isTournament ? 'cash_empty' : 'tournament_empty'
+    return (
+      <View style={styles.SummaryContainer}>
+        <DateSelection
+          setSelectedOption={setFilterType}
+          openDateSelector={toggleDateSelector}
+          selectedOption={filters.filterType}
+          dateRangeLabel={getDateRangeLabel(filters)}
+        />
+        <View style={styles.SectionContainer}>
+          <EmptyState emptyStateIcon={emptyStateIcon} message={message} subMessage={subMessage} />
+        </View>
+      </View>
+    )
   }
 
   return (
