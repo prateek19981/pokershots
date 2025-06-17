@@ -111,6 +111,7 @@ export const RivalHandsListingCard = React.memo(
     const navigation = useNavigation<NavigationType>()
     const [replayerData, setReplayerData] = useState({})
     const [fetchingReplayerData, setFetchingReplayerData] = useState(false)
+    const [requestTimestamp, setRequestTimestamp] = useState(0)
 
     const copyHandIdToClipboard = async (handId: string) => {
       Clipboard.setStringAsync(handId)
@@ -139,10 +140,17 @@ export const RivalHandsListingCard = React.memo(
     }, [replayerData])
 
     const { data: handReplayerData, error: errorInHandReplayerData } = useQuery({
-      queryKey: [`replayer-${data.handId}-${data.sessionId}`],
+      queryKey: [`replayer-${data.handId}-${data.sessionId}-${requestTimestamp}`],
       queryFn: fetchHandReplayerData,
       enabled: fetchingReplayerData
     })
+
+    const onHandPlayPressed = () => {
+      if (showHandPlayIcon) {
+        setFetchingReplayerData(true)
+        setRequestTimestamp(Date.now())
+      }
+    }
 
     useEffect(() => {
       if (errorInHandReplayerData) {
@@ -250,8 +258,12 @@ export const RivalHandsListingCard = React.memo(
             />
 
             {/* Replay Hand Section */}
-            {showHandPlayIcon ? (
-              <CustomTouchableOpacity hitSlop={HAND_HISTORY_HIT_SLOP} style={styles.HandPlayButton}>
+            {
+              <CustomTouchableOpacity
+                hitSlop={HAND_HISTORY_HIT_SLOP}
+                style={[styles.HandPlayButton, !showHandPlayIcon && styles.DisabledHandReplayStyle]}
+                onPress={onHandPlayPressed}
+              >
                 {fetchingReplayerData ? (
                   <ActivityIndicator size={'small'} />
                 ) : (
@@ -259,7 +271,7 @@ export const RivalHandsListingCard = React.memo(
                 )}
                 <Text style={styles.ReplayText}>Replay Hand</Text>
               </CustomTouchableOpacity>
-            ) : null}
+            }
           </View>
         </CustomTouchableOpacity>
       )

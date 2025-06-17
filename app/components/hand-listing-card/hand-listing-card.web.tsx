@@ -105,6 +105,7 @@ export const HandListingCard = React.memo(
     const navigation = useNavigation<NavigationType>()
     const [replayerData, setReplayerData] = useState({})
     const [fetchingReplayerData, setFetchingReplayerData] = useState(false)
+    const [requestTimestamp, setRequestTimestamp] = useState(0)
 
     // const tripleBoardCards: CardType[] = doubleBoardCards.length || tableRitCards.length ? ['5H', 'TC', '2C', '8S', '9H'] : []
     const updatedWinLoss = extractNumericValue(winLoss)
@@ -131,6 +132,7 @@ export const HandListingCard = React.memo(
     const onHandPlayPressed = () => {
       if (showHandPlayIcon) {
         setFetchingReplayerData(true)
+        setRequestTimestamp(Date.now())
       }
     }
 
@@ -150,7 +152,7 @@ export const HandListingCard = React.memo(
     }, [replayerData])
 
     const { data: handReplayerData, error: errorInHandReplayerData } = useQuery({
-      queryKey: [`replayer-${data.handId}-${data.sessionId}`],
+      queryKey: [`replayer-${data.handId}-${data.sessionId}-${requestTimestamp}`],
       queryFn: fetchHandReplayerData,
       enabled: fetchingReplayerData
     })
