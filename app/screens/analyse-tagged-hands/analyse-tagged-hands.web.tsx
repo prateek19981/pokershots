@@ -8,8 +8,7 @@ import {
   SortingModalButton,
   ListShimmerCardLoader,
   LoaderView,
-  ShimmerCardLoader,
-  EmptyMessage
+  ShimmerCardLoader
 } from '@poker-shots/components'
 import { styles, HAND_SESSION_ITEM_HEGHT, INFO_BOX_HEIGHT, INFO_BOX_WIDTH } from './analyse-tagged-hands.styles'
 import {
@@ -31,6 +30,7 @@ import { RivalHandsListingCard } from '../../components/rival-hand-listing-card'
 import { useCollapsibleHeader } from './hooks/useCollapsibleHeader'
 import { ANALYSED_TAG_HAND_TABS } from './analyse-tagged-hands-wrapper.web'
 import { Dimensions } from 'react-native'
+import { EmptyState } from '../../components/empty-state'
 
 const screenHeight = Dimensions.get('window').height
 
@@ -364,7 +364,11 @@ export const AnalyseTaggedHands = (props) => {
                   marginBottom: 16
                 }}
               >
-                <EmptyMessage message="No Hands Found" />
+                <EmptyState
+                  message="No Hands data are available"
+                  subMessage="Try adjusting the date range to explore your stats"
+                  emptyStateIcon="session_and_hands_empty"
+                />
               </View>
             )
           }
@@ -446,7 +450,11 @@ export const AnalyseTaggedHands = (props) => {
                   marginBottom: 16
                 }}
               >
-                <EmptyMessage message="No Hands Found" />
+                <EmptyState
+                  message="No Hands data are available"
+                  subMessage="Try adjusting the date range to explore your stats"
+                  emptyStateIcon="session_and_hands_empty"
+                />
               </View>
             )
           }

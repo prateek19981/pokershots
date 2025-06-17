@@ -59,7 +59,10 @@ export const AllImages = [
   'copy_icon',
   'bookmarked_icon',
   'game_table_desktop',
-  'grouped_coins'
+  'grouped_coins',
+  'tournamnet_empty',
+  'cash_empty',
+  'session_and_hands_empty'
 ] as const
 
 export type ImageType = (typeof AllImages)[number]
@@ -126,6 +129,9 @@ export const remoteImageMap: Record<ImageType, { uri: string } | null> = {
   tap_cards: getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/odds-calculator/tap-to-place.webp`),
   hand_pointer: getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/odds-calculator/hand-pointer.webp`),
   copy_icon: getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/session-listing-card/copy-icon.webp`),
+  tournament_empty: getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/common/tournamnet_empty.webp`),
+  cash_empty: getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/common/cash_empty.webp`),
+  session_and_hands_empty: getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/common/session_and_hands_empty.webp`),
   bookmarked_icon: getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/session-listing-card/bookmarked.webp`),
   game_table_desktop: getRemoteSource('https://res.cloudinary.com/dwazskky2/image/upload/v1741632969/game-table-desktop_m68hk7.webp'),
   grouped_coins: getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/rival-hands-listing-card/grouped-coins.webp`)

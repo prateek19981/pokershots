@@ -1,7 +1,7 @@
 import React, { ReactElement, useRef, useCallback, useEffect, useMemo, useState } from 'react'
 import { View, Text, FlatList, Animated } from 'react-native'
 import { styles } from './session-details.style'
-import { EmptyMessage, HandListingCard } from '@poker-shots/components'
+import { HandListingCard } from '@poker-shots/components'
 import { Api, AppConfig } from '@poker-shots/services'
 import { useInfiniteQuery, useQuery } from '@tanstack/react-query'
 import { HandDetailsResponse, HandRecord } from './session-details.prop'
@@ -27,6 +27,7 @@ import { SORT_CATEGORIES, SORT_CATEGORY_LIST } from './session-details.prop'
 import { createGAEvent, GA_EVENT_NAMES, GA_SCREEN_NAMES } from '../../utils/ga-events'
 import { SenseiLauncher } from '../hand-info/components/sensei-launcher/sensei-launcher.web'
 import { useCollapsibleHeader } from '../analyse-tagged-hands/hooks/useCollapsibleHeader'
+import { EmptyState } from '../../components/empty-state'
 
 const HAND_SESSION_ITEM_HEIGHT = 178
 
@@ -404,7 +405,11 @@ export const SessionDetails: React.FC = () => {
         <ListShimmerCardLoader />
       ) : (
         <View>
-          <EmptyMessage message="No Hand Found" />
+          <EmptyState
+            message="No Hands data are available"
+            subMessage="Try adjusting the date range to explore your stats"
+            emptyStateIcon="session_and_hands_empty"
+          />
         </View>
       ),
     [isTournamentHandsListLoading, isHandsListLoading]

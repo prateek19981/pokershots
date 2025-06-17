@@ -7,8 +7,7 @@ import {
   HomeDetailCard,
   SessionListingCard,
   CustomFlashList,
-  CustomTouchableOpacity,
-  EmptyMessage
+  CustomTouchableOpacity
 } from '@poker-shots/components'
 import { create } from 'zustand'
 import { immer } from 'zustand/middleware/immer'
@@ -38,6 +37,7 @@ import { Device } from '@poker-shots/utils'
 import { Shadow } from 'react-native-shadow-2'
 import { colors } from '@poker-shots/theme'
 import { createGAEvent, GA_EVENT_NAMES, GA_FILTER_NAME, GA_SCREEN_NAMES } from '../../utils/ga-events'
+import { EmptyState } from '../../components/empty-state'
 
 const INFO_BOX_WIDTH = (Device.screenWidth - 48) / 2
 const INFO_BOX_HEIGHT = 85
@@ -282,7 +282,11 @@ export const EvChartsScreen: React.FC<IEVChart> = ({ route }) => {
   const renderItem = ({ item }: { item: SessionData }): React.ReactElement => (
     <View style={styles.ListComponent}>
       {!item ? (
-        <EmptyMessage message="No Session Found" />
+        <EmptyState
+          message="No Sessions data are available"
+          subMessage="Try adjusting the date range to explore your stats"
+          emptyStateIcon="session_and_hands_empty"
+        />
       ) : (
         <SessionListingCard data={item} isTournament={isTournament} onItemPresss={onSessionListItemPressed(item, filters)} />
       )}
@@ -368,7 +372,11 @@ export const EvChartsScreen: React.FC<IEVChart> = ({ route }) => {
               <ListShimmerCardLoader />
             ) : (
               <View style={styles.EmptyListContainer}>
-                <EmptyMessage message="No Session Found" />
+                <EmptyState
+                  message="No Sessions data are available"
+                  subMessage="Try adjusting the date range to explore your stats"
+                  emptyStateIcon="session_and_hands_empty"
+                />
               </View>
             )
           }

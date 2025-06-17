@@ -1,14 +1,7 @@
 import React, { ReactElement, useCallback, useMemo, useState } from 'react'
 import { View, Text, FlatList } from 'react-native'
 import { styles } from './session-details.style'
-import {
-  ScreenHeader,
-  SessionListingCard,
-  CustomFlashList,
-  HandListingCard,
-  CustomTouchableOpacity,
-  EmptyMessage
-} from '@poker-shots/components'
+import { ScreenHeader, SessionListingCard, CustomFlashList, HandListingCard, CustomTouchableOpacity } from '@poker-shots/components'
 import { Api, AppConfig } from '@poker-shots/services'
 import { useInfiniteQuery } from '@tanstack/react-query'
 import { HandDetailsResponse, HandRecord } from './session-details.prop'
@@ -23,6 +16,7 @@ import { ListShimmerCardLoader } from '@poker-shots/components'
 import { ProfitLossChart } from '../game-sessions/profit-loss-charts'
 import { GAME_TYPES } from '../analyse-tagged-hands/analyse-tagged-hands.props'
 import { GA_SCREEN_NAMES } from '../../utils/ga-events'
+import { EmptyState } from '../../components/empty-state'
 
 const HAND_SESSION_ITEM_HEIGHT = 178
 
@@ -357,7 +351,11 @@ export const SessionDetails: React.FC = () => {
                 <ListShimmerCardLoader />
               ) : (
                 <View style={styles.EmptyListContainer}>
-                  <EmptyMessage message="No Hands Found" />
+                  <EmptyState
+                    message="No Hands data are available"
+                    subMessage="Try adjusting the date range to explore your stats"
+                    emptyStateIcon="session_and_hands_empty"
+                  />
                 </View>
               )
             }

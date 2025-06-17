@@ -2,7 +2,7 @@ import React, { useCallback, useEffect, useMemo, useState } from 'react'
 import { View, Text, FlatList } from 'react-native'
 import { styles } from './ev-chart.styles'
 import cloneDeep from 'lodash/cloneDeep'
-import { FilterButtonsNew, SessionListingCard, EmptyMessage } from '@poker-shots/components'
+import { FilterButtonsNew, SessionListingCard } from '@poker-shots/components'
 import { create } from 'zustand'
 import { immer } from 'zustand/middleware/immer'
 import {
@@ -30,6 +30,7 @@ import { buyInFilterValues } from '../../components/sorting-filter-modal/sorting
 import { FilterButton } from '@poker-shots/components'
 import WebHeader from '../../components/web-header'
 import { GA_SCREEN_NAMES, GA_FILTER_NAME, createGAEvent, GA_EVENT_NAMES } from '../../utils/ga-events'
+import { EmptyState } from '../../components/empty-state'
 
 const STICKY_HEADER_KEY = 'sticky-header'
 const STICKY_ELEMENT = { key: STICKY_HEADER_KEY }
@@ -314,7 +315,11 @@ export const EvChartsScreen: React.FC<IEVChart> = ({ route }) => {
     return (
       <View style={styles.ListComponent}>
         {!item ? (
-          <EmptyMessage message="No Session Found" />
+          <EmptyState
+            message="No Sessions data are available"
+            subMessage="Try adjusting the date range to explore your stats"
+            emptyStateIcon="session_and_hands_empty"
+          />
         ) : (
           <SessionListingCard data={item} isTournament={isTournament} onItemPresss={onSessionListItemPressed(item, filters)} />
         )}
@@ -397,7 +402,11 @@ export const EvChartsScreen: React.FC<IEVChart> = ({ route }) => {
             <ListShimmerCardLoader />
           ) : (
             <View style={styles.EmptyListContainer}>
-              <EmptyMessage message="No Session Found" />
+              <EmptyState
+                message="No Sessions data are available"
+                subMessage="Try adjusting the date range to explore your stats"
+                emptyStateIcon="session_and_hands_empty"
+              />
             </View>
           )
         }
