@@ -13,6 +13,7 @@ export type ScreensMapParamList = {
   FAQScreen: undefined
   EditDeleteTags: undefined
   HandInfoScreen: undefined
+  AnalyseTaggedHandsScreen: undefined
   GameCareerMobile: { userData: SearchListingProps }
 }
 
@@ -139,7 +140,8 @@ const createWebRoutes = () => ({
     [ScreensMap.GameCareerMobile.name]: ScreensMap.GameCareerMobile.route,
     [ScreensMap.AskBaaziScreen.name]: ScreensMap.AskBaaziScreen.route,
     [ScreensMap.HandInfoScreen.name]: ScreensMap.HandInfoScreen.route,
-    [ScreensMap.OddsCalculator.name]: ScreensMap.OddsCalculator.route
+    [ScreensMap.OddsCalculator.name]: ScreensMap.OddsCalculator.route,
+    [ScreensMap.AnalyseTaggedHandsScreen.name]: ScreensMap.AnalyseTaggedHandsScreen.route
   }
 })
 
