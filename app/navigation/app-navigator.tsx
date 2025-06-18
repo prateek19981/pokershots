@@ -255,7 +255,7 @@ export const getPokerShotStack = (PokerStack, screenNameRef = { current: '' }, i
 
   return (
     <>
-      {((getIsWeb() && isAnalysedHandsScreen) || !isAnalysedHandsScreen) && (
+      {((getIsWeb() && isAnalysedHandsScreen) || (!getIsWeb() && !isAnalysedHandsScreen)) && (
         <PokerStack.Screen
           name={ScreensMap.AnalyseTaggedHandsScreen.name}
           component={ScreensMap.AnalyseTaggedHandsScreen.component}
