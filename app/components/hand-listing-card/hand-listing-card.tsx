@@ -91,6 +91,7 @@ export const HandListingCard = (props: HandListingCardProps): JSX.Element => {
   const [fetchingReplayerData, setFetchingReplayerData] = useState(false)
   const [isTagCreationErrorModalVisible, setIsTagCreationErrorModalVisible] = useState(false)
   const [errorMessage, setErrorMessage] = useState('')
+  const [requestTimestamp, setRequestTimestamp] = useState(0)
 
   // const tripleBoardCards: CardType[] = doubleBoardCards.length || tableRitCards.length ? ['5H', 'TC', '2C', '8S', '9H'] : []
   const updatedWinLoss = extractNumericValue(winLoss)
@@ -116,6 +117,7 @@ export const HandListingCard = (props: HandListingCardProps): JSX.Element => {
   const onHandPlayPressed = () => {
     if (showHandPlayIcon) {
       setFetchingReplayerData(true)
+      setRequestTimestamp(Date.now())
     }
   }
 
@@ -129,7 +131,7 @@ export const HandListingCard = (props: HandListingCardProps): JSX.Element => {
   }, [replayerData])
 
   const { data: handReplayerData, error: errorInHandReplayerData } = useQuery({
-    queryKey: [`replayer-${data.handId}-${data.sessionId}`],
+    queryKey: [`replayer-${data.handId}-${data.sessionId}-${requestTimestamp}`],
     queryFn: fetchHandReplayerData,
     enabled: fetchingReplayerData
   })

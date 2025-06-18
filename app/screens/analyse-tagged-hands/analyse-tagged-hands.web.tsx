@@ -190,7 +190,7 @@ export const AnalyseTaggedHands = (props) => {
           ) : (
             <RivalHandsListingCard
               data={item}
-              showHandPlayIcon={true}
+              showHandPlayIcon={selectedGameType === GAME_TYPES.CASH_GAME}
               onClickHandId={onClickHandId}
               isWeb={isWeb}
               onHandleHandClick={onClickHand}

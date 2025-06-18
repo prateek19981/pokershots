@@ -11,6 +11,9 @@ export const styles = StyleSheet.create({
   ModalInputFocused: {
     borderColor: colors.palette.blue67
   } as ViewStyle,
+  DisabledHandReplayStyle: {
+    opacity: 0.5
+  },
   ModalHeaderConatiner: {
     justifyContent: 'space-between',
     flexDirection: 'row'
@@ -147,15 +150,13 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     paddingHorizontal: 16,
     paddingVertical: 4,
-    flexDirection: 'row',
-    opacity: 0.5
+    flexDirection: 'row'
   } as ViewStyle,
 
   ReplayText: {
     color: colors.palette.white,
     marginLeft: 4,
-    fontSize: 12,
-    opacity: 0.5
+    fontSize: 12
   } as TextStyle,
 
   SplashText: {

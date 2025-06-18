@@ -260,7 +260,7 @@ export const AnalyseTaggedHands = (props) => {
                   {tabKey !== 'rival_hands' ? (
                     <HandListingCard
                       data={sessionItem}
-                      showHandPlayIcon={selectedGameType === GAME_TYPES.CASH_GAME}
+                      showHandPlayIcon={true}
                       isWeb={isWeb}
                       selectedGameType={selectedGameType}
                       screenName={GA_SCREEN_NAMES.ANALYSE_TAGGED_HANDS}
@@ -269,7 +269,7 @@ export const AnalyseTaggedHands = (props) => {
                     <RivalHandsListingCard
                       data={sessionItem}
                       // change later when cash game replayer fixed for rival hand
-                      showHandPlayIcon={false}
+                      showHandPlayIcon={selectedGameType === GAME_TYPES.CASH_GAME}
                       isWeb={isWeb}
                       selectedGameType={selectedGameType}
                       screenName={GA_SCREEN_NAMES.ANALYSE_TAGGED_HANDS}

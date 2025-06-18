@@ -341,7 +341,7 @@ export const SessionDetails: React.FC = () => {
                 <View key={index} style={styles.HandListItem}>
                   <HandListingCard
                     data={handData}
-                    showHandPlayIcon={selectedGameType === GAME_TYPES.CASH_GAME}
+                    showHandPlayIcon={true}
                     isWeb={isWeb}
                     isTournament={isTournament}
                     selectedGameType={selectedGameType}

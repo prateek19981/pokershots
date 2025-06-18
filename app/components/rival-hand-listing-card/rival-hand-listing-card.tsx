@@ -114,6 +114,7 @@ export const RivalHandsListingCard = (props: RivalHandsListingCardProps): JSX.El
   const [replayerData, setReplayerData] = useState({})
   const [fetchingReplayerData, setFetchingReplayerData] = useState(false)
   const [isTagCreationErrorModalVisible, setIsTagCreationErrorModalVisible] = useState(false)
+  const [requestTimestamp, setRequestTimestamp] = useState(0)
 
   // const tripleBoardCards: CardType[] = doubleBoardCards.length || tableRitCards.length ? ['5H', 'TC', '2C', '8S', '9H'] : []
 
@@ -134,8 +135,9 @@ export const RivalHandsListingCard = (props: RivalHandsListingCardProps): JSX.El
   }
 
   const onHandPlayPressed = () => {
-    if (!isTournament) {
+    if (showHandPlayIcon) {
       setFetchingReplayerData(true)
+      setRequestTimestamp(Date.now())
     }
   }
 
@@ -149,7 +151,7 @@ export const RivalHandsListingCard = (props: RivalHandsListingCardProps): JSX.El
   }, [replayerData])
 
   const { data: handReplayerData, error: errorInHandReplayerData } = useQuery({
-    queryKey: [`replayer-${data.handId}-${data.sessionId}`],
+    queryKey: [`replayer-${data.handId}-${data.sessionId}-${requestTimestamp}`],
     queryFn: fetchHandReplayerData,
     enabled: fetchingReplayerData
   })
@@ -266,10 +268,10 @@ export const RivalHandsListingCard = (props: RivalHandsListingCardProps): JSX.El
           />
 
           {/* Replay Hand Section */}
-          {showHandPlayIcon ? (
+          {
             <CustomTouchableOpacity
               hitSlop={HAND_HISTORY_HIT_SLOP}
-              style={[styles.HandPlayButton, isTournament && styles.DisabledHandReplayStyle]}
+              style={[styles.HandPlayButton, !showHandPlayIcon && styles.DisabledHandReplayStyle]}
               onPress={onHandPlayPressed}
             >
               {fetchingReplayerData ? (
@@ -279,7 +281,7 @@ export const RivalHandsListingCard = (props: RivalHandsListingCardProps): JSX.El
               )}
               <Text style={styles.ReplayText}>Replay Hand</Text>
             </CustomTouchableOpacity>
-          ) : null}
+          }
         </View>
       </CustomTouchableOpacity>
     )
