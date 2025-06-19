@@ -11,6 +11,7 @@ import { CustomTouchableOpacity } from '../custom-touchable-opacity'
 import { createGAEvent, GA_EVENT_NAMES, GA_SCREEN_NAMES } from '../../utils/ga-events'
 import { getIsPlayerDataEmpty, getIsPlayerDataEmptyForTournament } from '../../screens/pokershot-home/cash-section/cash-section.helpers'
 import { EmptyState } from '../empty-state'
+import { ICON_STATES } from './home-detail-card.constants'
 
 interface IHomeDetailCardProps {
   period?: string
@@ -109,13 +110,13 @@ export const HomeDetailCardOverview: React.FC<IHomeDetailCardProps> = ({
     }
   }
 
-  const isDataEmpty = useCallback(
-    () => (isTournament ? getIsPlayerDataEmptyForTournament(data) : getIsPlayerDataEmpty(data)),
-    [data, isTournament]
-  )
+  const isDataEmpty = useCallback(() => {
+    if (isTournament) return getIsPlayerDataEmptyForTournament(data)
+    return getIsPlayerDataEmpty(data)
+  }, [data, isTournament])
 
-  const emptyStateIcon = !isTournament ? 'cash_empty' : 'tournament_empty'
-
+  const emptyStateIcon = !isTournament ? ICON_STATES.CASH_EMPTY : ICON_STATES.TOURNAMENT_EMPTY
+  const shouldShowTimePlayed = showTimePlayed && !isTournament
   return (
     <View
       style={[
@@ -133,7 +134,7 @@ export const HomeDetailCardOverview: React.FC<IHomeDetailCardProps> = ({
         />
       ) : (
         <>
-          {showTimePlayed && !isTournament && (
+          {shouldShowTimePlayed && (
             <>
               <View style={styles.detailCardHeader}>
                 <Text style={styles.detailCardHeaderTitle}>Time Played</Text>
