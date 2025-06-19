@@ -1,4 +1,4 @@
-import React, { ReactElement, useMemo } from 'react'
+import React, { ReactElement, useCallback, useMemo } from 'react'
 import { Text, TouchableWithoutFeedback, View, StyleProp, TextStyle, ImageStyle, ViewStyle } from 'react-native'
 import { makeStyles } from './home-detail-card.style'
 import { DetailCardBanner } from '../DetailCardBanner'
@@ -8,6 +8,9 @@ import { InfoBoxItemInterface } from '../CustomInfoBox/custom-info-box'
 import { SVGS } from '@poker-shots/assets'
 import { createGAEvent, GA_EVENT_NAMES, GA_SCREEN_NAMES } from '../../utils/ga-events'
 import { CustomTouchableOpacity } from '../custom-touchable-opacity'
+import { getIsPlayerDataEmpty, getIsPlayerDataEmptyForTournament } from '../../screens/pokershot-home/cash-section/cash-section.helpers'
+import { EmptyState } from '../empty-state'
+import { ICON_STATES } from './home-detail-card.constants'
 
 interface IHomeDetailCardProps {
   period?: string
@@ -40,6 +43,7 @@ interface IHomeDetailCardProps {
   shouldShowHeader?: boolean
   handleInfoClick?: any
   shouldShowInfoIcon?: boolean
+  data?: object
 }
 
 export const HomeDetailCard: React.FC<IHomeDetailCardProps> = ({
@@ -65,10 +69,11 @@ export const HomeDetailCard: React.FC<IHomeDetailCardProps> = ({
   isWeb,
   boxContainerStyle,
   onPressBanner,
-  isTournament,
+  isTournament = false,
   isLast,
   shouldShowHeader = false,
-  handleInfoClick
+  handleInfoClick,
+  data = {}
 }) => {
   const styles = makeStyles(shadow)
   const TimePlayedComponent = useMemo(() => {
@@ -113,40 +118,56 @@ export const HomeDetailCard: React.FC<IHomeDetailCardProps> = ({
     return <CustomInfoBox infoBoxes={infoBoxes} />
   }
 
+  const isDataEmpty = useCallback(
+    () => (isTournament ? getIsPlayerDataEmptyForTournament(data) : getIsPlayerDataEmpty(data)),
+    [data, isTournament]
+  )
+
+  const emptyStateIcon = !isTournament ? ICON_STATES.CASH_EMPTY : ICON_STATES.TOURNAMENT_EMPTY
   return (
     <View style={[styles.detailsContainer, !showHomeDetailsContainer && styles.containerWithoutStyles, customHomeDetailCardStyle]}>
-      <TouchableWithoutFeedback onPress={handlePress}>
-        <View>
-          {showTimePlayed && (
-            <>
-              <View style={styles.detailCardHeader}>
-                <Text style={styles.detailCardHeaderTitle}>Time Played</Text>
-                <SVGS.HeaderBackIcon height={20} width={20} style={styles.backIcon} />
-              </View>
-              <View style={styles.detailCardHeader}>{TimePlayedComponent}</View>
-            </>
+      {isDataEmpty() ? (
+        <EmptyState
+          message="No Activity found for the selected dates"
+          subMessage="Try adjusting the date range to explore your stats"
+          emptyStateIcon={emptyStateIcon}
+        />
+      ) : (
+        <>
+          <TouchableWithoutFeedback onPress={handlePress}>
+            <View>
+              {showTimePlayed && (
+                <>
+                  <View style={styles.detailCardHeader}>
+                    <Text style={styles.detailCardHeaderTitle}>Time Played</Text>
+                    <SVGS.HeaderBackIcon height={20} width={20} style={styles.backIcon} />
+                  </View>
+                  <View style={styles.detailCardHeader}>{TimePlayedComponent}</View>
+                </>
+              )}
+              <CustomInfoBox
+                infoBoxes={infoBoxes}
+                boxContainerStyle={boxContainerStyle}
+                shouldShowHeader={shouldShowHeader}
+                handleInfoClick={handleInfoClick}
+              />
+            </View>
+          </TouchableWithoutFeedback>
+          {!!showBanner && (
+            <CustomTouchableOpacity onPress={onPressBanner}>
+              <DetailCardBanner
+                bannerTitle={bannerTitle}
+                bannerSubTitle={bannerSubTitle}
+                bannerImage={bannerImage}
+                showCheckoutButtonInBanner={showCheckoutButtonInBanner}
+                customBannerTitleStyle={customBannerTitleStyle}
+                customBannerSubTitleStyle={customBannerSubTitleStyle}
+                customBannerImageStyle={customBannerImageStyle}
+                onPressBanner={onPressBanner}
+              />
+            </CustomTouchableOpacity>
           )}
-          <CustomInfoBox
-            infoBoxes={infoBoxes}
-            boxContainerStyle={boxContainerStyle}
-            shouldShowHeader={shouldShowHeader}
-            handleInfoClick={handleInfoClick}
-          />
-        </View>
-      </TouchableWithoutFeedback>
-      {!!showBanner && (
-        <CustomTouchableOpacity onPress={onPressBanner}>
-          <DetailCardBanner
-            bannerTitle={bannerTitle}
-            bannerSubTitle={bannerSubTitle}
-            bannerImage={bannerImage}
-            showCheckoutButtonInBanner={showCheckoutButtonInBanner}
-            customBannerTitleStyle={customBannerTitleStyle}
-            customBannerSubTitleStyle={customBannerSubTitleStyle}
-            customBannerImageStyle={customBannerImageStyle}
-            onPressBanner={onPressBanner}
-          />
-        </CustomTouchableOpacity>
+        </>
       )}
     </View>
   )

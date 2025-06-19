@@ -1,4 +1,4 @@
-import React, { ReactElement, useMemo } from 'react'
+import React, { ReactElement, useCallback, useMemo } from 'react'
 import { Text, TouchableWithoutFeedback, View, StyleProp, TextStyle, ImageStyle, ViewStyle } from 'react-native'
 import { makeStyles } from './home-detail-card.style'
 import { DetailCardBanner } from '../DetailCardBanner'
@@ -9,6 +9,9 @@ import { SVGS } from '@poker-shots/assets'
 import classes from './home-detail-card.module.css'
 import { CustomTouchableOpacity } from '../custom-touchable-opacity'
 import { createGAEvent, GA_EVENT_NAMES, GA_SCREEN_NAMES } from '../../utils/ga-events'
+import { getIsPlayerDataEmpty, getIsPlayerDataEmptyForTournament } from '../../screens/pokershot-home/cash-section/cash-section.helpers'
+import { EmptyState } from '../empty-state'
+import { ICON_STATES } from './home-detail-card.constants'
 
 interface IHomeDetailCardProps {
   period?: string
@@ -37,6 +40,7 @@ interface IHomeDetailCardProps {
   isWeb?: boolean
   isTournament?: boolean
   isLast?: boolean
+  data?: object
 }
 
 export const HomeDetailCardOverview: React.FC<IHomeDetailCardProps> = ({
@@ -64,7 +68,8 @@ export const HomeDetailCardOverview: React.FC<IHomeDetailCardProps> = ({
   onBannerPress = () => {},
   navigatePress = () => {},
   isLast,
-  shouldShowInfoIcon = true
+  shouldShowInfoIcon = true,
+  data = {}
 }) => {
   const styles = makeStyles(shadow)
   const TimePlayedComponent = useMemo(() => {
@@ -105,6 +110,13 @@ export const HomeDetailCardOverview: React.FC<IHomeDetailCardProps> = ({
     }
   }
 
+  const isDataEmpty = useCallback(() => {
+    if (isTournament) return getIsPlayerDataEmptyForTournament(data)
+    return getIsPlayerDataEmpty(data)
+  }, [data, isTournament])
+
+  const emptyStateIcon = !isTournament ? ICON_STATES.CASH_EMPTY : ICON_STATES.TOURNAMENT_EMPTY
+  const shouldShowTimePlayed = showTimePlayed && !isTournament
   return (
     <View
       style={[
@@ -114,24 +126,34 @@ export const HomeDetailCardOverview: React.FC<IHomeDetailCardProps> = ({
         { $$css: true, _: classes.detailsContainerOverview }
       ]}
     >
-      {showTimePlayed && !isTournament && (
+      {isDataEmpty() ? (
+        <EmptyState
+          message="No Activity found for the selected dates"
+          subMessage="Try adjusting the date range to explore your stats"
+          emptyStateIcon={emptyStateIcon}
+        />
+      ) : (
         <>
-          <View style={styles.detailCardHeader}>
-            <Text style={styles.detailCardHeaderTitle}>Time Played</Text>
-            <CustomTouchableOpacity onPress={navigatePress}>
-              <SVGS.HeaderBackIcon height={20} width={20} style={styles.backIcon} />
-            </CustomTouchableOpacity>
-          </View>
-          <View style={styles.detailCardHeader}>{TimePlayedComponent}</View>
+          {shouldShowTimePlayed && (
+            <>
+              <View style={styles.detailCardHeader}>
+                <Text style={styles.detailCardHeaderTitle}>Time Played</Text>
+                <CustomTouchableOpacity onPress={navigatePress}>
+                  <SVGS.HeaderBackIcon height={20} width={20} style={styles.backIcon} />
+                </CustomTouchableOpacity>
+              </View>
+              <View style={styles.detailCardHeader}>{TimePlayedComponent}</View>
+            </>
+          )}
+          <CustomInfoBoxOverview
+            infoBoxes={infoBoxes}
+            onPress={handlePress}
+            onBannerPress={onBannerPress}
+            isTournament={isTournament}
+            shouldShowInfoIcon={shouldShowInfoIcon}
+          />
         </>
       )}
-      <CustomInfoBoxOverview
-        infoBoxes={infoBoxes}
-        onPress={handlePress}
-        onBannerPress={onBannerPress}
-        isTournament={isTournament}
-        shouldShowInfoIcon={shouldShowInfoIcon}
-      />
     </View>
   )
 }
