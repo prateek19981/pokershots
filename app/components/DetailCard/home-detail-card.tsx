@@ -10,6 +10,7 @@ import { createGAEvent, GA_EVENT_NAMES, GA_SCREEN_NAMES } from '../../utils/ga-e
 import { CustomTouchableOpacity } from '../custom-touchable-opacity'
 import { getIsPlayerDataEmpty, getIsPlayerDataEmptyForTournament } from '../../screens/pokershot-home/cash-section/cash-section.helpers'
 import { EmptyState } from '../empty-state'
+import { ICON_STATES } from './home-detail-card.constants'
 
 interface IHomeDetailCardProps {
   period?: string
@@ -122,7 +123,7 @@ export const HomeDetailCard: React.FC<IHomeDetailCardProps> = ({
     [data, isTournament]
   )
 
-  const emptyStateIcon = !isTournament ? 'cash_empty' : 'tournament_empty'
+  const emptyStateIcon = !isTournament ? ICON_STATES.CASH_EMPTY : ICON_STATES.TOURNAMENT_EMPTY
   return (
     <View style={[styles.detailsContainer, !showHomeDetailsContainer && styles.containerWithoutStyles, customHomeDetailCardStyle]}>
       {isDataEmpty() ? (
