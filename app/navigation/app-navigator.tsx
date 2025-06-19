@@ -347,7 +347,10 @@ export const AppNavigator = ({ initPokerStack, showSensei = true, screenNameRef 
         )}
 
         <DateRangeSelector />
-        <Stack.Navigator screenOptions={{ headerShown: false }} initialRouteName={ScreensMap.AnalyseTaggedHandsScreen.name}>
+        <Stack.Navigator
+          screenOptions={{ headerShown: false }}
+          initialRouteName={isAnalysedHandsScreen ? ScreensMap.AnalyseTaggedHandsScreen.name : ScreensMap.PokerShotHome.name}
+        >
           {Platform.OS !== 'web' && <Stack.Screen name="PokerShotMain" component={TabNavigator} initialParams={{ screenNameRef }} />}
           {initPokerStack && getPokerShotStack(Stack, screenNameRef)}
         </Stack.Navigator>
