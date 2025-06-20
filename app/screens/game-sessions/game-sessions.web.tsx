@@ -5,7 +5,7 @@ import moment from 'moment'
 import classes from './game-sessions.module.css'
 import { View, Text, FlatList } from 'react-native'
 import { styles } from './game-sessions.style'
-import { FilterButtonsNew, HomeDetailCard, SessionListingCard, EmptyMessage } from '@poker-shots/components'
+import { FilterButtonsNew, HomeDetailCard, SessionListingCard } from '@poker-shots/components'
 import { create } from 'zustand'
 import { immer } from 'zustand/middleware/immer'
 import {
@@ -32,6 +32,7 @@ import { gameTypeFilterValues } from '../../components/sorting-filter-modal/sort
 import { buyInFilterValues } from '../../components/sorting-filter-modal/sorting-filter-modal.presets'
 import { FilterButton } from '@poker-shots/components'
 import { createGAEvent, GA_EVENT_NAMES, GA_FILTER_NAME, GA_SCREEN_NAMES } from '../../utils/ga-events'
+import { EmptyState } from '../../components/empty-state'
 
 const STICKY_HEADER_KEY = 'sticky-header'
 const STICKY_ELEMENT = { key: STICKY_HEADER_KEY }
@@ -345,7 +346,11 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
     return (
       <View style={styles.ListComponent}>
         {!item ? (
-          <EmptyMessage message="No Session Found" />
+          <EmptyState
+            message="No Sessions data are available"
+            subMessage="Try adjusting the date range to explore your stats"
+            emptyStateIcon="session_and_hands_empty"
+          />
         ) : (
           <SessionListingCard
             data={item}
@@ -427,7 +432,11 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
             <ListShimmerCardLoader />
           ) : (
             <View>
-              <EmptyMessage message="No Session Found" />
+              <EmptyState
+                message="No Sessions data are available"
+                subMessage="Try adjusting the date range to explore your stats"
+                emptyStateIcon="session_and_hands_empty"
+              />
             </View>
           )
         }

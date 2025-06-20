@@ -7,8 +7,7 @@ import {
   HomeDetailCard,
   SessionListingCard,
   CustomFlashList,
-  CustomTouchableOpacity,
-  EmptyMessage
+  CustomTouchableOpacity
 } from '@poker-shots/components'
 import { create } from 'zustand'
 import { immer } from 'zustand/middleware/immer'
@@ -40,6 +39,7 @@ import { colors } from '@poker-shots/theme'
 import { createGAEvent, GA_EVENT_NAMES, GA_FILTER_NAME, GA_SCREEN_NAMES } from '../../utils/ga-events'
 import { SummaryBottomSheet } from './components/summaryBottomSheet'
 import { FlatList } from 'react-native'
+import { EmptyState } from '../../components/empty-state'
 
 const INFO_BOX_WIDTH = (Device.screenWidth - 48) / 2
 const INFO_BOX_HEIGHT = 85
@@ -369,7 +369,11 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
                 <ListShimmerCardLoader />
               ) : (
                 <View style={styles.EmptyListContainer}>
-                  <EmptyMessage message="No Session Found" />
+                  <EmptyState
+                    message="No Sessions data are available"
+                    subMessage="Try adjusting the date range to explore your stats"
+                    emptyStateIcon="session_and_hands_empty"
+                  />
                 </View>
               )
             }

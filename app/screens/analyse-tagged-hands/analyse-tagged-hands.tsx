@@ -9,8 +9,7 @@ import {
   SortingModalButton,
   ListShimmerCardLoader,
   LoaderView,
-  ShimmerCardLoader,
-  EmptyMessage
+  ShimmerCardLoader
 } from '@poker-shots/components'
 import { styles, INFO_BOX_HEIGHT, INFO_BOX_WIDTH } from './analyse-tagged-hands.styles'
 import {
@@ -29,6 +28,7 @@ import { getIsWeb } from '@poker-shots/utils'
 import { useNavigation } from '@react-navigation/native'
 import { createGAEvent, GA_EVENT_NAMES, GA_FILTER_NAME, GA_SCREEN_NAMES } from '../../utils/ga-events'
 import { RivalHandsListingCard } from '../../components/rival-hand-listing-card'
+import { EmptyState } from '../../components/empty-state'
 
 const PBLogoComponent = () => <CustomImage source={getImage('pb_logo')} style={styles.FilterItemImage} />
 
@@ -287,7 +287,11 @@ export const AnalyseTaggedHands = (props) => {
                 isHandsLoading ? null : (
                   <View style={{ paddingBottom: 16, marginBottom: 16 }}>
                     {/* <Text style={{ color: colors.palette.gray90, fontSize: 16, border: '1px solid blue' }}>No Session Found</Text> */}
-                    <EmptyMessage message="No Hands Found" />
+                    <EmptyState
+                      message="No Hands data are available"
+                      subMessage="Try adjusting the date range to explore your stats"
+                      emptyStateIcon="session_and_hands_empty"
+                    />
                   </View>
                 )
               }
