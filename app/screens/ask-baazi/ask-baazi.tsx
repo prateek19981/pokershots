@@ -190,7 +190,7 @@ export const AskBaaziScreen: React.FC<Props> = ({
                 hitSlop={styles.IconBackHitSlop}
               />
             </CustomTouchableOpacity>
-            {!handInfo && (
+            {!handInfo && getIsWeb() && (
               <>
                 <View
                   style={{
@@ -218,6 +218,40 @@ export const AskBaaziScreen: React.FC<Props> = ({
                         zIndex: 99999
                       }}
                     />
+                  </ImageBackground>
+                </View>
+              </>
+            )}
+            {!handInfo && !getIsWeb() && (
+              <>
+                <View
+                  style={{
+                    width: '100%',
+                    borderBottomLeftRadius: 30,
+                    borderBottomRightRadius: 30,
+                    overflow: 'hidden'
+                  }}
+                >
+                  <ImageBackground
+                    source={getImage('sensei_banner')}
+                    style={styles.background}
+                    resizeMode="cover"
+                    imageStyle={{ borderBottomLeftRadius: 30, borderBottomRightRadius: 30 }}
+                  >
+                    <ImageBackground source={getImage('sensei_circles')} style={styles.circles} resizeMode="contain">
+                      <PlatformLottieView
+                        source={require('../../assets/animations/sensei.json')}
+                        autoPlay
+                        style={{
+                          width: 65,
+                          height: 65,
+                          position: 'absolute',
+                          top: 43,
+                          right: 42,
+                          zIndex: 99999
+                        }}
+                      />
+                    </ImageBackground>
                   </ImageBackground>
                 </View>
               </>
