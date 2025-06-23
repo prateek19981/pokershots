@@ -115,7 +115,7 @@ export const styles = StyleSheet.create({
     bottom: 0,
     right: 0,
     width: 350, // You can adjust width as needed
-    maxHeight: 628, // You can adjust max height as needed
+    maxHeight: 594, // You can adjust max height as needed
     borderRadius: 12,
     overflow: 'hidden',
     shadowColor: '#000',
