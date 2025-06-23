@@ -206,20 +206,18 @@ export const AskBaaziScreen: React.FC<Props> = ({
                     resizeMode="cover"
                     imageStyle={{ borderBottomLeftRadius: 30, borderBottomRightRadius: 30 }}
                   >
-                    <ImageBackground source={getImage('sensei_circles')} style={styles.circles} resizeMode="contain">
-                      <PlatformLottieView
-                        source={require('../../assets/animations/sensei.json')}
-                        autoPlay
-                        style={{
-                          width: 65,
-                          height: 65,
-                          position: 'absolute',
-                          top: 43,
-                          right: 42,
-                          zIndex: 99999
-                        }}
-                      />
-                    </ImageBackground>
+                    <PlatformLottieView
+                      source={require('../../assets/animations/sensei.json')}
+                      autoPlay
+                      style={{
+                        width: 100,
+                        height: 100,
+                        position: 'absolute',
+                        top: 142,
+                        right: 18,
+                        zIndex: 99999
+                      }}
+                    />
                   </ImageBackground>
                 </View>
               </>
