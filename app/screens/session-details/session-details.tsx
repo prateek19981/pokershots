@@ -316,6 +316,7 @@ export const SessionDetails: React.FC = () => {
                 screenName={isTournament ? GA_SCREEN_NAMES.TOURNAMENTS_SESSION_DETAILS : GA_SCREEN_NAMES.CASH_GAME_SESSION_DETAILS}
                 tooltipLabelKey="session_detail"
                 isSessionDetails={true}
+                toolTipContainerStyle={{ width: 220, maxHeight: 147, left: 87 }}
               />
             )}
           </>

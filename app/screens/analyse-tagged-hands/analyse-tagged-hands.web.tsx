@@ -247,6 +247,7 @@ export const AnalyseTaggedHands = (props) => {
               infoBoxes={analyzedHandsInfoBoxData}
               customInfoBoxesContainerStyle={styles.InfoBoxContinerStyle}
               shouldShowInfoIcon={false}
+              toolTipContainerStyle={{ width: 220, maxHeight: 147 }}
             />
           </View>
         )

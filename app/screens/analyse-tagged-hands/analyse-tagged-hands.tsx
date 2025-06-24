@@ -189,7 +189,11 @@ export const AnalyseTaggedHands = (props) => {
         isHandsLoading ? (
           <ShimmerCardLoader />
         ) : (
-          <CustomInfoBox infoBoxes={analyzedHandsInfoBoxData} customInfoBoxesContainerStyle={styles.InfoBoxContinerStyle} />
+          <CustomInfoBox
+            infoBoxes={analyzedHandsInfoBoxData}
+            customInfoBoxesContainerStyle={styles.InfoBoxContinerStyle}
+            toolTipContainerStyle={{ width: 220, maxHeight: 147 }}
+          />
         )
       ) : null}
     </>

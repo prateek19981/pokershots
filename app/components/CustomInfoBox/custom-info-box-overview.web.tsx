@@ -27,6 +27,7 @@ export interface InfoBoxItemInterface {
   shouldShowInfoIcon?: boolean
   toolTipKey?: string
   isTournament?: boolean
+  toolTipContainerStyle?: any
 }
 
 interface CustomInfoBoxProps {
@@ -34,6 +35,7 @@ interface CustomInfoBoxProps {
   customInfoBoxesContainerStyle?: StyleProp<ViewStyle>
   onBannerPress?: any
   shouldShowInfoIcon?: boolean
+  toolTipContainerStyle?: any
 }
 
 const InfoBoxItem = (props: InfoBoxItemInterface) => {
@@ -55,6 +57,7 @@ const InfoBoxItem = (props: InfoBoxItemInterface) => {
     isDecorator2 = false,
     toolTipKey = '',
     isTournament,
+    toolTipContainerStyle,
     shouldShowInfoIcon = true
   } = props
 
@@ -88,7 +91,7 @@ const InfoBoxItem = (props: InfoBoxItemInterface) => {
             <Tooltip
               skipAndroidStatusBar={true}
               pointerColor={colors.palette.white}
-              containerStyle={webStyles.InfoView}
+              containerStyle={[webStyles.InfoView, toolTipContainerStyle]}
               backgroundColor={colors.palette.white}
               closeOnlyOnBackdropPress={true}
               withPointer
@@ -120,7 +123,14 @@ const InfoBoxItem = (props: InfoBoxItemInterface) => {
 }
 
 // Component to render a specific item based on its type
-const RenderItem = ({ item, onPress = () => {}, onPressBanner = () => {}, isTournament, shouldShowInfoIcon = true }) => {
+const RenderItem = ({
+  item,
+  onPress = () => {},
+  onPressBanner = () => {},
+  isTournament,
+  shouldShowInfoIcon = true,
+  toolTipContainerStyle
+}) => {
   if (item.type === 'info-box') {
     return (
       <InfoBoxItem
@@ -141,6 +151,7 @@ const RenderItem = ({ item, onPress = () => {}, onPressBanner = () => {}, isTour
         toolTipKey={item?.toolTipKey}
         isTournament={isTournament}
         shouldShowInfoIcon={shouldShowInfoIcon}
+        toolTipContainerStyle={toolTipContainerStyle}
       />
     )
   } else if (item.type === 'banner') {
@@ -173,6 +184,7 @@ const InfoBoxColumn = ({ columnItems, onPress, onPressBanner, isTournament = fal
         onPressBanner={onPressBanner}
         isTournament={isTournament}
         shouldShowInfoIcon={shouldShowInfoIcon}
+        toolTipContainerStyle={item?.toolTipContainerStyle}
       />
     ))}
   </View>

@@ -34,6 +34,7 @@ interface IProfitLossHeader {
   tooltipMessage?: any
   isSessionDetails?: boolean
   tooltipLabelKey?: string
+  toolTipContainerStyle?: any
 }
 
 export const ProfitLossHeader = (props: IProfitLossHeader) => {
@@ -54,7 +55,8 @@ export const ProfitLossHeader = (props: IProfitLossHeader) => {
     endDate,
     tooltipMessage,
     isSessionDetails,
-    tooltipLabelKey
+    tooltipLabelKey,
+    toolTipContainerStyle
   } = props || {}
   const onChangeEvChart = () => {
     setIsEvChart?.(!isEvChart)
@@ -78,7 +80,7 @@ export const ProfitLossHeader = (props: IProfitLossHeader) => {
             <Tooltip
               skipAndroidStatusBar={true}
               pointerColor={colors.palette.white}
-              containerStyle={styles.InfoView}
+              containerStyle={[styles.InfoView, toolTipContainerStyle]}
               backgroundColor={colors.palette.white}
               closeOnlyOnBackdropPress={true}
               withPointer

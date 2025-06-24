@@ -9,7 +9,8 @@ import {
   OPPONENTS_CHART_SECTION,
   SESSION_LENGTH,
   TIME_OF_DAY,
-  FILTERS_VS_KEYS
+  FILTERS_VS_KEYS,
+  CHARTS_VS_TOOLTIP_STYLES_WEB
 } from './performance-analysis.constants'
 import { GestureHandlerRootView } from 'react-native-gesture-handler'
 import { colors } from '../../theme/colors'
@@ -26,7 +27,6 @@ interface ChartsDataInterface {
 // Reusable Chart Card component
 const ChartCard = ({ chartData }) => {
   if (!chartData) return null
-
   return (
     <View style={webStyles.chartCard}>
       <ChartSection
@@ -34,6 +34,7 @@ const ChartCard = ({ chartData }) => {
         isLoading={chartData.isLoading || false}
         chartName={chartData.chartName || chartData.key}
         horizontalChart={chartData.horizontalChart || false}
+        toolTipContainerStyle={CHARTS_VS_TOOLTIP_STYLES_WEB[chartData?.chartName]}
       />
     </View>
   )

@@ -11,7 +11,8 @@ import {
   OPPONENTS_CHART_SECTION,
   SESSION_LENGTH,
   TIME_OF_DAY,
-  FILTERS_VS_KEYS
+  FILTERS_VS_KEYS,
+  CHARTS_VS_TOOLTIP_STYLES_MOBILE
 } from './performance-analysis.constants'
 import { colors } from '../../theme/colors'
 import { GestureHandlerRootView } from 'react-native-gesture-handler'
@@ -75,7 +76,7 @@ export const PerformanceAnalysis = () => {
   }
 
   const getPerformanceByTime = async () => {
-    const result = await Api.getPerformanceByTime({ 
+    const result = await Api.getPerformanceByTime({
       user_id: AppConfig.userId,
       period: getTimeDuration('timeOfDay')
     })
@@ -83,9 +84,9 @@ export const PerformanceAnalysis = () => {
   }
 
   const getPerformanceByNumOfOpponents = async () => {
-    const result = await Api.getPerformanceByNumOfOpponents({ 
-      user_id: AppConfig.userId, 
-      period: getTimeDuration('numOfOpponents') 
+    const result = await Api.getPerformanceByNumOfOpponents({
+      user_id: AppConfig.userId,
+      period: getTimeDuration('numOfOpponents')
     })
     return result
   }
@@ -202,8 +203,8 @@ export const PerformanceAnalysis = () => {
     if (allDataLoaded) {
       const chartsData = getChartsData()
       if (hasStoredOrder && data.length > 0) {
-        const updatedData = data.map(storedItem => {
-          const freshData = chartsData.find(chart => chart.key === storedItem.key)
+        const updatedData = data.map((storedItem) => {
+          const freshData = chartsData.find((chart) => chart.key === storedItem.key)
           return freshData ? { ...storedItem, data: freshData.data, isLoading: freshData.isLoading } : storedItem
         })
         setData(updatedData)
@@ -257,6 +258,7 @@ export const PerformanceAnalysis = () => {
         horizontalChart={item.horizontalChart || false}
         shouldShowReorderButton={shouldShowReorderButton}
         handleReorderModalShow={handleReorderModalShow}
+        toolTipContainerStyle={CHARTS_VS_TOOLTIP_STYLES_MOBILE[item?.chartName]}
       />
     )
   }
@@ -269,11 +271,7 @@ export const PerformanceAnalysis = () => {
         renderItem={renderItem}
         contentContainerStyle={styles.ContentContainer}
       />
-      <ReorderModal 
-        ref={reorderModalRef} 
-        chartsList={data} 
-        handleApplyReorder={handleApplyReorder} 
-      />
+      <ReorderModal ref={reorderModalRef} chartsList={data} handleApplyReorder={handleApplyReorder} />
     </GestureHandlerRootView>
   )
 }

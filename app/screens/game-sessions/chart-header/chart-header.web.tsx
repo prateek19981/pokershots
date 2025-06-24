@@ -52,13 +52,15 @@ export const ProfitLossHeader = (props: IProfitLossHeader) => {
     setIsEvChart,
     endDate,
     isSessionDetails = false,
-    tooltipMessage
+    tooltipMessage,
+    toolTipContainerStyle
   } = props || {}
   const onChangeEvChart = () => {
     setIsEvChart?.(!isEvChart)
   }
 
   const disableEvToggle = shouldShowEVToggle(endDate)
+
   return (
     <View style={[styles.container, isExpanded && styles.fullScreenContainer, customStyles]}>
       {/* Header Section */}
@@ -69,7 +71,7 @@ export const ProfitLossHeader = (props: IProfitLossHeader) => {
             <Tooltip
               skipAndroidStatusBar={true}
               pointerColor={colors.palette.white}
-              containerStyle={styles.InfoView}
+              containerStyle={[styles.InfoView, toolTipContainerStyle]}
               backgroundColor={colors.palette.white}
               closeOnlyOnBackdropPress={true}
               withPointer
