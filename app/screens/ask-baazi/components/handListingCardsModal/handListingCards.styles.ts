@@ -25,6 +25,9 @@ export const styles = StyleSheet.create({
     paddingHorizontal: 8,
     fontFamily: fonts.medium,
     fontWeight: 600,
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
     backgroundColor: colors.palette.white,
     marginLeft: getIsWeb() ? -10 : 0,
     marginRight: getIsWeb() ? -10 : 0

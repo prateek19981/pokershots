@@ -1,4 +1,4 @@
-import React, { useRef, useEffect, useMemo, useCallback } from 'react'
+import React, { useRef, useEffect, useMemo, useCallback, useState } from 'react'
 import BottomSheet, { BottomSheetBackdrop, BottomSheetView, BottomSheetFlatList } from '@gorhom/bottom-sheet'
 import { Text, View } from 'react-native'
 import { styles } from './handListingCards.styles'
@@ -7,9 +7,14 @@ import { getIsWeb, transformCardMapping } from '@poker-shots/utils'
 import { useChatbotHandHistoryModalStore } from '../../../../store/chatbot-store'
 import { useInfiniteQuery } from '@tanstack/react-query'
 import { Api, ApiService, AppConfig } from '@poker-shots/services'
-import { ListShimmerCardLoader } from '@poker-shots/components'
+import { ListShimmerCardLoader, SortingModalButton } from '@poker-shots/components'
 import axios from 'axios'
 import { coreEnv } from '../../../../config/env.prod'
+import { SORT_CATEGORIES } from '../../../analyse-tagged-hands/analyse-tagged-hands.props'
+import { createGAEvent, GA_EVENT_NAMES, GA_SCREEN_NAMES } from '../../../../utils/ga-events'
+import { SortingModal } from '../../../../components/sorting-modal-button/components'
+import { SortingFilterModal } from '../../../../components/sorting-filter-modal/sorting-filter-modal'
+import { useFilterSortingStore } from '../../../../store/filter-sorting-store'
 
 const HANDS_PAGE_SIZE = 5
 
@@ -37,23 +42,78 @@ const transformHandData = (item: any) => ({
   onSelectionProps: item?.onSelectionProps
 })
 
+const sortCategoriesList = [
+  SORT_CATEGORIES.LATEST_TO_OLDEST,
+  SORT_CATEGORIES.OLDEST_TO_LATEST,
+  SORT_CATEGORIES.WINNINGS_MAX_TO_MIN,
+  SORT_CATEGORIES.WINNINGS_MIN_TO_MAX
+]
+
+const getSortingParams = (selectedValue) => {
+  switch (selectedValue) {
+    case 'Latest to oldest':
+      return {
+        sort_by: 'hand_start_time',
+        order: 'desc'
+      }
+    case 'Oldest to latest':
+      return {
+        sort_by: 'hand_start_time',
+        order: 'asc'
+      }
+    case 'Winnings: Min to Max':
+      return {
+        sort_by: 'profit_loss',
+        order: 'asc'
+      }
+    case 'Winnings: Max to Min':
+      return {
+        sort_by: 'profit_loss',
+        order: 'desc'
+      }
+    default:
+      return {
+        sort_by: 'hand_start_time',
+        order: 'desc'
+      }
+  }
+}
+
 export const HandListingCardsModal: React.FC<HandListingCardsModalProps> = ({ onChatItemClick }) => {
   const bottomSheetRef = useRef<any>(null)
+  const sortingModalRef = useRef(null)
+  const filterSortingDetails = useFilterSortingStore()
+  const [selectedSortCategory, setSelectedSortCategory] = useState<SORT_CATEGORIES>(SORT_CATEGORIES.LATEST_TO_OLDEST)
+  const isFilterChanged = JSON.stringify(selectedSortCategory) !== JSON.stringify('Latest to oldest')
   const { handHistoryData, selectedTag, showChatbotHandHistoryModal, setShowChatbotHandHistoryModal } = useChatbotHandHistoryModalStore()
 
   const currentSelectedTag = handHistoryData?.find((item) => item?.tag === selectedTag)
 
+  const onSortingModalShow = useRef(() => {
+    sortingModalRef.current?.show()
+    createGAEvent(GA_EVENT_NAMES.SORT_BUTTON_CLICKED, {
+      screenName: GA_SCREEN_NAMES.ANALYSE_TAGGED_HANDS
+    })
+  }).current
+
+  const updateSelectedSortCategory = useRef((newSortCategory: SORT_CATEGORIES) => {
+    setSelectedSortCategory(newSortCategory)
+  }).current
+
   const fetchHandsList = async ({ pageParam }): Promise<any> => {
+    const sortingParams = getIsWeb() ? getSortingParams(filterSortingDetails.sortBy) : getSortingParams(selectedSortCategory)
     const { data: apiResponse } = await axios.get(`${coreEnv.API_BASE_URL}/v2/sensei/analyze-tag-hands`, {
       headers: {
-        Authorization: `Bearer ${getIsWeb() ? localStorage.getItem('authToken') : ApiService.getInstance().getAuthToken().split(' ')[1]}`
+        Authorization:
+          'Bearer eyJhbGciOiJSUzI1NiIsImtpZCI6IjNiZjA1MzkxMzk2OTEzYTc4ZWM4MGY0MjcwMzM4NjM2NDA2MTBhZGMiLCJ0eXAiOiJKV1QifQ.eyJuYW1lIjoiU2hyZXlhbTk4IiwiY3N0X3VpZCI6IjgwNDQwMiIsImNzdF9wYXJ0bmVyX2lkIjoxMDAwMSwiY3N0X3NmIjo0LCJjc3RfYXV0aF90eXBlIjoibG9naW4iLCJjc3RfZF9pZCI6IjU3NjQwOHAxNzM0NDI0NzI5NDgzIiwiY3N0X3VuYW1lIjoiU2hyZXlhbTk4IiwiaXNzIjoiaHR0cHM6Ly9zZWN1cmV0b2tlbi5nb29nbGUuY29tL3Bva2VyYmFhemktMjlmNmIiLCJhdWQiOiJwb2tlcmJhYXppLTI5ZjZiIiwiYXV0aF90aW1lIjoxNzM0NDI0NzM0LCJ1c2VyX2lkIjoiODA0NDAyIiwic3ViIjoiODA0NDAyIiwiaWF0IjoxNzUwNzg1OTkxLCJleHAiOjE3NTA3ODk1OTEsImVtYWlsIjoidHlhZ2lzaHJpeWFtOTlAZ21haWwuY29tIiwiZW1haWxfdmVyaWZpZWQiOnRydWUsInBob25lX251bWJlciI6Iis5MTczNzI5MzAwNjQiLCJmaXJlYmFzZSI6eyJpZGVudGl0aWVzIjp7ImVtYWlsIjpbInR5YWdpc2hyaXlhbTk5QGdtYWlsLmNvbSJdLCJwaG9uZSI6WyIrOTE3MzcyOTMwMDY0Il19LCJzaWduX2luX3Byb3ZpZGVyIjoiY3VzdG9tIn19.SZzS36wBhPi7u-f0VTVrhwwCnEDH6aKJjN4aL0O9kjD69OI3LONTBgE8s5AY3YsESMrLlfY-lHF9eZyhvKTZGPOh0--S7BBA3wmf1A0Ak5-LgbBdmJXUcStvGZOSb3aVPXQu-0SuO23scVtBeSykNh44GbqCWWJD4pCdq9aIc1XTbwyopfHMcnwJnu6Erz1B-_HUprJ6LopYjwfuemxWBO-MLRGua425luj5OVsFyFSMvtyLafOYG2rP7gSpoPHBdd5pD4YYMLmG8tL6sQk0XhPfxpPDSXJmh0FPZNPw5s-csk-_5QJZaJIi8x-2bX88Q5w8w3bo8VHv4Zd9f0JPVA'
       },
       params: {
         user_id: AppConfig.userId,
         hand_type: 'cash',
         filter: currentSelectedTag?.tag_id,
         offset: pageParam,
-        size: HANDS_PAGE_SIZE
+        size: HANDS_PAGE_SIZE,
+        ...sortingParams
       }
     })
     return apiResponse.response
@@ -65,7 +125,7 @@ export const HandListingCardsModal: React.FC<HandListingCardsModalProps> = ({ on
     fetchNextPage,
     hasNextPage
   } = useInfiniteQuery({
-    queryKey: [`cashgame-hand-list-${selectedTag}`],
+    queryKey: [`cashgame-hand-list-${selectedTag}-${selectedSortCategory}-${filterSortingDetails.sortBy}`],
     queryFn: ({ pageParam = 0 }) => fetchHandsList({ pageParam }),
     getNextPageParam: (lastPage) => {
       const nextOffset = lastPage?.data?.nextOffset
@@ -111,42 +171,59 @@ export const HandListingCardsModal: React.FC<HandListingCardsModalProps> = ({ on
   }, [hasNextPage, isHandsListLoading])
 
   return (
-    <BottomSheet
-      index={index}
-      ref={bottomSheetRef}
-      snapPoints={['80%']}
-      enablePanDownToClose
-      backdropComponent={renderBackdrop}
-      onChange={handleSheetChanges}
-    >
-      <BottomSheetFlatList
-        data={handsListData}
-        renderItem={({ item, index }) => {
-          if (!item) return null
-          const handData = transformHandData(item)
-          const isLastItem = index === handsListData.length - 1
-          return (
-            <View style={isLastItem ? styles.LastItemContainer : {}}>
-              <HandCard data={handData} onChatItemClick={onChatItemClick} isInBottomSheet={true} />
+    <>
+      <BottomSheet
+        index={index}
+        ref={bottomSheetRef}
+        snapPoints={['80%']}
+        enablePanDownToClose
+        backdropComponent={renderBackdrop}
+        onChange={handleSheetChanges}
+      >
+        <BottomSheetFlatList
+          data={handsListData}
+          renderItem={({ item, index }) => {
+            if (!item) return null
+            const handData = transformHandData(item)
+            const isLastItem = index === handsListData.length - 1
+            return (
+              <View style={isLastItem ? styles.LastItemContainer : {}}>
+                <HandCard data={handData} onChatItemClick={onChatItemClick} isInBottomSheet={true} />
+              </View>
+            )
+          }}
+          onEndReached={onEndReachedHandListing}
+          onEndReachedThreshold={0.4}
+          keyExtractor={(item, index) => `${item?.hand_id}_${index}`}
+          style={{ flex: 1 }} // ✅ Required for Android to work properly
+          contentContainerStyle={{
+            ...styles.Container,
+            paddingBottom: 60 // ✅ Gives space at bottom, improves scroll behavior
+          }}
+          ListHeaderComponent={
+            <View style={styles.HeaderContainer}>
+              <Text style={styles.HeaderText}>Select Hand</Text>
+              {getIsWeb() ? (
+                <SortingFilterModal filterDetails={filterSortingDetails} />
+              ) : (
+                <SortingModalButton
+                  selectedSortCategory={selectedSortCategory}
+                  onSortingModalShow={onSortingModalShow}
+                  isFilterChanged={isFilterChanged}
+                />
+              )}
             </View>
-          )
-        }}
-        onEndReached={onEndReachedHandListing}
-        onEndReachedThreshold={0.4}
-        keyExtractor={(item, index) => `${item?.hand_id}_${index}`}
-        style={{ flex: 1 }} // ✅ Required for Android to work properly
-        contentContainerStyle={{
-          ...styles.Container,
-          paddingBottom: 60 // ✅ Gives space at bottom, improves scroll behavior
-        }}
-        ListHeaderComponent={
-          <View style={styles.HeaderContainer}>
-            <Text style={styles.HeaderText}>Select Hand</Text>
-          </View>
-        }
-        stickyHeaderIndices={[0]}
-        ListFooterComponent={renderFooterComponent}
+          }
+          stickyHeaderIndices={[0]}
+          ListFooterComponent={renderFooterComponent}
+        />
+      </BottomSheet>
+      <SortingModal
+        ref={sortingModalRef}
+        sortCategoriesList={sortCategoriesList}
+        selectedSortCategory={selectedSortCategory}
+        updateSelectedSortCategory={updateSelectedSortCategory}
       />
-    </BottomSheet>
+    </>
   )
 }

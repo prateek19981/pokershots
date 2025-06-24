@@ -151,97 +151,99 @@ export const AskBaaziScreen: React.FC<Props> = ({
   }, [messages.length])
 
   return (
-    <View style={styles.Container}>
-      {i === 0 ? (
-        <View style={{ width: '100%' }}>
-          <CustomTouchableOpacity
-            style={[
-              { position: 'absolute', zIndex: 99999999, top: 50, left: 12 },
-              getIsWeb() && { transform: [{ rotate: '270deg' }, { translateX: 184 }, { translateY: 148 }], right: 10, padding: 10 }
-            ]}
-            onPress={goBack}
-          >
-            {handInfo && (
-              <ScreenHeader
-                title={'Sensei'}
-                handInfo={handInfo}
-                containerStyle={{ position: 'relative', top: -132, left: -87 }}
-                onBackButtonPress={goBack}
-                isSenseiHeader={true}
-                rightComponent={
-                  <IconHeader
-                    onPress={goBack}
-                    icon={'header-back'}
-                    size={getIsWeb() ? 16 : 34}
-                    color="white"
-                    style={[styles.IconBack, { transform: [{ rotate: '270deg' }], position: 'relative', bottom: 10 }]}
-                    hitSlop={styles.IconBackHitSlop}
-                  />
-                }
-              />
-            )}
-            <IconHeader
+    <>
+      <View style={styles.Container}>
+        {i === 0 ? (
+          <View style={{ width: '100%' }}>
+            <CustomTouchableOpacity
+              style={[
+                { position: 'absolute', zIndex: 99999999, top: 50, left: 12 },
+                getIsWeb() && { transform: [{ rotate: '270deg' }, { translateX: 184 }, { translateY: 148 }], right: 10, padding: 10 }
+              ]}
               onPress={goBack}
-              icon={'header-back'}
-              size={getIsWeb() ? 16 : 34}
-              color="white"
-              style={styles.IconBack}
-              hitSlop={styles.IconBackHitSlop}
-            />
-          </CustomTouchableOpacity>
-          {!handInfo && (
-            <>
-              <View
-                style={{
-                  width: '100%',
-                  borderBottomLeftRadius: 30,
-                  borderBottomRightRadius: 30,
-                  overflow: 'hidden'
-                }}
-              >
-                <ImageBackground
-                  source={getImage('sensei_banner')}
-                  style={styles.background}
-                  resizeMode="cover"
-                  imageStyle={{ borderBottomLeftRadius: 30, borderBottomRightRadius: 30 }}
-                >
-                  <ImageBackground source={getImage('sensei_circles')} style={styles.circles} resizeMode="contain">
-                    <PlatformLottieView
-                      source={require('../../assets/animations/sensei.json')}
-                      autoPlay
-                      style={{
-                        width: 65,
-                        height: 65,
-                        position: 'absolute',
-                        top: 43,
-                        right: 42,
-                        zIndex: 99999
-                      }}
+            >
+              {handInfo && (
+                <ScreenHeader
+                  title={'Sensei'}
+                  handInfo={handInfo}
+                  containerStyle={{ position: 'relative', top: -132, left: -87 }}
+                  onBackButtonPress={goBack}
+                  isSenseiHeader={true}
+                  rightComponent={
+                    <IconHeader
+                      onPress={goBack}
+                      icon={'header-back'}
+                      size={getIsWeb() ? 16 : 34}
+                      color="white"
+                      style={[styles.IconBack, { transform: [{ rotate: '270deg' }], position: 'relative', bottom: 10 }]}
+                      hitSlop={styles.IconBackHitSlop}
                     />
+                  }
+                />
+              )}
+              <IconHeader
+                onPress={goBack}
+                icon={'header-back'}
+                size={getIsWeb() ? 16 : 34}
+                color="white"
+                style={styles.IconBack}
+                hitSlop={styles.IconBackHitSlop}
+              />
+            </CustomTouchableOpacity>
+            {!handInfo && (
+              <>
+                <View
+                  style={{
+                    width: '100%',
+                    borderBottomLeftRadius: 30,
+                    borderBottomRightRadius: 30,
+                    overflow: 'hidden'
+                  }}
+                >
+                  <ImageBackground
+                    source={getImage('sensei_banner')}
+                    style={styles.background}
+                    resizeMode="cover"
+                    imageStyle={{ borderBottomLeftRadius: 30, borderBottomRightRadius: 30 }}
+                  >
+                    <ImageBackground source={getImage('sensei_circles')} style={styles.circles} resizeMode="contain">
+                      <PlatformLottieView
+                        source={require('../../assets/animations/sensei.json')}
+                        autoPlay
+                        style={{
+                          width: 65,
+                          height: 65,
+                          position: 'absolute',
+                          top: 43,
+                          right: 42,
+                          zIndex: 99999
+                        }}
+                      />
+                    </ImageBackground>
                   </ImageBackground>
-                </ImageBackground>
-              </View>
-            </>
-          )}
-        </View>
-      ) : (
-        <>
-          {!Device.isWeb && <ScreenHeader title="Sensei" />}
-          {Device.isWeb && <ChatBotHeader />}
-        </>
-      )}
-      <ScrollView ref={scrollViewRef} onContentSizeChange={() => scrollViewRef.current?.scrollToEnd({ animated: true })}>
-        {chatItems}
-        {streamingMessage &&
-          streamingMessage.length > 0 &&
-          renderChatItem({
-            chatItemData: { data: streamingMessage.join('') },
-            onChatItemClick: () => {},
-            typeOfMessage: CHAT_TYPE.MARK_DOWN_TEXT,
-            extraProps: { shouldShowPulsatingDot: true, shouldAddMinWidth: true }
-          })}
-      </ScrollView>
+                </View>
+              </>
+            )}
+          </View>
+        ) : (
+          <>
+            {!Device.isWeb && <ScreenHeader title="Sensei" />}
+            {Device.isWeb && <ChatBotHeader />}
+          </>
+        )}
+        <ScrollView ref={scrollViewRef} onContentSizeChange={() => scrollViewRef.current?.scrollToEnd({ animated: true })}>
+          {chatItems}
+          {streamingMessage &&
+            streamingMessage.length > 0 &&
+            renderChatItem({
+              chatItemData: { data: streamingMessage.join('') },
+              onChatItemClick: () => {},
+              typeOfMessage: CHAT_TYPE.MARK_DOWN_TEXT,
+              extraProps: { shouldShowPulsatingDot: true, shouldAddMinWidth: true }
+            })}
+        </ScrollView>
+      </View>
       {showChatbotHandHistoryModal && <HandListingCardsModal onChatItemClick={onChatItemClick} />}
-    </View>
+    </>
   )
 }
