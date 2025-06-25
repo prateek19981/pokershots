@@ -201,9 +201,9 @@ export const AskBaaziScreen: React.FC<Props> = ({
                   }}
                 >
                   <ImageBackground
-                    source={getImage('sensei_banner')}
+                    source={getImage('sensei_banner1')}
                     style={styles.background}
-                    resizeMode="cover"
+                    resizeMode="stretch"
                     imageStyle={{ borderBottomLeftRadius: 30, borderBottomRightRadius: 30 }}
                   >
                     <PlatformLottieView
