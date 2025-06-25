@@ -62,7 +62,8 @@ export const getTournamentInfoOverviewBoxDataCurrent = ({
       height: '45%',
       customInfoBoxTitleStyle,
       customInfoBoxValueStyle,
-      toolTipKey: 'no_of_tournaments'
+      toolTipKey: 'no_of_tournaments',
+      toolTipContainerStyle: { width: 220, maxHeight: 147, left: 408 }
     },
     {
       type: 'info-box',
@@ -73,7 +74,8 @@ export const getTournamentInfoOverviewBoxDataCurrent = ({
       height: '45%',
       customInfoBoxTitleStyle,
       customInfoBoxValueStyle,
-      toolTipKey: 'tournament_won'
+      toolTipKey: 'tournament_won',
+      toolTipContainerStyle: { width: 220, maxHeight: 147, left: 405 }
     }
   ],
   [
@@ -86,7 +88,8 @@ export const getTournamentInfoOverviewBoxDataCurrent = ({
       height: '45%',
       customInfoBoxTitleStyle,
       customInfoBoxValueStyle,
-      toolTipKey: 'total_cashes'
+      toolTipKey: 'total_cashes',
+      toolTipContainerStyle: { width: 220, maxHeight: 147, left: 570 }
     },
     {
       type: 'info-box',
@@ -97,7 +100,8 @@ export const getTournamentInfoOverviewBoxDataCurrent = ({
       height: '45%',
       customInfoBoxTitleStyle,
       customInfoBoxValueStyle,
-      toolTipKey: 'itm'
+      toolTipKey: 'itm',
+      toolTipContainerStyle: { width: 220, maxHeight: 147, left: 540 }
     }
   ],
   [
@@ -110,7 +114,8 @@ export const getTournamentInfoOverviewBoxDataCurrent = ({
       height: '45%',
       customInfoBoxTitleStyle,
       customInfoBoxValueStyle,
-      toolTipKey: 'roi'
+      toolTipKey: 'roi',
+      toolTipContainerStyle: { width: 220, maxHeight: 147, left: 740 }
     },
     {
       type: 'info-box',
@@ -121,7 +126,8 @@ export const getTournamentInfoOverviewBoxDataCurrent = ({
       height: '45%',
       customInfoBoxTitleStyle,
       customInfoBoxValueStyle,
-      toolTipKey: 'ft_finish'
+      toolTipKey: 'ft_finish',
+      toolTipContainerStyle: { width: 220, maxHeight: 147, left: 770 }
     }
   ],
   [
@@ -169,7 +175,8 @@ export const getTournamentInfoOverviewBoxDataLast = ({
       height: '45%',
       customInfoBoxTitleStyle,
       customInfoBoxValueStyle,
-      toolTipKey: 'no_of_tournaments'
+      toolTipKey: 'no_of_tournaments',
+      toolTipContainerStyle: { width: 220, maxHeight: 147, left: 408 }
     },
     {
       type: 'info-box',
@@ -180,7 +187,8 @@ export const getTournamentInfoOverviewBoxDataLast = ({
       height: '45%',
       customInfoBoxTitleStyle,
       customInfoBoxValueStyle,
-      toolTipKey: 'tournament_won'
+      toolTipKey: 'tournament_won',
+      toolTipContainerStyle: { width: 220, maxHeight: 147, left: 405 }
     }
   ],
   [
@@ -193,7 +201,8 @@ export const getTournamentInfoOverviewBoxDataLast = ({
       height: '45%',
       customInfoBoxTitleStyle,
       customInfoBoxValueStyle,
-      toolTipKey: 'total_cashes'
+      toolTipKey: 'total_cashes',
+      toolTipContainerStyle: { width: 220, maxHeight: 147, left: 630 }
     },
     {
       type: 'info-box',
@@ -204,7 +213,8 @@ export const getTournamentInfoOverviewBoxDataLast = ({
       height: '45%',
       customInfoBoxTitleStyle,
       customInfoBoxValueStyle,
-      toolTipKey: 'itm'
+      toolTipKey: 'itm',
+      toolTipContainerStyle: { width: 220, maxHeight: 147, left: 595 }
     }
   ],
   [
@@ -217,7 +227,8 @@ export const getTournamentInfoOverviewBoxDataLast = ({
       height: '45%',
       customInfoBoxTitleStyle,
       customInfoBoxValueStyle,
-      toolTipKey: 'roi'
+      toolTipKey: 'roi',
+      toolTipContainerStyle: { width: 220, maxHeight: 147, left: 860 }
     },
     {
       type: 'info-box',
@@ -228,7 +239,8 @@ export const getTournamentInfoOverviewBoxDataLast = ({
       height: '45%',
       customInfoBoxTitleStyle,
       customInfoBoxValueStyle,
-      toolTipKey: 'ft_finish'
+      toolTipKey: 'ft_finish',
+      toolTipContainerStyle: { width: 220, maxHeight: 147, left: 900 }
     }
   ]
 ]
@@ -248,7 +260,8 @@ export const getTournamentInfoBoxData = (
     height,
     customInfoBoxTitleStyle,
     customInfoBoxValueStyle,
-    toolTipKey: 'no_of_tournaments'
+    toolTipKey: 'no_of_tournaments',
+    toolTipContainerStyle: { width: 220, maxHeight: 147, left: 350 }
   },
   {
     title: TOURNAMENT_INFO_BOX.TOURNAMENTS_WON,
@@ -258,7 +271,8 @@ export const getTournamentInfoBoxData = (
     height,
     customInfoBoxTitleStyle,
     customInfoBoxValueStyle,
-    toolTipKey: 'tournament_won'
+    toolTipKey: 'tournament_won',
+    toolTipContainerStyle: { width: 220, maxHeight: 147, left: 625 }
   },
   {
     title: TOURNAMENT_INFO_BOX.TOTAL_CASHES,
@@ -268,7 +282,8 @@ export const getTournamentInfoBoxData = (
     height,
     customInfoBoxTitleStyle,
     customInfoBoxValueStyle,
-    toolTipKey: 'total_cashes'
+    toolTipKey: 'total_cashes',
+    toolTipContainerStyle: { width: 220, maxHeight: 147, left: 875}
   },
   {
     title: TOURNAMENT_INFO_BOX.ITM,
@@ -278,7 +293,8 @@ export const getTournamentInfoBoxData = (
     height,
     customInfoBoxTitleStyle,
     customInfoBoxValueStyle,
-    toolTipKey: 'itm'
+    toolTipKey: 'itm',
+    toolTipContainerStyle: { width: 220, maxHeight: 147, left: 290 }
   },
   {
     title: TOURNAMENT_INFO_BOX.ROI,
@@ -288,7 +304,8 @@ export const getTournamentInfoBoxData = (
     height,
     customInfoBoxTitleStyle,
     customInfoBoxValueStyle,
-    toolTipKey: 'roi'
+    toolTipKey: 'roi',
+    toolTipContainerStyle: { width: 220, maxHeight: 147, left: 570 }
   },
   {
     title: TOURNAMENT_INFO_BOX.FT_FINISH,
@@ -298,7 +315,8 @@ export const getTournamentInfoBoxData = (
     height,
     customInfoBoxTitleStyle,
     customInfoBoxValueStyle,
-    toolTipKey: 'ft_finish'
+    toolTipKey: 'ft_finish',
+    toolTipContainerStyle: { width: 220, maxHeight: 147, left: 880 }
   }
 ]
 
@@ -338,7 +356,8 @@ export const getCashInfoOverviewBoxDataCurrent = ({
       isDecorator: false,
       decoratorStyle: { width: 40, height: 20, position: 'relative', top: 145 },
       isDecorator2: true,
-      toolTipKey: 'session_played'
+      toolTipKey: 'session_played',
+      toolTipContainerStyle: { width: 220, maxHeight: 147, left: 388 }
     }
   ]
   const middleCards = [
@@ -354,7 +373,8 @@ export const getCashInfoOverviewBoxDataCurrent = ({
       customInfoBoxTitleStyle,
       customInfoBoxValueStyle,
       customInfoBoxContainerStyle,
-      toolTipKey: 'top_hand'
+      toolTipKey: 'top_hand',
+      toolTipContainerStyle: { width: 220, maxHeight: 147, left: 610}
     },
     {
       type: 'info-box',
@@ -368,7 +388,8 @@ export const getCashInfoOverviewBoxDataCurrent = ({
       customInfoBoxTitleStyle,
       customInfoBoxValueStyle,
       customInfoBoxContainerStyle,
-      toolTipKey: 'hands_played'
+      toolTipKey: 'hands_played',
+      toolTipContainerStyle: { width: 220, maxHeight: 147, left: 643 }
     }
   ]
   const rightCardSectionWithSupremeHand = [
@@ -394,7 +415,8 @@ export const getCashInfoOverviewBoxDataCurrent = ({
       customInfoBoxTitleStyle,
       customInfoBoxValueStyle,
       customInfoBoxContainerStyle,
-      toolTipKey: 'win_rate'
+      toolTipKey: 'win_rate',
+      toolTipContainerStyle: { width: 220, maxHeight: 147, left: 880 }
     }
   ]
   const rightCardSectionWithoutSupremeHand = [
@@ -408,7 +430,8 @@ export const getCashInfoOverviewBoxDataCurrent = ({
       customInfoBoxTitleStyle,
       customInfoBoxValueStyle,
       customInfoBoxContainerStyle,
-      toolTipKey: 'win_rate'
+      toolTipKey: 'win_rate',
+      toolTipContainerStyle: { width: 220, maxHeight: 147, left: 880}
     }
   ]
 
@@ -440,7 +463,8 @@ export const getCashInfoOverviewBoxDataLast = ({
       customInfoBoxValueStyle,
       customInfoBoxContainerStyle,
       isDecorator2: true,
-      toolTipKey: 'session_played'
+      toolTipKey: 'session_played',
+      toolTipContainerStyle: { width: 220, maxHeight: 420, left: 385 }
     }
   ]
   const middleCardsWithMegaSplash = [
@@ -456,7 +480,8 @@ export const getCashInfoOverviewBoxDataLast = ({
       customInfoBoxTitleStyle,
       customInfoBoxValueStyle,
       customInfoBoxContainerStyle,
-      toolTipKey: 'top_hand'
+      toolTipKey: 'top_hand',
+      toolTipContainerStyle: { width: 220, maxHeight: 147, left: 615 }
     },
     {
       type: 'info-box',
@@ -470,7 +495,8 @@ export const getCashInfoOverviewBoxDataLast = ({
       customInfoBoxTitleStyle,
       customInfoBoxValueStyle,
       customInfoBoxContainerStyle,
-      toolTipKey: 'hands_played'
+      toolTipKey: 'hands_played',
+      toolTipContainerStyle: { width: 220, maxHeight: 147, left: 640 }
     }
   ]
   const middleCardsWithoutMegaSplash = [
@@ -486,7 +512,8 @@ export const getCashInfoOverviewBoxDataLast = ({
       customInfoBoxTitleStyle,
       customInfoBoxValueStyle,
       customInfoBoxContainerStyle,
-      toolTipKey: 'top_hand'
+      toolTipKey: 'top_hand',
+      toolTipContainerStyle: { width: 220, maxHeight: 147, left: 610 }
     }
   ]
 
@@ -513,7 +540,8 @@ export const getCashInfoOverviewBoxDataLast = ({
       customInfoBoxTitleStyle,
       customInfoBoxValueStyle,
       customInfoBoxContainerStyle,
-      toolTipKey: 'win_rate'
+      toolTipKey: 'win_rate',
+      toolTipContainerStyle: { width: 220, maxHeight: 147, left: 880 }
     }
   ]
 
@@ -528,7 +556,8 @@ export const getCashInfoOverviewBoxDataLast = ({
       customInfoBoxTitleStyle,
       customInfoBoxValueStyle,
       customInfoBoxContainerStyle,
-      toolTipKey: 'win_rate'
+      toolTipKey: 'win_rate',
+      toolTipContainerStyle: { width: 220, maxHeight: 147, left: 880 }
     },
     {
       type: 'info-box',
@@ -542,7 +571,8 @@ export const getCashInfoOverviewBoxDataLast = ({
       customInfoBoxTitleStyle,
       customInfoBoxValueStyle,
       customInfoBoxContainerStyle,
-      toolTipKey: 'hands_played'
+      toolTipKey: 'hands_played',
+      toolTipContainerStyle: { width: 220, maxHeight: 147, left: 910}
     }
   ]
 
@@ -568,7 +598,8 @@ export const getCashInfoBoxData = (
     customInfoBoxTitleStyle,
     customInfoBoxValueStyle,
     customInfoBoxContainerStyle,
-    toolTipKey: 'session_played'
+    toolTipKey: 'session_played',
+    toolTipContainerStyle: { width: 220, maxHeight: 147, left: 340}
   },
   {
     title: CASH_INFO_BOX.TOP_HAND,
@@ -581,7 +612,8 @@ export const getCashInfoBoxData = (
     customInfoBoxTitleStyle,
     customInfoBoxValueStyle,
     customInfoBoxContainerStyle,
-    toolTipKey: 'top_hand'
+    toolTipKey: 'top_hand',
+    toolTipContainerStyle: { width: 220, maxHeight: 147, left: 520}
   },
   {
     title: CASH_INFO_BOX.HANDS_PLAYED,
@@ -594,7 +626,8 @@ export const getCashInfoBoxData = (
     customInfoBoxTitleStyle,
     customInfoBoxValueStyle,
     customInfoBoxContainerStyle,
-    toolTipKey: 'hands_played'
+    toolTipKey: 'hands_played',
+    toolTipContainerStyle: { width: 220, maxHeight: 147, left: 760}
   },
   {
     title: CASH_INFO_BOX.WIN_RATE,
@@ -605,6 +638,7 @@ export const getCashInfoBoxData = (
     customInfoBoxTitleStyle,
     customInfoBoxValueStyle,
     customInfoBoxContainerStyle,
-    toolTipKey: 'win_rate'
+    toolTipKey: 'win_rate',
+    toolTipContainerStyle: { width: 220, maxHeight: 147, left: 955}
   }
 ]

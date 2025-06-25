@@ -340,5 +340,8 @@ export const HandListingCard = React.memo(
       </>
     )
   },
-  (prevProps, nextProps) => prevProps.data.handId === nextProps.data.handId && prevProps.isSelected === nextProps.isSelected
+  (prevProps, nextProps) =>
+    prevProps.data.handId === nextProps.data.handId &&
+    prevProps.isSelected === nextProps.isSelected &&
+    prevProps.data.isHandTagged === nextProps.data.isHandTagged
 )

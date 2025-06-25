@@ -132,8 +132,14 @@ export const RivalHandsListingCard = React.memo(
 
     useEffect(() => {
       if (Object.keys(replayerData || {}).length) {
-        // pass replayerInfo into hand replayer
-        navigation.navigate('PokerTableReplayer', { handData: replayerData, isPokerShotsHandHistory: true, gameName: 'ring' })
+        // send event to desktop for replayer request
+        window.parent?.postMessage({
+          type: 'OPEN_EXT_WINDOW',
+          eventName: 'OPEN_HAND_REPLAYER',
+          eventParams: {
+            handData: replayerData
+          }
+        })
         setFetchingReplayerData(false)
         setReplayerData({})
       }

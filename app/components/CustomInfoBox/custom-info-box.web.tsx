@@ -24,6 +24,7 @@ export interface InfoBoxItemInterface {
   valueStyling?: any
   toolTipKey?: any
   shouldShowInfoIcon?: boolean
+  toolTipContainerStyle?: any
 }
 
 interface CustomInfoBoxProps {
@@ -31,6 +32,7 @@ interface CustomInfoBoxProps {
   customInfoBoxesContainerStyle?: StyleProp<ViewStyle>
   isTournament: boolean
   shouldShowInfoIcon?: boolean
+  toolTipContainerStyle?: any
 }
 
 const InfoBoxItem = (props: InfoBoxItemInterface) => {
@@ -48,7 +50,8 @@ const InfoBoxItem = (props: InfoBoxItemInterface) => {
     isDecorator = false,
     valueStyling,
     toolTipKey,
-    shouldShowInfoIcon
+    shouldShowInfoIcon,
+    toolTipContainerStyle
   } = props
 
   const cards: Array<any> = []
@@ -79,7 +82,7 @@ const InfoBoxItem = (props: InfoBoxItemInterface) => {
             <Tooltip
               skipAndroidStatusBar={true}
               pointerColor={colors.palette.white}
-              containerStyle={webStyles.InfoView}
+              containerStyle={[webStyles.InfoView, toolTipContainerStyle]}
               backgroundColor={colors.palette.white}
               closeOnlyOnBackdropPress={true}
               withPointer
@@ -107,7 +110,6 @@ const InfoBoxItem = (props: InfoBoxItemInterface) => {
 
 export const CustomInfoBox: FC<CustomInfoBoxProps> = (props) => {
   const { infoBoxes, customInfoBoxesContainerStyle, isTournament = false, shouldShowInfoIcon = true } = props
-
   return (
     <View style={[webStyles.InfoBoxes, isTournament && customInfoBoxesContainerStyle]}>
       {isTournament ? (
@@ -130,6 +132,7 @@ export const CustomInfoBox: FC<CustomInfoBoxProps> = (props) => {
                     customInfoBoxValueStyle={infoBox?.customInfoBoxValueStyle}
                     toolTipKey={infoBox?.toolTipKey}
                     shouldShowInfoIcon={shouldShowInfoIcon}
+                    toolTipContainerStyle={infoBox?.toolTipContainerStyle}
                   />
                 )
             )}
@@ -152,6 +155,7 @@ export const CustomInfoBox: FC<CustomInfoBoxProps> = (props) => {
                     customInfoBoxValueStyle={infoBox?.customInfoBoxValueStyle}
                     toolTipKey={infoBox?.toolTipKey}
                     shouldShowInfoIcon={shouldShowInfoIcon}
+                    toolTipContainerStyle={infoBox?.toolTipContainerStyle}
                   />
                 )
             )}
@@ -173,6 +177,7 @@ export const CustomInfoBox: FC<CustomInfoBoxProps> = (props) => {
             customInfoBoxValueStyle={infoBox?.customInfoBoxValueStyle}
             toolTipKey={infoBox?.toolTipKey}
             shouldShowInfoIcon={shouldShowInfoIcon}
+            toolTipContainerStyle={infoBox?.toolTipContainerStyle}
           />
         ))
       )}

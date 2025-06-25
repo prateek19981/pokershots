@@ -102,3 +102,24 @@ export const FILTERS_VS_KEYS = {
   session_winning_percentage: 'winning_sessions',
   winrate: 'win_rate'
 }
+
+const CHARTS = {
+  NO_OF_OPPONENTS: 'numOfOpponents',
+  TIME_OF_DAY: 'timeOfDay',
+  SESSION_LENGTH: 'sessionLength',
+  DEVICE_COMPARISON: 'deviceComparison'
+}
+
+export const CHARTS_VS_TOOLTIP_STYLES_WEB = {
+  [CHARTS.NO_OF_OPPONENTS]: { width: 220, maxHeight: 147, left: 385 },
+  [CHARTS.TIME_OF_DAY]: { width: 220, maxHeight: 147, left: 806 },
+  [CHARTS.DEVICE_COMPARISON]: { width: 220, maxHeight: 147, left: 830},
+  [CHARTS.SESSION_LENGTH]: { width: 220, maxHeight: 147, left: 370 }
+}
+
+export const CHARTS_VS_TOOLTIP_STYLES_MOBILE = {
+  [CHARTS.NO_OF_OPPONENTS]: { width: 220, maxHeight: 147, left: 55 },
+  [CHARTS.TIME_OF_DAY]: { width: 220, maxHeight: 147, left: 45   },
+  [CHARTS.DEVICE_COMPARISON]: { width: 220, maxHeight: 147, left: 60 },
+  [CHARTS.SESSION_LENGTH]: { width: 220, maxHeight: 147, left: 50   }
+}

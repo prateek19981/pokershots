@@ -52,6 +52,7 @@ export const FullScreenChart = (props) => {
         sessionEndTime={sessionEndTime}
         graphType={graphType}
         tooltipLabelKey={tooltipLabelKey}
+        toolTipContainerStyle={{ width: 220, maxHeight: 147, left: 160 }}
       />
     </View>
   )

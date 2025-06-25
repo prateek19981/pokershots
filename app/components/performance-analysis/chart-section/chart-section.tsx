@@ -21,6 +21,7 @@ export interface ChartSectionProps {
   isLoading?: boolean
   shouldShowReorderButton?: boolean
   handleReorderModalShow?: () => void
+  toolTipContainerStyle?: any
 }
 
 export interface DataProps {
@@ -111,7 +112,15 @@ export const useChartsFilterStore = create<ChartsFilterStore>()(
 )
 
 export const ChartSection = memo((props: ChartSectionProps) => {
-  const { data, horizontalChart = false, isLoading = true, chartName, shouldShowReorderButton, handleReorderModalShow } = props
+  const {
+    data,
+    horizontalChart = false,
+    isLoading = true,
+    chartName,
+    shouldShowReorderButton,
+    handleReorderModalShow,
+    toolTipContainerStyle
+  } = props
   const { filterDetails, applyFilter, dropdownFilter, applyDropdownFilter } = useChartsFilterStore()
   const averageWinningHands = data?.datasets.average?.avg_hands_won
   const averageSessionPercentage = data?.datasets.average?.avg_session_winning_percentage
@@ -203,7 +212,7 @@ export const ChartSection = memo((props: ChartSectionProps) => {
             <Text style={styles.Title}>{title}</Text>
             <Tooltip
               skipAndroidStatusBar={true}
-              containerStyle={styles.DropDownContainer}
+              containerStyle={[styles.DropDownContainer, toolTipContainerStyle]}
               backgroundColor={colors.palette.white}
               pointerColor={colors.palette.white}
               overlayColor={colors.palette.transparent}
@@ -256,39 +265,35 @@ export const ChartSection = memo((props: ChartSectionProps) => {
         </View>
         <View style={styles.ChartContainer}>
           {chartTitle ? <Text style={styles.ChartTitle}>{filteredChartTitle}</Text> : null}
-          {horizontalChart
-            ? (
-              <CustomHorizontalBarChart
-                datasets={datasets}
-                labels={labels}
-                customChartConfig={customChartConfig}
-                showLegends
-                legendConfig={legendConfig}
-                isLoadingChart={isLoading}
-              />
-            )
-            : (
-              <CustomBarChart
-                datasets={filteredDatasets}
-                labels={labels}
-                customChartConfig={customChartConfig}
-                showLegends
-                legendConfig={legendConfig}
-                isLoadingChart={isLoading}
-                average={getFilteredAverage()}
-                chartName={chartName}
-                isWinRateFilterSelected={isWinRateFilterSelected}
-              />
-            )}
-          {filteredChartDesc || (horizontalChart && chartDesc)
-            ? (
-              <View
-                style={[styles.FooterContainer, { backgroundColor: chartDescBackground ? chartDescBackground : colors.palette.orange678 }]}
-              >
-                <Text style={styles.FooterText}>{horizontalChart ? chartDesc : filteredChartDesc}</Text>
-              </View>
-            )
-            : null}
+          {horizontalChart ? (
+            <CustomHorizontalBarChart
+              datasets={datasets}
+              labels={labels}
+              customChartConfig={customChartConfig}
+              showLegends
+              legendConfig={legendConfig}
+              isLoadingChart={isLoading}
+            />
+          ) : (
+            <CustomBarChart
+              datasets={filteredDatasets}
+              labels={labels}
+              customChartConfig={customChartConfig}
+              showLegends
+              legendConfig={legendConfig}
+              isLoadingChart={isLoading}
+              average={getFilteredAverage()}
+              chartName={chartName}
+              isWinRateFilterSelected={isWinRateFilterSelected}
+            />
+          )}
+          {filteredChartDesc || (horizontalChart && chartDesc) ? (
+            <View
+              style={[styles.FooterContainer, { backgroundColor: chartDescBackground ? chartDescBackground : colors.palette.orange678 }]}
+            >
+              <Text style={styles.FooterText}>{horizontalChart ? chartDesc : filteredChartDesc}</Text>
+            </View>
+          ) : null}
         </View>
       </View>
     </View>

@@ -8,6 +8,7 @@ export const AllImages = [
   'splash_icon',
   'profile_bg',
   'sensei_banner',
+  'sensei_banner1',
   'supreme_hand',
   'mega_splash',
   'banner_decorator',
@@ -73,6 +74,7 @@ export const remoteImageMap: Record<ImageType, { uri: string } | null> = {
   splash_icon: getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/splash-the-pot/splash-icon.webp`),
   profile_bg: getSource(require('../images/home/profile-bg.webp')),
   sensei_banner: getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/sensei-header/sensai_banner_without_circle.webp`),
+  sensei_banner1: getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/sensei-header/sensei_banner1.webp`),
   sensei_circles: getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/sensei-header/Sensei_elemt circle.webp`),
 
   // Common Images

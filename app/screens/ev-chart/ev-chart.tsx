@@ -338,6 +338,7 @@ export const EvChartsScreen: React.FC<IEVChart> = ({ route }) => {
         screenName={GA_SCREEN_NAMES.EV_CHART}
         filterName={GA_FILTER_NAME.ALL_IN_EXPECTED_VALUE}
         tooltipLabelKey="ev_chart"
+        toolTipContainerStyle={{ width: 240, maxHeight: 147, left: 80 }}
       />
       <MyCustomHeader
         sessionCount={totalSessionsCount}

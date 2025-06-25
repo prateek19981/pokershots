@@ -18,7 +18,7 @@ export const styles = StyleSheet.create({
     width: '100%',
     minHeight: CONTAINER_HEIGHT,
     backgroundColor: colors.palette.white,
-    height: isWeb() ? 360 / SENSEI_BANNER_ASPECT_RATIO : Device.screenWidth / SENSEI_BANNER_ASPECT_RATIO,
+    height: isWeb() ? 305 / SENSEI_BANNER_ASPECT_RATIO : Device.screenWidth / SENSEI_BANNER_ASPECT_RATIO,
     overflow: 'hidden'
   },
 
@@ -138,7 +138,7 @@ export const styles = StyleSheet.create({
     height: 150,
     position: 'absolute',
     top: getIsWeb() ? 150 : 165,
-    right: getIsWeb() ? 0 : 16,  // Position from right instead of left for better responsiveness
+    right: getIsWeb() ? 0 : 16, // Position from right instead of left for better responsiveness
     zIndex: 1 // Ensure it renders above the background
   }
 })

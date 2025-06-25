@@ -112,6 +112,7 @@ export const HomeDetailCard: React.FC<IHomeDetailCardProps> = ({
           customInfoBoxesContainerStyle={styles.customInfoBoxesContainerStyle}
           isTournament={isTournament}
           shouldShowInfoIcon={shouldShowInfoIcon}
+          toolTipContainerStyle={{ width: 220, maxHeight: 147 }}
         />
         {!!showBanner && (
           <DetailCardBanner

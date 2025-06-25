@@ -451,8 +451,6 @@ export const RootRoutes = () => {
   const isAnalysedHandsScreen =
     Device.isWeb && (window.location.href.includes('AnalyseTaggedHandsScreen') || window.location.href.includes('analyse-tagged-hands'))
 
-  console.log('isAnalysedHandsScreen', isAnalysedHandsScreen)
-
   if (appLoaded) {
     return (
       <QueryClientProvider client={queryClient}>

@@ -150,6 +150,7 @@ export const HomeDetailCard: React.FC<IHomeDetailCardProps> = ({
                 boxContainerStyle={boxContainerStyle}
                 shouldShowHeader={shouldShowHeader}
                 handleInfoClick={handleInfoClick}
+                toolTipContainerStyle={{ width: 220, maxHeight: 147 }}
               />
             </View>
           </TouchableWithoutFeedback>
