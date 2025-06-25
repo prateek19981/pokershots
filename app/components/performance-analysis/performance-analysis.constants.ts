@@ -113,8 +113,8 @@ const CHARTS = {
 export const CHARTS_VS_TOOLTIP_STYLES_WEB = {
   [CHARTS.NO_OF_OPPONENTS]: { width: 220, maxHeight: 147, left: 385 },
   [CHARTS.TIME_OF_DAY]: { width: 220, maxHeight: 147, left: 806 },
-  [CHARTS.DEVICE_COMPARISON]: { width: 220, maxHeight: 147, left: 365},
-  [CHARTS.SESSION_LENGTH]: { width: 220, maxHeight: 147, left: 826 }
+  [CHARTS.DEVICE_COMPARISON]: { width: 220, maxHeight: 147, left: 830},
+  [CHARTS.SESSION_LENGTH]: { width: 220, maxHeight: 147, left: 370 }
 }
 
 export const CHARTS_VS_TOOLTIP_STYLES_MOBILE = {
