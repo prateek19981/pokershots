@@ -171,7 +171,7 @@ export const Tooltip: FC<TooltipProps> = memo(
         return StyleSheet.flatten([
           {
             [I18nManager.isRTL ? 'right' : 'left']: isExpanded && !getIsWeb() ? x - 50 : x,
-            top: isExpanded && !getIsWeb() ? y - 30 : y,
+            top: isExpanded && !getIsWeb() ? y - 30 : tooltipDirection === 'up' ? y + 58 : y,
             width,
             height: isDropdownTriangle || getIsWeb() ? height : tooltipHeight,
             backgroundColor
