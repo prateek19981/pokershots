@@ -104,8 +104,7 @@ export const HandListingCardsModal: React.FC<HandListingCardsModalProps> = ({ on
     const sortingParams = getIsWeb() ? getSortingParams(filterSortingDetails.sortBy) : getSortingParams(selectedSortCategory)
     const { data: apiResponse } = await axios.get(`${coreEnv.API_BASE_URL}/v2/sensei/analyze-tag-hands`, {
       headers: {
-        Authorization:
-          'Bearer eyJhbGciOiJSUzI1NiIsImtpZCI6IjNiZjA1MzkxMzk2OTEzYTc4ZWM4MGY0MjcwMzM4NjM2NDA2MTBhZGMiLCJ0eXAiOiJKV1QifQ.eyJuYW1lIjoiU2hyZXlhbTk4IiwiY3N0X3VpZCI6IjgwNDQwMiIsImNzdF9wYXJ0bmVyX2lkIjoxMDAwMSwiY3N0X3NmIjo0LCJjc3RfYXV0aF90eXBlIjoibG9naW4iLCJjc3RfZF9pZCI6IjU3NjQwOHAxNzM0NDI0NzI5NDgzIiwiY3N0X3VuYW1lIjoiU2hyZXlhbTk4IiwiaXNzIjoiaHR0cHM6Ly9zZWN1cmV0b2tlbi5nb29nbGUuY29tL3Bva2VyYmFhemktMjlmNmIiLCJhdWQiOiJwb2tlcmJhYXppLTI5ZjZiIiwiYXV0aF90aW1lIjoxNzM0NDI0NzM0LCJ1c2VyX2lkIjoiODA0NDAyIiwic3ViIjoiODA0NDAyIiwiaWF0IjoxNzUwNzg1OTkxLCJleHAiOjE3NTA3ODk1OTEsImVtYWlsIjoidHlhZ2lzaHJpeWFtOTlAZ21haWwuY29tIiwiZW1haWxfdmVyaWZpZWQiOnRydWUsInBob25lX251bWJlciI6Iis5MTczNzI5MzAwNjQiLCJmaXJlYmFzZSI6eyJpZGVudGl0aWVzIjp7ImVtYWlsIjpbInR5YWdpc2hyaXlhbTk5QGdtYWlsLmNvbSJdLCJwaG9uZSI6WyIrOTE3MzcyOTMwMDY0Il19LCJzaWduX2luX3Byb3ZpZGVyIjoiY3VzdG9tIn19.SZzS36wBhPi7u-f0VTVrhwwCnEDH6aKJjN4aL0O9kjD69OI3LONTBgE8s5AY3YsESMrLlfY-lHF9eZyhvKTZGPOh0--S7BBA3wmf1A0Ak5-LgbBdmJXUcStvGZOSb3aVPXQu-0SuO23scVtBeSykNh44GbqCWWJD4pCdq9aIc1XTbwyopfHMcnwJnu6Erz1B-_HUprJ6LopYjwfuemxWBO-MLRGua425luj5OVsFyFSMvtyLafOYG2rP7gSpoPHBdd5pD4YYMLmG8tL6sQk0XhPfxpPDSXJmh0FPZNPw5s-csk-_5QJZaJIi8x-2bX88Q5w8w3bo8VHv4Zd9f0JPVA'
+        Authorization: `Bearer ${getIsWeb() ? localStorage.getItem('authToken') : ApiService.getInstance().getAuthToken().split(' ')[1]}`
       },
       params: {
         user_id: AppConfig.userId,
