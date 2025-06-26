@@ -61,11 +61,10 @@ export const HandInfo: React.FC<IHandInfo> = (props) => {
   }, [])
 
   const fetchHandReplayerData = async () => {
-    if ((handData?.handId || handData?.hand_id) && (handData?.sessionId || handData?.session_id)) {
+    if (handData?.handId || handData?.hand_id) {
       const result = await Api.getReplayerInfo({
         hand_id: handData?.handId || handData?.hand_id,
-        game_type: 'zoompoker',
-        session_id: handData?.sessionId || handData?.session_id
+        game_type: 'zoompoker'
       })
 
       setReplayerData(result?.msg)
@@ -82,7 +81,7 @@ export const HandInfo: React.FC<IHandInfo> = (props) => {
   const tagsDetails: Array<TagsDetailsItem> = data?.[0]?.user_tag || []
 
   const { data: handReplayerData, error: errorInHandReplayerData } = useQuery({
-    queryKey: [`replayer-${handData?.handId}-${handData?.sessionId}-${handData?.hand_id}-${handData?.session_id}`],
+    queryKey: [`replayer-${handData?.handId || handData?.handId}`],
     queryFn: fetchHandReplayerData,
     enabled: fetchingReplayerData
   })
@@ -121,9 +120,7 @@ export const HandInfo: React.FC<IHandInfo> = (props) => {
   )
 
   const handleHandReplay = () => {
-    if (!isTournament) {
-      setFetchingReplayerData(true)
-    }
+    setFetchingReplayerData(true)
   }
 
   const onAskBaaziBtnPress = () => {
@@ -162,10 +159,7 @@ export const HandInfo: React.FC<IHandInfo> = (props) => {
           <SVGS.SenseiIcon />
           <Text style={styles.AskBaaziTitle}>Sensei</Text>
         </CustomTouchableOpacity>
-        <CustomTouchableOpacity
-          style={[styles.Button, styles.ReplayHandButtonContainer, isTournament && styles.DisabledHandReplayStyle]}
-          onPress={handleHandReplay}
-        >
+        <CustomTouchableOpacity style={[styles.Button, styles.ReplayHandButtonContainer]} onPress={handleHandReplay}>
           {fetchingReplayerData ? (
             <ActivityIndicator size={'small'} />
           ) : (

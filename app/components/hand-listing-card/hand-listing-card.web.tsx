@@ -52,7 +52,6 @@ interface HandListingCardProps {
   }
   onItemPress?: () => void
   onHandPlayPress?: () => void
-  showHandPlayIcon: boolean
   isWeb?: boolean
   isTournament?: boolean
   onHandleHandClick?: any
@@ -72,7 +71,6 @@ export const HandListingCard = React.memo(
   (props: HandListingCardProps): JSX.Element => {
     const {
       data,
-      showHandPlayIcon,
       onItemPress,
       onHandPlayPress,
       isWeb,
@@ -83,6 +81,7 @@ export const HandListingCard = React.memo(
       isSelected,
       customSelectedCardArrow,
       customSelectedCardArrowInner,
+      selectedGameType,
       screenName = ''
     } = props
     const {
@@ -121,7 +120,7 @@ export const HandListingCard = React.memo(
     const fetchHandReplayerData = async () => {
       const result = await Api.getReplayerInfo({
         hand_id: data.handId,
-        game_type: data?.is_tournament ? 'tournament' : 'zoompoker',
+        game_type: selectedGameType === 'tournament' ? 'tournament' : 'zoompoker',
         session_id: data.sessionId
       })
 
@@ -130,10 +129,8 @@ export const HandListingCard = React.memo(
     }
 
     const onHandPlayPressed = () => {
-      if (showHandPlayIcon) {
-        setFetchingReplayerData(true)
-        setRequestTimestamp(Date.now())
-      }
+      setFetchingReplayerData(true)
+      setRequestTimestamp(Date.now())
     }
 
     useEffect(() => {
@@ -281,11 +278,7 @@ export const HandListingCard = React.memo(
 
             {/* Replay Hand Section */}
 
-            <CustomTouchableOpacity
-              hitSlop={HAND_HISTORY_HIT_SLOP}
-              style={[styles.HandPlayButton, !showHandPlayIcon && styles.DisabledHandReplayStyle]}
-              onPress={onHandPlayPressed}
-            >
+            <CustomTouchableOpacity hitSlop={HAND_HISTORY_HIT_SLOP} style={styles.HandPlayButton} onPress={onHandPlayPressed}>
               {fetchingReplayerData ? (
                 <ActivityIndicator size={'small'} />
               ) : (
