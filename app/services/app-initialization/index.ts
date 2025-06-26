@@ -11,6 +11,7 @@ export interface AppConfigType {
   Logger: LoggerType | null
   Device: any
   userId: number
+  showBackButton?: boolean
   // onMessage: (event: object) => void
   init: (params: {
     initApi?: boolean
@@ -22,6 +23,7 @@ export interface AppConfigType {
     authToken?: string
     extraConfig?: Record<string, any>
     onMessage: (event: object) => void
+    showBackButton?: boolean
   }) => Promise<any>
   components: {
     CustomImage?: React.ReactElement
@@ -38,7 +40,8 @@ export const AppConfig: AppConfigType = {
   userId: 14666,
   partnerName: '',
   extraConfig: {},
-  async init({ initApi = true, Logger, ErrorHandler, CustomImage, userId, partnerName, extraConfig, authToken = '', onMessage }) {
+  showBackButton: false,
+  async init({ initApi = true, Logger, ErrorHandler, CustomImage, userId, partnerName, extraConfig, authToken = '', onMessage, showBackButton = true}) {
     if (initApi) {
       const token = authToken || API_TOKEN
       ApiService.getInstance(token).init({
@@ -71,6 +74,9 @@ export const AppConfig: AppConfigType = {
     }
     if (onMessage) {
       this.onMessage = onMessage
+    }
+    if (showBackButton){
+      this.showBackButton = showBackButton
     }
     return await Font.loadAsync({
       ...Ionicons.font,

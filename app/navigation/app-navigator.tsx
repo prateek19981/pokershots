@@ -26,6 +26,7 @@ import { fetchUserData, getTokenExpiryTime } from './app-navigator.helpers'
 
 // Bottom Tab Navigator
 const Tab = createBottomTabNavigator()
+export const WIDTH_SCALE = Device.windowWidth / 360
 export const navigationRef = createNavigationContainerRef()
 
 const tabBarLabel = ({ children, color, focused }) => {
@@ -125,6 +126,9 @@ const TabNavigator = (props) => {
   const marginBottom = {
     bottom: 34
   }
+  const extendedMarginBottom = {
+    bottom: 75 * WIDTH_SCALE
+  }
 
   const [currentTab, setCurrentTab] = useState('PokerShotHome')
   const navigation = useNavigation()
@@ -162,6 +166,8 @@ const TabNavigator = (props) => {
 
   const shouldShowSensai = currentTab === 'PokerShotHome' || currentTab === 'More'
 
+  const isRedirectedFromFooter = !AppConfig?.showBackButton
+
   return (
     <>
       <Tab.Navigator
@@ -170,7 +176,7 @@ const TabNavigator = (props) => {
           tabBarActiveTintColor: palette.blue04,
           tabBarInactiveTintColor: palette.white,
           tabBarLabelStyle: styles.tabBarLabelStyle,
-          tabBarStyle: { ...styles.tabBarStyle },
+          tabBarStyle: [{ ...styles.tabBarStyle }, isRedirectedFromFooter && styles.extendedTabBarStyle],
           tabBarIconStyle: styles.tabBarIcon,
           tabBarButton,
           headerShown: false
@@ -230,7 +236,13 @@ const TabNavigator = (props) => {
           }}
         />
       </Tab.Navigator>
-      {shouldShowSensai && <FloatingHelpButton marginBottom={marginBottom} screenName={currentTab} screenNameRef={screenNameRef} />}
+      {shouldShowSensai && (
+        <FloatingHelpButton
+          marginBottom={isRedirectedFromFooter ? extendedMarginBottom : marginBottom}
+          screenName={currentTab}
+          screenNameRef={screenNameRef}
+        />
+      )}
     </>
   )
 }
