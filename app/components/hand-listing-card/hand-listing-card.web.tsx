@@ -81,6 +81,7 @@ export const HandListingCard = React.memo(
       isSelected,
       customSelectedCardArrow,
       customSelectedCardArrowInner,
+      selectedGameType,
       screenName = ''
     } = props
     const {
@@ -119,7 +120,7 @@ export const HandListingCard = React.memo(
     const fetchHandReplayerData = async () => {
       const result = await Api.getReplayerInfo({
         hand_id: data.handId,
-        game_type: data?.is_tournament ? 'tournament' : 'zoompoker',
+        game_type: selectedGameType === 'tournament' ? 'tournament' : 'zoompoker',
         session_id: data.sessionId
       })
 
