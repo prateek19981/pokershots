@@ -50,7 +50,6 @@ interface HandListingCardProps {
     isHandTagged: boolean
     profit_loss_bb?: number
   }
-  showHandPlayIcon: boolean
   isWeb?: boolean
   onHandleHandClick?: any
   isTagBookmarked?: any
@@ -65,7 +64,7 @@ interface HandListingCardProps {
 type NavigationType = NativeStackNavigationProp<RootStackParamList, 'HandInfoScreen'>
 
 export const HandListingCard = (props: HandListingCardProps): JSX.Element => {
-  const { data, showHandPlayIcon, isWeb, isTournament, onHandleHandClick = () => {}, selectedGameType, screenName = '' } = props
+  const { data, isWeb, isTournament, onHandleHandClick = () => {}, selectedGameType, screenName = '' } = props
   const {
     handId,
     startDateTime,
@@ -115,10 +114,8 @@ export const HandListingCard = (props: HandListingCardProps): JSX.Element => {
   }
 
   const onHandPlayPressed = () => {
-    if (showHandPlayIcon) {
-      setFetchingReplayerData(true)
-      setRequestTimestamp(Date.now())
-    }
+    setFetchingReplayerData(true)
+    setRequestTimestamp(Date.now())
   }
 
   useEffect(() => {
@@ -270,11 +267,7 @@ export const HandListingCard = (props: HandListingCardProps): JSX.Element => {
 
           {/* Replay Hand Section */}
 
-          <CustomTouchableOpacity
-            hitSlop={HAND_HISTORY_HIT_SLOP}
-            style={[styles.HandPlayButton, !showHandPlayIcon && styles.DisabledHandReplayStyle]}
-            onPress={onHandPlayPressed}
-          >
+          <CustomTouchableOpacity hitSlop={HAND_HISTORY_HIT_SLOP} style={styles.HandPlayButton} onPress={onHandPlayPressed}>
             {fetchingReplayerData ? (
               <ActivityIndicator size={'small'} />
             ) : (

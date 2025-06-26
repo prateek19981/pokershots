@@ -177,7 +177,6 @@ export const AnalyseTaggedHands = (props) => {
           {activeTab !== ANALYSED_TAG_HAND_TABS.RIVAL_HANDS ? (
             <HandListingCard
               data={item}
-              showHandPlayIcon={true}
               onClickHandId={onClickHandId}
               isWeb={isWeb}
               onHandleHandClick={onClickHand}

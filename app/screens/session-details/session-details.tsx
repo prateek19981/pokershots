@@ -201,7 +201,6 @@ export const SessionDetails: React.FC = () => {
   //         <View style={[styles.HandListItem, isLastItem && !isDataFetching && styles.LastItemContainer]}>
   //           <HandListingCard
   //             data={handData}
-  //             showHandPlayIcon={true}
   //             isWeb={isWeb}
   //             isTournament={isTournament}
   //             selectedGameType={selectedGameType}
@@ -336,7 +335,6 @@ export const SessionDetails: React.FC = () => {
                 <View key={index} style={styles.HandListItem}>
                   <HandListingCard
                     data={handData}
-                    showHandPlayIcon={true}
                     isWeb={isWeb}
                     isTournament={isTournament}
                     selectedGameType={selectedGameType}

@@ -264,7 +264,6 @@ export const AnalyseTaggedHands = (props) => {
                   {tabKey !== 'rival_hands' ? (
                     <HandListingCard
                       data={sessionItem}
-                      showHandPlayIcon={true}
                       isWeb={isWeb}
                       selectedGameType={selectedGameType}
                       screenName={GA_SCREEN_NAMES.ANALYSE_TAGGED_HANDS}
