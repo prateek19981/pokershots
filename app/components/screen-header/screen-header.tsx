@@ -13,6 +13,7 @@ import { styles } from './screen-header.styles'
 import { CustomTouchableOpacity } from '../custom-touchable-opacity'
 import { GA_EVENT_NAMES } from '../../utils/ga-events'
 import { createGAEvent } from '../../utils/ga-events'
+import { AppConfig } from '@poker-shots/services'
 
 export interface ScreenHeaderProps extends HeaderProps {
   title?: string
@@ -53,8 +54,16 @@ const BackButtonComponent = ({ backButtonColor, onBackButtonPress, isModal }) =>
 )
 
 const HeaderLeftComponent = (props: any) => {
-  const { showBackButton = true, backButtonColor = colors.headerTitleColor, onBackButtonPress, isModal, isHomeComponent = false } = props
+  const {
+    showBackButton: isBackButtonEnable = true,
+    backButtonColor = colors.headerTitleColor,
+    onBackButtonPress,
+    isModal,
+    isHomeComponent = false
+  } = props
   const navigation = useNavigation()
+
+  const shouldShowBackButton = isBackButtonEnable && AppConfig?.showBackButton
 
   const backNavigation = () => {
     if (isHomeComponent) {
@@ -63,7 +72,9 @@ const HeaderLeftComponent = (props: any) => {
     onBackButtonPress || navigation.goBack()
   }
 
-  return showBackButton && <BackButtonComponent backButtonColor={backButtonColor} onBackButtonPress={backNavigation} isModal={isModal} />
+  return (
+    shouldShowBackButton && <BackButtonComponent backButtonColor={backButtonColor} onBackButtonPress={backNavigation} isModal={isModal} />
+  )
 }
 
 const HeaderRightComponent = ({ rightComponent }) => <View style={styles.ContainerRight}>{rightComponent as ReactNode}</View>

@@ -2,6 +2,8 @@ import { StyleSheet } from 'react-native'
 import { colors, palette } from '../theme'
 import { Device } from '../utils/device'
 
+export const WIDTH_SCALE = Device.windowWidth / 360
+
 export const styles = StyleSheet.create({
   rootContainer: { flex: 1, flexDirection: 'row' },
   tabBarStyle: {
@@ -22,6 +24,10 @@ export const styles = StyleSheet.create({
     shadowOffset: { width: 0, height: 5 },
     overflow: 'hidden',
     left: '8%'
+  },
+
+  extendedTabBarStyle: {
+    marginBottom: 75 * WIDTH_SCALE
   },
   tabBarIcon: {
     display: 'none'
