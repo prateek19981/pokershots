@@ -486,7 +486,7 @@ export const RootRoutes = () => {
             >
               <AppNavigator
                 initPokerStack
-                showBackButton={false}
+                showBackButton
                 showSensei={showSensei}
                 screenNameRef={screenNameRef}
                 isAnalysedHandsScreen={isAnalysedHandsScreen}
