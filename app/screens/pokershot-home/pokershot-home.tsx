@@ -18,7 +18,8 @@ interface PokerShotsHomeProps {
 }
 
 export const PokerShotHome: FC<PokerShotsHomeProps> = (props) => {
-  const { tabName, screenNameRef } = props.route?.params || {}
+  const { tabName, screenNameRef, showBackButton } = props.route?.params || {}
+
   const [profileHeaderHeight, setProfileHeaderHeight] = useState(0)
   const scrollY = useSharedValue(0)
   const isScrolling = useSharedValue(false)
@@ -143,6 +144,7 @@ export const PokerShotHome: FC<PokerShotsHomeProps> = (props) => {
             handleLayout={handleLayout}
             userDetails={userDetails}
             scrollY={scrollY}
+            showBackButton={showBackButton}
             isScrolling={isScrolling}
           />
         </View>

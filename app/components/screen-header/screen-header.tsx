@@ -59,11 +59,13 @@ const HeaderLeftComponent = (props: any) => {
     backButtonColor = colors.headerTitleColor,
     onBackButtonPress,
     isModal,
-    isHomeComponent = false
+    isHomeComponent = false,
+    showBackButton = true
   } = props
+
   const navigation = useNavigation()
 
-  const shouldShowBackButton = isBackButtonEnable && AppConfig?.showBackButton
+  const shouldShowBackButton = isBackButtonEnable && showBackButton
 
   const backNavigation = () => {
     if (isHomeComponent) {
@@ -114,7 +116,8 @@ const ScreenHeaderComponent: React.FunctionComponent<ScreenHeaderProps> = (props
     handInfo = false,
     onBackButtonPress = () => {},
     isSenseiHeader = false,
-    isHomeComponent = false
+    isHomeComponent = false,
+    showBackButton = true
   } = props
 
   return (
@@ -129,7 +132,7 @@ const ScreenHeaderComponent: React.FunctionComponent<ScreenHeaderProps> = (props
         handInfo && styles.Wrapper
       ]}
       statusBarProps={statusBarProps}
-      leftComponent={leftComponent || (!isSenseiHeader && <HeaderLeftComponent {...props} />)}
+      leftComponent={leftComponent || (!isSenseiHeader && <HeaderLeftComponent {...props} showBackButton={showBackButton} />)}
       rightComponent={rightComponent || <HeaderRightComponent rightComponent={rightComponent} />}
       centerContainerStyle={styles.CenterContainer}
       leftContainerStyle={[styles.LeftContainer]}
