@@ -26,7 +26,7 @@ export const styles = StyleSheet.create({
   } as TextStyle,
 
   Information: {
-    fontSize: 10,
+    fontSize: 14,
     fontWeight: '400',
     color: colors.palette.greyA6A,
     lineHeight: 14

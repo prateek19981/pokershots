@@ -51,10 +51,20 @@ const sortCategoriesList = [
 
 const getSortingParams = (selectedValue) => {
   switch (selectedValue) {
+    case 'Time: Latest to oldest':
+      return {
+        sort_by: 'hand_start_time',
+        order: 'desc'
+      }
     case 'Latest to oldest':
       return {
         sort_by: 'hand_start_time',
         order: 'desc'
+      }
+    case 'Time: Oldest to latest':
+      return {
+        sort_by: 'hand_start_time',
+        order: 'asc'
       }
     case 'Oldest to latest':
       return {
