@@ -120,7 +120,7 @@ export const FloatingHelpButton = ({ marginBottom = 0, screenName = '', setShowC
 const EmptyComponent = () => null
 
 const TabNavigator = (props) => {
-  const { screenNameRef } = props.route?.params || {}
+  const { screenNameRef, showBackButton } = props.route?.params || {}
   const { showMoreFilterModal, setShowMoreFilterModal } = useFilterStore()
   const { showChatbot, setShowChatbot } = useChatbotStore()
   const marginBottom = {
@@ -166,7 +166,7 @@ const TabNavigator = (props) => {
 
   const shouldShowSensai = currentTab === 'PokerShotHome' || currentTab === 'More'
 
-  const isRedirectedFromFooter = !AppConfig?.showBackButton
+  const isRedirectedFromFooter = !showBackButton
 
   return (
     <>
@@ -185,7 +185,7 @@ const TabNavigator = (props) => {
         <Tab.Screen
           name={ScreensMap.PokerShotHome.name}
           component={ScreensMap.PokerShotHome.component}
-          initialParams={{ screenNameRef }}
+          initialParams={{ screenNameRef, showBackButton }}
           listeners={{
             tabPress: () => {
               createGAEvent(GA_EVENT_NAMES.BOTTOM_NAVIGATION_ITEM_CLICKED, { value: ScreensMap.PokerShotHome.name })
@@ -256,7 +256,7 @@ const queryClient = new QueryClient({
   }
 })
 
-export const getPokerShotStack = (PokerStack, screenNameRef = { current: '' }): JSX.Element => {
+export const getPokerShotStack = (PokerStack, screenNameRef = { current: '' }, showBackButton = true): JSX.Element => {
   useEffect(() => {
     // use below function to call functions needed on the main app loading
     fetchUserData()
@@ -282,7 +282,7 @@ export const getPokerShotStack = (PokerStack, screenNameRef = { current: '' }): 
         <PokerStack.Screen
           name={ScreensMap.PokerShotHome.name}
           component={ScreensMap.PokerShotHome.component}
-          initialParams={{ screenNameRef }}
+          initialParams={{ screenNameRef, showBackButton }}
         />
       )}
 
@@ -325,7 +325,13 @@ export const getPokerShotStack = (PokerStack, screenNameRef = { current: '' }): 
   )
 }
 
-export const AppNavigator = ({ initPokerStack, showSensei = true, screenNameRef = { current: '' }, isAnalysedHandsScreen = false }) => {
+export const AppNavigator = ({
+  initPokerStack,
+  showSensei = true,
+  screenNameRef = { current: '' },
+  isAnalysedHandsScreen = false,
+  showBackButton = true
+}) => {
   const navigation = useNavigation()
   const { showChatbot, setShowChatbot } = useChatbotStore()
   const [screenName, setScreenName] = useState('')
@@ -363,8 +369,10 @@ export const AppNavigator = ({ initPokerStack, showSensei = true, screenNameRef 
           screenOptions={{ headerShown: false }}
           initialRouteName={isAnalysedHandsScreen ? ScreensMap.AnalyseTaggedHandsScreen.name : ScreensMap.PokerShotHome.name}
         >
-          {Platform.OS !== 'web' && <Stack.Screen name="PokerShotMain" component={TabNavigator} initialParams={{ screenNameRef }} />}
-          {initPokerStack && getPokerShotStack(Stack, screenNameRef)}
+          {Platform.OS !== 'web' && (
+            <Stack.Screen name="PokerShotMain" component={TabNavigator} initialParams={{ screenNameRef, showBackButton }} />
+          )}
+          {initPokerStack && getPokerShotStack(Stack, screenNameRef, showBackButton)}
         </Stack.Navigator>
         {Platform.OS !== 'web' && <MoreInfoModal />}
       </View>
@@ -478,6 +486,7 @@ export const RootRoutes = () => {
             >
               <AppNavigator
                 initPokerStack
+                showBackButton
                 showSensei={showSensei}
                 screenNameRef={screenNameRef}
                 isAnalysedHandsScreen={isAnalysedHandsScreen}

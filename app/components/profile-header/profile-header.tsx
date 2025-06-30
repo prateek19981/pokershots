@@ -32,6 +32,7 @@ interface ProfileCardProps {
   handleLayout?: (event: any) => void
   scrollY: SharedValue<number>
   isScrolling: SharedValue<boolean>
+  showBackButton?: boolean
 }
 
 interface TriangleProps {
@@ -54,7 +55,7 @@ export const TriangleView: React.FC<TriangleProps> = ({ changeValue }) => {
 }
 
 export const ProfileHeader: React.FC<ProfileCardProps> = forwardRef(
-  ({ height = 0, handleLayout, userDetails, scrollY, isScrolling }, ref) => {
+  ({ height = 0, handleLayout, userDetails, scrollY, isScrolling, showBackButton = true }, ref) => {
     const heightWidthRatio = height / Device.screenWidth
     const width = Device.screenWidth
     const initialHeight = width * heightWidthRatio
@@ -125,7 +126,12 @@ export const ProfileHeader: React.FC<ProfileCardProps> = forwardRef(
         <ImageBackground source={backgroundImage} style={styles.background} resizeMode="stretch" onLayout={handleLayout}>
           {/** comment ScreenHeader when pokershot is from bottom tab bar */}
           <Animated.View style={headerOpacityStyle}>
-            <ScreenHeader title="Pokershots" containerStyle={styles.headerContainerStyle} isHomeComponent={true} />
+            <ScreenHeader
+              title="Pokershots"
+              containerStyle={styles.headerContainerStyle}
+              isHomeComponent={true}
+              showBackButton={showBackButton}
+            />
           </Animated.View>
           <View style={styles.container}>
             <SVGS.CircleGradientIcon imageSource={profilePicture} imageStyle={styles.profilePicture} />
