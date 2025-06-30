@@ -26,7 +26,6 @@ import { fetchUserData, getTokenExpiryTime } from './app-navigator.helpers'
 
 // Bottom Tab Navigator
 const Tab = createBottomTabNavigator()
-export const WIDTH_SCALE = Device.windowWidth / 360
 export const navigationRef = createNavigationContainerRef()
 
 const tabBarLabel = ({ children, color, focused }) => {
@@ -127,7 +126,7 @@ const TabNavigator = (props) => {
     bottom: 34
   }
   const extendedMarginBottom = {
-    bottom: 75 * WIDTH_SCALE
+    bottom: 92
   }
 
   const [currentTab, setCurrentTab] = useState('PokerShotHome')
