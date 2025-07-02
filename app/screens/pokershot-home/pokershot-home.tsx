@@ -11,7 +11,7 @@ import { PokerShotsHomeNavigator } from '../../navigation/pokershots-home-naviga
 import { getIsWeb } from '@poker-shots/utils'
 import OverViewHeader from '../../components/overview-header'
 import { useSharedValue } from 'react-native-reanimated'
-import { sections } from './constants'
+import { PREFERRED_GAME_TYPE, sections } from './constants'
 
 interface PokerShotsHomeProps {
   route: any
@@ -50,7 +50,8 @@ export const PokerShotHome: FC<PokerShotsHomeProps> = (props) => {
       skillScoreRank: Math.floor(data?.user_skill_score?.skill_score_rank ?? 0),
       scoreDiff: data?.user_skill_score?.score_diff || 0,
       rankDiff: data?.user_skill_score?.rank_diff || 0,
-      user_id: data?.user_id
+      user_id: data?.user_id,
+      preferred_game_type: data?.preferred_game_type || PREFERRED_GAME_TYPE.CASH
     }),
     [data]
   )
@@ -151,7 +152,13 @@ export const PokerShotHome: FC<PokerShotsHomeProps> = (props) => {
       )}
 
       {getIsWeb() && <OverViewHeader userDetails={userDetails} />}
-      <PokerShotsHomeNavigator tabs={tabs} tabName={tabName} onTabChanged={onTabChanged} screenNameRef={screenNameRef} />
+      <PokerShotsHomeNavigator
+        tabs={tabs}
+        tabName={tabName}
+        onTabChanged={onTabChanged}
+        screenNameRef={screenNameRef}
+        preferred_game_type={userDetails.preferred_game_type}
+      />
     </View>
   )
 }
