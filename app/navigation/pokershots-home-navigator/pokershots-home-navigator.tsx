@@ -87,14 +87,6 @@ export const PokerShotsHomeNavigator = (props) => {
     [selectedTab]
   )
 
-  // useEffect(() => {
-  //   if (preferred_game_type) {
-  //     const tabSelected = preferred_game_type === PREFERRED_GAME_TYPE.CASH ? FILTER_TYPE.CASH : FILTER_TYPE.TOURNAMENT
-  //     navigation.setParams({ tabName: null }) // Reset tabName to avoid loops
-  //     navigation.navigate(tabSelected)
-  //   }
-  // }, [])
-
   return (
     <Tab.Navigator
       screenOptions={topTabBarScreenOptions}
