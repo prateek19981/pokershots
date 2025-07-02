@@ -119,14 +119,11 @@ export const FloatingHelpButton = ({ marginBottom = 0, screenName = '', setShowC
 const EmptyComponent = () => null
 
 const TabNavigator = (props) => {
-  const { screenNameRef, showBackButton } = props.route?.params || {}
+  const { screenNameRef, showBackButton, tabBarHeight } = props.route?.params || {}
   const { showMoreFilterModal, setShowMoreFilterModal } = useFilterStore()
   const { showChatbot, setShowChatbot } = useChatbotStore()
   const marginBottom = {
     bottom: 34
-  }
-  const extendedMarginBottom = {
-    bottom: 92
   }
 
   const [currentTab, setCurrentTab] = useState('PokerShotHome')
@@ -175,7 +172,7 @@ const TabNavigator = (props) => {
           tabBarActiveTintColor: palette.blue04,
           tabBarInactiveTintColor: palette.white,
           tabBarLabelStyle: styles.tabBarLabelStyle,
-          tabBarStyle: [{ ...styles.tabBarStyle }, isRedirectedFromFooter && styles.extendedTabBarStyle],
+          tabBarStyle: [{ ...styles.tabBarStyle }, isRedirectedFromFooter && { marginBottom: tabBarHeight + 44 }],
           tabBarIconStyle: styles.tabBarIcon,
           tabBarButton,
           headerShown: false
@@ -237,7 +234,7 @@ const TabNavigator = (props) => {
       </Tab.Navigator>
       {shouldShowSensai && (
         <FloatingHelpButton
-          marginBottom={isRedirectedFromFooter ? extendedMarginBottom : marginBottom}
+          marginBottom={isRedirectedFromFooter ? { marginBottom: tabBarHeight + 44 } : marginBottom}
           screenName={currentTab}
           screenNameRef={screenNameRef}
         />
@@ -329,7 +326,8 @@ export const AppNavigator = ({
   showSensei = true,
   screenNameRef = { current: '' },
   isAnalysedHandsScreen = false,
-  showBackButton = true
+  showBackButton = true,
+  tabBarHeight
 }) => {
   const navigation = useNavigation()
   const { showChatbot, setShowChatbot } = useChatbotStore()
@@ -369,7 +367,7 @@ export const AppNavigator = ({
           initialRouteName={isAnalysedHandsScreen ? ScreensMap.AnalyseTaggedHandsScreen.name : ScreensMap.PokerShotHome.name}
         >
           {Platform.OS !== 'web' && (
-            <Stack.Screen name="PokerShotMain" component={TabNavigator} initialParams={{ screenNameRef, showBackButton }} />
+            <Stack.Screen name="PokerShotMain" component={TabNavigator} initialParams={{ screenNameRef, showBackButton, tabBarHeight }} />
           )}
           {initPokerStack && getPokerShotStack(Stack, screenNameRef, showBackButton)}
         </Stack.Navigator>
@@ -486,6 +484,7 @@ export const RootRoutes = () => {
               <AppNavigator
                 initPokerStack
                 showBackButton
+                tabBarHeight
                 showSensei={showSensei}
                 screenNameRef={screenNameRef}
                 isAnalysedHandsScreen={isAnalysedHandsScreen}

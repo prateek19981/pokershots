@@ -23,10 +23,6 @@ export const styles = StyleSheet.create({
     overflow: 'hidden',
     left: '8%'
   },
-
-  extendedTabBarStyle: {
-    marginBottom: 92
-  },
   tabBarIcon: {
     display: 'none'
   },
