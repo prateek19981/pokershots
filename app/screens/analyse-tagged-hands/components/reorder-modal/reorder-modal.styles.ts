@@ -60,8 +60,7 @@ export const styles = StyleSheet.create({
   TagContainer: {
     flexGrow: 1,
     marginTop: 16,
-    paddingHorizontal: 16,
-    overflow: 'scroll'
+    paddingHorizontal: 16
   },
 
   TagItem: {
