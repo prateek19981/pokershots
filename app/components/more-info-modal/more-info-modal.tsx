@@ -1,5 +1,5 @@
 import React, { forwardRef, useEffect, useRef } from 'react'
-import { View, Text } from 'react-native'
+import { View, Text, BackHandler } from 'react-native'
 import { styles } from './more-info-modal.styles'
 import { useNavigation } from '@react-navigation/native'
 import { immer } from 'zustand/middleware/immer'
@@ -9,6 +9,7 @@ import BottomSheet, { BottomSheetBackdrop, BottomSheetView, BottomSheetFlatList 
 import { MORE_INFO_MODAL_CONFIG } from './more-info-modal.constants'
 import { CustomTouchableOpacity } from '../custom-touchable-opacity'
 import { createGAEvent, GA_EVENT_NAMES } from '../../utils/ga-events'
+import { Portal } from '@gorhom/portal'
 
 interface MenuItem {
   title: string
@@ -103,24 +104,38 @@ export const MoreInfoModal = forwardRef(() => {
     </View>
   )
 
+  useEffect(() => {
+    if (!showMoreFilterModal) return
+
+    const onBackPress = () => {
+      hideModal()
+      return true
+    }
+
+    BackHandler.addEventListener('hardwareBackPress', onBackPress)
+    return () => BackHandler.removeEventListener('hardwareBackPress', onBackPress)
+  }, [showMoreFilterModal, hideModal])
+
   return (
-    <BottomSheet
-      index={-1}
-      ref={bottomSheetRef}
-      onChange={handleSheetChanges}
-      snapPoints={['70%']}
-      enablePanDownToClose
-      backdropComponent={renderBackdrop}
-    >
-      <BottomSheetView>
-        <BottomSheetFlatList
-          data={MORE_INFO_MODAL_CONFIG}
-          keyExtractor={(item, index) => `${item.section}-${index}`}
-          renderItem={renderItem}
-          contentContainerStyle={styles.Container}
-          nestedScrollEnabled={true}
-        />
-      </BottomSheetView>
-    </BottomSheet>
+    <Portal>
+      <BottomSheet
+        index={-1}
+        ref={bottomSheetRef}
+        onChange={handleSheetChanges}
+        snapPoints={['70%']}
+        enablePanDownToClose
+        backdropComponent={renderBackdrop}
+      >
+        <BottomSheetView>
+          <BottomSheetFlatList
+            data={MORE_INFO_MODAL_CONFIG}
+            keyExtractor={(item, index) => `${item.section}-${index}`}
+            renderItem={renderItem}
+            contentContainerStyle={styles.Container}
+            nestedScrollEnabled={true}
+          />
+        </BottomSheetView>
+      </BottomSheet>
+    </Portal>
   )
 })
