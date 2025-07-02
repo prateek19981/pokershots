@@ -172,7 +172,7 @@ const TabNavigator = (props) => {
           tabBarActiveTintColor: palette.blue04,
           tabBarInactiveTintColor: palette.white,
           tabBarLabelStyle: styles.tabBarLabelStyle,
-          tabBarStyle: [{ ...styles.tabBarStyle }, isRedirectedFromFooter && { marginBottom: tabBarHeight + 44 }],
+          tabBarStyle: [{ ...styles.tabBarStyle }, isRedirectedFromFooter && { marginBottom: tabBarHeight + 16 }],
           tabBarIconStyle: styles.tabBarIcon,
           tabBarButton,
           headerShown: false
@@ -234,7 +234,7 @@ const TabNavigator = (props) => {
       </Tab.Navigator>
       {shouldShowSensai && (
         <FloatingHelpButton
-          marginBottom={isRedirectedFromFooter ? { marginBottom: tabBarHeight + 44 } : marginBottom}
+          marginBottom={isRedirectedFromFooter ? { marginBottom: tabBarHeight + 16 } : marginBottom}
           screenName={currentTab}
           screenNameRef={screenNameRef}
         />
