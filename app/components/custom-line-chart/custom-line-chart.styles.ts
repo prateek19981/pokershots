@@ -1,4 +1,5 @@
 import { colors } from '@poker-shots/theme'
+import { getIsWeb } from '@poker-shots/utils'
 import { StyleSheet } from 'react-native'
 export const styles = StyleSheet.create({
   textStyle: {
@@ -19,7 +20,7 @@ export const styles = StyleSheet.create({
     left: 0,
     zIndex: 1,
     width: 40,
-    height: '100%',
+    height: getIsWeb() ? 220 : '100%',
     backgroundColor: colors.palette.grayF9,
     flexDirection: 'column',
     justifyContent: 'space-between',
