@@ -198,8 +198,8 @@ export const CustomLineChart = (props: CustomLineChartProps) => {
         onScroll={scrollHandler}
         horizontal={true}
         scrollEnabled={!isExpanded}
-        contentContainerStyle={{ width: getIsWeb() ? chartWidth : chartWidthExtended }}
-        style={{ height: chartHeight }}
+        contentContainerStyle={{ width: getIsWeb() ? chartWidth : chartWidthExtended, paddingBottom: getIsWeb() ? 20 : 0 }}
+        style={{ height: chartHeight + 30 }}
       >
         {/* Right Y-axis (fades in after scroll threshold) */}
         <LineChart
@@ -208,7 +208,7 @@ export const CustomLineChart = (props: CustomLineChartProps) => {
             datasets: finalDatasets
           }}
           width={chartWidthExtended}
-          height={chartHeight}
+          height={chartHeight + 42}
           yAxisLabel={yAxisLabel}
           formatYLabel={() => `${yAxisPrefix}${yLabelIterator.next().value}`}
           fromZero={false} // allow negative Y-axis values
@@ -217,7 +217,7 @@ export const CustomLineChart = (props: CustomLineChartProps) => {
           withShadow={false}
           withVerticalLines={false}
           style={customChartStyle}
-          decorator={decorator(chartWidthExtended, chartHeight, finalDatasets, average, YAxisLabelsValues)}
+          decorator={decorator(chartWidthExtended, chartHeight + 30, finalDatasets, average, YAxisLabelsValues)}
         />
       </Animated.ScrollView>
       <HeaderComponent />
