@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect } from 'react'
+import React, { useCallback, useEffect, useState } from 'react'
 import { Text, View } from 'react-native'
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
 import { styles } from './pokershots-home-navigator.styles'
@@ -10,6 +10,7 @@ import { getIsWeb } from '@poker-shots/utils'
 import { createGAEvent, GA_EVENT_NAMES, GA_FILTER_NAME, GA_SCREEN_NAMES } from '../../utils/ga-events'
 import { immer } from 'zustand/middleware/immer'
 import { create } from 'zustand'
+import { PREFERRED_GAME_TYPE } from '../../screens/pokershot-home/constants'
 
 const Tab = createMaterialTopTabNavigator()
 const TAB_BAR_DEFAULT_HEIGHT = getIsWeb() ? 77 : 46
@@ -46,16 +47,28 @@ export const usePokerShotHomeStore = create<PokerShotHomeStore>()(
 )
 
 export const PokerShotsHomeNavigator = (props) => {
-  const { tabs, tabName, onTabChanged, screenNameRef = { current: '' } } = props
+  const { tabs, tabName, onTabChanged, screenNameRef = { current: '' }, preferred_game_type } = props
   const navigation = useNavigation()
   const topTabBarScreenOptions = tabOptions(colors, false)
   const { selectedTab, setSelectedTab } = usePokerShotHomeStore()
+  const [firstRendered, setFirstRendered] = useState(true)
+
+  const setNavigateRoute = (_tabName) => {
+    navigation.setParams({ tabName: null }) // Reset tabName to avoid loops
+    navigation.navigate(_tabName)
+  }
 
   useEffect(() => {
     if (tabName) {
-      navigation.setParams({ tabName: null }) // Reset tabName to avoid loops
-      navigation.navigate(tabName)
+      setNavigateRoute(tabName)
     }
+
+    if (preferred_game_type && firstRendered) {
+      const tabSelected = preferred_game_type === PREFERRED_GAME_TYPE.CASH ? FILTER_TYPE.CASH : FILTER_TYPE.TOURNAMENT
+      setNavigateRoute(tabSelected)
+      setFirstRendered(false)
+    }
+
     const screenSelected = selectedTab === 'CASH_GAME' ? 'CashGame' : 'Tournaments'
 
     if (screenNameRef && typeof screenNameRef === 'object') {

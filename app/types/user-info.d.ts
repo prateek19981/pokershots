@@ -30,12 +30,10 @@ export interface UserData {
     rank_diff?: number
   }
   user_id: number
+  preferred_game_type: string
 }
 
-type Range<N extends number, A extends unknown[] = []> =
-  A['length'] extends N
-    ? A['length']
-    : A['length'] | Range<N, [unknown, ...A]>;
+type Range<N extends number, A extends unknown[] = []> = A['length'] extends N ? A['length'] : A['length'] | Range<N, [unknown, ...A]>
 
 // User rank object
 export interface UserRank {

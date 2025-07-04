@@ -10,3 +10,13 @@ export const sections: Section[] = [
     label: 'LAST_COMPONENT'
   }
 ]
+
+export type PreferredType = {
+  CASH: string
+  TOURNAMENT: string
+}
+
+export const PREFERRED_GAME_TYPE: PreferredType = {
+  CASH: 'CASH',
+  TOURNAMENT: 'TOUR'
+}
