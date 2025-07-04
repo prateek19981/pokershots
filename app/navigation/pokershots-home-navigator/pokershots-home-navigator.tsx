@@ -51,7 +51,6 @@ export const PokerShotsHomeNavigator = (props) => {
   const navigation = useNavigation()
   const topTabBarScreenOptions = tabOptions(colors, false)
   const { selectedTab, setSelectedTab } = usePokerShotHomeStore()
-  const [firstRendered, setFirstRendered] = useState(true)
 
   const setNavigateRoute = (_tabName) => {
     navigation.setParams({ tabName: null }) // Reset tabName to avoid loops
@@ -63,18 +62,19 @@ export const PokerShotsHomeNavigator = (props) => {
       setNavigateRoute(tabName)
     }
 
-    if (preferred_game_type && firstRendered) {
-      const tabSelected = preferred_game_type === PREFERRED_GAME_TYPE.CASH ? FILTER_TYPE.CASH : FILTER_TYPE.TOURNAMENT
-      setNavigateRoute(tabSelected)
-      setFirstRendered(false)
-    }
-
     const screenSelected = selectedTab === 'CASH_GAME' ? 'CashGame' : 'Tournaments'
 
     if (screenNameRef && typeof screenNameRef === 'object') {
       screenNameRef.current = screenSelected
     }
   }, [tabName, navigation, selectedTab])
+
+  useEffect(() => {
+    if (preferred_game_type) {
+      const tabSelected = preferred_game_type === PREFERRED_GAME_TYPE.CASH ? FILTER_TYPE.CASH : FILTER_TYPE.TOURNAMENT
+      setNavigateRoute(tabSelected)
+    }
+  }, [preferred_game_type])
 
   const handleTabChange = useCallback(
     (key: string) => {
