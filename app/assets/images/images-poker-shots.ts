@@ -10,6 +10,7 @@ export const AllImages = [
   'sensei_banner',
   'sensei_banner1',
   'sensei_mobile',
+  'sensei_mobile_banner',
   'supreme_hand',
   'mega_splash',
   'banner_decorator',
@@ -77,6 +78,7 @@ export const remoteImageMap: Record<ImageType, { uri: string } | null> = {
   sensei_banner: getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/sensei-header/sensai_banner_without_circle.webp`),
   sensei_banner1: getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/sensei-header/sensei_banner1.webp`),
   sensei_mobile: getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/sensei-header/sensei_mobile.webp`),
+  sensei_mobile_banner: getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/sensei-header/sensei_mobile_banner.webp`),
   sensei_circles: getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/sensei-header/Sensei_elemt circle.webp`),
 
   // Common Images

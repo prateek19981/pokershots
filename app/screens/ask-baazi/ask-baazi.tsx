@@ -233,7 +233,7 @@ export const AskBaaziScreen: React.FC<Props> = ({
                   }}
                 >
                   <ImageBackground
-                    source={getImage('sensei_mobile')}
+                    source={getImage('sensei_mobile_banner')}
                     style={styles.background}
                     resizeMode="cover"
                     imageStyle={{ borderBottomLeftRadius: 30, borderBottomRightRadius: 30 }}
