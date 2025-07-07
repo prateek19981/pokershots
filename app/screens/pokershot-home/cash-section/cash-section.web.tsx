@@ -244,7 +244,7 @@ export const CashComponentSection: React.FC<CashComponentSectionProps> = ({ sect
   }
 
   const isPlayerCurrentDataEmpty = getIsPlayerDataEmpty(playerData)
-  const isPlayerLastDataEmpty = getIsPlayerDataEmpty(playerData)
+  const isPlayerLastDataEmpty = getIsPlayerDataEmpty(lastWeekPlayerData)
   const isPlayerCurrentDataEmptyForTournament = getIsPlayerDataEmptyForTournament(tournamentSummaryData)
   const isPlayerLastDataEmptyForTournament = getIsPlayerDataEmptyForTournament(lastWeekTournamentSummaryData)
   if (
