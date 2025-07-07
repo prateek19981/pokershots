@@ -51,6 +51,7 @@ export const PokerShotsHomeNavigator = (props) => {
   const navigation = useNavigation()
   const topTabBarScreenOptions = tabOptions(colors, false)
   const { selectedTab, setSelectedTab } = usePokerShotHomeStore()
+  const tabSelected = preferred_game_type === PREFERRED_GAME_TYPE.CASH ? FILTER_TYPE.CASH : FILTER_TYPE.TOURNAMENT
 
   const setNavigateRoute = (_tabName) => {
     navigation.setParams({ tabName: null }) // Reset tabName to avoid loops
@@ -69,13 +70,6 @@ export const PokerShotsHomeNavigator = (props) => {
     }
   }, [tabName, navigation, selectedTab])
 
-  useEffect(() => {
-    if (preferred_game_type) {
-      const tabSelected = preferred_game_type === PREFERRED_GAME_TYPE.CASH ? FILTER_TYPE.CASH : FILTER_TYPE.TOURNAMENT
-      setNavigateRoute(tabSelected)
-    }
-  }, [preferred_game_type])
-
   const handleTabChange = useCallback(
     (key: string) => {
       if (key !== selectedTab) {
@@ -91,7 +85,7 @@ export const PokerShotsHomeNavigator = (props) => {
     <Tab.Navigator
       screenOptions={topTabBarScreenOptions}
       initialLayout={styles.InitialLayout}
-      initialRouteName={tabName || tabs?.[0].key} // Use tabName or default to the first tab
+      initialRouteName={tabSelected || tabs?.[0].key} // Use tabName or default to the first tab
     >
       {tabs?.map(({ key, type, IconComponent, label, component: Screen, ...tabProps }) => (
         <Tab.Screen
