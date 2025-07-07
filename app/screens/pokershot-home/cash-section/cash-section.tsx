@@ -166,7 +166,7 @@ const CashComponentSectionComponent = (props: Props) => {
               ) : (
                 <HomeDetailCard
                   showTimePlayed={true}
-                  showBanner={true}
+                  showBanner={playerData?.supremeHandVisible}
                   onPress={() =>
                     navigateToSessionDetails({
                       isTournament: false
