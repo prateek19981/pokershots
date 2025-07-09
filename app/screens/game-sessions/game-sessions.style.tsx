@@ -224,7 +224,7 @@ export const styles = StyleSheet.create({
   } as ImageStyle,
   ChartHeaderContainer: {
     backgroundColor: colors.palette.grayF9,
-    paddingVertical: 16,
+    paddingBottom: 16,
     justifyContent: 'center'
   },
   evChartHeaderContainer: {
