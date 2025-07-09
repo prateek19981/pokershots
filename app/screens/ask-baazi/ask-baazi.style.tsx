@@ -140,5 +140,20 @@ export const styles = StyleSheet.create({
     top: getIsWeb() ? 150 : 165,
     right: getIsWeb() ? 0 : 16, // Position from right instead of left for better responsiveness
     zIndex: 1 // Ensure it renders above the background
+  },
+  lottieIcon: {
+    width: 100,
+    height: 100,
+    zIndex: 99999
+  },
+  lottieContainer: {
+    position: 'absolute',
+    right: 0,
+    top: 0,
+    bottom: 0,
+    width: '39%',
+    height: '150%',
+    justifyContent: 'center',
+    alignItems: 'center'
   }
 })
