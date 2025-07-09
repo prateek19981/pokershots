@@ -62,7 +62,7 @@ export const AllImages = [
   'bookmarked_icon',
   'game_table_desktop',
   'grouped_coins',
-  'tournamnet_empty',
+  'tournament_empty',
   'cash_empty',
   'session_and_hands_empty'
 ] as const
@@ -133,7 +133,7 @@ export const remoteImageMap: Record<ImageType, { uri: string } | null> = {
   tap_cards: getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/odds-calculator/tap-to-place.webp`),
   hand_pointer: getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/odds-calculator/hand-pointer.webp`),
   copy_icon: getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/session-listing-card/copy-icon.webp`),
-  tournament_empty: getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/common/tournamnet_empty.webp`),
+  tournament_empty: getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/common/tournament_empty.webp`),
   cash_empty: getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/common/cash_empty.webp`),
   session_and_hands_empty: getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/common/session_and_hands_empty.webp`),
   bookmarked_icon: getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/session-listing-card/bookmarked.webp`),
