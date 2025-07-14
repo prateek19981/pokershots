@@ -298,7 +298,7 @@ const CashComponentSectionComponent = (props: Props) => {
           dateRangeLabel={getDateRangeLabel(filters)}
         />
         <View style={styles.SectionContainer}>
-          <EmptyState emptyStateIcon={emptyStateIcon} message={message} subMessage={subMessage} />
+          <EmptyState emptyStateIcon={emptyStateIcon} message={message} subMessage={subMessage} shouldCenterAligned={true} />
         </View>
       </View>
     )
