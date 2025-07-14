@@ -6,7 +6,7 @@ import { DateSelection } from '../date-selection/data-selection'
 import { RootStackParamList, ScreensMap } from '@poker-shots/constants'
 import { styles } from './cash-section.style'
 import moment from 'moment'
-import { ToggleConstants, usePokerShotSummaryFilter } from './use-poker-shot-summary-filter'
+import { ToggleConstants, usePokerShotSummaryFilter, getDateRange } from './use-poker-shot-summary-filter'
 import { getImage } from '@poker-shots/assets'
 import { CURRENT_CARD_BANNER, TOURNAMENT_BANNER, LAST_CARD_BANNER } from './cash-section-props'
 import { NativeStackNavigationProp } from '@react-navigation/native-stack'
@@ -63,19 +63,20 @@ const CashComponentSectionComponent = (props: Props) => {
     playerData: lastWeekPlayerData,
     tournamentSummaryData: lastWeekTournamentSummaryData,
     isLoading: isLastLoading,
-    toggleDateSelector: toogleTourDateSelector
+    toggleDateSelector: toogleTourDateSelector,
+    setFilterType: lastSectionSetFilterType
   } = usePokerShotSummaryFilter({ defaultSelection: getLastWeekSelection(filters.filterType), type: isTournament ? 'TOUR' : 'CASH' })
 
   const { selectedTab } = usePokerShotHomeStore()
 
+  // Refetch data when tab changes by resetting filters to default
   useEffect(() => {
-    const shouldToggle = (selectedTab === FILTER_TYPE.CASH && isTournament) || (selectedTab === FILTER_TYPE.TOURNAMENT && !isTournament)
-
-    if (shouldToggle) {
-      toggleDateSelector(true)
-      toogleTourDateSelector(true)
-    }
-  }, [selectedTab])
+    // For current section
+    const defaultSelection = ToggleConstants.weekly
+    setFilterType(defaultSelection)
+    // For last week/last month section
+    lastSectionSetFilterType(getLastWeekSelection(defaultSelection))
+  }, [selectedTab, isTournament])
 
   const navigation = useNavigation<NavigationType>()
 
