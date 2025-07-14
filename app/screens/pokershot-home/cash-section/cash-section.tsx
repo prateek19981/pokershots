@@ -6,9 +6,9 @@ import { DateSelection } from '../date-selection/data-selection'
 import { RootStackParamList, ScreensMap } from '@poker-shots/constants'
 import { styles } from './cash-section.style'
 import moment from 'moment'
-import { ToggleConstants, usePokerShotSummaryFilter, getDateRange } from './use-poker-shot-summary-filter'
+import { ToggleConstants, usePokerShotSummaryFilter } from './use-poker-shot-summary-filter'
 import { getImage } from '@poker-shots/assets'
-import { CURRENT_CARD_BANNER, TOURNAMENT_BANNER, LAST_CARD_BANNER } from './cash-section-props'
+import { CURRENT_CARD_BANNER, TOURNAMENT_BANNER, LAST_CARD_BANNER, DEFAULT_SECTION } from './cash-section-props'
 import { NativeStackNavigationProp } from '@react-navigation/native-stack'
 import { ShimmerCardLoader } from '../../../components/shimmer-cards'
 import { Section, getTournamentInfoBoxData, getCashInfoBoxData } from '../pokershot-home.utils'
@@ -72,10 +72,9 @@ const CashComponentSectionComponent = (props: Props) => {
   // Refetch data when tab changes by resetting filters to default
   useEffect(() => {
     // For current section
-    const defaultSelection = ToggleConstants.weekly
-    setFilterType(defaultSelection)
+    setFilterType(DEFAULT_SECTION)
     // For last week/last month section
-    lastSectionSetFilterType(getLastWeekSelection(defaultSelection))
+    lastSectionSetFilterType(getLastWeekSelection(DEFAULT_SECTION))
   }, [selectedTab, isTournament])
 
   const navigation = useNavigation<NavigationType>()
