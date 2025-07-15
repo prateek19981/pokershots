@@ -22,6 +22,7 @@ type UseFilterResult = {
   isLoading: boolean
   isError: boolean
   refetch: () => void
+  isTournamentLoading: boolean
 }
 
 export const ToggleConstants = {
@@ -154,7 +155,7 @@ export const usePokerShotSummaryFilter = ({
     return result?.msg as TournamentOverviewResponse
   }
 
-  const { data: tournamentSummaryData, refetch } = useQuery<TournamentOverviewResponse>({
+  const { data: tournamentSummaryData, refetch, isLoading: isTournamentLoading } = useQuery<TournamentOverviewResponse>({
     queryKey: [`poker-shot-tournament-summary-${filters.startDate}-${filters.endDate}-${filters.filterType}`],
     queryFn: fetchPokerShotsTournamentSummary,
     enabled: type === 'TOUR' && !!(filters.startDate && filters.endDate)
@@ -196,6 +197,7 @@ export const usePokerShotSummaryFilter = ({
     tournamentSummaryData: tournamentSummaryData?.[0],
     isLoading,
     isError,
-    refetch
+    refetch,
+    isTournamentLoading
   }
 }

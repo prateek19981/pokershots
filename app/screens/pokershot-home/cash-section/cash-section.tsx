@@ -56,14 +56,15 @@ const CashComponentSectionComponent = (props: Props) => {
     }
   })
 
-  const { filters, setFilterType, toggleDateSelector, playerData, tournamentSummaryData, isLoading, isError, refetch } =
+  const { filters, setFilterType, toggleDateSelector, playerData, tournamentSummaryData, isLoading, isError, refetch, isTournamentLoading } =
     usePokerShotSummaryFilter({ type: isTournament ? 'TOUR' : 'CASH' })
   const {
     filters: lastSectionFilter,
     playerData: lastWeekPlayerData,
     tournamentSummaryData: lastWeekTournamentSummaryData,
     isLoading: isLastLoading,
-    toggleDateSelector: toogleTourDateSelector
+    toggleDateSelector: toogleTourDateSelector,
+    isTournamentLoading: isTourLastLoading
   } = usePokerShotSummaryFilter({ defaultSelection: getLastWeekSelection(filters.filterType), type: isTournament ? 'TOUR' : 'CASH' })
 
   const { selectedTab } = usePokerShotHomeStore()
@@ -125,6 +126,9 @@ const CashComponentSectionComponent = (props: Props) => {
       ({ item }: { item: Section }) => {
         if (item.type === 'CURRENT_COMPONENT') {
           if (isLoading) {
+            return <ShimmerCardLoader />
+          }
+          if (isTournament && isTournamentLoading) {
             return <ShimmerCardLoader />
           }
           // if (isPlayerCurrentDataEmpty) {
@@ -193,6 +197,9 @@ const CashComponentSectionComponent = (props: Props) => {
 
         if (item.type === 'LAST_COMPONENT' && filters.filterType != ToggleConstants.custom) {
           if (isLastLoading) {
+            return <ShimmerCardLoader />
+          }
+          if (isTournament && isTourLastLoading) {
             return <ShimmerCardLoader />
           }
           return (
@@ -285,7 +292,7 @@ const CashComponentSectionComponent = (props: Props) => {
   const isPlayerLastDataEmptyForTournament = getIsPlayerDataEmptyForTournament(lastWeekTournamentSummaryData)
   if (
     (isPlayerCurrentDataEmpty && isPlayerLastDataEmpty) ||
-    (isPlayerCurrentDataEmptyForTournament && isPlayerLastDataEmptyForTournament && isTournament)
+    (isPlayerCurrentDataEmptyForTournament && isPlayerLastDataEmptyForTournament && isTournament && !isTourLastLoading && !isTournamentLoading)
   ) {
     const message = isTournament ? 'No Tournament sessions recorded yet' : 'No Cash Game sessions recorded yet'
     const subMessage = isTournament
