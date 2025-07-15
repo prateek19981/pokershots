@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState } from 'react'
+import React, { useCallback, useEffect } from 'react'
 import { Text, View } from 'react-native'
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
 import { styles } from './pokershots-home-navigator.styles'
@@ -49,7 +49,10 @@ export const usePokerShotHomeStore = create<PokerShotHomeStore>()(
 export const PokerShotsHomeNavigator = (props) => {
   const { tabs, tabName, onTabChanged, screenNameRef = { current: '' }, preferred_game_type } = props
   const navigation = useNavigation()
-  const topTabBarScreenOptions = tabOptions(colors, false)
+  const topTabBarScreenOptions = {
+    ...tabOptions(colors, false),
+    lazy: true
+  }
   const { selectedTab, setSelectedTab } = usePokerShotHomeStore()
   const tabSelected = preferred_game_type === PREFERRED_GAME_TYPE.CASH ? FILTER_TYPE.CASH : FILTER_TYPE.TOURNAMENT
 
@@ -83,7 +86,7 @@ export const PokerShotsHomeNavigator = (props) => {
 
   return (
     <Tab.Navigator
-      screenOptions={{...topTabBarScreenOptions, lazy: true}}
+      screenOptions={topTabBarScreenOptions}
       initialLayout={styles.InitialLayout}
       initialRouteName={tabSelected || tabs?.[0].key} // Use tabName or default to the first tab
     >

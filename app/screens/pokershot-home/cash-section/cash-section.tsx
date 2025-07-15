@@ -125,10 +125,7 @@ const CashComponentSectionComponent = (props: Props) => {
     (isPlayerCurrentDataEmpty, isPlayerLastDataEmpty) =>
       ({ item }: { item: Section }) => {
         if (item.type === 'CURRENT_COMPONENT') {
-          if (isLoading) {
-            return <ShimmerCardLoader />
-          }
-          if (isTournament && isTournamentLoading) {
+          if (isLoading || (isTournament && isTournamentLoading)) {
             return <ShimmerCardLoader />
           }
           // if (isPlayerCurrentDataEmpty) {
@@ -196,10 +193,7 @@ const CashComponentSectionComponent = (props: Props) => {
         }
 
         if (item.type === 'LAST_COMPONENT' && filters.filterType != ToggleConstants.custom) {
-          if (isLastLoading) {
-            return <ShimmerCardLoader />
-          }
-          if (isTournament && isTourLastLoading) {
+          if (isLastLoading || (isTournament && isTourLastLoading)) {
             return <ShimmerCardLoader />
           }
           return (
