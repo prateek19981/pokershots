@@ -157,13 +157,13 @@ export const usePokerShotSummaryFilter = ({
   const { data: tournamentSummaryData, refetch } = useQuery<TournamentOverviewResponse>({
     queryKey: [`poker-shot-tournament-summary-${filters.startDate}-${filters.endDate}-${filters.filterType}`],
     queryFn: fetchPokerShotsTournamentSummary,
-    enabled: !!(filters.startDate && filters.endDate)
+    enabled: type === 'TOUR' && !!(filters.startDate && filters.endDate)
   })
 
   const { data, isLoading, isError } = useQuery<PokerShotSummaryResponse>({
     queryKey: [`poker-shot-summary-${filters.startDate}-${filters.endDate}-${filters.filterType}`],
     queryFn: fetchPokerShotSummary,
-    enabled: !!(filters.startDate && filters.endDate)
+    enabled: type === 'CASH' && !!(filters.startDate && filters.endDate)
   })
 
   useEffect(() => {

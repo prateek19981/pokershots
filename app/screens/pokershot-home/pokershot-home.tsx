@@ -89,6 +89,28 @@ export const PokerShotHome: FC<PokerShotsHomeProps> = (props) => {
     isScrolling.value = true
   }
 
+  const CashTabWrapper = (props) => (
+    <CashComponentSection
+      {...props}
+      sections={sections}
+      isTournament={false}
+      scrollY={scrollY}
+      onScrollEnd={(lastScrollPosition) => onScrollEnd(lastScrollPosition, 'cash')}
+      onScrollStart={onScrollStart}
+    />
+  )
+
+  const TournamentTabWrapper = (props) => (
+    <CashComponentSection
+      {...props}
+      sections={sections}
+      isTournament={true}
+      scrollY={scrollY}
+      onScrollEnd={(lastScrollPosition) => onScrollEnd(lastScrollPosition, 'tournament')}
+      onScrollStart={onScrollStart}
+    />
+  )
+
   const tabs = useMemo(
     () => [
       {
@@ -96,32 +118,14 @@ export const PokerShotHome: FC<PokerShotsHomeProps> = (props) => {
         type: 'CASH_GAME',
         IconComponent: SVGS.CashGames,
         label: 'Cash Games',
-        component: (props) => (
-          <CashComponentSection
-            {...props}
-            sections={sections}
-            isTournament={false}
-            scrollY={scrollY}
-            onScrollEnd={(lastScrollPosition) => onScrollEnd(lastScrollPosition, 'cash')}
-            onScrollStart={onScrollStart}
-          />
-        )
+        component: CashTabWrapper
       },
       {
         key: 'TOURNAMENTS',
         type: 'TOURNAMENTS',
         IconComponent: SVGS.TournamentIcon,
         label: 'Tournaments',
-        component: (props) => (
-          <CashComponentSection
-            {...props}
-            sections={sections}
-            isTournament={true}
-            scrollY={scrollY}
-            onScrollEnd={(lastScrollPosition) => onScrollEnd(lastScrollPosition, 'tournament')}
-            onScrollStart={onScrollStart}
-          />
-        )
+        component: TournamentTabWrapper
       }
     ],
     [scrollY, isScrolling]

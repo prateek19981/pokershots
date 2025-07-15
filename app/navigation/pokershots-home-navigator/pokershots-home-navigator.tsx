@@ -83,7 +83,7 @@ export const PokerShotsHomeNavigator = (props) => {
 
   return (
     <Tab.Navigator
-      screenOptions={topTabBarScreenOptions}
+      screenOptions={{...topTabBarScreenOptions, lazy: true}}
       initialLayout={styles.InitialLayout}
       initialRouteName={tabSelected || tabs?.[0].key} // Use tabName or default to the first tab
     >
@@ -97,8 +97,10 @@ export const PokerShotsHomeNavigator = (props) => {
                 {IconComponent && <IconComponent fill={focused ? colors.palette.blue04 : colors.palette.grey909} />}
                 <Text style={[styles.TabText, focused && styles.ActiveTabText]}>{label || ''}</Text>
               </View>
-            )
+            ),
+            lazy: true
           }}
+          component={Screen}
           listeners={{
             state: () => {
               handleTabChange(key)
@@ -115,9 +117,7 @@ export const PokerShotsHomeNavigator = (props) => {
               })
             }
           }}
-        >
-          {(screenProps) => <Screen {...screenProps} {...tabProps} />}
-        </Tab.Screen>
+        />
       ))}
     </Tab.Navigator>
   )
