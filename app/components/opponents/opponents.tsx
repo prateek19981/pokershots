@@ -12,7 +12,7 @@ import { createGAEvent, GA_EVENT_NAMES, GA_FILTER_NAME, GA_SCREEN_NAMES } from '
 
 export const Opponents = () => {
   const [toggleValue, setToggleValue] = useState(true)
-  const isWinner = toggleValue ? 'winner' : 'looser'
+  const isWinner = toggleValue ? 'winner' : 'loser'
 
   const fetchOpponentStats = async () => {
     const result = await Api.getOpponentStats({ user_id: AppConfig.userId, opponent: isWinner })
@@ -55,8 +55,8 @@ export const Opponents = () => {
   const onToggleClick = (toggleValue) => {
     setToggleValue(toggleValue)
     createGAEvent(GA_EVENT_NAMES.WINNER_LOOSER_TOGGLE_CLICKED, {
-      filterName: GA_FILTER_NAME.WINNER_LOOSER_TOGGLE,
-      filterValue: toggleValue ? 'looser' : 'winner',
+      filterName: GA_FILTER_NAME.WINNER__TOGGLE,
+      filterValue: toggleValue ? 'loser' : 'winner',
       screenName: GA_SCREEN_NAMES.OPPONENTS
     })
   }
@@ -64,7 +64,7 @@ export const Opponents = () => {
   const renderToggleComponent = useCallback(
     () => (
       <View style={styles.ToggleContainer}>
-        <Text style={styles.ToggleDescText}>Compare with Top 10 {toggleValue ? 'Loosers' : 'Winners'} vs Me</Text>
+        <Text style={styles.ToggleDescText}>Compare with Top 10 {toggleValue ? 'Losers' : 'Winners'} vs Me</Text>
         <Switch
           value={toggleValue}
           activeTrackColor={colors.palette.blue235}

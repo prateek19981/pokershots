@@ -7,8 +7,7 @@ export const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     paddingHorizontal: 8,
-    height: 409,
-    marginBottom: 150
+    height: 409
   },
   text: {
     marginTop: 16,

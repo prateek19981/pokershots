@@ -8,7 +8,7 @@ import { styles } from './cash-section.style'
 import moment from 'moment'
 import { ToggleConstants, usePokerShotSummaryFilter } from './use-poker-shot-summary-filter'
 import { getImage } from '@poker-shots/assets'
-import { CURRENT_CARD_BANNER, TOURNAMENT_BANNER, LAST_CARD_BANNER } from './cash-section-props'
+import { CURRENT_CARD_BANNER, TOURNAMENT_BANNER, LAST_CARD_BANNER, DEFAULT_SECTION } from './cash-section-props'
 import { NativeStackNavigationProp } from '@react-navigation/native-stack'
 import { ShimmerCardLoader } from '../../../components/shimmer-cards'
 import { Section, getTournamentInfoBoxData, getCashInfoBoxData } from '../pokershot-home.utils'
@@ -64,19 +64,19 @@ const CashComponentSectionComponent = (props: Props) => {
     tournamentSummaryData: lastWeekTournamentSummaryData,
     isLoading: isLastLoading,
     toggleDateSelector: toogleTourDateSelector,
-    isTournamentLoading: isTourLastLoading
+    isTournamentLoading: isTourLastLoading,
+    setFilterType: lastSectionSetFilterType
   } = usePokerShotSummaryFilter({ defaultSelection: getLastWeekSelection(filters.filterType), type: isTournament ? 'TOUR' : 'CASH' })
 
   const { selectedTab } = usePokerShotHomeStore()
 
+  // Refetch data when tab changes by resetting filters to default
   useEffect(() => {
-    const shouldToggle = (selectedTab === FILTER_TYPE.CASH && isTournament) || (selectedTab === FILTER_TYPE.TOURNAMENT && !isTournament)
-
-    if (shouldToggle) {
-      toggleDateSelector(true)
-      toogleTourDateSelector(true)
-    }
-  }, [selectedTab])
+    // For current section
+    setFilterType(DEFAULT_SECTION)
+    // For last week/last month section
+    lastSectionSetFilterType(getLastWeekSelection(DEFAULT_SECTION))
+  }, [selectedTab, isTournament])
 
   const navigation = useNavigation<NavigationType>()
 
@@ -309,7 +309,7 @@ const CashComponentSectionComponent = (props: Props) => {
           dateRangeLabel={getDateRangeLabel(filters)}
         />
         <View style={styles.SectionContainer}>
-          <EmptyState emptyStateIcon={emptyStateIcon} message={message} subMessage={subMessage} />
+          <EmptyState emptyStateIcon={emptyStateIcon} message={message} subMessage={subMessage} shouldCenterAligned={true} />
         </View>
       </View>
     )

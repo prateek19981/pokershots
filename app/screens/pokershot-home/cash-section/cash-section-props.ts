@@ -1,5 +1,6 @@
 import { SharedValue } from 'react-native-reanimated'
 import { Section } from '../pokershot-home.utils'
+import { ToggleConstants } from './use-poker-shot-summary-filter'
 
 export const kConverter = (n) => {
   if (n < 1e3) return n
@@ -17,6 +18,7 @@ export enum TOURNAMENT_INFO_BOX {
   ROI = 'ROI(%)',
   FT_FINISH = 'FT Finish(%)'
 }
+export const DEFAULT_SECTION = ToggleConstants.weekly
 
 export type CashComponentSectionProps = {
   sections: Section[]

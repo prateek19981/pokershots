@@ -8,12 +8,13 @@ type NoDataComponentProps = {
   subMessage?: string // Optional sub-message
   message?: string // Optional custom message
   emptyStateIcon?: string // Icon to display in the empty state
+  shouldCenterAligned?: boolean
 }
 
 export const EmptyState: React.FC<NoDataComponentProps> = (props) => {
-  const { message, subMessage, emptyStateIcon = '' } = props
+  const { message, subMessage, emptyStateIcon = '', shouldCenterAligned = false } = props
   return (
-    <View style={styles.container}>
+    <View style={[styles.container, shouldCenterAligned && { marginBottom: 150 }]}>
       <CustomImage source={getImage(emptyStateIcon)} style={styles.copyIcon} />
       <Text style={styles.text}>{message || 'No data available'}</Text>
       <Text style={styles.subText}>{subMessage || 'No data available'}</Text>
