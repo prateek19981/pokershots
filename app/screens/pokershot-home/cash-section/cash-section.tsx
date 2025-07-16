@@ -56,7 +56,7 @@ const CashComponentSectionComponent = (props: Props) => {
     }
   })
 
-  const { filters, setFilterType, toggleDateSelector, playerData, tournamentSummaryData, isLoading, isError, refetch, isTournamentLoading } =
+  const { filters, setFilterType, toggleDateSelector, playerData, tournamentSummaryData, isLoading, isError, refetch, isTournamentLoading, tournamentApiCalled } =
     usePokerShotSummaryFilter({ type: isTournament ? 'TOUR' : 'CASH' })
   const {
     filters: lastSectionFilter,
@@ -65,7 +65,8 @@ const CashComponentSectionComponent = (props: Props) => {
     isLoading: isLastLoading,
     toggleDateSelector: toogleTourDateSelector,
     isTournamentLoading: isTourLastLoading,
-    setFilterType: lastSectionSetFilterType
+    setFilterType: lastSectionSetFilterType,
+    tournamentApiCalled: tournamentLastApiCalled
   } = usePokerShotSummaryFilter({ defaultSelection: getLastWeekSelection(filters.filterType), type: isTournament ? 'TOUR' : 'CASH' })
 
   const { selectedTab } = usePokerShotHomeStore()
@@ -125,7 +126,7 @@ const CashComponentSectionComponent = (props: Props) => {
     (isPlayerCurrentDataEmpty, isPlayerLastDataEmpty) =>
       ({ item }: { item: Section }) => {
         if (item.type === 'CURRENT_COMPONENT') {
-          if (isLoading || (isTournament && isTournamentLoading)) {
+          if (isLoading || (isTournament && (isTournamentLoading || !tournamentApiCalled))) {
             return <ShimmerCardLoader />
           }
           // if (isPlayerCurrentDataEmpty) {
@@ -193,7 +194,7 @@ const CashComponentSectionComponent = (props: Props) => {
         }
 
         if (item.type === 'LAST_COMPONENT' && filters.filterType != ToggleConstants.custom) {
-          if (isLastLoading || (isTournament && isTourLastLoading)) {
+          if (isLastLoading || (isTournament && (isTourLastLoading || tournamentLastApiCalled))) {
             return <ShimmerCardLoader />
           }
           return (

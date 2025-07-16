@@ -37,7 +37,7 @@ const getLastWeekSelection = (filterType) => {
 type NavigationType = NativeStackNavigationProp<RootStackParamList, 'GameSessions'>
 
 export const CashComponentSection: React.FC<CashComponentSectionProps> = ({ sections, isTournament = false }) => {
-  const { filters, setFilterType, toggleDateSelector, playerData, tournamentSummaryData, isLoading, isError, refetch, isTournamentLoading } =
+  const { filters, setFilterType, toggleDateSelector, playerData, tournamentSummaryData, isLoading, isError, refetch, isTournamentLoading, tournamentApiCalled } =
     usePokerShotSummaryFilter({ type: isTournament ? 'TOUR' : 'CASH' })
 
   const { selectedTab } = usePokerShotHomeStore()
@@ -48,7 +48,8 @@ export const CashComponentSection: React.FC<CashComponentSectionProps> = ({ sect
     tournamentSummaryData: lastWeekTournamentSummaryData,
     isLoading: isLastLoading,
     toggleDateSelector: toogleTourDateSelector,
-    isTournamentLoading: isTourLastLoading
+    isTournamentLoading: isTourLastLoading,
+    tournamentApiCalled: tournamentLastApiCalled
   } = usePokerShotSummaryFilter({ defaultSelection: getLastWeekSelection(filters.filterType), type: isTournament ? 'TOUR' : 'CASH' })
 
   const navigation = useNavigation<NavigationType>()
@@ -95,7 +96,7 @@ export const CashComponentSection: React.FC<CashComponentSectionProps> = ({ sect
 
   const renderSection = ({ item }: { item: Section }) => {
     if (item.type === 'CURRENT_COMPONENT') {
-      if (isLoading || (isTournamentLoading && isTournament)) {
+      if (isLoading || (isTournament && (!tournamentApiCalled || isTournamentLoading))) {
         return <ShimmerCardLoader />
       }
 
@@ -168,7 +169,7 @@ export const CashComponentSection: React.FC<CashComponentSectionProps> = ({ sect
     }
 
     if (item.type === 'LAST_COMPONENT' && filters.filterType != ToggleConstants.custom) {
-      if (isLastLoading || (isTourLastLoading && isTournament)) {
+      if (isLastLoading || (isTournament && (!tournamentLastApiCalled || isTourLastLoading))) {
         return <ShimmerCardLoader />
       }
       return (

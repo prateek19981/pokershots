@@ -1,6 +1,6 @@
 import { PlayerData, PokerShotSummaryResponse } from '@poker-shots/types'
 import moment from 'moment'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { useDateRangeStore } from '@poker-shots/components'
 import { Api, AppConfig } from '@poker-shots/services'
@@ -24,6 +24,7 @@ type UseFilterResult = {
   isError: boolean
   refetch: () => void
   isTournamentLoading: boolean
+  tournamentApiCalled: boolean
 }
 
 export const ToggleConstants = {
@@ -103,6 +104,8 @@ export const usePokerShotSummaryFilter = ({
     endDate: defaultEndDate
   })
 
+  const tournamentApiCalled = useRef(false)
+
   const {
     startDate: datePickerStartDate,
     type: typeSelected,
@@ -146,6 +149,7 @@ export const usePokerShotSummaryFilter = ({
   }
 
   const fetchPokerShotsTournamentSummary = async (): Promise<TournamentOverviewResponse> => {
+    tournamentApiCalled.current = true
     const { startDate, endDate } = getDateRange(filters)
     const payload = {
       start_date: startDate,
@@ -199,6 +203,7 @@ export const usePokerShotSummaryFilter = ({
     isLoading,
     isError,
     refetch,
-    isTournamentLoading
+    isTournamentLoading,
+    tournamentApiCalled: tournamentApiCalled.current
   }
 }
