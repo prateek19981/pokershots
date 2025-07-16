@@ -5,6 +5,7 @@ import { useQuery } from '@tanstack/react-query'
 import { useDateRangeStore } from '@poker-shots/components'
 import { Api, AppConfig } from '@poker-shots/services'
 import { TournamentData, TournamentOverviewResponse } from './cash-section-props'
+import { PREFERRED_GAME_TYPE } from '../constants'
 
 type FilterState = {
   filterType: keyof typeof ToggleConstants
@@ -22,6 +23,7 @@ type UseFilterResult = {
   isLoading: boolean
   isError: boolean
   refetch: () => void
+  isTournamentLoading: boolean
 }
 
 export const ToggleConstants = {
@@ -154,16 +156,16 @@ export const usePokerShotSummaryFilter = ({
     return result?.msg as TournamentOverviewResponse
   }
 
-  const { data: tournamentSummaryData, refetch } = useQuery<TournamentOverviewResponse>({
+  const { data: tournamentSummaryData, refetch, isLoading: isTournamentLoading } = useQuery<TournamentOverviewResponse>({
     queryKey: [`poker-shot-tournament-summary-${filters.startDate}-${filters.endDate}-${filters.filterType}`],
     queryFn: fetchPokerShotsTournamentSummary,
-    enabled: !!(filters.startDate && filters.endDate)
+    enabled: type === PREFERRED_GAME_TYPE.TOURNAMENT && !!(filters.startDate && filters.endDate)
   })
 
   const { data, isLoading, isError } = useQuery<PokerShotSummaryResponse>({
     queryKey: [`poker-shot-summary-${filters.startDate}-${filters.endDate}-${filters.filterType}`],
     queryFn: fetchPokerShotSummary,
-    enabled: !!(filters.startDate && filters.endDate)
+    enabled: type === PREFERRED_GAME_TYPE.CASH && !!(filters.startDate && filters.endDate)
   })
 
   useEffect(() => {
@@ -196,6 +198,7 @@ export const usePokerShotSummaryFilter = ({
     tournamentSummaryData: tournamentSummaryData?.[0],
     isLoading,
     isError,
-    refetch
+    refetch,
+    isTournamentLoading
   }
 }
