@@ -149,7 +149,7 @@ const CashComponentSectionComponent = (props: Props) => {
   const renderSection = useCallback(
     ({ item }: { item: Section }) => {
       if (item.type === 'CURRENT_COMPONENT') {
-        if (isLoading) {
+        if (isLoading || (isTournament && (isTournamentLoading || !tournamentApiCalled))) {
           return <ShimmerCardLoader />
         }
         return (
