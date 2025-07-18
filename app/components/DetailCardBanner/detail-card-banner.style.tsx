@@ -11,6 +11,7 @@ export const styles = StyleSheet.create({
     marginTop: 12
   } as ViewStyle,
 
+  topArrowContainer: { flexDirection: 'row', gap: 16, justifyContent: 'center' },
   dotsView: {
     marginBottom: 8,
     justifyContent: 'flex-start',

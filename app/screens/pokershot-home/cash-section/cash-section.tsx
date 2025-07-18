@@ -113,9 +113,10 @@ const CashComponentSectionComponent = (props: Props) => {
   )
 
   const navigateToHandInfo = useCallback(
-    (data) => {
+    (data, banner) => {
+      const updatedData = data?.bannerData[banner]
       navigation.navigate(ScreensMap.HandInfoScreen.name, {
-        handData: data,
+        handData: updatedData,
         selectedGameType: isTournament ? GAME_TYPES.TOURNAMENT : GAME_TYPES.CASH_GAME,
         isTournament
       })
@@ -183,9 +184,7 @@ const CashComponentSectionComponent = (props: Props) => {
                     isTournament: false
                   })
                 }
-                onPressBanner={(banner) => {
-                  navigateToHandInfo(playerData?.bannerData[banner])
-                }}
+                onPressBanner={(banner) => navigateToHandInfo(playerData, banner)}
                 timePlayed={getTimePlayer(playerData)}
                 infoBoxes={getCashInfoBoxData(playerData)}
                 visibleBanners={visibleBanners}
@@ -233,9 +232,7 @@ const CashComponentSectionComponent = (props: Props) => {
                     filterData: lastSectionFilter || {}
                   })
                 }
-                onPressBanner={(banner) => {
-                  navigateToHandInfo(playerData?.bannerData[banner])
-                }}
+                onPressBanner={(banner) => navigateToHandInfo(lastWeekPlayerData, banner)}
                 timePlayed={getTimePlayer(lastWeekPlayerData)}
                 infoBoxes={getCashInfoBoxData(lastWeekPlayerData)}
                 visibleBanners={lastWeekVisibleBanners}

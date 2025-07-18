@@ -67,7 +67,7 @@ export const DetailCardBanner: React.FC<IDetailCardBannerProps> = (props) => {
     if (totalBanners <= 1) return null
 
     return (
-      <View style={{ flexDirection: 'row', gap: 16, justifyContent: 'center' }}>
+      <View style={styles.topArrowContainer}>
         {/* Left Arrow */}
         <CustomTouchableOpacity
           style={[styles.arrowContainer, { opacity: currentIndex === 0 ? 0.5 : 1 }]}

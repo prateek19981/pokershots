@@ -190,7 +190,7 @@ export const HomeDetailCard: React.FC<IHomeDetailCardProps> = ({
               scrollEventThrottle={16}
             >
               {visibleBanners.map((banner, index) => (
-                <View key={index} style={[styles.bannerItem, { width: Device.screenWidth - 64 }]}>
+                <View key={index} style={styles.bannerItem}>
                   <DetailCardBanner
                     bannerTitle={BANNER_DATA_CASH_GAMES[banner]?.title}
                     bannerImage={

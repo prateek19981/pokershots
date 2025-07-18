@@ -91,8 +91,9 @@ export const CashComponentSection: React.FC<CashComponentSectionProps> = ({ sect
     return null
   }, [])
 
-  const navigateToHandInfo = (data) => {
-    navigation.navigate(ScreensMap.HandInfoScreen.name, { handData: data, isTournament, isRedirectFromBanner: true })
+  const navigateToHandInfo = (data, banner) => {
+    const handData = data?.bannerData?.[banner] || {}
+    navigation.navigate(ScreensMap.HandInfoScreen.name, { handData, isTournament, isRedirectFromBanner: true })
   }
 
   const renderSection = ({ item }: { item: Section }) => {
@@ -143,9 +144,7 @@ export const CashComponentSection: React.FC<CashComponentSectionProps> = ({ sect
           ) : (
             <HomeDetailCardOverview
               showTimePlayed={true}
-              onBannerPress={(banner) => {
-                navigateToHandInfo(banner)
-              }}
+              onBannerPress={(banner) => navigateToHandInfo(playerData, banner)}
               onPress={() =>
                 navigateToSessionDetails({
                   isTournament: false
@@ -205,9 +204,7 @@ export const CashComponentSection: React.FC<CashComponentSectionProps> = ({ sect
                   isLast: true
                 })
               }
-              onBannerPress={(banner) => {
-                navigateToHandInfo(banner)
-              }}
+              onBannerPress={(banner) => navigateToHandInfo(lastWeekPlayerData, banner)}
               timePlayed={getTimePlayer(lastWeekPlayerData)}
               showCheckoutButtonInBanner={true}
               infoBoxes={getCashInfoOverviewBoxDataLast({ data: lastWeekPlayerData })}

@@ -1,4 +1,4 @@
-import React, { FC, useState, useEffect } from 'react'
+import React, { FC, useState, useEffect, useCallback } from 'react'
 import { View, Text, ViewStyle, StyleProp, TextStyle } from 'react-native'
 import { IconCard } from '../icon-card'
 import { getImage, SVGS } from '@poker-shots/assets'
@@ -10,7 +10,15 @@ import { Tooltip } from '../tooltip'
 import { DetailCardBanner } from '../DetailCardBanner/detail-card-banner'
 import { colors } from '@poker-shots/theme'
 import { KEY_VS_MESSAGE } from './custom-info-box-overview.constants'
-import { BANNER_DATA_CASH_GAMES, BANNER_DATA_TOURNAMENTS } from '../../screens/pokershot-home/cash-section/cash-section.constants'
+import {
+  getBannerImage,
+  getBannerPosition,
+  getBannerSubtitle,
+  getBannerTitle,
+  getCurrentBannerPositionTitle,
+  getIsCurrentBannerTopHand,
+  getTotalBanners
+} from './custom-info-box-overview.helpers'
 
 export interface InfoBoxItemInterface {
   title: string
@@ -59,7 +67,6 @@ const InfoBoxItem = (props: InfoBoxItemInterface) => {
     decoratorStyle = {},
     isDecorator2 = false,
     toolTipKey = '',
-    isTournament,
     toolTipContainerStyle,
     shouldShowInfoIcon = true
   } = props
@@ -161,34 +168,29 @@ const RenderItem = ({
       />
     )
   } else if (item.type === 'banner') {
+    const totalBanners = item?.visibleBanners?.length > 0
+    const bannerTitle = getBannerTitle({ item, currentBannerIndex, isTournament })
+    const bannerImage = getBannerImage({ item, currentBannerIndex, isTournament })
+    const isCurrentBannerTopHand = getIsCurrentBannerTopHand({ item, currentBannerIndex })
+    const position = getBannerPosition({ data, item, currentBannerIndex })
+    const currentBannerPositionTitle = getCurrentBannerPositionTitle({ item, currentBannerIndex })
+    const bannerSubTitle = getBannerSubtitle({ data, item, currentBannerIndex })
     return (
       <>
-        {item?.visibleBanners?.length > 0 && (
+        {totalBanners && (
           <DetailCardBanner
-            bannerTitle={
-              isTournament
-                ? BANNER_DATA_TOURNAMENTS[item?.visibleBanners[currentBannerIndex]]?.title
-                : BANNER_DATA_CASH_GAMES[item?.visibleBanners[currentBannerIndex]]?.title
-            }
-            bannerImage={getImage(
-              isTournament
-                ? BANNER_DATA_TOURNAMENTS[item?.visibleBanners[currentBannerIndex]]?.image
-                : BANNER_DATA_CASH_GAMES[item?.visibleBanners[currentBannerIndex]]?.image
-            )}
+            bannerTitle={bannerTitle}
+            bannerImage={bannerImage}
             onPressBanner={() => onPressBanner(item?.visibleBanners[currentBannerIndex])}
-            customBannerImageStyle={item?.visibleBanners[currentBannerIndex] === 'top_hand' ? { width: 82, height: 82 } : ''}
+            customBannerImageStyle={isCurrentBannerTopHand ? webStyles.customBannerImageStyle : ''}
             currentIndex={currentBannerIndex}
             totalBanners={item?.visibleBanners.length}
             onPrevBanner={handlePrevBanner}
             onNextBanner={handleNextBanner}
             customBannerContainerHeight={item?.customBannerContainerHeight}
-            tournamentSubTitle={data?.bannerData?.[item?.visibleBanners[currentBannerIndex]]?.tournament_name || ''}
-            position={
-              item?.visibleBanners[currentBannerIndex] !== 'best_ranked_tournament'
-                ? data?.bannerData?.[item?.visibleBanners[currentBannerIndex]]?.amount_won
-                : data?.bannerData?.[item?.visibleBanners[currentBannerIndex]]?.rank
-            }
-            currentBannerPostionTitle={item?.visibleBanners[currentBannerIndex] === 'best_ranked_tournament' ? 'Rank:' : 'Win:'}
+            tournamentSubTitle={bannerSubTitle}
+            position={position}
+            currentBannerPostionTitle={currentBannerPositionTitle}
             isTournament={isTournament}
           />
         )}
@@ -232,22 +234,8 @@ const InfoBoxColumn = ({
 export const CustomInfoBoxOverview: FC<CustomInfoBoxProps> = (props) => {
   const { infoBoxes, customInfoBoxesContainerStyle, onPress, onBannerPress, isTournament = false, shouldShowInfoIcon = true, data } = props
   const [currentBannerIndex, setCurrentBannerIndex] = useState(0)
+  const totalBanners = getTotalBanners(infoBoxes)
 
-  // Get total banners from the first banner item found
-  const getTotalBanners = () => {
-    for (const column of infoBoxes) {
-      for (const item of column) {
-        if (item.type === 'banner' && item.visibleBanners) {
-          return item.visibleBanners.length
-        }
-      }
-    }
-    return 0
-  }
-
-  const totalBanners = getTotalBanners()
-
-  // Auto-scroll banners every 1 second
   useEffect(() => {
     if (!totalBanners || totalBanners <= 1) return
     const interval = setInterval(() => {

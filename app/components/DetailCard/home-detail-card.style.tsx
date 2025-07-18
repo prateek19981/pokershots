@@ -83,6 +83,7 @@ export const makeStyles = (shadow) =>
       paddingHorizontal: 0
     },
     bannerItem: {
-      marginRight: 0
+      marginRight: 0,
+      width: Device.screenWidth - 64
     }
   })
