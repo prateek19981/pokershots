@@ -12,7 +12,7 @@ import { createGAEvent, GA_EVENT_NAMES, GA_FILTER_NAME, GA_SCREEN_NAMES } from '
 
 export const Opponents = () => {
   const [toggleValue, setToggleValue] = useState(true)
-  const isWinner = toggleValue ? 'winner' : 'loser'
+  const isWinner = toggleValue ? 'winner' : 'looser'
 
   const fetchOpponentStats = async () => {
     const result = await Api.getOpponentStats({ user_id: AppConfig.userId, opponent: isWinner })
@@ -56,7 +56,7 @@ export const Opponents = () => {
     setToggleValue(toggleValue)
     createGAEvent(GA_EVENT_NAMES.WINNER_LOOSER_TOGGLE_CLICKED, {
       filterName: GA_FILTER_NAME.WINNER__TOGGLE,
-      filterValue: toggleValue ? 'loser' : 'winner',
+      filterValue: toggleValue ? 'looser' : 'winner',
       screenName: GA_SCREEN_NAMES.OPPONENTS
     })
   }
