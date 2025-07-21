@@ -1,1 +1,54 @@
-patches
+# Dependencies
+node_modules/
+
+# Build outputs
+dist/
+build/
+*.tgz
+
+# Development files
+.env
+
+# IDE files
+.vscode/
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Expo
+.expo/
+
+# Logs
+*.log
+
+# Configuration files
+.eslintrc*
+.prettierrc*
+metro.config.js
+babel.config.js
+tsconfig.json
+
+# Patches
+patches/
+
+# Deployment scripts
+deploy.mjs
+get-token
+
+# Mobile platforms
+android/
+ios/
+
+# Package manager files
+package-lock.json
+yarn.lock
+
+sync-peer-dep.js
+
+bitbucket-pipelines.yml
+deploy.mjs
+get-token
+.scripts/
+.gitignore
