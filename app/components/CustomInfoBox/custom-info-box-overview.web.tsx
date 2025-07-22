@@ -19,6 +19,7 @@ import {
   getIsCurrentBannerTopHand,
   getTotalBanners
 } from './custom-info-box-overview.helpers'
+import { COMPONENTS } from '../../screens/pokershot-home/constants'
 
 export interface InfoBoxItemInterface {
   title: string
@@ -144,7 +145,7 @@ const RenderItem = ({
   handleNextBanner,
   data
 }) => {
-  if (item.type === 'info-box') {
+  if (item.type === COMPONENTS.INFO_BOX) {
     return (
       <InfoBoxItem
         title={item?.title}
@@ -167,7 +168,7 @@ const RenderItem = ({
         toolTipContainerStyle={toolTipContainerStyle}
       />
     )
-  } else if (item.type === 'banner') {
+  } else if (item.type === COMPONENTS.BANNER) {
     const totalBanners = item?.visibleBanners?.length > 0
     const bannerTitle = getBannerTitle({ item, currentBannerIndex, isTournament })
     const bannerImage = getBannerImage({ item, currentBannerIndex, isTournament })

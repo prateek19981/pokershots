@@ -1,5 +1,6 @@
 import { getImage } from '@poker-shots/assets'
 import { BANNER_DATA_CASH_GAMES, BANNER_DATA_TOURNAMENTS } from '../../screens/pokershot-home/cash-section/cash-section.constants'
+import { COMPONENTS } from '../../screens/pokershot-home/constants'
 
 export const getBannerTitle = ({ item, currentBannerIndex, isTournament }) =>
   isTournament
@@ -29,7 +30,7 @@ export const getCurrentBannerPositionTitle = ({ item, currentBannerIndex }) =>
 export const getTotalBanners = (infoBoxes) => {
   for (const column of infoBoxes) {
     for (const item of column) {
-      if (item.type === 'banner' && item.visibleBanners) {
+      if (item.type === COMPONENTS.BANNER && item.visibleBanners) {
         return item?.visibleBanners?.length
       }
     }

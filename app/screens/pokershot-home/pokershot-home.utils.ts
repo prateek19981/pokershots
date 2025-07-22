@@ -1,8 +1,9 @@
-import { StyleProp, TextStyle, ViewStyle, ImageStyle } from 'react-native'
+import { StyleProp, TextStyle } from 'react-native'
 import { colors } from '@poker-shots/theme'
-import { TOURNAMENT_BANNER, LAST_CARD_BANNER, kConverter } from './cash-section/cash-section-props'
+import { LAST_CARD_BANNER, kConverter } from './cash-section/cash-section-props'
 import type { TournamentData } from './cash-section/cash-section-props'
 import { PlayerData } from '@poker-shots/types'
+import { COMPONENTS } from './constants'
 
 export type Section = {
   type: string
@@ -40,7 +41,7 @@ export const getTournamentInfoOverviewBoxDataCurrent = ({
   return [
     [
       {
-        type: 'info-box',
+        type: COMPONENTS.INFO_BOX,
         title: TOURNAMENT_INFO_BOX.NO_OF_TOURNAMENT,
         value: data?.total_tournament_played,
         backgroundColor: colors.palette.purpleAFF,
@@ -52,7 +53,7 @@ export const getTournamentInfoOverviewBoxDataCurrent = ({
         toolTipContainerStyle: { width: 220, maxHeight: 147, left: 408 }
       },
       {
-        type: 'info-box',
+        type: COMPONENTS.INFO_BOX,
         title: TOURNAMENT_INFO_BOX.TOURNAMENTS_WON,
         value: data?.tournament_won,
         backgroundColor: colors.palette.green9B0,
@@ -66,7 +67,7 @@ export const getTournamentInfoOverviewBoxDataCurrent = ({
     ],
     [
       {
-        type: 'info-box',
+        type: COMPONENTS.INFO_BOX,
         title: TOURNAMENT_INFO_BOX.TOTAL_CASHES,
         value: parseInt(data?.total_cashes) === 0 ? '-' : data?.total_cashes,
         backgroundColor: colors.palette.yellowFAF,
@@ -78,7 +79,7 @@ export const getTournamentInfoOverviewBoxDataCurrent = ({
         toolTipContainerStyle: { width: 220, maxHeight: 147, left: 570 }
       },
       {
-        type: 'info-box',
+        type: COMPONENTS.INFO_BOX,
         title: TOURNAMENT_INFO_BOX.ITM,
         value: data?.itm_percentage,
         backgroundColor: colors.palette.redFFC,
@@ -92,7 +93,7 @@ export const getTournamentInfoOverviewBoxDataCurrent = ({
     ],
     [
       {
-        type: 'info-box',
+        type: COMPONENTS.INFO_BOX,
         title: TOURNAMENT_INFO_BOX.ROI,
         value: data?.roi_percentage,
         backgroundColor: colors.palette.pink4F5,
@@ -104,7 +105,7 @@ export const getTournamentInfoOverviewBoxDataCurrent = ({
         toolTipContainerStyle: { width: 220, maxHeight: 147, left: 740 }
       },
       {
-        type: 'info-box',
+        type: COMPONENTS.INFO_BOX,
         title: TOURNAMENT_INFO_BOX.FT_FINISH,
         value: data?.ft_finish_percentage,
         backgroundColor: colors.palette.purple6FF,
@@ -118,7 +119,7 @@ export const getTournamentInfoOverviewBoxDataCurrent = ({
     ],
     [
       {
-        type: 'banner',
+        type: COMPONENTS.BANNER,
         height: '100%',
         customBannerContainerHeight: '100%',
         customBannerContent: { paddingHorizontal: 16, paddingVertical: 3 },
@@ -141,7 +142,7 @@ export const getTournamentInfoOverviewBoxDataLast = ({
   return [
     [
       {
-        type: 'info-box',
+        type: COMPONENTS.INFO_BOX,
         title: TOURNAMENT_INFO_BOX.NO_OF_TOURNAMENT,
         value: data?.total_tournament_played,
         backgroundColor: colors.palette.purpleAFF,
@@ -153,7 +154,7 @@ export const getTournamentInfoOverviewBoxDataLast = ({
         toolTipContainerStyle: { width: 220, maxHeight: 147, left: 408 }
       },
       {
-        type: 'info-box',
+        type: COMPONENTS.INFO_BOX,
         title: TOURNAMENT_INFO_BOX.TOURNAMENTS_WON,
         value: data?.tournament_won,
         backgroundColor: colors.palette.green9B0,
@@ -167,7 +168,7 @@ export const getTournamentInfoOverviewBoxDataLast = ({
     ],
     [
       {
-        type: 'info-box',
+        type: COMPONENTS.INFO_BOX,
         title: TOURNAMENT_INFO_BOX.TOTAL_CASHES,
         value: parseInt(data?.total_cashes) === 0 ? '-' : data?.total_cashes,
         backgroundColor: colors.palette.yellowFAF,
@@ -179,7 +180,7 @@ export const getTournamentInfoOverviewBoxDataLast = ({
         toolTipContainerStyle: { width: 220, maxHeight: 147, left: 630 }
       },
       {
-        type: 'info-box',
+        type: COMPONENTS.INFO_BOX,
         title: TOURNAMENT_INFO_BOX.ITM,
         value: data?.itm_percentage,
         backgroundColor: colors.palette.redFFC,
@@ -193,7 +194,7 @@ export const getTournamentInfoOverviewBoxDataLast = ({
     ],
     [
       {
-        type: 'info-box',
+        type: COMPONENTS.INFO_BOX,
         title: TOURNAMENT_INFO_BOX.ROI,
         value: data?.roi_percentage,
         backgroundColor: colors.palette.pink4F5,
@@ -205,7 +206,7 @@ export const getTournamentInfoOverviewBoxDataLast = ({
         toolTipContainerStyle: { width: 220, maxHeight: 147, left: 860 }
       },
       {
-        type: 'info-box',
+        type: COMPONENTS.INFO_BOX,
         title: TOURNAMENT_INFO_BOX.FT_FINISH,
         value: data?.ft_finish_percentage,
         backgroundColor: colors.palette.purple6FF,
@@ -219,7 +220,7 @@ export const getTournamentInfoOverviewBoxDataLast = ({
     ],
     [
       {
-        type: 'banner',
+        type: COMPONENTS.BANNER,
         height: '100%',
         customBannerContainerHeight: '100%',
         customBannerContent: { paddingHorizontal: 16, paddingVertical: 3 },
@@ -323,7 +324,7 @@ export const getCashInfoOverviewBoxDataCurrent = ({
   const visibleBanners = data?.bannerVisible && Object.keys(data?.bannerVisible).filter((key) => data?.bannerVisible[key])
   const sessionCard = [
     {
-      type: 'info-box',
+      type: COMPONENTS.INFO_BOX,
       title: CASH_INFO_BOX.SESSIONS_PLAYED,
       value: data?.sessionCount,
       width: '100%',
@@ -341,7 +342,7 @@ export const getCashInfoOverviewBoxDataCurrent = ({
   ]
   const middleCards = [
     {
-      type: 'info-box',
+      type: COMPONENTS.INFO_BOX,
       title: CASH_INFO_BOX.TOP_HAND,
       value: data?.topHand?.player_cards,
       width: '100%',
@@ -356,7 +357,7 @@ export const getCashInfoOverviewBoxDataCurrent = ({
       toolTipContainerStyle: { width: 220, maxHeight: 147, left: 610 }
     },
     {
-      type: 'info-box',
+      type: COMPONENTS.INFO_BOX,
       title: CASH_INFO_BOX.HANDS_PLAYED,
       value: data?.totalHands === '0' ? '-' : `${data?.totalHands}`,
       width: '100%',
@@ -373,13 +374,13 @@ export const getCashInfoOverviewBoxDataCurrent = ({
   ]
   const rightCardSectionWithSupremeHand = [
     {
-      type: 'banner',
+      type: COMPONENTS.BANNER,
       height: '45%',
       showBanner: true,
       visibleBanners
     },
     {
-      type: 'info-box',
+      type: COMPONENTS.INFO_BOX,
       title: CASH_INFO_BOX.WIN_RATE,
       value: typeof data?.winRate === 'number' && data?.winRate !== 0 ? `${Math.round(data?.winRate)} BB` : '-',
       width: '100%',
@@ -394,7 +395,7 @@ export const getCashInfoOverviewBoxDataCurrent = ({
   ]
   const rightCardSectionWithoutSupremeHand = [
     {
-      type: 'info-box',
+      type: COMPONENTS.INFO_BOX,
       title: CASH_INFO_BOX.WIN_RATE,
       value: typeof data?.winRate === 'number' && data?.winRate !== 0 ? `${Math.round(data?.winRate)} BB` : '-',
       width: '100%',
@@ -425,7 +426,7 @@ export const getCashInfoOverviewBoxDataLast = ({
 
   const supremeCard = [
     {
-      type: 'info-box',
+      type: COMPONENTS.INFO_BOX,
       title: CASH_INFO_BOX.SESSIONS_PLAYED,
       value: data?.sessionCount,
       width: '100%',
@@ -441,7 +442,7 @@ export const getCashInfoOverviewBoxDataLast = ({
   ]
   const middleCardsWithMegaSplash = [
     {
-      type: 'info-box',
+      type: COMPONENTS.INFO_BOX,
       title: CASH_INFO_BOX.TOP_HAND,
       value: data?.topHand?.player_cards,
       width: '100%',
@@ -456,7 +457,7 @@ export const getCashInfoOverviewBoxDataLast = ({
       toolTipContainerStyle: { width: 220, maxHeight: 147, left: 615 }
     },
     {
-      type: 'info-box',
+      type: COMPONENTS.INFO_BOX,
       title: CASH_INFO_BOX.HANDS_PLAYED,
       value: data?.totalHands === '0' ? '-' : `${data?.totalHands}`,
       width: '100%',
@@ -473,7 +474,7 @@ export const getCashInfoOverviewBoxDataLast = ({
   ]
   const middleCardsWithoutMegaSplash = [
     {
-      type: 'info-box',
+      type: COMPONENTS.INFO_BOX,
       title: CASH_INFO_BOX.TOP_HAND,
       value: data?.topHand?.player_cards,
       width: '100%',
@@ -491,7 +492,7 @@ export const getCashInfoOverviewBoxDataLast = ({
 
   const rightCardSectionWithMegaSplash = [
     {
-      type: 'banner',
+      type: COMPONENTS.BANNER,
       bannertitle: LAST_CARD_BANNER.title,
       bannerSubTitle: LAST_CARD_BANNER.subTitle,
       bannerImage: LAST_CARD_BANNER.image,
@@ -503,7 +504,7 @@ export const getCashInfoOverviewBoxDataLast = ({
       showBanner: true
     },
     {
-      type: 'info-box',
+      type: COMPONENTS.INFO_BOX,
       title: CASH_INFO_BOX.WIN_RATE,
       value: typeof data?.winRate === 'number' && data?.winRate !== 0 ? `${Math.round(data?.winRate)} BB` : '-',
       width: '100%',
@@ -519,7 +520,7 @@ export const getCashInfoOverviewBoxDataLast = ({
 
   const rightCardSectionWithoutMegaSplash = [
     {
-      type: 'info-box',
+      type: COMPONENTS.INFO_BOX,
       title: CASH_INFO_BOX.WIN_RATE,
       value: typeof data?.winRate === 'number' && data?.winRate !== 0 ? `${Math.round(data?.winRate)} BB` : '-',
       width: '100%',
@@ -532,7 +533,7 @@ export const getCashInfoOverviewBoxDataLast = ({
       toolTipContainerStyle: { width: 220, maxHeight: 147, left: 880 }
     },
     {
-      type: 'info-box',
+      type: COMPONENTS.INFO_BOX,
       title: CASH_INFO_BOX.HANDS_PLAYED,
       value: data?.totalHands === '0' ? '-' : `${data?.totalHands}`,
       width: '100%',

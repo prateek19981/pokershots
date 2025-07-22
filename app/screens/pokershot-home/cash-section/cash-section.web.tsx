@@ -23,6 +23,7 @@ import { HomeDetailCardOverview } from '../../../components/DetailCard/home-deta
 import { FILTER_TYPE, usePokerShotHomeStore } from '../../../navigation/pokershots-home-navigator/pokershots-home-navigator'
 import { EmptyState } from '../../../components/empty-state'
 import { getIsPlayerDataEmpty, getIsPlayerDataEmptyForTournament } from './cash-section.helpers'
+import { SECTIONS } from '../constants'
 
 const getLastWeekSelection = (filterType) => {
   if (filterType === ToggleConstants.weekly) {
@@ -106,8 +107,9 @@ export const CashComponentSection: React.FC<CashComponentSectionProps> = ({ sect
         tounamentSessionData
       })
     }
-    if (item.type === 'CURRENT_COMPONENT') {
-      if (isLoading || (isTournament && (!tournamentApiCalled || isTournamentLoading))) {
+    if (item.type === SECTIONS.CURRENT_COMPONENT) {
+      const shouldShowLoader = isLoading || (isTournament && (isTournamentLoading || !tournamentApiCalled))
+      if (shouldShowLoader) {
         return <ShimmerCardLoader />
       }
 
@@ -162,8 +164,9 @@ export const CashComponentSection: React.FC<CashComponentSectionProps> = ({ sect
       )
     }
 
-    if (item.type === 'LAST_COMPONENT' && filters.filterType != ToggleConstants.custom) {
-      if (isLastLoading || (isTournament && (!tournamentLastApiCalled || isTourLastLoading))) {
+    if (item.type === SECTIONS.LAST_COMPONENT && filters.filterType != ToggleConstants.custom) {
+      const shouldShowLoader = isLoading || (isTournament && (isTournamentLoading || !tournamentApiCalled))
+      if (shouldShowLoader) {
         return <ShimmerCardLoader />
       }
       return (

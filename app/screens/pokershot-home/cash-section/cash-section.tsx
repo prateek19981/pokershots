@@ -16,6 +16,7 @@ import { GAME_TYPES } from '../../analyse-tagged-hands/analyse-tagged-hands.prop
 import { usePokerShotHomeStore } from '../../../navigation/pokershots-home-navigator/pokershots-home-navigator'
 import { getIsPlayerDataEmpty, getIsPlayerDataEmptyForTournament } from './cash-section.helpers'
 import { EmptyState } from '../../../components/empty-state'
+import { SECTIONS } from '../constants'
 
 const getLastWeekSelection = (filterType) => {
   if (filterType === ToggleConstants.weekly) {
@@ -149,8 +150,9 @@ const CashComponentSectionComponent = (props: Props) => {
     []
   const renderSection = useCallback(
     ({ item }: { item: Section }) => {
-      if (item.type === 'CURRENT_COMPONENT') {
-        if (isLoading || (isTournament && (isTournamentLoading || !tournamentApiCalled))) {
+      if (item.type === SECTIONS.CURRENT_COMPONENT) {
+        const shouldShowLoader = isLoading || (isTournament && (isTournamentLoading || !tournamentApiCalled))
+        if (shouldShowLoader) {
           return <ShimmerCardLoader />
         }
         return (
@@ -197,8 +199,9 @@ const CashComponentSectionComponent = (props: Props) => {
         )
       }
 
-      if (item.type === 'LAST_COMPONENT' && filters.filterType != ToggleConstants.custom) {
-        if (isLastLoading) {
+      if (item.type === SECTIONS.LAST_COMPONENT && filters.filterType != ToggleConstants.custom) {
+        const shouldShowLoader = isLoading || (isTournament && (isTournamentLoading || !tournamentApiCalled))
+        if (shouldShowLoader) {
           return <ShimmerCardLoader />
         }
         return (
