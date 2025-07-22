@@ -86,7 +86,8 @@ export const InsightScreen = (props: InsightScreenProps) => {
             key={name}
             name={name}
             options={{
-              tabBarLabel: ({ focused }) => <TabBarLabel focused={focused} tabLabel={options.title} />
+              tabBarLabel: ({ focused }) => <TabBarLabel focused={focused} tabLabel={options.title} />,
+              lazy: true
             }}
           >
             {(props) => <Screen {...props} {...initialProps} />}
