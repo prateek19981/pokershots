@@ -5,8 +5,6 @@
     flex-direction: row;
     justify-content: space-between;
     align-items: center;
-    
-
 }
 
 .BannerContentContainer
@@ -18,31 +16,29 @@
     width:100%;
     height:100%;
     background-color: rgba(194, 114, 21, 0.04);
-    padding:0px;
     margin:0
 
 }
 
 .BannerContent {
     display: flex;
-    padding: 0px 16px;
-    flex-direction: column;
     align-items: 'flex-start';
-    gap: 8px
+    gap: 8px;
+    padding: 16px;
   }
 
   .BannerButton{
-    margin-top: 10px;
+    margin-top: 8px;
     background-color: white;
     border-radius: 100px;
-    padding:10
+    padding:8
   }
 
   .BannerContentContainerTournament
   {
     display:flex;
-    flex-direction: column;
     height:100%;
     width:100%;
     background-color: rgba(194, 114, 21, 0.04);
+    margin-bottom: 0px;
   }

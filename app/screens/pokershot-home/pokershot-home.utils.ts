@@ -1,10 +1,8 @@
 import { StyleProp, TextStyle, ViewStyle, ImageStyle } from 'react-native'
 import { colors } from '@poker-shots/theme'
-import { getCommaSeparatedAmount } from '@poker-shots/utils'
-import { TOURNAMENT_BANNER, CURRENT_CARD_BANNER, LAST_CARD_BANNER, kConverter } from './cash-section/cash-section-props'
+import { TOURNAMENT_BANNER, LAST_CARD_BANNER, kConverter } from './cash-section/cash-section-props'
 import type { TournamentData } from './cash-section/cash-section-props'
 import { PlayerData } from '@poker-shots/types'
-import { isDecorator } from 'typescript'
 
 export type Section = {
   type: string
@@ -31,219 +29,205 @@ export interface TournamentOverviewResponse {
 
 export const getTournamentInfoOverviewBoxDataCurrent = ({
   data,
-  customBannerTitleStyle,
-  customBannerSubTitleStyle,
-  customBannerImageStyle,
   customInfoBoxTitleStyle,
-  customInfoBoxValueStyle,
-  customInfoBoxContainerStyle,
-  height,
-  width,
-  shouldShowBanner
+  customInfoBoxValueStyle
 }: {
   data: TournamentData
-  customBannerTitleStyle?: StyleProp<TextStyle>
-  customBannerSubTitleStyle?: StyleProp<TextStyle>
-  customBannerImageStyle?: StyleProp<ImageStyle>
   customInfoBoxTitleStyle?: StyleProp<TextStyle>
   customInfoBoxValueStyle?: StyleProp<TextStyle>
-  customInfoBoxContainerStyle?: StyleProp<ViewStyle>
-  height?: number
-  width?: number
-  shouldShowBanner?: any
-}) => [
-  [
-    {
-      type: 'info-box',
-      title: TOURNAMENT_INFO_BOX.NO_OF_TOURNAMENT,
-      value: data?.total_tournament_played,
-      backgroundColor: colors.palette.purpleAFF,
-      width: '100%',
-      height: '45%',
-      customInfoBoxTitleStyle,
-      customInfoBoxValueStyle,
-      toolTipKey: 'no_of_tournaments',
-      toolTipContainerStyle: { width: 220, maxHeight: 147, left: 408 }
-    },
-    {
-      type: 'info-box',
-      title: TOURNAMENT_INFO_BOX.TOURNAMENTS_WON,
-      value: data?.tournament_won,
-      backgroundColor: colors.palette.green9B0,
-      width: '100%',
-      height: '45%',
-      customInfoBoxTitleStyle,
-      customInfoBoxValueStyle,
-      toolTipKey: 'tournament_won',
-      toolTipContainerStyle: { width: 220, maxHeight: 147, left: 405 }
-    }
-  ],
-  [
-    {
-      type: 'info-box',
-      title: TOURNAMENT_INFO_BOX.TOTAL_CASHES,
-      value: parseInt(data?.total_cashes) === 0 ? '-' : data?.total_cashes,
-      backgroundColor: colors.palette.yellowFAF,
-      width: '100%',
-      height: '45%',
-      customInfoBoxTitleStyle,
-      customInfoBoxValueStyle,
-      toolTipKey: 'total_cashes',
-      toolTipContainerStyle: { width: 220, maxHeight: 147, left: 570 }
-    },
-    {
-      type: 'info-box',
-      title: TOURNAMENT_INFO_BOX.ITM,
-      value: data?.itm_percentage,
-      backgroundColor: colors.palette.redFFC,
-      width: '100%',
-      height: '45%',
-      customInfoBoxTitleStyle,
-      customInfoBoxValueStyle,
-      toolTipKey: 'itm',
-      toolTipContainerStyle: { width: 220, maxHeight: 147, left: 540 }
-    }
-  ],
-  [
-    {
-      type: 'info-box',
-      title: TOURNAMENT_INFO_BOX.ROI,
-      value: data?.roi_percentage,
-      backgroundColor: colors.palette.pink4F5,
-      width: '100%',
-      height: '45%',
-      customInfoBoxTitleStyle,
-      customInfoBoxValueStyle,
-      toolTipKey: 'roi',
-      toolTipContainerStyle: { width: 220, maxHeight: 147, left: 740 }
-    },
-    {
-      type: 'info-box',
-      title: TOURNAMENT_INFO_BOX.FT_FINISH,
-      value: data?.ft_finish_percentage,
-      backgroundColor: colors.palette.purple6FF,
-      width: '100%',
-      height: '45%',
-      customInfoBoxTitleStyle,
-      customInfoBoxValueStyle,
-      toolTipKey: 'ft_finish',
-      toolTipContainerStyle: { width: 220, maxHeight: 147, left: 770 }
-    }
-  ],
-  [
-    {
-      type: 'banner',
-      bannerTitle: TOURNAMENT_BANNER.title,
-      bannerSubTitle: TOURNAMENT_BANNER.subTitle,
-      bannerImage: TOURNAMENT_BANNER.image,
-      showCheckoutButtonInBanner: false,
-      customBannerTitleStyle,
-      customBannerSubTitleStyle,
-      customBannerImageStyle,
-      height: '100%',
-      showBanner: shouldShowBanner,
-      customBannerContainerHeight: '100%',
-      customBannerContent: { paddingHorizontal: 16, paddingVertical: 3 }
-    }
+}) => {
+  const visibleBanners = data?.bannerVisible && Object.keys(data?.bannerVisible).filter((key) => data?.bannerVisible[key])
+  return [
+    [
+      {
+        type: 'info-box',
+        title: TOURNAMENT_INFO_BOX.NO_OF_TOURNAMENT,
+        value: data?.total_tournament_played,
+        backgroundColor: colors.palette.purpleAFF,
+        width: '100%',
+        height: '45%',
+        customInfoBoxTitleStyle,
+        customInfoBoxValueStyle,
+        toolTipKey: 'no_of_tournaments',
+        toolTipContainerStyle: { width: 220, maxHeight: 147, left: 408 }
+      },
+      {
+        type: 'info-box',
+        title: TOURNAMENT_INFO_BOX.TOURNAMENTS_WON,
+        value: data?.tournament_won,
+        backgroundColor: colors.palette.green9B0,
+        width: '100%',
+        height: '45%',
+        customInfoBoxTitleStyle,
+        customInfoBoxValueStyle,
+        toolTipKey: 'tournament_won',
+        toolTipContainerStyle: { width: 220, maxHeight: 147, left: 405 }
+      }
+    ],
+    [
+      {
+        type: 'info-box',
+        title: TOURNAMENT_INFO_BOX.TOTAL_CASHES,
+        value: parseInt(data?.total_cashes) === 0 ? '-' : data?.total_cashes,
+        backgroundColor: colors.palette.yellowFAF,
+        width: '100%',
+        height: '45%',
+        customInfoBoxTitleStyle,
+        customInfoBoxValueStyle,
+        toolTipKey: 'total_cashes',
+        toolTipContainerStyle: { width: 220, maxHeight: 147, left: 570 }
+      },
+      {
+        type: 'info-box',
+        title: TOURNAMENT_INFO_BOX.ITM,
+        value: data?.itm_percentage,
+        backgroundColor: colors.palette.redFFC,
+        width: '100%',
+        height: '45%',
+        customInfoBoxTitleStyle,
+        customInfoBoxValueStyle,
+        toolTipKey: 'itm',
+        toolTipContainerStyle: { width: 220, maxHeight: 147, left: 540 }
+      }
+    ],
+    [
+      {
+        type: 'info-box',
+        title: TOURNAMENT_INFO_BOX.ROI,
+        value: data?.roi_percentage,
+        backgroundColor: colors.palette.pink4F5,
+        width: '100%',
+        height: '45%',
+        customInfoBoxTitleStyle,
+        customInfoBoxValueStyle,
+        toolTipKey: 'roi',
+        toolTipContainerStyle: { width: 220, maxHeight: 147, left: 740 }
+      },
+      {
+        type: 'info-box',
+        title: TOURNAMENT_INFO_BOX.FT_FINISH,
+        value: data?.ft_finish_percentage,
+        backgroundColor: colors.palette.purple6FF,
+        width: '100%',
+        height: '45%',
+        customInfoBoxTitleStyle,
+        customInfoBoxValueStyle,
+        toolTipKey: 'ft_finish',
+        toolTipContainerStyle: { width: 220, maxHeight: 147, left: 770 }
+      }
+    ],
+    [
+      {
+        type: 'banner',
+        height: '100%',
+        customBannerContainerHeight: '100%',
+        customBannerContent: { paddingHorizontal: 16, paddingVertical: 3 },
+        visibleBanners
+      }
+    ]
   ]
-]
+}
 
 export const getTournamentInfoOverviewBoxDataLast = ({
   data,
-  customBannerTitleStyle,
-  customBannerSubTitleStyle,
-  customBannerImageStyle,
   customInfoBoxTitleStyle,
-  customInfoBoxValueStyle,
-  customInfoBoxContainerStyle
+  customInfoBoxValueStyle
 }: {
   data: TournamentData
-  customBannerTitleStyle?: StyleProp<TextStyle>
-  customBannerSubTitleStyle?: StyleProp<TextStyle>
-  customBannerImageStyle?: StyleProp<ImageStyle>
   customInfoBoxTitleStyle?: StyleProp<TextStyle>
   customInfoBoxValueStyle?: StyleProp<TextStyle>
-  customInfoBoxContainerStyle?: StyleProp<ViewStyle>
-}) => [
-  [
-    {
-      type: 'info-box',
-      title: TOURNAMENT_INFO_BOX.NO_OF_TOURNAMENT,
-      value: data?.total_tournament_played,
-      backgroundColor: colors.palette.purpleAFF,
-      width: '100%',
-      height: '45%',
-      customInfoBoxTitleStyle,
-      customInfoBoxValueStyle,
-      toolTipKey: 'no_of_tournaments',
-      toolTipContainerStyle: { width: 220, maxHeight: 147, left: 408 }
-    },
-    {
-      type: 'info-box',
-      title: TOURNAMENT_INFO_BOX.TOURNAMENTS_WON,
-      value: data?.tournament_won,
-      backgroundColor: colors.palette.green9B0,
-      width: '100%',
-      height: '45%',
-      customInfoBoxTitleStyle,
-      customInfoBoxValueStyle,
-      toolTipKey: 'tournament_won',
-      toolTipContainerStyle: { width: 220, maxHeight: 147, left: 405 }
-    }
-  ],
-  [
-    {
-      type: 'info-box',
-      title: TOURNAMENT_INFO_BOX.TOTAL_CASHES,
-      value: parseInt(data?.total_cashes) === 0 ? '-' : data?.total_cashes,
-      backgroundColor: colors.palette.yellowFAF,
-      width: '100%',
-      height: '45%',
-      customInfoBoxTitleStyle,
-      customInfoBoxValueStyle,
-      toolTipKey: 'total_cashes',
-      toolTipContainerStyle: { width: 220, maxHeight: 147, left: 630 }
-    },
-    {
-      type: 'info-box',
-      title: TOURNAMENT_INFO_BOX.ITM,
-      value: data?.itm_percentage,
-      backgroundColor: colors.palette.redFFC,
-      width: '100%',
-      height: '45%',
-      customInfoBoxTitleStyle,
-      customInfoBoxValueStyle,
-      toolTipKey: 'itm',
-      toolTipContainerStyle: { width: 220, maxHeight: 147, left: 595 }
-    }
-  ],
-  [
-    {
-      type: 'info-box',
-      title: TOURNAMENT_INFO_BOX.ROI,
-      value: data?.roi_percentage,
-      backgroundColor: colors.palette.pink4F5,
-      width: '100%',
-      height: '45%',
-      customInfoBoxTitleStyle,
-      customInfoBoxValueStyle,
-      toolTipKey: 'roi',
-      toolTipContainerStyle: { width: 220, maxHeight: 147, left: 860 }
-    },
-    {
-      type: 'info-box',
-      title: TOURNAMENT_INFO_BOX.FT_FINISH,
-      value: data?.ft_finish_percentage,
-      backgroundColor: colors.palette.purple6FF,
-      width: '100%',
-      height: '45%',
-      customInfoBoxTitleStyle,
-      customInfoBoxValueStyle,
-      toolTipKey: 'ft_finish',
-      toolTipContainerStyle: { width: 220, maxHeight: 147, left: 900 }
-    }
+}) => {
+  const visibleBanners = data?.bannerVisible && Object.keys(data?.bannerVisible).filter((key) => data?.bannerVisible[key])
+  return [
+    [
+      {
+        type: 'info-box',
+        title: TOURNAMENT_INFO_BOX.NO_OF_TOURNAMENT,
+        value: data?.total_tournament_played,
+        backgroundColor: colors.palette.purpleAFF,
+        width: '100%',
+        height: '45%',
+        customInfoBoxTitleStyle,
+        customInfoBoxValueStyle,
+        toolTipKey: 'no_of_tournaments',
+        toolTipContainerStyle: { width: 220, maxHeight: 147, left: 408 }
+      },
+      {
+        type: 'info-box',
+        title: TOURNAMENT_INFO_BOX.TOURNAMENTS_WON,
+        value: data?.tournament_won,
+        backgroundColor: colors.palette.green9B0,
+        width: '100%',
+        height: '45%',
+        customInfoBoxTitleStyle,
+        customInfoBoxValueStyle,
+        toolTipKey: 'tournament_won',
+        toolTipContainerStyle: { width: 220, maxHeight: 147, left: 405 }
+      }
+    ],
+    [
+      {
+        type: 'info-box',
+        title: TOURNAMENT_INFO_BOX.TOTAL_CASHES,
+        value: parseInt(data?.total_cashes) === 0 ? '-' : data?.total_cashes,
+        backgroundColor: colors.palette.yellowFAF,
+        width: '100%',
+        height: '45%',
+        customInfoBoxTitleStyle,
+        customInfoBoxValueStyle,
+        toolTipKey: 'total_cashes',
+        toolTipContainerStyle: { width: 220, maxHeight: 147, left: 630 }
+      },
+      {
+        type: 'info-box',
+        title: TOURNAMENT_INFO_BOX.ITM,
+        value: data?.itm_percentage,
+        backgroundColor: colors.palette.redFFC,
+        width: '100%',
+        height: '45%',
+        customInfoBoxTitleStyle,
+        customInfoBoxValueStyle,
+        toolTipKey: 'itm',
+        toolTipContainerStyle: { width: 220, maxHeight: 147, left: 595 }
+      }
+    ],
+    [
+      {
+        type: 'info-box',
+        title: TOURNAMENT_INFO_BOX.ROI,
+        value: data?.roi_percentage,
+        backgroundColor: colors.palette.pink4F5,
+        width: '100%',
+        height: '45%',
+        customInfoBoxTitleStyle,
+        customInfoBoxValueStyle,
+        toolTipKey: 'roi',
+        toolTipContainerStyle: { width: 220, maxHeight: 147, left: 860 }
+      },
+      {
+        type: 'info-box',
+        title: TOURNAMENT_INFO_BOX.FT_FINISH,
+        value: data?.ft_finish_percentage,
+        backgroundColor: colors.palette.purple6FF,
+        width: '100%',
+        height: '45%',
+        customInfoBoxTitleStyle,
+        customInfoBoxValueStyle,
+        toolTipKey: 'ft_finish',
+        toolTipContainerStyle: { width: 220, maxHeight: 147, left: 900 }
+      }
+    ],
+    [
+      {
+        type: 'banner',
+        height: '100%',
+        customBannerContainerHeight: '100%',
+        customBannerContent: { paddingHorizontal: 16, paddingVertical: 3 },
+        visibleBanners
+      }
+    ]
   ]
-]
+}
 
 export const getTournamentInfoBoxData = (
   data: TournamentData | undefined,
@@ -283,7 +267,7 @@ export const getTournamentInfoBoxData = (
     customInfoBoxTitleStyle,
     customInfoBoxValueStyle,
     toolTipKey: 'total_cashes',
-    toolTipContainerStyle: { width: 220, maxHeight: 147, left: 875}
+    toolTipContainerStyle: { width: 220, maxHeight: 147, left: 875 }
   },
   {
     title: TOURNAMENT_INFO_BOX.ITM,
@@ -332,16 +316,11 @@ function addPlusSign(value: number, profitLoss: number) {
 }
 export const getCashInfoOverviewBoxDataCurrent = ({
   data,
-  width = '100%',
-  height = '100%',
   customInfoBoxTitleStyle,
   customInfoBoxValueStyle,
-  customInfoBoxContainerStyle,
-  customBannerTitleStyle,
-  customBannerSubTitleStyle,
-  customBannerImageStyle,
-  shouldShowBanner = false
+  customInfoBoxContainerStyle
 }) => {
+  const visibleBanners = data?.bannerVisible && Object.keys(data?.bannerVisible).filter((key) => data?.bannerVisible[key])
   const sessionCard = [
     {
       type: 'info-box',
@@ -374,7 +353,7 @@ export const getCashInfoOverviewBoxDataCurrent = ({
       customInfoBoxValueStyle,
       customInfoBoxContainerStyle,
       toolTipKey: 'top_hand',
-      toolTipContainerStyle: { width: 220, maxHeight: 147, left: 610}
+      toolTipContainerStyle: { width: 220, maxHeight: 147, left: 610 }
     },
     {
       type: 'info-box',
@@ -395,15 +374,9 @@ export const getCashInfoOverviewBoxDataCurrent = ({
   const rightCardSectionWithSupremeHand = [
     {
       type: 'banner',
-      bannertitle: CURRENT_CARD_BANNER.title,
-      bannerSubTitle: CURRENT_CARD_BANNER.subTitle,
-      bannerImage: CURRENT_CARD_BANNER.image,
-      showCheckoutButtonInBanner: false,
-      customBannerTitleStyle,
-      customBannerSubTitleStyle,
-      customBannerImageStyle,
       height: '45%',
-      showBanner: true
+      showBanner: true,
+      visibleBanners
     },
     {
       type: 'info-box',
@@ -431,26 +404,25 @@ export const getCashInfoOverviewBoxDataCurrent = ({
       customInfoBoxValueStyle,
       customInfoBoxContainerStyle,
       toolTipKey: 'win_rate',
-      toolTipContainerStyle: { width: 220, maxHeight: 147, left: 880}
+      toolTipContainerStyle: { width: 220, maxHeight: 147, left: 880 }
     }
   ]
 
   const basicCards = [sessionCard, middleCards]
-  return shouldShowBanner ? [...basicCards, rightCardSectionWithSupremeHand] : [...basicCards, rightCardSectionWithoutSupremeHand]
+  return visibleBanners?.length > 0 ? [...basicCards, rightCardSectionWithSupremeHand] : [...basicCards, rightCardSectionWithoutSupremeHand]
 }
 
 export const getCashInfoOverviewBoxDataLast = ({
   data,
-  width = '100%',
-  height = '100%',
   customInfoBoxTitleStyle,
   customInfoBoxValueStyle,
   customInfoBoxContainerStyle,
   customBannerTitleStyle,
   customBannerSubTitleStyle,
-  customBannerImageStyle,
-  shouldShowBanner = false
+  customBannerImageStyle
 }) => {
+  const visibleBanners = data?.bannerVisible && Object.keys(data?.bannerVisible).filter((key) => data?.bannerVisible[key])
+
   const supremeCard = [
     {
       type: 'info-box',
@@ -572,11 +544,11 @@ export const getCashInfoOverviewBoxDataLast = ({
       customInfoBoxValueStyle,
       customInfoBoxContainerStyle,
       toolTipKey: 'hands_played',
-      toolTipContainerStyle: { width: 220, maxHeight: 147, left: 910}
+      toolTipContainerStyle: { width: 220, maxHeight: 147, left: 910 }
     }
   ]
 
-  return shouldShowBanner
+  return visibleBanners?.length > 0
     ? [supremeCard, middleCardsWithMegaSplash, rightCardSectionWithMegaSplash]
     : [supremeCard, middleCardsWithoutMegaSplash, rightCardSectionWithoutMegaSplash]
 }
@@ -599,7 +571,7 @@ export const getCashInfoBoxData = (
     customInfoBoxValueStyle,
     customInfoBoxContainerStyle,
     toolTipKey: 'session_played',
-    toolTipContainerStyle: { width: 220, maxHeight: 147, left: 340}
+    toolTipContainerStyle: { width: 220, maxHeight: 147, left: 340 }
   },
   {
     title: CASH_INFO_BOX.TOP_HAND,
@@ -613,7 +585,7 @@ export const getCashInfoBoxData = (
     customInfoBoxValueStyle,
     customInfoBoxContainerStyle,
     toolTipKey: 'top_hand',
-    toolTipContainerStyle: { width: 220, maxHeight: 147, left: 520}
+    toolTipContainerStyle: { width: 220, maxHeight: 147, left: 520 }
   },
   {
     title: CASH_INFO_BOX.HANDS_PLAYED,
@@ -627,7 +599,7 @@ export const getCashInfoBoxData = (
     customInfoBoxValueStyle,
     customInfoBoxContainerStyle,
     toolTipKey: 'hands_played',
-    toolTipContainerStyle: { width: 220, maxHeight: 147, left: 760}
+    toolTipContainerStyle: { width: 220, maxHeight: 147, left: 760 }
   },
   {
     title: CASH_INFO_BOX.WIN_RATE,
@@ -639,6 +611,6 @@ export const getCashInfoBoxData = (
     customInfoBoxValueStyle,
     customInfoBoxContainerStyle,
     toolTipKey: 'win_rate',
-    toolTipContainerStyle: { width: 220, maxHeight: 147, left: 955}
+    toolTipContainerStyle: { width: 220, maxHeight: 147, left: 955 }
   }
 ]

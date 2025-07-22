@@ -25,7 +25,6 @@ interface IHomeDetailCardProps {
   onPress?: () => void
   showTimePlayed?: boolean
   shadow?: boolean
-  showBanner?: boolean
   bannerTitle?: string
   bannerSubTitle?: string
   bannerImage?: CustomImageSource
@@ -53,17 +52,8 @@ export const HomeDetailCardOverview: React.FC<IHomeDetailCardProps> = ({
   onPress,
   showTimePlayed = true,
   shadow = true,
-  showBanner = false,
-  bannerTitle = '',
-  bannerSubTitle = '',
-  bannerImage,
   showHomeDetailsContainer = true,
-  showCheckoutButtonInBanner = false,
-  customBannerTitleStyle,
-  customBannerSubTitleStyle,
-  customBannerImageStyle,
   customHomeDetailCardStyle,
-  isWeb,
   isTournament,
   onBannerPress = () => {},
   navigatePress = () => {},
@@ -151,6 +141,7 @@ export const HomeDetailCardOverview: React.FC<IHomeDetailCardProps> = ({
             onBannerPress={onBannerPress}
             isTournament={isTournament}
             shouldShowInfoIcon={shouldShowInfoIcon}
+            data={data}
           />
         </>
       )}

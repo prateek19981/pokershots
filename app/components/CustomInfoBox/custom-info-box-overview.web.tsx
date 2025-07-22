@@ -1,4 +1,4 @@
-import React, { FC } from 'react'
+import React, { FC, useState, useEffect } from 'react'
 import { View, Text, ViewStyle, StyleProp, TextStyle } from 'react-native'
 import { IconCard } from '../icon-card'
 import { getImage, SVGS } from '@poker-shots/assets'
@@ -10,6 +10,8 @@ import { Tooltip } from '../tooltip'
 import { DetailCardBanner } from '../DetailCardBanner/detail-card-banner'
 import { colors } from '@poker-shots/theme'
 import { KEY_VS_MESSAGE } from './custom-info-box-overview.constants'
+import { BANNER_DATA_CASH_GAMES, BANNER_DATA_TOURNAMENTS } from '../../screens/pokershot-home/cash-section/cash-section.constants'
+
 export interface InfoBoxItemInterface {
   title: string
   value: string | number | null
@@ -35,6 +37,7 @@ interface CustomInfoBoxProps {
   customInfoBoxesContainerStyle?: StyleProp<ViewStyle>
   onBannerPress?: any
   shouldShowInfoIcon?: boolean
+  data?: any
   toolTipContainerStyle?: any
 }
 
@@ -81,7 +84,6 @@ const InfoBoxItem = (props: InfoBoxItemInterface) => {
 
   const customStyles = { height, width, backgroundColor }
 
-  // In InfoBoxItem component, modify the return statement
   return (
     <CustomTouchableOpacity style={[webStyles.InfoBoxOverview, customStyles, customInfoBoxContainerStyle]} id="three" onPress={onPress}>
       <View style={webStyles.Content}>
@@ -126,10 +128,14 @@ const InfoBoxItem = (props: InfoBoxItemInterface) => {
 const RenderItem = ({
   item,
   onPress = () => {},
-  onPressBanner = () => {},
+  onPressBanner,
   isTournament,
   shouldShowInfoIcon = true,
-  toolTipContainerStyle
+  toolTipContainerStyle,
+  currentBannerIndex,
+  handlePrevBanner,
+  handleNextBanner,
+  data
 }) => {
   if (item.type === 'info-box') {
     return (
@@ -156,25 +162,54 @@ const RenderItem = ({
     )
   } else if (item.type === 'banner') {
     return (
-      item.showBanner && (
-        <DetailCardBanner
-          bannerTitle={item?.bannerTitle || item?.bannertitle}
-          bannerSubTitle={item?.bannerSubTitle}
-          bannerImage={getImage(item?.bannerImage)}
-          showCheckoutButtonInBanner={item?.showCheckoutButtonInBanner}
-          customBannerContainerHeight={item?.customBannerContainerHeight}
-          customBannerContent={item?.customBannerContent}
-          onPressBanner={onPressBanner}
-          isTournament={isTournament}
-        />
-      )
+      <>
+        {item?.visibleBanners?.length > 0 && (
+          <DetailCardBanner
+            bannerTitle={
+              isTournament
+                ? BANNER_DATA_TOURNAMENTS[item?.visibleBanners[currentBannerIndex]]?.title
+                : BANNER_DATA_CASH_GAMES[item?.visibleBanners[currentBannerIndex]]?.title
+            }
+            bannerImage={getImage(
+              isTournament
+                ? BANNER_DATA_TOURNAMENTS[item?.visibleBanners[currentBannerIndex]]?.image
+                : BANNER_DATA_CASH_GAMES[item?.visibleBanners[currentBannerIndex]]?.image
+            )}
+            onPressBanner={() => onPressBanner(item?.visibleBanners[currentBannerIndex])}
+            customBannerImageStyle={item?.visibleBanners[currentBannerIndex] === 'top_hand' ? { width: 82, height: 82 } : ''}
+            currentIndex={currentBannerIndex}
+            totalBanners={item?.visibleBanners.length}
+            onPrevBanner={handlePrevBanner}
+            onNextBanner={handleNextBanner}
+            customBannerContainerHeight={item?.customBannerContainerHeight}
+            tournamentSubTitle={data?.bannerData?.[item?.visibleBanners[currentBannerIndex]]?.tournament_name || ''}
+            position={
+              item?.visibleBanners[currentBannerIndex] !== 'best_ranked_tournament'
+                ? data?.bannerData?.[item?.visibleBanners[currentBannerIndex]]?.amount_won
+                : data?.bannerData?.[item?.visibleBanners[currentBannerIndex]]?.rank
+            }
+            currentBannerPostionTitle={item?.visibleBanners[currentBannerIndex] === 'best_ranked_tournament' ? 'Rank:' : 'Win:'}
+            isTournament={isTournament}
+          />
+        )}
+      </>
     )
   }
   return null
 }
 
 // Component to render a column of items
-const InfoBoxColumn = ({ columnItems, onPress, onPressBanner, isTournament = false, shouldShowInfoIcon = ture }) => (
+const InfoBoxColumn = ({
+  columnItems,
+  onPress,
+  onPressBanner,
+  isTournament = false,
+  shouldShowInfoIcon = true,
+  currentBannerIndex,
+  handlePrevBanner,
+  handleNextBanner,
+  data
+}) => (
   <View style={webStyles.InfoBoxColumn} id="one">
     {columnItems.map((item, index) => (
       <RenderItem
@@ -185,13 +220,53 @@ const InfoBoxColumn = ({ columnItems, onPress, onPressBanner, isTournament = fal
         isTournament={isTournament}
         shouldShowInfoIcon={shouldShowInfoIcon}
         toolTipContainerStyle={item?.toolTipContainerStyle}
+        currentBannerIndex={currentBannerIndex}
+        handlePrevBanner={handlePrevBanner}
+        handleNextBanner={handleNextBanner}
+        data={data}
       />
     ))}
   </View>
 )
 
 export const CustomInfoBoxOverview: FC<CustomInfoBoxProps> = (props) => {
-  const { infoBoxes, customInfoBoxesContainerStyle, onPress, onBannerPress, isTournament = false, shouldShowInfoIcon = true } = props
+  const { infoBoxes, customInfoBoxesContainerStyle, onPress, onBannerPress, isTournament = false, shouldShowInfoIcon = true, data } = props
+  const [currentBannerIndex, setCurrentBannerIndex] = useState(0)
+
+  // Get total banners from the first banner item found
+  const getTotalBanners = () => {
+    for (const column of infoBoxes) {
+      for (const item of column) {
+        if (item.type === 'banner' && item.visibleBanners) {
+          return item.visibleBanners.length
+        }
+      }
+    }
+    return 0
+  }
+
+  const totalBanners = getTotalBanners()
+
+  // Auto-scroll banners every 1 second
+  useEffect(() => {
+    if (!totalBanners || totalBanners <= 1) return
+    const interval = setInterval(() => {
+      setCurrentBannerIndex((prevIndex) => (prevIndex + 1) % totalBanners)
+    }, 5000)
+    return () => clearInterval(interval)
+  }, [totalBanners])
+
+  const handlePrevBanner = () => {
+    if (currentBannerIndex > 0) {
+      setCurrentBannerIndex(currentBannerIndex - 1)
+    }
+  }
+
+  const handleNextBanner = () => {
+    if (currentBannerIndex < totalBanners - 1) {
+      setCurrentBannerIndex(currentBannerIndex + 1)
+    }
+  }
 
   return (
     <View style={[webStyles.infoBoxesOverview, customInfoBoxesContainerStyle]} id="info-boxes-container">
@@ -203,6 +278,10 @@ export const CustomInfoBoxOverview: FC<CustomInfoBoxProps> = (props) => {
           onPressBanner={onBannerPress}
           isTournament={isTournament}
           shouldShowInfoIcon={shouldShowInfoIcon}
+          currentBannerIndex={currentBannerIndex}
+          handlePrevBanner={handlePrevBanner}
+          handleNextBanner={handleNextBanner}
+          data={data}
         />
       ))}
     </View>

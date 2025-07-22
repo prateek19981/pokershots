@@ -40,7 +40,7 @@ export const TOURNAMENT_BANNER = {
 
 export const LAST_CARD_BANNER = {
   title: 'Won Mega Splash',
-  subTitle: 'That\'s a mega win!',
+  subTitle: "That's a mega win!",
   image: 'mega_splash'
 }
 export interface TournamentData {
@@ -50,6 +50,7 @@ export interface TournamentData {
   itm_percentage: number | null
   ft_finish_percentage: number | null
   roi_percentage: number | null
+  bannerVisible?: any
 }
 
 export interface TournamentOverviewResponse {
