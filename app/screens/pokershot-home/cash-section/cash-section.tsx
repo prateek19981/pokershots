@@ -14,19 +14,17 @@ import { Section, getTournamentInfoBoxData, getCashInfoBoxData } from '../pokers
 import Animated, { runOnJS, useAnimatedScrollHandler } from 'react-native-reanimated'
 import { GAME_TYPES } from '../../analyse-tagged-hands/analyse-tagged-hands.props'
 import { usePokerShotHomeStore } from '../../../navigation/pokershots-home-navigator/pokershots-home-navigator'
-import { getIsPlayerDataEmpty, getIsPlayerDataEmptyForTournament } from './cash-section.helpers'
+import {
+  getCurrentGameType,
+  getIsPlayerDataEmpty,
+  getIsPlayerDataEmptyForTournament,
+  getIsSelectedFilterLastWeek,
+  getLastWeekSelection,
+  getSelectedSection,
+  getVisibleBanners
+} from './cash-section.helpers'
 import { EmptyState } from '../../../components/empty-state'
 import { SECTIONS } from '../constants'
-
-const getLastWeekSelection = (filterType) => {
-  if (filterType === ToggleConstants.weekly) {
-    return ToggleConstants.last_week
-  } else if (filterType === ToggleConstants.monthly) {
-    return ToggleConstants.last_month
-  } else {
-    return ToggleConstants.last_week
-  }
-}
 
 const AnimatedFlatList = Animated.FlatList
 
@@ -56,6 +54,8 @@ const CashComponentSectionComponent = (props: Props) => {
     }
   })
 
+  const currentGameType = getCurrentGameType(isTournament)
+
   const {
     filters,
     setFilterType,
@@ -67,16 +67,14 @@ const CashComponentSectionComponent = (props: Props) => {
     refetch,
     isTournamentLoading,
     tournamentApiCalled
-  } = usePokerShotSummaryFilter({ type: isTournament ? 'TOUR' : 'CASH' })
+  } = usePokerShotSummaryFilter({ type: currentGameType })
   const {
     filters: lastSectionFilter,
     playerData: lastWeekPlayerData,
     tournamentSummaryData: lastWeekTournamentSummaryData,
     isLoading: isLastLoading,
-    toggleDateSelector: toogleTourDateSelector,
     isTournamentLoading: isTourLastLoading,
-    setFilterType: lastSectionSetFilterType,
-    tournamentApiCalled: tournamentLastApiCalled
+    setFilterType: lastSectionSetFilterType
   } = usePokerShotSummaryFilter({ defaultSelection: getLastWeekSelection(filters.filterType), type: isTournament ? 'TOUR' : 'CASH' })
   const { selectedTab } = usePokerShotHomeStore()
 
@@ -93,21 +91,24 @@ const CashComponentSectionComponent = (props: Props) => {
   const getTimePlayer = useCallback((data) => data?.formattedTimePlayed, [])
 
   const navigateToSessionDetailsPage = (isTournament, banner, data) => {
-    const tounamentSessionData = data?.bannerData?.[banner] || {}
+    const tournamentBannersData = data?.bannerData || {}
+    const tournamentCurrentSessionData = tournamentBannersData?.[banner] || {}
+    const tournamentId = tournamentCurrentSessionData?.tournament_id
     return navigation.navigate(ScreensMap.SessionDetails.name, {
       isTournament,
-      tounamentSessionId: tounamentSessionData?.tournament_id,
-      tounamentSessionData
+      tounamentSessionId: tournamentId,
+      tournamentSessionData: tournamentCurrentSessionData
     })
   }
 
   const navigateToSessionDetails = useCallback(
     ({ isTournament, isLast, filterData = {} }: { isTournament: boolean; isLast?: boolean; filterData: any }) => {
+      const isSelectedFilterLastWeek = getIsSelectedFilterLastWeek(lastSectionFilter)
+      const currentFilterType = isSelectedFilterLastWeek ? ToggleConstants.last_week : ToggleConstants.custom
+      const prevFilters = isLast ? { ...filters, ...filterData, filterType: currentFilterType } : filters
       navigation.navigate(ScreensMap.GameSessions.name, {
         isTournament,
-        preFillFilters: isLast
-          ? { ...filters, ...filterData, filterType: lastSectionFilter.filterType === ToggleConstants.last_week ? 'last_week' : 'custom' }
-          : filters
+        preFillFilters: prevFilters
       })
     },
     [navigation, tournamentSummaryData, filters, lastSectionFilter]
@@ -133,24 +134,17 @@ const CashComponentSectionComponent = (props: Props) => {
     }
     return null
   }, [])
-  const visibleBanners =
-    (playerData?.bannerVisible && Object.keys(playerData?.bannerVisible).filter((key) => playerData?.bannerVisible[key])) || []
-  const lastWeekVisibleBanners =
-    (lastWeekPlayerData?.bannerVisible &&
-      Object.keys(lastWeekPlayerData?.bannerVisible).filter((key) => lastWeekPlayerData?.bannerVisible[key])) ||
-    []
-  const visibleBannersForTournament =
-    (tournamentSummaryData?.bannerVisible &&
-      Object.keys(tournamentSummaryData?.bannerVisible).filter((key) => tournamentSummaryData?.bannerVisible[key])) ||
-    []
 
-  const lastWeekVisibleBannersTournament =
-    (lastWeekTournamentSummaryData?.bannerVisible &&
-      Object.keys(lastWeekTournamentSummaryData?.bannerVisible).filter((key) => lastWeekTournamentSummaryData?.bannerVisible[key])) ||
-    []
+  const visibleBanners = getVisibleBanners(playerData)
+  const lastWeekVisibleBanners = getVisibleBanners(lastWeekPlayerData)
+  const visibleBannersForTournament = getVisibleBanners(tournamentSummaryData)
+  const lastWeekVisibleBannersTournament = getVisibleBanners(lastWeekTournamentSummaryData)
+
   const renderSection = useCallback(
     ({ item }: { item: Section }) => {
-      if (item.type === SECTIONS.CURRENT_COMPONENT) {
+      const isSelectedSectionCurrent = getSelectedSection(item, SECTIONS.CURRENT_COMPONENT)
+      const isSelectedSectionLast = getSelectedSection(item, SECTIONS.LAST_COMPONENT)
+      if (isSelectedSectionCurrent) {
         const shouldShowLoader = isLoading || (isTournament && (isTournamentLoading || !tournamentApiCalled))
         if (shouldShowLoader) {
           return <ShimmerCardLoader />
@@ -199,7 +193,7 @@ const CashComponentSectionComponent = (props: Props) => {
         )
       }
 
-      if (item.type === SECTIONS.LAST_COMPONENT && filters.filterType != ToggleConstants.custom) {
+      if (isSelectedSectionLast && filters.filterType != ToggleConstants.custom) {
         const shouldShowLoader = isLoading || (isTournament && (isTournamentLoading || !tournamentApiCalled))
         if (shouldShowLoader) {
           return <ShimmerCardLoader />

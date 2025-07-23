@@ -39,3 +39,8 @@ export const BANNER_DATA_TOURNAMENTS = {
     image: 'rank_trophy'
   }
 }
+
+export const GAME_TYPE = {
+  TOUR: 'TOUR',
+  CASH: 'CASH'
+}
