@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useState, useRef } from 'react'
 import { ActivityIndicator, View } from 'react-native'
 import { styles } from './performance-analysis.styles'
-import { useQueries } from '@tanstack/react-query'
+import { useQuery } from '@tanstack/react-query'
 import { Api, AppConfig } from '@poker-shots/services'
 import { ChartSection, useChartsFilterStore } from './chart-section'
 import AsyncStorage from '@react-native-async-storage/async-storage'
@@ -34,6 +34,7 @@ export const PerformanceAnalysis = () => {
   const { filterDetails, dropdownFilter } = useChartsFilterStore()
   const [data, setData] = useState<ChartsDataInterface[]>([])
   const [hasStoredOrder, setHasStoredOrder] = useState(false)
+  const [viewableItems, setViewableItems] = useState<string[]>([])
   const reorderModalRef = useRef(null)
   const isWeb = getIsWeb()
 
@@ -45,6 +46,11 @@ export const PerformanceAnalysis = () => {
       return ''
     }
   }
+
+  const setVisibleItems = useCallback((data) => {
+    const visibleKeys = data?.viewableItems?.length > 0 ? data?.viewableItems?.map((item) => item.key) : []
+    setViewableItems(visibleKeys)
+  }, [])
 
   const getTimeDuration = useCallback(
     (chartName: string) => {
@@ -91,28 +97,30 @@ export const PerformanceAnalysis = () => {
     return result
   }
 
-  const results = useQueries({
-    queries: [
-      {
-        queryKey: ['device', getTimeDuration('deviceComparison'), filterDetails.deviceComparison],
-        queryFn: getPerformanceByDevice
-      },
-      {
-        queryKey: ['numOfOpponents', getTimeDuration('numOfOpponents')],
-        queryFn: getPerformanceByNumOfOpponents
-      },
-      {
-        queryKey: ['timeOfDay', getTimeDuration('timeOfDay')],
-        queryFn: getPerformanceByTime
-      },
-      {
-        queryKey: ['sessionLength', getTimeDuration('sessionLength')],
-        queryFn: getPerformanceBySession
-      }
-    ]
+  const numOfOpponentsStats = useQuery({
+    queryKey: ['numOfOpponents', getTimeDuration('numOfOpponents')],
+    queryFn: getPerformanceByNumOfOpponents,
+    enabled: viewableItems?.includes('numOfOpponents')
   })
 
-  const [deviceStats, numOfOpponentsStats, timeOfDayStats, sessionLengthStats] = results || []
+  const timeOfDayStats = useQuery({
+    queryKey: ['timeOfDay', getTimeDuration('timeOfDay')],
+    queryFn: getPerformanceByTime,
+    enabled: viewableItems?.includes('timeOfDay')
+  })
+
+  const sessionLengthStats = useQuery({
+    queryKey: ['sessionLength', getTimeDuration('sessionLength')],
+    queryFn: getPerformanceBySession,
+    enabled: viewableItems?.includes('sessionLength')
+  })
+
+  const deviceStats = useQuery({
+    queryKey: ['device', getTimeDuration('deviceComparison'), filterDetails.deviceComparison],
+    queryFn: getPerformanceByDevice,
+    enabled: viewableItems?.includes('deviceComparison')
+  })
+
   const { data: deviceData, isLoading: loadingDeviceData, error: errorInDeviceData } = deviceStats || {}
   const { data: sessionData, isLoading: loadingSessionData, error: errorInSessionData } = sessionLengthStats || {}
   const { data: durationStats, isLoading: loadingDurationStats, error: errorInDurationStats } = timeOfDayStats || {}
@@ -199,18 +207,15 @@ export const PerformanceAnalysis = () => {
   }, [])
 
   useEffect(() => {
-    const allDataLoaded = !(loadingDeviceData || loadingSessionData || loadingDurationStats || loadingNumOfOpponentStats)
-    if (allDataLoaded) {
-      const chartsData = getChartsData()
-      if (hasStoredOrder && data.length > 0) {
-        const updatedData = data.map((storedItem) => {
-          const freshData = chartsData.find((chart) => chart.key === storedItem.key)
-          return freshData ? { ...storedItem, data: freshData.data, isLoading: freshData.isLoading } : storedItem
-        })
-        setData(updatedData)
-      } else {
-        setData(chartsData)
-      }
+    const chartsData = getChartsData()
+    if (hasStoredOrder && data.length > 0) {
+      const updatedData = data.map((storedItem) => {
+        const freshData = chartsData.find((chart) => chart.key === storedItem.key)
+        return freshData ? { ...storedItem, data: freshData.data, isLoading: freshData.isLoading } : storedItem
+      })
+      setData(updatedData)
+    } else {
+      setData(chartsData)
     }
   }, [
     loadingDeviceData,
@@ -270,6 +275,7 @@ export const PerformanceAnalysis = () => {
         keyExtractor={(item) => item.key}
         renderItem={renderItem}
         contentContainerStyle={styles.ContentContainer}
+        onViewableItemsChanged={setVisibleItems}
       />
       <ReorderModal ref={reorderModalRef} chartsList={data} handleApplyReorder={handleApplyReorder} />
     </GestureHandlerRootView>
