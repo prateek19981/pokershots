@@ -74,7 +74,8 @@ const CashComponentSectionComponent = (props: Props) => {
     tournamentSummaryData: lastWeekTournamentSummaryData,
     isLoading: isLastLoading,
     isTournamentLoading: isTourLastLoading,
-    setFilterType: lastSectionSetFilterType
+    setFilterType: lastSectionSetFilterType,
+    tournamentApiCalled: tournamentLastApiCalled
   } = usePokerShotSummaryFilter({ defaultSelection: getLastWeekSelection(filters.filterType), type: isTournament ? 'TOUR' : 'CASH' })
   const { selectedTab } = usePokerShotHomeStore()
 
@@ -128,8 +129,8 @@ const CashComponentSectionComponent = (props: Props) => {
 
   const getDateRangeLabel = useCallback((data) => {
     if (data.startDate && data.endDate) {
-      return `${moment(data.startDate)?.format("DD MMM' YY")} - ${
-        moment(data.endDate).isSame(moment(), 'day') ? 'Today' : moment(data.endDate)?.format("DD MMM' YY")
+      return `${moment(data.startDate)?.format('DD MMM\' YY')} - ${
+        moment(data.endDate).isSame(moment(), 'day') ? 'Today' : moment(data.endDate)?.format('DD MMM\' YY')
       }`
     }
     return null
@@ -157,88 +158,92 @@ const CashComponentSectionComponent = (props: Props) => {
               selectedOption={filters.filterType}
               dateRangeLabel={getDateRangeLabel(filters)}
             />
-            {isTournament ? (
-              <HomeDetailCard
-                showTimePlayed={false}
-                onPress={() =>
-                  navigateToSessionDetails({
-                    isTournament: true
-                  })
-                }
-                onPressBanner={(banner) => navigateToSessionDetailsPage(isTournament, banner, tournamentSummaryData)}
-                timePlayed={getTimePlayer(playerData)}
-                infoBoxes={getTournamentInfoBoxData(tournamentSummaryData)}
-                data={tournamentSummaryData}
-                isTournament={isTournament}
-                visibleBanners={visibleBannersForTournament}
-              />
-            ) : (
-              <HomeDetailCard
-                showTimePlayed={true}
-                onPress={() =>
-                  navigateToSessionDetails({
-                    isTournament: false
-                  })
-                }
-                onPressBanner={(banner) => navigateToHandInfo(playerData, banner)}
-                timePlayed={getTimePlayer(playerData)}
-                infoBoxes={getCashInfoBoxData(playerData)}
-                visibleBanners={visibleBanners}
-                showCheckoutButtonInBanner={true}
-                data={playerData}
-                isTournament={isTournament}
-              />
-            )}
+            {isTournament
+              ? (
+                <HomeDetailCard
+                  showTimePlayed={false}
+                  onPress={() =>
+                    navigateToSessionDetails({
+                      isTournament: true
+                    })
+                  }
+                  onPressBanner={(banner) => navigateToSessionDetailsPage(isTournament, banner, tournamentSummaryData)}
+                  timePlayed={getTimePlayer(playerData)}
+                  infoBoxes={getTournamentInfoBoxData(tournamentSummaryData)}
+                  data={tournamentSummaryData}
+                  isTournament={isTournament}
+                  visibleBanners={visibleBannersForTournament}
+                />
+              )
+              : (
+                <HomeDetailCard
+                  showTimePlayed={true}
+                  onPress={() =>
+                    navigateToSessionDetails({
+                      isTournament: false
+                    })
+                  }
+                  onPressBanner={(banner) => navigateToHandInfo(playerData, banner)}
+                  timePlayed={getTimePlayer(playerData)}
+                  infoBoxes={getCashInfoBoxData(playerData)}
+                  visibleBanners={visibleBanners}
+                  showCheckoutButtonInBanner={true}
+                  data={playerData}
+                  isTournament={isTournament}
+                />
+              )}
           </View>
         )
       }
 
       if (isSelectedSectionLast && filters.filterType != ToggleConstants.custom) {
-        const shouldShowLoader = isLoading || (isTournament && (isTournamentLoading || !tournamentApiCalled))
+        const shouldShowLoader = isLoading || (isTournament && (isTourLastLoading || !tournamentLastApiCalled))
         if (shouldShowLoader) {
           return <ShimmerCardLoader />
         }
         return (
           <View style={styles.SummaryContainer}>
             <DateSelection isLast={true} selectedOption={filters.filterType} dateRangeLabel={getDateRangeLabel(lastSectionFilter)} />
-            {isTournament ? (
-              <HomeDetailCard
-                showTimePlayed={false}
-                onPress={() =>
-                  navigateToSessionDetails({
-                    isTournament: true,
-                    isLast: true,
-                    filterData: lastSectionFilter || {}
-                  })
-                }
-                onPressBanner={(banner) => navigateToSessionDetailsPage(isTournament, banner, lastWeekTournamentSummaryData)}
-                timePlayed={getTimePlayer(lastWeekPlayerData)}
-                infoBoxes={getTournamentInfoBoxData(lastWeekTournamentSummaryData)}
-                isTournament={isTournament}
-                isLast
-                data={lastWeekTournamentSummaryData}
-                visibleBanners={lastWeekVisibleBannersTournament}
-              />
-            ) : (
-              <HomeDetailCard
-                showTimePlayed={true}
-                onPress={() =>
-                  navigateToSessionDetails({
-                    isTournament: false,
-                    isLast: true,
-                    filterData: lastSectionFilter || {}
-                  })
-                }
-                onPressBanner={(banner) => navigateToHandInfo(lastWeekPlayerData, banner)}
-                timePlayed={getTimePlayer(lastWeekPlayerData)}
-                infoBoxes={getCashInfoBoxData(lastWeekPlayerData)}
-                visibleBanners={lastWeekVisibleBanners}
-                showCheckoutButtonInBanner={true}
-                isTournament={isTournament}
-                isLast
-                data={lastWeekPlayerData}
-              />
-            )}
+            {isTournament
+              ? (
+                <HomeDetailCard
+                  showTimePlayed={false}
+                  onPress={() =>
+                    navigateToSessionDetails({
+                      isTournament: true,
+                      isLast: true,
+                      filterData: lastSectionFilter || {}
+                    })
+                  }
+                  onPressBanner={(banner) => navigateToSessionDetailsPage(isTournament, banner, lastWeekTournamentSummaryData)}
+                  timePlayed={getTimePlayer(lastWeekPlayerData)}
+                  infoBoxes={getTournamentInfoBoxData(lastWeekTournamentSummaryData)}
+                  isTournament={isTournament}
+                  isLast
+                  data={lastWeekTournamentSummaryData}
+                  visibleBanners={lastWeekVisibleBannersTournament}
+                />
+              )
+              : (
+                <HomeDetailCard
+                  showTimePlayed={true}
+                  onPress={() =>
+                    navigateToSessionDetails({
+                      isTournament: false,
+                      isLast: true,
+                      filterData: lastSectionFilter || {}
+                    })
+                  }
+                  onPressBanner={(banner) => navigateToHandInfo(lastWeekPlayerData, banner)}
+                  timePlayed={getTimePlayer(lastWeekPlayerData)}
+                  infoBoxes={getCashInfoBoxData(lastWeekPlayerData)}
+                  visibleBanners={lastWeekVisibleBanners}
+                  showCheckoutButtonInBanner={true}
+                  isTournament={isTournament}
+                  isLast
+                  data={lastWeekPlayerData}
+                />
+              )}
             <View style={styles.EmptyView} />
           </View>
         )

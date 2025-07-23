@@ -104,8 +104,6 @@ export const usePokerShotSummaryFilter = ({
     endDate: defaultEndDate
   })
 
-  const tournamentApiCalled = useRef(false)
-
   const {
     startDate: datePickerStartDate,
     type: typeSelected,
@@ -149,7 +147,6 @@ export const usePokerShotSummaryFilter = ({
   }
 
   const fetchPokerShotsTournamentSummary = async (): Promise<TournamentOverviewResponse> => {
-    tournamentApiCalled.current = true
     const { startDate, endDate } = getDateRange(filters)
     const payload = {
       start_date: startDate,
@@ -160,11 +157,13 @@ export const usePokerShotSummaryFilter = ({
     return result?.msg as TournamentOverviewResponse
   }
 
-  const { data: tournamentSummaryData, refetch, isLoading: isTournamentLoading } = useQuery<TournamentOverviewResponse>({
+  const { data: tournamentSummaryData, refetch, isLoading: isTournamentLoading, isFetched: isTournamentFetched } = useQuery<TournamentOverviewResponse>({
     queryKey: [`poker-shot-tournament-summary-${filters.startDate}-${filters.endDate}-${filters.filterType}`],
     queryFn: fetchPokerShotsTournamentSummary,
     enabled: type === PREFERRED_GAME_TYPE.TOURNAMENT && !!(filters.startDate && filters.endDate)
   })
+
+  console.log('sss', isTournamentFetched)
 
   const { data, isLoading, isError } = useQuery<PokerShotSummaryResponse>({
     queryKey: [`poker-shot-summary-${filters.startDate}-${filters.endDate}-${filters.filterType}`],
@@ -204,6 +203,6 @@ export const usePokerShotSummaryFilter = ({
     isError,
     refetch,
     isTournamentLoading,
-    tournamentApiCalled: tournamentApiCalled.current
+    tournamentApiCalled: isTournamentFetched
   }
 }
