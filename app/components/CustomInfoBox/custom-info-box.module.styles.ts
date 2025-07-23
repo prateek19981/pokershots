@@ -17,6 +17,8 @@ export const webStyles = StyleSheet.create({
     gap: 4
   },
 
+  customBannerImageStyle: { width: 82, height: 82 },
+
   InfoView: {
     width: 160,
     height: 'auto',

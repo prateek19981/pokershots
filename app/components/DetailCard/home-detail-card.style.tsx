@@ -14,16 +14,16 @@ export const makeStyles = (shadow) =>
       ...Platform.select({
         ios: shadow
           ? {
-            shadowColor: colors.palette.grey3E3,
-            shadowOffset: { width: 0, height: 0 },
-            shadowOpacity: 1,
-            shadowRadius: 6
-          }
+              shadowColor: colors.palette.grey3E3,
+              shadowOffset: { width: 0, height: 0 },
+              shadowOpacity: 1,
+              shadowRadius: 6
+            }
           : {},
         android: shadow
           ? {
-            elevation: 10 // Fine-tune the elevation for desired shadow depth
-          }
+              elevation: 10 // Fine-tune the elevation for desired shadow depth
+            }
           : {}
       })
     } as ViewStyle,
@@ -55,6 +55,8 @@ export const makeStyles = (shadow) =>
       borderRadius: 0
     } as ViewStyle,
 
+    topHand: { width: 82, height: 82 },
+
     TimePlayed: {
       fontSize: 24,
       fontWeight: '800'
@@ -73,6 +75,15 @@ export const makeStyles = (shadow) =>
       display: 'flex',
       flexWrap: 'wrap',
       width: '100%'
-
+    },
+    bannerScrollView: {
+      marginTop: 10
+    },
+    bannerScrollContainer: {
+      paddingHorizontal: 0
+    },
+    bannerItem: {
+      marginRight: 0,
+      width: Device.screenWidth - 64
     }
   })

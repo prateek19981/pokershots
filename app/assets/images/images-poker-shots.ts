@@ -13,6 +13,7 @@ export const AllImages = [
   'sensei_mobile_banner',
   'supreme_hand',
   'mega_splash',
+  'top_hand',
   'banner_decorator',
   'session_listing_games_chip',
   'session_listing_card_deck',
@@ -51,6 +52,7 @@ export const AllImages = [
   'rankThree',
   'tournament_rank_icon',
   'tournament_trophy',
+  'rank_trophy',
   'bookmark_icon',
   'info_box_decorator',
   'card_container',
@@ -84,6 +86,7 @@ export const remoteImageMap: Record<ImageType, { uri: string } | null> = {
   // Common Images
   supreme_hand: getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/common/supreme-hand.webp`),
   mega_splash: getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/common/mega-splash.webp`),
+  top_hand: getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/common/top-hand.webp`),
   banner_decorator: getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/common/banner-decorator.webp`),
   info_box_decorator: getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/common/info_box_decorator.webp`),
   tag_icon: getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/common/tag-icon.webp`),
@@ -122,6 +125,7 @@ export const remoteImageMap: Record<ImageType, { uri: string } | null> = {
 
   tournament_rank_icon: getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/tournament/rank-icon.webp`),
   tournament_trophy: getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/tournament/tournament-trophy.webp`),
+  rank_trophy: getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/tournament/rank-trophy.webp`),
   bomb_pot_bomb_icon: getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/hand-info/bomb-pot-bomb-icon.webp`),
   tags_bookmark: getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/hand-info/tags-bookmark.webp`),
   edit: getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/tagged-hands/edit.webp`),

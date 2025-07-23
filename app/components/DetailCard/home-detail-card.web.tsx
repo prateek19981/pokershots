@@ -45,15 +45,7 @@ export const HomeDetailCard: React.FC<IHomeDetailCardProps> = ({
   onPress,
   showTimePlayed = true,
   shadow = true,
-  showBanner = false,
-  bannerTitle = '',
-  bannerSubTitle = '',
-  bannerImage,
   showHomeDetailsContainer = true,
-  showCheckoutButtonInBanner = false,
-  customBannerTitleStyle,
-  customBannerSubTitleStyle,
-  customBannerImageStyle,
   customHomeDetailCardStyle,
   isWeb,
   isTournament,
@@ -114,17 +106,6 @@ export const HomeDetailCard: React.FC<IHomeDetailCardProps> = ({
           shouldShowInfoIcon={shouldShowInfoIcon}
           toolTipContainerStyle={{ width: 220, maxHeight: 147 }}
         />
-        {!!showBanner && (
-          <DetailCardBanner
-            bannerTitle={bannerTitle}
-            bannerSubTitle={bannerSubTitle}
-            bannerImage={bannerImage}
-            showCheckoutButtonInBanner={showCheckoutButtonInBanner}
-            customBannerTitleStyle={customBannerTitleStyle}
-            customBannerSubTitleStyle={customBannerSubTitleStyle}
-            customBannerImageStyle={customBannerImageStyle}
-          />
-        )}
       </View>
     </TouchableWithoutFeedback>
   )
