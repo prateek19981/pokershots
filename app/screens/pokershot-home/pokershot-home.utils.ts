@@ -37,7 +37,7 @@ export const getTournamentInfoOverviewBoxDataCurrent = ({
   customInfoBoxTitleStyle?: StyleProp<TextStyle>
   customInfoBoxValueStyle?: StyleProp<TextStyle>
 }) => {
-  const visibleBanners = data?.bannerVisible && Object.keys(data?.bannerVisible).filter((key) => data?.bannerVisible[key])
+  const visibleBanners = (data?.bannerVisible && Object.keys(data?.bannerVisible).filter((key) => data?.bannerVisible[key])) || []
   return [
     [
       {
@@ -138,7 +138,7 @@ export const getTournamentInfoOverviewBoxDataLast = ({
   customInfoBoxTitleStyle?: StyleProp<TextStyle>
   customInfoBoxValueStyle?: StyleProp<TextStyle>
 }) => {
-  const visibleBanners = data?.bannerVisible && Object.keys(data?.bannerVisible).filter((key) => data?.bannerVisible[key])
+  const visibleBanners = (data?.bannerVisible && Object.keys(data?.bannerVisible).filter((key) => data?.bannerVisible[key])) || []
   return [
     [
       {
@@ -321,7 +321,7 @@ export const getCashInfoOverviewBoxDataCurrent = ({
   customInfoBoxValueStyle,
   customInfoBoxContainerStyle
 }) => {
-  const visibleBanners = data?.bannerVisible && Object.keys(data?.bannerVisible).filter((key) => data?.bannerVisible[key])
+  const visibleBanners = (data?.bannerVisible && Object.keys(data?.bannerVisible).filter((key) => data?.bannerVisible[key])) || []
   const sessionCard = [
     {
       type: COMPONENTS.INFO_BOX,
@@ -422,7 +422,7 @@ export const getCashInfoOverviewBoxDataLast = ({
   customBannerSubTitleStyle,
   customBannerImageStyle
 }) => {
-  const visibleBanners = data?.bannerVisible && Object.keys(data?.bannerVisible).filter((key) => data?.bannerVisible[key])
+  const visibleBanners = (data?.bannerVisible && Object.keys(data?.bannerVisible).filter((key) => data?.bannerVisible[key])) || []
 
   const supremeCard = [
     {

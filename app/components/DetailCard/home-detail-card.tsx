@@ -63,7 +63,7 @@ export const HomeDetailCard: React.FC<IHomeDetailCardProps> = ({
   shouldShowHeader = false,
   handleInfoClick,
   data = {},
-  visibleBanners
+  visibleBanners = []
 }) => {
   const styles = makeStyles(shadow)
   const [currentBannerIndex, setCurrentBannerIndex] = useState(0)

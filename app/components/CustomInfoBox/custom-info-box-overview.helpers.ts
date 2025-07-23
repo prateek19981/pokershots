@@ -8,11 +8,9 @@ export const getBannerTitle = ({ item, currentBannerIndex, isTournament }) =>
     : BANNER_DATA_CASH_GAMES[item?.visibleBanners[currentBannerIndex]]?.title
 
 export const getBannerImage = ({ item, currentBannerIndex, isTournament }) =>
-  getImage(
-    isTournament
-      ? BANNER_DATA_TOURNAMENTS[item?.visibleBanners[currentBannerIndex]]?.image
-      : BANNER_DATA_CASH_GAMES[item?.visibleBanners[currentBannerIndex]]?.image
-  )
+  isTournament
+    ? BANNER_DATA_TOURNAMENTS[item?.visibleBanners[currentBannerIndex]]?.image
+    : BANNER_DATA_CASH_GAMES[item?.visibleBanners[currentBannerIndex]]?.image
 
 export const getIsCurrentBannerTopHand = ({ item, currentBannerIndex }) => item?.visibleBanners[currentBannerIndex] === 'top_hand'
 

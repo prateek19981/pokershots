@@ -181,7 +181,7 @@ const RenderItem = ({
         {totalBanners && (
           <DetailCardBanner
             bannerTitle={bannerTitle}
-            bannerImage={bannerImage}
+            bannerImage={getImage(bannerImage)}
             onPressBanner={() => onPressBanner(item?.visibleBanners[currentBannerIndex])}
             customBannerImageStyle={isCurrentBannerTopHand ? webStyles.customBannerImageStyle : ''}
             currentIndex={currentBannerIndex}
