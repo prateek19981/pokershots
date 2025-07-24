@@ -75,7 +75,8 @@ const CashComponentSectionComponent = (props: Props) => {
     isLoading: isLastLoading,
     isTournamentLoading: isTourLastLoading,
     setFilterType: lastSectionSetFilterType,
-    tournamentApiCalled: tournamentLastApiCalled
+    tournamentApiCalled: tournamentLastApiCalled,
+    toggleLastDateReset
   } = usePokerShotSummaryFilter({ defaultSelection: getLastWeekSelection(filters.filterType), type: isTournament ? 'TOUR' : 'CASH' })
   const { selectedTab } = usePokerShotHomeStore()
 
@@ -157,6 +158,7 @@ const CashComponentSectionComponent = (props: Props) => {
               openDateSelector={toggleDateSelector}
               selectedOption={filters.filterType}
               dateRangeLabel={getDateRangeLabel(filters)}
+              toggleLastDateSelector={toggleLastDateReset}
             />
             {isTournament
               ? (
@@ -300,6 +302,7 @@ const CashComponentSectionComponent = (props: Props) => {
           openDateSelector={toggleDateSelector}
           selectedOption={filters.filterType}
           dateRangeLabel={getDateRangeLabel(filters)}
+          toggleLastDateSelector={toggleLastDateReset}
         />
         <View style={styles.SectionContainer}>
           <EmptyState emptyStateIcon={emptyStateIcon} message={message} subMessage={subMessage} shouldCenterAligned={true} />

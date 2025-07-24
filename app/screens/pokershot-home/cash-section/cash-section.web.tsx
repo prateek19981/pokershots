@@ -61,7 +61,8 @@ export const CashComponentSection: React.FC<CashComponentSectionProps> = ({ sect
     toggleDateSelector: toogleTourDateSelector,
     setFilterType: lastSectionSetFilterType,
     isTournamentLoading: isTourLastLoading,
-    tournamentApiCalled: tournamentLastApiCalled
+    tournamentApiCalled: tournamentLastApiCalled,
+    toggleLastDateReset
   } = usePokerShotSummaryFilter({ defaultSelection: getLastWeekSelection(filters.filterType), type: isTournament ? 'TOUR' : 'CASH' })
 
   const navigation = useNavigation<NavigationType>()
@@ -121,6 +122,7 @@ export const CashComponentSection: React.FC<CashComponentSectionProps> = ({ sect
             selectedOption={filters.filterType}
             dateRangeLabel={getDateRangeLabel(filters)}
             containerStyle={styles.DateSelector}
+            toggleLastDateSelector={toggleLastDateReset}
           />
           {isTournament
             ? (
@@ -263,6 +265,7 @@ export const CashComponentSection: React.FC<CashComponentSectionProps> = ({ sect
           openDateSelector={toggleDateSelector}
           selectedOption={filters.filterType}
           dateRangeLabel={getDateRangeLabel(filters)}
+          toggleLastDateSelector={toggleLastDateReset}
         />
         <View style={styles.SectionContainer}>
           <EmptyState emptyStateIcon={emptyStateIcon} message={message} subMessage={subMessage} />
