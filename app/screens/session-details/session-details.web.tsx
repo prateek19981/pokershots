@@ -47,7 +47,8 @@ const transformHandData = (item: HandRecord) => ({
   isHandTagged: item._source?.is_hand_tagged,
   isBombPot: item._source?.is_bomb_pod,
   is_tournament: item._source?.is_tournament,
-  profit_loss_bb: item._source?.profit_loss_bb
+  profit_loss_bb: item._source?.profit_loss_bb,
+  hand_features: item._source?.hand_features
 })
 
 interface SessionDetailsParams {

@@ -23,7 +23,7 @@ export const styles = StyleSheet.create({
   } as ImageStyle,
 
   container: {
-    alignItems: 'center',
+    alignItems: 'flex-end',
     marginTop: 8,
     marginBottom: 8
   },

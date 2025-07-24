@@ -17,7 +17,6 @@ import { HandInfoSummary } from '../hand-info-summary'
 
 import { styles } from './hand-info-details.styles'
 import { ThemeColor, HAND_INFO_FILTER_OPTIONS } from './hand-info-details.props'
-import { getImage } from '@poker-shots/assets'
 import { getRitIcon } from './hand-info-details.helpers'
 
 const actionThemeColor = (action: string): ThemeColor => {
@@ -71,38 +70,54 @@ const DetailRow = (props): JSX.Element => {
 }
 
 const DetailItem = (props): JSX.Element => {
-  const { big_blind, usersAction, tableCards, type, handData, splash_details } = props
-  const { splashAmount, megaSplashDropped, isBombPot, bombAnte, doubleBoardCards, rit_game } = handData
+  const { big_blind, usersAction, tableCards, type, handData, playerActionRit } = props
+  const {
+    splashAmount,
+    megaSplashDropped,
+    isBombPot,
+    bombAnte,
+    doubleBoardCards,
+    rit_game,
+    splash_details: handSplashData,
+    ante,
+    is_bompot
+  } = handData
 
   const newTableCards = Array.isArray(tableCards) ? tableCards : typeof tableCards === 'string' ? [tableCards] : []
-  const shouldShowSpashTag = splash_details?.splash_drop_amount > 0
+  const shouldShowSpashTag = Number(handSplashData?.splash_drop_amount) > 0
+
   const filteredTableCards = newTableCards?.filter((card) => card !== 'folded')
+  const totalSplashAmount = handSplashData?.splash_drop_amount
+  const numberOfUsers = handSplashData?.no_users_receiving_shared_bonus
 
   const HeaderComponent = (): JSX.Element => {
-    const shouldShowRitIcon = rit_game > 0
+    const shouldShowRitIcon = playerActionRit?.length > 0 && type !== 'Pre-Flop'
     const ritIcon = getRitIcon(rit_game)
-    const shouldShowPreFlopCards = splashAmount || isBombPot || shouldShowSpashTag
+    const shouldShowPreFlopCards = splashAmount || isBombPot || shouldShowSpashTag || is_bompot
 
-    const renderSplashTags = () =>
-      shouldShowSpashTag ? (
-        <View style={styles.container}>
-          <View style={styles.buttonRow}>
+    const renderSplashTags = () => (
+      <View style={styles.container}>
+        <View style={styles.buttonRow}>
+          {shouldShowSpashTag && (
             <View style={styles.pill}>
               <Text style={styles.label}>SPLASH</Text>
-              <Text style={styles.value}>5,000</Text>
+              <Text style={styles.value}>{totalSplashAmount}</Text>
             </View>
+          )}
+          {is_bompot && (
             <View style={styles.pill}>
               <Text style={styles.label}>BOMB POT</Text>
-              <Text style={styles.value}>4BB Ante</Text>
+              <Text style={styles.value}>{`${ante}BB Ante`}</Text>
             </View>
-          </View>
-          <Text style={styles.subtext}>2.5K Splash divided among 6 players</Text>
+          )}
         </View>
-      ) : null
+        {shouldShowSpashTag && <Text style={styles.subtext}>{`${totalSplashAmount} Splash divided among ${numberOfUsers} players`}</Text>}
+      </View>
+    )
 
     return (
       <View style={[styles.ItemHeaderContainer, shouldShowSpashTag && styles.extendedItemHeaderContainer]}>
-        <View>
+        <View style={{ flexDirection: 'row' }}>
           <Text style={styles.ItemHeaderText}>{type}</Text>
           {shouldShowRitIcon ? <CustomImage source={ritIcon} contentFit={'contain'} style={styles.RitIcon} /> : null}
         </View>
@@ -171,33 +186,28 @@ export const HandInfoDetails = memo((props: DetailProps) => {
   const { tagsDetails = [], handInfoDetails } = props
   const { big_blind } = handInfoDetails || {}
 
-  const splash_details = {
-    splash_evchop: false,
-    splash_drop_amount: 3200.0,
-    non_splash_win_amount: 21389.87,
-    splash_contested_amount: 2000.0,
-    splash_collection_amount: 250.0,
-    splash_shared_bonus_amount: 1200.0
-  }
-
   const flop = {
     tableCards: handInfoDetails?.details?.flop.board_cards,
-    usersAction: handInfoDetails?.details?.flop.actions
+    usersAction: handInfoDetails?.details?.flop.actions,
+    playerActionRit: handInfoDetails?.player_action_rit || []
   }
 
   const preFlop = {
     tableCards: handInfoDetails?.details?.preflop.board_cards,
-    usersAction: handInfoDetails?.details?.preflop.actions
+    usersAction: handInfoDetails?.details?.preflop.actions,
+    playerActionRit: handInfoDetails?.player_action_rit || []
   }
 
   const river = {
     tableCards: handInfoDetails?.details?.river.board_cards,
-    usersAction: handInfoDetails?.details?.river.actions
+    usersAction: handInfoDetails?.details?.river.actions,
+    playerActionRit: handInfoDetails?.player_action_rit || []
   }
 
   const turn = {
     tableCards: handInfoDetails?.details?.turn.board_cards,
-    usersAction: handInfoDetails?.details?.turn.actions
+    usersAction: handInfoDetails?.details?.turn.actions,
+    playerActionRit: handInfoDetails?.player_action_rit || []
   }
 
   const flatListRef = useRef(null)
@@ -250,7 +260,7 @@ export const HandInfoDetails = memo((props: DetailProps) => {
       )
     } else {
       return item?.data?.usersAction?.length ? (
-        <DetailItem handData={handInfoDetails} type={item.type} {...item.data} bigBlind={big_blind} splash_details={splash_details} />
+        <DetailItem handData={handInfoDetails} type={item.type} {...item.data} bigBlind={big_blind} />
       ) : null
     }
   }

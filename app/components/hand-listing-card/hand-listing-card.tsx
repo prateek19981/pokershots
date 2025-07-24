@@ -50,6 +50,7 @@ interface HandListingCardProps {
     isBombPot: boolean
     isHandTagged: boolean
     profit_loss_bb?: number
+    hand_features?: string[]
   }
   isWeb?: boolean
   onHandleHandClick?: any
@@ -80,10 +81,10 @@ export const HandListingCard = (props: HandListingCardProps): JSX.Element => {
     bombAnte,
     isBombPot,
     isHandTagged,
-    profit_loss_bb
+    profit_loss_bb,
+    hand_features
   } = data
   const styles = makeStyles(false)
-
   const navigation = useNavigation<NavigationType>()
   const [editingTag, setEditingTag] = useState(false)
   const [isTagBookmarked, setIsTagBookmarked] = useState(false)
@@ -280,7 +281,6 @@ export const HandListingCard = (props: HandListingCardProps): JSX.Element => {
     )
   }
   const HeaderComponent = (): JSX.Element | null => {
-    const hand_features = ['splash', 'evchop', 'bombpot', 'rit_1', 'rit_2']
     const isGameTypesAvaialble = hand_features?.length > 0
 
     if (isGameTypesAvaialble) {

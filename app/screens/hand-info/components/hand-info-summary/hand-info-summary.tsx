@@ -34,50 +34,12 @@ const HandRecord = ({
   isMuckEnabled = false,
   big_blind,
   no_of_hole_cards,
-  shouldShowEvCashoutData
+  shouldShowEvCashoutData,
+  ev_chop_details_all,
+  splash_details
 }): JSX.Element => {
-  const ev_chop_details_all = {
-    ev_fees: 0.15,
-    is_availed: true,
-    round_name: 'TURN',
-    amount_won: 4.8,
-    profit_loss: -43.41,
-    ev_chop_details: [
-      {
-        equity_pot_details: {
-          pot_amount: 57.8,
-          pot_amount_afterrake: 48.36,
-          equity_percentage: 10.23
-        },
-        pot_id: 0,
-        ev_amount_won: 4.8,
-        ev_fee: 0.15,
-        note: 'Includes Splash of 5,000'
-      },
-      {
-        equity_pot_details: {
-          pot_amount: 57.8,
-          pot_amount_afterrake: 48.36,
-          equity_percentage: 10.23
-        },
-        pot_id: 0,
-        ev_amount_won: 4.8,
-        ev_fee: 0.15
-      }
-    ]
-  }
-
-  const splash_details = {
-    splash_evchop: false,
-    splash_drop_amount: 3200.0,
-    non_splash_win_amount: 21389.87,
-    splash_contested_amount: 2000.0,
-    splash_collection_amount: 250.0,
-    splash_shared_bonus_amount: 1200.0
-  }
-
-  const shouldShowSpashTag = splash_details?.splash_drop_amount > 0
-  const splashAmount = splash_details?.splash_shared_bonus_amount
+  const shouldShowSpashTag = Number(splash_details?.splash_drop_amount > 0)
+  const splashAmount = splash_details?.splash_drop_amount
   const potAmount = splash_details?.non_splash_win_amount
 
   const isWinning = player_won_amount > 0
@@ -105,6 +67,8 @@ const HandRecord = ({
 
   const action = getWinType()
   const { backgroundColor, color, width } = actionThemeColor(action)
+  const isEVDataAvailable = ev_chop_details_all?.ev_chop_details?.length > 0
+  const shouldShowEvCashoutTag = Object.keys(ev_chop_details_all).length > 0 && ev_chop_details_all !== 'null'
 
   return (
     <View style={[lastItem ? styles.CardContainerLastItem : styles.CardContainer, rit && { ...styles.RITCard }]}>
@@ -115,7 +79,7 @@ const HandRecord = ({
               <Text style={styles.ActionText}>{player_position}</Text>
             </View>
             {shouldShowSpashTag && <CustomImage source={getImage('splash_tag')} contentFit={'contain'} style={styles.SplashTagIcon} />}
-            {ev_chop_details_all && <CustomImage source={getImage('ev_tag')} contentFit={'contain'} style={styles.EVTagIcon} />}
+            {shouldShowEvCashoutTag && <CustomImage source={getImage('ev_tag')} contentFit={'contain'} style={styles.EVTagIcon} />}
           </View>
           <CustomTouchableOpacity disabled={!(player_user_id && player_username)}>
             <Text style={styles.HeaderText}>{player_username}</Text>
@@ -168,7 +132,7 @@ const HandRecord = ({
           </View>
         )}
       </View>
-      {shouldShowEvCashoutData && (
+      {shouldShowEvCashoutData && isEVDataAvailable && (
         <View style={styles.card}>
           {ev_chop_details_all?.ev_chop_details.map((pot, index) => {
             const isLastEvData = ev_chop_details_all?.ev_chop_details?.length === index + 1
@@ -181,11 +145,11 @@ const HandRecord = ({
                       <Text style={styles.potTitle}>
                         Pot {index + 1}: {pot?.ev_fee} |
                       </Text>
-                      <Text style={styles.equity}>Equity: {pot?.equity_pot_details?.pot_amount}%</Text>
+                      <Text style={styles.equity}>Equity: {pot?.equity_pot_details?.equity_percentage}%</Text>
                     </View>
                     <View style={styles.rightContainer}>
                       <Text style={styles.winningAmount}>
-                        {pot?.ev_amount_won} ({pot?.ev_amount_won}BB)
+                        {pot?.ev_amount_won} ({pot?.ev_amount_won_bb}BB)
                       </Text>
                     </View>
                   </View>
@@ -234,6 +198,7 @@ export const HandInfoSummary = memo((props: SummaryProps) => {
 
   const renderItem = useRef(({ item, index }) => {
     const lastItemIndex = summary?.length - 1 === index
+
     return (
       <HandRecord
         key={index}

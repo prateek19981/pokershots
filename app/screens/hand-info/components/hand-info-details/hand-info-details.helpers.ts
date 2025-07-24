@@ -1,3 +1,10 @@
 import { getImage } from '@poker-shots/assets'
 
-export const getRitIcon = (rit) => (rit === '1' ? getImage('rit_1') : getImage('rit_2'))
+export const getRitIcon = (rit) => {
+  if (+rit === 1) {
+    return getImage('rit_1')
+  }
+  if (+rit === 2) {
+    return getImage('rit_2')
+  }
+}

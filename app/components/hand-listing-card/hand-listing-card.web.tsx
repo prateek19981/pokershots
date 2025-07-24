@@ -50,6 +50,7 @@ interface HandListingCardProps {
     isBombPot: boolean
     isHandTagged: boolean
     profit_loss_bb: number
+    hand_features?: string[]
   }
   onItemPress?: () => void
   onHandPlayPress?: () => void
@@ -99,7 +100,8 @@ export const HandListingCard = React.memo(
       isBombPot,
       isHandTagged,
       profit_loss_bb,
-      handId
+      handId,
+      hand_features
     } = data
 
     const navigation = useNavigation<NavigationType>()
@@ -292,7 +294,6 @@ export const HandListingCard = React.memo(
       )
     }
     const HeaderComponent = (): JSX.Element | null => {
-      const hand_features = ['splash', 'evchop', 'bombpot', 'rit_1', 'rit_2']
       const isGameTypesAvaialble = hand_features?.length > 0
 
       if (isGameTypesAvaialble) {
