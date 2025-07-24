@@ -156,9 +156,9 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   topPnlContainerForCash: {
-    gap: 112,
     alignItems: 'center',
-    flexDirection: 'row'
+    flexDirection: 'row',
+    justifyContent: 'space-between'
   },
 
   bottomPnlContainerForCash: {
@@ -173,11 +173,22 @@ export const styles = StyleSheet.create({
     gap: 8
   } as ViewStyle,
 
-  VpipBlockContainer: {
-    marginRight: 56,
+  EvProfitContainer: {
+    width: 134,
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 8
+    gap: 8,
+    justifyContent: 'flex-start',
+    marginRight: 8
+  },
+
+  VpipBlockContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+    width: 134,
+    justifyContent: 'flex-start',
+    marginRight: 8
   } as ViewStyle,
 
   AmountSectionIcon: {

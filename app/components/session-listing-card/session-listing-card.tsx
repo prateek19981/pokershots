@@ -84,13 +84,9 @@ interface SessionListPropType {
 
 export const SessionListingCard: FC<SessionListPropType> = (props): JSX.Element => {
   const { data, isTournament, onItemPresss } = props
-
-  const vpip = data?.vpip_value
-  const ev_value = data?.ev_value
-  const ev_value_bb = data?.ev_value_bb
+  const { vpip_value: vpip, ev_value, ev_value_bb, profit_loss, win_amount, buyin_bb, profit_loss_bb, amount_won, total_buyin } = data
   const isPnlForEV = !ev_value?.includes('-')
-
-  const isPnl = isTournament ? !data?.profit_loss?.includes('-') : !data?.win_amount?.includes('-')
+  const isPnl = isTournament ? !profit_loss?.includes('-') : !win_amount?.includes('-')
 
   const renderPnlSectionForCashGames = () => (
     <View style={styles.PnlContainerForCash}>
@@ -99,8 +95,8 @@ export const SessionListingCard: FC<SessionListPropType> = (props): JSX.Element 
           <CustomImage source={getImage('session_listing_amount')} resizeMode="contain" style={styles.AmountSectionIcon} />
           <View style={styles.AmountDetailsSection}>
             <View style={styles.AmountDetailTop}>
-              <Text style={styles.AmountText}>{data?.total_buyin || '-'}</Text>
-              <Text style={styles.BbText}>{`(${data?.buyin_bb || '-'}BB)`}</Text>
+              <Text style={styles.AmountText}>{total_buyin || '-'}</Text>
+              <Text style={styles.BbText}>{`(${buyin_bb || '-'}BB)`}</Text>
             </View>
             <Text style={styles.AmountTitleText}>{isTournament ? 'Stakes' : 'Buy-In'}</Text>
           </View>
@@ -117,16 +113,16 @@ export const SessionListingCard: FC<SessionListPropType> = (props): JSX.Element 
       </View>
       <View style={styles.bottomPnlContainerForCash}>
         <View style={styles.AmountBlockContainer}>
-          {getAmountBlockIcon(isPnl, isTournament, data?.amount_won)}
+          {getAmountBlockIcon(isPnl, isTournament, amount_won)}
           <View style={styles.AmountDetailsSection}>
             <View style={styles.AmountDetailTop}>
-              <Text style={[styles.AmountText, isPnl ? styles.GreenText : styles.RedText]}>{data?.win_amount || '-'}</Text>
-              <Text style={[styles.BbText, isPnl ? styles.GreenText : styles.RedText]}>{`(${data?.profit_loss_bb || '-'}BB)`}</Text>
+              <Text style={[styles.AmountText, isPnl ? styles.GreenText : styles.RedText]}>{win_amount || '-'}</Text>
+              <Text style={[styles.BbText, isPnl ? styles.GreenText : styles.RedText]}>{`(${profit_loss_bb || '-'}BB)`}</Text>
             </View>
             <Text style={styles.AmountTitleText}>{isTournament ? 'Winnings' : 'Profit/Loss'}</Text>
           </View>
         </View>
-        <View style={styles.AmountBlockContainer}>
+        <View style={styles.EvProfitContainer}>
           {getAmountBlockIcon(isPnlForEV, isTournament, ev_value)}
           <View style={styles.AmountDetailsSection}>
             <View style={styles.AmountDetailTop}>

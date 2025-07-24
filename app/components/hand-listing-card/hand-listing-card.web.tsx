@@ -294,9 +294,9 @@ export const HandListingCard = React.memo(
       )
     }
     const HeaderComponent = (): JSX.Element | null => {
-      const isGameTypesAvaialble = hand_features?.length > 0
+      const isGameTypesAvailable = hand_features?.length > 0
 
-      if (isGameTypesAvaialble) {
+      if (isGameTypesAvailable) {
         return (
           <View>
             {!isTournament && (

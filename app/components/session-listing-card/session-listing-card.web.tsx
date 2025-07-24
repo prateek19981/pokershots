@@ -80,10 +80,8 @@ interface SessionListPropType {
 
 export const SessionListingCard: FC<SessionListPropType> = (props): JSX.Element => {
   const { data, isTournament, onItemPresss } = props
-  const isPnl = isTournament ? !data?.profit_loss?.includes('-') : !data?.win_amount?.includes('-')
-  const vpip = data?.vpip_value
-  const ev_value = data?.ev_value
-  const ev_value_bb = data?.ev_value_bb
+  const { vpip_value: vpip, ev_value, ev_value_bb, profit_loss, win_amount, buyin_bb, profit_loss_bb, amount_won, total_buyin } = data
+  const isPnl = isTournament ? !profit_loss?.includes('-') : !win_amount?.includes('-')
   const isPnlForEV = !ev_value?.includes('-')
 
   return (
@@ -139,8 +137,8 @@ export const SessionListingCard: FC<SessionListPropType> = (props): JSX.Element 
                 <CustomImage source={getImage('session_listing_amount')} resizeMode="contain" style={styles.AmountSectionIcon} />
                 <View style={styles.AmountDetailsSection}>
                   <View style={styles.AmountDetailTop}>
-                    <Text style={styles.AmountText}>{data?.total_buyin || '-'}</Text>
-                    {!isTournament ? <Text style={styles.BbText}>{`(${data?.buyin_bb || '-'}BB)`}</Text> : null}
+                    <Text style={styles.AmountText}>{total_buyin || '-'}</Text>
+                    {!isTournament ? <Text style={styles.BbText}>{`(${buyin_bb || '-'}BB)`}</Text> : null}
                   </View>
                 </View>
               </View>
@@ -161,29 +159,29 @@ export const SessionListingCard: FC<SessionListPropType> = (props): JSX.Element 
             )}
             <View style={styles.middleConatiner}>
               <View style={styles.AmountBlockContainer}>
-                {getAmountBlockIcon(isPnl, isTournament, data?.amount_won)}
+                {getAmountBlockIcon(isPnl, isTournament, amount_won)}
                 <View style={styles.AmountDetailsSection}>
                   <View style={styles.AmountDetailTop}>
                     <Text
                       style={[
                         styles.AmountText,
-                        isTournament && Number(data?.amount_won) === 0
+                        isTournament && Number(amount_won) === 0
                           ? styles.BlackText // Add condition for black color
                           : isPnl
                           ? styles.GreenText
                           : styles.RedText
                       ]}
                     >
-                      {isTournament && Number(data?.amount_won) === 0
+                      {isTournament && Number(amount_won) === 0
                         ? '0' // Show "0" if amount_won is zero
-                        : isTournament && Number(data?.amount_won) !== 1
-                        ? data?.amount_won || '-'
-                        : data?.win_amount || '-'}
+                        : isTournament && Number(amount_won) !== 1
+                        ? amount_won || '-'
+                        : win_amount || '-'}
                     </Text>
 
-                    {isTournament && Number(data?.amount_won) === 1 && <Text style={styles.TicketText}>Ticket</Text>}
+                    {isTournament && Number(amount_won) === 1 && <Text style={styles.TicketText}>Ticket</Text>}
                     {!isTournament ? (
-                      <Text style={[styles.BbText, isPnl ? styles.GreenText : styles.RedText]}>{`(${data?.profit_loss_bb || '-'}BB)`}</Text>
+                      <Text style={[styles.BbText, isPnl ? styles.GreenText : styles.RedText]}>{`(${profit_loss_bb || '-'}BB)`}</Text>
                     ) : null}
                   </View>
                 </View>
