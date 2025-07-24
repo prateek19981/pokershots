@@ -17,6 +17,7 @@ type UseFilterResult = {
   filters: FilterState
   setFilterType: (filterType: keyof typeof ToggleConstants) => void
   toggleDateSelector: (isReset: boolean) => void
+  toggleLastDateReset: () => void
   updateFilters: (newFilters: Partial<FilterState>) => void
   playerData: PlayerData | undefined
   tournamentSummaryData: TournamentData | undefined
@@ -127,6 +128,15 @@ export const usePokerShotSummaryFilter = ({
     }
   }
 
+  const toggleLastDateReset = () => {
+    const { startDate, endDate } = getDateRange({ filterType: ToggleConstants.last_week })
+    setFilters({
+      filterType: ToggleConstants.last_week,
+      startDate,
+      endDate
+    })
+  }
+
   const setFilterType = (filterType: keyof typeof ToggleConstants) => {
     const { startDate, endDate } = getDateRange({ filterType, startDate: defaultStartDate, endDate: defaultEndDate })
     setFilters((filters) => ({ ...filters, filterType, startDate, endDate }))
@@ -200,6 +210,7 @@ export const usePokerShotSummaryFilter = ({
     isLoading,
     isError,
     refetch,
+    toggleLastDateReset,
     isTournamentLoading,
     tournamentApiCalled: isTournamentFetched
   }

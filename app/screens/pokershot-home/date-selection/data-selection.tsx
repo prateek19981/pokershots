@@ -21,6 +21,7 @@ type DateSelectionProps = {
   optionButtonStyle?: ViewStyle
   optionTextStyle?: TextStyle
   openDateSelector?: () => void
+  toggleLastDateSelector?: () => void
 }
 
 export const DateSelection: React.FC<DateSelectionProps> = ({
@@ -34,7 +35,8 @@ export const DateSelection: React.FC<DateSelectionProps> = ({
   subtitleStyle,
   optionButtonStyle,
   optionTextStyle,
-  openDateSelector
+  openDateSelector,
+  toggleLastDateSelector
 }) => {
   const toggleWeeklyMonthly = () => {
     const newSelection = selectedOption === ToggleConstants.weekly ? ToggleConstants.monthly : ToggleConstants.weekly
@@ -49,6 +51,9 @@ export const DateSelection: React.FC<DateSelectionProps> = ({
   const onPressDateSelection = () => {
     if (openDateSelector) {
       openDateSelector()
+      if (toggleLastDateSelector) {
+        toggleLastDateSelector()
+      }
       createGAEvent(GA_EVENT_NAMES.CUSTOM_DATE_CLICKED, {
         screenName: GA_SCREEN_NAMES.OVERVIEW
       })
