@@ -1,6 +1,14 @@
 import React, { JSX, useCallback, useMemo, useRef, useState, memo } from 'react'
 import { Text, View, FlatList } from 'react-native'
-import { DoubleDeckerCard, FilterComponent, FilterOptions, OverlapCardHolder, Tags, TagsDetailsItem } from '@poker-shots/components'
+import {
+  CustomImage,
+  DoubleDeckerCard,
+  FilterComponent,
+  FilterOptions,
+  OverlapCardHolder,
+  Tags,
+  TagsDetailsItem
+} from '@poker-shots/components'
 import { colors } from '@poker-shots/theme'
 import { convertNumberToCommasKLC } from '@baazi-games/js-common-utils'
 
@@ -9,6 +17,8 @@ import { HandInfoSummary } from '../hand-info-summary'
 
 import { styles } from './hand-info-details.styles'
 import { ThemeColor, HAND_INFO_FILTER_OPTIONS } from './hand-info-details.props'
+import { getImage } from '@poker-shots/assets'
+import { getRitIcon } from './hand-info-details.helpers'
 
 const actionThemeColor = (action: string): ThemeColor => {
   switch (action) {
@@ -61,48 +71,76 @@ const DetailRow = (props): JSX.Element => {
 }
 
 const DetailItem = (props): JSX.Element => {
-  const { big_blind, usersAction, tableCards, type, handData } = props
-  const { splashAmount, megaSplashDropped, isBombPot, bombAnte, doubleBoardCards } = handData
-  const newTableCards = Array.isArray(tableCards) ? tableCards : typeof tableCards === 'string' ? [tableCards] : []
+  const { big_blind, usersAction, tableCards, type, handData, splash_details } = props
+  const { splashAmount, megaSplashDropped, isBombPot, bombAnte, doubleBoardCards, rit_game } = handData
 
+  const newTableCards = Array.isArray(tableCards) ? tableCards : typeof tableCards === 'string' ? [tableCards] : []
+  const shouldShowSpashTag = splash_details?.splash_drop_amount > 0
   const filteredTableCards = newTableCards?.filter((card) => card !== 'folded')
 
-  const HeaderComponent = (): JSX.Element => (
-    <View style={styles.ItemHeaderContainer}>
-      <Text style={styles.ItemHeaderText}>{type}</Text>
-      {tableCards?.length && type !== 'Pre-Flop' ? (
-        <OverlapCardHolder
-          cards={[transformCardMapping(filteredTableCards), doubleBoardCards?.slice(0, filteredTableCards?.length)]}
-          style={styles.OverLapCardContainer}
-          cardHeight={30}
-          cardWidth={20}
-          cardOverlapLeftMargin={18}
-          isBoardCard={true}
-          noCardVisible={false}
-          isDoubleBoard={doubleBoardCards?.length}
-        />
-      ) : splashAmount || isBombPot ? (
-        <View style={styles.PreflopHeaderContainer}>
-          {splashAmount ? (
-            <View style={styles.SplashDetailHeaderContainer}>
-              <Text ellipsizeMode={'tail'} style={styles.SplashType}>{`${megaSplashDropped ? 'MEGA ' : ''}SPLASH`}</Text>
-              <Text ellipsizeMode={'tail'} style={styles.SplashAmount}>
-                {convertNumberToCommasKLC(splashAmount, false, true)}
-              </Text>
+  const HeaderComponent = (): JSX.Element => {
+    const shouldShowRitIcon = rit_game > 0
+    const ritIcon = getRitIcon(rit_game)
+    const shouldShowPreFlopCards = splashAmount || isBombPot || shouldShowSpashTag
+
+    const renderSplashTags = () =>
+      shouldShowSpashTag ? (
+        <View style={styles.container}>
+          <View style={styles.buttonRow}>
+            <View style={styles.pill}>
+              <Text style={styles.label}>SPLASH</Text>
+              <Text style={styles.value}>5,000</Text>
             </View>
-          ) : null}
-          {isBombPot ? (
-            <View style={styles.SplashDetailHeaderContainer}>
-              <Text ellipsizeMode={'tail'} style={styles.SplashType}>
-                BOMB POT
-              </Text>
-              <Text ellipsizeMode={'tail'} style={styles.SplashAmount}>{`${bombAnte / big_blind}BB Ante`}</Text>
+            <View style={styles.pill}>
+              <Text style={styles.label}>BOMB POT</Text>
+              <Text style={styles.value}>4BB Ante</Text>
             </View>
-          ) : null}
+          </View>
+          <Text style={styles.subtext}>2.5K Splash divided among 6 players</Text>
         </View>
-      ) : null}
-    </View>
-  )
+      ) : null
+
+    return (
+      <View style={[styles.ItemHeaderContainer, shouldShowSpashTag && styles.extendedItemHeaderContainer]}>
+        <View>
+          <Text style={styles.ItemHeaderText}>{type}</Text>
+          {shouldShowRitIcon ? <CustomImage source={ritIcon} contentFit={'contain'} style={styles.RitIcon} /> : null}
+        </View>
+        {tableCards?.length && type !== 'Pre-Flop' ? (
+          <OverlapCardHolder
+            cards={[transformCardMapping(filteredTableCards), doubleBoardCards?.slice(0, filteredTableCards?.length)]}
+            style={styles.OverLapCardContainer}
+            cardHeight={30}
+            cardWidth={20}
+            cardOverlapLeftMargin={18}
+            isBoardCard={true}
+            noCardVisible={false}
+            isDoubleBoard={doubleBoardCards?.length}
+          />
+        ) : shouldShowPreFlopCards ? (
+          <View style={styles.PreflopHeaderContainer}>
+            {renderSplashTags()}
+            {splashAmount ? (
+              <View style={styles.SplashDetailHeaderContainer}>
+                <Text ellipsizeMode={'tail'} style={styles.SplashType}>{`${megaSplashDropped ? 'MEGA ' : ''}SPLASH`}</Text>
+                <Text ellipsizeMode={'tail'} style={styles.SplashAmount}>
+                  {convertNumberToCommasKLC(splashAmount, false, true)}
+                </Text>
+              </View>
+            ) : null}
+            {isBombPot ? (
+              <View style={styles.SplashDetailHeaderContainer}>
+                <Text ellipsizeMode={'tail'} style={styles.SplashType}>
+                  BOMB POT
+                </Text>
+                <Text ellipsizeMode={'tail'} style={styles.SplashAmount}>{`${bombAnte / big_blind}BB Ante`}</Text>
+              </View>
+            ) : null}
+          </View>
+        ) : null}
+      </View>
+    )
+  }
 
   const MainComponent = (): JSX.Element => (
     <>
@@ -132,6 +170,15 @@ const arePropsEqual = (prevProps: DetailProps, nextProps: DetailProps) =>
 export const HandInfoDetails = memo((props: DetailProps) => {
   const { tagsDetails = [], handInfoDetails } = props
   const { big_blind } = handInfoDetails || {}
+
+  const splash_details = {
+    splash_evchop: false,
+    splash_drop_amount: 3200.0,
+    non_splash_win_amount: 21389.87,
+    splash_contested_amount: 2000.0,
+    splash_collection_amount: 250.0,
+    splash_shared_bonus_amount: 1200.0
+  }
 
   const flop = {
     tableCards: handInfoDetails?.details?.flop.board_cards,
@@ -198,10 +245,12 @@ export const HandInfoDetails = memo((props: DetailProps) => {
 
   const renderItem = ({ item }): JSX.Element | null => {
     if (item?.key === 'overview') {
-      return <HandInfoSummary handInfoDetails={handInfoDetails} tagsDetails={tagsDetails} displayTags={false} />
+      return (
+        <HandInfoSummary handInfoDetails={handInfoDetails} tagsDetails={tagsDetails} displayTags={false} shouldShowEvCashoutData={true} />
+      )
     } else {
       return item?.data?.usersAction?.length ? (
-        <DetailItem handData={handInfoDetails} type={item.type} {...item.data} bigBlind={big_blind} />
+        <DetailItem handData={handInfoDetails} type={item.type} {...item.data} bigBlind={big_blind} splash_details={splash_details} />
       ) : null
     }
   }

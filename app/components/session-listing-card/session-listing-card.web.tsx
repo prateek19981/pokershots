@@ -11,6 +11,7 @@ import { getImage } from '@poker-shots/assets'
 import { CustomTouchableOpacity } from '../custom-touchable-opacity'
 import { SVGS } from '@poker-shots/assets'
 import Icon from '@expo/vector-icons/EvilIcons'
+import { GAME_TYPE_VS_IMAGE } from './session-listing-card.constants'
 
 const RANK_TO_CONTAINER = {
   RANK_TO_HEADER_STYLE: {
@@ -79,8 +80,11 @@ interface SessionListPropType {
 
 export const SessionListingCard: FC<SessionListPropType> = (props): JSX.Element => {
   const { data, isTournament, onItemPresss } = props
-
   const isPnl = isTournament ? !data?.profit_loss?.includes('-') : !data?.win_amount?.includes('-')
+  const vpip = data?.vpip_value
+  const ev_value = data?.ev_value
+  const ev_value_bb = data?.ev_value_bb
+  const isPnlForEV = !ev_value?.includes('-')
 
   return (
     <CustomTouchableOpacity onPress={onItemPresss}>
@@ -105,60 +109,101 @@ export const SessionListingCard: FC<SessionListPropType> = (props): JSX.Element 
         <View style={[styles.BottomContainer, isTournament && getInformationContainerStyle(data.rank)]}>
           <View style={styles.GameDetailsContainer}>
             {isTournament ? (
-              <View style={styles.CardItem}>
-                <SVGS.RankIcon width={24} height={24} />
-                <Text style={styles.Value}>{data?.rank || '-'}</Text>
-                <Text style={styles.DisplayText}> Rank</Text>
+              <View style={styles.middleConatiner}>
+                <View style={styles.CardItem}>
+                  <SVGS.RankIcon width={24} height={24} />
+                  <Text style={styles.Value}>{data?.rank || '-'}</Text>
+                </View>
+                <Text style={styles.BottomTitle}> Rank</Text>
               </View>
             ) : (
               <>
-                <View style={styles.CardItem}>
-                  <CustomImage source={getImage('session_listing_games_chip')} resizeMode="contain" style={styles.Icon} />
-                  <Text style={styles.Value}>{`${data?.small_blind || '-'}/${data?.big_blind || '-'}`}</Text>
+                <View style={styles.middleConatiner}>
+                  <View style={styles.CardItem}>
+                    <CustomImage source={getImage('session_listing_games_chip')} resizeMode="contain" style={styles.Icon} />
+                    <Text style={styles.Value}>{`${data?.small_blind || '-'}/${data?.big_blind || '-'}`}</Text>
+                  </View>
+                  <Text style={styles.BottomTitle}>{'Blinds'}</Text>
                 </View>
-                <View style={styles.CardItem}>
-                  <CustomImage source={getImage('session_listing_card_deck')} resizeMode="contain" style={styles.Icon} />
-                  <Text style={styles.Value}>{data?.number_of_hands || '-'}</Text>
+                <View style={styles.middleConatiner}>
+                  <View style={styles.CardItem}>
+                    <CustomImage source={getImage('session_listing_card_deck')} resizeMode="contain" style={styles.Icon} />
+                    <Text style={styles.Value}>{data?.number_of_hands || '-'}</Text>
+                  </View>
+                  <Text style={styles.BottomTitle}>{'Hands'}</Text>
                 </View>
               </>
             )}
-            <View style={styles.AmountBlockContainer}>
-              <CustomImage source={getImage('session_listing_amount')} resizeMode="contain" style={styles.AmountSectionIcon} />
-              <View style={styles.AmountDetailsSection}>
-                <View style={styles.AmountDetailTop}>
-                  <Text style={styles.AmountText}>{data?.total_buyin || '-'}</Text>
-                  {!isTournament ? <Text style={styles.BbText}>{`(${data?.buyin_bb || '-'}BB)`}</Text> : null}
+            <View style={styles.middleConatiner}>
+              <View style={styles.AmountBlockContainer}>
+                <CustomImage source={getImage('session_listing_amount')} resizeMode="contain" style={styles.AmountSectionIcon} />
+                <View style={styles.AmountDetailsSection}>
+                  <View style={styles.AmountDetailTop}>
+                    <Text style={styles.AmountText}>{data?.total_buyin || '-'}</Text>
+                    {!isTournament ? <Text style={styles.BbText}>{`(${data?.buyin_bb || '-'}BB)`}</Text> : null}
+                  </View>
                 </View>
               </View>
+              <Text style={styles.BottomTitle}>{'Buy-In'}</Text>
             </View>
-            <View style={styles.AmountBlockContainer}>
-              {getAmountBlockIcon(isPnl, isTournament, data?.amount_won)}
-              <View style={styles.AmountDetailsSection}>
-                <View style={styles.AmountDetailTop}>
-                  <Text
-                    style={[
-                      styles.AmountText,
-                      isTournament && Number(data?.amount_won) === 0
-                        ? styles.BlackText // Add condition for black color
-                        : isPnl
-                        ? styles.GreenText
-                        : styles.RedText
-                    ]}
-                  >
-                    {isTournament && Number(data?.amount_won) === 0
-                      ? '0' // Show "0" if amount_won is zero
-                      : isTournament && Number(data?.amount_won) !== 1
-                      ? data?.amount_won || '-'
-                      : data?.win_amount || '-'}
-                  </Text>
+            {!isTournament && (
+              <View style={styles.middleConatiner}>
+                <View style={styles.AmountBlockContainer}>
+                  <CustomImage source={getImage('vpip_web')} resizeMode="contain" style={styles.AmountSectionIcon} />
+                  <View style={styles.AmountDetailsSection}>
+                    <View style={styles.AmountDetailTop}>
+                      <Text style={styles.AmountText}>{vpip ? `${vpip}%` : '-'}</Text>
+                    </View>
+                  </View>
+                </View>
+                <Text style={styles.BottomTitle}>{'VPIP'}</Text>
+              </View>
+            )}
+            <View style={styles.middleConatiner}>
+              <View style={styles.AmountBlockContainer}>
+                {getAmountBlockIcon(isPnl, isTournament, data?.amount_won)}
+                <View style={styles.AmountDetailsSection}>
+                  <View style={styles.AmountDetailTop}>
+                    <Text
+                      style={[
+                        styles.AmountText,
+                        isTournament && Number(data?.amount_won) === 0
+                          ? styles.BlackText // Add condition for black color
+                          : isPnl
+                          ? styles.GreenText
+                          : styles.RedText
+                      ]}
+                    >
+                      {isTournament && Number(data?.amount_won) === 0
+                        ? '0' // Show "0" if amount_won is zero
+                        : isTournament && Number(data?.amount_won) !== 1
+                        ? data?.amount_won || '-'
+                        : data?.win_amount || '-'}
+                    </Text>
 
-                  {isTournament && Number(data?.amount_won) === 1 && <Text style={styles.TicketText}>Ticket</Text>}
-                  {!isTournament ? (
-                    <Text style={[styles.BbText, isPnl ? styles.GreenText : styles.RedText]}>{`(${data?.profit_loss_bb || '-'}BB)`}</Text>
-                  ) : null}
+                    {isTournament && Number(data?.amount_won) === 1 && <Text style={styles.TicketText}>Ticket</Text>}
+                    {!isTournament ? (
+                      <Text style={[styles.BbText, isPnl ? styles.GreenText : styles.RedText]}>{`(${data?.profit_loss_bb || '-'}BB)`}</Text>
+                    ) : null}
+                  </View>
                 </View>
               </View>
+              <Text style={styles.BottomTitle}>{'Profit/Loss'}</Text>
             </View>
+            {!isTournament && (
+              <View style={styles.middleConatiner}>
+                <View style={styles.AmountBlockContainer}>
+                  {getAmountBlockIcon(isPnlForEV, isTournament, ev_value)}
+                  <View style={styles.AmountDetailsSection}>
+                    <View style={styles.AmountDetailTop}>
+                      <Text style={[styles.AmountText, isPnlForEV ? styles.GreenText : styles.RedText]}>{ev_value || '-'}</Text>
+                      <Text style={[styles.BbText, isPnlForEV ? styles.GreenText : styles.RedText]}>{`(${ev_value_bb || '-'}BB)`}</Text>
+                    </View>
+                  </View>
+                </View>
+                <Text style={styles.BottomTitle}>{'EV Profit/Loss'}</Text>
+              </View>
+            )}
             <Text style={styles.SessionDate}>{isTournament ? data?.tournament_start_time || '-' : data?.session_start_time || '-'}</Text>
             <Icon name={'chevron-right'} size={34} color={palette.grey9901} />
           </View>

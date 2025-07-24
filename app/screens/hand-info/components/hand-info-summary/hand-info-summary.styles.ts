@@ -17,6 +17,8 @@ export const makeStyles = (isRit: boolean) =>
       paddingHorizontal: 16
     } as ViewStyle,
 
+    cardsContainer: { flexDirection: 'row', gap: 4 },
+
     Container: {
       flex: 1,
       backgroundColor: colors.palette.white,
@@ -71,6 +73,33 @@ export const makeStyles = (isRit: boolean) =>
       paddingHorizontal: 8
     } as ViewStyle,
 
+    container: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'center'
+    },
+    leftsection: {
+      alignItems: 'center',
+      marginRight: 16
+    },
+    rightsection: {
+      alignItems: 'center',
+      marginLeft: 16
+    },
+    amount: {
+      fontSize: 12,
+      fontWeight: '600',
+      color: colors.palette.black212,
+      lineHeight: 14
+    },
+    label: {
+      fontSize: 10,
+      color: colors.palette.black212,
+      marginTop: 4,
+      fontWeight: '400',
+      lineHeight: 14
+    },
+
     RITTextContainer: {
       backgroundColor: colors.palette.grey777,
       paddingHorizontal: 4
@@ -120,6 +149,15 @@ export const makeStyles = (isRit: boolean) =>
       color: colors.palette.redE85
     } as TextStyle,
 
+    DashLineContainer: {
+      position: 'absolute',
+      bottom: 0,
+      left: 4, // 8px padding from left
+      right: 4, // 8px padding from right
+      height: 0.5, // Same as the original borderBottomWidth
+      backgroundColor: colors.palette.greyD3D
+    } as ViewStyle,
+
     PositionText: {
       fontSize: 10,
       color: colors.palette.green04,
@@ -167,6 +205,57 @@ export const makeStyles = (isRit: boolean) =>
       paddingVertical: 2,
       paddingHorizontal: 4
     } as TextStyle,
+
+    card: {
+      borderWidth: 0.5,
+      borderColor: colors.palette.greyD3D,
+      borderRadius: 8,
+      padding: 8,
+      backgroundColor: colors.palette.greyF2,
+      marginVertical: 8
+    },
+    potRow: {
+      gap: 8
+    },
+    innerContainer: {
+      flex: 3,
+      marginBottom: 8,
+      marginTop: 8
+    },
+
+    leftContainer: { flexDirection: 'row', gap: 8 },
+    extendedInnerContainer: {
+      marginTop: 0
+    },
+    potTitle: {
+      fontWeight: '400',
+      fontSize: 12,
+      color: colors.palette.black212
+    },
+    equity: {
+      fontWeight: '400',
+      fontSize: 12,
+      color: colors.palette.black212,
+      marginLeft: 4
+    },
+    note: {
+      fontWeight: '400',
+      fontSize: 12,
+      color: colors.palette.black212
+    },
+    rightContainer: {
+      flex: 1,
+      alignItems: 'flex-end',
+      justifyContent: 'center'
+    },
+
+    middleContainer: { flexDirection: 'row' },
+
+    winningAmount: {
+      fontWeight: '500',
+      fontSize: 12,
+      color: colors.palette.black212
+    },
 
     SummaryCardHeader: {
       flexDirection: 'row',
@@ -237,16 +326,32 @@ export const makeStyles = (isRit: boolean) =>
     } as ViewStyle,
 
     BombPotIcon: {
-      height: 18,
-      width: 18
+      height: 20,
+      width: 20
     } as ImageStyle,
+
+    SplashTagIcon: {
+      width: 48,
+      height: 16
+    },
+
+    EVTagIcon: {
+      width: 87,
+      height: 16
+    },
+
+    IcAdditionIcon: {
+      width: 12,
+      height: 12
+    },
 
     TotalPotValue: {
       fontSize: 12,
       color: colors.palette.black212,
       fontFamily: fonts.medium,
       letterSpacing: 0.018,
-      textAlign: 'right'
+      textAlign: 'right',
+      marginTop: 4
     } as TextStyle,
 
     SplashInfoContainer: {
@@ -327,7 +432,8 @@ export const makeStyles = (isRit: boolean) =>
 
     ActionSplashContainer: {
       flexDirection: 'row',
-      alignItems: 'center'
+      alignItems: 'center',
+      gap: 4
     } as ViewStyle,
 
     TagsParentContainer: {

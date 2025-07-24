@@ -9,6 +9,7 @@ import { SessionData } from '@poker-shots/screens'
 import { getImage } from '@poker-shots/assets'
 import { CustomTouchableOpacity } from '../custom-touchable-opacity'
 import { SVGS } from '@poker-shots/assets'
+import { GAME_TYPE_VS_IMAGE } from './session-listing-card.constants'
 
 const DashedLine = (): JSX.Element => (
   <Svg height="5" width="100%">
@@ -84,7 +85,100 @@ interface SessionListPropType {
 export const SessionListingCard: FC<SessionListPropType> = (props): JSX.Element => {
   const { data, isTournament, onItemPresss } = props
 
+  const vpip = data?.vpip_value
+  const ev_value = data?.ev_value
+  const ev_value_bb = data?.ev_value_bb
+  const isPnlForEV = !ev_value?.includes('-')
+
   const isPnl = isTournament ? !data?.profit_loss?.includes('-') : !data?.win_amount?.includes('-')
+
+  const renderPnlSectionForCashGames = () => (
+    <View style={styles.PnlContainerForCash}>
+      <View style={styles.topPnlContainerForCash}>
+        <View style={styles.AmountBlockContainer}>
+          <CustomImage source={getImage('session_listing_amount')} resizeMode="contain" style={styles.AmountSectionIcon} />
+          <View style={styles.AmountDetailsSection}>
+            <View style={styles.AmountDetailTop}>
+              <Text style={styles.AmountText}>{data?.total_buyin || '-'}</Text>
+              <Text style={styles.BbText}>{`(${data?.buyin_bb || '-'}BB)`}</Text>
+            </View>
+            <Text style={styles.AmountTitleText}>{isTournament ? 'Stakes' : 'Buy-In'}</Text>
+          </View>
+        </View>
+        <View style={styles.VpipBlockContainer}>
+          <CustomImage source={getImage('vpip_mobile')} resizeMode="contain" style={styles.AmountSectionIcon} />
+          <View style={styles.AmountDetailsSection}>
+            <View style={styles.AmountDetailTop}>
+              <Text style={styles.AmountText}>{vpip ? `${vpip}%` : '-'}</Text>
+            </View>
+            <Text style={styles.AmountTitleText}>{'VPIP'}</Text>
+          </View>
+        </View>
+      </View>
+      <View style={styles.bottomPnlContainerForCash}>
+        <View style={styles.AmountBlockContainer}>
+          {getAmountBlockIcon(isPnl, isTournament, data?.amount_won)}
+          <View style={styles.AmountDetailsSection}>
+            <View style={styles.AmountDetailTop}>
+              <Text style={[styles.AmountText, isPnl ? styles.GreenText : styles.RedText]}>{data?.win_amount || '-'}</Text>
+              <Text style={[styles.BbText, isPnl ? styles.GreenText : styles.RedText]}>{`(${data?.profit_loss_bb || '-'}BB)`}</Text>
+            </View>
+            <Text style={styles.AmountTitleText}>{isTournament ? 'Winnings' : 'Profit/Loss'}</Text>
+          </View>
+        </View>
+        <View style={styles.AmountBlockContainer}>
+          {getAmountBlockIcon(isPnlForEV, isTournament, ev_value)}
+          <View style={styles.AmountDetailsSection}>
+            <View style={styles.AmountDetailTop}>
+              <Text style={[styles.AmountText, isPnlForEV ? styles.GreenText : styles.RedText]}>{ev_value || '-'}</Text>
+              <Text style={[styles.BbText, isPnlForEV ? styles.GreenText : styles.RedText]}>{`(${ev_value_bb || '-'}BB)`}</Text>
+            </View>
+            <Text style={styles.AmountTitleText}>{'EV Profit/Loss'}</Text>
+          </View>
+        </View>
+      </View>
+    </View>
+  )
+
+  const renderPnlSectionForTournaments = () => (
+    <View style={styles.PnlContainer}>
+      <View style={styles.AmountBlockContainer}>
+        <CustomImage source={getImage('session_listing_amount')} resizeMode="contain" style={styles.AmountSectionIcon} />
+        <View style={styles.AmountDetailsSection}>
+          <View style={styles.AmountDetailTop}>
+            <Text style={styles.AmountText}>{data?.total_buyin || '-'}</Text>
+          </View>
+          <Text style={styles.AmountTitleText}>{isTournament ? 'Stakes' : 'Buy-In'}</Text>
+        </View>
+      </View>
+      <View style={styles.AmountBlockContainer}>
+        {getAmountBlockIcon(isPnl, isTournament, data?.amount_won)}
+        <View style={styles.AmountDetailsSection}>
+          <View style={styles.AmountDetailTop}>
+            <Text
+              style={[
+                styles.AmountText,
+                Number(data?.amount_won) === 0
+                  ? styles.BlackText // Add condition for black color
+                  : isPnl
+                  ? styles.GreenText
+                  : styles.RedText
+              ]}
+            >
+              {Number(data?.amount_won) === 0
+                ? '0' // Show "0" if amount_won is zero
+                : Number(data?.amount_won) !== 1
+                ? data?.amount_won || '-'
+                : data?.win_amount || '-'}
+            </Text>
+
+            {Number(data?.amount_won) === 1 && <Text style={styles.TicketText}>Ticket</Text>}
+          </View>
+          <Text style={styles.AmountTitleText}>{isTournament ? 'Winnings' : 'Profit/Loss'}</Text>
+        </View>
+      </View>
+    </View>
+  )
 
   return (
     <CustomTouchableOpacity onPress={onItemPresss}>
@@ -131,47 +225,7 @@ export const SessionListingCard: FC<SessionListPropType> = (props): JSX.Element 
             <Text style={styles.SessionDate}>{isTournament ? data?.tournament_start_time || '-' : data?.session_start_time || '-'}</Text>
           </View>
           <DashedLine />
-          <View style={styles.PnlContainer}>
-            <View style={styles.AmountBlockContainer}>
-              <CustomImage source={getImage('session_listing_amount')} resizeMode="contain" style={styles.AmountSectionIcon} />
-              <View style={styles.AmountDetailsSection}>
-                <View style={styles.AmountDetailTop}>
-                  <Text style={styles.AmountText}>{data?.total_buyin || '-'}</Text>
-                  {!isTournament ? <Text style={styles.BbText}>{`(${data?.buyin_bb || '-'}BB)`}</Text> : null}
-                </View>
-                <Text style={styles.AmountTitleText}>{isTournament ? 'Stakes' : 'Buy-In'}</Text>
-              </View>
-            </View>
-            <View style={styles.AmountBlockContainer}>
-              {getAmountBlockIcon(isPnl, isTournament, data?.amount_won)}
-              <View style={styles.AmountDetailsSection}>
-                <View style={styles.AmountDetailTop}>
-                  <Text
-                    style={[
-                      styles.AmountText,
-                      isTournament && Number(data?.amount_won) === 0
-                        ? styles.BlackText // Add condition for black color
-                        : isPnl
-                        ? styles.GreenText
-                        : styles.RedText
-                    ]}
-                  >
-                    {isTournament && Number(data?.amount_won) === 0
-                      ? '0' // Show "0" if amount_won is zero
-                      : isTournament && Number(data?.amount_won) !== 1
-                      ? data?.amount_won || '-'
-                      : data?.win_amount || '-'}
-                  </Text>
-
-                  {isTournament && Number(data?.amount_won) === 1 && <Text style={styles.TicketText}>Ticket</Text>}
-                  {!isTournament ? (
-                    <Text style={[styles.BbText, isPnl ? styles.GreenText : styles.RedText]}>{`(${data?.profit_loss_bb || '-'}BB)`}</Text>
-                  ) : null}
-                </View>
-                <Text style={styles.AmountTitleText}>{isTournament ? 'Winnings' : 'Profit/Loss'}</Text>
-              </View>
-            </View>
-          </View>
+          {isTournament ? renderPnlSectionForTournaments() : renderPnlSectionForCashGames()}
         </View>
       </View>
     </CustomTouchableOpacity>

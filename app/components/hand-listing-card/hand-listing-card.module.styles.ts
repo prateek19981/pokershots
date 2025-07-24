@@ -16,6 +16,20 @@ export const styles = StyleSheet.create({
     flexDirection: 'row'
   },
 
+  TopContainer: {
+    paddingVertical: Device.horizontalScale(4),
+    paddingHorizontal: Device.horizontalScale(8),
+    position: 'relative'
+  } as ViewStyle,
+
+  GameTypeContainer: { flexDirection: 'row' },
+
+  gameTypeIcon: {
+    width: 24,
+    height: 24,
+    marginRight: 4
+  },
+
   FlexCardsContainer: {
     flexDirection: 'row',
     alignItems: 'flex-end',

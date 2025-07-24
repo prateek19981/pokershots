@@ -23,6 +23,7 @@ import { getMaskedHandId } from './hand-listing-card.helper'
 import { createGAEvent, GA_EVENT_NAMES } from '../../utils/ga-events'
 import { extractNumericValue } from './hand-listing-card.helper'
 import { GAME_TYPES } from '../../screens/analyse-tagged-hands/analyse-tagged-hands.props'
+import { GAME_TYPE_VS_IMAGE } from '../session-listing-card/session-listing-card.constants'
 
 const CARD_DIMENSIONS = {
   cardHeight: 30,
@@ -180,7 +181,6 @@ export const HandListingCard = (props: HandListingCardProps): JSX.Element => {
     const maskedHandId = getMaskedHandId(handId)
     const isHandTaggedOrBookmarked = isHandTagged
     const tagMarkedIcon = isHandTaggedOrBookmarked ? 'bookmarked_icon' : 'bookmark_icon'
-
     return (
       <CustomTouchableOpacity onPress={navigateToHandInfo}>
         <View style={styles.FlexContainerBetween}>
@@ -280,6 +280,24 @@ export const HandListingCard = (props: HandListingCardProps): JSX.Element => {
     )
   }
   const HeaderComponent = (): JSX.Element | null => {
+    const hand_features = ['splash', 'evchop', 'bombpot', 'rit_1', 'rit_2']
+    const isGameTypesAvaialble = hand_features?.length > 0
+
+    if (isGameTypesAvaialble) {
+      return (
+        <View>
+          {!isTournament && (
+            <View style={styles.TopContainer}>
+              <View style={styles.GameTypeContainer}>
+                {hand_features.map((type) => (
+                  <CustomImage source={getImage(GAME_TYPE_VS_IMAGE[type])} style={styles.gameTypeIcon} />
+                ))}
+              </View>
+            </View>
+          )}
+        </View>
+      )
+    }
     if (splashAmount || isBombPot) {
       return (
         <View style={styles.HeaderContainer}>
@@ -298,6 +316,7 @@ export const HandListingCard = (props: HandListingCardProps): JSX.Element => {
         </View>
       )
     }
+
     return null
   }
 
