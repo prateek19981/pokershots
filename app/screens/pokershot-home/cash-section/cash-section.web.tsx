@@ -141,6 +141,7 @@ export const CashComponentSection: React.FC<CashComponentSectionProps> = ({ sect
       navigatePress={navigateToSessionDetails}
       shouldShowInfoIcon={true}
       data={tournamentSummaryData}
+      isTournament={isTournament}
     />
   )
 
