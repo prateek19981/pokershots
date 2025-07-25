@@ -15,6 +15,8 @@ export const styles = StyleSheet.create({
     paddingRight: 32
   },
 
+  contentContainerStyle: { paddingBottom: 150 },
+
   TournamentBannerImage: {
     width: 90,
     height: 90,

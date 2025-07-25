@@ -1,4 +1,4 @@
-import { GAME_TYPE } from './cash-section.constants'
+import { EMPTY_STATES, GAME_TYPE } from './cash-section.constants'
 import { ToggleConstants } from './use-poker-shot-summary-filter'
 
 export const getIsPlayerDataEmpty = (playerData) => {
@@ -29,3 +29,10 @@ export const getVisibleBanners = (playerData) =>
   (playerData?.bannerVisible && Object.keys(playerData?.bannerVisible).filter((key) => playerData?.bannerVisible[key])) || []
 
 export const getSelectedSection = (item, section) => item.type === section
+
+export const getEmptyStateIcon = (isTournament) => (!isTournament ? EMPTY_STATES.CASH_EMPTY : EMPTY_STATES.TOURNAMENT_EMPTY)
+
+export const getSubMessage = (isTournament) =>
+  isTournament ? 'Join a tournament to see your progress here' : 'Play your first session to start tracking your journey'
+
+export const getMessage = (isTournament) => (isTournament ? 'No Tournament sessions recorded yet' : 'No Cash Game sessions recorded yet')
