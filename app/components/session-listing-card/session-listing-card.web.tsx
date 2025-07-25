@@ -195,7 +195,7 @@ export const SessionListingCard: FC<SessionListPropType> = (props): JSX.Element 
                   <View style={styles.AmountDetailsSection}>
                     <View style={styles.AmountDetailTop}>
                       <Text style={[styles.AmountText, isPnlForEV ? styles.GreenText : styles.RedText]}>{ev_value || '-'}</Text>
-                      <Text style={[styles.BbText, isPnlForEV ? styles.GreenText : styles.RedText]}>{`(${ev_value_bb || '-'}BB)`}</Text>
+                      <Text style={[styles.BbText, isPnlForEV ? styles.GreenText : styles.RedText]}>{`(${ev_value_bb || '-'})`}</Text>
                     </View>
                   </View>
                 </View>
