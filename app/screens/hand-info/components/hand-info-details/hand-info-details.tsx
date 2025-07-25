@@ -119,7 +119,7 @@ const DetailItem = (props): JSX.Element => {
       <View style={[styles.ItemHeaderContainer, shouldShowSpashTag && styles.extendedItemHeaderContainer]}>
         <View style={{ flexDirection: 'row' }}>
           <Text style={styles.ItemHeaderText}>{type}</Text>
-          {shouldShowRitIcon ? <CustomImage source={ritIcon} contentFit={'contain'} style={styles.RitIcon} /> : null}
+          {shouldShowRitIcon && <CustomImage source={ritIcon} contentFit={'contain'} style={styles.RitIcon} />}
         </View>
         {tableCards?.length && type !== 'Pre-Flop' ? (
           <OverlapCardHolder
