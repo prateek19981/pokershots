@@ -3,12 +3,18 @@ import { ToggleConstants } from './use-poker-shot-summary-filter'
 
 export const getIsPlayerDataEmpty = (playerData) => {
   const { sessionCount } = playerData || {}
-  return sessionCount === 0 || sessionCount === 'undefined' || sessionCount === null
+  const isSessionCountZero = sessionCount === 0
+  const isSessionCountUndefined = sessionCount === 'undefined'
+  const isSessionCountNull = sessionCount === null
+  return isSessionCountZero || isSessionCountUndefined || isSessionCountNull
 }
 
 export const getIsPlayerDataEmptyForTournament = (playerData) => {
   const { total_tournament_played } = playerData || {}
-  return total_tournament_played === 0 || total_tournament_played === 'undefined' || total_tournament_played === null
+  const isTournamentPlayedZero = total_tournament_played === 0
+  const isTournamentPlayedUndefined = total_tournament_played === 'undefined'
+  const isTournamentPlayedNull = total_tournament_played === null
+  return isTournamentPlayedZero || isTournamentPlayedUndefined || isTournamentPlayedNull
 }
 
 export const getLastWeekSelection = (filterType) => {
@@ -25,8 +31,10 @@ export const getCurrentGameType = (isTournament) => (isTournament ? GAME_TYPE.TO
 
 export const getIsSelectedFilterLastWeek = (lastSectionFilter) => lastSectionFilter.filterType === ToggleConstants.last_week
 
-export const getVisibleBanners = (playerData) =>
-  (playerData?.bannerVisible && Object.keys(playerData?.bannerVisible).filter((key) => playerData?.bannerVisible[key])) || []
+export const getVisibleBanners = (playerData) => {
+  const bannerVisible = playerData?.bannerVisible
+  return (bannerVisible && Object.keys(bannerVisible).filter((key) => bannerVisible[key])) || []
+}
 
 export const getSelectedSection = (item, section) => item.type === section
 

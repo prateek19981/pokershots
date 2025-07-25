@@ -1,46 +1,17 @@
 import React, { ReactElement, useCallback, useMemo, useState, useRef, useEffect } from 'react'
-import { Text, TouchableWithoutFeedback, View, StyleProp, TextStyle, ImageStyle, ViewStyle, ScrollView } from 'react-native'
+import { Text, TouchableWithoutFeedback, View, ScrollView } from 'react-native'
 import { makeStyles } from './home-detail-card.style'
 import { DetailCardBanner } from '../DetailCardBanner'
-import { CustomImageSource } from '../custom-image'
 import { CustomInfoBox } from '../CustomInfoBox'
-import { InfoBoxItemInterface } from '../CustomInfoBox/custom-info-box'
 import { getImage, SVGS } from '@poker-shots/assets'
 import { createGAEvent, GA_EVENT_NAMES, GA_SCREEN_NAMES } from '../../utils/ga-events'
 import { getIsPlayerDataEmpty, getIsPlayerDataEmptyForTournament } from '../../screens/pokershot-home/cash-section/cash-section.helpers'
 import { EmptyState } from '../empty-state'
-import { ICON_STATES } from './home-detail-card.constants'
+import { BANNER_TYPES, ICON_STATES, SESSIONS } from './home-detail-card.constants'
 import { BANNER_DATA_CASH_GAMES, BANNER_DATA_TOURNAMENTS } from '../../screens/pokershot-home/cash-section/cash-section.constants'
 import { Device } from '@poker-shots/utils'
-
-interface IHomeDetailCardProps {
-  period?: string
-  timePlayed?: {
-    days: number
-    hours: number
-    minutes: number
-  }
-  infoBoxes: InfoBoxItemInterface[]
-  onPress?: () => void
-  showTimePlayed?: boolean
-  shadow?: boolean
-  customStyle?: any
-  customWidth?: number
-  showHomeDetailsContainer?: boolean
-  showCheckoutButtonInBanner?: boolean
-  customHomeDetailCardStyle?: StyleProp<ViewStyle>
-  isWeb?: boolean
-  boxContainerStyle?: StyleProp<ViewStyle>
-  onPressBanner?: any
-  isTournament?: boolean
-  isLast?: boolean
-  shouldShowHeader?: boolean
-  handleInfoClick?: any
-  shouldShowInfoIcon?: boolean
-  data?: object
-  visibleBanners?: any[]
-  bannerData?: any[]
-}
+import { IHomeDetailCardProps } from './home-detail-card.prop'
+import { getBannerImage, getCurrentBannerPostionTitle, getPosition } from './home-detail-card.helpers'
 
 export const HomeDetailCard: React.FC<IHomeDetailCardProps> = ({
   timePlayed = {
@@ -69,13 +40,11 @@ export const HomeDetailCard: React.FC<IHomeDetailCardProps> = ({
   const [currentBannerIndex, setCurrentBannerIndex] = useState(0)
   const scrollViewRef = useRef<ScrollView>(null)
 
-  // Auto-scroll banners every 1 second
   useEffect(() => {
     if (!visibleBanners || visibleBanners.length <= 1) return
     const interval = setInterval(() => {
       setCurrentBannerIndex((prevIndex) => {
         const nextIndex = (prevIndex + 1) % visibleBanners.length
-        // Scroll to the next banner
         const bannerWidth = Device.screenWidth - 64
         scrollViewRef.current?.scrollTo({ x: nextIndex * bannerWidth, animated: true })
         return nextIndex
@@ -98,26 +67,31 @@ export const HomeDetailCard: React.FC<IHomeDetailCardProps> = ({
       components.push(<Text style={styles.TimePlayed}> {timePlayed.minutes}</Text>)
       components.push(<Text style={styles.TimePlayedSufix}>m</Text>)
     }
+
+    const isComponentsAvailable = components.length
+
+    const renderEmptyTimeComponent = () => (
+      <View>
+        <Text style={styles.TimePlayed}>0</Text>
+        <Text style={styles.TimePlayedSufix}>m</Text>
+      </View>
+    )
+
     return (
       <View style={styles.TimePlayedContainer}>
-        {components.length ? (
-          components.map((component, index) => <View key={index}>{component}</View>)
-        ) : (
-          <>
-            <Text style={styles.TimePlayed}>0</Text>
-            <Text style={styles.TimePlayedSufix}>m</Text>
-          </>
-        )}
+        {isComponentsAvailable ? components.map((component, index) => <View key={index}>{component}</View>) : renderEmptyTimeComponent()}
       </View>
     )
   }, [timePlayed])
 
   const handlePress = () => {
     if (onPress) {
+      const sessionName = isLast ? SESSIONS.LAST_WEEK : SESSIONS.CURRENT_WEEK
+      const screenName = isTournament ? GA_SCREEN_NAMES.TOURNAMENTS : GA_SCREEN_NAMES.CASH_GAME
       onPress()
       createGAEvent(GA_EVENT_NAMES.CARD_CLICKED, {
-        sessionName: isLast ? 'LAST_WEEK' : 'CURRENT_WEEK',
-        screenName: isTournament ? GA_SCREEN_NAMES.TOURNAMENTS : GA_SCREEN_NAMES.CASH_GAME
+        sessionName,
+        screenName
       })
     }
   }
@@ -148,6 +122,7 @@ export const HomeDetailCard: React.FC<IHomeDetailCardProps> = ({
   )
 
   const emptyStateIcon = !isTournament ? ICON_STATES.CASH_EMPTY : ICON_STATES.TOURNAMENT_EMPTY
+  const isVisibleBanerAvailable = visibleBanners?.length > 0
   return (
     <View style={[styles.detailsContainer, !showHomeDetailsContainer && styles.containerWithoutStyles, customHomeDetailCardStyle]}>
       {isDataEmpty() ? (
@@ -174,11 +149,11 @@ export const HomeDetailCard: React.FC<IHomeDetailCardProps> = ({
                 boxContainerStyle={boxContainerStyle}
                 shouldShowHeader={shouldShowHeader}
                 handleInfoClick={handleInfoClick}
-                toolTipContainerStyle={{ width: 220, maxHeight: 147 }}
+                toolTipContainerStyle={styles.toolTipContainerStyle}
               />
             </View>
           </TouchableWithoutFeedback>
-          {visibleBanners?.length > 0 && (
+          {isVisibleBanerAvailable && (
             <ScrollView
               ref={scrollViewRef}
               horizontal={true}
@@ -189,29 +164,41 @@ export const HomeDetailCard: React.FC<IHomeDetailCardProps> = ({
               onMomentumScrollEnd={handleBannerScroll}
               scrollEventThrottle={16}
             >
-              {visibleBanners.map((banner, index) => (
-                <View key={index} style={styles.bannerItem}>
-                  <DetailCardBanner
-                    bannerTitle={BANNER_DATA_CASH_GAMES[banner]?.title}
-                    bannerImage={
-                      isTournament ? getImage(BANNER_DATA_TOURNAMENTS[banner]?.image) : getImage(BANNER_DATA_CASH_GAMES[banner]?.image)
-                    }
-                    tournamentTitle={BANNER_DATA_TOURNAMENTS[banner]?.title}
-                    tournamentSubTitle={data?.bannerData?.[banner]?.tournament_name || ''}
-                    position={
-                      banner !== 'best_ranked_tournament' ? data?.bannerData?.[banner]?.amount_won : data?.bannerData?.[banner]?.rank
-                    }
-                    showCheckoutButtonInBanner={showCheckoutButtonInBanner}
-                    customBannerImageStyle={banner === 'top_hand' || isTournament ? styles.topHand : ''}
-                    onPressBanner={() => onPressBanner(banner)}
-                    currentIndex={currentBannerIndex}
-                    totalBanners={visibleBanners.length}
-                    onPaginationDotPress={handlePaginationDotPress}
-                    isTournament={isTournament}
-                    currentBannerPostionTitle={banner === 'best_ranked_tournament' ? 'Rank:' : 'Win:'}
-                  />
-                </View>
-              ))}
+              {visibleBanners.map((banner, index) => {
+                const bannerDataCashGames = BANNER_DATA_CASH_GAMES?.[banner]
+                const bannerDataTournaments = BANNER_DATA_TOURNAMENTS?.[banner]
+                const { title: bannerTitleCashGames, image: imageCashGames } = bannerDataCashGames
+                const { image: imageTournament, title: bannerTitleTournament } = bannerDataTournaments
+                const bannerImage = getBannerImage(isTournament, imageTournament, imageCashGames)
+                const shouldPassCustomStyle = banner === BANNER_TYPES.TOP_HAND || isTournament
+                const currentBannerPostionTitle = getCurrentBannerPostionTitle(banner)
+                const tournamentSubTitle = data?.bannerData?.[banner]?.tournament_name || ''
+                const position = getPosition(banner, data)
+
+                const handleBannerPress = () => {
+                  onPressBanner(banner)
+                }
+
+                return (
+                  <View key={index} style={styles.bannerItem}>
+                    <DetailCardBanner
+                      bannerTitle={bannerTitleCashGames}
+                      bannerImage={bannerImage}
+                      tournamentTitle={bannerTitleTournament}
+                      tournamentSubTitle={tournamentSubTitle}
+                      position={position}
+                      showCheckoutButtonInBanner={showCheckoutButtonInBanner}
+                      customBannerImageStyle={shouldPassCustomStyle && styles.topHand}
+                      onPressBanner={handleBannerPress}
+                      currentIndex={currentBannerIndex}
+                      totalBanners={visibleBanners.length}
+                      onPaginationDotPress={handlePaginationDotPress}
+                      isTournament={isTournament}
+                      currentBannerPostionTitle={currentBannerPostionTitle}
+                    />
+                  </View>
+                )
+              })}
             </ScrollView>
           )}
         </>
