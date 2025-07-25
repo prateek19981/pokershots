@@ -167,8 +167,8 @@ export const HomeDetailCard: React.FC<IHomeDetailCardProps> = ({
               {visibleBanners.map((banner, index) => {
                 const bannerDataCashGames = BANNER_DATA_CASH_GAMES?.[banner]
                 const bannerDataTournaments = BANNER_DATA_TOURNAMENTS?.[banner]
-                const { title: bannerTitleCashGames, image: imageCashGames } = bannerDataCashGames
-                const { image: imageTournament, title: bannerTitleTournament } = bannerDataTournaments
+                const { title: bannerTitleCashGames, image: imageCashGames = '' } = bannerDataCashGames || {}
+                const { image: imageTournament, title: bannerTitleTournament } = bannerDataTournaments || {}
                 const bannerImage = getBannerImage(isTournament, imageTournament, imageCashGames)
                 const shouldPassCustomStyle = banner === BANNER_TYPES.TOP_HAND || isTournament
                 const currentBannerPostionTitle = getCurrentBannerPostionTitle(banner)

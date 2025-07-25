@@ -5,7 +5,6 @@ import { HomeDetailCard, NetworkError } from '@poker-shots/components'
 import { DateSelection } from '../date-selection/data-selection'
 import { RootStackParamList, ScreensMap } from '@poker-shots/constants'
 import { styles } from './cash-section.style'
-import moment from 'moment'
 import { ToggleConstants, usePokerShotSummaryFilter } from './use-poker-shot-summary-filter'
 import { CashComponentSectionComponentProps, DEFAULT_SECTION } from './cash-section-props'
 import { NativeStackNavigationProp } from '@react-navigation/native-stack'
@@ -16,6 +15,7 @@ import { GAME_TYPES } from '../../analyse-tagged-hands/analyse-tagged-hands.prop
 import { usePokerShotHomeStore } from '../../../navigation/pokershots-home-navigator/pokershots-home-navigator'
 import {
   getCurrentGameType,
+  getDateRangeLabel,
   getEmptyStateIcon,
   getIsPlayerDataEmpty,
   getIsPlayerDataEmptyForTournament,
@@ -138,20 +138,6 @@ const CashComponentSectionComponent = (props: CashComponentSectionComponentProps
     },
     [navigation, isTournament]
   )
-
-  const getDateRangeLabel = useCallback((data) => {
-    const startDate = data?.startDate
-    const endDate = data?.endDate
-    const shouldShowDate = startDate && endDate
-    if (shouldShowDate) {
-      const startDateMoment = moment(data.startDate)?.format("DD MMM' YY")
-      const isEndDateSameAsToday = moment(data.endDate).isSame(moment(), 'day')
-      const endDateMoment = moment(data.endDate)?.format("DD MMM' YY")
-      const updatedEndDateMoment = isEndDateSameAsToday ? DATE_FILTER.TODAY : endDateMoment
-      return `${startDateMoment} - ${updatedEndDateMoment}`
-    }
-    return null
-  }, [])
 
   const handleTournamentPressForCurrentWeek = (isTournamentData) => () => {
     navigateToSessionDetails({

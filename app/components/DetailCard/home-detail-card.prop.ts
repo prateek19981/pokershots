@@ -1,5 +1,6 @@
-import { StyleProp, ViewStyle } from 'react-native'
+import { StyleProp, TextStyle, ViewStyle } from 'react-native'
 import { InfoBoxItemInterface } from '../CustomInfoBox/custom-info-box-overview.web'
+import { CustomImageSource } from '../custom-image'
 
 export interface IHomeDetailCardProps {
   period?: string
@@ -28,4 +29,11 @@ export interface IHomeDetailCardProps {
   data?: object
   visibleBanners?: any[]
   bannerData?: any[]
+  showBanner?: boolean
+  bannerTitle?: string
+  bannerSubTitle?: string
+  bannerImage?: CustomImageSource
+  customBannerTitleStyle?: StyleProp<TextStyle>
+  customBannerSubTitleStyle?: StyleProp<TextStyle>
+  customBannerImageStyle?: StyleProp<ImageStyle>
 }

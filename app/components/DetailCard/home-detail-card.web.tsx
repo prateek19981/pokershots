@@ -1,39 +1,9 @@
 import React, { ReactElement, useMemo } from 'react'
-import { Text, TouchableWithoutFeedback, View, StyleProp, TextStyle, ImageStyle, ViewStyle } from 'react-native'
+import { Text, TouchableWithoutFeedback, View } from 'react-native'
 import { makeStyles } from './home-detail-card.style'
-import { DetailCardBanner } from '../DetailCardBanner'
-import { CustomImageSource } from '../custom-image'
 import { CustomInfoBox } from '../CustomInfoBox'
-import { InfoBoxItemInterface } from '../CustomInfoBox/custom-info-box'
 import { SVGS } from '@poker-shots/assets'
-
-interface IHomeDetailCardProps {
-  period?: string
-  timePlayed?: {
-    days: number
-    hours: number
-    minutes: number
-  }
-  infoBoxes: InfoBoxItemInterface[]
-  onPress?: () => void
-  showTimePlayed?: boolean
-  shadow?: boolean
-  showBanner?: boolean
-  bannerTitle?: string
-  bannerSubTitle?: string
-  bannerImage?: CustomImageSource
-  customStyle?: any
-  customWidth?: number
-  showHomeDetailsContainer?: boolean
-  showCheckoutButtonInBanner?: boolean
-  customBannerTitleStyle?: StyleProp<TextStyle>
-  customBannerSubTitleStyle?: StyleProp<TextStyle>
-  customBannerImageStyle?: StyleProp<ImageStyle>
-  customHomeDetailCardStyle?: StyleProp<ViewStyle>
-  isWeb?: boolean
-  isTournament?: boolean
-  shouldShowInfoIcon?: boolean
-}
+import { IHomeDetailCardProps } from './home-detail-card.prop'
 
 export const HomeDetailCard: React.FC<IHomeDetailCardProps> = ({
   timePlayed = {
@@ -66,16 +36,18 @@ export const HomeDetailCard: React.FC<IHomeDetailCardProps> = ({
       components.push(<Text style={styles.TimePlayed}> {timePlayed.minutes}</Text>)
       components.push(<Text style={styles.TimePlayedSufix}>m</Text>)
     }
+
+    const isComponentsAvailable = components.length
+
+    const renderEmptyTimeComponent = () => (
+      <View>
+        <Text style={styles.TimePlayed}>0</Text>
+        <Text style={styles.TimePlayedSufix}>m</Text>
+      </View>
+    )
     return (
       <View style={styles.TimePlayedContainer}>
-        {components.length ? (
-          components.map((component, index) => <View key={index}>{component}</View>)
-        ) : (
-          <>
-            <Text style={styles.TimePlayed}>0</Text>
-            <Text style={styles.TimePlayedSufix}>m</Text>
-          </>
-        )}
+        {isComponentsAvailable ? components.map((component, index) => <View key={index}>{component}</View>) : renderEmptyTimeComponent()}
       </View>
     )
   }, [timePlayed])
@@ -104,7 +76,7 @@ export const HomeDetailCard: React.FC<IHomeDetailCardProps> = ({
           customInfoBoxesContainerStyle={styles.customInfoBoxesContainerStyle}
           isTournament={isTournament}
           shouldShowInfoIcon={shouldShowInfoIcon}
-          toolTipContainerStyle={{ width: 220, maxHeight: 147 }}
+          toolTipContainerStyle={styles.toolTipContainerStyle}
         />
       </View>
     </TouchableWithoutFeedback>

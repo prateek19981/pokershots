@@ -1,5 +1,7 @@
-import { EMPTY_STATES, GAME_TYPE } from './cash-section.constants'
+import moment from 'moment'
+import { DATE_FILTER, EMPTY_STATES, GAME_TYPE } from './cash-section.constants'
 import { ToggleConstants } from './use-poker-shot-summary-filter'
+import { useCallback } from 'react'
 
 export const getIsPlayerDataEmpty = (playerData) => {
   const { sessionCount } = playerData || {}
@@ -44,3 +46,17 @@ export const getSubMessage = (isTournament) =>
   isTournament ? 'Join a tournament to see your progress here' : 'Play your first session to start tracking your journey'
 
 export const getMessage = (isTournament) => (isTournament ? 'No Tournament sessions recorded yet' : 'No Cash Game sessions recorded yet')
+
+export const getDateRangeLabel = (data) => {
+  const startDate = data?.startDate
+  const endDate = data?.endDate
+  const shouldShowDate = startDate && endDate
+  if (shouldShowDate) {
+    const startDateMoment = moment(data.startDate)?.format("DD MMM' YY")
+    const isEndDateSameAsToday = moment(data.endDate).isSame(moment(), 'day')
+    const endDateMoment = moment(data.endDate)?.format("DD MMM' YY")
+    const updatedEndDateMoment = isEndDateSameAsToday ? DATE_FILTER.TODAY : endDateMoment
+    return `${startDateMoment} - ${updatedEndDateMoment}`
+  }
+  return null
+}

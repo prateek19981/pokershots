@@ -1,8 +1,6 @@
 import React, { ReactElement, useCallback, useMemo } from 'react'
-import { Text, TouchableWithoutFeedback, View, StyleProp, TextStyle, ImageStyle, ViewStyle } from 'react-native'
+import { Text, View, StyleProp, TextStyle, ImageStyle, ViewStyle } from 'react-native'
 import { makeStyles } from './home-detail-card.style'
-import { DetailCardBanner } from '../DetailCardBanner'
-import { CustomImageSource } from '../custom-image'
 import { InfoBoxItemInterface } from '../CustomInfoBox/custom-info-box'
 import { CustomInfoBoxOverview } from '../CustomInfoBox/custom-info-box-overview.web'
 import { SVGS } from '@poker-shots/assets'
@@ -25,9 +23,6 @@ interface IHomeDetailCardProps {
   onPress?: () => void
   showTimePlayed?: boolean
   shadow?: boolean
-  bannerTitle?: string
-  bannerSubTitle?: string
-  bannerImage?: CustomImageSource
   customStyle?: any
   customWidth?: number
   showHomeDetailsContainer?: boolean

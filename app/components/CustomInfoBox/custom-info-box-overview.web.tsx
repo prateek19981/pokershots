@@ -48,6 +48,7 @@ interface CustomInfoBoxProps {
   shouldShowInfoIcon?: boolean
   data?: any
   toolTipContainerStyle?: any
+  isTournament?: boolean
 }
 
 const InfoBoxItem = (props: InfoBoxItemInterface) => {
