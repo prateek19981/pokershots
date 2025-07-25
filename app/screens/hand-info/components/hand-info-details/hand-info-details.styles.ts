@@ -17,6 +17,48 @@ export const styles = StyleSheet.create({
     paddingBottom: 8
   } as ViewStyle,
 
+  RitIcon: {
+    height: 20,
+    width: 20
+  } as ImageStyle,
+
+  container: {
+    alignItems: 'flex-end',
+    marginTop: 8,
+    marginBottom: 8
+  },
+  buttonRow: {
+    flexDirection: 'row',
+    gap: 12,
+    marginBottom: 8
+  },
+  pill: {
+    borderWidth: 0.5,
+    borderColor: colors.palette.brown432, // Dark brown border
+    paddingHorizontal: 8,
+    paddingVertical: 4,
+    borderRadius: 8,
+    gap: 4,
+    alignItems: 'center',
+    backgroundColor: colors.palette.yellowED
+  },
+  label: {
+    fontSize: 10,
+    fontWeight: '500',
+    color: colors.palette.brown432
+  },
+  value: {
+    fontSize: 10,
+    fontWeight: '700',
+    color: colors.palette.brown432
+  },
+  subtext: {
+    color: colors.palette.grey373,
+    fontSize: 10,
+    fontWeight: '500',
+    lineHeight: 10
+  },
+
   SceneContainer: {
     flex: 1,
     backgroundColor: colors.palette.white
@@ -40,6 +82,8 @@ export const styles = StyleSheet.create({
     justifyContent: 'space-between',
     alignItems: 'center'
   } as ViewStyle,
+
+  extendedItemHeaderContainer: { height: 64 },
 
   ItemBodyContainer: {
     padding: 16

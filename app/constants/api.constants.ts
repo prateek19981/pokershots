@@ -18,7 +18,7 @@ export const API_PATH = {
   GET_TOP_HANDS: '/cashgame/v1/top-hands',
   GET_PROFIT_LOSS: '/v1/profit-loss/graph',
   GET_PROFIT_LOSS_TOURNAMENT: '/v1/tournament/profit-loss/graph',
-  GET_HANDS_HISTORY: '/cashgame/v3/handhistory',
+  GET_HANDS_HISTORY: '/cashgame/v4/handhistory',
   GET_BOTTOM_SHEET_HANDS_LIST: 'v2/sensei/analyze-tag-hands',
   TOURNAMENT_DATA: '/v2/tournament/winner-details',
   SEARCH_AND_COMPARE: '/v2/leaderboard/skill-score/search',

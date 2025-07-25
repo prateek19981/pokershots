@@ -19,6 +19,7 @@ import { CustomTouchableOpacity } from '../custom-touchable-opacity'
 import * as Clipboard from 'expo-clipboard'
 import { extractNumericValue, getMaskedHandId } from './hand-listing-card.helper'
 import { createGAEvent, GA_EVENT_NAMES } from '../../utils/ga-events'
+import { GAME_TYPE_VS_IMAGE } from '../session-listing-card/session-listing-card.constants'
 
 const copyHandIdToClipboard = async (handId: string) => {
   Clipboard.setStringAsync(handId)
@@ -49,6 +50,7 @@ interface HandListingCardProps {
     isBombPot: boolean
     isHandTagged: boolean
     profit_loss_bb: number
+    hand_features?: string[]
   }
   onItemPress?: () => void
   onHandPlayPress?: () => void
@@ -98,7 +100,8 @@ export const HandListingCard = React.memo(
       isBombPot,
       isHandTagged,
       profit_loss_bb,
-      handId
+      handId,
+      hand_features
     } = data
 
     const navigation = useNavigation<NavigationType>()
@@ -291,6 +294,23 @@ export const HandListingCard = React.memo(
       )
     }
     const HeaderComponent = (): JSX.Element | null => {
+      const isGameTypesAvailable = hand_features?.length > 0
+
+      if (isGameTypesAvailable) {
+        return (
+          <View>
+            {!isTournament && (
+              <View style={styles.TopContainer}>
+                <View style={styles.GameTypeContainer}>
+                  {hand_features.map((type, index) => (
+                    <CustomImage key={index} source={getImage(GAME_TYPE_VS_IMAGE[type])} style={styles.gameTypeIcon} />
+                  ))}
+                </View>
+              </View>
+            )}
+          </View>
+        )
+      }
       if (splashAmount || isBombPot) {
         return (
           <View style={styles.HeaderContainer}>

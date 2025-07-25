@@ -11,6 +11,7 @@ export const styles = StyleSheet.create({
       width: 1,
       height: 1
     },
+
     shadowColor: colors.palette.grey1A,
     shadowRadius: 4,
     shadowOpacity: 0.2,
@@ -149,10 +150,45 @@ export const styles = StyleSheet.create({
     marginTop: 8
   } as ViewStyle,
 
+  PnlContainerForCash: {
+    gap: 16,
+    marginTop: 8
+  } as ViewStyle,
+
+  topPnlContainerForCash: {
+    alignItems: 'center',
+    flexDirection: 'row',
+    justifyContent: 'space-between'
+  },
+
+  bottomPnlContainerForCash: {
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    flexDirection: 'row'
+  },
+
   AmountBlockContainer: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 8
+  } as ViewStyle,
+
+  EvProfitContainer: {
+    width: 134,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+    justifyContent: 'flex-start',
+    marginRight: 8
+  },
+
+  VpipBlockContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+    width: 134,
+    justifyContent: 'flex-start',
+    marginRight: 8
   } as ViewStyle,
 
   AmountSectionIcon: {

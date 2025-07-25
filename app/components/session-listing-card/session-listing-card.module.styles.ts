@@ -18,6 +18,16 @@ export const styles = StyleSheet.create({
     zIndex: -999
   } as ViewStyle,
 
+  BottomTitle: {
+    fontSize: 12,
+    lineHeight: 16,
+    fontWeight: '500',
+    color: colors.palette.gre7A7,
+    justifyContent: 'flex-start'
+  },
+
+  middleConatiner: { gap: 4 },
+
   GameFormatContainer: {
     justifyContent: 'center',
     alignItems: 'center',
@@ -30,7 +40,7 @@ export const styles = StyleSheet.create({
     position: 'absolute',
     right: 0,
     top: -20
-  }as ViewStyle,
+  } as ViewStyle,
 
   GameFormatText: {
     fontSize: 10,

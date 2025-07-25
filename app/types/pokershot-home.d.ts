@@ -12,6 +12,7 @@ export interface PlayerData {
   topHand: TopHand
   megaSplashVisible: boolean
   supremeHandVisible: boolean
+  evWinRate?: number
 }
 
 // Top hand object

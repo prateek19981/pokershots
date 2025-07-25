@@ -1,6 +1,6 @@
 import { StyleProp, TextStyle } from 'react-native'
 import { colors } from '@poker-shots/theme'
-import { LAST_CARD_BANNER, kConverter } from './cash-section/cash-section-props'
+import { LAST_CARD_BANNER } from './cash-section/cash-section-props'
 import type { TournamentData } from './cash-section/cash-section-props'
 import { PlayerData } from '@poker-shots/types'
 import { COMPONENTS } from './constants'
@@ -309,6 +309,7 @@ export enum CASH_INFO_BOX {
   SESSIONS_PLAYED = 'Sessions Played',
   TOP_HAND = 'Top Hand',
   HANDS_PLAYED = 'Hands Played',
+  EV_WIN_RATE = 'EV Win Rate',
   WIN_RATE = 'Win Rate'
 }
 
@@ -342,22 +343,7 @@ export const getCashInfoOverviewBoxDataCurrent = ({
   ]
   const middleCards = [
     {
-      type: COMPONENTS.INFO_BOX,
-      title: CASH_INFO_BOX.TOP_HAND,
-      value: data?.topHand?.player_cards,
-      width: '100%',
-      height: '45%',
-      chipContent: addPlusSign(kConverter(data?.topHand?.profit_loss), data?.topHand?.profit_loss),
-      isTopHand: true,
-      backgroundColor: colors.palette.green9B0,
-      customInfoBoxTitleStyle,
-      customInfoBoxValueStyle,
-      customInfoBoxContainerStyle,
-      toolTipKey: 'top_hand',
-      toolTipContainerStyle: { width: 220, maxHeight: 147, left: 610 }
-    },
-    {
-      type: COMPONENTS.INFO_BOX,
+      type: 'info-box',
       title: CASH_INFO_BOX.HANDS_PLAYED,
       value: data?.totalHands === '0' ? '-' : `${data?.totalHands}`,
       width: '100%',
@@ -369,7 +355,20 @@ export const getCashInfoOverviewBoxDataCurrent = ({
       customInfoBoxValueStyle,
       customInfoBoxContainerStyle,
       toolTipKey: 'hands_played',
-      toolTipContainerStyle: { width: 220, maxHeight: 147, left: 643 }
+      toolTipContainerStyle: { width: 220, maxHeight: 147, left: 610 }
+    },
+    {
+      type: 'info-box',
+      title: CASH_INFO_BOX.EV_WIN_RATE,
+      value: data?.evWinRate === 0 ? '-' : `${data?.evWinRate} BB`,
+      width: '100%',
+      height: '45%',
+      backgroundColor: colors.palette.green9B0,
+      customInfoBoxTitleStyle,
+      customInfoBoxValueStyle,
+      customInfoBoxContainerStyle,
+      toolTipKey: 'ev_win_rate',
+      toolTipContainerStyle: { width: 300, maxHeight: 250, left: 643 }
     }
   ]
   const rightCardSectionWithSupremeHand = [
@@ -442,22 +441,7 @@ export const getCashInfoOverviewBoxDataLast = ({
   ]
   const middleCardsWithMegaSplash = [
     {
-      type: COMPONENTS.INFO_BOX,
-      title: CASH_INFO_BOX.TOP_HAND,
-      value: data?.topHand?.player_cards,
-      width: '100%',
-      height: '45%',
-      chipContent: addPlusSign(kConverter(data?.topHand?.profit_loss), data?.topHand?.profit_loss),
-      isTopHand: true,
-      backgroundColor: colors.palette.green9B0,
-      customInfoBoxTitleStyle,
-      customInfoBoxValueStyle,
-      customInfoBoxContainerStyle,
-      toolTipKey: 'top_hand',
-      toolTipContainerStyle: { width: 220, maxHeight: 147, left: 615 }
-    },
-    {
-      type: COMPONENTS.INFO_BOX,
+      type: 'info-box',
       title: CASH_INFO_BOX.HANDS_PLAYED,
       value: data?.totalHands === '0' ? '-' : `${data?.totalHands}`,
       width: '100%',
@@ -469,23 +453,34 @@ export const getCashInfoOverviewBoxDataLast = ({
       customInfoBoxValueStyle,
       customInfoBoxContainerStyle,
       toolTipKey: 'hands_played',
-      toolTipContainerStyle: { width: 220, maxHeight: 147, left: 640 }
-    }
-  ]
-  const middleCardsWithoutMegaSplash = [
+      toolTipContainerStyle: { width: 220, maxHeight: 147, left: 615 }
+    },
     {
-      type: COMPONENTS.INFO_BOX,
-      title: CASH_INFO_BOX.TOP_HAND,
-      value: data?.topHand?.player_cards,
+      type: 'info-box',
+      title: CASH_INFO_BOX.EV_WIN_RATE,
+      value: data?.evWinRate === 0 ? '-' : `${data?.evWinRate} BB`,
       width: '100%',
-      height: '100%',
-      chipContent: addPlusSign(kConverter(data?.topHand?.profit_loss), data?.topHand?.profit_loss),
-      isTopHand: true,
+      height: '45%',
       backgroundColor: colors.palette.green9B0,
       customInfoBoxTitleStyle,
       customInfoBoxValueStyle,
       customInfoBoxContainerStyle,
-      toolTipKey: 'top_hand',
+      toolTipKey: 'ev_win_rate',
+      toolTipContainerStyle: { width: 300, maxHeight: 250, left: 640 }
+    }
+  ]
+  const middleCardsWithoutMegaSplash = [
+    {
+      type: 'info-box',
+      title: CASH_INFO_BOX.HANDS_PLAYED,
+      value: data?.totalHands === '0' ? '-' : `${data?.totalHands}`,
+      width: '100%',
+      height: '100%',
+      backgroundColor: colors.palette.yellowFAF,
+      customInfoBoxTitleStyle,
+      customInfoBoxValueStyle,
+      customInfoBoxContainerStyle,
+      toolTipKey: 'hands_played',
       toolTipContainerStyle: { width: 220, maxHeight: 147, left: 610 }
     }
   ]
@@ -533,19 +528,19 @@ export const getCashInfoOverviewBoxDataLast = ({
       toolTipContainerStyle: { width: 220, maxHeight: 147, left: 880 }
     },
     {
-      type: COMPONENTS.INFO_BOX,
-      title: CASH_INFO_BOX.HANDS_PLAYED,
-      value: data?.totalHands === '0' ? '-' : `${data?.totalHands}`,
+      type: 'info-box',
+      title: CASH_INFO_BOX.EV_WIN_RATE,
+      value: data?.evWinRate === 0 ? '-' : `${data?.evWinRate} BB`,
       width: '100%',
       height: '45%',
       // isDecorator: data?.totalHands === '0' ? false : true,
       isDecorator: false,
-      backgroundColor: colors.palette.yellowFAF,
+      backgroundColor: colors.palette.green9B0,
       customInfoBoxTitleStyle,
       customInfoBoxValueStyle,
       customInfoBoxContainerStyle,
-      toolTipKey: 'hands_played',
-      toolTipContainerStyle: { width: 220, maxHeight: 147, left: 910 }
+      toolTipKey: 'ev_win_rate',
+      toolTipContainerStyle: { width: 300, maxHeight: 250, left: 910 }
     }
   ]
 
@@ -575,20 +570,6 @@ export const getCashInfoBoxData = (
     toolTipContainerStyle: { width: 220, maxHeight: 147, left: 340 }
   },
   {
-    title: CASH_INFO_BOX.TOP_HAND,
-    value: data?.topHand?.player_cards,
-    width,
-    height,
-    chipContent: addPlusSign(kConverter(data?.topHand?.profit_loss), data?.topHand?.profit_loss),
-    isTopHand: true,
-    backgroundColor: colors.palette.green9B0,
-    customInfoBoxTitleStyle,
-    customInfoBoxValueStyle,
-    customInfoBoxContainerStyle,
-    toolTipKey: 'top_hand',
-    toolTipContainerStyle: { width: 220, maxHeight: 147, left: 520 }
-  },
-  {
     title: CASH_INFO_BOX.HANDS_PLAYED,
     value: data?.totalHands === '0' ? '-' : `${data?.totalHands}`,
     width,
@@ -600,7 +581,20 @@ export const getCashInfoBoxData = (
     customInfoBoxValueStyle,
     customInfoBoxContainerStyle,
     toolTipKey: 'hands_played',
-    toolTipContainerStyle: { width: 220, maxHeight: 147, left: 760 }
+    toolTipContainerStyle: { width: 220, maxHeight: 147, left: 520 }
+  },
+  {
+    title: CASH_INFO_BOX.EV_WIN_RATE,
+    value: data?.evWinRate === 0 ? '-' : `${data?.evWinRate} BB`,
+    width,
+    height,
+    isDecorator: false,
+    backgroundColor: colors.palette.green9B0,
+    customInfoBoxTitleStyle,
+    customInfoBoxValueStyle,
+    customInfoBoxContainerStyle,
+    toolTipKey: 'ev_win_rate',
+    toolTipContainerStyle: { width: 300, maxHeight: 250, left: 760 }
   },
   {
     title: CASH_INFO_BOX.WIN_RATE,

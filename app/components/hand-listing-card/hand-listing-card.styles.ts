@@ -10,6 +10,20 @@ export const makeStyles = (isDark: boolean) =>
       alignItems: 'center'
     } as ViewStyle,
 
+    TopContainer: {
+      paddingVertical: Device.horizontalScale(8),
+      paddingHorizontal: Device.horizontalScale(15),
+      position: 'relative'
+    } as ViewStyle,
+
+    GameTypeContainer: { flexDirection: 'row' },
+
+    gameTypeIcon: {
+      width: 24,
+      height: 24,
+      marginRight: 4
+    },
+
     ModalInputFocused: {
       borderColor: isDark ? colors.palette.blue111 : colors.palette.blue67
     } as ViewStyle,

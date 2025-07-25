@@ -20,6 +20,8 @@ interface summaryDetails {
   player_win_type: string
   player_won_amount: number
   profit_bb: string
+  ev_chop_details_all?: object
+  splash_details?: object
 }
 
 interface playerDetails {
