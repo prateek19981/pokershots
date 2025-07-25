@@ -84,7 +84,7 @@ interface SessionListPropType {
 
 export const SessionListingCard: FC<SessionListPropType> = (props): JSX.Element => {
   const { data, isTournament, onItemPresss } = props
-  const { vpip_value: vpip, ev_value, ev_value_bb, profit_loss, win_amount, buyin_bb, profit_loss_bb, amount_won, total_buyin } = data
+  const { vpip_value: vpip, ev_value, ev_value_bb, profit_loss, win_amount, buyin_bb, profit_loss_bb, amount_won, total_buyin } = data || {}
   const isPnlForEV = !ev_value?.includes('-')
   const isPnl = isTournament ? !profit_loss?.includes('-') : !win_amount?.includes('-')
 
