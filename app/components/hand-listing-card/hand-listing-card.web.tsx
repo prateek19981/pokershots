@@ -302,8 +302,8 @@ export const HandListingCard = React.memo(
             {!isTournament && (
               <View style={styles.TopContainer}>
                 <View style={styles.GameTypeContainer}>
-                  {hand_features.map((type) => (
-                    <CustomImage source={getImage(GAME_TYPE_VS_IMAGE[type])} style={styles.gameTypeIcon} />
+                  {hand_features.map((type, index) => (
+                    <CustomImage key={index} source={getImage(GAME_TYPE_VS_IMAGE[type])} style={styles.gameTypeIcon} />
                   ))}
                 </View>
               </View>
