@@ -469,34 +469,13 @@ export const getCashInfoOverviewBoxDataLast = ({
       toolTipContainerStyle: { width: 300, maxHeight: 250, left: 640 }
     }
   ]
-  const middleCardsWithoutMegaSplash = [
-    {
-      type: 'info-box',
-      title: CASH_INFO_BOX.HANDS_PLAYED,
-      value: data?.totalHands === '0' ? '-' : `${data?.totalHands}`,
-      width: '100%',
-      height: '100%',
-      backgroundColor: colors.palette.yellowFAF,
-      customInfoBoxTitleStyle,
-      customInfoBoxValueStyle,
-      customInfoBoxContainerStyle,
-      toolTipKey: 'hands_played',
-      toolTipContainerStyle: { width: 220, maxHeight: 147, left: 610 }
-    }
-  ]
 
   const rightCardSectionWithMegaSplash = [
     {
       type: COMPONENTS.BANNER,
-      bannertitle: LAST_CARD_BANNER.title,
-      bannerSubTitle: LAST_CARD_BANNER.subTitle,
-      bannerImage: LAST_CARD_BANNER.image,
-      showCheckoutButtonInBanner: false,
-      customBannerTitleStyle,
-      customBannerSubTitleStyle,
-      customBannerImageStyle,
       height: '45%',
-      showBanner: true
+      showBanner: true,
+      visibleBanners
     },
     {
       type: COMPONENTS.INFO_BOX,
@@ -512,41 +491,25 @@ export const getCashInfoOverviewBoxDataLast = ({
       toolTipContainerStyle: { width: 220, maxHeight: 147, left: 880 }
     }
   ]
-
   const rightCardSectionWithoutMegaSplash = [
     {
       type: COMPONENTS.INFO_BOX,
       title: CASH_INFO_BOX.WIN_RATE,
       value: typeof data?.winRate === 'number' && data?.winRate !== 0 ? `${Math.round(data?.winRate)} BB` : '-',
       width: '100%',
-      height: '45%',
+      height: '100%',
       backgroundColor: colors.palette.redFFC,
       customInfoBoxTitleStyle,
       customInfoBoxValueStyle,
       customInfoBoxContainerStyle,
       toolTipKey: 'win_rate',
       toolTipContainerStyle: { width: 220, maxHeight: 147, left: 880 }
-    },
-    {
-      type: 'info-box',
-      title: CASH_INFO_BOX.EV_WIN_RATE,
-      value: data?.evWinRate === 0 ? '-' : `${data?.evWinRate} BB`,
-      width: '100%',
-      height: '45%',
-      // isDecorator: data?.totalHands === '0' ? false : true,
-      isDecorator: false,
-      backgroundColor: colors.palette.green9B0,
-      customInfoBoxTitleStyle,
-      customInfoBoxValueStyle,
-      customInfoBoxContainerStyle,
-      toolTipKey: 'ev_win_rate',
-      toolTipContainerStyle: { width: 300, maxHeight: 250, left: 910 }
     }
   ]
 
   return visibleBanners?.length > 0
     ? [supremeCard, middleCardsWithMegaSplash, rightCardSectionWithMegaSplash]
-    : [supremeCard, middleCardsWithoutMegaSplash, rightCardSectionWithoutMegaSplash]
+    : [supremeCard, middleCardsWithMegaSplash, rightCardSectionWithoutMegaSplash]
 }
 
 export const getCashInfoBoxData = (

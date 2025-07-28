@@ -170,7 +170,8 @@ export const HomeDetailCard: React.FC<IHomeDetailCardProps> = ({
                 const { title: bannerTitleCashGames, image: imageCashGames = '' } = bannerDataCashGames || {}
                 const { image: imageTournament, title: bannerTitleTournament } = bannerDataTournaments || {}
                 const bannerImage = getBannerImage(isTournament, imageTournament, imageCashGames)
-                const shouldPassCustomStyle = banner === BANNER_TYPES.TOP_HAND || isTournament
+                const isCurrentBannerTopHand = banner === BANNER_TYPES.TOP_HAND || isTournament
+                const isCurrentBannerSplash = banner === BANNER_TYPES.MEGA_SPLASH
                 const currentBannerPostionTitle = getCurrentBannerPostionTitle(banner)
                 const tournamentSubTitle = data?.bannerData?.[banner]?.tournament_name || ''
                 const position = getPosition(banner, data)
@@ -188,7 +189,7 @@ export const HomeDetailCard: React.FC<IHomeDetailCardProps> = ({
                       tournamentSubTitle={tournamentSubTitle}
                       position={position}
                       showCheckoutButtonInBanner={showCheckoutButtonInBanner}
-                      customBannerImageStyle={shouldPassCustomStyle && styles.topHand}
+                      customBannerImageStyle={isCurrentBannerTopHand ? styles.topHand : isCurrentBannerSplash ? styles.megaSplash : ''}
                       onPressBanner={handleBannerPress}
                       currentIndex={currentBannerIndex}
                       totalBanners={visibleBanners.length}

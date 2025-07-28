@@ -10,5 +10,6 @@ export const SESSIONS = {
 
 export const BANNER_TYPES = {
   TOP_HAND: 'top_hand',
-  BEST_RANK_TOUR: 'best_ranked_tournament'
+  BEST_RANK_TOUR: 'best_ranked_tournament',
+  MEGA_SPLASH: 'mega_splash'
 }
