@@ -15,6 +15,10 @@ export const styles = StyleSheet.create({
     paddingRight: 32
   },
 
+  contentContainerStyle: { paddingBottom: 150 },
+
+  contentContainerStyleForWeb: { flex: 1, height: '100%' },
+
   TournamentBannerImage: {
     width: 90,
     height: 90,

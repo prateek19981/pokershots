@@ -4,6 +4,17 @@ export const BANNERS = {
   TOP_HAND: 'top_hand'
 }
 
+export const DATE_FILTER = {
+  TODAY: 'Today'
+}
+
+export const THROTTLE_TIME = 16
+
+export const EMPTY_STATES = {
+  CASH_EMPTY: 'cash_empty',
+  TOURNAMENT_EMPTY: 'tournament_empty'
+}
+
 export const BANNER_DATA_CASH_GAMES = {
   [BANNERS.SUPREME_HAND]: {
     title: 'Supreme Hand',

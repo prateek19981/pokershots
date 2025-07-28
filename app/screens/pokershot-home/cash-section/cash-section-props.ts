@@ -56,3 +56,11 @@ export interface TournamentData {
 export interface TournamentOverviewResponse {
   data: TournamentData[]
 }
+
+export interface CashComponentSectionComponentProps {
+  sections: any[]
+  isTournament: boolean
+  scrollY: any
+  onScrollStart: () => void
+  onScrollEnd: (lastScrollPosition) => void
+}

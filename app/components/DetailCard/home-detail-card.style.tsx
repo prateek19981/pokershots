@@ -68,6 +68,8 @@ export const makeStyles = (shadow) =>
       paddingBottom: 3
     },
 
+    toolTipContainerStyle: { width: 220, maxHeight: 147 },
+
     ChildBox: {
       marginTop: 8
     } as ViewStyle,

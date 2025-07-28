@@ -1,59 +1,63 @@
 import { BANNER_DATA_CASH_GAMES, BANNER_DATA_TOURNAMENTS } from '../../screens/pokershot-home/cash-section/cash-section.constants'
 import { COMPONENTS } from '../../screens/pokershot-home/constants'
+import { BANNER_TYPES } from '../DetailCard/home-detail-card.constants'
 
 export const getBannerTitle = ({ item, currentBannerIndex, isTournament }) => {
-  const isVisibleBannersAvailable = item?.visibleBanners?.length > 0
-  if (isVisibleBannersAvailable) {
-    return isTournament
-      ? BANNER_DATA_TOURNAMENTS[item?.visibleBanners?.[currentBannerIndex]]?.title
-      : BANNER_DATA_CASH_GAMES[item?.visibleBanners?.[currentBannerIndex]]?.title
-  }
+  const banners = item?.visibleBanners
+  const isDataInvalid = banners.length === 0 || currentBannerIndex >= banners.length
+  if (isDataInvalid) return undefined
+  const key = banners[currentBannerIndex]
+  return isTournament ? BANNER_DATA_TOURNAMENTS[key]?.title : BANNER_DATA_CASH_GAMES[key]?.title
 }
 
 export const getBannerImage = ({ item, currentBannerIndex, isTournament }) => {
-  const isVisibleBannersAvailable = item?.visibleBanners?.length > 0
-  if (isVisibleBannersAvailable) {
-    return isTournament
-      ? BANNER_DATA_TOURNAMENTS[item?.visibleBanners?.[currentBannerIndex]]?.image
-      : BANNER_DATA_CASH_GAMES[item?.visibleBanners?.[currentBannerIndex]]?.image
-  }
+  const banners = item?.visibleBanners
+  const isDataInvalid = banners.length === 0 || currentBannerIndex >= banners.length
+  if (isDataInvalid) return undefined
+  const key = banners[currentBannerIndex]
+  return isTournament ? BANNER_DATA_TOURNAMENTS[key]?.image : BANNER_DATA_CASH_GAMES[key]?.image
 }
 
 export const getIsCurrentBannerTopHand = ({ item, currentBannerIndex }) => {
-  const isVisibleBannersAvailable = item?.visibleBanners?.length > 0
-  if (isVisibleBannersAvailable) {
-    return item?.visibleBanners[currentBannerIndex] === 'top_hand'
-  }
+  const banners = item?.visibleBanners
+  const isDataInvalid = banners.length === 0 || currentBannerIndex >= banners.length
+  if (isDataInvalid) return false
+  return banners[currentBannerIndex] === BANNER_TYPES.TOP_HAND
 }
 
 export const getBannerPosition = ({ data, item, currentBannerIndex }) => {
-  const isVisibleBannersAvailable = item?.visibleBanners?.length > 0
-  if (isVisibleBannersAvailable) {
-    return item?.visibleBanners[currentBannerIndex] !== 'best_ranked_tournament'
-      ? data?.bannerData?.[item?.visibleBanners?.[currentBannerIndex]]?.amount_won
-      : data?.bannerData?.[item?.visibleBanners?.[currentBannerIndex]]?.rank
-  }
+  const banners = item?.visibleBanners
+  const isDataInvalid = banners.length === 0 || currentBannerIndex >= banners.length
+  if (isDataInvalid) return undefined
+  const key = banners[currentBannerIndex]
+  const bannerData = data?.bannerData?.[key]
+  if (!bannerData) return undefined
+  return key !== BANNER_TYPES.BEST_RANK_TOUR ? bannerData.amount_won : bannerData.rank
 }
 
 export const getBannerSubtitle = ({ data, item, currentBannerIndex }) => {
-  const isVisibleBannersAvailable = item?.visibleBanners?.length > 0
-  if (isVisibleBannersAvailable) {
-    return data?.bannerData?.[item?.visibleBanners?.[currentBannerIndex]]?.tournament_name || ''
-  }
+  const banners = item?.visibleBanners
+  const isDataInvalid = banners.length === 0 || currentBannerIndex >= banners.length
+  if (isDataInvalid) return ''
+  const key = banners[currentBannerIndex]
+  return data?.bannerData?.[key]?.tournament_name || ''
 }
 
 export const getCurrentBannerPositionTitle = ({ item, currentBannerIndex }) => {
-  const isVisibleBannersAvailable = item?.visibleBanners?.length > 0
-  if (isVisibleBannersAvailable) {
-    return item?.visibleBanners?.[currentBannerIndex] === 'best_ranked_tournament' ? 'Rank:' : 'Win:'
-  }
+  const banners = item?.visibleBanners
+  const isDataInvalid = !Array.isArray(banners) || banners.length === 0 || currentBannerIndex >= banners.length
+  if (isDataInvalid) return ''
+  const key = banners[currentBannerIndex]
+  return key === BANNER_TYPES.BEST_RANK_TOUR ? 'Rank:' : 'Win:'
 }
 
 export const getTotalBanners = (infoBoxes) => {
+  if (!Array.isArray(infoBoxes)) return 0
   for (const column of infoBoxes) {
+    if (!Array.isArray(column)) continue
     for (const item of column) {
-      if (item.type === COMPONENTS.BANNER && item.visibleBanners) {
-        return item?.visibleBanners?.length
+      if (item?.type === COMPONENTS.BANNER && Array.isArray(item?.visibleBanners)) {
+        return item.visibleBanners.length
       }
     }
   }
