@@ -78,10 +78,8 @@ const HandRecord = ({
             <View style={styles.ActionTextContainer}>
               <Text style={styles.ActionText}>{player_position}</Text>
             </View>
-            {shouldShowSpashTag ? (
-              <CustomImage source={getImage('splash_tag')} contentFit={'contain'} style={styles.SplashTagIcon} />
-            ) : null}
-            {shouldShowEvCashoutTag ? <CustomImage source={getImage('ev_tag')} contentFit={'contain'} style={styles.EVTagIcon} /> : null}
+            {shouldShowSpashTag && <CustomImage source={getImage('splash_tag')} contentFit={'contain'} style={styles.SplashTagIcon} />}
+            {shouldShowEvCashoutTag && <CustomImage source={getImage('ev_tag')} contentFit={'contain'} style={styles.EVTagIcon} />}
           </View>
           <CustomTouchableOpacity disabled={!(player_user_id && player_username)}>
             <Text style={styles.HeaderText}>{player_username}</Text>
@@ -113,7 +111,7 @@ const HandRecord = ({
           backCardType={backCardType}
           holeCards={holeCards}
         />
-        {shouldShowSpashTag ? (
+        {shouldShowSpashTag && (
           <View style={styles.container}>
             {/* Splash */}
             <View style={styles.leftsection}>
@@ -132,7 +130,7 @@ const HandRecord = ({
               <Text style={styles.label}>Pot</Text>
             </View>
           </View>
-        ) : null}
+        )}
       </View>
       {shouldShowEvCashoutData && isEVDataAvailable && (
         <View style={styles.card}>

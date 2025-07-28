@@ -7,7 +7,6 @@ import {
   getBannerSubtitle,
   getBannerTitle,
   getCurrentBannerPositionTitle,
-  getIsCurrentBannerSplash,
   getIsCurrentBannerTopHand
 } from '../custom-info-box-overview.helpers'
 import { getImage } from '@poker-shots/assets'
@@ -42,7 +41,6 @@ export const RenderItem = ({
     const bannerTitle = getBannerTitle({ item, currentBannerIndex, isTournament })
     const bannerImage = getBannerImage({ item, currentBannerIndex, isTournament })
     const isCurrentBannerTopHand = getIsCurrentBannerTopHand({ item, currentBannerIndex })
-    const isCurrentBannerSplash = getIsCurrentBannerSplash({ item, currentBannerIndex })
     const position = getBannerPosition({ data, item, currentBannerIndex })
     const currentBannerPositionTitle = getCurrentBannerPositionTitle({ item, currentBannerIndex })
     const bannerSubTitle = getBannerSubtitle({ data, item, currentBannerIndex })
@@ -52,13 +50,7 @@ export const RenderItem = ({
         bannerTitle={bannerTitle}
         bannerImage={getImage(bannerImage)}
         onPressBanner={() => onPressBanner?.(item?.visibleBanners[currentBannerIndex])}
-        customBannerImageStyle={
-          isCurrentBannerTopHand
-            ? webStyles.customBannerImageStyleWeb
-            : isCurrentBannerSplash
-            ? webStyles.customBannerImageStyleForSplashWeb
-            : ''
-        }
+        customBannerImageStyle={isCurrentBannerTopHand ? webStyles.customBannerImageStyleWeb : ''}
         currentIndex={currentBannerIndex}
         totalBanners={item?.visibleBanners.length}
         onPrevBanner={handlePrevBanner}
