@@ -25,6 +25,13 @@ export const getIsCurrentBannerTopHand = ({ item, currentBannerIndex }) => {
   return banners[currentBannerIndex] === BANNER_TYPES.TOP_HAND
 }
 
+export const getIsCurrentBannerSplash = ({ item, currentBannerIndex }) => {
+  const banners = item?.visibleBanners
+  const isDataInvalid = banners.length === 0 || currentBannerIndex >= banners.length
+  if (isDataInvalid) return false
+  return banners[currentBannerIndex] === BANNER_TYPES.MEGA_SPLASH
+}
+
 export const getBannerPosition = ({ data, item, currentBannerIndex }) => {
   const banners = item?.visibleBanners
   const isDataInvalid = banners.length === 0 || currentBannerIndex >= banners.length

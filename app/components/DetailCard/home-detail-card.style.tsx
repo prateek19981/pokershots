@@ -57,6 +57,8 @@ export const makeStyles = (shadow) =>
 
     topHand: { width: 82, height: 82 },
 
+    megaSplash: { width: 78, height: 72 },
+
     TimePlayed: {
       fontSize: 24,
       fontWeight: '800'
