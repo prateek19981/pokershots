@@ -51,7 +51,7 @@ export const TournamentContent: React.FC<Props> = ({
           <PaginationDots totalBanners={totalBanners} currentIndex={currentIndex} />
         </View>
         <View style={styles.rightBottomContainer}>
-          {bannerImage && <CustomImage source={bannerImage} style={[styles.tournamentBannerImage, customBannerImageStyle]} />}
+          {bannerImage && <CustomImage source={bannerImage} style={[styles.tournamentBannerImageWeb, customBannerImageStyle]} />}
           <View style={styles.topArrowContainer}>
             <CustomTouchableOpacity
               style={[styles.arrowContainer, { opacity: currentIndex === 0 ? 0.5 : 1 }]}

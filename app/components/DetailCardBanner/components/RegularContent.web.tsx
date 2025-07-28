@@ -47,7 +47,7 @@ export const RegularContent: React.FC<Props> = ({
       <PaginationDots totalBanners={totalBanners} currentIndex={currentIndex} />
     </View>
     <View>
-      <CustomImage source={bannerImage} style={[styles.BannerImage, customBannerImageStyle]} />
+      <CustomImage source={bannerImage} style={[styles.BannerImageWeb, customBannerImageStyle]} />
       <View style={styles.topArrowContainer}>
         <CustomTouchableOpacity
           style={[styles.arrowContainer, { opacity: currentIndex === 0 ? 0.5 : 1 }]}

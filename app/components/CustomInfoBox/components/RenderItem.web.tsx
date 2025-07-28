@@ -50,7 +50,7 @@ export const RenderItem = ({
         bannerTitle={bannerTitle}
         bannerImage={getImage(bannerImage)}
         onPressBanner={() => onPressBanner?.(item?.visibleBanners[currentBannerIndex])}
-        customBannerImageStyle={isCurrentBannerTopHand ? webStyles.customBannerImageStyle : ''}
+        customBannerImageStyle={isCurrentBannerTopHand ? webStyles.customBannerImageStyleWeb : ''}
         currentIndex={currentBannerIndex}
         totalBanners={item?.visibleBanners.length}
         onPrevBanner={handlePrevBanner}

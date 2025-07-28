@@ -4,11 +4,8 @@ import { Device } from '../../utils/device'
 
 export const styles = StyleSheet.create({
   BannerContainer: {
-    height: '100%',
-    width: '100%',
     backgroundColor: colors.palette.orange215,
-    borderRadius: 16,
-    marginTop: 12
+    borderRadius: 16
   } as ViewStyle,
 
   topArrowContainer: { flexDirection: 'row', gap: 16, justifyContent: 'center' },
@@ -35,17 +32,12 @@ export const styles = StyleSheet.create({
   arrowContainer: {
     width: 16,
     height: 16,
-    backgroundColor: '#FFFFFF',
+    backgroundColor: colors.palette.white,
     borderRadius: 16,
     justifyContent: 'center',
     alignItems: 'center',
-    shadowColor: '#000',
-    shadowOffset: {
-      width: 0,
-      height: 2
-    },
-    shadowOpacity: 0.25,
-    shadowRadius: 3.84,
+    borderColor: colors.palette.greyE9E,
+    borderWidth: 0.5,
     elevation: 5,
     zIndex: 10
   },
@@ -57,9 +49,9 @@ export const styles = StyleSheet.create({
   rightArrow: {
     right: 8
   },
-  bottomContainer: { flexDirection: 'row' },
+  bottomContainer: { flexDirection: 'row', gap: 16 },
   leftBottomContainer: { justifyContent: 'space-between' },
-  rightBottomContainer: { marginLeft: 0 },
+  rightBottomContainer: { marginLeft: 0, marginTop: 32 },
   bannerPaginationContainer: {
     flexDirection: 'row',
     justifyContent: 'center',
@@ -90,8 +82,9 @@ export const styles = StyleSheet.create({
     position: 'absolute',
     top: 0,
     right: 0,
-    width: 100,
-    height: '100%'
+    width: 70,
+    height: 32,
+    borderTopRightRadius: 16
   } as ImageStyle,
 
   BannerContent: {
@@ -153,14 +146,25 @@ export const styles = StyleSheet.create({
   } as TextStyle,
 
   BannerImage: {
-    height: 82,
+    height: 100,
     width: 115,
     marginRight: 16
+  } as ImageStyle,
+
+  BannerImageWeb: {
+    height: 80,
+    width: 108,
+    marginRight: 32
   } as ImageStyle,
 
   tournamentBannerImage: {
     height: 112,
     width: 115
+  } as ImageStyle,
+
+  tournamentBannerImageWeb: {
+    height: 82,
+    width: 82
   } as ImageStyle,
 
   ButtonText: {
@@ -171,11 +175,11 @@ export const styles = StyleSheet.create({
     fontFamily: fonts.normal
   },
   tournamentPrizeContainer: {
-    backgroundColor: '#0000000A', // Light grayish background like in image
-    borderRadius: 24, // Pill shape
-    paddingVertical: 6,
-    marginTop: 4,
-    marginBottom: 8,
+    backgroundColor: '#0000000A',
+    borderRadius: 24,
+    padding: 8,
+    marginTop: 8,
+    marginBottom: 16,
     paddingHorizontal: 12,
     alignSelf: 'flex-start'
   },

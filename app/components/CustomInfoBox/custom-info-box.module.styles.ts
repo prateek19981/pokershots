@@ -19,6 +19,8 @@ export const webStyles = StyleSheet.create({
 
   customBannerImageStyle: { width: 82, height: 82 },
 
+  customBannerImageStyleWeb: { width: 68, height: 80 },
+
   InfoView: {
     width: 160,
     height: 'auto',
