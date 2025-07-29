@@ -31,7 +31,6 @@ export class GetAnalyzedTaggedHands implements BaseApiHandler {
           playerCards: transformCardMapping(item?.player_cards) || [],
           tableCards: transformCardMapping(item?.community_cards) || [],
           tableRitCards: transformCardMapping(item?.community_cards_rit) || [],
-          tableRit2Cards: transformCardMapping(item?.community_cards_rit2) || [],
           doubleBoardCards: transformCardMapping(item?.community_cards_doubleboard) || [],
           winLoss: item?.profit_loss || 0,
           bigBlind: item?.big_blind || 0,

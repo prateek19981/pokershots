@@ -110,11 +110,6 @@ const TopScoresCashComponent: React.FunctionComponent<ITopScoresCashProps> = (pr
           const mappedValue = valueMap[value] || value.toUpperCase()
           return `${mappedValue}${suit[0].toUpperCase()}`
         }),
-        tableCardsRIT2: item?.community_cards_rit2.map((card) => {
-          const [suit, value] = card.split('_')
-          const mappedValue = valueMap[value] || value.toUpperCase()
-          return `${mappedValue}${suit[0].toUpperCase()}`
-        }),
         win: item.win,
         winResultType: item.win_type_rit || [],
         winType: item.win_type || ''
@@ -237,20 +232,22 @@ const TopScoresCashComponent: React.FunctionComponent<ITopScoresCashProps> = (pr
           <CustomFastText style={[styles.ScoreTitle, styles.ScoreSubText]}>(Last 3 Months)</CustomFastText>
         </Text>
       </View>
-      {isCareerDataLoading ? (
-        <Loader />
-      ) : (
-        <CustomFlashList
-          data={formattedData || []}
-          renderItem={renderItem}
-          estimatedItemSize={ITEM_HEIGHT}
-          keyExtractor={(item) => `${String(item.date)}-${item.bigBlind}-${item.win}-${String(item.playerCards)}`}
-          containerStyle={styles.ListContainer}
-          contentContainerStyle={styles.FlashListContentContainer}
-          emptyListMessage={'No top scores available'}
-          emptyListImage={getImage('noLeaderboards')}
-        />
-      )}
+      {isCareerDataLoading
+        ? (
+          <Loader />
+        )
+        : (
+          <CustomFlashList
+            data={formattedData || []}
+            renderItem={renderItem}
+            estimatedItemSize={ITEM_HEIGHT}
+            keyExtractor={(item) => `${String(item.date)}-${item.bigBlind}-${item.win}-${String(item.playerCards)}`}
+            containerStyle={styles.ListContainer}
+            contentContainerStyle={styles.FlashListContentContainer}
+            emptyListMessage={'No top scores available'}
+            emptyListImage={getImage('noLeaderboards')}
+          />
+        )}
     </View>
   )
 }

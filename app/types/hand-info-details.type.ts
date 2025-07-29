@@ -5,7 +5,6 @@ export interface HandInfoDetailsResponse {
 interface HandInfoData {
   community_cards: string[]
   community_cards_rit: string[]
-  community_cards_rit2: string[]
   rit_game: number
   hand_id: string
   big_blind: number
