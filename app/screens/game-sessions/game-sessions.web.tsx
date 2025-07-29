@@ -366,7 +366,9 @@ export const GameSessions: React.FC<IGameSessions> = ({ route }) => {
   const renderItemSeperator = (): React.ReactElement => <View style={styles.ItemSeperatorWeb} />
   const gameSessionData = useMemo(() => {
     if (isTournament) {
-      return tournamentSessionsList?.pages?.flatMap((page) => page?.records) || []
+      const tournamentSessionsListData = tournamentSessionsList?.pages?.flatMap((page) => page?.records) || []
+      const updatedTournamentSessionsListData = tournamentSessionsListData?.length > 0 ? tournamentSessionsListData : [undefined]
+      return updatedTournamentSessionsListData
     }
     return gameSessionsList?.pages?.flatMap((page) => page?.records) || []
   }, [isTournament, tournamentSessionsList, gameSessionsList])
