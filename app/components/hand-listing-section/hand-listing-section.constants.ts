@@ -1,19 +1,19 @@
 export const HAND_LISTING_SECTION_HEADER_COLUMNS = [
   {
     label: 'My Cards',
-    key: 'myCards'
+    key: 'my-cards'
   },
   {
     label: 'Board Cards',
-    key: 'boardCards'
+    key: 'board-cards'
   },
   {
     label: 'P&L',
-    key: 'pl'
+    key: 'pl-bb'
   },
   {
     label: 'Game Type',
-    key: 'gameType'
+    key: 'game-type'
   },
   {
     label: 'Duration',
@@ -24,15 +24,15 @@ export const HAND_LISTING_SECTION_HEADER_COLUMNS = [
 export const HAND_LISTING_SECTION_TOURNAMENT_HEADER_COLUMNS = [
   {
     label: 'My Cards',
-    key: 'myCards'
+    key: 'my-cards'
   },
   {
     label: 'Board Cards',
-    key: 'boardCards'
+    key: 'board-cards'
   },
   {
     label: 'P&L',
-    key: 'pl'
+    key: 'pl-bb'
   },
   {
     label: 'Duration',

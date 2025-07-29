@@ -2,9 +2,9 @@ import React, { useCallback, useEffect, useState } from 'react'
 import { ActivityIndicator, Text, View } from 'react-native'
 import { styles } from './hand-info-header.module.styles'
 import { OverlapCardHolder } from '../overlap-card-holder'
-import { BOOKMARK_ICON, BOOKMARKED_ICON, CARD_DIMENSIONS, HAND_HISTORY_HIT_SLOP, SESSION_LISTING_PLAY_ICON } from '../hand-listing-item/hand-listing.constants'
+import { BOOKMARK_ICON, BOOKMARKED_ICON, CARD_DIMENSIONS, HAND_HISTORY_HIT_SLOP, SESSION_LISTING_PLAY_ICON, TOURNAMENT, ZOOMPOKER } from '../hand-listing-item/hand-listing.constants'
 import { VerticalItemInfo } from '../vertical-item-info'
-import IconComponent from '../hand-listing-item/icon-component/icon-component'
+import ProfitLossIconComponent from '../hand-listing-item/profit-loss-icon-component/profit-loss-icon-component'
 import { Api, convertNumberToCommasKLC } from '@poker-shots/services'
 import { colors } from '@poker-shots/theme'
 import { CustomImage } from '../custom-image'
@@ -12,25 +12,29 @@ import { GAME_TYPE_VS_IMAGE } from '../session-listing-card/session-listing-card
 import { extractNumericValue } from '../hand-listing-card/hand-listing-card.helper'
 import { getImage } from '@poker-shots/assets'
 import { CustomTouchableOpacity } from '../custom-touchable-opacity'
-import { HandInfoHeaderProps } from './hand-info-header.types'
+import { HandInfoHeaderProps } from './hand-info-header.props'
 import { useQuery } from '@tanstack/react-query'
+import { getCurrentTimeStamp } from '../../utils/common'
 
-const HandInfoHeader = (props: HandInfoHeaderProps) => {
+export const HandInfoHeader = React.memo((props: HandInfoHeaderProps) => {
   const { handData, selectedGameType, onBookmarkClick, isTagBookmarked } = props
 
   const { playerCards, tableCards, doubleBoardCards, tableRitCards, winLoss, profit_loss_bb, hand_features, startDateTime, isHandTagged, handId, sessionId } = handData || {}
 
-  const [fetchingReplayerData, setFetchingReplayerData] = useState(false)
-  const [requestTimestamp, setRequestTimestamp] = useState(0)
-  const [replayerData, setReplayerData] = useState({})
+  const [fetchingReplayerData, setFetchingReplayerData] = useState<boolean>(false)
+  const [requestTimestamp, setRequestTimestamp] = useState<number>(0)
+  const [replayerData, setReplayerData] = useState<any>({})
 
   const fetchHandReplayerData = async () => {
     const result = await Api.getReplayerInfo({
       hand_id: handId,
-      game_type: selectedGameType === 'tournament' ? 'tournament' : 'zoompoker',
+      game_type: selectedGameType === TOURNAMENT ? TOURNAMENT : ZOOMPOKER,
       session_id: sessionId
     })
-    setReplayerData(result?.msg)
+
+    const { msg } = result || {}
+
+    setReplayerData(msg)
     return result
   }
 
@@ -42,12 +46,11 @@ const HandInfoHeader = (props: HandInfoHeaderProps) => {
 
   const onHandPlayPressed = useCallback(() => {
     setFetchingReplayerData(true)
-    setRequestTimestamp(Date.now())
+    setRequestTimestamp(getCurrentTimeStamp())
   }, [])
 
   useEffect(() => {
     if (Object.keys(replayerData || {}).length) {
-      // send event to desktop for replayer request
       window.parent?.postMessage({
         type: 'OPEN_EXT_WINDOW',
         eventName: 'OPEN_HAND_REPLAYER',
@@ -67,11 +70,18 @@ const HandInfoHeader = (props: HandInfoHeaderProps) => {
     }
   }, [errorInHandReplayerData])
 
-  const updatedWinLoss = winLoss ? extractNumericValue(winLoss) : 0
+  const updatedWinLoss = extractNumericValue(winLoss)
   const isWinning = updatedWinLoss > 0
   const isWinningAmountZero = updatedWinLoss === 0
   const isGameTypesAvailable = hand_features && hand_features.length > 0
-  const tagMarkedIcon = (isHandTagged || isTagBookmarked) ? BOOKMARKED_ICON : BOOKMARK_ICON
+  const isBookmarked = isHandTagged || isTagBookmarked
+  const tagMarkedIcon = isBookmarked ? BOOKMARKED_ICON : BOOKMARK_ICON
+  const profitInfo = `${convertNumberToCommasKLC(winLoss, true)}`
+  const profitLossBb = `${profit_loss_bb}BB`
+  const profitColor = isWinningAmountZero ? colors.palette.black212 : isWinning ? colors.palette.green0F : colors.palette.redD5
+  const profitLabelStyle = isWinningAmountZero ? styles.ZeroLabel : isWinning ? styles.ProfitLabel : styles.LossLabel
+
+  const renderProfitLossIcon = useCallback(() => <ProfitLossIconComponent isWinningAmountZero={isWinningAmountZero} isWinning={isWinning} />, [isWinningAmountZero, isWinning])
 
   return (
     <View style={styles.container}>
@@ -110,11 +120,11 @@ const HandInfoHeader = (props: HandInfoHeaderProps) => {
       </View>
       <View style={styles.handDataItem}>
         <VerticalItemInfo
-          icon={<IconComponent isWinningAmountZero={isWinningAmountZero} isWinning={isWinning} />}
-          information={`${convertNumberToCommasKLC(winLoss, true)}`}
-          label={`(${profit_loss_bb}BB)`}
-          primaryColor={isWinningAmountZero ? colors.palette.black212 : isWinning ? colors.palette.green0F : colors.palette.redD5}
-          labelStyle={isWinningAmountZero ? styles.ZeroLabel : isWinning ? styles.ProfitLabel : styles.LossLabel}
+          icon={renderProfitLossIcon()}
+          information={profitInfo}
+          label={profitLossBb}
+          primaryColor={profitColor}
+          labelStyle={profitLabelStyle}
         />
       </View>
       {isGameTypesAvailable && <View style={styles.handDataItem}>
@@ -143,6 +153,4 @@ const HandInfoHeader = (props: HandInfoHeaderProps) => {
       </View>
     </View>
   )
-}
-
-export default React.memo(HandInfoHeader)
+})

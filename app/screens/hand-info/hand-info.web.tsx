@@ -6,7 +6,6 @@ import { Api, AppConfig } from '@poker-shots/services'
 import { useQuery } from '@tanstack/react-query'
 import { HandInfoDetailsResponse } from '../../types/hand-info-details.type'
 import WebHeader from '../../components/web-header'
-import HandInfoHeader from '../../components/hand-info-header/hand-info-header'
 import { HandInfoDetails, HandInfoSummary } from './components'
 import { createGAEvent, GA_EVENT_NAMES } from '../../utils/ga-events'
 import * as Clipboard from 'expo-clipboard'
@@ -16,6 +15,7 @@ import { SenseiLauncher } from './components/sensei-launcher/sensei-launcher.web
 import WebModal from '../../components/web-modal'
 import { HandTaggingModal } from '../../components/hand-listing-card/hand-tagging-modal/hand-listing-modal.web'
 import { TagCreationErrorModal } from '../../components/hand-listing-card/tag-creation-error-modal/tag-creation-error-modal.web'
+import { HandInfoHeader } from '../../components/hand-info-header'
 
 interface IHandInfo {
   route?: {

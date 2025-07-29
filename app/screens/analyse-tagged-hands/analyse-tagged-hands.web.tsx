@@ -315,16 +315,19 @@ export const AnalyseTaggedHands = (props) => {
     <SortingHeader totalHands={totalHands} selectedSortCategory={selectedSortCategory} onSortChange={updateSelectedSortCategory} />
   ), [totalHands, selectedSortCategory, updateSelectedSortCategory])
 
+  const emptyComponentMinHeight = useMemo(() =>
+    screenHeight -
+    (200 + // filter bar height
+      (activeTab !== ANALYSED_TAG_HAND_TABS.RIVAL_HANDS ? 100 : 0) + // info box
+      100) // estimated margin/padding, SortingHeader etc.
+  , [activeTab])
+
   const renderEmptyComponent = useCallback(() => isHandsLoading ?
     null :
     (
       <View
         style={{
-          minHeight:
-          screenHeight -
-          (200 + // filter bar height
-            (activeTab !== ANALYSED_TAG_HAND_TABS.RIVAL_HANDS ? 100 : 0) + // info box
-            100), // estimated margin/padding, SortingHeader etc.
+          minHeight: emptyComponentMinHeight,
           justifyContent: 'center',
           alignItems: 'center',
           paddingBottom: 16,

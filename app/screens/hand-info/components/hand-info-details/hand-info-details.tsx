@@ -89,6 +89,7 @@ const DetailItem = (props): JSX.Element => {
   const filteredTableCards = newTableCards?.filter((card) => card !== 'folded')
   const totalSplashAmount = handSplashData?.splash_drop_amount
   const numberOfUsers = handSplashData?.no_users_receiving_shared_bonus
+  const isNotPreFlop = tableCards?.length && type !== 'Pre-Flop'
 
   const HeaderComponent = (): JSX.Element => {
     const shouldShowRitIcon = playerActionRit?.length > 0 && type !== 'Pre-Flop'
@@ -121,7 +122,7 @@ const DetailItem = (props): JSX.Element => {
           <Text style={styles.ItemHeaderText}>{type}</Text>
           {shouldShowRitIcon && <CustomImage source={ritIcon} contentFit={'contain'} style={styles.RitIcon} />}
         </View>
-        {tableCards?.length && type !== 'Pre-Flop'
+        {isNotPreFlop
           ? (
             <OverlapCardHolder
               cards={[transformCardMapping(filteredTableCards), doubleBoardCards?.slice(0, filteredTableCards?.length)]}

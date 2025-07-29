@@ -29,3 +29,5 @@ export const openCareerPageForWeb = ({userId}) => window.parent?.postMessage(
   },
   '*'
 )
+
+export const getCurrentTimeStamp = (): number => Date.now()

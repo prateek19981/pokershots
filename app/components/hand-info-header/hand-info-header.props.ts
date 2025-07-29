@@ -1,4 +1,4 @@
-import { HandData } from '../hand-listing-item/hand-listing-item.types'
+import { HandData } from '../hand-listing-item/hand-listing-item.props'
 
 export interface HandInfoHeaderProps {
   handData: HandData

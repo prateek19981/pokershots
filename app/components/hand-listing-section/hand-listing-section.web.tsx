@@ -1,9 +1,9 @@
 import React, { useCallback, useMemo } from 'react'
 import { FlatList, ScrollView, Text, View } from 'react-native'
 import { styles } from './hand-listing-section.module.styles'
-import { HandListingSectionProps, HandRecord } from './hand-listing-section.types'
+import { HandListingSectionProps, HandRecord } from './hand-listing-section.props'
 import { HAND_LISTING_SECTION_HEADER_COLUMNS, HAND_LISTING_SECTION_TOURNAMENT_HEADER_COLUMNS, HAND_SESSION_ITEM_HEIGHT } from './hand-listing-section.constants'
-import HandListingItem from '../hand-listing-item/hand-listing-item.web'
+import { HandListingItem } from '../hand-listing-item'
 import { transformHandData } from './hand-listing-section.utils'
 
 const HandListingSection = (props: HandListingSectionProps) => {
@@ -18,10 +18,13 @@ const HandListingSection = (props: HandListingSectionProps) => {
 
     const handDataRecord = isAnalyzedTaggedHands ? item : transformHandData(item)
 
+    const isFirst = index === 0
+    const isLast = index === data.length - 1
+
     return <HandListingItem
       data={handDataRecord}
-      isFirst={index === 0}
-      isLast={index === data.length - 1}
+      isFirst={isFirst}
+      isLast={isLast}
       selectedGameType={selectedGameType}
       onBookmarkClick={onBookmarkClick}
       screenName={screenName}
@@ -31,18 +34,26 @@ const HandListingSection = (props: HandListingSectionProps) => {
 
   }, [data.length, onBookmarkClick, selectedGameType, screenName, isAnalyzedTaggedHands, isTournament])
 
+  const renderColumn = useCallback((column) => (
+    <Text key={column.key} style={styles.HeaderColumn}>
+      {column.label}
+    </Text>
+  ), [])
+
+  const renderColumnHeaderComponent = useCallback(() => (
+    <View style={styles.HeaderRow}>
+      {(isTournament
+        ? HAND_LISTING_SECTION_TOURNAMENT_HEADER_COLUMNS
+        : HAND_LISTING_SECTION_HEADER_COLUMNS).map(renderColumn)}
+    </View>
+  ), [isTournament])
+
   return (
     <View style={styles.Wrapper}>
       {renderHeaderComponent && renderHeaderComponent()}
       <View style={styles.ListContainer}>
         <View style={styles.HeaderRow}>
-          {(isTournament
-            ? HAND_LISTING_SECTION_TOURNAMENT_HEADER_COLUMNS
-            : HAND_LISTING_SECTION_HEADER_COLUMNS).map((column) => (
-            <Text key={column.key} style={styles.HeaderColumn}>
-              {column.label}
-            </Text>
-          ))}
+          {renderColumnHeaderComponent()}
         </View>
         <ScrollView style={styles.ScrollView}>
           <View style={styles.HandItemContainer}>

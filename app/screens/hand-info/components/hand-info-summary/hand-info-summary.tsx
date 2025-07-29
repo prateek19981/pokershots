@@ -1,4 +1,4 @@
-import React, { JSX, useRef, memo } from 'react'
+import React, { JSX, useRef, memo, useMemo } from 'react'
 import { ScrollView, View, Text } from 'react-native'
 import { CustomImage, CustomTouchableOpacity, DoubleDeckerCard, OverlapCardHolder, Tags, TagsDetailsItem } from '@poker-shots/components'
 import { colors } from '@poker-shots/theme'
@@ -78,9 +78,11 @@ const HandRecord = ({
             <View style={styles.ActionTextContainer}>
               <Text style={styles.ActionText}>{player_position}</Text>
             </View>
-            {shouldShowSpashTag ? (
-              <CustomImage source={getImage('splash_tag')} contentFit={'contain'} style={styles.SplashTagIcon} />
-            ) : null}
+            {shouldShowSpashTag
+              ? (
+                <CustomImage source={getImage('splash_tag')} contentFit={'contain'} style={styles.SplashTagIcon} />
+              )
+              : null}
             {shouldShowEvCashoutTag ? <CustomImage source={getImage('ev_tag')} contentFit={'contain'} style={styles.EVTagIcon} /> : null}
           </View>
           <CustomTouchableOpacity disabled={!(player_user_id && player_username)}>
@@ -198,7 +200,7 @@ export const HandInfoSummary = memo((props: SummaryProps) => {
 
   const { frontCardType, backCardType } = currentTheme
 
-  const cardTitle = displayTags ? 'Community Cards' : 'Overview'
+  const cardTitle = useMemo(() => displayTags ? 'Community Cards' : 'Overview', [displayTags])
 
   const renderItem = useRef(({ item, index }) => {
     const lastItemIndex = summary?.length - 1 === index

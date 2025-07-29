@@ -1,5 +1,5 @@
 import { transformCardMapping } from '@poker-shots/utils'
-import { HandRecord } from './hand-listing-section.types'
+import { HandRecord } from './hand-listing-section.props'
 
 export const transformHandData = (item: HandRecord) => ({
   sessionId: item._source.session_id,
