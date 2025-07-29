@@ -34,7 +34,9 @@ export const TagCreationErrorModal: React.FC<TagCreationErrorModalProps> = (prop
 
   const handleRemoveClick = () => {
     onCloseIsTagCreationErrorModalVisible()
-    onOpenReorderModal()
+    if (onOpenReorderModal) {
+      onOpenReorderModal()
+    }
   }
 
   return (

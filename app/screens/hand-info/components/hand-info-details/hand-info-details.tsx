@@ -12,7 +12,7 @@ import {
 import { colors } from '@poker-shots/theme'
 import { convertNumberToCommasKLC } from '@baazi-games/js-common-utils'
 
-import { transformCardMapping } from '@poker-shots/utils'
+import { getIsWeb, transformCardMapping } from '@poker-shots/utils'
 import { HandInfoSummary } from '../hand-info-summary'
 
 import { styles } from './hand-info-details.styles'
@@ -89,6 +89,7 @@ const DetailItem = (props): JSX.Element => {
   const filteredTableCards = newTableCards?.filter((card) => card !== 'folded')
   const totalSplashAmount = handSplashData?.splash_drop_amount
   const numberOfUsers = handSplashData?.no_users_receiving_shared_bonus
+  const isNotPreFlop = tableCards?.length && type !== 'Pre-Flop'
 
   const HeaderComponent = (): JSX.Element => {
     const shouldShowRitIcon = playerActionRit?.length > 0 && type !== 'Pre-Flop'
@@ -121,51 +122,61 @@ const DetailItem = (props): JSX.Element => {
           <Text style={styles.ItemHeaderText}>{type}</Text>
           {shouldShowRitIcon && <CustomImage source={ritIcon} contentFit={'contain'} style={styles.RitIcon} />}
         </View>
-        {tableCards?.length && type !== 'Pre-Flop' ? (
-          <OverlapCardHolder
-            cards={[transformCardMapping(filteredTableCards), doubleBoardCards?.slice(0, filteredTableCards?.length)]}
-            style={styles.OverLapCardContainer}
-            cardHeight={30}
-            cardWidth={20}
-            cardOverlapLeftMargin={18}
-            isBoardCard={true}
-            noCardVisible={false}
-            isDoubleBoard={doubleBoardCards?.length}
-          />
-        ) : shouldShowPreFlopCards ? (
-          <View style={styles.PreflopHeaderContainer}>
-            {renderSplashTags()}
-            {splashAmount ? (
-              <View style={styles.SplashDetailHeaderContainer}>
-                <Text ellipsizeMode={'tail'} style={styles.SplashType}>{`${megaSplashDropped ? 'MEGA ' : ''}SPLASH`}</Text>
-                <Text ellipsizeMode={'tail'} style={styles.SplashAmount}>
-                  {convertNumberToCommasKLC(splashAmount, false, true)}
-                </Text>
+        {isNotPreFlop
+          ? (
+            <OverlapCardHolder
+              cards={[transformCardMapping(filteredTableCards), doubleBoardCards?.slice(0, filteredTableCards?.length)]}
+              style={styles.OverLapCardContainer}
+              cardHeight={30}
+              cardWidth={20}
+              cardOverlapLeftMargin={18}
+              isBoardCard={true}
+              noCardVisible={false}
+              isDoubleBoard={doubleBoardCards?.length}
+            />
+          )
+          : shouldShowPreFlopCards
+            ? (
+              <View style={styles.PreflopHeaderContainer}>
+                {renderSplashTags()}
+                {splashAmount
+                  ? (
+                    <View style={styles.SplashDetailHeaderContainer}>
+                      <Text ellipsizeMode={'tail'} style={styles.SplashType}>{`${megaSplashDropped ? 'MEGA ' : ''}SPLASH`}</Text>
+                      <Text ellipsizeMode={'tail'} style={styles.SplashAmount}>
+                        {convertNumberToCommasKLC(splashAmount, false, true)}
+                      </Text>
+                    </View>
+                  )
+                  : null}
+                {isBombPot
+                  ? (
+                    <View style={styles.SplashDetailHeaderContainer}>
+                      <Text ellipsizeMode={'tail'} style={styles.SplashType}>
+                        BOMB POT
+                      </Text>
+                      <Text ellipsizeMode={'tail'} style={styles.SplashAmount}>{`${bombAnte / big_blind}BB Ante`}</Text>
+                    </View>
+                  )
+                  : null}
               </View>
-            ) : null}
-            {isBombPot ? (
-              <View style={styles.SplashDetailHeaderContainer}>
-                <Text ellipsizeMode={'tail'} style={styles.SplashType}>
-                  BOMB POT
-                </Text>
-                <Text ellipsizeMode={'tail'} style={styles.SplashAmount}>{`${bombAnte / big_blind}BB Ante`}</Text>
-              </View>
-            ) : null}
-          </View>
-        ) : null}
+            )
+            : null}
       </View>
     )
   }
 
   const MainComponent = (): JSX.Element => (
     <>
-      {usersAction.length ? (
-        <View style={styles.ItemBodyContainer}>
-          {usersAction?.map((item, index) => (
-            <DetailRow key={index} isLastItem={usersAction?.length - 1 === index} {...item} bigBlind={big_blind} />
-          ))}
-        </View>
-      ) : null}
+      {usersAction.length
+        ? (
+          <View style={styles.ItemBodyContainer}>
+            {usersAction?.map((item, index) => (
+              <DetailRow key={index} isLastItem={usersAction?.length - 1 === index} {...item} bigBlind={big_blind} />
+            ))}
+          </View>
+        )
+        : null}
     </>
   )
 
@@ -259,9 +270,11 @@ export const HandInfoDetails = memo((props: DetailProps) => {
         <HandInfoSummary handInfoDetails={handInfoDetails} tagsDetails={tagsDetails} displayTags={false} shouldShowEvCashoutData={true} />
       )
     } else {
-      return item?.data?.usersAction?.length ? (
-        <DetailItem handData={handInfoDetails} type={item.type} {...item.data} bigBlind={big_blind} />
-      ) : null
+      return item?.data?.usersAction?.length
+        ? (
+          <DetailItem handData={handInfoDetails} type={item.type} {...item.data} bigBlind={big_blind} />
+        )
+        : null
     }
   }
 
@@ -272,7 +285,7 @@ export const HandInfoDetails = memo((props: DetailProps) => {
     }
   }, [])
 
-  const viewabilityConfig = { itemVisiblePercentThreshold: 100 }
+  const viewabilityConfig = { itemVisiblePercentThreshold: 60 }
   const viewabilityConfigCallbackPairs = useRef([{ viewabilityConfig, onViewableItemsChanged }])
 
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -280,9 +293,11 @@ export const HandInfoDetails = memo((props: DetailProps) => {
 
   return (
     <View style={styles.SceneContainer}>
-      <View style={styles.TagsParentContainer}>
-        <Tags tagsDetails={tagsDetails} containerStyle={styles.TagsConatainer} />
-      </View>
+      {!getIsWeb() && (
+        <View style={styles.TagsParentContainer}>
+          <Tags tagsDetails={tagsDetails} containerStyle={styles.TagsConatainer} />
+        </View>
+      )}
       <FilterComponent
         filterItems={filters}
         onSelect={onPressFilter}

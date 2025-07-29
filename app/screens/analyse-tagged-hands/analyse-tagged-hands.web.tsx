@@ -1,5 +1,5 @@
 import React, { useState, useRef, useCallback, useMemo, useEffect } from 'react'
-import { View, Text, ScrollView, FlatList, Animated } from 'react-native'
+import { View, Text, ScrollView, Animated } from 'react-native'
 import {
   HandListingCard,
   FilterComponent,
@@ -24,13 +24,13 @@ import { useInfiniteQuery } from '@tanstack/react-query'
 import { Api, AppConfig } from '@poker-shots/services'
 import { getIsWeb } from '@poker-shots/utils'
 import { webStyles } from './analyse-tagged-hands.module.styles'
-import { HandInfo } from '../hand-info'
 import { createGAEvent, GA_EVENT_NAMES, GA_FILTER_NAME, GA_SCREEN_NAMES } from '../../utils/ga-events'
 import { RivalHandsListingCard } from '../../components/rival-hand-listing-card'
 import { useCollapsibleHeader } from './hooks/useCollapsibleHeader'
 import { ANALYSED_TAG_HAND_TABS } from './analyse-tagged-hands-wrapper.web'
 import { Dimensions } from 'react-native'
 import { EmptyState } from '../../components/empty-state'
+import HandListingSection from '../../components/hand-listing-section/hand-listing-section.web'
 
 const screenHeight = Dimensions.get('window').height
 
@@ -161,53 +161,46 @@ export const AnalyseTaggedHands = (props) => {
 
   const totalHands = analyzedTaggedHandsList?.pages?.[0]?.aggregatedData?.number_of_hands || 0
 
-  const onClickHand = (data) => {
-    setHandData(data)
-    createGAEvent(GA_EVENT_NAMES.HAND_CARD_CLICKED, {
-      screenName: GA_SCREEN_NAMES.ANALYSE_TAGGED_HANDS
-    })
-  }
-
-  const renderItem = useCallback(
-    ({ item }): React.ReactElement => {
-      if (!item) return <></>
-      const isSelected = handData?.handId === item?.handId
-      return (
-        <>
-          {activeTab !== ANALYSED_TAG_HAND_TABS.RIVAL_HANDS ? (
-            <HandListingCard
-              data={item}
-              onClickHandId={onClickHandId}
-              isWeb={isWeb}
-              onHandleHandClick={onClickHand}
-              onBookmarkClick={onBookmarkClick}
-              isSelected={isSelected}
-              selectedGameType={selectedGameType}
-              screenName={GA_SCREEN_NAMES.ANALYSE_TAGGED_HANDS}
-              key={`hand-list-${item?.handId}`}
-            />
-          ) : (
-            <RivalHandsListingCard
-              data={item}
-              showHandPlayIcon={selectedGameType === GAME_TYPES.CASH_GAME}
-              onClickHandId={onClickHandId}
-              isWeb={isWeb}
-              onHandleHandClick={onClickHand}
-              onBookmarkClick={onBookmarkClick}
-              isSelected={isSelected}
-              selectedGameType={selectedGameType}
-              screenName={GA_SCREEN_NAMES.ANALYSE_TAGGED_HANDS}
-              handleWinnerData={handleWinnerData}
-              setIsWinnersSheetVisible={setIsWinnersSheetVisible}
-            />
-          )}
-        </>
-      )
-    },
-    [handData, isWeb, onClickHandId, onClickHand, onBookmarkClick, selectedGameType, selectedFilter]
-  )
-
-  const keyExtractor = (item): string => item?.handId || ''
+  // const renderItem = useCallback(
+  //   ({ item }): React.ReactElement => {
+  //     if (!item) return <></>
+  //     const isSelected = handData?.handId === item?.handId
+  //     return (
+  //       <>
+  //         {activeTab !== ANALYSED_TAG_HAND_TABS.RIVAL_HANDS
+  //           ? (
+  //             <HandListingCard
+  //               data={item}
+  //               onClickHandId={onClickHandId}
+  //               isWeb={isWeb}
+  //               onHandleHandClick={onClickHand}
+  //               onBookmarkClick={onBookmarkClick}
+  //               isSelected={isSelected}
+  //               selectedGameType={selectedGameType}
+  //               screenName={GA_SCREEN_NAMES.ANALYSE_TAGGED_HANDS}
+  //               key={`hand-list-${item?.handId}`}
+  //             />
+  //           )
+  //           : (
+  //             <RivalHandsListingCard
+  //               data={item}
+  //               showHandPlayIcon={selectedGameType === GAME_TYPES.CASH_GAME}
+  //               onClickHandId={onClickHandId}
+  //               isWeb={isWeb}
+  //               onHandleHandClick={onClickHand}
+  //               onBookmarkClick={onBookmarkClick}
+  //               isSelected={isSelected}
+  //               selectedGameType={selectedGameType}
+  //               screenName={GA_SCREEN_NAMES.ANALYSE_TAGGED_HANDS}
+  //               handleWinnerData={handleWinnerData}
+  //               setIsWinnersSheetVisible={setIsWinnersSheetVisible}
+  //             />
+  //           )}
+  //       </>
+  //     )
+  //   },
+  //   [handData, isWeb, onClickHandId, onClickHand, onBookmarkClick, selectedGameType, selectedFilter]
+  // )
 
   const updateSelectedSortCategory = useRef((newSortCategory: SORT_CATEGORIES) => {
     createGAEvent(GA_EVENT_NAMES.SORT_ITEM_SELECTED, {
@@ -237,20 +230,24 @@ export const AnalyseTaggedHands = (props) => {
 
   const renderListHeaderComponent = () => (
     <View>
-      {activeTab !== ANALYSED_TAG_HAND_TABS.RIVAL_HANDS ? (
-        isHandsLoading ? (
-          <ShimmerCardLoader />
-        ) : (
-          <View style={webStyles.InfoBoxContinerStyle}>
-            <CustomInfoBox
-              infoBoxes={analyzedHandsInfoBoxData}
-              customInfoBoxesContainerStyle={styles.InfoBoxContinerStyle}
-              shouldShowInfoIcon={false}
-              toolTipContainerStyle={{ width: 220, maxHeight: 147 }}
-            />
-          </View>
+      {activeTab !== ANALYSED_TAG_HAND_TABS.RIVAL_HANDS
+        ? (
+          isHandsLoading
+            ? (
+              <ShimmerCardLoader />
+            )
+            : (
+              <View style={webStyles.InfoBoxContinerStyle}>
+                <CustomInfoBox
+                  infoBoxes={analyzedHandsInfoBoxData}
+                  customInfoBoxesContainerStyle={styles.InfoBoxContinerStyle}
+                  shouldShowInfoIcon={false}
+                  toolTipContainerStyle={{ width: 220, maxHeight: 147 }}
+                />
+              </View>
+            )
         )
-      ) : null}
+        : null}
     </View>
   )
 
@@ -314,20 +311,53 @@ export const AnalyseTaggedHands = (props) => {
     )
   }
 
+  const renderHeaderComponent = useCallback(() => (
+    <SortingHeader totalHands={totalHands} selectedSortCategory={selectedSortCategory} onSortChange={updateSelectedSortCategory} />
+  ), [totalHands, selectedSortCategory, updateSelectedSortCategory])
+
+  const emptyComponentMinHeight = useMemo(() =>
+    screenHeight -
+    (200 + // filter bar height
+      (activeTab !== ANALYSED_TAG_HAND_TABS.RIVAL_HANDS ? 100 : 0) + // info box
+      100) // estimated margin/padding, SortingHeader etc.
+  , [activeTab])
+
+  const renderEmptyComponent = useCallback(() => isHandsLoading ?
+    null :
+    (
+      <View
+        style={{
+          minHeight: emptyComponentMinHeight,
+          justifyContent: 'center',
+          alignItems: 'center',
+          paddingBottom: 16,
+          marginBottom: 16
+        }}
+      >
+        <EmptyState
+          message="No Hands data are available"
+          subMessage="Try adjusting the date range to explore your stats"
+          emptyStateIcon="session_and_hands_empty"
+        />
+      </View>
+    ), [isHandsLoading, activeTab])
+
   const renderContent = () => (
     <ScrollView style={webStyles.Container} stickyHeaderIndices={[0]}>
       <View style={styles.FilterContainer}>
-        {isDataLoading ? (
-          <LoaderView />
-        ) : (
-          <FilterComponent
-            filterItems={transformAnalyzedTaggedHandsFilters}
-            activeFilter={selectedFilter[0]}
-            onSelect={onFilterChange}
-            onGameTypeChange={updateGameType}
-            selectedGameType={selectedGameType}
-          />
-        )}
+        {isDataLoading
+          ? (
+            <LoaderView />
+          )
+          : (
+            <FilterComponent
+              filterItems={transformAnalyzedTaggedHandsFilters}
+              activeFilter={selectedFilter[0]}
+              onSelect={onFilterChange}
+              onGameTypeChange={updateGameType}
+              selectedGameType={selectedGameType}
+            />
+          )}
       </View>
 
       {/* Animated Header */}
@@ -336,66 +366,19 @@ export const AnalyseTaggedHands = (props) => {
       )}
 
       <View style={webStyles.ItemContainer}>
-        <FlatList
+        <HandListingSection
           data={getAnalyzedTaggedHandsData}
-          renderItem={renderItem}
-          keyExtractor={keyExtractor}
-          onEndReached={onEndReachedHandListing}
-          scrollEnabled={getAnalyzedTaggedHandsData?.length > 0}
-          onEndReachedThreshold={0.5}
-          estimatedItemSize={HAND_SESSION_ITEM_HEGHT}
-          stickyHeaderIndices={[0]}
-          nestedScrollEnabled
-          contentContainerStyle={webStyles.ContentContainerStyle}
-          ListFooterComponent={renderFooterComponent}
-          ListFooterComponentStyle={webStyles.footerComponentStyle}
-          ListEmptyComponent={
-            isHandsLoading ? null : (
-              <View
-                style={{
-                  minHeight:
-                    screenHeight -
-                    (200 + // filter bar height
-                      (activeTab !== ANALYSED_TAG_HAND_TABS.RIVAL_HANDS ? 100 : 0) + // info box
-                      100), // estimated margin/padding, SortingHeader etc.
-                  justifyContent: 'center',
-                  alignItems: 'center',
-                  paddingBottom: 16,
-                  marginBottom: 16
-                }}
-              >
-                <EmptyState
-                  message="No Hands data are available"
-                  subMessage="Try adjusting the date range to explore your stats"
-                  emptyStateIcon="session_and_hands_empty"
-                />
-              </View>
-            )
-          }
-          ListHeaderComponent={() => (
-            <SortingHeader totalHands={totalHands} selectedSortCategory={selectedSortCategory} onSortChange={updateSelectedSortCategory} />
-          )}
+          renderHeaderComponent={renderHeaderComponent}
+          renderEmptyComponent={renderEmptyComponent}
+          renderFooterComponent={renderFooterComponent}
           onScroll={onScroll}
-          scrollEventThrottle={16}
-          containerStyle={webStyles.HandItemContainer}
+          onEndReached={onEndReachedHandListing}
+          selectedGameType={selectedGameType}
+          onBookmarkClick={onBookmarkClick}
+          screenName={GA_SCREEN_NAMES.ANALYSE_TAGGED_HANDS}
+          isTournament={selectedGameType === GAME_TYPES.TOURNAMENT}
+          isAnalyzedTaggedHands
         />
-
-        {handData && (
-          <View style={webStyles.HandItemInfoContainer}>
-            {/* if you are modifying the params here then also modify in useeffect above as same params are used to call another sensei instance */}
-            <HandInfo
-              info={{
-                handData: handData,
-                selectedGameType,
-                isTournament: selectedGameType === GAME_TYPES.TOURNAMENT
-              }}
-              screenName={GA_SCREEN_NAMES.ANALYSE_TAGGED_HANDS}
-              customContainerStyle={webStyles.customHandInfoContainer}
-              isRival={activeTab === ANALYSED_TAG_HAND_TABS.RIVAL_HANDS ? true : false}
-              senseiHidden
-            />
-          </View>
-        )}
       </View>
     </ScrollView>
   )
@@ -403,17 +386,19 @@ export const AnalyseTaggedHands = (props) => {
   const renderEmptyContent = () => (
     <View style={webStyles.Container}>
       <View style={styles.FilterContainer}>
-        {isDataLoading ? (
-          <LoaderView />
-        ) : (
-          <FilterComponent
-            filterItems={transformAnalyzedTaggedHandsFilters}
-            activeFilter={selectedFilter[0]}
-            onSelect={onFilterChange}
-            onGameTypeChange={updateGameType}
-            selectedGameType={selectedGameType}
-          />
-        )}
+        {isDataLoading
+          ? (
+            <LoaderView />
+          )
+          : (
+            <FilterComponent
+              filterItems={transformAnalyzedTaggedHandsFilters}
+              activeFilter={selectedFilter[0]}
+              onSelect={onFilterChange}
+              onGameTypeChange={updateGameType}
+              selectedGameType={selectedGameType}
+            />
+          )}
       </View>
 
       {/* Animated Header */}
@@ -422,66 +407,19 @@ export const AnalyseTaggedHands = (props) => {
       )}
 
       <View style={webStyles.ItemContainer}>
-        <FlatList
+        <HandListingSection
           data={getAnalyzedTaggedHandsData}
-          renderItem={renderItem}
-          keyExtractor={keyExtractor}
-          onEndReached={onEndReachedHandListing}
-          scrollEnabled={getAnalyzedTaggedHandsData?.length > 0}
-          onEndReachedThreshold={0.5}
-          estimatedItemSize={HAND_SESSION_ITEM_HEGHT}
-          stickyHeaderIndices={[0]}
-          nestedScrollEnabled
-          contentContainerStyle={webStyles.ContentContainerStyle}
-          ListFooterComponent={renderFooterComponent}
-          ListFooterComponentStyle={webStyles.footerComponentStyle}
-          ListEmptyComponent={
-            isHandsLoading ? null : (
-              <View
-                style={{
-                  minHeight:
-                    screenHeight -
-                    (200 + // filter bar height
-                      (activeTab !== ANALYSED_TAG_HAND_TABS.RIVAL_HANDS ? 100 : 0) + // info box
-                      100), // / estimated margin/padding, SortingHeader etc.
-                  justifyContent: 'center',
-                  alignItems: 'center',
-                  paddingBottom: 16,
-                  marginBottom: 16
-                }}
-              >
-                <EmptyState
-                  message="No Hands data are available"
-                  subMessage="Try adjusting the date range to explore your stats"
-                  emptyStateIcon="session_and_hands_empty"
-                />
-              </View>
-            )
-          }
-          ListHeaderComponent={() => (
-            <SortingHeader totalHands={totalHands} selectedSortCategory={selectedSortCategory} onSortChange={updateSelectedSortCategory} />
-          )}
+          renderHeaderComponent={renderHeaderComponent}
+          renderEmptyComponent={renderEmptyComponent}
+          renderFooterComponent={renderFooterComponent}
           onScroll={onScroll}
-          scrollEventThrottle={16}
-          containerStyle={webStyles.HandItemContainer}
+          onEndReached={onEndReachedHandListing}
+          selectedGameType={selectedGameType}
+          onBookmarkClick={onBookmarkClick}
+          screenName={GA_SCREEN_NAMES.ANALYSE_TAGGED_HANDS}
+          isTournament={selectedGameType === GAME_TYPES.TOURNAMENT}
+          isAnalyzedTaggedHands
         />
-
-        {handData && (
-          <View style={webStyles.HandItemInfoContainer}>
-            {/* if you are modifying the params here then also modify in useeffect above as same params are used to call another sensei instance */}
-            <HandInfo
-              info={{
-                handData: handData,
-                selectedGameType,
-                isTournament: selectedGameType === GAME_TYPES.TOURNAMENT
-              }}
-              screenName={GA_SCREEN_NAMES.ANALYSE_TAGGED_HANDS}
-              customContainerStyle={webStyles.customHandInfoContainer}
-              isRival={activeTab === ANALYSED_TAG_HAND_TABS.RIVAL_HANDS ? true : false}
-              senseiHidden
-            />
-          </View>
-        )}
       </View>
     </View>
   )

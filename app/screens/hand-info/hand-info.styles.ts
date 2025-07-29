@@ -106,5 +106,82 @@ export const styles = StyleSheet.create({
     position: 'absolute',
     bottom: -45,
     height: getIsWeb() ? 455 : 537
+  },
+  stickyHeader: {
+    position: 'sticky',
+    top: 0,
+    backgroundColor: colors.palette.white,
+    transition: 'z-index 0.3s ease-in-out',
+    borderBottomWidth: 1,
+    borderColor: colors.palette.greyE9E
+  },
+  HandInfoContainer: {
+    gap: 16,
+    backgroundColor: colors.palette.white,
+    paddingHorizontal: 32,
+    paddingVertical: 16,
+    height: '100%'
+  },
+  HandInfoDetailsContainer: {
+    flexDirection: 'row',
+    gap: 16,
+    backgroundColor: colors.palette.white
+  },
+  TagsParentContainer: {
+    backgroundColor: colors.palette.grayF9,
+    paddingVertical: 8,
+    borderRadius: 8
+  } as ViewStyle,
+
+  TagsConatainer: {
+    backgroundColor: colors.palette.grayF9
+  },
+  HandInfoSummaryHeader: {
+    paddingVertical: 8,
+    borderBottomWidth: 1,
+    position: 'sticky',
+    top: 0,
+    borderColor: colors.palette.greyE9E,
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    zIndex: 4,
+    backgroundColor: colors.palette.white
+  } as ViewStyle,
+  CopyIconContainer: {
+    flexDirection: 'row',
+    justifyContent: 'center',
+    alignItems: 'center',
+    gap: 4
+  },
+  HandId: {
+    fontSize: 14,
+    lineHeight: 13,
+    fontWeight: '500',
+    color: colors.palette.black212
+  } as TextStyle,
+  copyIcon: {
+    width: 12,
+    height: 20,
+    color: colors.palette.gre7A7
+  },
+  sectionTitle: {
+    fontSize: 14,
+    lineHeight: 13,
+    fontWeight: '500',
+    color: colors.palette.grey646
+  } as TextStyle,
+  HandInfoContent: {
+    maxHeight: '75vh',
+    position: 'relative'
+  } as ViewStyle,
+  HandInfoDetailsContent: {
+    maxHeight: '75vh',
+    position: 'relative',
+    marginTop: 7
+  } as ViewStyle,
+  ExtendedHeader: {
+    padding: 16,
+    paddingBottom: 0
   }
 })

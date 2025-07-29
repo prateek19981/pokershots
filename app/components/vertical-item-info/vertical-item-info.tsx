@@ -1,5 +1,5 @@
 import React from 'react'
-import { View, Text } from 'react-native'
+import { View, Text, TextStyle } from 'react-native'
 import { styles } from './vertical-item-info.styles'
 import { CustomImage, CustomImageSource } from '../custom-image'
 
@@ -11,6 +11,7 @@ interface VerticalItemInfoProps {
   label?: string
   primaryColor?: string
   secondaryColor?: string
+  labelStyle?: TextStyle
 }
 
 export const VerticalItemInfo: React.FC<VerticalItemInfoProps> = ({
@@ -20,7 +21,8 @@ export const VerticalItemInfo: React.FC<VerticalItemInfoProps> = ({
   subInformation = '',
   label = '',
   primaryColor,
-  secondaryColor
+  secondaryColor,
+  labelStyle
 }) => (
   <View style={styles.Container}>
     <View style={[styles.IconContainer, { backgroundColor: secondaryColor }]}>
@@ -30,15 +32,10 @@ export const VerticalItemInfo: React.FC<VerticalItemInfoProps> = ({
       <View style={styles.InformationWrapper}>
         <Text style={[styles.Information, { color: primaryColor }]}>
           {information}
+          {subInformation ? ` ${subInformation}` : ''}
         </Text>
-        {subInformation && (
-          <Text style={[styles.SubInformation, { color: primaryColor }]}>
-            {' '}
-            {subInformation}
-          </Text>
-        )}
       </View>
-      {label && <Text style={styles.Label}>{label}</Text>}
+      {label ? <Text style={labelStyle || styles.Label}>{label}</Text> : null}
     </View>
   </View>
 )
