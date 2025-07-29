@@ -11,8 +11,6 @@ const styles = StyleSheet.create({
     backgroundColor: colors.palette.white,
     marginBottom: 20,
     padding: 16,
-    justifyContent: 'space-around',
-    alignItems: 'center',
     gap: 16
   },
 

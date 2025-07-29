@@ -36,7 +36,8 @@ export const styles = StyleSheet.create({
   ItemContainer: {
     flexDirection: 'row',
     maxHeight: '100vh',
-    zIndex: 1
+    zIndex: 1,
+    width: '100%'
   },
 
   SummaryContainer: {
@@ -164,5 +165,19 @@ export const styles = StyleSheet.create({
     top: 0,
     backgroundColor: colors.palette.white,
     transition: 'z-index 0.3s ease-in-out'
+  },
+  container: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    justifyContent: 'space-between'
+  },
+  item: {
+    width: '19%',
+    aspectRatio: 1,
+    backgroundColor: colors.palette.greyE9E,
+    marginBottom: 10,
+    justifyContent: 'center',
+    alignItems: 'center',
+    borderRadius: 6
   }
 })

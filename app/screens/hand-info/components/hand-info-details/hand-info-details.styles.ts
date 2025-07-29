@@ -1,5 +1,6 @@
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { fonts, colors } from '@poker-shots/theme'
+import { getIsWeb } from '@poker-shots/utils'
 
 const HAND_HISTORY_LIST_PADDING_BOTTOM = 16
 
@@ -8,7 +9,8 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.white,
     paddingBottom: HAND_HISTORY_LIST_PADDING_BOTTOM,
     paddingHorizontal: 16,
-    paddingTop: 8
+    paddingTop: 8,
+    maxHeight: getIsWeb() ? '50vh' : 'unset'
   } as ViewStyle,
 
   FilterContainerBox: {

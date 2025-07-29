@@ -1,28 +1,38 @@
-import React, { useState } from 'react'
-import { View, ViewStyle } from 'react-native'
+import React, { useCallback, useState } from 'react'
+import { ScrollView, Text, View, ViewStyle } from 'react-native'
 import { styles } from './hand-info.styles'
-import { LoaderView, TagsDetailsItem } from '@poker-shots/components'
-import { HandInfoNavigator } from '../../navigation/hand-info-navigator'
+import { CustomImage, CustomTouchableOpacity, LoaderView, Tags, TagsDetailsItem } from '@poker-shots/components'
 import { Api, AppConfig } from '@poker-shots/services'
 import { useQuery } from '@tanstack/react-query'
-import { CHAT_TYPE } from '../ask-baazi/constants'
 import { HandInfoDetailsResponse } from '../../types/hand-info-details.type'
-import { FloatingHelpButton } from '../../navigation/app-navigator'
-import { useChatbotStore } from '../../store/chatbot-store'
-import { AskBaaziScreen } from '../ask-baazi'
-import { getIsWeb } from '@poker-shots/utils'
+import WebHeader from '../../components/web-header'
+import HandInfoHeader from '../../components/hand-info-header/hand-info-header'
+import { HandInfoDetails, HandInfoSummary } from './components'
+import { createGAEvent, GA_EVENT_NAMES } from '../../utils/ga-events'
+import * as Clipboard from 'expo-clipboard'
+import { getMaskedHandId } from '../../components/hand-listing-card/hand-listing-card.helper'
+import { getImage } from '@poker-shots/assets'
+import { SenseiLauncher } from './components/sensei-launcher/sensei-launcher.web'
+import WebModal from '../../components/web-modal'
+import { HandTaggingModal } from '../../components/hand-listing-card/hand-tagging-modal/hand-listing-modal.web'
+import { TagCreationErrorModal } from '../../components/hand-listing-card/tag-creation-error-modal/tag-creation-error-modal.web'
+
 interface IHandInfo {
   route?: {
     params: {
       handData?: any
       selectedGameType?: any
       isRedirectFromBanner?: any
+      screenNameRef?: any
+      isTournament?: any
     }
   }
   info?: {
     handData?: any
     selectedGameType?: any
     isRedirectFromBanner?: any
+    screenNameRef?: any
+    isTournament?: any
   }
   screenName?: string
   senseiHidden?: boolean // hand info is used at sessiondetails where sensie launcher is separate so hiding it from here.
@@ -30,14 +40,42 @@ interface IHandInfo {
 }
 
 export const HandInfo: React.FC<IHandInfo> = (props) => {
-  const { route = null, info = null, selectedSortCategory, screenName = '', senseiHidden = false, isRival, customContainerStyle = {} } = props
-  const { handData, selectedGameType, isRedirectFromBanner = false } = route?.params || info || {}
-  const { showChatbot, setShowChatbot } = useChatbotStore()
-  const [showChatbot2, setShowChatbot2] = useState(false)
+  const { route = null, info = null, screenName = '' } = props
+  const { handData, selectedGameType, screenNameRef, isTournament, isRedirectFromBanner } = route?.params || info || {}
+
+  const handId = handData?.handId || handData?.hand_id
+  const maskedHandId = getMaskedHandId(handId)
+
+  const [editingTag, setEditingTag] = useState(false)
+  const [errorMessage, setErrorMessage] = useState('')
+  const [isTagBookmarked, setIsTagBookmarked] = useState(false)
+  const [isTagCreationErrorModalVisible, setIsTagCreationErrorModalVisible] = useState(false)
+
+  const onBookmarkClick = useCallback(() => {
+    setEditingTag(true)
+    window?.updateIsInSidebarBackdrop?.(true)
+    createGAEvent(GA_EVENT_NAMES.BOOKMARK_HAND_BUTTON_CLICKED, { screenName })
+  }, [screenName])
+
+  const onUpdateIsEditingTag = useCallback(() => {
+    setEditingTag(false)
+    window?.updateIsInSidebarBackdrop?.(false)
+  }, [])
+
+  const onUpdateIsTagCreationErrorModalVisible = useCallback(() => {
+    setIsTagCreationErrorModalVisible(true)
+  }, [])
+
+  const onCloseIsTagCreationErrorModalVisible = () => {
+    setIsTagCreationErrorModalVisible(false)
+  }
+
+  const handleSaveBookmark = (handId, isBookMarked = false) => {
+    setIsTagBookmarked(isBookMarked)
+  }
 
   const fetchHandInfoDetails = async (): Promise<HandInfoDetailsResponse> => {
     const bigBlind = handData?.bigBlind || handData?.big_blind
-    const handId = handData?.handId || handData?.hand_id
     if (bigBlind && handId) {
       const result = await Api.getHandInfoDetails({
         hand_id: handId,
@@ -48,8 +86,14 @@ export const HandInfo: React.FC<IHandInfo> = (props) => {
     }
   }
 
+  const copyHandIdToClipboard = async () => {
+    Clipboard.setStringAsync(handId)
+    Clipboard.setStringAsync(handId)
+    createGAEvent(GA_EVENT_NAMES.HAND_ID_COPY_CLICKED, { screenName })
+  }
+
   const { data, isLoading, isError } = useQuery<HandInfoDetailsResponse>({
-    queryKey: [`hand-info-details-${handData?.handId || handData?.hand_id}-${selectedSortCategory}`],
+    queryKey: [`hand-info-details-${handData?.handId || handData?.hand_id}`],
     queryFn: fetchHandInfoDetails
   })
 
@@ -59,31 +103,59 @@ export const HandInfo: React.FC<IHandInfo> = (props) => {
     return <LoaderView />
   }
 
-  return (
-    <View style={[styles.ContainerWeb, isRedirectFromBanner && styles.ContainerWebInBanner, customContainerStyle]}>
-      {!senseiHidden && !showChatbot2 && (
-        <View style={{ position: 'absolute', bottom: 40, right: 32, zIndex: 9999 }}>
-          <FloatingHelpButton marginBottom={0} screenName={screenName} setShowChatbotHandInfo={setShowChatbot2} handInfo={true} />
-        </View>
-      )}
-      <HandInfoNavigator tagsDetails={tagsDetails} handInfoDetails={data?.[0]} screenName={screenName} />
-      {!senseiHidden && showChatbot2 && (
-        <View style={[styles.Chatbot, styles.ChatbotHandInfo]}>
-          <AskBaaziScreen
-            paramsToPass={{
-              hand_id: handData?.hand_id || handData?.handId,
-              user_id: AppConfig.userId,
-              model_type: 'bedrock',
-              is_rival_hand: isRival
-            }}
-            initialUrl={'/v2/ask-baazi/stream-request'}
-            selectedGameType={selectedGameType}
-            setShowChatbot={setShowChatbot}
-            handInfo={true}
-            setShowChatbotHandInfo={setShowChatbot2}
-          />
-        </View>
-      )}
+  return (<>
+    <View style={styles.stickyHeader}>
+      <WebHeader title={'Hand Info'} shouldSHowBackButton={true} />
+      {!isRedirectFromBanner && <HandInfoHeader handData={handData} selectedGameType={selectedGameType} onBookmarkClick={onBookmarkClick} isTagBookmarked={isTagBookmarked} />}
     </View>
+    <View style={styles.HandInfoContainer}>
+      <View style={styles.TagsParentContainer}>
+        <Tags tagsDetails={tagsDetails} containerStyle={styles.TagsConatainer} />
+      </View>
+      <View style={styles.HandInfoDetailsContainer}>
+        <ScrollView style={styles.HandInfoContent}>
+          <View style={styles.HandInfoSummaryHeader}>
+            <Text style={styles.sectionTitle}>Summary</Text>
+            <View style={styles.CopyIconContainer}>
+              <Text style={styles.HandId}>Hand Id: {maskedHandId}</Text>
+              <CustomTouchableOpacity onPress={copyHandIdToClipboard}>
+                <CustomImage source={getImage('copy_icon')} style={styles.copyIcon} />
+              </CustomTouchableOpacity>
+            </View>
+          </View>
+          <HandInfoSummary handInfoDetails={data?.[0]} tagsDetails={tagsDetails} />
+        </ScrollView>
+        <ScrollView style={styles.HandInfoDetailsContent}>
+          <View style={styles.HandInfoSummaryHeader}>
+            <Text style={styles.sectionTitle}>Details</Text>
+          </View>
+          <HandInfoDetails handInfoDetails={data?.[0]} />
+        </ScrollView>
+      </View>
+    </View>
+    <SenseiLauncher
+      info={{ handData: { ...handData }, selectedGameType }}
+      screenName={screenName}
+      screenNameRef={screenNameRef}
+    />
+    <WebModal isOpen={editingTag} onClose={onUpdateIsEditingTag} headerStyles={styles.ExtendedHeader} shouldShowDeleteIcon={false}>
+      <HandTaggingModal
+        editingTag={editingTag}
+        onUpdateIsTagCreationErrorModalVisible={onUpdateIsTagCreationErrorModalVisible}
+        handId={handId}
+        isTournament={isTournament}
+        onSaveBookmark={handleSaveBookmark}
+        onUpdateIsEditingTag={onUpdateIsEditingTag}
+        setErrorMessage={setErrorMessage}
+      />
+    </WebModal>
+    <WebModal isOpen={isTagCreationErrorModalVisible} onClose={onCloseIsTagCreationErrorModalVisible} shouldShowDeleteIcon={false}>
+      <TagCreationErrorModal
+        onCloseIsTagCreationErrorModalVisible={onCloseIsTagCreationErrorModalVisible}
+        selectedGameType={selectedGameType}
+        errorMessage={errorMessage}
+      />
+    </WebModal>
+  </>
   )
 }

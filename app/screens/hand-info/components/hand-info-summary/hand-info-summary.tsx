@@ -3,7 +3,7 @@ import { ScrollView, View, Text } from 'react-native'
 import { CustomImage, CustomTouchableOpacity, DoubleDeckerCard, OverlapCardHolder, Tags, TagsDetailsItem } from '@poker-shots/components'
 import { colors } from '@poker-shots/theme'
 import { convertNumberToCommasKLC } from '@baazi-games/js-common-utils'
-import { getFormattedGameBalance, transformCardMapping } from '@poker-shots/utils'
+import { getFormattedGameBalance, getIsWeb, transformCardMapping } from '@poker-shots/utils'
 
 import { makeStyles } from './hand-info-summary.styles'
 import { ThemeColor } from '../hand-info-details/hand-info-details.props'
@@ -198,6 +198,8 @@ export const HandInfoSummary = memo((props: SummaryProps) => {
 
   const { frontCardType, backCardType } = currentTheme
 
+  const cardTitle = displayTags ? 'Community Cards' : 'Overview'
+
   const renderItem = useRef(({ item, index }) => {
     const lastItemIndex = summary?.length - 1 === index
 
@@ -219,7 +221,7 @@ export const HandInfoSummary = memo((props: SummaryProps) => {
     return (
       <View style={styles.SummaryCardHeader}>
         <View style={styles.cardsContainer}>
-          <Text style={styles.SummaryCardTitle}>{displayTags ? 'Community Cards' : 'Overview'}</Text>
+          <Text style={styles.SummaryCardTitle}>{cardTitle}</Text>
           {shouldShowRitIcon ? <CustomImage source={ritIcon} contentFit={'contain'} style={styles.BombPotIcon} /> : null}
         </View>
         <OverlapCardHolder
@@ -260,18 +262,22 @@ export const HandInfoSummary = memo((props: SummaryProps) => {
     </View>
   )
 
-  return isSummaryScreen ? (
-    <>
-      {displayTags ? (
-        <View style={styles.TagsParentContainer}>
-          <Tags tagsDetails={tagsDetails} containerStyle={styles.TagsConatainer} />
-        </View>
-      ) : null}
-      <ScrollView contentContainerStyle={[styles.FullFlex, containerStyle, displayTags && styles.SpaceStyle]} style={styles.Container}>
-        {doubleDeckerCardComponent}
-      </ScrollView>
-    </>
-  ) : (
-    <View>{doubleDeckerCardComponent}</View>
-  )
+  return isSummaryScreen
+    ? (
+      <>
+        {displayTags && !getIsWeb()
+          ? (
+            <View style={styles.TagsParentContainer}>
+              <Tags tagsDetails={tagsDetails} containerStyle={styles.TagsConatainer} />
+            </View>
+          )
+          : null}
+        <ScrollView contentContainerStyle={[styles.FullFlex, containerStyle, displayTags && styles.SpaceStyle]} style={styles.Container}>
+          {doubleDeckerCardComponent}
+        </ScrollView>
+      </>
+    )
+    : (
+      <View>{doubleDeckerCardComponent}</View>
+    )
 }, arePropsEqual)

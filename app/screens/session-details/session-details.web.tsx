@@ -1,20 +1,15 @@
 import React, { ReactElement, useRef, useCallback, useEffect, useMemo, useState } from 'react'
-import { View, Text, FlatList, Animated } from 'react-native'
+import { View, Text, Animated } from 'react-native'
 import { styles } from './session-details.style'
-import { HandListingCard } from '@poker-shots/components'
 import { Api, AppConfig } from '@poker-shots/services'
 import { useInfiniteQuery, useQuery } from '@tanstack/react-query'
-import { HandDetailsResponse, HandRecord } from './session-details.prop'
+import { HandDetailsResponse } from './session-details.prop'
 import { useRoute } from '@react-navigation/native'
-import { useNavigation } from '@react-navigation/native'
-import { getIsWeb, transformCardMapping } from '@poker-shots/utils'
+import { getIsWeb } from '@poker-shots/utils'
 import { useSelectionModal } from './selection-modal'
-import { ScreensMap, RootStackParamList } from '@poker-shots/constants'
-import { NativeStackNavigationProp } from '@react-navigation/native-stack'
 import { ListShimmerCardLoader, SortingModalButton } from '@poker-shots/components'
 import { ProfitLossChart } from '../game-sessions/profit-loss-charts'
 import WebHeader from '../../components/web-header'
-import { HandInfo } from '../hand-info'
 import { SessionHeader } from '../../components/session-header'
 import { AnalyzedTaggedHandsFilterResponse, GAME_TYPES } from '../analyse-tagged-hands/analyse-tagged-hands.props'
 import WebModal from '../../components/web-modal'
@@ -25,31 +20,9 @@ import { ScrollView } from 'react-native-gesture-handler'
 import { SortingModal } from '../../components/sorting-modal-button/components/sorting-modal/sorting-modal.web'
 import { SORT_CATEGORIES, SORT_CATEGORY_LIST } from './session-details.prop'
 import { createGAEvent, GA_EVENT_NAMES, GA_SCREEN_NAMES } from '../../utils/ga-events'
-import { SenseiLauncher } from '../hand-info/components/sensei-launcher/sensei-launcher.web'
 import { useCollapsibleHeader } from '../analyse-tagged-hands/hooks/useCollapsibleHeader'
 import { EmptyState } from '../../components/empty-state'
-
-const HAND_SESSION_ITEM_HEIGHT = 178
-
-const transformHandData = (item: HandRecord) => ({
-  sessionId: item._source.session_id,
-  handId: String(item._source?.hand_id),
-  startDateTime: item._source?.hand_start_time,
-  playerCards: transformCardMapping(item._source?.player_cards),
-  tableCards: transformCardMapping(item._source?.community_cards),
-  tableRitCards: [],
-  doubleBoardCards: [],
-  winLoss: item._source?.profit_loss,
-  bigBlind: item._source?.big_blind,
-  splashAmount: item._source?.splash_amount,
-  megaSplashDropped: item._source?.mega_splash_dropped,
-  bombAnte: item._source?.bomb_ante,
-  isHandTagged: item._source?.is_hand_tagged,
-  isBombPot: item._source?.is_bomb_pod,
-  is_tournament: item._source?.is_tournament,
-  profit_loss_bb: item._source?.profit_loss_bb,
-  hand_features: item._source?.hand_features
-})
+import HandListingSection from '../../components/hand-listing-section/hand-listing-section.web'
 
 interface SessionDetailsParams {
   params: {
@@ -116,22 +89,14 @@ export const SessionDetails: React.FC = () => {
     screenNameRef
   } = route.params || {}
 
-  const [isExpanded, setIsExpanded] = useState(false)
-  const [bookMarkedHandId, setBookMarkedHandId] = useState<string>('')
   const [errorMessage, setErrorMessage] = useState('')
   const [editingTag, setEditingTag] = useState(false)
   const [isModalOpen, setIsModalOpen] = useState(false)
   const [isTagBookmarked, setIsTagBookmarked] = useState(false)
   const [isSortModalOpen, setIsSortModalOpen] = useState(false)
   const [selectedSortCategory, setSelectedSortCategory] = useState<SORT_CATEGORIES>(SORT_CATEGORIES.LATEST_TO_OLDEST)
-  const [handData, setHandData] = useState({})
   const [handId, setHandId] = useState<string>('')
   const [isTagCreationErrorModalVisible, setIsTagCreationErrorModalVisible] = useState(false)
-  const isWeb = getIsWeb()
-  type NavigationType = NativeStackNavigationProp<RootStackParamList, 'SessionDetails'>
-  const navigation = useNavigation<NavigationType>()
-  const [isFirstSelected, setIsFirstSelected] = useState(true)
-  const [isScrolled, setIsScrolled] = useState(false)
   const { animatedHeaderStyle, onScroll } = useCollapsibleHeader(isTournament ? 0 : 440)
 
   const sessionData = stringifiedSessionData === '' ? '' : JSON.parse(stringifiedSessionData) || {}
@@ -192,16 +157,7 @@ export const SessionDetails: React.FC = () => {
 
   const handleSaveBookmark = (handId, isBookMarked = false) => {
     setIsTagBookmarked(isBookMarked)
-    setBookMarkedHandId(handId)
   }
-
-  const onClickHandId = (handId) => {
-    setHandId(handId)
-  }
-
-  useEffect(() => {
-    setIsFirstSelected(true)
-  }, [selectedSortCategory])
 
   // Hand List API call
   const fetchHandsList = async ({ pageParam }): Promise<HandDetailsResponse> => {
@@ -224,7 +180,7 @@ export const SessionDetails: React.FC = () => {
     fetchNextPage,
     hasNextPage
   } = useInfiniteQuery({
-    queryKey: [`cashgame-hand-list-${updatedSessionData?.session_id}-${selectedSortCategory}`],
+    queryKey: [`cashgame-hand-list-${updatedSessionData?.session_id}-${selectedSortCategory}-${isTagBookmarked}`],
     queryFn: ({ pageParam = 0 }) => fetchHandsList({ pageParam }),
     getNextPageParam: (lastPage, allPages) => {
       const totalCount = lastPage?.rec_count
@@ -250,12 +206,6 @@ export const SessionDetails: React.FC = () => {
     queryFn: fetchAnalyzedTaggedHandsFilters
   })
 
-  const onClickHand = (data) => {
-    setHandData({ ...data })
-    setIsFirstSelected(false)
-    createGAEvent(GA_EVENT_NAMES.HAND_CARD_CLICKED, { screenName })
-  }
-
   const fetchTournamentHandsList = async ({ pageParam }): Promise<HandDetailsResponse> => {
     const sortingParams = getSortingParams(selectedSortCategory)
     const result = await Api.getTournamentHandDetails({
@@ -276,7 +226,7 @@ export const SessionDetails: React.FC = () => {
     fetchNextPage: fetchTournamentNextPage,
     hasNextPage: hasTournamentNextPage
   } = useInfiniteQuery({
-    queryKey: [`tournament-hand-list-${tournamentSessionId}-${selectedSortCategory}`],
+    queryKey: [`tournament-hand-list-${tournamentSessionId}-${selectedSortCategory}-${isTagBookmarked}`],
     queryFn: ({ pageParam = 0 }) => fetchTournamentHandsList({ pageParam }),
     getNextPageParam: (lastPage, allPages) => {
       const totalCount = lastPage?.rec_count
@@ -290,44 +240,11 @@ export const SessionDetails: React.FC = () => {
   const handsListData = useMemo(() => {
     if (isTournament) {
       const tournamentData = tournamentHandsListPages?.pages.flatMap((page) => page?.record) || []
-      if ((handData && Object.keys(handData).length === 0) || !handData || tournamentData.length === 0) {
-        setHandData(() => {
-          if (tournamentData?.[0]?._source) {
-            return { ...tournamentData?.[0]?._source }
-          }
-          return undefined
-        })
-      }
       return tournamentData
     }
     const handsData = handsListPages?.pages.flatMap((page) => page?.record) || []
-    if ((handData && Object.keys(handData).length === 0) || !handData || handsData.length === 0) {
-      setHandData(() => {
-        if (handsData?.[0]?._source) {
-          return { ...handsData?.[0]?._source }
-        }
-        return undefined
-      })
-    }
     return handsData
-  }, [isTournament, tournamentHandsListPages, handsListPages, handData])
-
-  useEffect(() => {
-    if (handsListData.length > 0 && Object.keys(handData || {}).length === 0) {
-      setHandData(() => {
-        if (handsListData?.[0]?._source) {
-          return { ...handsListData?.[0]?._source }
-        }
-        return undefined
-      })
-    }
-  }, [handsListData, handData])
-
-  useEffect(() => {
-    if (handsListData.length > 0 && Object.keys(handData || {}).length === 0) {
-      setHandData(handsListData?.[0]?._source)
-    }
-  }, [handsListData])
+  }, [isTournament, tournamentHandsListPages, handsListPages])
 
   const totalHandsCount = useMemo(() => {
     if (isTournament) {
@@ -336,38 +253,7 @@ export const SessionDetails: React.FC = () => {
     return handsListPages?.pages?.[0]?.rec_count || ''
   }, [isTournament, tournamentHandsListPages, handsListPages])
 
-  const onHandItemPressed = useCallback(() => {
-    // Navigate to hand info screen
-    console.log('hand item press')
-  }, [])
-
   const selectedGameType = isTournament ? GAME_TYPES.TOURNAMENT : GAME_TYPES.CASH_GAME
-
-  const renderHandItem = useCallback(
-    ({ item, index }: { item: HandRecord }): React.ReactElement => {
-      if (!item) return <></>
-      const handDataRecord = transformHandData(item)
-      const isSelected = isFirstSelected && index == 0 ? true : handData?.handId == item?._source?.hand_id
-      return (
-        <View style={styles.HandListItem}>
-          <HandListingCard
-            data={handDataRecord}
-            onItemPress={onHandItemPressed}
-            onClickHandId={onClickHandId}
-            isWeb={isWeb}
-            onHandleHandClick={onClickHand}
-            onBookmarkClick={onBookmarkClick}
-            isSelected={isSelected}
-            customSelectedCardArrow={{ right: 3, zIndex: 4 }}
-            customSelectedCardArrowInner={{ right: 7, transform: [{ scale: '1.55' }], zIndex: 5 }}
-            selectedGameType={selectedGameType}
-            screenName={screenName}
-          />
-        </View>
-      )
-    },
-    [handData, isTagBookmarked, isWeb, onHandItemPressed, isFirstSelected]
-  )
 
   const ListHeader = ({ count }): ReactElement => (
     <View style={styles.WebHeaderContainer}>
@@ -401,17 +287,19 @@ export const SessionDetails: React.FC = () => {
 
   const renderEmptyComponent = useCallback(
     () =>
-      isHandsListLoading || isTournamentHandsListLoading ? (
-        <ListShimmerCardLoader />
-      ) : (
-        <View>
-          <EmptyState
-            message="No Hands data are available"
-            subMessage="Try adjusting the date range to explore your stats"
-            emptyStateIcon="session_and_hands_empty"
-          />
-        </View>
-      ),
+      isHandsListLoading || isTournamentHandsListLoading
+        ? (
+          <ListShimmerCardLoader />
+        )
+        : (
+          <View>
+            <EmptyState
+              message="No Hands data are available"
+              subMessage="Try adjusting the date range to explore your stats"
+              emptyStateIcon="session_and_hands_empty"
+            />
+          </View>
+        ),
     [isTournamentHandsListLoading, isHandsListLoading]
   )
 
@@ -421,26 +309,6 @@ export const SessionDetails: React.FC = () => {
     }
     if ((!isHandsListLoading && hasNextPage) || (!isTournamentHandsListLoading && hasTournamentNextPage)) return <ListShimmerCardLoader />
   }, [hasNextPage, isHandsListLoading, hasTournamentNextPage, isTournamentHandsListLoading])
-
-  const onClickExpanded = (value) => {
-    navigation.navigate(ScreensMap.FullScreenChart.name, {
-      sessionId: updatedSessionData?.session_id,
-      tournamentId: updatedSessionData?.tournament_id,
-      isHands: true,
-      startDate: start_date,
-      endDate: end_date,
-      isTournament,
-      handsCount: totalHandsCount || 0,
-      setIsExpanded,
-      shouldShowHandsLabel: true,
-      sessionEndTime,
-      graphType: 'hands',
-      tooltipLabelKey: 'session_detail'
-    })
-    setIsExpanded(value)
-  }
-
-  const extraProps = useMemo(() => [handData?.hand_id, isTagBookmarked], [handData?.hand_id, isTagBookmarked])
 
   const renderSessionInfoComponent = () => (
     <>
@@ -456,7 +324,6 @@ export const SessionDetails: React.FC = () => {
             startDate={start_date}
             endDate={end_date}
             isExpanded={false}
-            onHandleExpand={onClickExpanded}
             sessionEndTime={sessionEndTime}
             graphType="hands"
             screenName={isTournament ? GA_SCREEN_NAMES.TOURNAMENTS_SESSION_DETAILS : GA_SCREEN_NAMES.CASH_GAME_SESSION_DETAILS}
@@ -479,43 +346,22 @@ export const SessionDetails: React.FC = () => {
   const HandsListingContainer = (
     <>
       {renderSessionInfoComponent()}
-      <View style={styles.ItemContainer}>
-        <FlatList
-          estimatedItemSize={HAND_SESSION_ITEM_HEIGHT}
-          data={handsListData}
-          renderItem={renderHandItem}
-          onEndReached={onEndReachedHandListing}
-          onEndReachedThreshold={0.5}
-          keyExtractor={(item, index): string => `${item?._index}_${index}`}
-          nestedScrollEnabled={true}
-          ListHeaderComponent={renderHeaderComponent}
-          ListEmptyComponent={renderEmptyComponent}
-          ListFooterComponent={renderFooterComponent}
-          containerStyle={styles.HandItemContainer}
-          stickyHeaderIndices={[0]}
-          key={`hand-list-${handData?.hand_id}`}
-          extraData={extraProps}
-          onScroll={onScroll}
-        />
-        {handData && Object.keys(handData).length !== 0 && (
-          <View style={styles.HandItemContainer}>
-            <HandInfo
-              info={{ handData: { ...handData }, selectedGameType }}
-              selectedSortCategory={selectedSortCategory}
-              screenName={screenName}
-              senseiHidden={true}
-              customContainerStyle={styles.CustomHandInfoStyle}
-            />
-          </View>
-        )}
-      </View>
+      <HandListingSection
+        data={handsListData}
+        renderHeaderComponent={renderHeaderComponent}
+        renderEmptyComponent={renderEmptyComponent}
+        renderFooterComponent={renderFooterComponent}
+        onScroll={onScroll}
+        onEndReached={onEndReachedHandListing}
+        selectedGameType={selectedGameType}
+        onBookmarkClick={onBookmarkClick}
+        screenName={screenName}
+        isTagBookmarked={isTagBookmarked}
+        isTournament={isTournament}
+        screenNameRef={screenNameRef}
+      />
     </>
   )
-
-  const handleScroll = (event) => {
-    const scrollY = event.nativeEvent.contentOffset.y
-    setIsScrolled(scrollY > 0)
-  }
 
   useEffect(() => {
     screenNameRef.current = isTournament ? 'Tournament Details' : 'Sessions Details'
@@ -529,15 +375,9 @@ export const SessionDetails: React.FC = () => {
         <WebHeader title={isTournament ? 'Tournament Details' : 'Sessions Details'} shouldSHowBackButton={true} />
         {!!updatedSessionData && <SessionHeader data={updatedSessionData} isTournament={isTournament} />}
       </View>
-      <ScrollView onScroll={handleScroll} scrollEventThrottle={25} style={styles.mainContainer}>
+      <ScrollView scrollEventThrottle={25} style={styles.mainContainer}>
         {HandsListingContainer}
       </ScrollView>
-      <SenseiLauncher
-        info={{ handData: { ...handData }, selectedGameType }}
-        selectedSortCategory={selectedSortCategory}
-        screenName={screenName}
-        screenNameRef={screenNameRef}
-      />
       <WebModal title="Edit/Reorder Tags" isOpen={isModalOpen} headerStyles={styles.ExtendedHeader} onClose={closeModal}>
         <ReorderModal data={tagsData} closeModal={closeModal} isFetching={isFetching} selectedGameType={selectedGameType} />
       </WebModal>

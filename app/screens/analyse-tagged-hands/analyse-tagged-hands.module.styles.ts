@@ -64,7 +64,8 @@ export const webStyles = StyleSheet.create({
   ItemContainer: {
     flexDirection: 'row',
     maxHeight: '80vh',
-    zIndex: 1
+    zIndex: 1,
+    width: '100%'
   },
 
   ContentContainerStyle: {
