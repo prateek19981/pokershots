@@ -274,7 +274,7 @@ export const HandInfoSummary = memo((props: SummaryProps) => {
             </View>
           )
           : null}
-        <ScrollView contentContainerStyle={[styles.FullFlex, containerStyle, displayTags && styles.SpaceStyle]} style={styles.Container}>
+        <ScrollView contentContainerStyle={[styles.FullFlex, containerStyle, (displayTags && !getIsWeb()) && styles.SpaceStyle]} style={styles.Container}>
           {doubleDeckerCardComponent}
         </ScrollView>
       </>

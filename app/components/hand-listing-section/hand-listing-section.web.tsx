@@ -52,9 +52,7 @@ const HandListingSection = (props: HandListingSectionProps) => {
     <View style={styles.Wrapper}>
       {renderHeaderComponent && renderHeaderComponent()}
       <View style={styles.ListContainer}>
-        <View style={styles.HeaderRow}>
-          {renderColumnHeaderComponent()}
-        </View>
+        {renderColumnHeaderComponent()}
         <ScrollView style={styles.ScrollView}>
           <View style={styles.HandItemContainer}>
             <FlatList
