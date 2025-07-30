@@ -1,7 +1,7 @@
 import { CardType } from '@poker-shots/assets'
 import React from 'react'
 
-export type HandData  = {
+export type HandData = {
   sessionId?: string
   is_tournament?: boolean
   handId: string
@@ -9,6 +9,7 @@ export type HandData  = {
   playerCards: CardType[]
   tableCards: CardType[]
   tableRitCards: CardType[]
+  tableRit2Cards: CardType[]
   doubleBoardCards: CardType[]
   winLoss: string
   bigBlind: number

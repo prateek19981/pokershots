@@ -10,6 +10,7 @@ export type HandRecord = {
     user_id: number
     big_blind: number
     community_cards_rit: string[]
+    community_cards_rit2: string[]
     session_id: string
     profit_loss: string
     profit_loss_bb: number

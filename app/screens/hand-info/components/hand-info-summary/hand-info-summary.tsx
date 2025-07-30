@@ -29,7 +29,7 @@ const HandRecord = ({
   player_user_id,
   player_win_type,
   player_won_amount,
-  rit = false,
+  rit,
   lastItem = false,
   isMuckEnabled = false,
   big_blind,
@@ -46,7 +46,6 @@ const HandRecord = ({
   const isFolded = Array.isArray(player_cards) ? player_cards.includes('folded') : false
   const playerCards = transformCardMapping(player_cards)
   const holeCards = no_of_hole_cards
-
   const styles = makeStyles(rit)
 
   // const currentTheme = store.PokerTables.pokerTableSettings.currentTheme
@@ -189,12 +188,21 @@ export const HandInfoSummary = memo((props: SummaryProps) => {
 
   const containerStyle = {}
 
-  const { big_blind, community_cards, community_cards_rit, rit_game, total_pot, summary, is_bompot: isBombPot } = handInfoDetails || {}
+  const {
+    big_blind,
+    community_cards,
+    community_cards_rit,
+    rit_game,
+    total_pot,
+    summary,
+    is_bompot: isBombPot,
+    community_cards_rit2
+  } = handInfoDetails || {}
 
   const communityCards = transformCardMapping(community_cards)
   const CommunityCardsRit = transformCardMapping(community_cards_rit)
-
-  const styles = makeStyles(rit_game === 1)
+  const CommunityCardsRit2 = transformCardMapping(community_cards_rit2)
+  const styles = makeStyles(rit_game)
 
   const currentTheme = { backCardType: 'classic', backgroundType: 'classic', frontCardType: 'classic' }
 
@@ -227,7 +235,7 @@ export const HandInfoSummary = memo((props: SummaryProps) => {
           {shouldShowRitIcon ? <CustomImage source={ritIcon} contentFit={'contain'} style={styles.BombPotIcon} /> : null}
         </View>
         <OverlapCardHolder
-          cards={[communityCards, CommunityCardsRit]}
+          cards={[communityCards, CommunityCardsRit, CommunityCardsRit2]}
           style={styles.OverviewHeaderCard}
           cardHeight={30}
           cardWidth={20}

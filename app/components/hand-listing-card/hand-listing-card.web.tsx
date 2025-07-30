@@ -41,6 +41,7 @@ interface HandListingCardProps {
     playerCards: CardType[]
     tableCards: CardType[]
     tableRitCards: CardType[]
+    tableRit2Cards: CardType[]
     doubleBoardCards: CardType[]
     winLoss: number
     bigBlind: number
@@ -91,6 +92,7 @@ export const HandListingCard = React.memo(
       playerCards,
       tableCards,
       tableRitCards,
+      tableRit2Cards,
       doubleBoardCards,
       winLoss,
       bigBlind,
@@ -242,7 +244,12 @@ export const HandListingCard = React.memo(
             <LinearGradient colors={[colors.palette.grey06, colors.palette.grey524, colors.palette.grey06]} style={styles.GradientLine} />
 
             {/* Board Cards Section */}
-            <View style={[styles.CardsView, doubleBoardCards.length || tableRitCards.length ? styles.DoubleCardsView : null]}>
+            <View
+              style={[
+                styles.CardsView,
+                doubleBoardCards.length || tableRitCards.length || tableRit2Cards?.length ? styles.DoubleCardsView : null
+              ]}
+            >
               <View
                 style={{
                   width: tableCards.length ? tableCards.length * CARD_DIMENSIONS.cardWidth : 5 * CARD_DIMENSIONS.cardWidth,
@@ -251,7 +258,7 @@ export const HandListingCard = React.memo(
                 }}
               >
                 <OverlapCardHolder
-                  cards={[tableCards, doubleBoardCards.length ? doubleBoardCards : tableRitCards]}
+                  cards={[tableCards, doubleBoardCards.length ? doubleBoardCards : tableRitCards, tableRit2Cards]}
                   cardHeight={CARD_DIMENSIONS.cardHeight}
                   cardWidth={CARD_DIMENSIONS.cardWidth}
                   isBoardCard
