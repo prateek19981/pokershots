@@ -111,6 +111,7 @@ export interface TopScoresCash {
   big_blind: number
   community_cards: string[]
   community_cards_rit: string[]
+  community_cards_rit2?: string[]
   win: string
   profit_loss: number
   player_cards: string

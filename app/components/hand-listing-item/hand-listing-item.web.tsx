@@ -2,7 +2,15 @@ import React, { useCallback, useEffect, useMemo, useState } from 'react'
 import { ActivityIndicator, Text, View } from 'react-native'
 import styles from './hand-listing-item.module.styles'
 import { HandListingItemProps } from './hand-listing-item.props'
-import { BOOKMARK_ICON, BOOKMARKED_ICON, CARD_DIMENSIONS, HAND_HISTORY_HIT_SLOP, SESSION_LISTING_PLAY_ICON, TOURNAMENT, ZOOMPOKER } from './hand-listing.constants'
+import {
+  BOOKMARK_ICON,
+  BOOKMARKED_ICON,
+  CARD_DIMENSIONS,
+  HAND_HISTORY_HIT_SLOP,
+  SESSION_LISTING_PLAY_ICON,
+  TOURNAMENT,
+  ZOOMPOKER
+} from './hand-listing.constants'
 import { OverlapCardHolder } from '../overlap-card-holder'
 import { CustomTouchableOpacity } from '../custom-touchable-opacity'
 import { VerticalItemInfo } from '../vertical-item-info'
@@ -24,7 +32,19 @@ export const HandListingItem = (props: HandListingItemProps) => {
 
   const navigation = useNavigation<NavigationType>()
 
-  const { playerCards, tableCards, doubleBoardCards, tableRitCards, winLoss, profit_loss_bb, hand_features, startDateTime, isHandTagged, handId } = data || {}
+  const {
+    playerCards,
+    tableCards,
+    doubleBoardCards,
+    tableRitCards,
+    tableRit2Cards,
+    winLoss,
+    profit_loss_bb,
+    hand_features,
+    startDateTime,
+    isHandTagged,
+    handId
+  } = data || {}
 
   const [fetchingReplayerData, setFetchingReplayerData] = useState(false)
   const [requestTimestamp, setRequestTimestamp] = useState(0)
@@ -69,13 +89,15 @@ export const HandListingItem = (props: HandListingItemProps) => {
     setRequestTimestamp(Date.now())
   }, [])
 
-  const renderReplayerIcon = useCallback(() => fetchingReplayerData
-    ? (
-      <ActivityIndicator size={'small'} />
-    )
-    : (
-      <CustomImage source={getImage(SESSION_LISTING_PLAY_ICON)} resizeMode="contain" style={styles.ReplayButtonIcon} />
-    ), [fetchingReplayerData])
+  const renderReplayerIcon = useCallback(
+    () =>
+      fetchingReplayerData ? (
+        <ActivityIndicator size={'small'} />
+      ) : (
+        <CustomImage source={getImage(SESSION_LISTING_PLAY_ICON)} resizeMode="contain" style={styles.ReplayButtonIcon} />
+      ),
+    [fetchingReplayerData]
+  )
 
   useEffect(() => {
     if (Object.keys(replayerData || {}).length) {
@@ -98,11 +120,30 @@ export const HandListingItem = (props: HandListingItemProps) => {
     }
   }, [errorInHandReplayerData])
 
-  const handItemStyle = useMemo(() => [styles.handItemContainer, isFirst && styles.handItemContainerFirst, isLast && styles.handItemContainerLast], [isFirst, isLast])
-  const boardCardsStyle = useMemo(() => [styles.CardsView, styles.handDataItem, doubleBoardCards.length || tableRitCards.length ? styles.DoubleCardsView : null], [doubleBoardCards.length, tableRitCards.length])
-  const boardCards = useMemo(() => [tableCards, doubleBoardCards.length ? doubleBoardCards : tableRitCards], [tableCards, doubleBoardCards, tableRitCards])
-  const profitLossColor = useMemo(() => isWinningAmountZero ? colors.palette.black212 : isWinning ? colors.palette.green0F : colors.palette.redD5, [isWinningAmountZero, isWinning])
-  const profitLossLabelStyle = useMemo(() => isWinningAmountZero ? styles.ZeroLabel : isWinning ? styles.ProfitLabel : styles.LossLabel, [isWinningAmountZero, isWinning])
+  const handItemStyle = useMemo(
+    () => [styles.handItemContainer, isFirst && styles.handItemContainerFirst, isLast && styles.handItemContainerLast],
+    [isFirst, isLast]
+  )
+  const boardCardsStyle = useMemo(
+    () => [
+      styles.CardsView,
+      styles.handDataItem,
+      doubleBoardCards.length || tableRitCards.length || tableRit2Cards.length ? styles.DoubleCardsView : null
+    ],
+    [doubleBoardCards.length, tableRitCards.length, tableRit2Cards.length]
+  )
+  const boardCards = useMemo(
+    () => [tableCards, doubleBoardCards.length ? doubleBoardCards : tableRitCards, tableRit2Cards],
+    [tableCards, doubleBoardCards, tableRitCards, tableRit2Cards]
+  )
+  const profitLossColor = useMemo(
+    () => (isWinningAmountZero ? colors.palette.black212 : isWinning ? colors.palette.green0F : colors.palette.redD5),
+    [isWinningAmountZero, isWinning]
+  )
+  const profitLossLabelStyle = useMemo(
+    () => (isWinningAmountZero ? styles.ZeroLabel : isWinning ? styles.ProfitLabel : styles.LossLabel),
+    [isWinningAmountZero, isWinning]
+  )
 
   return (
     <View style={handItemStyle}>
@@ -126,9 +167,7 @@ export const HandListingItem = (props: HandListingItemProps) => {
           </View>
         </View>
         <View style={boardCardsStyle}>
-          <View
-            style={styles.tableCardsContainer}
-          >
+          <View style={styles.tableCardsContainer}>
             <OverlapCardHolder
               cards={boardCards}
               cardHeight={CARD_DIMENSIONS.cardHeight}
@@ -149,13 +188,17 @@ export const HandListingItem = (props: HandListingItemProps) => {
             labelStyle={profitLossLabelStyle}
           />
         </View>
-        {!isTournament && <View style={styles.handDataItem}>
-          {isGameTypesAvailable && <View style={styles.GameTypeContainer}>
-            {hand_features.map((type) => (
-              <CustomImage key={type} source={getImage(GAME_TYPE_VS_IMAGE[type])} style={styles.gameTypeIcon} />
-            ))}
-          </View>}
-        </View>}
+        {!isTournament && (
+          <View style={styles.handDataItem}>
+            {isGameTypesAvailable && (
+              <View style={styles.GameTypeContainer}>
+                {hand_features.map((type) => (
+                  <CustomImage key={type} source={getImage(GAME_TYPE_VS_IMAGE[type])} style={styles.gameTypeIcon} />
+                ))}
+              </View>
+            )}
+          </View>
+        )}
         <View style={styles.handDataItem}>
           <Text style={styles.Date}>{startDateTime}</Text>
         </View>
@@ -169,4 +212,5 @@ export const HandListingItem = (props: HandListingItemProps) => {
         </CustomTouchableOpacity>
       </View>
     </View>
-  )}
+  )
+}
