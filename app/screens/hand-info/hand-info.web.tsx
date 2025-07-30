@@ -113,7 +113,7 @@ export const HandInfo: React.FC<IHandInfo> = (props) => {
         <Tags tagsDetails={tagsDetails} containerStyle={styles.TagsConatainer} />
       </View>
       <View style={styles.HandInfoDetailsContainer}>
-        <ScrollView style={styles.HandInfoContent}>
+        <View style={styles.HandInfoSummaryContainer}>
           <View style={styles.HandInfoSummaryHeader}>
             <Text style={styles.sectionTitle}>Summary</Text>
             <View style={styles.CopyIconContainer}>
@@ -123,14 +123,16 @@ export const HandInfo: React.FC<IHandInfo> = (props) => {
               </CustomTouchableOpacity>
             </View>
           </View>
-          <HandInfoSummary handInfoDetails={data?.[0]} tagsDetails={tagsDetails} />
-        </ScrollView>
-        <ScrollView style={styles.HandInfoDetailsContent}>
+          <ScrollView style={styles.HandInfoContent}>
+            <HandInfoSummary handInfoDetails={data?.[0]} tagsDetails={tagsDetails} />
+          </ScrollView>
+        </View>
+        <View style={styles.HandInfoDetailsContent}>
           <View style={styles.HandInfoSummaryHeader}>
             <Text style={styles.sectionTitle}>Details</Text>
           </View>
           <HandInfoDetails handInfoDetails={data?.[0]} />
-        </ScrollView>
+        </View>
       </View>
     </View>
     <SenseiLauncher

@@ -119,13 +119,14 @@ export const styles = StyleSheet.create({
     gap: 16,
     backgroundColor: colors.palette.white,
     paddingHorizontal: 32,
-    paddingVertical: 16,
-    height: '100%'
+    paddingVertical: 16
   },
   HandInfoDetailsContainer: {
     flexDirection: 'row',
     gap: 16,
-    backgroundColor: colors.palette.white
+    backgroundColor: colors.palette.white,
+    overflow: 'hidden',
+    height: '100vh'
   },
   TagsParentContainer: {
     backgroundColor: colors.palette.grayF9,
@@ -172,16 +173,22 @@ export const styles = StyleSheet.create({
     color: colors.palette.grey646
   } as TextStyle,
   HandInfoContent: {
-    maxHeight: '75vh',
-    position: 'relative'
+    position: 'relative',
+    flex: 1
   } as ViewStyle,
   HandInfoDetailsContent: {
-    maxHeight: '75vh',
+    height: '65vh',
     position: 'relative',
-    marginTop: 7
+    marginTop: 7,
+    flex: 1
   } as ViewStyle,
   ExtendedHeader: {
     padding: 16,
     paddingBottom: 0
+  },
+  HandInfoSummaryContainer: {
+    height: '65vh',
+    overflow: 'auto',
+    flex: 1
   }
 })

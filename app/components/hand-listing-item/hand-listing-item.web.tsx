@@ -55,7 +55,7 @@ export const HandListingItem = (props: HandListingItemProps) => {
 
   const onHandItemClick = useCallback(() => {
     createGAEvent(GA_EVENT_NAMES.HAND_CARD_CLICKED, { screenName })
-    navigation.navigate(ScreensMap.HandInfoScreen.name, {
+    navigation.push(ScreensMap.HandInfoScreen.name, {
       handData: data,
       selectedGameType,
       screenName,

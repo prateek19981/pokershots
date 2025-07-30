@@ -285,7 +285,7 @@ export const HandInfoDetails = memo((props: DetailProps) => {
     }
   }, [])
 
-  const viewabilityConfig = { itemVisiblePercentThreshold: 60 }
+  const viewabilityConfig = { itemVisiblePercentThreshold: getIsWeb() ? 30 : 60 }
   const viewabilityConfigCallbackPairs = useRef([{ viewabilityConfig, onViewableItemsChanged }])
 
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
