@@ -8,18 +8,19 @@ import ProfitLossIconComponent from '../hand-listing-item/profit-loss-icon-compo
 import { Api, convertNumberToCommasKLC } from '@poker-shots/services'
 import { colors } from '@poker-shots/theme'
 import { CustomImage } from '../custom-image'
-import { GAME_TYPE_VS_IMAGE } from '../session-listing-card/session-listing-card.constants'
+import { GAME_TYPE_LIST, GAME_TYPE_VS_IMAGE } from '../session-listing-card/session-listing-card.constants'
 import { extractNumericValue } from '../hand-listing-card/hand-listing-card.helper'
 import { getImage } from '@poker-shots/assets'
 import { CustomTouchableOpacity } from '../custom-touchable-opacity'
 import { HandInfoHeaderProps } from './hand-info-header.props'
 import { useQuery } from '@tanstack/react-query'
 import { getCurrentTimeStamp } from '../../utils/common'
+import { transformCardMapping } from '@poker-shots/utils'
 
 export const HandInfoHeader = React.memo((props: HandInfoHeaderProps) => {
-  const { handData, selectedGameType, onBookmarkClick, isTagBookmarked } = props
+  const { handData, selectedGameType, onBookmarkClick, isTagBookmarked, isRivalHand } = props
 
-  const { playerCards, tableCards, doubleBoardCards, tableRitCards, winLoss, profit_loss_bb, hand_features, startDateTime, isHandTagged, handId, sessionId } = handData || {}
+  const { playerCards, tableCards, doubleBoardCards, tableRitCards, winLoss, profit_loss_bb, hand_features = [], startDateTime, isHandTagged, handId, sessionId, winnerArray, totalPots, total_pot_bb } = handData || {}
 
   const [fetchingReplayerData, setFetchingReplayerData] = useState<boolean>(false)
   const [requestTimestamp, setRequestTimestamp] = useState<number>(0)
@@ -70,10 +71,10 @@ export const HandInfoHeader = React.memo((props: HandInfoHeaderProps) => {
     }
   }, [errorInHandReplayerData])
 
+  const playerCardsToShow = isRivalHand ? (transformCardMapping(winnerArray?.[0]?.player_cards) || []) : playerCards
   const updatedWinLoss = extractNumericValue(winLoss)
   const isWinning = updatedWinLoss > 0
   const isWinningAmountZero = updatedWinLoss === 0
-  const isGameTypesAvailable = hand_features && hand_features.length > 0
   const isBookmarked = isHandTagged || isTagBookmarked
   const tagMarkedIcon = isBookmarked ? BOOKMARKED_ICON : BOOKMARK_ICON
   const profitInfo = `${convertNumberToCommasKLC(winLoss, true)}`
@@ -82,20 +83,16 @@ export const HandInfoHeader = React.memo((props: HandInfoHeaderProps) => {
   const profitLabelStyle = isWinningAmountZero ? styles.ZeroLabel : isWinning ? styles.ProfitLabel : styles.LossLabel
 
   const renderProfitLossIcon = useCallback(() => <ProfitLossIconComponent isWinningAmountZero={isWinningAmountZero} isWinning={isWinning} />, [isWinningAmountZero, isWinning])
+  const renderPotIcon = useCallback(() => <CustomImage source={getImage('grouped_coins')} style={styles.GroupedCoins} />, [])
 
   return (
     <View style={styles.container}>
       <View style={[styles.CardsView, styles.handDataItem]}>
         <View
-          style={{
-            height: CARD_DIMENSIONS.cardHeight,
-            width: playerCards.length * CARD_DIMENSIONS.cardWidth,
-            justifyContent: 'center',
-            alignItems: 'center'
-          }}
+          style={styles.cardHolder}
         >
           <OverlapCardHolder
-            cards={[playerCards]}
+            cards={[playerCardsToShow]}
             cardHeight={CARD_DIMENSIONS.cardHeight}
             cardWidth={CARD_DIMENSIONS.cardWidth}
             frontCardType="classic"
@@ -119,21 +116,31 @@ export const HandInfoHeader = React.memo((props: HandInfoHeaderProps) => {
         </View>
       </View>
       <View style={styles.handDataItem}>
-        <VerticalItemInfo
-          icon={renderProfitLossIcon()}
-          information={profitInfo}
-          label={profitLossBb}
-          primaryColor={profitColor}
-          labelStyle={profitLabelStyle}
-        />
+        {!isRivalHand
+          ? <VerticalItemInfo
+            icon={renderProfitLossIcon()}
+            information={profitInfo}
+            label={profitLossBb}
+            primaryColor={profitColor}
+            labelStyle={profitLabelStyle}
+          />
+          : <VerticalItemInfo
+            icon={renderPotIcon()}
+            information={`${totalPots}`}
+            label={`(${total_pot_bb}BB)`}
+            primaryColor={colors.palette.black00}
+            secondaryColor={colors.palette.black00}
+          />}
       </View>
-      {isGameTypesAvailable && <View style={styles.handDataItem}>
+      <View style={styles.handDataItem}>
         <View style={styles.GameTypeContainer}>
-          {hand_features.map((type) => (
+          {GAME_TYPE_LIST.map((type) => (hand_features.includes(type) ?
             <CustomImage key={type} source={getImage(GAME_TYPE_VS_IMAGE[type])} style={styles.gameTypeIcon} />
+            :
+            <CustomImage key={type} source={getImage(GAME_TYPE_VS_IMAGE[type + '_disabled'])} style={styles.gameTypeIcon} />
           ))}
         </View>
-      </View>}
+      </View>
       <View style={styles.handDataItem}>
         <Text style={styles.Date}>{startDateTime}</Text>
       </View>

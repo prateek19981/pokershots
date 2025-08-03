@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react'
-import { ActivityIndicator, Text, View } from 'react-native'
+import { ActivityIndicator, GestureResponderEvent, Pressable, Text, View } from 'react-native'
 import styles from './hand-listing-item.module.styles'
 import { HandListingItemProps } from './hand-listing-item.props'
 import { BOOKMARK_ICON, BOOKMARKED_ICON, CARD_DIMENSIONS, HAND_HISTORY_HIT_SLOP, SESSION_LISTING_PLAY_ICON, TOURNAMENT, ZOOMPOKER } from './hand-listing.constants'
@@ -11,7 +11,7 @@ import { convertNumberToCommasKLC } from '@baazi-games/js-common-utils'
 import { colors } from '@poker-shots/theme'
 import ProfitLossIconComponent from './profit-loss-icon-component/profit-loss-icon-component'
 import { CustomImage } from '../custom-image'
-import { GAME_TYPE_VS_IMAGE } from '../session-listing-card/session-listing-card.constants'
+import { GAME_TYPE_LIST, GAME_TYPE_VS_IMAGE } from '../session-listing-card/session-listing-card.constants'
 import { getImage } from '@poker-shots/assets'
 import { useQuery } from '@tanstack/react-query'
 import { Api } from '@poker-shots/services'
@@ -24,16 +24,16 @@ export const HandListingItem = (props: HandListingItemProps) => {
 
   const navigation = useNavigation<NavigationType>()
 
-  const { playerCards, tableCards, doubleBoardCards, tableRitCards, winLoss, profit_loss_bb, hand_features, startDateTime, isHandTagged, handId } = data || {}
+  const { playerCards, tableCards, doubleBoardCards, tableRitCards, winLoss, profit_loss_bb, hand_features = [], startDateTime, isHandTagged, handId } = data || {}
 
   const [fetchingReplayerData, setFetchingReplayerData] = useState(false)
   const [requestTimestamp, setRequestTimestamp] = useState(0)
   const [replayerData, setReplayerData] = useState({})
+  const [isHovered, setIsHovered] = useState(false)
 
   const updatedWinLoss = extractNumericValue(winLoss)
   const isWinning = updatedWinLoss > 0
   const isWinningAmountZero = updatedWinLoss === 0
-  const isGameTypesAvailable = hand_features && hand_features.length > 0
   const tagMarkedIcon = isHandTagged ? BOOKMARKED_ICON : BOOKMARK_ICON
 
   const fetchHandReplayerData = async () => {
@@ -64,10 +64,23 @@ export const HandListingItem = (props: HandListingItemProps) => {
     })
   }, [screenName, data, selectedGameType])
 
-  const onHandPlayPressed = useCallback(() => {
+  const onHandItemHoverIn = useCallback(() => {
+    setIsHovered(true)
+  }, [])
+  const onHandItemHoverOut = useCallback(() => {
+    setIsHovered(false)
+  }, [])
+
+  const handleBookmarkClick = useCallback((e: GestureResponderEvent) => {
+    e.stopPropagation()
+    onBookmarkClick(handId)
+  }, [onBookmarkClick, handId])
+
+  const onHandPlayPressed = useCallback((e: GestureResponderEvent) => {
+    e.stopPropagation()
     setFetchingReplayerData(true)
     setRequestTimestamp(Date.now())
-  }, [])
+  }, [setFetchingReplayerData, setRequestTimestamp])
 
   const renderReplayerIcon = useCallback(() => fetchingReplayerData
     ? (
@@ -98,14 +111,14 @@ export const HandListingItem = (props: HandListingItemProps) => {
     }
   }, [errorInHandReplayerData])
 
-  const handItemStyle = useMemo(() => [styles.handItemContainer, isFirst && styles.handItemContainerFirst, isLast && styles.handItemContainerLast], [isFirst, isLast])
+  const handItemStyle = useMemo(() => [styles.handItemContainer, isLast && styles.handItemContainerLast, isHovered && styles.handItemContainerHovered], [isFirst, isLast, isHovered])
   const boardCardsStyle = useMemo(() => [styles.CardsView, styles.handDataItem, doubleBoardCards.length || tableRitCards.length ? styles.DoubleCardsView : null], [doubleBoardCards.length, tableRitCards.length])
   const boardCards = useMemo(() => [tableCards, doubleBoardCards.length ? doubleBoardCards : tableRitCards], [tableCards, doubleBoardCards, tableRitCards])
   const profitLossColor = useMemo(() => isWinningAmountZero ? colors.palette.black212 : isWinning ? colors.palette.green0F : colors.palette.redD5, [isWinningAmountZero, isWinning])
   const profitLossLabelStyle = useMemo(() => isWinningAmountZero ? styles.ZeroLabel : isWinning ? styles.ProfitLabel : styles.LossLabel, [isWinningAmountZero, isWinning])
 
   return (
-    <View style={handItemStyle}>
+    <Pressable style={handItemStyle} onHoverIn={onHandItemHoverIn} onHoverOut={onHandItemHoverOut} onPress={onHandItemClick}>
       <CustomTouchableOpacity style={styles.handDataContainer} onPress={onHandItemClick}>
         <View style={[styles.CardsView, styles.handDataItem]}>
           <View
@@ -150,23 +163,29 @@ export const HandListingItem = (props: HandListingItemProps) => {
           />
         </View>
         {!isTournament && <View style={styles.handDataItem}>
-          {isGameTypesAvailable && <View style={styles.GameTypeContainer}>
-            {hand_features.map((type) => (
-              <CustomImage key={type} source={getImage(GAME_TYPE_VS_IMAGE[type])} style={styles.gameTypeIcon} />
-            ))}
-          </View>}
+          <View style={styles.GameTypeContainer}>
+            {
+              GAME_TYPE_LIST.map((type) => (hand_features.includes(type) ?
+                <CustomImage key={type} source={getImage(GAME_TYPE_VS_IMAGE[type])} style={styles.gameTypeIcon} />
+                :
+                <CustomImage key={type} source={getImage(GAME_TYPE_VS_IMAGE[type + '_disabled'])} style={styles.gameTypeIcon} />
+              ))
+            }
+          </View>
         </View>}
         <View style={styles.handDataItem}>
           <Text style={styles.Date}>{startDateTime}</Text>
         </View>
       </CustomTouchableOpacity>
       <View style={styles.ActionButtons}>
-        <CustomTouchableOpacity hitSlop={HAND_HISTORY_HIT_SLOP} style={styles.HandPlayButton} onPress={onHandPlayPressed}>
+        <CustomTouchableOpacity hitSlop={HAND_HISTORY_HIT_SLOP} style={[styles.HandPlayButton, isHovered && styles.HandPlayButtonHovered]} onPress={onHandPlayPressed}>
           {renderReplayerIcon()}
         </CustomTouchableOpacity>
-        <CustomTouchableOpacity onPress={() => onBookmarkClick(handId)}>
+      </View>
+      <View style={styles.ActionButtons}>
+        <CustomTouchableOpacity onPress={handleBookmarkClick}>
           <CustomImage source={getImage(tagMarkedIcon)} style={styles.IconStyle} />
         </CustomTouchableOpacity>
       </View>
-    </View>
+    </Pressable>
   )}

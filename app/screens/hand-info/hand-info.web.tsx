@@ -25,6 +25,7 @@ interface IHandInfo {
       isRedirectFromBanner?: any
       screenNameRef?: any
       isTournament?: any
+      isRivalHand?: any
     }
   }
   info?: {
@@ -33,6 +34,7 @@ interface IHandInfo {
     isRedirectFromBanner?: any
     screenNameRef?: any
     isTournament?: any
+    isRivalHand?: any
   }
   screenName?: string
   senseiHidden?: boolean // hand info is used at sessiondetails where sensie launcher is separate so hiding it from here.
@@ -41,7 +43,7 @@ interface IHandInfo {
 
 export const HandInfo: React.FC<IHandInfo> = (props) => {
   const { route = null, info = null, screenName = '' } = props
-  const { handData, selectedGameType, screenNameRef, isTournament, isRedirectFromBanner } = route?.params || info || {}
+  const { handData, selectedGameType, screenNameRef, isTournament, isRedirectFromBanner, isRivalHand } = route?.params || info || {}
 
   const handId = handData?.handId || handData?.hand_id
   const maskedHandId = getMaskedHandId(handId)
@@ -106,7 +108,7 @@ export const HandInfo: React.FC<IHandInfo> = (props) => {
   return (<>
     <View style={styles.stickyHeader}>
       <WebHeader title={'Hand Info'} shouldSHowBackButton={true} />
-      {!isRedirectFromBanner && <HandInfoHeader handData={handData} selectedGameType={selectedGameType} onBookmarkClick={onBookmarkClick} isTagBookmarked={isTagBookmarked} />}
+      {!isRedirectFromBanner && <HandInfoHeader isRivalHand={isRivalHand} handData={handData} selectedGameType={selectedGameType} onBookmarkClick={onBookmarkClick} isTagBookmarked={isTagBookmarked} />}
     </View>
     <View style={styles.HandInfoContainer}>
       <View style={styles.TagsParentContainer}>

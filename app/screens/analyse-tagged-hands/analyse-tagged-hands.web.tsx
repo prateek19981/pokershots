@@ -1,7 +1,6 @@
 import React, { useState, useRef, useCallback, useMemo, useEffect } from 'react'
 import { View, Text, ScrollView, Animated } from 'react-native'
 import {
-  HandListingCard,
   FilterComponent,
   CustomImage,
   CustomInfoBox,
@@ -10,7 +9,7 @@ import {
   LoaderView,
   ShimmerCardLoader
 } from '@poker-shots/components'
-import { styles, HAND_SESSION_ITEM_HEGHT, INFO_BOX_HEIGHT, INFO_BOX_WIDTH } from './analyse-tagged-hands.styles'
+import { styles, INFO_BOX_HEIGHT, INFO_BOX_WIDTH } from './analyse-tagged-hands.styles'
 import {
   AnalyseTaggedHandsStatic,
   SORT_CATEGORIES,
@@ -25,14 +24,14 @@ import { Api, AppConfig } from '@poker-shots/services'
 import { getIsWeb } from '@poker-shots/utils'
 import { webStyles } from './analyse-tagged-hands.module.styles'
 import { createGAEvent, GA_EVENT_NAMES, GA_FILTER_NAME, GA_SCREEN_NAMES } from '../../utils/ga-events'
-import { RivalHandsListingCard } from '../../components/rival-hand-listing-card'
 import { useCollapsibleHeader } from './hooks/useCollapsibleHeader'
 import { ANALYSED_TAG_HAND_TABS } from './analyse-tagged-hands-wrapper.web'
 import { Dimensions } from 'react-native'
 import { EmptyState } from '../../components/empty-state'
-import HandListingSection from '../../components/hand-listing-section/hand-listing-section.web'
+import { RivalHandListingSection, HandListingSection } from '../../components/hand-listing-section'
 
 const screenHeight = Dimensions.get('window').height
+const STICKY_HEADER_INDICES = [0]
 
 const PBLogoComponent = () => <CustomImage source={getImage('pb_logo')} style={styles.FilterItemImage} />
 
@@ -82,7 +81,6 @@ export const AnalyseTaggedHands = (props) => {
     activeTab,
     setIsWinnersSheetVisible,
     handleWinnerData,
-    onClickHandId,
     isDataLoading,
     onBookmarkClick,
     data,
@@ -160,47 +158,6 @@ export const AnalyseTaggedHands = (props) => {
   }, [analyzedTaggedHandsList, handData])
 
   const totalHands = analyzedTaggedHandsList?.pages?.[0]?.aggregatedData?.number_of_hands || 0
-
-  // const renderItem = useCallback(
-  //   ({ item }): React.ReactElement => {
-  //     if (!item) return <></>
-  //     const isSelected = handData?.handId === item?.handId
-  //     return (
-  //       <>
-  //         {activeTab !== ANALYSED_TAG_HAND_TABS.RIVAL_HANDS
-  //           ? (
-  //             <HandListingCard
-  //               data={item}
-  //               onClickHandId={onClickHandId}
-  //               isWeb={isWeb}
-  //               onHandleHandClick={onClickHand}
-  //               onBookmarkClick={onBookmarkClick}
-  //               isSelected={isSelected}
-  //               selectedGameType={selectedGameType}
-  //               screenName={GA_SCREEN_NAMES.ANALYSE_TAGGED_HANDS}
-  //               key={`hand-list-${item?.handId}`}
-  //             />
-  //           )
-  //           : (
-  //             <RivalHandsListingCard
-  //               data={item}
-  //               showHandPlayIcon={selectedGameType === GAME_TYPES.CASH_GAME}
-  //               onClickHandId={onClickHandId}
-  //               isWeb={isWeb}
-  //               onHandleHandClick={onClickHand}
-  //               onBookmarkClick={onBookmarkClick}
-  //               isSelected={isSelected}
-  //               selectedGameType={selectedGameType}
-  //               screenName={GA_SCREEN_NAMES.ANALYSE_TAGGED_HANDS}
-  //               handleWinnerData={handleWinnerData}
-  //               setIsWinnersSheetVisible={setIsWinnersSheetVisible}
-  //             />
-  //           )}
-  //       </>
-  //     )
-  //   },
-  //   [handData, isWeb, onClickHandId, onClickHand, onBookmarkClick, selectedGameType, selectedFilter]
-  // )
 
   const updateSelectedSortCategory = useRef((newSortCategory: SORT_CATEGORIES) => {
     createGAEvent(GA_EVENT_NAMES.SORT_ITEM_SELECTED, {
@@ -343,7 +300,7 @@ export const AnalyseTaggedHands = (props) => {
     ), [isHandsLoading, activeTab])
 
   const renderContent = () => (
-    <ScrollView style={webStyles.Container} stickyHeaderIndices={[0]}>
+    <ScrollView style={webStyles.Container} stickyHeaderIndices={STICKY_HEADER_INDICES}>
       <View style={styles.FilterContainer}>
         {isDataLoading
           ? (
@@ -366,19 +323,40 @@ export const AnalyseTaggedHands = (props) => {
       )}
 
       <View style={webStyles.ItemContainer}>
-        <HandListingSection
-          data={getAnalyzedTaggedHandsData}
-          renderHeaderComponent={renderHeaderComponent}
-          renderEmptyComponent={renderEmptyComponent}
-          renderFooterComponent={renderFooterComponent}
-          onScroll={onScroll}
-          onEndReached={onEndReachedHandListing}
-          selectedGameType={selectedGameType}
-          onBookmarkClick={onBookmarkClick}
-          screenName={GA_SCREEN_NAMES.ANALYSE_TAGGED_HANDS}
-          isTournament={selectedGameType === GAME_TYPES.TOURNAMENT}
-          isAnalyzedTaggedHands
-        />
+        {activeTab === ANALYSED_TAG_HAND_TABS.RIVAL_HANDS
+          ? (
+            <RivalHandListingSection
+              data={getAnalyzedTaggedHandsData}
+              renderHeaderComponent={renderHeaderComponent}
+              renderEmptyComponent={renderEmptyComponent}
+              renderFooterComponent={renderFooterComponent}
+              onScroll={onScroll}
+              onEndReached={onEndReachedHandListing}
+              selectedGameType={selectedGameType}
+              onBookmarkClick={onBookmarkClick}
+              screenName={GA_SCREEN_NAMES.ANALYSE_TAGGED_HANDS}
+              isTournament={selectedGameType === GAME_TYPES.TOURNAMENT}
+              isAnalyzedTaggedHands
+              handleWinnerData={handleWinnerData}
+              setIsWinnersSheetVisible={setIsWinnersSheetVisible}
+              isRivalHand={true}
+            />
+          )
+          : (
+            <HandListingSection
+              data={getAnalyzedTaggedHandsData}
+              renderHeaderComponent={renderHeaderComponent}
+              renderEmptyComponent={renderEmptyComponent}
+              renderFooterComponent={renderFooterComponent}
+              onScroll={onScroll}
+              onEndReached={onEndReachedHandListing}
+              selectedGameType={selectedGameType}
+              onBookmarkClick={onBookmarkClick}
+              screenName={GA_SCREEN_NAMES.ANALYSE_TAGGED_HANDS}
+              isTournament={selectedGameType === GAME_TYPES.TOURNAMENT}
+              isAnalyzedTaggedHands
+            />
+          )}
       </View>
     </ScrollView>
   )
@@ -407,19 +385,38 @@ export const AnalyseTaggedHands = (props) => {
       )}
 
       <View style={webStyles.ItemContainer}>
-        <HandListingSection
-          data={getAnalyzedTaggedHandsData}
-          renderHeaderComponent={renderHeaderComponent}
-          renderEmptyComponent={renderEmptyComponent}
-          renderFooterComponent={renderFooterComponent}
-          onScroll={onScroll}
-          onEndReached={onEndReachedHandListing}
-          selectedGameType={selectedGameType}
-          onBookmarkClick={onBookmarkClick}
-          screenName={GA_SCREEN_NAMES.ANALYSE_TAGGED_HANDS}
-          isTournament={selectedGameType === GAME_TYPES.TOURNAMENT}
-          isAnalyzedTaggedHands
-        />
+        {activeTab === ANALYSED_TAG_HAND_TABS.RIVAL_HANDS
+          ? (
+            <RivalHandListingSection
+              data={getAnalyzedTaggedHandsData}
+              renderHeaderComponent={renderHeaderComponent}
+              renderEmptyComponent={renderEmptyComponent}
+              renderFooterComponent={renderFooterComponent}
+              onScroll={onScroll}
+              onEndReached={onEndReachedHandListing}
+              selectedGameType={selectedGameType}
+              onBookmarkClick={onBookmarkClick}
+              screenName={GA_SCREEN_NAMES.ANALYSE_TAGGED_HANDS}
+              isTournament={selectedGameType === GAME_TYPES.TOURNAMENT}
+              isAnalyzedTaggedHands
+              setIsWinnersSheetVisible={setIsWinnersSheetVisible}
+            />
+          )
+          : (
+            <HandListingSection
+              data={getAnalyzedTaggedHandsData}
+              renderHeaderComponent={renderHeaderComponent}
+              renderEmptyComponent={renderEmptyComponent}
+              renderFooterComponent={renderFooterComponent}
+              onScroll={onScroll}
+              onEndReached={onEndReachedHandListing}
+              selectedGameType={selectedGameType}
+              onBookmarkClick={onBookmarkClick}
+              screenName={GA_SCREEN_NAMES.ANALYSE_TAGGED_HANDS}
+              isTournament={selectedGameType === GAME_TYPES.TOURNAMENT}
+              isAnalyzedTaggedHands
+            />
+          )}
       </View>
     </View>
   )

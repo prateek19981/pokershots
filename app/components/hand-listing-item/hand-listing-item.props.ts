@@ -19,6 +19,9 @@ export type HandData  = {
   isHandTagged: boolean
   profit_loss_bb?: number
   hand_features?: string[]
+  totalPots?: number
+  total_pot_bb?: number
+  winnerArray?: any[]
 }
 
 export type HandListingItemProps = {

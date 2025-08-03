@@ -40,12 +40,18 @@ const HandListingSection = (props: HandListingSectionProps) => {
     </Text>
   ), [])
 
-  const renderColumnHeaderComponent = useCallback(() => (
+  const renderColumnHeaderComponent = useCallback(() => (<View style={styles.HeaderContainer}>
     <View style={styles.HeaderRow}>
       {(isTournament
         ? HAND_LISTING_SECTION_TOURNAMENT_HEADER_COLUMNS
         : HAND_LISTING_SECTION_HEADER_COLUMNS).map(renderColumn)}
     </View>
+    <View>
+      <Text style={styles.HeaderColumn}>
+        Replay
+      </Text>
+    </View>
+  </View>
   ), [isTournament])
 
   return (

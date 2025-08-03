@@ -8,7 +8,9 @@ export default StyleSheet.create({
     alignItems: 'center',
     borderBottomWidth: 1,
     borderBottomColor: colors.palette.greyE9E,
-    paddingVertical: 16
+    paddingVertical: 16,
+    justifyContent: 'space-between',
+    paddingHorizontal: 5
   },
   handDataContainer: {
     display: 'flex',
@@ -17,11 +19,12 @@ export default StyleSheet.create({
     alignItems: 'center',
     flex: 1
   },
-  handItemContainerFirst: {
-    paddingTop: 0
-  },
   handItemContainerLast: {
     borderBottomWidth: 0
+  },
+  handItemContainerHovered: {
+    backgroundColor: colors.palette.blueF4,
+    borderRadius: 8
   },
   handDataItem: {
     flex: 1
@@ -78,6 +81,9 @@ export default StyleSheet.create({
     paddingVertical: 4,
     flexDirection: 'row'
     // opacity: 0.5
+  } as ViewStyle,
+  HandPlayButtonHovered: {
+    backgroundColor: colors.palette.blueF4
   } as ViewStyle,
   ReplayButtonIcon: {
     width: 30,

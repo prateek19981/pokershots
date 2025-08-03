@@ -159,6 +159,9 @@ export const SessionDetails: React.FC = () => {
     setIsTagBookmarked(isBookMarked)
   }
 
+  const offset = useRef(0)
+  const tournamentOffset = useRef(0)
+
   // Hand List API call
   const fetchHandsList = async ({ pageParam }): Promise<HandDetailsResponse> => {
     const sortingParams = getSortingParams(selectedSortCategory)
@@ -171,6 +174,11 @@ export const SessionDetails: React.FC = () => {
       session_end_time: updatedSessionData?.session_end_time || Date.now(),
       ...sortingParams
     })
+    if (pageParam === 0) {
+      offset.current = result?.msg?.[0]?.record?.length || 0
+    } else {
+      offset.current = offset.current + (result?.msg?.[0]?.record?.length || 0)
+    }
     return result?.msg?.[0] as HandDetailsResponse
   }
 
@@ -183,8 +191,11 @@ export const SessionDetails: React.FC = () => {
     queryKey: [`cashgame-hand-list-${updatedSessionData?.session_id}-${selectedSortCategory}-${isTagBookmarked}`],
     queryFn: ({ pageParam = 0 }) => fetchHandsList({ pageParam }),
     getNextPageParam: (lastPage, allPages) => {
+      if (offset.current === 0 && lastPage?.rec_count > 0) {
+        offset.current = lastPage?.rec_count
+      }
       const totalCount = lastPage?.rec_count
-      const nextOffset = allPages?.flatMap((page) => page.record).length
+      const nextOffset = offset.current
       return nextOffset < totalCount ? nextOffset : undefined
     },
     initialPageParam: 0,
@@ -215,6 +226,11 @@ export const SessionDetails: React.FC = () => {
       size: HANDS_PAGE_SIZE,
       ...sortingParams
     })
+    if (pageParam === 0) {
+      tournamentOffset.current = result?.msg?.[0]?.record?.length || 0
+    } else {
+      tournamentOffset.current = tournamentOffset.current + (result?.msg?.[0]?.record?.length || 0)
+    }
     return result?.msg?.[0] || []
   }
 
@@ -229,8 +245,11 @@ export const SessionDetails: React.FC = () => {
     queryKey: [`tournament-hand-list-${tournamentSessionId}-${selectedSortCategory}-${isTagBookmarked}`],
     queryFn: ({ pageParam = 0 }) => fetchTournamentHandsList({ pageParam }),
     getNextPageParam: (lastPage, allPages) => {
+      if (tournamentOffset.current === 0 && lastPage?.rec_count > 0) {
+        tournamentOffset.current = lastPage?.rec_count
+      }
       const totalCount = lastPage?.rec_count
-      const nextOffset = allPages?.flatMap((page) => page.record).length
+      const nextOffset = tournamentOffset.current
       return nextOffset < totalCount ? nextOffset : undefined
     },
     initialPageParam: 0,

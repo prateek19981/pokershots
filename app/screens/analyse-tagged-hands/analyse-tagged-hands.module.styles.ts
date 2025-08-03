@@ -5,7 +5,8 @@ export const webStyles = StyleSheet.create({
 
   Container: {
     flex: 1,
-    backgroundColor: colors.palette.white
+    backgroundColor: colors.palette.white,
+    overflow: 'scroll'
   },
 
   CustomInfoBoxContainerStyle: {

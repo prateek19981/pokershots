@@ -5,4 +5,5 @@ export interface HandInfoHeaderProps {
   selectedGameType: string
   onBookmarkClick: () => void
   isTagBookmarked: boolean
+  isRivalHand?: boolean
 }

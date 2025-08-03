@@ -2,6 +2,7 @@ import React from 'react'
 import { View, Text } from 'react-native'
 import { styles } from './winner-section.styles'
 import { CustomTouchableOpacity } from '../../../custom-touchable-opacity'
+import { getIsWeb } from '@poker-shots/utils'
 
 // Add this inside the RivalHandsListingCard component, before the return statement
 export const WinnerSection = ({ winnerArray, setIsWinnersSheetVisible, handleWinnerData }) => {
@@ -14,7 +15,7 @@ export const WinnerSection = ({ winnerArray, setIsWinnersSheetVisible, handleWin
   return (
     <View style={styles.winnerContainer}>
       <View style={styles.winnerContent}>
-        <Text style={styles.winnerLabel}>Winner: </Text>
+        {!getIsWeb() && <Text style={styles.winnerLabel}>Winner: </Text>}
         <Text style={styles.winnerUsername}>{firstWinner.player_username}</Text>
 
         {hasMultipleWinners && (
