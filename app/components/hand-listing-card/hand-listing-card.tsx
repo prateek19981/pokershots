@@ -41,6 +41,7 @@ interface HandListingCardProps {
     playerCards: CardType[]
     tableCards: CardType[]
     tableRitCards: CardType[]
+    tableRit2Cards: CardType[]
     doubleBoardCards: CardType[]
     winLoss: string
     bigBlind: number
@@ -73,6 +74,7 @@ export const HandListingCard = (props: HandListingCardProps): JSX.Element => {
     playerCards,
     tableCards,
     tableRitCards,
+    tableRit2Cards,
     doubleBoardCards,
     winLoss,
     bigBlind,
@@ -182,6 +184,8 @@ export const HandListingCard = (props: HandListingCardProps): JSX.Element => {
     const maskedHandId = getMaskedHandId(handId)
     const isHandTaggedOrBookmarked = isHandTagged
     const tagMarkedIcon = isHandTaggedOrBookmarked ? 'bookmarked_icon' : 'bookmark_icon'
+    const cards = [tableCards, doubleBoardCards.length ? doubleBoardCards : tableRitCards, tableRit2Cards]
+    const shouldShowDoubleCards = doubleBoardCards.length || tableRitCards.length || tableRit2Cards?.length
     return (
       <CustomTouchableOpacity onPress={navigateToHandInfo}>
         <View style={styles.FlexContainerBetween}>
@@ -229,7 +233,7 @@ export const HandListingCard = (props: HandListingCardProps): JSX.Element => {
           <LinearGradient colors={[colors.palette.grey06, colors.palette.grey524, colors.palette.grey06]} style={styles.GradientLine} />
 
           {/* Board Cards Section */}
-          <View style={[styles.CardsView, doubleBoardCards.length || tableRitCards.length ? styles.DoubleCardsView : null]}>
+          <View style={[styles.CardsView, shouldShowDoubleCards ? styles.DoubleCardsView : null]}>
             <View
               style={{
                 width: tableCards.length ? tableCards.length * CARD_DIMENSIONS.cardWidth : 5 * CARD_DIMENSIONS.cardWidth,
@@ -238,7 +242,7 @@ export const HandListingCard = (props: HandListingCardProps): JSX.Element => {
               }}
             >
               <OverlapCardHolder
-                cards={[tableCards, doubleBoardCards.length ? doubleBoardCards : tableRitCards]}
+                cards={cards}
                 cardHeight={CARD_DIMENSIONS.cardHeight}
                 cardWidth={CARD_DIMENSIONS.cardWidth}
                 isBoardCard

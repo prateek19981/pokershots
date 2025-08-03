@@ -2,7 +2,15 @@ import React, { useCallback, useEffect, useState } from 'react'
 import { ActivityIndicator, Text, View } from 'react-native'
 import { styles } from './hand-info-header.module.styles'
 import { OverlapCardHolder } from '../overlap-card-holder'
-import { BOOKMARK_ICON, BOOKMARKED_ICON, CARD_DIMENSIONS, HAND_HISTORY_HIT_SLOP, SESSION_LISTING_PLAY_ICON, TOURNAMENT, ZOOMPOKER } from '../hand-listing-item/hand-listing.constants'
+import {
+  BOOKMARK_ICON,
+  BOOKMARKED_ICON,
+  CARD_DIMENSIONS,
+  HAND_HISTORY_HIT_SLOP,
+  SESSION_LISTING_PLAY_ICON,
+  TOURNAMENT,
+  ZOOMPOKER
+} from '../hand-listing-item/hand-listing.constants'
 import { VerticalItemInfo } from '../vertical-item-info'
 import ProfitLossIconComponent from '../hand-listing-item/profit-loss-icon-component/profit-loss-icon-component'
 import { Api, convertNumberToCommasKLC } from '@poker-shots/services'
@@ -20,7 +28,23 @@ import { transformCardMapping } from '@poker-shots/utils'
 export const HandInfoHeader = React.memo((props: HandInfoHeaderProps) => {
   const { handData, selectedGameType, onBookmarkClick, isTagBookmarked, isRivalHand } = props
 
-  const { playerCards, tableCards, doubleBoardCards, tableRitCards, winLoss, profit_loss_bb, hand_features = [], startDateTime, isHandTagged, handId, sessionId, winnerArray, totalPots, total_pot_bb } = handData || {}
+  const {
+    playerCards,
+    tableCards,
+    doubleBoardCards,
+    tableRitCards,
+    tableRit2Cards,
+    winLoss,
+    profit_loss_bb,
+    hand_features,
+    startDateTime,
+    isHandTagged,
+    handId,
+    sessionId,
+    winnerArray,
+    totalPots,
+    total_pot_bb
+  } = handData || {}
 
   const [fetchingReplayerData, setFetchingReplayerData] = useState<boolean>(false)
   const [requestTimestamp, setRequestTimestamp] = useState<number>(0)
@@ -82,7 +106,10 @@ export const HandInfoHeader = React.memo((props: HandInfoHeaderProps) => {
   const profitColor = isWinningAmountZero ? colors.palette.black212 : isWinning ? colors.palette.green0F : colors.palette.redD5
   const profitLabelStyle = isWinningAmountZero ? styles.ZeroLabel : isWinning ? styles.ProfitLabel : styles.LossLabel
 
-  const renderProfitLossIcon = useCallback(() => <ProfitLossIconComponent isWinningAmountZero={isWinningAmountZero} isWinning={isWinning} />, [isWinningAmountZero, isWinning])
+  const renderProfitLossIcon = useCallback(
+    () => <ProfitLossIconComponent isWinningAmountZero={isWinningAmountZero} isWinning={isWinning} />,
+    [isWinningAmountZero, isWinning]
+  )
   const renderPotIcon = useCallback(() => <CustomImage source={getImage('grouped_coins')} style={styles.GroupedCoins} />, [])
 
   return (
@@ -100,12 +127,16 @@ export const HandInfoHeader = React.memo((props: HandInfoHeaderProps) => {
           />
         </View>
       </View>
-      <View style={[styles.CardsView, styles.handDataItem, doubleBoardCards.length || tableRitCards.length ? styles.DoubleCardsView : null]}>
-        <View
-          style={styles.tableCardsContainer}
-        >
+      <View
+        style={[
+          styles.CardsView,
+          styles.handDataItem,
+          doubleBoardCards.length || tableRitCards.length || tableRit2Cards?.length ? styles.DoubleCardsView : null
+        ]}
+      >
+        <View style={styles.tableCardsContainer}>
           <OverlapCardHolder
-            cards={[tableCards, doubleBoardCards.length ? doubleBoardCards : tableRitCards]}
+            cards={[tableCards, doubleBoardCards.length ? doubleBoardCards : tableRitCards, tableRit2Cards]}
             cardHeight={CARD_DIMENSIONS.cardHeight}
             cardWidth={CARD_DIMENSIONS.cardWidth}
             isBoardCard

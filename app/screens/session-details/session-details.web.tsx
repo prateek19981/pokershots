@@ -306,19 +306,17 @@ export const SessionDetails: React.FC = () => {
 
   const renderEmptyComponent = useCallback(
     () =>
-      isHandsListLoading || isTournamentHandsListLoading
-        ? (
-          <ListShimmerCardLoader />
-        )
-        : (
-          <View>
-            <EmptyState
-              message="No Hands data are available"
-              subMessage="Try adjusting the date range to explore your stats"
-              emptyStateIcon="session_and_hands_empty"
-            />
-          </View>
-        ),
+      isHandsListLoading || isTournamentHandsListLoading ? (
+        <ListShimmerCardLoader />
+      ) : (
+        <View>
+          <EmptyState
+            message="No Hands data are available"
+            subMessage="Try adjusting the date range to explore your stats"
+            emptyStateIcon="session_and_hands_empty"
+          />
+        </View>
+      ),
     [isTournamentHandsListLoading, isHandsListLoading]
   )
 
