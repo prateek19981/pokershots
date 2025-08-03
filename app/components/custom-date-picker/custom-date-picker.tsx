@@ -20,18 +20,21 @@ interface IDateRangeDetails {
   resetDate: () => void
 }
 
-export const getMaxMin30Days = () => {
-  const currentDate = new Date() // Get the current date
-  const daysBefore = 90
-
-  // Subtract 30 days
-  const pastDate = new Date()
-  pastDate.setDate(currentDate.getDate() - daysBefore)
-  return { currentDate, pastDate }
+export const getDateLimits = () => {
+  const currentDate = new Date() // Get the current date (today)
+  // Set minimum date to October 1st, 2024
+  const minDate = new Date('2024-10-01')
+  return { currentDate, minDate }
+}
+// Helper function to check if date range exceeds 90 days
+const isDateRangeValid = (startDate: Moment | null, endDate: Moment | null): boolean => {
+  if (!startDate || !endDate) return true
+  const daysDifference = endDate.diff(startDate, 'days')
+  return daysDifference <= 90
 }
 
 export const useDateRangeStore = create<IDateRangeDetails>()(
-  immer((set) => ({
+  immer((set, get) => ({
     startDate: null,
     endDate: null,
     displayedDate: moment(),
@@ -39,6 +42,26 @@ export const useDateRangeStore = create<IDateRangeDetails>()(
     type: '',
     applyFilter: (payload) =>
       set((state) => {
+        let newStartDate = state.startDate
+        let newEndDate = state.endDate
+
+        if (payload.startDate) {
+          newStartDate = payload.startDate
+        }
+        if (payload.endDate) {
+          newEndDate = payload.endDate
+        }
+
+        // Validate the date range
+        if (newStartDate && newEndDate && !isDateRangeValid(newStartDate, newEndDate)) {
+          // Reset dates if range exceeds 90 days
+          state.startDate = null
+          state.endDate = null
+          console.warn('Date range cannot exceed 90 days. Resetting date filter.')
+          return
+        }
+
+        // Apply the filter if validation passes
         if (payload.startDate) {
           state.startDate = payload.startDate
         }
@@ -104,8 +127,8 @@ export const DateRangeSelector = () => {
         displayedDate={displayedDate}
         range={true}
         open={isOpen}
-        maxDate={getMaxMin30Days().currentDate}
-        minDate={getMaxMin30Days().pastDate}
+        maxDate={getDateLimits().currentDate}
+        minDate={getDateLimits().minDate}
         onBackdropPress={closeDateSelector}
         onOverlayPress={onOverlayPress}
         buttonStyle={styles.ButtonStyle}
