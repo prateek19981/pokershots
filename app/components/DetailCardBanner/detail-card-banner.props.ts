@@ -7,7 +7,6 @@ export interface IDetailCardBannerProps {
   bannerImage?: CustomImageSource
   showCheckoutButtonInBanner?: boolean
   customBannerSubTitleStyle?: StyleProp<TextStyle>
-  customBannerImageStyle?: any
   onPressBanner?: () => void
   currentIndex?: number
   totalBanners?: number

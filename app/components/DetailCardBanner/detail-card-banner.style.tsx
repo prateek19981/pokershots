@@ -8,7 +8,13 @@ export const styles = StyleSheet.create({
     borderRadius: 16
   } as ViewStyle,
 
-  topArrowContainer: { flexDirection: 'row', gap: 16, justifyContent: 'center' },
+  megaSplashStyle: { paddingRight: 0 },
+
+  BannerImageContainer: { justifyContent: 'flex-end', marginTop: 4 },
+  BannerImageContainerRegular: { justifyContent: 'flex-end' },
+
+  topArrowContainerForTournmament: { flexDirection: 'row', gap: 16, justifyContent: 'center', marginTop: 138 },
+  topArrowContainerForRegular: { flexDirection: 'row', gap: 16, justifyContent: 'center', marginTop: 88 },
   dotsView: {
     marginBottom: 8,
     justifyContent: 'flex-start',
@@ -49,16 +55,17 @@ export const styles = StyleSheet.create({
   rightArrow: {
     right: 8
   },
-  bottomContainer: { flexDirection: 'row', gap: 16 },
+  bottomContainer: { flexDirection: 'row', paddingRight: 0, marginRight: 0 },
   leftBottomContainer: { justifyContent: 'space-between' },
-  rightBottomContainer: { marginLeft: 0, marginTop: 32 },
+  rightBottomContainer: { marginLeft: 0, paddingLeft: 0, marginTop: 8, marginRight: 16, justifyContent: 'flex-end' },
   bannerPaginationContainer: {
     flexDirection: 'row',
     justifyContent: 'center',
     alignItems: 'center',
     gap: 8,
     zIndex: 1,
-    marginLeft: 8
+    marginLeft: 8,
+    marginRight: 16
   },
   bannerPaginationDot: {
     width: 16,
@@ -75,7 +82,8 @@ export const styles = StyleSheet.create({
   BannerContentContainer: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-    alignItems: 'center'
+    alignItems: 'center',
+    borderRadius: 16
   } as ViewStyle,
 
   BannerDecoratorImage: {
@@ -88,13 +96,14 @@ export const styles = StyleSheet.create({
   } as ImageStyle,
 
   BannerContent: {
-    padding: 16,
+    paddingVertical: 12,
+    paddingLeft: 16,
     flexDirection: 'column',
     alignItems: 'flex-start'
   } as ViewStyle,
 
   tournamentTitleContainer: {
-    gap: 8
+    gap: 4
   },
 
   BannerButton: {
@@ -136,9 +145,11 @@ export const styles = StyleSheet.create({
   tournamentBannerTitle: {
     fontSize: 24,
     fontWeight: '800',
-    color: colors.palette.black212
+    color: colors.palette.black212,
+    flexWrap: 'wrap',
+    maxWidth: '90%', // Adjust this value based on your layout needs
+    lineHeight: 28
   },
-
   BannerSubTitle: {
     color: colors.palette.grey909,
     fontSize: 10,
@@ -146,15 +157,15 @@ export const styles = StyleSheet.create({
   } as TextStyle,
 
   BannerImage: {
-    height: 100,
+    height: 96,
     width: 115,
     marginRight: 16
   } as ImageStyle,
 
   BannerImageWeb: {
-    height: 80,
-    width: 108,
-    marginRight: 32
+    height: 113,
+    width: 126,
+    marginRight: 16
   } as ImageStyle,
 
   tournamentBannerImage: {
@@ -163,8 +174,9 @@ export const styles = StyleSheet.create({
   } as ImageStyle,
 
   tournamentBannerImageWeb: {
-    height: 82,
-    width: 82
+    height: 156,
+    width: 124,
+    marginRight: 16
   } as ImageStyle,
 
   ButtonText: {
@@ -177,12 +189,23 @@ export const styles = StyleSheet.create({
   tournamentPrizeContainer: {
     backgroundColor: '#0000000A',
     borderRadius: 24,
-    padding: 8,
-    marginTop: 8,
-    marginBottom: 16,
+    padding: 4,
+    marginTop: 4,
+    marginBottom: 8,
     paddingHorizontal: 12,
     alignSelf: 'flex-start'
   },
+
+  tournamentPrizeContainerWeb: {
+    backgroundColor: '#0000000A',
+    borderRadius: 24,
+    padding: 4,
+    marginTop: 4,
+    marginBottom: 8,
+    paddingHorizontal: 8,
+    alignSelf: 'flex-start'
+  },
+
   tournamentWinLabel: {
     fontSize: 12,
     fontWeight: '400',

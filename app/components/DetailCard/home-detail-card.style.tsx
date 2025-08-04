@@ -55,10 +55,6 @@ export const makeStyles = (shadow) =>
       borderRadius: 0
     } as ViewStyle,
 
-    topHand: { width: 82, height: 82 },
-
-    megaSplash: { width: 78, height: 72 },
-
     TimePlayed: {
       fontSize: 24,
       fontWeight: '800'
@@ -81,13 +77,15 @@ export const makeStyles = (shadow) =>
       width: '100%'
     },
     bannerScrollView: {
-      marginTop: 10
+      marginTop: 10,
+      height: 96
     },
     bannerScrollContainer: {
       paddingHorizontal: 0
     },
     bannerItem: {
       marginRight: 0,
-      width: Device.screenWidth - 64
+      width: Device.screenWidth - 64,
+      height: 96
     }
   })

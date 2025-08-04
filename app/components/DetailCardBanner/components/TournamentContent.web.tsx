@@ -1,5 +1,5 @@
 import React from 'react'
-import { View, Text } from 'react-native'
+import { View, Text, ImageBackground } from 'react-native'
 import { styles } from '../detail-card-banner.style'
 import { PaginationDots } from './PaginationDots.web'
 import { colors } from '@poker-shots/theme'
@@ -14,7 +14,6 @@ interface Props {
   currentBannerPostionTitle?: string
   position?: string
   bannerImage?: CustomImageSource
-  customBannerImageStyle?: any
   onPressBanner?: () => void
   currentIndex: number
   totalBanners: number
@@ -28,7 +27,6 @@ export const TournamentContent: React.FC<Props> = ({
   currentBannerPostionTitle,
   position,
   bannerImage,
-  customBannerImageStyle,
   onPressBanner,
   currentIndex,
   totalBanners,
@@ -37,13 +35,13 @@ export const TournamentContent: React.FC<Props> = ({
 }) => (
   <View style={[styles.BannerContentContainer, { $$css: true, _: classes.BannerContentContainerTournament }]}>
     <View style={[styles.BannerContent, { $$css: true, _: classes.BannerContent }]}>
-      <View>
+      <View style={{ marginTop: 16 }}>
         <Text style={styles.BestRankLabel}>{bannerTitle}</Text>
         <Text style={styles.tournamentBannerTitle}>{tournamentSubTitle}</Text>
       </View>
       <View style={styles.bottomContainer}>
         <View style={styles.leftBottomContainer}>
-          <CustomTouchableOpacity style={styles.tournamentPrizeContainer} onPress={onPressBanner}>
+          <CustomTouchableOpacity style={styles.tournamentPrizeContainerWeb} onPress={onPressBanner}>
             <Text style={styles.tournamentWinLabel}>
               {currentBannerPostionTitle} <Text style={styles.tournamentPrizeText}>{position}</Text>
             </Text>
@@ -51,23 +49,24 @@ export const TournamentContent: React.FC<Props> = ({
           <PaginationDots totalBanners={totalBanners} currentIndex={currentIndex} />
         </View>
         <View style={styles.rightBottomContainer}>
-          {bannerImage && <CustomImage source={bannerImage} style={[styles.tournamentBannerImageWeb, customBannerImageStyle]} />}
-          <View style={styles.topArrowContainer}>
-            <CustomTouchableOpacity
-              style={[styles.arrowContainer, { opacity: currentIndex === 0 ? 0.5 : 1 }]}
-              onPress={onPrevBanner}
-              disabled={currentIndex === 0}
-            >
-              <Icon name="chevron-left" size={12} color={colors.palette.blue04} />
-            </CustomTouchableOpacity>
-            <CustomTouchableOpacity
-              style={[styles.arrowContainer, { opacity: currentIndex === totalBanners - 1 ? 0.5 : 1 }]}
-              onPress={onNextBanner}
-              disabled={currentIndex === totalBanners - 1}
-            >
-              <Icon name="chevron-right" size={12} color={colors.palette.blue04} />
-            </CustomTouchableOpacity>
-          </View>
+          <ImageBackground source={bannerImage} style={styles.tournamentBannerImageWeb} resizeMode="cover">
+            <View style={styles.topArrowContainerForTournmament}>
+              <CustomTouchableOpacity
+                style={[styles.arrowContainer, { opacity: currentIndex === 0 ? 0.5 : 1 }]}
+                onPress={onPrevBanner}
+                disabled={currentIndex === 0}
+              >
+                <Icon name="chevron-left" size={12} color={colors.palette.blue04} />
+              </CustomTouchableOpacity>
+              <CustomTouchableOpacity
+                style={[styles.arrowContainer, { opacity: currentIndex === totalBanners - 1 ? 0.5 : 1 }]}
+                onPress={onNextBanner}
+                disabled={currentIndex === totalBanners - 1}
+              >
+                <Icon name="chevron-right" size={12} color={colors.palette.blue04} />
+              </CustomTouchableOpacity>
+            </View>
+          </ImageBackground>
         </View>
       </View>
     </View>
