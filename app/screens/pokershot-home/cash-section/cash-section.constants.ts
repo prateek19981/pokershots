@@ -29,6 +29,20 @@ export const BANNER_DATA_CASH_GAMES = {
     image: 'top_hand'
   }
 }
+export const BANNER_DATA_CASH_GAMES_WEB = {
+  [BANNERS.SUPREME_HAND]: {
+    title: 'Supreme Hand',
+    image: 'supreme_hand_web'
+  },
+  [BANNERS.MEGA_SPLASH]: {
+    title: 'Won Mega Splash',
+    image: 'mega_splash_web'
+  },
+  [BANNERS.TOP_HAND]: {
+    title: 'Top Hand',
+    image: 'top_hand_web'
+  }
+}
 
 export const BANNERS_TOURNAMENTS = {
   ITM_MAIN_EVENT: 'itm_main_event',
@@ -48,6 +62,21 @@ export const BANNER_DATA_TOURNAMENTS = {
   [BANNERS_TOURNAMENTS.BEST_RANK]: {
     title: 'Best Rank',
     image: 'rank_trophy'
+  }
+}
+
+export const BANNER_DATA_TOURNAMENTS_WEB = {
+  [BANNERS_TOURNAMENTS.ITM_MAIN_EVENT]: {
+    title: 'ITM Main Event',
+    image: 'tournament_trophy_web'
+  },
+  [BANNERS_TOURNAMENTS.BEST_TOURNAMENT]: {
+    title: 'Best Tournament',
+    image: 'tournament_trophy_web'
+  },
+  [BANNERS_TOURNAMENTS.BEST_RANK]: {
+    title: 'Best Rank',
+    image: 'rank_trophy_web'
   }
 }
 

@@ -27,6 +27,10 @@
     padding: 16px;
   }
 
+  .megaSplashStyle{
+    padding-right: 0px;
+  }
+
   .BannerButton{
     margin-top: 8px;
     background-color: white;

@@ -1,4 +1,4 @@
-import { BANNER_DATA_CASH_GAMES, BANNER_DATA_TOURNAMENTS } from '../../screens/pokershot-home/cash-section/cash-section.constants'
+import { BANNER_DATA_CASH_GAMES_WEB, BANNER_DATA_TOURNAMENTS_WEB } from '../../screens/pokershot-home/cash-section/cash-section.constants'
 import { COMPONENTS } from '../../screens/pokershot-home/constants'
 import { BANNER_TYPES } from '../DetailCard/home-detail-card.constants'
 
@@ -7,7 +7,7 @@ export const getBannerTitle = ({ item, currentBannerIndex, isTournament }) => {
   const isDataInvalid = banners.length === 0 || currentBannerIndex >= banners.length
   if (isDataInvalid) return undefined
   const key = banners[currentBannerIndex]
-  return isTournament ? BANNER_DATA_TOURNAMENTS[key]?.title : BANNER_DATA_CASH_GAMES[key]?.title
+  return isTournament ? BANNER_DATA_TOURNAMENTS_WEB[key]?.title : BANNER_DATA_CASH_GAMES_WEB[key]?.title
 }
 
 export const getBannerImage = ({ item, currentBannerIndex, isTournament }) => {
@@ -15,14 +15,7 @@ export const getBannerImage = ({ item, currentBannerIndex, isTournament }) => {
   const isDataInvalid = banners.length === 0 || currentBannerIndex >= banners.length
   if (isDataInvalid) return undefined
   const key = banners[currentBannerIndex]
-  return isTournament ? BANNER_DATA_TOURNAMENTS[key]?.image : BANNER_DATA_CASH_GAMES[key]?.image
-}
-
-export const getIsCurrentBannerTopHand = ({ item, currentBannerIndex }) => {
-  const banners = item?.visibleBanners
-  const isDataInvalid = banners.length === 0 || currentBannerIndex >= banners.length
-  if (isDataInvalid) return false
-  return banners[currentBannerIndex] === BANNER_TYPES.TOP_HAND
+  return isTournament ? BANNER_DATA_TOURNAMENTS_WEB[key]?.image : BANNER_DATA_CASH_GAMES_WEB[key]?.image
 }
 
 export const getIsCurrentBannerSplash = ({ item, currentBannerIndex }) => {

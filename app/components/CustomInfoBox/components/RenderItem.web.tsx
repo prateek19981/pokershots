@@ -7,12 +7,10 @@ import {
   getBannerSubtitle,
   getBannerTitle,
   getCurrentBannerPositionTitle,
-  getIsCurrentBannerSplash,
-  getIsCurrentBannerTopHand
+  getIsCurrentBannerSplash
 } from '../custom-info-box-overview.helpers'
-import { getImage } from '@poker-shots/assets'
 import { COMPONENTS } from '../../../screens/pokershot-home/constants'
-import { webStyles } from '../custom-info-box.module.styles'
+import { getImage } from '@poker-shots/assets'
 
 export const RenderItem = ({
   item,
@@ -41,24 +39,16 @@ export const RenderItem = ({
   if (item.type === COMPONENTS.BANNER && item?.visibleBanners?.length > 0) {
     const bannerTitle = getBannerTitle({ item, currentBannerIndex, isTournament })
     const bannerImage = getBannerImage({ item, currentBannerIndex, isTournament })
-    const isCurrentBannerTopHand = getIsCurrentBannerTopHand({ item, currentBannerIndex })
-    const isCurrentBannerSplash = getIsCurrentBannerSplash({ item, currentBannerIndex })
     const position = getBannerPosition({ data, item, currentBannerIndex })
     const currentBannerPositionTitle = getCurrentBannerPositionTitle({ item, currentBannerIndex })
     const bannerSubTitle = getBannerSubtitle({ data, item, currentBannerIndex })
+    const isCurrentBannerSplash = getIsCurrentBannerSplash({ item, currentBannerIndex })
 
     return (
       <DetailCardBanner
         bannerTitle={bannerTitle}
         bannerImage={getImage(bannerImage)}
         onPressBanner={() => onPressBanner?.(item?.visibleBanners[currentBannerIndex])}
-        customBannerImageStyle={
-          isCurrentBannerTopHand
-            ? webStyles.customBannerImageStyleWeb
-            : isCurrentBannerSplash
-            ? webStyles.customBannerImageStyleForSplashWeb
-            : ''
-        }
         currentIndex={currentBannerIndex}
         totalBanners={item?.visibleBanners.length}
         onPrevBanner={handlePrevBanner}
@@ -68,6 +58,7 @@ export const RenderItem = ({
         position={position}
         currentBannerPostionTitle={currentBannerPositionTitle}
         isTournament={isTournament}
+        isCurrentBannerSplash={isCurrentBannerSplash}
       />
     )
   }

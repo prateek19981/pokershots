@@ -29,7 +29,6 @@ interface IHomeDetailCardProps {
   showCheckoutButtonInBanner?: boolean
   customBannerTitleStyle?: StyleProp<TextStyle>
   customBannerSubTitleStyle?: StyleProp<TextStyle>
-  customBannerImageStyle?: StyleProp<ImageStyle>
   customHomeDetailCardStyle?: StyleProp<ViewStyle>
   isWeb?: boolean
   isTournament?: boolean

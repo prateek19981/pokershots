@@ -6,8 +6,7 @@ import { DateSelection } from '../date-selection/data-selection'
 import { RootStackParamList, ScreensMap } from '@poker-shots/constants'
 import { styles } from './cash-section.style'
 import { ToggleConstants, usePokerShotSummaryFilter } from './use-poker-shot-summary-filter'
-import { getImage } from '@poker-shots/assets'
-import { CashComponentSectionProps, TOURNAMENT_BANNER, DEFAULT_SECTION } from './cash-section-props'
+import { CashComponentSectionProps, DEFAULT_SECTION } from './cash-section-props'
 import { NativeStackNavigationProp } from '@react-navigation/native-stack'
 import { ShimmerCardLoader } from '../../../components/shimmer-cards'
 import classes from './cash-section.module.css'
@@ -30,8 +29,7 @@ import {
   getLastWeekSelection,
   getMessage,
   getSelectedSection,
-  getSubMessage,
-  getVisibleBanners
+  getSubMessage
 } from './cash-section.helpers'
 import { SECTIONS } from '../constants'
 import { THROTTLE_TIME } from './cash-section.constants'
