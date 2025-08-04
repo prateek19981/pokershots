@@ -2,9 +2,52 @@ import { colors } from '@poker-shots/theme'
 import { StyleSheet } from 'react-native'
 
 export const styles = StyleSheet.create({
+  TableRow: {
+    display: 'flex',
+    borderTopWidth: 0,
+    cursor: 'pointer' as any,
+    minWidth: 1000,
+    flexDirection: 'row',
+    paddingHorizontal: 8,
+    backgroundColor: colors.palette.white
+  },
+  TableRowFirst: {
+    borderTopLeftRadius: 16,
+    borderTopRightRadius: 16
+  },
   TableCell: {
+    flex: 1,
     padding: 12,
-    minWidth: 120
+    textAlign: 'center',
+    minWidth: 0,
+    overflow: 'hidden',
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderBottomWidth: 1,
+    borderBottomColor: colors.palette.greyE9E
+  },
+  TableCellFirst: {
+    paddingLeft: 0
+  },
+  TableCellHovered: {
+    backgroundColor: colors.palette.blueF4
+  },
+  TableCellSticky: {
+    position: 'sticky' as any,
+    right: 0,
+    flex: 1,
+    padding: 12,
+    backgroundColor: colors.palette.white,
+    textAlign: 'center',
+    zIndex: 5,
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    flexShrink: 0,
+    borderBottomWidth: 1,
+    borderBottomColor: colors.palette.greyE9E,
+    boxShadow: '-4px 0px 8px -2px rgba(0, 0, 0, 0.1)'
   },
   Label: {
     fontSize: 12,
@@ -56,5 +99,22 @@ export const styles = StyleSheet.create({
   GroupedCoins: {
     width: 24,
     height: 24
+  },
+  GameTypeContainer: {
+    display: 'flex',
+    flexDirection: 'row',
+    justifyContent: 'center',
+    alignItems: 'center'
+  },
+  TableCellLast: {
+    backgroundColor: colors.palette.white,
+    paddingRight: 0
+  },
+  ActionButtons: {
+    display: 'flex',
+    flexDirection: 'row',
+    gap: 16,
+    alignItems: 'center',
+    justifyContent: 'center'
   }
 })

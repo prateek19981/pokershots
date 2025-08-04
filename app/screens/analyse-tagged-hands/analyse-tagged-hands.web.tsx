@@ -28,7 +28,8 @@ import { useCollapsibleHeader } from './hooks/useCollapsibleHeader'
 import { ANALYSED_TAG_HAND_TABS } from './analyse-tagged-hands-wrapper.web'
 import { Dimensions } from 'react-native'
 import { EmptyState } from '../../components/empty-state'
-import { RivalHandListingSection, HandListingSection } from '../../components/hand-listing-section'
+import { HandListingSection } from '../../components/hand-listing-section'
+import { RivalHandListingSection } from '../../components/rival-hand-listing-section'
 
 const screenHeight = Dimensions.get('window').height
 const STICKY_HEADER_INDICES = [0]
@@ -92,6 +93,8 @@ export const AnalyseTaggedHands = (props) => {
   const isWeb = getIsWeb()
   const [isSortModalOpen, setIsSortModalOpen] = useState(false)
   const sortButtonRef = useRef(null)
+  const isRivalHand = activeTab === ANALYSED_TAG_HAND_TABS.RIVAL_HANDS
+  const isTournament = selectedGameType === GAME_TYPES.TOURNAMENT
   const { animatedHeaderStyle, onScroll } = useCollapsibleHeader(160) // or dynamic height
 
   const onCloseSortModal = () => {
@@ -113,7 +116,7 @@ export const AnalyseTaggedHands = (props) => {
       filter: selectedFilter[0],
       hand_type: selectedGameType === GAME_TYPES.CASH_GAME ? 'cash' : 'tour',
       offset: pageParam,
-      is_rival_hand: activeTab === ANALYSED_TAG_HAND_TABS.RIVAL_HANDS ? true : false,
+      is_rival_hand: isRivalHand,
       ...sortingParams
     }
     const result = await Api.getAnalyzedTaggedHands(payload)
@@ -129,11 +132,11 @@ export const AnalyseTaggedHands = (props) => {
       info: {
         handData: handData,
         selectedGameType,
-        isTournament: selectedGameType === GAME_TYPES.TOURNAMENT
+        isTournament
       },
       screenName: GA_SCREEN_NAMES.ANALYSE_TAGGED_HANDS,
       customContainerStyle: webStyles.customHandInfoContainer,
-      isRival: activeTab === ANALYSED_TAG_HAND_TABS.RIVAL_HANDS ? true : false
+      isRival: isRivalHand
     })
   }, [activeTab, handData, selectedGameType, setSenseiParams])
 
@@ -173,6 +176,7 @@ export const AnalyseTaggedHands = (props) => {
   }
 
   const onEndReachedHandListing = () => {
+    console.log('sss')
     if (hasNextPage && !isHandsLoading) fetchNextPage()
   }
 
@@ -323,7 +327,7 @@ export const AnalyseTaggedHands = (props) => {
       )}
 
       <View style={webStyles.ItemContainer}>
-        {activeTab === ANALYSED_TAG_HAND_TABS.RIVAL_HANDS
+        {isRivalHand
           ? (
             <RivalHandListingSection
               data={getAnalyzedTaggedHandsData}
@@ -335,7 +339,7 @@ export const AnalyseTaggedHands = (props) => {
               selectedGameType={selectedGameType}
               onBookmarkClick={onBookmarkClick}
               screenName={GA_SCREEN_NAMES.ANALYSE_TAGGED_HANDS}
-              isTournament={selectedGameType === GAME_TYPES.TOURNAMENT}
+              isTournament={isTournament}
               isAnalyzedTaggedHands
               handleWinnerData={handleWinnerData}
               setIsWinnersSheetVisible={setIsWinnersSheetVisible}
@@ -353,7 +357,7 @@ export const AnalyseTaggedHands = (props) => {
               selectedGameType={selectedGameType}
               onBookmarkClick={onBookmarkClick}
               screenName={GA_SCREEN_NAMES.ANALYSE_TAGGED_HANDS}
-              isTournament={selectedGameType === GAME_TYPES.TOURNAMENT}
+              isTournament={isTournament}
               isAnalyzedTaggedHands
             />
           )}
@@ -385,7 +389,7 @@ export const AnalyseTaggedHands = (props) => {
       )}
 
       <View style={webStyles.ItemContainer}>
-        {activeTab === ANALYSED_TAG_HAND_TABS.RIVAL_HANDS
+        {isRivalHand
           ? (
             <RivalHandListingSection
               data={getAnalyzedTaggedHandsData}
@@ -397,7 +401,7 @@ export const AnalyseTaggedHands = (props) => {
               selectedGameType={selectedGameType}
               onBookmarkClick={onBookmarkClick}
               screenName={GA_SCREEN_NAMES.ANALYSE_TAGGED_HANDS}
-              isTournament={selectedGameType === GAME_TYPES.TOURNAMENT}
+              isTournament={isTournament}
               isAnalyzedTaggedHands
               setIsWinnersSheetVisible={setIsWinnersSheetVisible}
             />
@@ -413,7 +417,7 @@ export const AnalyseTaggedHands = (props) => {
               selectedGameType={selectedGameType}
               onBookmarkClick={onBookmarkClick}
               screenName={GA_SCREEN_NAMES.ANALYSE_TAGGED_HANDS}
-              isTournament={selectedGameType === GAME_TYPES.TOURNAMENT}
+              isTournament={isTournament}
               isAnalyzedTaggedHands
             />
           )}

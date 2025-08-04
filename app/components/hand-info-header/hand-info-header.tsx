@@ -25,8 +25,15 @@ import { useQuery } from '@tanstack/react-query'
 import { getCurrentTimeStamp } from '../../utils/common'
 import { transformCardMapping } from '@poker-shots/utils'
 
+const getPlayerCards = (playerCards: any, winnerArray: any, isRivalHand: boolean) => {
+  if (isRivalHand) {
+    return transformCardMapping(winnerArray?.[0]?.player_cards) || []
+  }
+  return playerCards
+}
+
 export const HandInfoHeader = React.memo((props: HandInfoHeaderProps) => {
-  const { handData, selectedGameType, onBookmarkClick, isTagBookmarked, isRivalHand } = props
+  const { handData, selectedGameType, onBookmarkClick, isTagBookmarked, isRivalHand = false } = props
 
   const {
     playerCards,
@@ -36,14 +43,14 @@ export const HandInfoHeader = React.memo((props: HandInfoHeaderProps) => {
     tableRit2Cards,
     winLoss,
     profit_loss_bb,
-    hand_features,
+    hand_features = [],
     startDateTime,
     isHandTagged,
     handId,
     sessionId,
     winnerArray,
     totalPots,
-    total_pot_bb
+    total_pot_bb: totalPotBb
   } = handData || {}
 
   const [fetchingReplayerData, setFetchingReplayerData] = useState<boolean>(false)
@@ -95,14 +102,14 @@ export const HandInfoHeader = React.memo((props: HandInfoHeaderProps) => {
     }
   }, [errorInHandReplayerData])
 
-  const playerCardsToShow = isRivalHand ? (transformCardMapping(winnerArray?.[0]?.player_cards) || []) : playerCards
+  const playerCardsToShow = getPlayerCards(playerCards, winnerArray, isRivalHand)
   const updatedWinLoss = extractNumericValue(winLoss)
   const isWinning = updatedWinLoss > 0
   const isWinningAmountZero = updatedWinLoss === 0
   const isBookmarked = isHandTagged || isTagBookmarked
   const tagMarkedIcon = isBookmarked ? BOOKMARKED_ICON : BOOKMARK_ICON
-  const profitInfo = `${convertNumberToCommasKLC(winLoss, true)}`
-  const profitLossBb = `${profit_loss_bb}BB`
+  const profitInfo = isRivalHand ? `${totalPots}` : `${convertNumberToCommasKLC(winLoss, true)}`
+  const profitLossBb = isRivalHand ? `(${totalPotBb}BB)` : `${profit_loss_bb}BB`
   const profitColor = isWinningAmountZero ? colors.palette.black212 : isWinning ? colors.palette.green0F : colors.palette.redD5
   const profitLabelStyle = isWinningAmountZero ? styles.ZeroLabel : isWinning ? styles.ProfitLabel : styles.LossLabel
 
@@ -112,26 +119,29 @@ export const HandInfoHeader = React.memo((props: HandInfoHeaderProps) => {
   )
   const renderPotIcon = useCallback(() => <CustomImage source={getImage('grouped_coins')} style={styles.GroupedCoins} />, [])
 
-  return (
-    <View style={styles.container}>
-      <View style={[styles.CardsView, styles.handDataItem]}>
-        <View
-          style={styles.cardHolder}
-        >
-          <OverlapCardHolder
-            cards={[playerCardsToShow]}
-            cardHeight={CARD_DIMENSIONS.cardHeight}
-            cardWidth={CARD_DIMENSIONS.cardWidth}
-            frontCardType="classic"
-            backCardType="classic"
-          />
-        </View>
+  const renderPlayerCardsSection = useCallback(() => (
+    <View style={[styles.CardsView, styles.handDataItem]}>
+      <View style={styles.cardHolder}>
+        <OverlapCardHolder
+          cards={[playerCardsToShow]}
+          cardHeight={CARD_DIMENSIONS.cardHeight}
+          cardWidth={CARD_DIMENSIONS.cardWidth}
+          frontCardType="classic"
+          backCardType="classic"
+        />
       </View>
+    </View>
+  ), [playerCardsToShow])
+
+  const renderTableCardsSection = useCallback(() => {
+    const hasDoubleBoard = doubleBoardCards.length || tableRitCards.length || tableRit2Cards?.length
+
+    return (
       <View
         style={[
           styles.CardsView,
           styles.handDataItem,
-          doubleBoardCards.length || tableRitCards.length || tableRit2Cards?.length ? styles.DoubleCardsView : null
+          hasDoubleBoard ? styles.DoubleCardsView : null
         ]}
       >
         <View style={styles.tableCardsContainer}>
@@ -146,49 +156,83 @@ export const HandInfoHeader = React.memo((props: HandInfoHeaderProps) => {
           />
         </View>
       </View>
-      <View style={styles.handDataItem}>
-        {!isRivalHand
-          ? <VerticalItemInfo
-            icon={renderProfitLossIcon()}
-            information={profitInfo}
-            label={profitLossBb}
-            primaryColor={profitColor}
-            labelStyle={profitLabelStyle}
-          />
-          : <VerticalItemInfo
-            icon={renderPotIcon()}
-            information={`${totalPots}`}
-            label={`(${total_pot_bb}BB)`}
-            primaryColor={colors.palette.black00}
-            secondaryColor={colors.palette.black00}
-          />}
+    )
+  }, [tableCards, doubleBoardCards, tableRitCards, tableRit2Cards])
+
+  const renderProfitLossSection = useCallback(() => {
+    const infoPros = isRivalHand
+      ? {
+        icon: renderPotIcon(),
+        information: profitInfo,
+        label: profitLossBb,
+        primaryColor: colors.palette.black00,
+        secondaryColor: colors.palette.black00
+      }
+      : {
+        icon: renderProfitLossIcon(),
+        information: profitInfo,
+        label: profitLossBb,
+        primaryColor: profitColor,
+        labelStyle: profitLabelStyle
+      }
+    return <View style={styles.handDataItem}><VerticalItemInfo {...infoPros} /></View>
+  }, [
+    isRivalHand,
+    renderProfitLossIcon,
+    profitInfo,
+    profitLossBb,
+    profitColor,
+    profitLabelStyle,
+    renderPotIcon
+  ])
+
+  const renderGameTypeIcon = useCallback((type: string) => hand_features.includes(type)
+    ? (
+      <CustomImage key={type} source={getImage(GAME_TYPE_VS_IMAGE[type])} style={styles.gameTypeIcon} />
+    )
+    : (
+      <CustomImage key={type} source={getImage(GAME_TYPE_VS_IMAGE[type + '_disabled'])} style={styles.gameTypeIcon} />
+    ), [hand_features])
+
+  const renderGameTypeSection = useCallback(() => (
+    <View style={styles.handDataItem}>
+      <View style={styles.GameTypeContainer}>
+        {GAME_TYPE_LIST.map(renderGameTypeIcon)}
       </View>
-      <View style={styles.handDataItem}>
-        <View style={styles.GameTypeContainer}>
-          {GAME_TYPE_LIST.map((type) => (hand_features.includes(type) ?
-            <CustomImage key={type} source={getImage(GAME_TYPE_VS_IMAGE[type])} style={styles.gameTypeIcon} />
-            :
-            <CustomImage key={type} source={getImage(GAME_TYPE_VS_IMAGE[type + '_disabled'])} style={styles.gameTypeIcon} />
-          ))}
-        </View>
-      </View>
-      <View style={styles.handDataItem}>
-        <Text style={styles.Date}>{startDateTime}</Text>
-      </View>
-      <View style={styles.ActionButtons}>
-        <CustomTouchableOpacity hitSlop={HAND_HISTORY_HIT_SLOP} style={styles.HandPlayButton} onPress={onHandPlayPressed}>
-          {fetchingReplayerData
-            ? (
-              <ActivityIndicator size={'small'} />
-            )
-            : (
-              <CustomImage source={getImage(SESSION_LISTING_PLAY_ICON)} resizeMode="contain" style={styles.ReplayButtonIcon} />
-            )}
-        </CustomTouchableOpacity>
-        <CustomTouchableOpacity onPress={onBookmarkClick}>
-          <CustomImage source={getImage(tagMarkedIcon)} style={styles.IconStyle} />
-        </CustomTouchableOpacity>
-      </View>
+    </View>
+  ), [renderGameTypeIcon])
+
+  const renderDateSection = useCallback(() => (
+    <View style={styles.handDataItem}>
+      <Text style={styles.Date}>{startDateTime}</Text>
+    </View>
+  ), [startDateTime])
+
+  const renderActionButtonsSection = useCallback(() => (
+    <View style={styles.ActionButtons}>
+      <CustomTouchableOpacity hitSlop={HAND_HISTORY_HIT_SLOP} style={styles.HandPlayButton} onPress={onHandPlayPressed}>
+        {fetchingReplayerData
+          ? (
+            <ActivityIndicator size={'small'} />
+          )
+          : (
+            <CustomImage source={getImage(SESSION_LISTING_PLAY_ICON)} resizeMode="contain" style={styles.ReplayButtonIcon} />
+          )}
+      </CustomTouchableOpacity>
+      <CustomTouchableOpacity onPress={onBookmarkClick}>
+        <CustomImage source={getImage(tagMarkedIcon)} style={styles.IconStyle} />
+      </CustomTouchableOpacity>
+    </View>
+  ), [fetchingReplayerData, onHandPlayPressed, onBookmarkClick, tagMarkedIcon])
+
+  return (
+    <View style={styles.container}>
+      {renderPlayerCardsSection()}
+      {renderTableCardsSection()}
+      {renderProfitLossSection()}
+      {renderGameTypeSection()}
+      {renderDateSection()}
+      {renderActionButtonsSection()}
     </View>
   )
 })

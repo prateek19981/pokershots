@@ -11,11 +11,12 @@ export const WinnerSection = ({ winnerArray, setIsWinnersSheetVisible, handleWin
   const hasMultipleWinners = winnerArray.length > 1
   const firstWinner = winnerArray[0]
   const moreCount = winnerArray.length - 1
+  const isWeb = getIsWeb()
 
   return (
     <View style={styles.winnerContainer}>
       <View style={styles.winnerContent}>
-        {!getIsWeb() && <Text style={styles.winnerLabel}>Winner: </Text>}
+        {!isWeb && <Text style={styles.winnerLabel}>Winner: </Text>}
         <Text style={styles.winnerUsername}>{firstWinner.player_username}</Text>
 
         {hasMultipleWinners && (

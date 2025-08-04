@@ -1,12 +1,5 @@
 import React, { useEffect, useRef, useCallback, useState } from 'react'
 
-// Type definitions for Intersection Observer
-declare global {
-  interface Window {
-    IntersectionObserver: any
-  }
-}
-
 type IntersectionObserverEntry = any
 
 interface UseIntersectionObserverOptions {

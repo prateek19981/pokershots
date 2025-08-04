@@ -1,22 +1,23 @@
-import React, { useCallback, useMemo } from 'react'
-import { Text, TouchableOpacity } from 'react-native'
-import { RivalHandData } from '../hand-listing-section/hand-listing-section.props'
+import React, { useCallback, useMemo, useState } from 'react'
+import { Pressable, Text, TouchableOpacity, View } from 'react-native'
 import { CustomImage } from '../custom-image'
 import { getImage } from '@poker-shots/assets'
 import { transformCardMapping } from '@poker-shots/utils'
 import { OverlapCardHolder } from '../overlap-card-holder'
 import { styles } from './rival-hand-listing-item.module.styles'
-import './rival-hand-listing-item.web.css'
 import { GAME_TYPE_LIST, GAME_TYPE_VS_IMAGE } from '../session-listing-card/session-listing-card.constants'
 import { VerticalItemInfo } from '../vertical-item-info'
 import { colors } from '@poker-shots/theme'
 import { WinnerSection } from '../rival-hand-listing-card/components/winner-section'
 import { BOOKMARK_ICON, BOOKMARKED_ICON, CARD_DIMENSIONS } from '../hand-listing-item/hand-listing.constants'
+import { createGAEvent, GA_EVENT_NAMES } from '../../utils/ga-events'
+import { ScreensMap } from '../../constants/routes.constants'
+import { useNavigation } from '@react-navigation/native'
+import { RivalHandData } from '../rival-hand-listing-section/rival-hand-listing-section.props'
 
 interface RivalHandListingItemProps {
   data: RivalHandData
   isFirst: boolean
-  isLast: boolean
   selectedGameType: string
   onBookmarkClick: (handId: string) => void
   screenName?: string
@@ -27,15 +28,39 @@ interface RivalHandListingItemProps {
 }
 
 export const RivalHandListingItem = React.memo((props: RivalHandListingItemProps) => {
-  const { data, isFirst, onBookmarkClick, isTournament, handleWinnerData, setIsWinnersSheetVisible } = props
+  const { data, onBookmarkClick, isTournament, handleWinnerData, setIsWinnersSheetVisible, isFirst, screenName, screenNameRef, selectedGameType } = props
 
   const { winnerArray, playerCards, tableCards, doubleBoardCards, tableRitCards, hand_features = [], startDateTime, totalPots, total_pot_bb } = data || {}
+
+  const [isHovered, setIsHovered] = useState(false)
+
+  const navigation = useNavigation<NavigationType>()
 
   const boardCards = useMemo(() => [tableCards, doubleBoardCards.length ? doubleBoardCards : tableRitCards], [tableCards, doubleBoardCards, tableRitCards])
   const handId = data.handId?.toString() || data.handId
   const isHandTagged = data.isHandTagged || false
   const tagMarkedIcon = isHandTagged ? BOOKMARKED_ICON : BOOKMARK_ICON
   const winnerCards = transformCardMapping(winnerArray?.[0]?.player_cards) || playerCards || []
+  const rowStyles = useMemo(() => [styles.TableRow, isFirst && styles.TableRowFirst], [isFirst])
+
+  const handleHoverIn = useCallback(() => {
+    setIsHovered(true)
+  }, [])
+  const handleHoverOut = useCallback(() => {
+    setIsHovered(false)
+  }, [])
+
+  const onHandClick = useCallback(() => {
+    createGAEvent(GA_EVENT_NAMES.HAND_CARD_CLICKED, { screenName })
+    navigation.push(ScreensMap.HandInfoScreen.name, {
+      handData: data,
+      selectedGameType,
+      screenName,
+      screenNameRef,
+      isTournament,
+      isRivalHand: true
+    })
+  }, [screenName, screenNameRef, selectedGameType, isTournament, navigation, data])
 
   const handleBookmarkClick = useCallback((e: any) => {
     e.stopPropagation()
@@ -43,8 +68,8 @@ export const RivalHandListingItem = React.memo((props: RivalHandListingItemProps
   }, [onBookmarkClick, handId])
 
   const renderWinningCards = useCallback(() => (
-    <div className="rival-hand-listing-item-cell">
-      <div className="rival-hand-listing-item-card-container">
+    <View style={[styles.TableCell, styles.TableCellFirst, isHovered && styles.TableCellHovered]}>
+      <View style={styles.CardContainer}>
         <OverlapCardHolder
           cards={[winnerCards]}
           cardHeight={CARD_DIMENSIONS.cardHeight}
@@ -52,13 +77,13 @@ export const RivalHandListingItem = React.memo((props: RivalHandListingItemProps
           frontCardType="classic"
           backCardType="classic"
         />
-      </div>
-    </div>
-  ), [winnerCards])
+      </View>
+    </View>
+  ), [winnerCards, isHovered])
 
   const renderBoardCards = useCallback(() => (
-    <div className="rival-hand-listing-item-cell">
-      <div className="rival-hand-listing-item-card-container">
+    <View style={[styles.TableCell, isHovered && styles.TableCellHovered]}>
+      <View style={styles.CardContainer}>
         <OverlapCardHolder
           cards={boardCards}
           cardHeight={CARD_DIMENSIONS.cardHeight}
@@ -67,12 +92,12 @@ export const RivalHandListingItem = React.memo((props: RivalHandListingItemProps
           frontCardType="classic"
           backCardType="classic"
         />
-      </div>
-    </div>
-  ), [boardCards])
+      </View>
+    </View>
+  ), [boardCards, isHovered])
 
   const renderPotValue = useCallback(() => (
-    <div className="rival-hand-listing-item-cell">
+    <View style={[styles.TableCell, isHovered && styles.TableCellHovered]}>
       <VerticalItemInfo
         icon={<CustomImage source={getImage('grouped_coins')} style={styles.GroupedCoins} />}
         information={`${totalPots}`}
@@ -80,14 +105,14 @@ export const RivalHandListingItem = React.memo((props: RivalHandListingItemProps
         primaryColor={colors.palette.black212}
         labelStyle={styles.Label}
       />
-    </div>
-  ), [totalPots, total_pot_bb])
+    </View>
+  ), [totalPots, total_pot_bb, isHovered])
 
   const renderGameType = useCallback(() => (
-    <div className="rival-hand-listing-item-cell">
+    <View style={[styles.TableCell, isHovered && styles.TableCellHovered]}>
       {!isTournament
         ? (
-          <div className="rival-hand-listing-item-game-type-container">
+          <View style={styles.GameTypeContainer}>
             {GAME_TYPE_LIST.map((type) => (
               hand_features.includes(type)
                 ? (
@@ -97,45 +122,45 @@ export const RivalHandListingItem = React.memo((props: RivalHandListingItemProps
                   <CustomImage key={type} source={getImage(GAME_TYPE_VS_IMAGE[type + '_disabled'])} style={styles.gameTypeIcon} />
                 )
             ))}
-          </div>
+          </View>
         )
         : null}
-    </div>
-  ), [isTournament, hand_features])
+    </View>
+  ), [isTournament, hand_features, isHovered])
 
   const renderWinners = useCallback(() => (
-    <div className="rival-hand-listing-item-cell">
+    <View style={[styles.TableCell, isHovered && styles.TableCellHovered]}>
       <WinnerSection
         setIsWinnersSheetVisible={setIsWinnersSheetVisible}
         winnerArray={winnerArray}
         handleWinnerData={handleWinnerData}
       />
-    </div>
-  ), [winnerArray, setIsWinnersSheetVisible, handleWinnerData])
+    </View>
+  ), [winnerArray, setIsWinnersSheetVisible, handleWinnerData, isHovered])
 
   const renderDuration = useCallback(() => (
-    <div className="rival-hand-listing-item-cell rival-hand-listing-item-cell-last">
+    <View style={[styles.TableCell, isHovered && styles.TableCellHovered]}>
       <Text style={styles.TableCellText}>
         {startDateTime}
       </Text>
-    </div>
-  ), [startDateTime])
+    </View>
+  ), [startDateTime, isHovered])
 
   const renderReplay = useCallback(() => (
-    <div className={`rival-hand-listing-item-sticky-cell ${isFirst ? 'rival-hand-listing-item-sticky-cell-first' : ''}`}>
-      <div className="rival-hand-listing-item-action-buttons">
+    <View style={[styles.TableCellSticky, styles.TableCellLast, isHovered && styles.TableCellHovered]}>
+      <View style={styles.ActionButtons}>
         <TouchableOpacity style={styles.HandPlayButton}>
           <CustomImage source={getImage('session_listing_play_icon')} style={styles.ReplayButtonIcon} />
         </TouchableOpacity>
         <TouchableOpacity onPress={handleBookmarkClick} style={styles.BookmarkButton}>
           <CustomImage source={getImage(tagMarkedIcon)} style={styles.BookmarkIcon} />
         </TouchableOpacity>
-      </div>
-    </div>
-  ), [tagMarkedIcon, handleBookmarkClick])
+      </View>
+    </View>
+  ), [tagMarkedIcon, handleBookmarkClick, isHovered])
 
   return (
-    <>
+    <Pressable style={rowStyles} onPress={onHandClick} onHoverIn={handleHoverIn} onHoverOut={handleHoverOut}>
       {renderWinningCards()}
       {renderBoardCards()}
       {renderPotValue()}
@@ -143,6 +168,6 @@ export const RivalHandListingItem = React.memo((props: RivalHandListingItemProps
       {renderWinners()}
       {renderDuration()}
       {renderReplay()}
-    </>
+    </Pressable>
   )
 })

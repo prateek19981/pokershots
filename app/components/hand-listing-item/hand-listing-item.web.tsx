@@ -160,73 +160,108 @@ export const HandListingItem = (props: HandListingItemProps) => {
     [isWinningAmountZero, isWinning]
   )
 
+  const renderPlayerCardsSection = useCallback(() => (
+    <View style={[styles.CardsView, styles.handDataItem]}>
+      <View
+        style={{
+          height: CARD_DIMENSIONS.cardHeight,
+          width: playerCards.length * CARD_DIMENSIONS.cardWidth,
+          justifyContent: 'center',
+          alignItems: 'center'
+        }}
+      >
+        <OverlapCardHolder
+          cards={[playerCards]}
+          cardHeight={CARD_DIMENSIONS.cardHeight}
+          cardWidth={CARD_DIMENSIONS.cardWidth}
+          frontCardType="classic"
+          backCardType="classic"
+        />
+      </View>
+    </View>
+  ), [playerCards])
+
+  const renderTableCardsSection = useCallback(() => (
+    <View style={boardCardsStyle}>
+      <View style={styles.tableCardsContainer}>
+        <OverlapCardHolder
+          cards={boardCards}
+          cardHeight={CARD_DIMENSIONS.cardHeight}
+          cardWidth={CARD_DIMENSIONS.cardWidth}
+          isBoardCard
+          isDoubleBoard={doubleBoardCards.length > 0}
+          frontCardType="classic"
+          backCardType="classic"
+        />
+      </View>
+    </View>
+  ), [boardCardsStyle, boardCards, doubleBoardCards.length])
+
+  const renderProfitLossSection = useCallback(() => (
+    <View style={styles.handDataItem}>
+      <VerticalItemInfo
+        icon={<ProfitLossIconComponent isWinningAmountZero={isWinningAmountZero} isWinning={isWinning} />}
+        information={`${convertNumberToCommasKLC(winLoss, true)}`}
+        label={`(${profit_loss_bb}BB)`}
+        primaryColor={profitLossColor}
+        labelStyle={profitLossLabelStyle}
+      />
+    </View>
+  ), [isWinningAmountZero, isWinning, winLoss, profit_loss_bb, profitLossColor, profitLossLabelStyle])
+
+  const renderGameTypeIcon = useCallback((type: string) => hand_features.includes(type)
+    ? (
+      <CustomImage key={type} source={getImage(GAME_TYPE_VS_IMAGE[type])} style={styles.gameTypeIcon} />
+    )
+    : (
+      <CustomImage key={type} source={getImage(GAME_TYPE_VS_IMAGE[type + '_disabled'])} style={styles.gameTypeIcon} />
+    ), [hand_features])
+
+  const renderGameTypeSection = useCallback(() => {
+    if (isTournament) return null
+
+    return (
+      <View style={styles.handDataItem}>
+        <View style={styles.GameTypeContainer}>
+          {GAME_TYPE_LIST.map(renderGameTypeIcon)}
+        </View>
+      </View>
+    )
+  }, [isTournament, renderGameTypeIcon])
+
+  const renderDateSection = useCallback(() => (
+    <View style={styles.handDataItem}>
+      <Text style={styles.Date}>{startDateTime}</Text>
+    </View>
+  ), [startDateTime])
+
+  const renderPlayButtonSection = useCallback(() => (
+    <View style={styles.ActionButtons}>
+      <CustomTouchableOpacity hitSlop={HAND_HISTORY_HIT_SLOP} style={[styles.HandPlayButton, isHovered && styles.HandPlayButtonHovered]} onPress={onHandPlayPressed}>
+        {renderReplayerIcon()}
+      </CustomTouchableOpacity>
+    </View>
+  ), [isHovered, onHandPlayPressed, renderReplayerIcon])
+
+  const renderBookmarkButtonSection = useCallback(() => (
+    <View style={styles.ActionButtons}>
+      <CustomTouchableOpacity onPress={handleBookmarkClick}>
+        <CustomImage source={getImage(tagMarkedIcon)} style={styles.IconStyle} />
+      </CustomTouchableOpacity>
+    </View>
+  ), [handleBookmarkClick, tagMarkedIcon])
+
   return (
     <Pressable style={handItemStyle} onHoverIn={onHandItemHoverIn} onHoverOut={onHandItemHoverOut} onPress={onHandItemClick}>
       <CustomTouchableOpacity style={styles.handDataContainer} onPress={onHandItemClick}>
-        <View style={[styles.CardsView, styles.handDataItem]}>
-          <View
-            style={{
-              height: CARD_DIMENSIONS.cardHeight,
-              width: playerCards.length * CARD_DIMENSIONS.cardWidth,
-              justifyContent: 'center',
-              alignItems: 'center'
-            }}
-          >
-            <OverlapCardHolder
-              cards={[playerCards]}
-              cardHeight={CARD_DIMENSIONS.cardHeight}
-              cardWidth={CARD_DIMENSIONS.cardWidth}
-              frontCardType="classic"
-              backCardType="classic"
-            />
-          </View>
-        </View>
-        <View style={boardCardsStyle}>
-          <View style={styles.tableCardsContainer}>
-            <OverlapCardHolder
-              cards={boardCards}
-              cardHeight={CARD_DIMENSIONS.cardHeight}
-              cardWidth={CARD_DIMENSIONS.cardWidth}
-              isBoardCard
-              isDoubleBoard={doubleBoardCards.length > 0}
-              frontCardType="classic"
-              backCardType="classic"
-            />
-          </View>
-        </View>
-        <View style={styles.handDataItem}>
-          <VerticalItemInfo
-            icon={<ProfitLossIconComponent isWinningAmountZero={isWinningAmountZero} isWinning={isWinning} />}
-            information={`${convertNumberToCommasKLC(winLoss, true)}`}
-            label={`(${profit_loss_bb}BB)`}
-            primaryColor={profitLossColor}
-            labelStyle={profitLossLabelStyle}
-          />
-        </View>
-        {!isTournament && <View style={styles.handDataItem}>
-          <View style={styles.GameTypeContainer}>
-            {
-              GAME_TYPE_LIST.map((type) => (hand_features.includes(type) ?
-                <CustomImage key={type} source={getImage(GAME_TYPE_VS_IMAGE[type])} style={styles.gameTypeIcon} />
-                :
-                <CustomImage key={type} source={getImage(GAME_TYPE_VS_IMAGE[type + '_disabled'])} style={styles.gameTypeIcon} />
-              ))
-            }
-          </View>
-        </View>}
-        <View style={styles.handDataItem}>
-          <Text style={styles.Date}>{startDateTime}</Text>
-        </View>
+        {renderPlayerCardsSection()}
+        {renderTableCardsSection()}
+        {renderProfitLossSection()}
+        {renderGameTypeSection()}
+        {renderDateSection()}
       </CustomTouchableOpacity>
-      <View style={styles.ActionButtons}>
-        <CustomTouchableOpacity hitSlop={HAND_HISTORY_HIT_SLOP} style={[styles.HandPlayButton, isHovered && styles.HandPlayButtonHovered]} onPress={onHandPlayPressed}>
-          {renderReplayerIcon()}
-        </CustomTouchableOpacity>
-      </View>
-      <View style={styles.ActionButtons}>
-        <CustomTouchableOpacity onPress={handleBookmarkClick}>
-          <CustomImage source={getImage(tagMarkedIcon)} style={styles.IconStyle} />
-        </CustomTouchableOpacity>
-      </View>
+      {renderPlayButtonSection()}
+      {renderBookmarkButtonSection()}
     </Pressable>
-  )}
+  )
+}
