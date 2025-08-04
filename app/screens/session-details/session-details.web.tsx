@@ -162,6 +162,14 @@ export const SessionDetails: React.FC = () => {
   const offset = useRef(0)
   const tournamentOffset = useRef(0)
 
+  const incrementOffset = useCallback((recordCount: number, offsetRef: any, pageParam: number) => {
+    if (pageParam === 0) {
+      offsetRef.current = recordCount
+    } else {
+      offsetRef.current = offsetRef.current + recordCount
+    }
+  }, [])
+
   // Hand List API call
   const fetchHandsList = async ({ pageParam }): Promise<HandDetailsResponse> => {
     const sortingParams = getSortingParams(selectedSortCategory)
@@ -174,12 +182,13 @@ export const SessionDetails: React.FC = () => {
       session_end_time: updatedSessionData?.session_end_time || Date.now(),
       ...sortingParams
     })
-    if (pageParam === 0) {
-      offset.current = result?.msg?.[0]?.record?.length || 0
-    } else {
-      offset.current = offset.current + (result?.msg?.[0]?.record?.length || 0)
-    }
-    return result?.msg?.[0] as HandDetailsResponse
+    const { msg } = result || {}
+    const { record = []} = msg?.[0] || {}
+    const recordCount = record?.length || 0
+
+    incrementOffset(recordCount, offset, pageParam)
+
+    return msg?.[0] as HandDetailsResponse
   }
 
   const {
@@ -226,12 +235,13 @@ export const SessionDetails: React.FC = () => {
       size: HANDS_PAGE_SIZE,
       ...sortingParams
     })
-    if (pageParam === 0) {
-      tournamentOffset.current = result?.msg?.[0]?.record?.length || 0
-    } else {
-      tournamentOffset.current = tournamentOffset.current + (result?.msg?.[0]?.record?.length || 0)
-    }
-    return result?.msg?.[0] || []
+    const { msg } = result || {}
+    const { record = [] } = msg?.[0] || {}
+    const recordCount = record?.length || 0
+
+    incrementOffset(recordCount, tournamentOffset, pageParam)
+
+    return msg?.[0] as HandDetailsResponse
   }
 
   const tournamentSessionId = updatedSessionData?.tournament_id || tounamentSessionId
@@ -306,17 +316,19 @@ export const SessionDetails: React.FC = () => {
 
   const renderEmptyComponent = useCallback(
     () =>
-      isHandsListLoading || isTournamentHandsListLoading ? (
-        <ListShimmerCardLoader />
-      ) : (
-        <View>
-          <EmptyState
-            message="No Hands data are available"
-            subMessage="Try adjusting the date range to explore your stats"
-            emptyStateIcon="session_and_hands_empty"
-          />
-        </View>
-      ),
+      isHandsListLoading || isTournamentHandsListLoading
+        ? (
+          <ListShimmerCardLoader />
+        )
+        : (
+          <View>
+            <EmptyState
+              message="No Hands data are available"
+              subMessage="Try adjusting the date range to explore your stats"
+              emptyStateIcon="session_and_hands_empty"
+            />
+          </View>
+        ),
     [isTournamentHandsListLoading, isHandsListLoading]
   )
 
