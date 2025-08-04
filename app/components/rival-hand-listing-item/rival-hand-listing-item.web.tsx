@@ -1,19 +1,21 @@
-import React, { useCallback, useMemo, useState } from 'react'
+import React, { useCallback, useEffect, useMemo, useState } from 'react'
 import { Pressable, Text, TouchableOpacity, View } from 'react-native'
 import { CustomImage } from '../custom-image'
 import { getImage } from '@poker-shots/assets'
-import { transformCardMapping } from '@poker-shots/utils'
+import { getCurrentTimeStamp, transformCardMapping } from '@poker-shots/utils'
 import { OverlapCardHolder } from '../overlap-card-holder'
 import { styles } from './rival-hand-listing-item.module.styles'
 import { GAME_TYPE_LIST, GAME_TYPE_VS_IMAGE } from '../session-listing-card/session-listing-card.constants'
 import { VerticalItemInfo } from '../vertical-item-info'
 import { colors } from '@poker-shots/theme'
 import { WinnerSection } from '../rival-hand-listing-card/components/winner-section'
-import { BOOKMARK_ICON, BOOKMARKED_ICON, CARD_DIMENSIONS } from '../hand-listing-item/hand-listing.constants'
+import { BOOKMARK_ICON, BOOKMARKED_ICON, CARD_DIMENSIONS, TOURNAMENT, ZOOMPOKER } from '../hand-listing-item/hand-listing.constants'
 import { createGAEvent, GA_EVENT_NAMES } from '../../utils/ga-events'
 import { ScreensMap } from '../../constants/routes.constants'
 import { useNavigation } from '@react-navigation/native'
 import { RivalHandData } from '../rival-hand-listing-section/rival-hand-listing-section.props'
+import { Api } from '../../services/api/api'
+import { useQuery } from '@tanstack/react-query'
 
 interface RivalHandListingItemProps {
   data: RivalHandData
@@ -31,14 +33,61 @@ interface RivalHandListingItemProps {
 export const RivalHandListingItem = React.memo((props: RivalHandListingItemProps) => {
   const { data, onBookmarkClick, isTournament, handleWinnerData, setIsWinnersSheetVisible, isFirst, screenName, screenNameRef, selectedGameType, isLast } = props
 
-  const { winnerArray, playerCards, tableCards, doubleBoardCards, tableRitCards, hand_features = [], startDateTime, totalPots, total_pot_bb } = data || {}
+  const { sessionId, winnerArray, playerCards, tableCards, doubleBoardCards, tableRitCards, hand_features = [], startDateTime, totalPots, total_pot_bb, handId } = data || {}
 
   const [isHovered, setIsHovered] = useState(false)
+  const [fetchingReplayerData, setFetchingReplayerData] = useState<boolean>(false)
+  const [requestTimestamp, setRequestTimestamp] = useState<number>(0)
+  const [replayerData, setReplayerData] = useState<any>({})
+
+  const fetchHandReplayerData = async () => {
+    const result = await Api.getReplayerInfo({
+      hand_id: handId,
+      game_type: selectedGameType === TOURNAMENT ? TOURNAMENT : ZOOMPOKER,
+      session_id: sessionId
+    })
+
+    const { msg } = result || {}
+
+    setReplayerData(msg)
+    return result
+  }
+
+  const { data: handReplayerData, error: errorInHandReplayerData } = useQuery({
+    queryKey: [`replayer-${handId}-${sessionId}-${requestTimestamp}`],
+    queryFn: fetchHandReplayerData,
+    enabled: fetchingReplayerData
+  })
+
+  const onHandPlayPressed = useCallback(() => {
+    setFetchingReplayerData(true)
+    setRequestTimestamp(getCurrentTimeStamp())
+  }, [])
+
+  useEffect(() => {
+    if (Object.keys(replayerData || {}).length) {
+      window.parent?.postMessage({
+        type: 'OPEN_EXT_WINDOW',
+        eventName: 'OPEN_HAND_REPLAYER',
+        eventParams: {
+          handData: replayerData
+        }
+      })
+      setFetchingReplayerData(false)
+      setReplayerData({})
+    }
+  }, [replayerData])
+
+  useEffect(() => {
+    if (errorInHandReplayerData) {
+      setFetchingReplayerData(false)
+      setReplayerData({})
+    }
+  }, [errorInHandReplayerData])
 
   const navigation = useNavigation<NavigationType>()
 
   const boardCards = useMemo(() => [tableCards, doubleBoardCards.length ? doubleBoardCards : tableRitCards], [tableCards, doubleBoardCards, tableRitCards])
-  const handId = data.handId?.toString() || data.handId
   const isHandTagged = data.isHandTagged || false
   const tagMarkedIcon = isHandTagged ? BOOKMARKED_ICON : BOOKMARK_ICON
   const winnerCards = transformCardMapping(winnerArray?.[0]?.player_cards) || playerCards || []
@@ -150,7 +199,7 @@ export const RivalHandListingItem = React.memo((props: RivalHandListingItemProps
   const renderReplay = useCallback(() => (
     <View style={[styles.TableCellSticky, styles.TableCellLast, isHovered && styles.TableCellHovered, isLast && styles.TableCellLastRow]}>
       <View style={styles.ActionButtons}>
-        <TouchableOpacity style={styles.HandPlayButton}>
+        <TouchableOpacity style={styles.HandPlayButton} onPress={onHandPlayPressed}>
           <CustomImage source={getImage('session_listing_play_icon')} style={styles.ReplayButtonIcon} />
         </TouchableOpacity>
         <TouchableOpacity onPress={handleBookmarkClick} style={styles.BookmarkButton}>
@@ -158,7 +207,7 @@ export const RivalHandListingItem = React.memo((props: RivalHandListingItemProps
         </TouchableOpacity>
       </View>
     </View>
-  ), [tagMarkedIcon, handleBookmarkClick, isHovered])
+  ), [tagMarkedIcon, handleBookmarkClick, isHovered, onHandPlayPressed, isLast])
 
   return (
     <Pressable style={rowStyles} onPress={onHandClick} onHoverIn={handleHoverIn} onHoverOut={handleHoverOut}>
