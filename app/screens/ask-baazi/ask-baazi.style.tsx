@@ -1,7 +1,6 @@
 import { colors } from '@poker-shots/theme'
 import { Device, getIsWeb } from '@poker-shots/utils'
 import { StyleSheet } from 'react-native'
-import { isWeb } from 'react-native-reanimated/src/reanimated2/PlatformChecker'
 
 export const HEADER_HEIGHT = (Device.isIOS ? 44 : 50) + Device.statusBarHeight
 const CONTAINER_HEIGHT = HEADER_HEIGHT + (Device.isWeb ? 165 : Device.verticalScale(40)) + 36 + 16
@@ -18,7 +17,7 @@ export const styles = StyleSheet.create({
     width: '100%',
     minHeight: CONTAINER_HEIGHT,
     backgroundColor: colors.palette.white,
-    height: isWeb() ? 305 / SENSEI_BANNER_ASPECT_RATIO : Device.screenWidth / SENSEI_BANNER_ASPECT_RATIO,
+    height: getIsWeb() ? 305 / SENSEI_BANNER_ASPECT_RATIO : Device.screenWidth / SENSEI_BANNER_ASPECT_RATIO,
     overflow: 'hidden'
   },
 

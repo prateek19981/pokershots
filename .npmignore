@@ -46,6 +46,8 @@ package-lock.json
 yarn.lock
 
 sync-peer-dep.js
+package-publish-backup.json
+package-lock-publish-backup.json
 
 bitbucket-pipelines.yml
 deploy.mjs
