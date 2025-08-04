@@ -76,8 +76,9 @@ export const styles = StyleSheet.create({
     overflowX: 'auto',
     overflowY: 'auto',
     width: '100%',
-    height: '65vh' as any,
-    position: 'relative'
+    height: 'fit-content' as any,
+    position: 'relative',
+    maxHeight: '65vh' as any
   },
   ScrollContainerContent: {
     display: 'flex',
@@ -89,11 +90,8 @@ export const styles = StyleSheet.create({
     display: 'flex',
     justifyContent: 'center',
     alignItems: 'center',
-    padding: 16,
     width: '100%',
-    backgroundColor: colors.palette.white,
-    borderTopWidth: 1,
-    borderTopColor: colors.palette.greyE9E
+    backgroundColor: colors.palette.white
   },
   TableSentinel: {
     height: 1,

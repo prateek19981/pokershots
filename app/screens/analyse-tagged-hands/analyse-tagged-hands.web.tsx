@@ -176,7 +176,6 @@ export const AnalyseTaggedHands = (props) => {
   }
 
   const onEndReachedHandListing = () => {
-    console.log('sss')
     if (hasNextPage && !isHandsLoading) fetchNextPage()
   }
 

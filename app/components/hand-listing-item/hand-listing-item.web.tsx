@@ -143,12 +143,12 @@ export const HandListingItem = (props: HandListingItemProps) => {
     () => [
       styles.CardsView,
       styles.handDataItem,
-      doubleBoardCards.length || tableRitCards.length || tableRit2Cards.length ? styles.DoubleCardsView : null
+      doubleBoardCards.length || tableRitCards.length || tableRit2Cards?.length ? styles.DoubleCardsView : null
     ],
-    [doubleBoardCards.length, tableRitCards.length, tableRit2Cards.length]
+    [doubleBoardCards.length, tableRitCards.length, tableRit2Cards?.length]
   )
   const boardCards = useMemo(
-    () => [tableCards, doubleBoardCards.length ? doubleBoardCards : tableRitCards, tableRit2Cards],
+    () => [tableCards, doubleBoardCards?.length ? doubleBoardCards : tableRitCards, tableRit2Cards],
     [tableCards, doubleBoardCards, tableRitCards, tableRit2Cards]
   )
   const profitLossColor = useMemo(

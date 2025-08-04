@@ -51,6 +51,7 @@ const RivalHandListingSection = (props: RivalHandListingSectionProps) => {
       {data.map((item, index) => {
         const handDataRecord = isAnalyzedTaggedHands ? item : transformHandData(item as any)
         const isFirst = index === 0
+        const isLast = index === data.length - 1
         return (
           <RivalHandListingItem
             key={item.handId}
@@ -63,6 +64,7 @@ const RivalHandListingSection = (props: RivalHandListingSectionProps) => {
             screenNameRef={screenNameRef}
             handleWinnerData={handleWinnerData}
             setIsWinnersSheetVisible={setIsWinnersSheetVisible}
+            isLast={isLast}
           />
         )
       })}

@@ -116,5 +116,8 @@ export const styles = StyleSheet.create({
     gap: 16,
     alignItems: 'center',
     justifyContent: 'center'
+  },
+  TableCellLastRow: {
+    borderBottomWidth: 0
   }
 })

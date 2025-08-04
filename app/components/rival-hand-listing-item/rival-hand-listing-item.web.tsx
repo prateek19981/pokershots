@@ -25,10 +25,11 @@ interface RivalHandListingItemProps {
   screenNameRef?: React.RefObject<string>
   handleWinnerData?: any
   setIsWinnersSheetVisible?: any
+  isLast?: boolean
 }
 
 export const RivalHandListingItem = React.memo((props: RivalHandListingItemProps) => {
-  const { data, onBookmarkClick, isTournament, handleWinnerData, setIsWinnersSheetVisible, isFirst, screenName, screenNameRef, selectedGameType } = props
+  const { data, onBookmarkClick, isTournament, handleWinnerData, setIsWinnersSheetVisible, isFirst, screenName, screenNameRef, selectedGameType, isLast } = props
 
   const { winnerArray, playerCards, tableCards, doubleBoardCards, tableRitCards, hand_features = [], startDateTime, totalPots, total_pot_bb } = data || {}
 
@@ -68,7 +69,7 @@ export const RivalHandListingItem = React.memo((props: RivalHandListingItemProps
   }, [onBookmarkClick, handId])
 
   const renderWinningCards = useCallback(() => (
-    <View style={[styles.TableCell, styles.TableCellFirst, isHovered && styles.TableCellHovered]}>
+    <View style={[styles.TableCell, styles.TableCellFirst, isHovered && styles.TableCellHovered, isLast && styles.TableCellLastRow]}>
       <View style={styles.CardContainer}>
         <OverlapCardHolder
           cards={[winnerCards]}
@@ -82,7 +83,7 @@ export const RivalHandListingItem = React.memo((props: RivalHandListingItemProps
   ), [winnerCards, isHovered])
 
   const renderBoardCards = useCallback(() => (
-    <View style={[styles.TableCell, isHovered && styles.TableCellHovered]}>
+    <View style={[styles.TableCell, isHovered && styles.TableCellHovered, isLast && styles.TableCellLastRow]}>
       <View style={styles.CardContainer}>
         <OverlapCardHolder
           cards={boardCards}
@@ -97,7 +98,7 @@ export const RivalHandListingItem = React.memo((props: RivalHandListingItemProps
   ), [boardCards, isHovered])
 
   const renderPotValue = useCallback(() => (
-    <View style={[styles.TableCell, isHovered && styles.TableCellHovered]}>
+    <View style={[styles.TableCell, isHovered && styles.TableCellHovered, isLast && styles.TableCellLastRow]}>
       <VerticalItemInfo
         icon={<CustomImage source={getImage('grouped_coins')} style={styles.GroupedCoins} />}
         information={`${totalPots}`}
@@ -109,7 +110,7 @@ export const RivalHandListingItem = React.memo((props: RivalHandListingItemProps
   ), [totalPots, total_pot_bb, isHovered])
 
   const renderGameType = useCallback(() => (
-    <View style={[styles.TableCell, isHovered && styles.TableCellHovered]}>
+    <View style={[styles.TableCell, isHovered && styles.TableCellHovered, isLast && styles.TableCellLastRow]}>
       {!isTournament
         ? (
           <View style={styles.GameTypeContainer}>
@@ -129,7 +130,7 @@ export const RivalHandListingItem = React.memo((props: RivalHandListingItemProps
   ), [isTournament, hand_features, isHovered])
 
   const renderWinners = useCallback(() => (
-    <View style={[styles.TableCell, isHovered && styles.TableCellHovered]}>
+    <View style={[styles.TableCell, isHovered && styles.TableCellHovered, isLast && styles.TableCellLastRow]}>
       <WinnerSection
         setIsWinnersSheetVisible={setIsWinnersSheetVisible}
         winnerArray={winnerArray}
@@ -139,7 +140,7 @@ export const RivalHandListingItem = React.memo((props: RivalHandListingItemProps
   ), [winnerArray, setIsWinnersSheetVisible, handleWinnerData, isHovered])
 
   const renderDuration = useCallback(() => (
-    <View style={[styles.TableCell, isHovered && styles.TableCellHovered]}>
+    <View style={[styles.TableCell, isHovered && styles.TableCellHovered, isLast && styles.TableCellLastRow]}>
       <Text style={styles.TableCellText}>
         {startDateTime}
       </Text>
@@ -147,7 +148,7 @@ export const RivalHandListingItem = React.memo((props: RivalHandListingItemProps
   ), [startDateTime, isHovered])
 
   const renderReplay = useCallback(() => (
-    <View style={[styles.TableCellSticky, styles.TableCellLast, isHovered && styles.TableCellHovered]}>
+    <View style={[styles.TableCellSticky, styles.TableCellLast, isHovered && styles.TableCellHovered, isLast && styles.TableCellLastRow]}>
       <View style={styles.ActionButtons}>
         <TouchableOpacity style={styles.HandPlayButton}>
           <CustomImage source={getImage('session_listing_play_icon')} style={styles.ReplayButtonIcon} />
