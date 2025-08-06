@@ -151,15 +151,21 @@ export const remoteImageMap: Record<ImageType, { uri: string } | null> = {
   edit: getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/tagged-hands/edit.webp`),
   tags_icon: getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/tagged-hands/tag.webp`),
   bomb_icon: getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/session-listing-card/bomb-icon.webp`),
+  bomb_icon_disabled: getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/session-listing-card/bomb-icon-disable.webp`),
   ev_cashout: getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/session-listing-card/ev-cashout.webp`),
+  ev_cashout_disabled: getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/session-listing-card/ev-cashout-disable.webp`),
   rit_1: getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/session-listing-card/rit-2.webp`),
+  rit_1_disabled: getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/session-listing-card/rit-1-disable.webp`),
   rit_2: getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/session-listing-card/rit-1.webp`),
+  rit_2_disabled: getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/session-listing-card/rit-2-disable.webp`),
   splash: getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/session-listing-card/splash.webp`),
+  splash_disabled: getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/session-listing-card/splash-disable.webp`),
   vpip_mobile: getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/session-listing-card/vpip-mobile.webp`),
   vpip_web: getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/session-listing-card/vpip-web.webp`),
   ev_tag: getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/session-listing-card/ev-tag.webp`),
   splash_tag: getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/session-listing-card/splash-tag.webp`),
   ic_addition: getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/session-listing-card/ic-addition.webp`),
+  bookmark_untagged: getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/session-listing-card/bookmark-untagged.webp`),
 
   avatar_1: getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/components/icon-avatar/avatar-17.webp`),
   card_container: getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/icon-card/shadow/card-container.webp`),
@@ -174,7 +180,8 @@ export const remoteImageMap: Record<ImageType, { uri: string } | null> = {
   session_and_hands_empty: getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/common/session_and_hands_empty.webp`),
   bookmarked_icon: getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/session-listing-card/bookmarked.webp`),
   game_table_desktop: getRemoteSource('https://res.cloudinary.com/dwazskky2/image/upload/v1741632969/game-table-desktop_m68hk7.webp'),
-  grouped_coins: getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/rival-hands-listing-card/grouped-coins.webp`)
+  grouped_coins: getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/rival-hands-listing-card/grouped-coins.webp`),
+  session_listing_zero_profit: getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/session-listing-card/zero-profit.webp`)
 }
 
 export type RemoteImageType = keyof typeof remoteImageMap

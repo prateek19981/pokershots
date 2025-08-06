@@ -159,6 +159,17 @@ export const SessionDetails: React.FC = () => {
     setIsTagBookmarked(isBookMarked)
   }
 
+  const offset = useRef(0)
+  const tournamentOffset = useRef(0)
+
+  const incrementOffset = useCallback((recordCount: number, offsetRef: any, pageParam: number) => {
+    if (pageParam === 0) {
+      offsetRef.current = recordCount
+    } else {
+      offsetRef.current = offsetRef.current + recordCount
+    }
+  }, [])
+
   // Hand List API call
   const fetchHandsList = async ({ pageParam }): Promise<HandDetailsResponse> => {
     const sortingParams = getSortingParams(selectedSortCategory)
@@ -171,7 +182,13 @@ export const SessionDetails: React.FC = () => {
       session_end_time: updatedSessionData?.session_end_time || Date.now(),
       ...sortingParams
     })
-    return result?.msg?.[0] as HandDetailsResponse
+    const { msg } = result || {}
+    const { record = []} = msg?.[0] || {}
+    const recordCount = record?.length || 0
+
+    incrementOffset(recordCount, offset, pageParam)
+
+    return msg?.[0] as HandDetailsResponse
   }
 
   const {
@@ -183,8 +200,11 @@ export const SessionDetails: React.FC = () => {
     queryKey: [`cashgame-hand-list-${updatedSessionData?.session_id}-${selectedSortCategory}-${isTagBookmarked}`],
     queryFn: ({ pageParam = 0 }) => fetchHandsList({ pageParam }),
     getNextPageParam: (lastPage, allPages) => {
+      if (offset.current === 0 && lastPage?.rec_count > 0) {
+        offset.current = lastPage?.rec_count
+      }
       const totalCount = lastPage?.rec_count
-      const nextOffset = allPages?.flatMap((page) => page.record).length
+      const nextOffset = offset.current
       return nextOffset < totalCount ? nextOffset : undefined
     },
     initialPageParam: 0,
@@ -215,7 +235,13 @@ export const SessionDetails: React.FC = () => {
       size: HANDS_PAGE_SIZE,
       ...sortingParams
     })
-    return result?.msg?.[0] || []
+    const { msg } = result || {}
+    const { record = [] } = msg?.[0] || {}
+    const recordCount = record?.length || 0
+
+    incrementOffset(recordCount, tournamentOffset, pageParam)
+
+    return msg?.[0] as HandDetailsResponse
   }
 
   const tournamentSessionId = updatedSessionData?.tournament_id || tounamentSessionId
@@ -229,8 +255,11 @@ export const SessionDetails: React.FC = () => {
     queryKey: [`tournament-hand-list-${tournamentSessionId}-${selectedSortCategory}-${isTagBookmarked}`],
     queryFn: ({ pageParam = 0 }) => fetchTournamentHandsList({ pageParam }),
     getNextPageParam: (lastPage, allPages) => {
+      if (tournamentOffset.current === 0 && lastPage?.rec_count > 0) {
+        tournamentOffset.current = lastPage?.rec_count
+      }
       const totalCount = lastPage?.rec_count
-      const nextOffset = allPages?.flatMap((page) => page.record).length
+      const nextOffset = tournamentOffset.current
       return nextOffset < totalCount ? nextOffset : undefined
     },
     initialPageParam: 0,
@@ -287,17 +316,19 @@ export const SessionDetails: React.FC = () => {
 
   const renderEmptyComponent = useCallback(
     () =>
-      isHandsListLoading || isTournamentHandsListLoading ? (
-        <ListShimmerCardLoader />
-      ) : (
-        <View>
-          <EmptyState
-            message="No Hands data are available"
-            subMessage="Try adjusting the date range to explore your stats"
-            emptyStateIcon="session_and_hands_empty"
-          />
-        </View>
-      ),
+      isHandsListLoading || isTournamentHandsListLoading
+        ? (
+          <ListShimmerCardLoader />
+        )
+        : (
+          <View>
+            <EmptyState
+              message="No Hands data are available"
+              subMessage="Try adjusting the date range to explore your stats"
+              emptyStateIcon="session_and_hands_empty"
+            />
+          </View>
+        ),
     [isTournamentHandsListLoading, isHandsListLoading]
   )
 

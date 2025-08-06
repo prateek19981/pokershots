@@ -4,7 +4,7 @@ import { getImage } from '@poker-shots/assets'
 import { styles } from './profit-loss-icon-component.module.styles'
 import React, { useCallback, useMemo } from 'react'
 import { IconComponentProps } from '../hand-listing-item.props'
-import { SESSION_LISTING_LOSS, SESSION_LISTING_PROFIT } from '../hand-listing.constants'
+import { SESSION_LISTING_LOSS, SESSION_LISTING_PROFIT, SESSION_LISTING_ZERO_PROFIT } from '../hand-listing.constants'
 
 const ProfitLossIconComponent = (props: IconComponentProps): JSX.Element => {
 
@@ -14,10 +14,9 @@ const ProfitLossIconComponent = (props: IconComponentProps): JSX.Element => {
   const winningStatusImg = useMemo(() => getImage(getWinningStatusIcon()), [getWinningStatusIcon])
 
   if (isWinningAmountZero) {
-    const winningStatusIcon = getWinningStatusIcon()
     return (
       <View style={styles.FlexContainerBetween}>
-        <CustomImage source={getImage(winningStatusIcon)} resizeMode="contain" style={styles.AmountSectionIcon} />
+        <CustomImage source={getImage(SESSION_LISTING_ZERO_PROFIT)} resizeMode="contain" style={styles.AmountSectionIcon} />
       </View>
     )
   }

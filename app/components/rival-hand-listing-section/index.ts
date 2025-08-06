@@ -1,0 +1,1 @@
+export { default as RivalHandListingSection } from './rival-hand-listing-section.web'

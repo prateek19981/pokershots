@@ -116,17 +116,17 @@ export const styles = StyleSheet.create({
     borderColor: colors.palette.greyE9E
   },
   HandInfoContainer: {
-    gap: 16,
+    gap: 12,
     backgroundColor: colors.palette.white,
     paddingHorizontal: 32,
-    paddingVertical: 16
+    paddingVertical: 16,
+    height: '100%'
   },
   HandInfoDetailsContainer: {
     flexDirection: 'row',
     gap: 16,
     backgroundColor: colors.palette.white,
-    overflow: 'hidden',
-    height: '100vh'
+    overflow: 'hidden'
   },
   TagsParentContainer: {
     backgroundColor: colors.palette.grayF9,
@@ -177,18 +177,19 @@ export const styles = StyleSheet.create({
     flex: 1
   } as ViewStyle,
   HandInfoDetailsContent: {
-    height: '65vh',
     position: 'relative',
     marginTop: 7,
-    flex: 1
+    flex: 1,
+    height: '70vh' as any
   } as ViewStyle,
   ExtendedHeader: {
     padding: 16,
     paddingBottom: 0
   },
   HandInfoSummaryContainer: {
-    height: '65vh',
     overflow: 'auto',
-    flex: 1
+    flex: 1,
+    height: '70vh' as any,
+    scrollbarWidth: 'none'
   }
 })

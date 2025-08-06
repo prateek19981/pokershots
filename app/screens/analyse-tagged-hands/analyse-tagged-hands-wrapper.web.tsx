@@ -17,7 +17,6 @@ import { useQuery } from '@tanstack/react-query'
 import { Api, AppConfig } from '@poker-shots/services'
 import { webStyles } from './analyse-tagged-hands.module.styles'
 import { HandTaggingModal } from '../../components/hand-listing-card/hand-tagging-modal/hand-listing-modal.web'
-import { SenseiLauncher } from '../hand-info/components/sensei-launcher/sensei-launcher.web'
 
 const Tab = createMaterialTopTabNavigator()
 
@@ -176,26 +175,28 @@ export const AnalyseTaggedHandsWrapper = (props: AnalyseTaggedHandsWrapperProps)
               }}
             >
               {() =>
-                isLoading ? (
-                  <LoadProgress absoluteCenter={true} />
-                ) : (
-                  <Screen
-                    {...props}
-                    setIsWinnersSheetVisible={setIsWinnersSheetVisible}
-                    selectedGameType={selectedGameType}
-                    setSelectedGameType={setSelectedGameType}
-                    onOpenReorderModal={onOpenReorderModal}
-                    activeTab={activeTab}
-                    handleWinnerData={handleWinnerData}
-                    isTagBookmarked={isTagBookmarked}
-                    onClickHandId={onClickHandId}
-                    setEditingTag={setEditingTag}
-                    isDataLoading={isDataLoading}
-                    data={data}
-                    onBookmarkClick={onBookmarkClick}
-                    setSenseiParams={setSenseiParams}
-                  />
-                )
+                isLoading
+                  ? (
+                    <LoadProgress absoluteCenter={true} />
+                  )
+                  : (
+                    <Screen
+                      {...props}
+                      setIsWinnersSheetVisible={setIsWinnersSheetVisible}
+                      selectedGameType={selectedGameType}
+                      setSelectedGameType={setSelectedGameType}
+                      onOpenReorderModal={onOpenReorderModal}
+                      activeTab={activeTab}
+                      handleWinnerData={handleWinnerData}
+                      isTagBookmarked={isTagBookmarked}
+                      onClickHandId={onClickHandId}
+                      setEditingTag={setEditingTag}
+                      isDataLoading={isDataLoading}
+                      data={data}
+                      onBookmarkClick={onBookmarkClick}
+                      setSenseiParams={setSenseiParams}
+                    />
+                  )
               }
             </Tab.Screen>
           ))}
@@ -225,7 +226,6 @@ export const AnalyseTaggedHandsWrapper = (props: AnalyseTaggedHandsWrapperProps)
             errorMessage={errorMessage}
           />
         </WebModal>
-        <SenseiLauncher {...senseiParams} screenNameRef={screenNameRef} />
       </View>
     </>
   )

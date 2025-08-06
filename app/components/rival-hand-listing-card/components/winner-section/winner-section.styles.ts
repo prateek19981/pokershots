@@ -1,17 +1,18 @@
 import { StyleSheet } from 'react-native'
 import { colors } from '@poker-shots/theme'
+import { getIsWeb } from '@poker-shots/utils'
 
 // Add this to your component file
 export const styles = StyleSheet.create({
   winnerContainer: {
-    backgroundColor: colors.palette.orange100,
+    backgroundColor: getIsWeb() ? 'transparent' : colors.palette.orange100,
     borderRadius: 24,
     height: 24,
     paddingVertical: 4,
     marginVertical: 16
   },
   winnerContent: {
-    flexDirection: 'row',
+    flexDirection: getIsWeb() ? 'column' : 'row',
     alignItems: 'center',
     justifyContent: 'center'
   },

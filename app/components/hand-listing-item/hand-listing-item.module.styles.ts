@@ -2,13 +2,18 @@ import { colors } from '@poker-shots/theme'
 import { StyleSheet } from 'react-native'
 
 export default StyleSheet.create({
+  handItemContainerWrapper: {
+    paddingVertical: 8,
+    borderBottomWidth: 1,
+    borderBottomColor: colors.palette.greyE9E
+  },
   handItemContainer: {
     display: 'flex',
     flexDirection: 'row',
     alignItems: 'center',
-    borderBottomWidth: 1,
-    borderBottomColor: colors.palette.greyE9E,
-    paddingVertical: 16
+    justifyContent: 'space-between',
+    paddingHorizontal: 5,
+    paddingVertical: 8
   },
   handDataContainer: {
     display: 'flex',
@@ -17,11 +22,12 @@ export default StyleSheet.create({
     alignItems: 'center',
     flex: 1
   },
-  handItemContainerFirst: {
-    paddingTop: 0
-  },
   handItemContainerLast: {
     borderBottomWidth: 0
+  },
+  handItemContainerHovered: {
+    backgroundColor: colors.palette.blueF4,
+    borderRadius: 8
   },
   handDataItem: {
     flex: 1
@@ -35,21 +41,21 @@ export default StyleSheet.create({
   LossLabel: {
     fontSize: 12,
     lineHeight: 12,
-    fontWeight: '400',
+    fontWeight: '500',
     color: colors.palette.redD5,
     marginTop: 2
   } as TextStyle,
   ProfitLabel: {
     fontSize: 12,
     lineHeight: 12,
-    fontWeight: '400',
+    fontWeight: '500',
     color: colors.palette.green0F,
     marginTop: 2
   } as TextStyle,
   ZeroLabel: {
     fontSize: 12,
     lineHeight: 12,
-    fontWeight: '400',
+    fontWeight: '500',
     color: colors.palette.black212,
     marginTop: 2
   } as TextStyle,
@@ -65,7 +71,9 @@ export default StyleSheet.create({
     fontSize: 12,
     lineHeight: 13,
     fontWeight: '400',
-    color: colors.palette.grey909
+    color: colors.palette.grey909,
+    textAlign: 'center',
+    width: '70%'
   } as TextStyle,
   HandPlayButton: {
     height: 32,
@@ -78,6 +86,9 @@ export default StyleSheet.create({
     paddingVertical: 4,
     flexDirection: 'row'
     // opacity: 0.5
+  } as ViewStyle,
+  HandPlayButtonHovered: {
+    backgroundColor: colors.palette.blueF4
   } as ViewStyle,
   ReplayButtonIcon: {
     width: 30,

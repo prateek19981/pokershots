@@ -1,12 +1,20 @@
 import { colors } from '@poker-shots/theme'
 import { StyleSheet } from 'react-native'
+import { CARD_DIMENSIONS } from '../hand-listing-item/hand-listing.constants'
 
 export const styles = StyleSheet.create({
   container: {
     gap: 16,
     backgroundColor: colors.palette.white,
-    padding: 16,
+    paddingVertical: 16,
+    paddingHorizontal: 32,
     flexDirection: 'row',
+    alignItems: 'center'
+  },
+  cardHolder: {
+    height: CARD_DIMENSIONS.cardHeight,
+    width: 100,
+    justifyContent: 'center',
     alignItems: 'center'
   },
   handDataItem: {
@@ -64,5 +72,9 @@ export const styles = StyleSheet.create({
   IconStyle: {
     height: 25,
     width: 25
+  },
+  GroupedCoins: {
+    width: 24,
+    height: 24
   }
 })
