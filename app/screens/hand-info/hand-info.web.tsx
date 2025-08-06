@@ -108,14 +108,14 @@ export const HandInfo: React.FC<IHandInfo> = (props) => {
   return (<>
     <View style={styles.stickyHeader}>
       <WebHeader title={'Hand Info'} shouldSHowBackButton={true} />
-      {!isRedirectFromBanner && <HandInfoHeader isRivalHand={isRivalHand} handData={handData} selectedGameType={selectedGameType} onBookmarkClick={onBookmarkClick} isTagBookmarked={isTagBookmarked} />}
+      {!isRedirectFromBanner && <HandInfoHeader isTournament={isTournament}isRivalHand={isRivalHand} handData={handData} selectedGameType={selectedGameType} onBookmarkClick={onBookmarkClick} isTagBookmarked={isTagBookmarked} />}
     </View>
     <View style={styles.HandInfoContainer}>
       <View style={styles.TagsParentContainer}>
         <Tags tagsDetails={tagsDetails} containerStyle={styles.TagsConatainer} />
       </View>
       <View style={styles.HandInfoDetailsContainer}>
-        <View style={styles.HandInfoSummaryContainer}>
+        <ScrollView style={styles.HandInfoSummaryContainer}>
           <View style={styles.HandInfoSummaryHeader}>
             <Text style={styles.sectionTitle}>Summary</Text>
             <View style={styles.CopyIconContainer}>
@@ -125,10 +125,10 @@ export const HandInfo: React.FC<IHandInfo> = (props) => {
               </CustomTouchableOpacity>
             </View>
           </View>
-          <ScrollView style={styles.HandInfoContent}>
+          <View style={styles.HandInfoContent}>
             <HandInfoSummary handInfoDetails={data?.[0]} tagsDetails={tagsDetails} />
-          </ScrollView>
-        </View>
+          </View>
+        </ScrollView>
         <View style={styles.HandInfoDetailsContent}>
           <View style={styles.HandInfoSummaryHeader}>
             <Text style={styles.sectionTitle}>Details</Text>

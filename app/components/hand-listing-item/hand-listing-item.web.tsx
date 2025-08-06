@@ -3,7 +3,7 @@ import { ActivityIndicator, GestureResponderEvent, Pressable, Text, View } from 
 import styles from './hand-listing-item.module.styles'
 import { HandListingItemProps } from './hand-listing-item.props'
 import {
-  BOOKMARK_ICON,
+  BOOKMARK_UNTAGGED_ICON,
   BOOKMARKED_ICON,
   CARD_DIMENSIONS,
   HAND_HISTORY_HIT_SLOP,
@@ -54,7 +54,7 @@ export const HandListingItem = (props: HandListingItemProps) => {
   const updatedWinLoss = extractNumericValue(winLoss)
   const isWinning = updatedWinLoss > 0
   const isWinningAmountZero = updatedWinLoss === 0
-  const tagMarkedIcon = isHandTagged ? BOOKMARKED_ICON : BOOKMARK_ICON
+  const tagMarkedIcon = isHandTagged ? BOOKMARKED_ICON : BOOKMARK_UNTAGGED_ICON
 
   const fetchHandReplayerData = async () => {
     const result = await Api.getReplayerInfo({
@@ -252,16 +252,18 @@ export const HandListingItem = (props: HandListingItemProps) => {
   ), [handleBookmarkClick, tagMarkedIcon])
 
   return (
-    <Pressable style={handItemStyle} onHoverIn={onHandItemHoverIn} onHoverOut={onHandItemHoverOut} onPress={onHandItemClick}>
-      <CustomTouchableOpacity style={styles.handDataContainer} onPress={onHandItemClick}>
-        {renderPlayerCardsSection()}
-        {renderTableCardsSection()}
-        {renderProfitLossSection()}
-        {renderGameTypeSection()}
-        {renderDateSection()}
-      </CustomTouchableOpacity>
-      {renderPlayButtonSection()}
-      {renderBookmarkButtonSection()}
-    </Pressable>
+    <View style={styles.handItemContainerWrapper}>
+      <Pressable style={handItemStyle} onHoverIn={onHandItemHoverIn} onHoverOut={onHandItemHoverOut} onPress={onHandItemClick}>
+        <CustomTouchableOpacity style={styles.handDataContainer} onPress={onHandItemClick}>
+          {renderPlayerCardsSection()}
+          {renderTableCardsSection()}
+          {renderProfitLossSection()}
+          {renderGameTypeSection()}
+          {renderDateSection()}
+        </CustomTouchableOpacity>
+        {renderPlayButtonSection()}
+        {renderBookmarkButtonSection()}
+      </Pressable>
+    </View>
   )
 }

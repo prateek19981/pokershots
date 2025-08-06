@@ -9,7 +9,7 @@ import { GAME_TYPE_LIST, GAME_TYPE_VS_IMAGE } from '../session-listing-card/sess
 import { VerticalItemInfo } from '../vertical-item-info'
 import { colors } from '@poker-shots/theme'
 import { WinnerSection } from '../rival-hand-listing-card/components/winner-section'
-import { BOOKMARK_ICON, BOOKMARKED_ICON, CARD_DIMENSIONS, TOURNAMENT, ZOOMPOKER } from '../hand-listing-item/hand-listing.constants'
+import { BOOKMARK_UNTAGGED_ICON, BOOKMARKED_ICON, CARD_DIMENSIONS, TOURNAMENT, ZOOMPOKER } from '../hand-listing-item/hand-listing.constants'
 import { createGAEvent, GA_EVENT_NAMES } from '../../utils/ga-events'
 import { ScreensMap } from '../../constants/routes.constants'
 import { useNavigation } from '@react-navigation/native'
@@ -89,9 +89,9 @@ export const RivalHandListingItem = React.memo((props: RivalHandListingItemProps
 
   const boardCards = useMemo(() => [tableCards, doubleBoardCards.length ? doubleBoardCards : tableRitCards], [tableCards, doubleBoardCards, tableRitCards])
   const isHandTagged = data.isHandTagged || false
-  const tagMarkedIcon = isHandTagged ? BOOKMARKED_ICON : BOOKMARK_ICON
+  const tagMarkedIcon = isHandTagged ? BOOKMARKED_ICON : BOOKMARK_UNTAGGED_ICON
   const winnerCards = transformCardMapping(winnerArray?.[0]?.player_cards) || playerCards || []
-  const rowStyles = useMemo(() => [styles.TableRow, isFirst && styles.TableRowFirst], [isFirst])
+  const rowStyles = useMemo(() => [styles.TableRow, isFirst, isHovered && styles.TableRowHovered], [isFirst, isHovered])
 
   const handleHoverIn = useCallback(() => {
     setIsHovered(true)
@@ -158,28 +158,26 @@ export const RivalHandListingItem = React.memo((props: RivalHandListingItemProps
     </View>
   ), [totalPots, total_pot_bb, isHovered])
 
+  const renderGameTypeIcon = useCallback((type: string) => {
+    const isEnabled = hand_features.includes(type)
+    const imageKey = isEnabled ? type : type + '_disabled'
+    return <CustomImage key={type} source={getImage(GAME_TYPE_VS_IMAGE[imageKey])} style={styles.gameTypeIcon} />
+  }, [hand_features])
+
   const renderGameType = useCallback(() => (
     <View style={[styles.TableCell, isHovered && styles.TableCellHovered, isLast && styles.TableCellLastRow]}>
       {!isTournament
         ? (
           <View style={styles.GameTypeContainer}>
-            {GAME_TYPE_LIST.map((type) => (
-              hand_features.includes(type)
-                ? (
-                  <CustomImage key={type} source={getImage(GAME_TYPE_VS_IMAGE[type])} style={styles.gameTypeIcon} />
-                )
-                : (
-                  <CustomImage key={type} source={getImage(GAME_TYPE_VS_IMAGE[type + '_disabled'])} style={styles.gameTypeIcon} />
-                )
-            ))}
+            {GAME_TYPE_LIST.map(renderGameTypeIcon)}
           </View>
         )
         : null}
     </View>
-  ), [isTournament, hand_features, isHovered])
+  ), [isTournament, isHovered, renderGameTypeIcon, isLast])
 
   const renderWinners = useCallback(() => (
-    <View style={[styles.TableCell, isHovered && styles.TableCellHovered, isLast && styles.TableCellLastRow]}>
+    <View style={[styles.TableCell, styles.WinnerCell, isHovered && styles.TableCellHovered, isLast && styles.TableCellLastRow]}>
       <WinnerSection
         setIsWinnersSheetVisible={setIsWinnersSheetVisible}
         winnerArray={winnerArray}
@@ -209,7 +207,7 @@ export const RivalHandListingItem = React.memo((props: RivalHandListingItemProps
     </View>
   ), [tagMarkedIcon, handleBookmarkClick, isHovered, onHandPlayPressed, isLast])
 
-  return (
+  return (<View style={styles.handItemContainerWrapper}>
     <Pressable style={rowStyles} onPress={onHandClick} onHoverIn={handleHoverIn} onHoverOut={handleHoverOut}>
       {renderWinningCards()}
       {renderBoardCards()}
@@ -219,5 +217,6 @@ export const RivalHandListingItem = React.memo((props: RivalHandListingItemProps
       {renderDuration()}
       {renderReplay()}
     </Pressable>
+  </View>
   )
 })

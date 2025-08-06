@@ -5,13 +5,13 @@ import { transformHandData } from '../hand-listing-section/hand-listing-section.
 import { styles } from './rival-hand-listing-section.module.styles'
 import { useScrollEndDetection } from '../../hooks'
 import { RivalHandListingSectionProps } from './rival-hand-listing-section.props'
-import { HAND_LISTING_SECTION_RIVAL_HANDS_HEADER_COLUMNS, RIVAL_HAND_LISTING_TOURNAMENT_HEADER_COLUMNS } from './rival-hand-listing-section.constants'
+import { getRivalHandListingColumns } from '@poker-shots/utils'
 
 const RivalHandListingSection = (props: RivalHandListingSectionProps) => {
-  const { data, renderHeaderComponent, renderEmptyComponent, renderFooterComponent, onScroll, onEndReached, selectedGameType, onBookmarkClick, screenName, isTournament, screenNameRef, isAnalyzedTaggedHands, handleWinnerData, setIsWinnersSheetVisible } = props
+  const { data, renderHeaderComponent, renderEmptyComponent, renderFooterComponent, onScroll, onEndReached, selectedGameType, onBookmarkClick, screenName, isTournament = false, screenNameRef, isAnalyzedTaggedHands, handleWinnerData, setIsWinnersSheetVisible } = props
 
   const scrollContainerRef = useRef<any>(null)
-  const columns = isTournament ? RIVAL_HAND_LISTING_TOURNAMENT_HEADER_COLUMNS : HAND_LISTING_SECTION_RIVAL_HANDS_HEADER_COLUMNS
+  const rivalHandListingColumns = getRivalHandListingColumns(isTournament)
   const isDataEmpty = !data || data?.length === 0
 
   const handleScroll = useCallback((event: NativeSyntheticEvent<NativeScrollEvent>) => {
@@ -37,14 +37,14 @@ const RivalHandListingSection = (props: RivalHandListingSectionProps) => {
 
   const renderFlexHeader = useCallback(() => (
     <View style={styles.TableHeader}>
-      {columns.map(renderColumnHeader)}
+      {rivalHandListingColumns.map(renderColumnHeader)}
       <View style={styles.TableHeaderCellSticky}>
         <Text style={styles.HeaderCellText}>
           Replay
         </Text>
       </View>
     </View>
-  ), [renderColumnHeader, columns])
+  ), [renderColumnHeader, rivalHandListingColumns])
 
   const renderFlexBody = useCallback(() => (
     <View style={styles.TableBody}>

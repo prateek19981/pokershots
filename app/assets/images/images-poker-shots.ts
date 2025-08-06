@@ -155,6 +155,7 @@ export const remoteImageMap: Record<ImageType, { uri: string } | null> = {
   ev_tag: getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/session-listing-card/ev-tag.webp`),
   splash_tag: getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/session-listing-card/splash-tag.webp`),
   ic_addition: getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/session-listing-card/ic-addition.webp`),
+  bookmark_untagged: getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/session-listing-card/bookmark-untagged.webp`),
 
   avatar_1: getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/components/icon-avatar/avatar-17.webp`),
   card_container: getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/icon-card/shadow/card-container.webp`),

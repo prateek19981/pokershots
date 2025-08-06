@@ -6,7 +6,8 @@ export const styles = StyleSheet.create({
   container: {
     gap: 16,
     backgroundColor: colors.palette.white,
-    padding: 16,
+    paddingVertical: 16,
+    paddingHorizontal: 32,
     flexDirection: 'row',
     alignItems: 'center'
   },

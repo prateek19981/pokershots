@@ -13,7 +13,7 @@ const HandListingSection = (props: HandListingSectionProps) => {
   const keyExtractor = useCallback((item: HandRecord) => item.handId || item._source.hand_id.toString(), [])
 
   const extraProps = useMemo(() => [isTagBookmarked], [isTagBookmarked])
-  const columns = isTournament ? HAND_LISTING_SECTION_TOURNAMENT_HEADER_COLUMNS : HAND_LISTING_SECTION_HEADER_COLUMNS
+  const handListingColumns = isTournament ? HAND_LISTING_SECTION_TOURNAMENT_HEADER_COLUMNS : HAND_LISTING_SECTION_HEADER_COLUMNS
 
   const renderHandItem = useCallback(({ item, index }: { item: HandRecord; index: number }) => {
 
@@ -43,7 +43,7 @@ const HandListingSection = (props: HandListingSectionProps) => {
 
   const renderColumnHeaderComponent = useCallback(() => (<View style={styles.HeaderContainer}>
     <View style={styles.HeaderRow}>
-      {columns.map(renderColumn)}
+      {handListingColumns.map(renderColumn)}
     </View>
     <View>
       <Text style={styles.HeaderColumn}>
@@ -51,7 +51,7 @@ const HandListingSection = (props: HandListingSectionProps) => {
       </Text>
     </View>
   </View>
-  ), [isTournament])
+  ), [handListingColumns, renderColumn])
 
   return (
     <View style={styles.Wrapper}>

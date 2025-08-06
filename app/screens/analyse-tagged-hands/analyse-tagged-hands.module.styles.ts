@@ -42,7 +42,8 @@ export const webStyles = StyleSheet.create({
     alignItems: 'center',
     width: '100%',
     zIndex: 9999,
-    backgroundColor: colors.palette.white
+    backgroundColor: colors.palette.white,
+    marginBottom: 16
   },
   HandItemContainer: {
     width: '50%'

@@ -3,7 +3,7 @@ import { ActivityIndicator, Text, View } from 'react-native'
 import { styles } from './hand-info-header.module.styles'
 import { OverlapCardHolder } from '../overlap-card-holder'
 import {
-  BOOKMARK_ICON,
+  BOOKMARK_UNTAGGED_ICON,
   BOOKMARKED_ICON,
   CARD_DIMENSIONS,
   HAND_HISTORY_HIT_SLOP,
@@ -23,17 +23,10 @@ import { CustomTouchableOpacity } from '../custom-touchable-opacity'
 import { HandInfoHeaderProps } from './hand-info-header.props'
 import { useQuery } from '@tanstack/react-query'
 import { getCurrentTimeStamp } from '../../utils/common'
-import { transformCardMapping } from '@poker-shots/utils'
-
-const getPlayerCards = (playerCards: any, winnerArray: any, isRivalHand: boolean) => {
-  if (isRivalHand) {
-    return transformCardMapping(winnerArray?.[0]?.player_cards) || []
-  }
-  return playerCards
-}
+import { getPlayerCards } from '@poker-shots/utils'
 
 export const HandInfoHeader = React.memo((props: HandInfoHeaderProps) => {
-  const { handData, selectedGameType, onBookmarkClick, isTagBookmarked, isRivalHand = false } = props
+  const { handData, selectedGameType, onBookmarkClick, isTagBookmarked, isRivalHand = false, isTournament = false } = props
 
   const {
     playerCards,
@@ -102,12 +95,12 @@ export const HandInfoHeader = React.memo((props: HandInfoHeaderProps) => {
     }
   }, [errorInHandReplayerData])
 
-  const playerCardsToShow = getPlayerCards(playerCards, winnerArray, isRivalHand)
+  const playerCardsToShow = getPlayerCards({playerCards, winnerArray, isRivalHand})
   const updatedWinLoss = extractNumericValue(winLoss)
   const isWinning = updatedWinLoss > 0
   const isWinningAmountZero = updatedWinLoss === 0
   const isBookmarked = isHandTagged || isTagBookmarked
-  const tagMarkedIcon = isBookmarked ? BOOKMARKED_ICON : BOOKMARK_ICON
+  const tagMarkedIcon = isBookmarked ? BOOKMARKED_ICON : BOOKMARK_UNTAGGED_ICON
   const profitInfo = isRivalHand ? `${totalPots}` : `${convertNumberToCommasKLC(winLoss, true)}`
   const profitLossBb = isRivalHand ? `(${totalPotBb}BB)` : `${profit_loss_bb}BB`
   const profitColor = isWinningAmountZero ? colors.palette.black212 : isWinning ? colors.palette.green0F : colors.palette.redD5
@@ -121,7 +114,12 @@ export const HandInfoHeader = React.memo((props: HandInfoHeaderProps) => {
 
   const renderPlayerCardsSection = useCallback(() => (
     <View style={[styles.CardsView, styles.handDataItem]}>
-      <View style={styles.cardHolder}>
+      <View style={{
+        height: CARD_DIMENSIONS.cardHeight,
+        width: playerCardsToShow.length * CARD_DIMENSIONS.cardWidth,
+        justifyContent: 'center',
+        alignItems: 'center'
+      }}>
         <OverlapCardHolder
           cards={[playerCardsToShow]}
           cardHeight={CARD_DIMENSIONS.cardHeight}
@@ -141,7 +139,7 @@ export const HandInfoHeader = React.memo((props: HandInfoHeaderProps) => {
         style={[
           styles.CardsView,
           styles.handDataItem,
-          hasDoubleBoard ? styles.DoubleCardsView : null
+          hasDoubleBoard && styles.DoubleCardsView
         ]}
       >
         <View style={styles.tableCardsContainer}>
@@ -160,7 +158,7 @@ export const HandInfoHeader = React.memo((props: HandInfoHeaderProps) => {
   }, [tableCards, doubleBoardCards, tableRitCards, tableRit2Cards])
 
   const renderProfitLossSection = useCallback(() => {
-    const infoPros = isRivalHand
+    const profitLossInfo = isRivalHand
       ? {
         icon: renderPotIcon(),
         information: profitInfo,
@@ -175,7 +173,7 @@ export const HandInfoHeader = React.memo((props: HandInfoHeaderProps) => {
         primaryColor: profitColor,
         labelStyle: profitLabelStyle
       }
-    return <View style={styles.handDataItem}><VerticalItemInfo {...infoPros} /></View>
+    return <View style={styles.handDataItem}><VerticalItemInfo {...profitLossInfo} /></View>
   }, [
     isRivalHand,
     renderProfitLossIcon,
@@ -186,13 +184,11 @@ export const HandInfoHeader = React.memo((props: HandInfoHeaderProps) => {
     renderPotIcon
   ])
 
-  const renderGameTypeIcon = useCallback((type: string) => hand_features.includes(type)
-    ? (
-      <CustomImage key={type} source={getImage(GAME_TYPE_VS_IMAGE[type])} style={styles.gameTypeIcon} />
-    )
-    : (
-      <CustomImage key={type} source={getImage(GAME_TYPE_VS_IMAGE[type + '_disabled'])} style={styles.gameTypeIcon} />
-    ), [hand_features])
+  const renderGameTypeIcon = useCallback((type: string) => {
+    const isEnabled = hand_features.includes(type)
+    const imageKey = isEnabled ? type : type + '_disabled'
+    return <CustomImage key={type} source={getImage(GAME_TYPE_VS_IMAGE[imageKey])} style={styles.gameTypeIcon} />
+  }, [hand_features])
 
   const renderGameTypeSection = useCallback(() => (
     <View style={styles.handDataItem}>
@@ -230,7 +226,7 @@ export const HandInfoHeader = React.memo((props: HandInfoHeaderProps) => {
       {renderPlayerCardsSection()}
       {renderTableCardsSection()}
       {renderProfitLossSection()}
-      {renderGameTypeSection()}
+      {!isTournament && renderGameTypeSection()}
       {renderDateSection()}
       {renderActionButtonsSection()}
     </View>

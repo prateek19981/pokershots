@@ -4,7 +4,8 @@ import { StyleSheet } from 'react-native'
 export const styles = StyleSheet.create({
   Wrapper: {
     paddingHorizontal: 16,
-    width: '100%'
+    width: '100%',
+    marginBottom: 32
   },
   ListContainer: {
     borderRadius: 16,
@@ -54,15 +55,17 @@ export const styles = StyleSheet.create({
     borderRadius: 16,
     borderColor: colors.palette.greyE9E,
     borderWidth: 1,
-    maxHeight: '50vh',
+    maxHeight: '50vh' as any,
     paddingTop: 0
   },
   ScrollView: {
     height: '100%',
-    maxHeight: '100%'
+    maxHeight: '100%',
+    scrollbarWidth: 'none' as any
   },
   FlatList: {
     height: '100%',
-    maxHeight: '100%'
+    maxHeight: '100%',
+    scrollbarWidth: 'none' as any
   }
 })

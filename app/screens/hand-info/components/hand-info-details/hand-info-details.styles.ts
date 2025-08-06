@@ -3,6 +3,7 @@ import { fonts, colors } from '@poker-shots/theme'
 import { getIsWeb } from '@poker-shots/utils'
 
 const HAND_HISTORY_LIST_PADDING_BOTTOM = 16
+const IS_WEB = getIsWeb()
 
 export const styles = StyleSheet.create({
   FullFlex: {
@@ -10,13 +11,14 @@ export const styles = StyleSheet.create({
     paddingBottom: HAND_HISTORY_LIST_PADDING_BOTTOM,
     paddingHorizontal: 16,
     paddingTop: 8,
-    maxHeight: getIsWeb() ? '50vh' : 'unset'
+    maxHeight: IS_WEB ? '50vh' : 'unset'
   } as ViewStyle,
 
   FilterContainerBox: {
     paddingVertical: 0,
     paddingTop: 16,
-    paddingBottom: 8
+    paddingBottom: 8,
+    boxShadow: IS_WEB ? 'none' : undefined
   } as ViewStyle,
 
   RitIcon: {

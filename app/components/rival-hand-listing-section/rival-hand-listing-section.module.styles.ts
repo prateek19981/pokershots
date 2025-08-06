@@ -3,7 +3,6 @@ import { StyleSheet } from 'react-native'
 
 export const styles = StyleSheet.create({
   Wrapper: {
-    paddingHorizontal: 16,
     width: '100%'
   },
   TableHeader: {
@@ -12,8 +11,7 @@ export const styles = StyleSheet.create({
     top: 0,
     zIndex: 10,
     minWidth: 1000,
-    flexDirection: 'row',
-    paddingHorizontal: 12
+    flexDirection: 'row'
   },
   TableHeaderCell: {
     padding: 12,
@@ -35,7 +33,6 @@ export const styles = StyleSheet.create({
     top: 0,
     width: 100,
     padding: 12,
-    paddingRight: 0,
     backgroundColor: colors.palette.greyF2,
     textAlign: 'center',
     fontWeight: '600',
@@ -100,10 +97,6 @@ export const styles = StyleSheet.create({
   Table: {
     width: '100%',
     minWidth: 800
-  },
-  HeaderCell: {
-    padding: 12,
-    minWidth: 120
   },
   HeaderCellText: {
     fontSize: 14,

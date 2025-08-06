@@ -6,4 +6,5 @@ export interface HandInfoHeaderProps {
   onBookmarkClick: () => void
   isTagBookmarked: boolean
   isRivalHand?: boolean
+  isTournament?: boolean
 }
