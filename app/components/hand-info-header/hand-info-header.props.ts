@@ -7,4 +7,5 @@ export interface HandInfoHeaderProps {
   isTagBookmarked: boolean
   isRivalHand?: boolean
   isTournament?: boolean
+  isTagChanged?: boolean
 }

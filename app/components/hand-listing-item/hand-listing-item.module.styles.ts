@@ -72,7 +72,7 @@ export default StyleSheet.create({
     lineHeight: 13,
     fontWeight: '400',
     color: colors.palette.grey909,
-    textAlign: 'center',
+    textAlign: 'left',
     width: '70%'
   } as TextStyle,
   HandPlayButton: {

@@ -26,7 +26,7 @@ import { getCurrentTimeStamp } from '../../utils/common'
 import { getPlayerCards } from '@poker-shots/utils'
 
 export const HandInfoHeader = React.memo((props: HandInfoHeaderProps) => {
-  const { handData, selectedGameType, onBookmarkClick, isTagBookmarked, isRivalHand = false, isTournament = false } = props
+  const { handData, selectedGameType, onBookmarkClick, isTagBookmarked, isRivalHand = false, isTournament = false, isTagChanged } = props
 
   const {
     playerCards,
@@ -99,7 +99,7 @@ export const HandInfoHeader = React.memo((props: HandInfoHeaderProps) => {
   const updatedWinLoss = extractNumericValue(winLoss)
   const isWinning = updatedWinLoss > 0
   const isWinningAmountZero = updatedWinLoss === 0
-  const isBookmarked = isHandTagged || isTagBookmarked
+  const isBookmarked = isTagChanged ? isTagBookmarked : isHandTagged
   const tagMarkedIcon = isBookmarked ? BOOKMARKED_ICON : BOOKMARK_UNTAGGED_ICON
   const profitInfo = isRivalHand ? `${totalPots}` : `${convertNumberToCommasKLC(winLoss, true)}`
   const profitLossBb = isRivalHand ? `(${totalPotBb}BB)` : `${profit_loss_bb}BB`
@@ -116,7 +116,7 @@ export const HandInfoHeader = React.memo((props: HandInfoHeaderProps) => {
     <View style={[styles.CardsView, styles.handDataItem]}>
       <View style={{
         height: CARD_DIMENSIONS.cardHeight,
-        width: playerCardsToShow.length * CARD_DIMENSIONS.cardWidth,
+        width: playerCardsToShow.length * CARD_DIMENSIONS.cardWidth || 100,
         justifyContent: 'center',
         alignItems: 'center'
       }}>

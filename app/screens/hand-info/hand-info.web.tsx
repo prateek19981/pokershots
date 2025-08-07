@@ -52,6 +52,7 @@ export const HandInfo: React.FC<IHandInfo> = (props) => {
   const [errorMessage, setErrorMessage] = useState('')
   const [isTagBookmarked, setIsTagBookmarked] = useState(false)
   const [isTagCreationErrorModalVisible, setIsTagCreationErrorModalVisible] = useState(false)
+  const [isTagChanged, setIsTagChanged] = useState(false)
 
   const onBookmarkClick = useCallback(() => {
     setEditingTag(true)
@@ -74,6 +75,7 @@ export const HandInfo: React.FC<IHandInfo> = (props) => {
 
   const handleSaveBookmark = (handId, isBookMarked = false) => {
     setIsTagBookmarked(isBookMarked)
+    setIsTagChanged(true)
   }
 
   const fetchHandInfoDetails = async (): Promise<HandInfoDetailsResponse> => {
@@ -108,7 +110,15 @@ export const HandInfo: React.FC<IHandInfo> = (props) => {
   return (<>
     <View style={styles.stickyHeader}>
       <WebHeader title={'Hand Info'} shouldSHowBackButton={true} />
-      {!isRedirectFromBanner && <HandInfoHeader isTournament={isTournament}isRivalHand={isRivalHand} handData={handData} selectedGameType={selectedGameType} onBookmarkClick={onBookmarkClick} isTagBookmarked={isTagBookmarked} />}
+      {!isRedirectFromBanner &&
+        <HandInfoHeader
+          isTournament={isTournament}
+          isRivalHand={isRivalHand}
+          handData={handData}
+          selectedGameType={selectedGameType}
+          onBookmarkClick={onBookmarkClick}
+          isTagBookmarked={isTagBookmarked}
+          isTagChanged={isTagChanged} />}
     </View>
     <View style={styles.HandInfoContainer}>
       <View style={styles.TagsParentContainer}>

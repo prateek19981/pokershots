@@ -91,7 +91,7 @@ export const RivalHandListingItem = React.memo((props: RivalHandListingItemProps
   const isHandTagged = data.isHandTagged || false
   const tagMarkedIcon = isHandTagged ? BOOKMARKED_ICON : BOOKMARK_UNTAGGED_ICON
   const winnerCards = transformCardMapping(winnerArray?.[0]?.player_cards) || playerCards || []
-  const rowStyles = useMemo(() => [styles.TableRow, isFirst, isHovered && styles.TableRowHovered], [isFirst, isHovered])
+  const rowStyles = useMemo(() => [styles.TableRow, isFirst && styles.TableRowFirst], [isFirst])
 
   const handleHoverIn = useCallback(() => {
     setIsHovered(true)
@@ -129,7 +129,7 @@ export const RivalHandListingItem = React.memo((props: RivalHandListingItemProps
         />
       </View>
     </View>
-  ), [winnerCards, isHovered])
+  ), [winnerCards, isHovered, isLast])
 
   const renderBoardCards = useCallback(() => (
     <View style={[styles.TableCell, isHovered && styles.TableCellHovered, isLast && styles.TableCellLastRow]}>
@@ -144,7 +144,7 @@ export const RivalHandListingItem = React.memo((props: RivalHandListingItemProps
         />
       </View>
     </View>
-  ), [boardCards, isHovered])
+  ), [boardCards, isHovered, isLast])
 
   const renderPotValue = useCallback(() => (
     <View style={[styles.TableCell, isHovered && styles.TableCellHovered, isLast && styles.TableCellLastRow]}>
@@ -156,7 +156,7 @@ export const RivalHandListingItem = React.memo((props: RivalHandListingItemProps
         labelStyle={styles.Label}
       />
     </View>
-  ), [totalPots, total_pot_bb, isHovered])
+  ), [totalPots, total_pot_bb, isHovered, isLast])
 
   const renderGameTypeIcon = useCallback((type: string) => {
     const isEnabled = hand_features.includes(type)
@@ -184,7 +184,7 @@ export const RivalHandListingItem = React.memo((props: RivalHandListingItemProps
         handleWinnerData={handleWinnerData}
       />
     </View>
-  ), [winnerArray, setIsWinnersSheetVisible, handleWinnerData, isHovered])
+  ), [winnerArray, setIsWinnersSheetVisible, handleWinnerData, isHovered, isLast])
 
   const renderDuration = useCallback(() => (
     <View style={[styles.TableCell, isHovered && styles.TableCellHovered, isLast && styles.TableCellLastRow]}>
@@ -192,7 +192,7 @@ export const RivalHandListingItem = React.memo((props: RivalHandListingItemProps
         {startDateTime}
       </Text>
     </View>
-  ), [startDateTime, isHovered])
+  ), [startDateTime, isHovered, isLast])
 
   const renderReplay = useCallback(() => (
     <View style={[styles.TableCellSticky, styles.TableCellLast, isHovered && styles.TableCellHovered, isLast && styles.TableCellLastRow]}>
@@ -207,7 +207,7 @@ export const RivalHandListingItem = React.memo((props: RivalHandListingItemProps
     </View>
   ), [tagMarkedIcon, handleBookmarkClick, isHovered, onHandPlayPressed, isLast])
 
-  return (<View style={styles.handItemContainerWrapper}>
+  return (<View>
     <Pressable style={rowStyles} onPress={onHandClick} onHoverIn={handleHoverIn} onHoverOut={handleHoverOut}>
       {renderWinningCards()}
       {renderBoardCards()}
