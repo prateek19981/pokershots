@@ -1,7 +1,6 @@
 import { colors } from '@poker-shots/theme'
-import { Device } from '@poker-shots/utils'
+import { Device, getIsWeb } from '@poker-shots/utils'
 import { StyleSheet } from 'react-native'
-import { isWeb } from 'react-native-reanimated/src/reanimated2/PlatformChecker'
 
 export const styles = StyleSheet.create({
   bubbleContainer: {
@@ -19,7 +18,7 @@ export const styles = StyleSheet.create({
     paddingHorizontal: 16,
     paddingVertical: 8,
     borderRadius: 12,
-    maxWidth: isWeb() ? '80%' : Device.windowWidth * 0.8
+    maxWidth: getIsWeb() ? '80%' : Device.windowWidth * 0.8
   },
   userBubble: {
     backgroundColor: colors.palette.blue04,
@@ -41,6 +40,6 @@ export const styles = StyleSheet.create({
     color: colors.palette.black
   },
   addMinWidth: {
-    minWidth: !isWeb() ? Device.windowWidth * 0.8 : '80%'
+    minWidth: !getIsWeb() ? Device.windowWidth * 0.8 : '80%'
   }
 })

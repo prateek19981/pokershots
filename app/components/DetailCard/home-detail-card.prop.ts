@@ -35,5 +35,4 @@ export interface IHomeDetailCardProps {
   bannerImage?: CustomImageSource
   customBannerTitleStyle?: StyleProp<TextStyle>
   customBannerSubTitleStyle?: StyleProp<TextStyle>
-  customBannerImageStyle?: StyleProp<ImageStyle>
 }

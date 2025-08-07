@@ -412,15 +412,7 @@ export const getCashInfoOverviewBoxDataCurrent = ({
   return visibleBanners?.length > 0 ? [...basicCards, rightCardSectionWithSupremeHand] : [...basicCards, rightCardSectionWithoutSupremeHand]
 }
 
-export const getCashInfoOverviewBoxDataLast = ({
-  data,
-  customInfoBoxTitleStyle,
-  customInfoBoxValueStyle,
-  customInfoBoxContainerStyle,
-  customBannerTitleStyle,
-  customBannerSubTitleStyle,
-  customBannerImageStyle
-}) => {
+export const getCashInfoOverviewBoxDataLast = ({ data, customInfoBoxTitleStyle, customInfoBoxValueStyle, customInfoBoxContainerStyle }) => {
   const visibleBanners = (data?.bannerVisible && Object.keys(data?.bannerVisible).filter((key) => data?.bannerVisible[key])) || []
 
   const supremeCard = [

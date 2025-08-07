@@ -11,7 +11,6 @@ export const DetailCardBanner: React.FC<IDetailCardBannerProps> = (props) => {
     bannerTitle,
     bannerImage,
     showCheckoutButtonInBanner = false,
-    customBannerImageStyle,
     onPressBanner,
     currentIndex = 0,
     totalBanners = 1,
@@ -30,7 +29,7 @@ export const DetailCardBanner: React.FC<IDetailCardBannerProps> = (props) => {
   ) : null
 
   return (
-    <BannerLayout image={bannerImage} imageStyle={customBannerImageStyle} onPress={onPressBanner}>
+    <BannerLayout image={bannerImage} onPress={onPressBanner}>
       {isTournament ? (
         <TournamentContent
           title={tournamentTitle}
