@@ -7,13 +7,14 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.orange215,
     borderRadius: 16
   } as ViewStyle,
+  customStyles: { marginLeft: -36 },
 
   megaSplashStyle: { paddingRight: 0 },
 
   BannerImageContainer: { justifyContent: 'flex-end', marginTop: 4 },
   BannerImageContainerRegular: { justifyContent: 'flex-end' },
 
-  topArrowContainerForTournmament: { flexDirection: 'row', gap: 16, justifyContent: 'center', marginTop: 138 },
+  topArrowContainerForTournmament: { flexDirection: 'row', gap: 16, justifyContent: 'center' },
   topArrowContainerForRegular: { flexDirection: 'row', gap: 16, justifyContent: 'center', marginTop: 88 },
   dotsView: {
     marginBottom: 8,
@@ -55,9 +56,9 @@ export const styles = StyleSheet.create({
   rightArrow: {
     right: 8
   },
-  bottomContainer: { flexDirection: 'row', paddingRight: 0, marginRight: 0 },
+  bottomContainer: { paddingRight: 0, marginRight: 0 },
   leftBottomContainer: { justifyContent: 'space-between' },
-  rightBottomContainer: { marginLeft: 0, paddingLeft: 0, marginTop: 8, marginRight: 16, justifyContent: 'flex-end' },
+  rightBottomContainer: { marginRight: 16, marginLeft: 40, marginBottom: 0, paddingBottom: 0 },
   bannerPaginationContainer: {
     flexDirection: 'row',
     justifyContent: 'center',
@@ -102,6 +103,14 @@ export const styles = StyleSheet.create({
     alignItems: 'flex-start'
   } as ViewStyle,
 
+  BannerContentWeb: {
+    paddingTop: 8,
+    flexDirection: 'column',
+    alignItems: 'flex-start',
+    paddingLeft: 16,
+    paddingRight: 16
+  },
+
   tournamentTitleContainer: {
     gap: 4
   },
@@ -116,8 +125,7 @@ export const styles = StyleSheet.create({
     paddingVertical: 4,
     borderRadius: 16,
     fontSize: 12,
-    marginBottom: 16,
-    marginTop: 8
+    marginBottom: 20
   },
 
   Navigate: {
@@ -143,11 +151,11 @@ export const styles = StyleSheet.create({
   } as TextStyle,
 
   tournamentBannerTitle: {
-    fontSize: 24,
+    fontSize: 20,
     fontWeight: '800',
     color: colors.palette.black212,
     flexWrap: 'wrap',
-    maxWidth: '90%', // Adjust this value based on your layout needs
+    maxWidth: '60%', // Adjust this value based on your layout needs
     lineHeight: 28
   },
   BannerSubTitle: {
@@ -201,7 +209,6 @@ export const styles = StyleSheet.create({
     borderRadius: 24,
     padding: 4,
     marginTop: 4,
-    marginBottom: 8,
     paddingHorizontal: 8,
     alignSelf: 'flex-start'
   },
@@ -219,7 +226,7 @@ export const styles = StyleSheet.create({
   BestRankLabel: {
     fontSize: 12,
     color: colors.palette.black212,
-    marginBottom: 8,
+    marginBottom: 4,
     fontWeight: '400'
   }
 })
