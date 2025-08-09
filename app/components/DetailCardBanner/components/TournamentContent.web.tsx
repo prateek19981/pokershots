@@ -34,8 +34,8 @@ export const TournamentContent: React.FC<Props> = ({
   onNextBanner
 }) => (
   <View style={[styles.BannerContentContainer, { $$css: true, _: classes.BannerContentContainerTournament }]}>
-    <View style={[styles.BannerContent, { $$css: true, _: classes.BannerContent }]}>
-      <View style={{ marginTop: 16 }}>
+    <View style={[styles.BannerContentWeb, { $$css: true, _: classes.BannerContentWeb }]}>
+      <View style={{ marginTop: 12 }}>
         <Text style={styles.BestRankLabel}>{bannerTitle}</Text>
         <Text style={styles.tournamentBannerTitle}>{tournamentSubTitle}</Text>
       </View>
@@ -46,25 +46,27 @@ export const TournamentContent: React.FC<Props> = ({
               {currentBannerPostionTitle} <Text style={styles.tournamentPrizeText}>{position}</Text>
             </Text>
           </CustomTouchableOpacity>
-          <PaginationDots totalBanners={totalBanners} currentIndex={currentIndex} />
         </View>
         <View style={styles.rightBottomContainer}>
-          <ImageBackground source={bannerImage} style={styles.tournamentBannerImageWeb} resizeMode="cover">
-            <View style={styles.topArrowContainerForTournmament}>
-              <CustomTouchableOpacity
-                style={[styles.arrowContainer, { opacity: currentIndex === 0 ? 0.5 : 1 }]}
-                onPress={onPrevBanner}
-                disabled={currentIndex === 0}
-              >
-                <Icon name="chevron-left" size={12} color={colors.palette.blue04} />
-              </CustomTouchableOpacity>
-              <CustomTouchableOpacity
-                style={[styles.arrowContainer, { opacity: currentIndex === totalBanners - 1 ? 0.5 : 1 }]}
-                onPress={onNextBanner}
-                disabled={currentIndex === totalBanners - 1}
-              >
-                <Icon name="chevron-right" size={12} color={colors.palette.blue04} />
-              </CustomTouchableOpacity>
+          <ImageBackground source={bannerImage} style={styles.tournamentBannerImageWeb}>
+            <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginTop: 128, marginRight: 36 }}>
+              <PaginationDots totalBanners={totalBanners} currentIndex={currentIndex} customStyles={styles.customStyles} />
+              <View style={styles.topArrowContainerForTournmament}>
+                <CustomTouchableOpacity
+                  style={[styles.arrowContainer, { opacity: currentIndex === 0 ? 0.5 : 1 }]}
+                  onPress={onPrevBanner}
+                  disabled={currentIndex === 0}
+                >
+                  <Icon name="chevron-left" size={12} color={colors.palette.blue04} />
+                </CustomTouchableOpacity>
+                <CustomTouchableOpacity
+                  style={[styles.arrowContainer, { opacity: currentIndex === totalBanners - 1 ? 0.5 : 1 }]}
+                  onPress={onNextBanner}
+                  disabled={currentIndex === totalBanners - 1}
+                >
+                  <Icon name="chevron-right" size={12} color={colors.palette.blue04} />
+                </CustomTouchableOpacity>
+              </View>
             </View>
           </ImageBackground>
         </View>

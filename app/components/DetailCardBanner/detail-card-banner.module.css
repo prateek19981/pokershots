@@ -20,7 +20,12 @@
 
 }
 
-.BannerContent {
+.BannerContentWeb {
+    display: flex;
+    align-items: 'flex-start';
+  }
+
+  .BannerContent {
     display: flex;
     align-items: 'flex-start';
     gap: 8px;

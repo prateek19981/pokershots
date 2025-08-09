@@ -37,7 +37,7 @@ export const RegularContent: React.FC<Props> = ({
     <View
       style={[
         styles.BannerContent,
-        { $$css: true, _: classes.BannerContent },
+        { $$css: true, _: classes.BannerContentWeb },
         customBannerContent,
         isCurrentBannerSplash && { $$css: true, _: classes.megaSplashStyle }
       ]}
