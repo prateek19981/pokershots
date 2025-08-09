@@ -28,6 +28,7 @@
 .flex{
     display:flex;
     margin: 24px;
+    margin-bottom: 12px;
 }
 
 .activeFilter

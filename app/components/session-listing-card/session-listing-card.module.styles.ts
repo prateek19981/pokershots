@@ -21,7 +21,7 @@ export const styles = StyleSheet.create({
   BottomTitle: {
     fontSize: 12,
     lineHeight: 16,
-    fontWeight: '500',
+    fontWeight: '400',
     color: colors.palette.gre7A7,
     justifyContent: 'flex-start'
   },
@@ -130,8 +130,8 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   Icon: {
-    width: 20,
-    height: 20
+    width: 24,
+    height: 24
   } as ImageStyle,
 
   Value: {
