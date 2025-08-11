@@ -87,6 +87,14 @@ export const styles = StyleSheet.create({
     borderRadius: 16
   } as ViewStyle,
 
+  BannerContentContainerTournamentWeb: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    borderRadius: 16,
+    width: '100%'
+  } as ViewStyle,
+
   BannerDecoratorImage: {
     position: 'absolute',
     top: 0,
@@ -154,8 +162,6 @@ export const styles = StyleSheet.create({
     fontSize: 20,
     fontWeight: '800',
     color: colors.palette.black212,
-    flexWrap: 'wrap',
-    maxWidth: '60%', // Adjust this value based on your layout needs
     lineHeight: 28
   },
   BannerSubTitle: {
