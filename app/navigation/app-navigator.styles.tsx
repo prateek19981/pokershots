@@ -130,9 +130,8 @@ export const styles = StyleSheet.create({
     width: 110,
     height: 56,
     // position: 'relative',
-    bottom: -68,
+    bottom: -68
     // marginRight: 5
-    backgroundColor: Device.isWeb ? palette.white : undefined
   },
   lottieViewWrapper: {
     elevation: 10,

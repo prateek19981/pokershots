@@ -12,8 +12,8 @@ export const HAND_LISTING_SECTION_RIVAL_HANDS_HEADER_COLUMNS = [
     key: 'pot-value'
   },
   {
-    label: 'Game Type',
-    key: 'game-type'
+    label: 'Game Features',
+    key: 'game-features'
   },
   {
     label: 'Winners',
