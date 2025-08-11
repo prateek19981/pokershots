@@ -78,7 +78,7 @@ const MyCustomHeader = ({
   }
 
   return (
-    <View style={styles.HeaderContainer}>
+    <View style={[styles.HeaderContainer, styles.StickyHeader]}>
       <Text style={styles.HeaderTitle}>{`Sessions (${sessionCount})`}</Text>
       <CustomTouchableOpacity onPress={onPressFilterButton}>
         <View style={[styles.FilterButton, isFilterActive && styles.ActiveFilterButton]}>
@@ -222,11 +222,9 @@ export const EvChartsScreen: React.FC<IEVChart> = ({ route }) => {
   const adjustedFilters = useMemo(() => {
     const baseFilters = FILTERS
     if (filters.filterType !== 'custom' && filters.filterType !== 'monthly' && filters.filterType !== 'last_month') {
-      // Filter out the 'Custom' item if filterType is not 'custom'
       return baseFilters.filter((filter) => filter.key !== 'custom')
     }
 
-    // Return the full array if filterType is 'custom'
     return baseFilters.map((filter) =>
       filter.key === 'custom'
         ? {
@@ -242,7 +240,6 @@ export const EvChartsScreen: React.FC<IEVChart> = ({ route }) => {
   const { filterDetails, applyFilter } = useFilterStore()
 
   useEffect(() => {
-    // Change the filter details when the component loads
     if (!filters.filterType.indexOf('month')) {
       applyFilter({ custom: true })
     } else {
@@ -252,8 +249,8 @@ export const EvChartsScreen: React.FC<IEVChart> = ({ route }) => {
 
   useEffect(() => {
     const selectedFilter: any = Object.entries(filterDetails)
-      .filter(([key, value]) => value === true) // Filter key-value pairs where value is true
-      .map(([key]) => key) // Extract the keys
+      .filter(([key, value]) => value === true)
+      .map(([key]) => key)
       .join(', ')
     setFilterType(selectedFilter)
   }, [filterDetails])
@@ -279,22 +276,7 @@ export const EvChartsScreen: React.FC<IEVChart> = ({ route }) => {
     }
   }
 
-  const renderItem = ({ item }: { item: SessionData }): React.ReactElement => (
-    <View style={styles.ListComponent}>
-      {!item ? (
-        <EmptyState
-          message="No Sessions data are available"
-          subMessage="Try adjusting the date range to explore your stats"
-          emptyStateIcon="session_and_hands_empty"
-        />
-      ) : (
-        <SessionListingCard data={item} isTournament={isTournament} onItemPresss={onSessionListItemPressed(item, filters)} />
-      )}
-    </View>
-  )
-
-  const renderItemSeperator = (): React.ReactElement => <View style={styles.ItemSeperator} />
-
+  // Get original session data
   const gameSessionData = useMemo(() => {
     if (isTournament) {
       return tournamentSessionsList?.pages?.flatMap((page) => page?.records) || []
@@ -309,44 +291,66 @@ export const EvChartsScreen: React.FC<IEVChart> = ({ route }) => {
     return gameSessionsList?.pages?.[0]?.sessionCount || 0
   }, [isTournament, tournamentSessionsList, gameSessionsList])
 
-  const renderListHeaderComponents = () => (
-    <>
-      <View style={styles.container}>
-        <View style={styles.FilterContainer}>
-          <FilterButtonsNew
-            filters={adjustedFilters}
-            filterDetails={filterDetails}
-            showViewAll={false}
-            applyFilter={applyFilter}
-            filterName={GA_FILTER_NAME.PERIOD}
-            screenName={GA_SCREEN_NAMES.EV_CHART}
+  const gameSessionDataWithHeader = useMemo(() => {
+    const chartItem = {
+      id: 'chart-header',
+      type: 'chart'
+    }
+
+    const headerItem = {
+      id: 'sticky-header',
+      type: 'header',
+      sessionCount: totalSessionsCount,
+      filterCount: filterSortingDetails?.numberOfFilters?.(),
+      showFilters: filterSortingDetails.showFilters
+    }
+
+    return [chartItem, headerItem, ...gameSessionData]
+  }, [gameSessionData, totalSessionsCount, filterSortingDetails])
+
+  const renderItem = ({ item, index }) => {
+    if (item.type === 'chart') {
+      return (
+        <ProfitLossChart
+          startDate={filters.startDate}
+          endDate={filters.endDate}
+          isTournament={isTournament}
+          handsCount={handsCount}
+          sessionCount={totalSessionsCount}
+          shouldShowHandsLabel={false}
+          onHandleExpand={onClickExpanded}
+          isExpanded={false}
+          isEvChartData={true}
+          sessionEndTime={sessionEndTime}
+          isEVchartClicked={isEVchartClicked}
+          screenName={GA_SCREEN_NAMES.EV_CHART}
+          filterName={GA_FILTER_NAME.ALL_IN_EXPECTED_VALUE}
+          tooltipLabelKey="ev_chart"
+          toolTipContainerStyle={{ width: 240, maxHeight: 147, left: 80 }}
+        />
+      )
+    }
+
+    if (item.type === 'header') {
+      return <MyCustomHeader sessionCount={item.sessionCount} filterCount={item.filterCount} showFilters={item.showFilters} />
+    }
+
+    return (
+      <View style={styles.ListComponent}>
+        {!item ? (
+          <EmptyState
+            message="No Sessions data are available"
+            subMessage="Try adjusting the date range to explore your stats"
+            emptyStateIcon="session_and_hands_empty"
           />
-        </View>
+        ) : (
+          <SessionListingCard data={item} isTournament={isTournament} onItemPresss={onSessionListItemPressed(item, filters)} />
+        )}
       </View>
-      <ProfitLossChart
-        startDate={filters.startDate}
-        endDate={filters.endDate}
-        isTournament={isTournament}
-        handsCount={handsCount}
-        sessionCount={totalSessionsCount}
-        shouldShowHandsLabel={false}
-        onHandleExpand={onClickExpanded}
-        isExpanded={false}
-        isEvChartData={true}
-        sessionEndTime={sessionEndTime}
-        isEVchartClicked={isEVchartClicked}
-        screenName={GA_SCREEN_NAMES.EV_CHART}
-        filterName={GA_FILTER_NAME.ALL_IN_EXPECTED_VALUE}
-        tooltipLabelKey="ev_chart"
-        toolTipContainerStyle={{ width: 240, maxHeight: 147, left: 80 }}
-      />
-      <MyCustomHeader
-        sessionCount={totalSessionsCount}
-        filterCount={filterSortingDetails?.numberOfFilters?.()}
-        showFilters={filterSortingDetails.showFilters}
-      />
-    </>
-  )
+    )
+  }
+
+  const renderItemSeperator = (): React.ReactElement => <View style={styles.ItemSeperator} />
 
   const renderFooterComponent = useCallback(() => {
     if (isSessionsLoading || isTournamentSessionsLoading) {
@@ -355,19 +359,45 @@ export const EvChartsScreen: React.FC<IEVChart> = ({ route }) => {
     if ((!isSessionsLoading && hasNextPage) || (!isTournamentSessionsLoading && hasNextTournamentPage)) return <ListShimmerCardLoader />
   }, [hasNextPage, hasNextTournamentPage, isSessionsLoading, isTournamentSessionsLoading])
 
-  if (gameSessionData) {
+  if (gameSessionDataWithHeader) {
     return (
       <View style={styles.mainContainer}>
         <ScreenHeader title={'EV Chart'} />
+        <Shadow
+          distance={26}
+          startColor={colors.palette.gray00}
+          finalColor={colors.palette.white00}
+          offset={[20, -15]}
+          radius={8}
+          style={styles.Width}
+        >
+          <View style={styles.FilterContainer}>
+            <FilterButtonsNew
+              filters={adjustedFilters}
+              filterDetails={filterDetails}
+              showViewAll={false}
+              applyFilter={applyFilter}
+              filterName={GA_FILTER_NAME.PERIOD}
+              screenName={GA_SCREEN_NAMES.EV_CHART}
+            />
+          </View>
+        </Shadow>
+
         <FlatList
-          data={gameSessionData}
+          data={gameSessionDataWithHeader}
           renderItem={renderItem}
-          keyExtractor={(_, index) => index.toString()}
-          ItemSeparatorComponent={renderItemSeperator}
+          keyExtractor={(item, index) => item.id || index.toString()}
+          ItemSeparatorComponent={({ leadingItem }) => {
+            if (leadingItem?.type === 'chart' || leadingItem?.type === 'header') {
+              return null
+            }
+            return renderItemSeperator()
+          }}
           onEndReached={onEndReachedHandListing}
           contentContainerStyle={styles.FlatListContainer}
           onEndReachedThreshold={0.5}
           nestedScrollEnabled={true}
+          stickyHeaderIndices={[1]}
           ListEmptyComponent={
             isLoading ? (
               <ListShimmerCardLoader />
@@ -381,9 +411,9 @@ export const EvChartsScreen: React.FC<IEVChart> = ({ route }) => {
               </View>
             )
           }
-          ListHeaderComponent={renderListHeaderComponents}
           ListFooterComponent={renderFooterComponent}
         />
+
         <SortingFilterModal
           isVisible={filterSortingDetails.isVisible}
           filterDetails={filterSortingDetails}
