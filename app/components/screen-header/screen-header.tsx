@@ -62,9 +62,7 @@ const HeaderLeftComponent = (props: any) => {
     isHomeComponent = false,
     showBackButton = true
   } = props
-
   const navigation = useNavigation()
-
   const shouldShowBackButton = isBackButtonEnable && showBackButton
 
   const backNavigation = () => {

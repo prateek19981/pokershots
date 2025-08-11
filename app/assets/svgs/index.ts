@@ -52,6 +52,11 @@ import CancelIcon2 from './CancelIcon2.svg.tsx'
 import SessionsPlayed from './sessions-played-icon.svg.tsx'
 import RankConstant from './rank-constant-icon.svg.tsx'
 import GuideIcon from './guide-icon.svg.tsx'
+import SendIcon from './send-icon.svg.tsx'
+import HistoryChatQuestion from './history-chat-question.svg.tsx'
+import HistoryHandAnalysis from './history-hand-analysis.svg.tsx'
+import SenseiHistory from './sensei-history.svg.tsx'
+import ScrollToTop from './scroll-top-icon.svg.tsx'
 
 export const SVGS = {
   HeaderBackIcon,
@@ -107,5 +112,10 @@ export const SVGS = {
   CancelIcon2,
   SessionsPlayed,
   RankConstant,
-  GuideIcon
+  GuideIcon,
+  SendIcon,
+  HistoryChatQuestion,
+  HistoryHandAnalysis,
+  SenseiHistory,
+  ScrollToTop
 }

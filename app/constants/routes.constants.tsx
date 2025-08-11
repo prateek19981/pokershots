@@ -96,6 +96,12 @@ export const ScreensMap = {
     route: '/ask-baazi-screen',
     component: Screens.AskBaaziScreen
   },
+  AskBaaziHistoryScreen: {
+    name: 'AskBaaziHistoryScreen',
+    label: 'Ask Baazi History Screen',
+    route: '/ask-baazi-history',
+    component: Screens.AskBaaziHistory
+  },
   HandInfoScreen: {
     name: 'HandInfoScreen',
     label: 'Hand Info',
@@ -139,6 +145,7 @@ const createWebRoutes = () => ({
     [ScreensMap.SessionDetails.name]: ScreensMap.SessionDetails.route,
     [ScreensMap.GameCareerMobile.name]: ScreensMap.GameCareerMobile.route,
     [ScreensMap.AskBaaziScreen.name]: ScreensMap.AskBaaziScreen.route,
+    [ScreensMap.AskBaaziHistoryScreen.name]: ScreensMap.AskBaaziHistoryScreen.route,
     [ScreensMap.HandInfoScreen.name]: ScreensMap.HandInfoScreen.route,
     [ScreensMap.OddsCalculator.name]: ScreensMap.OddsCalculator.route,
     [ScreensMap.AnalyseTaggedHandsScreen.name]: ScreensMap.AnalyseTaggedHandsScreen.route

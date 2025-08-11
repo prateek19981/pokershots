@@ -1,8 +1,10 @@
 import axios from 'axios'
 import { SENDER_TYPE, CHAT_TYPE } from '../constants'
-import { AppConfig } from '@poker-shots/services'
+import { ApiService, AppConfig } from '@poker-shots/services'
 import { coreEnv } from '../../../config/env.prod.ts'
 import { useChatbotHandHistoryModalStore } from '../../../store/chatbot-store.ts'
+import { config } from '@poker-shots/config'
+import { useSenseiHistoryStore } from '../../../store/sensei-history-store.ts'
 
 const getChatDataSource = (shouldUseParentData, selectedItemDetails, data) => {
   if (shouldUseParentData) {
@@ -61,23 +63,42 @@ export const generateMessagesToAdd = async ({
 }): Promise<any[]> => {
   if (apiUrl || !selectedItemDetails || !selectedItemDetails.answer) {
     const urlToCall = apiUrl || selectedItemDetails?.onSelectionProps?.next_url
-    const params = getUpdatedParams(selectedItemDetails, initialParamsToPass, selectedGameType)
+    const params =
+      urlToCall === '/v1/ask-baazi/chat-request'
+        ? initialParamsToPass
+        : getUpdatedParams(selectedItemDetails, initialParamsToPass, selectedGameType)
 
-    const { data: apiResponse } = await axios.get(`${coreEnv.API_BASE_URL}${urlToCall}`, {
-      headers: {
-        Authorization: `Bearer ${accessToken}`
-      },
-      params: params
-    })
+    const { data: apiResponse } =
+      urlToCall === '/v1/ask-baazi/chat-request'
+        ? await axios.post(
+            `${urlToCall}`,
+            {
+              message: initialParamsToPass.message,
+              user_id: initialParamsToPass.user_id
+            },
+            {
+              headers: {
+                Authorization: `Bearer ${accessToken}`
+              },
+              baseURL: config.API_BASE_URL
+            }
+          )
+        : await axios.get(`${coreEnv.API_BASE_URL}${urlToCall}`, {
+            headers: {
+              Authorization: `Bearer ${accessToken}`
+            },
+            params: params
+          })
 
     let streamedDataMessage
     if (streamingMessage && streamingMessage.length > 0) {
       streamedDataMessage = { data: streamingMessage.join(''), sender: SENDER_TYPE.bot, type: CHAT_TYPE.MARK_DOWN_TEXT }
     }
 
-    const selectedProps = selectedItemDetails?.onSelectionProps?.next_url
-      ? createChatData(selectedItemDetails?.onSelectionProps, SENDER_TYPE.user, selectedItemDetails)
-      : null
+    const selectedProps =
+      selectedItemDetails?.onSelectionProps?.next_url || urlToCall === '/v1/ask-baazi/chat-request'
+        ? createChatData(selectedItemDetails?.onSelectionProps, SENDER_TYPE.user, selectedItemDetails)
+        : null
 
     if (apiResponse?.response?.data?.next_url === '/v2/sensei/analyze-tag-hands') {
       const nextProps = apiResponse?.response?.data?.records?.map((record) => record)
@@ -104,7 +125,6 @@ export const generateMessagesToAdd = async ({
     if (streamedDataMessage) {
       return [streamedDataMessage, selectedProps, { ...chatMessage }]
     }
-
     return selectedProps ? [selectedProps, { ...chatMessage }] : [chatMessage]
   } else {
     let streamedDataMessage

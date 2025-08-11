@@ -1,8 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { Centrifuge, Subscription } from 'centrifuge'
 import { WEBSOCKET_URL } from '@poker-shots/constants'
-import { getIsWeb } from '@poker-shots/utils'
-import { ApiService } from '@baazi-games/js-api-services'
+import { getToken } from '@poker-shots/utils'
 
 // Define the return type for our custom hook
 interface UseWebSocketReturn {
@@ -10,6 +9,7 @@ interface UseWebSocketReturn {
   isConnected: boolean
   setMessages: React.Dispatch<React.SetStateAction<string[]>>
   isLoadingMessages: boolean
+  isStreaming: boolean
 }
 
 /**
@@ -20,15 +20,17 @@ interface UseWebSocketReturn {
 export const useWebSocket = (userId = ''): UseWebSocketReturn => {
   const [messages, setMessages] = useState<string[]>([])
   const msgRef = useRef('')
+  const [isStreaming, setIsStreaming] = useState<boolean>(false)
   const [isConnected, setIsConnected] = useState<boolean>(false)
   const centrifugeClientRef = useRef<Centrifuge | null>(null)
+  const streamingTimeoutRef = useRef<NodeJS.Timeout | null>(null)
   const subscriptionRef = useRef<Subscription | null>(null)
   const timeoutRef = useRef<NodeJS.Timeout | null>(null)
   const [isLoadingMessages, setIsLoadingMessages] = useState(true)
   const channelRef = useRef<string>('')
   const connectionAttemptInProgressRef = useRef<boolean>(false)
-  const token = getIsWeb() ? localStorage.getItem('authToken') : ApiService.getInstance().getAuthToken().split(' ')[1]
-
+  const token =
+    'eyJhbGciOiJSUzI1NiIsImtpZCI6IjJiN2JhZmIyZjEwY2FlMmIxZjA3ZjM4MTZjNTQyMmJlY2NhNWMyMjMiLCJ0eXAiOiJKV1QifQ.eyJuYW1lIjoiU2hyZXlhbTk4IiwiY3N0X3VpZCI6IjgwNDQwMiIsImNzdF9wYXJ0bmVyX2lkIjoxMDAwMSwiY3N0X3NmIjo0LCJjc3RfYXV0aF90eXBlIjoibG9naW4iLCJjc3RfZF9pZCI6IjU3NjQwOHAxNzM0NDI0NzI5NDgzIiwiY3N0X3VuYW1lIjoiU2hyZXlhbTk4IiwiaXNzIjoiaHR0cHM6Ly9zZWN1cmV0b2tlbi5nb29nbGUuY29tL3Bva2VyYmFhemktMjlmNmIiLCJhdWQiOiJwb2tlcmJhYXppLTI5ZjZiIiwiYXV0aF90aW1lIjoxNzM0NDI0NzM0LCJ1c2VyX2lkIjoiODA0NDAyIiwic3ViIjoiODA0NDAyIiwiaWF0IjoxNzU0OTQ4OTk4LCJleHAiOjE3NTQ5NTI1OTgsImVtYWlsIjoidHlhZ2lzaHJpeWFtOTlAZ21haWwuY29tIiwiZW1haWxfdmVyaWZpZWQiOnRydWUsInBob25lX251bWJlciI6Iis5MTczNzI5MzAwNjQiLCJmaXJlYmFzZSI6eyJpZGVudGl0aWVzIjp7ImVtYWlsIjpbInR5YWdpc2hyaXlhbTk5QGdtYWlsLmNvbSJdLCJwaG9uZSI6WyIrOTE3MzcyOTMwMDY0Il19LCJzaWduX2luX3Byb3ZpZGVyIjoiY3VzdG9tIn19.BInluGj6sGvR20DkvYDTGIseJ7DrMLiL-ExzlMQXsEgUgDwvCh9UgT-jFcYn9w6WRaJXicim89zoIF2NV3BUg_HdYMDFHY26q4Z3i903WWbD4GYNrvvfhmJ0ZYRR3pO4VKh-XIOWnOs_3ko_gs1QXctns705Hil9OAbfP_DSCu2OgHFv6I5CCrHr7Gk7sXqXyFaeyBiyzldlnJFtSjYdGcPlaHZNGcSO0i3u5xmaRTBiSYokJ1E8mvUzhBe1vzbGsRWe6Ka6RNxXTRJ-rN83W9XdQCOahu45oz9cHXJ8WL5tz6ULE9jdelRKLQDc9ArF-uqBB143XLilLIRbg8isAQ'
   // Set the channel reference when userId changes
   useEffect(() => {
     if (userId) {
@@ -55,7 +57,16 @@ export const useWebSocket = (userId = ''): UseWebSocketReturn => {
 
       subscription.on('publication', (ctx) => {
         if (ctx.data?.content) {
+          setIsStreaming(true)
           msgRef.current += ctx.data.content
+
+          // Clear old timeout and set a new one to detect streaming end
+          if (streamingTimeoutRef.current) {
+            clearTimeout(streamingTimeoutRef.current)
+          }
+          streamingTimeoutRef.current = setTimeout(() => {
+            setIsStreaming(false)
+          }, 1000) // adjust the delay if needed
 
           setTimeout(() => {
             const msg = msgRef.current
@@ -121,6 +132,7 @@ export const useWebSocket = (userId = ''): UseWebSocketReturn => {
     messages,
     isConnected,
     setMessages,
-    isLoadingMessages
+    isLoadingMessages,
+    isStreaming
   }
 }

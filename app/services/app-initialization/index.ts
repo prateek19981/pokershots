@@ -41,13 +41,31 @@ export const AppConfig: AppConfigType = {
   partnerName: '',
   extraConfig: {},
   showBackButton: false,
-  async init({ initApi = true, Logger, ErrorHandler, CustomImage, userId, partnerName, extraConfig, authToken = '', onMessage, showBackButton = true}) {
+  async init({
+    initApi = true,
+    Logger,
+    ErrorHandler,
+    CustomImage,
+    userId,
+    partnerName,
+    extraConfig,
+    authToken = '',
+    onMessage,
+    showBackButton = true
+  }) {
     if (initApi) {
       const token = authToken || API_TOKEN
       ApiService.getInstance(token).init({
         // For API calls pass the token in getInstance method
         commonRequestParams: {},
-        getDecodedToken: async () => ({
+        /*************  ✨ Windsurf Command ⭐  *************/
+        /**
+         * Decodes the token to get the issued at time and expiration time.
+         * The `issuedAtTime` is the time at which the token was issued and the
+         * `expirationTime` is the time at which the token will expire.
+         * @returns An object with `issuedAtTime` and `expirationTime`.
+         */
+        /*******  a419eb01-f46e-40d6-b163-0cef5d8224df  *******/ getDecodedToken: async () => ({
           issuedAtTime: Date.now(),
           expirationTime: (await Date.now()) + REFRESH_TOKEN_TIME
         }),
@@ -75,7 +93,7 @@ export const AppConfig: AppConfigType = {
     if (onMessage) {
       this.onMessage = onMessage
     }
-    if (showBackButton){
+    if (showBackButton) {
       this.showBackButton = showBackButton
     }
     return await Font.loadAsync({

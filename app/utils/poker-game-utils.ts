@@ -113,3 +113,23 @@ export const transformCardMapping = (cards: string[]): CardType[] => {
 
   return transformedCards
 }
+
+export const transformHandData = (item: any) => ({
+  handId: item?.hand_id || '',
+  sessionId: item?.session_id || '',
+  startDateTime: item?.hand_start_time || '',
+  playerCards: transformCardMapping(item?.player_cards) || [],
+  tableCards: transformCardMapping(item?.community_cards) || [],
+  tableRitCards: transformCardMapping(item?.community_cards_rit) || [],
+  doubleBoardCards: transformCardMapping(item?.community_cards_doubleboard) || [],
+  winLoss: item?.profit_loss || 0,
+  bigBlind: item?.big_blind || 0,
+  smallBlind: item?.small_blind || 0,
+  splashAmount: item?.splash_drop_amount || 0,
+  megaSplashDropped: item?.is_mega_splash || false,
+  bombAnte: item?.ante || 0,
+  isBombPot: item?.is_bompot || false,
+  isHandTagged: item?.is_hand_tagged || false,
+  profit_loss_bb: item?.profit_loss_bb || 0,
+  onSelectionProps: item?.onSelectionProps
+})

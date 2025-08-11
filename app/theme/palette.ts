@@ -212,6 +212,7 @@ export const palette = {
   whiteE8: '#FFF5E8',
   whiteT04: 'rgba(255, 255, 255, 0.04)',
   whiteT08: 'rgba(255, 255, 255, 0.08)',
+  whiteT12: 'rgba(255, 255, 255, 0.12)',
   whiteT56: 'rgba(255, 255, 255, 0.56)',
   whiteF5F: '#F5F5F5',
   whiteE6F: '#E6F3FE',

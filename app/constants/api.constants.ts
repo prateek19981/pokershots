@@ -42,7 +42,8 @@ export const API_PATH = {
   GET_ODDS: '/tools/v1/poker-odds',
   GET_ANALYZED_TAGGED_HANDS_FILTERS: 'v2/analyze-tag-hands/filters',
   GET_ANALYZED_TAGGED_HANDS: 'v3/analyze-tag-hands',
-  GET_STREAM_DATA: '/v2/ask-baazi/stream-request'
+  GET_STREAM_DATA: '/v2/ask-baazi/stream-request',
+  GET_SENSEI_HISTORY: '/v1/ask-baazi/chat-history'
 }
 
 // Axios config
