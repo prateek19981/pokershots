@@ -4,9 +4,10 @@ import { styles } from '../detail-card-banner.style'
 import { PaginationDots } from './PaginationDots.web'
 import { colors } from '@poker-shots/theme'
 import classes from '../detail-card-banner.module.css'
-import { CustomImage, CustomImageSource } from '../../custom-image'
+import { CustomImageSource } from '../../custom-image'
 import { CustomTouchableOpacity } from '../../custom-touchable-opacity'
 import { Icon } from '@rneui/base'
+import { getUpdatedSubTitle } from '../detail-card-banner.helper'
 
 interface Props {
   bannerTitle?: string
@@ -33,11 +34,11 @@ export const TournamentContent: React.FC<Props> = ({
   onPrevBanner,
   onNextBanner
 }) => (
-  <View style={[styles.BannerContentContainer, { $$css: true, _: classes.BannerContentContainerTournament }]}>
-    <View style={[styles.BannerContentWeb, { $$css: true, _: classes.BannerContentWeb }]}>
+  <View style={[styles.BannerContentContainerTournamentWeb, { $$css: true, _: classes.BannerContentContainerTournament }]}>
+    <View style={[styles.BannerContentWeb, { $$css: true, _: classes.BannerContentTournamentWeb }]}>
       <View style={{ marginTop: 12 }}>
         <Text style={styles.BestRankLabel}>{bannerTitle}</Text>
-        <Text style={styles.tournamentBannerTitle}>{tournamentSubTitle}</Text>
+        <Text style={styles.tournamentBannerTitle}>{getUpdatedSubTitle(tournamentSubTitle)}</Text>
       </View>
       <View style={styles.bottomContainer}>
         <View style={styles.leftBottomContainer}>

@@ -4,3 +4,10 @@ export const truncateString = (input) => {
 }
 
 export const shouldRenderPaginationDots = (total: number) => total > 1
+
+export const getUpdatedSubTitle = (subTitle) => {
+  if (subTitle.length > 30) {
+    return subTitle.slice(0, 28) + '..'
+  }
+  return subTitle
+}

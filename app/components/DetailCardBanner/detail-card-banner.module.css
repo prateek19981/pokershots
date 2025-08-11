@@ -25,6 +25,12 @@
     align-items: 'flex-start';
   }
 
+  .BannerContentTournamentWeb {
+    display: flex;
+    align-items: 'flex-start';
+    width: 100%;
+  }
+
   .BannerContent {
     display: flex;
     align-items: 'flex-start';
