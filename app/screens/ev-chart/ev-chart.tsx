@@ -129,6 +129,10 @@ export const EvChartsScreen: React.FC<IEVChart> = ({ route }) => {
   const sessionEndTime = playerData?.sessionEndTime
   const [isExpanded, setIsExpanded] = useState(false)
   const [isEVchartClicked, setIsEVchartClicked] = useState(false)
+  const SHADOW_OFFSET_X = 20
+  const SHADOW_OFFSET_Y = -15
+  const SHADOW_RADIUS = 8
+  const SHADOW_DISTANCE = 26
 
   const onClickShrink = (data) => {
     setIsEVchartClicked(data)
@@ -248,10 +252,15 @@ export const EvChartsScreen: React.FC<IEVChart> = ({ route }) => {
   }, [applyFilter])
 
   useEffect(() => {
-    const selectedFilter: any = Object.entries(filterDetails)
-      .filter(([key, value]) => value === true)
-      .map(([key]) => key)
+    const selectedFilter = Object.entries(filterDetails)
+      .reduce((acc: any, [key, value]) => {
+        if (value === true) {
+          acc.push(key)
+        }
+        return acc
+      }, [])
       .join(', ')
+
     setFilterType(selectedFilter)
   }, [filterDetails])
 
@@ -267,6 +276,32 @@ export const EvChartsScreen: React.FC<IEVChart> = ({ route }) => {
     },
     []
   )
+  const keyExtractor = (item, index) => item?.id || index.toString()
+  const renderItemSeparator = ({ leadingItem }) => {
+    if (
+      leadingItem?.type === 'chart' ||
+      leadingItem?.type === 'header' ||
+      leadingItem?.type === 'loading' ||
+      leadingItem?.type === 'empty'
+    ) {
+      return null
+    }
+  }
+  const renderEmptyComponent = useMemo(() => {
+    if (isLoading) {
+      return <ListShimmerCardLoader />
+    }
+
+    return (
+      <View style={styles.EmptyListContainer}>
+        <EmptyState
+          message="No Sessions datassssss are available"
+          subMessage="Try adjusting the date range to explore your stats"
+          emptyStateIcon="session_and_hands_empty"
+        />
+      </View>
+    )
+  }, [isLoading])
 
   const onEndReachedHandListing = () => {
     if (isTournament && hasNextTournamentPage && !isTournamentSessionsLoading) {
@@ -296,20 +331,32 @@ export const EvChartsScreen: React.FC<IEVChart> = ({ route }) => {
       id: 'chart-header',
       type: 'chart'
     }
+    const { showFilters, numberOfFilters } = filterSortingDetails
 
     const headerItem = {
       id: 'sticky-header',
       type: 'header',
       sessionCount: totalSessionsCount,
-      filterCount: filterSortingDetails?.numberOfFilters?.(),
-      showFilters: filterSortingDetails.showFilters
+      filterCount: numberOfFilters?.(),
+      showFilters
     }
 
     return [chartItem, headerItem, ...gameSessionData]
   }, [gameSessionData, totalSessionsCount, filterSortingDetails])
 
   const renderItem = ({ item, index }) => {
-    if (item.type === 'chart') {
+    if (!item) {
+      return (
+        <View style={styles.ListComponent}>
+          <EmptyState
+            message="No Sessions data are available"
+            subMessage="Try adjusting the date range to explore your stats"
+            emptyStateIcon="session_and_hands_empty"
+          />
+        </View>
+      )
+    }
+    if (item?.type === 'chart') {
       return (
         <ProfitLossChart
           startDate={filters.startDate}
@@ -326,26 +373,19 @@ export const EvChartsScreen: React.FC<IEVChart> = ({ route }) => {
           screenName={GA_SCREEN_NAMES.EV_CHART}
           filterName={GA_FILTER_NAME.ALL_IN_EXPECTED_VALUE}
           tooltipLabelKey="ev_chart"
-          toolTipContainerStyle={{ width: 240, maxHeight: 147, left: 80 }}
+          toolTipContainerStyle={styles.tooltipContainerMobile}
         />
       )
     }
+    const { sessionCount, filterCount, showFilters } = item
 
-    if (item.type === 'header') {
-      return <MyCustomHeader sessionCount={item.sessionCount} filterCount={item.filterCount} showFilters={item.showFilters} />
+    if (item?.type === 'header') {
+      return <MyCustomHeader sessionCount={sessionCount} filterCount={filterCount} showFilters={showFilters} />
     }
 
     return (
       <View style={styles.ListComponent}>
-        {!item ? (
-          <EmptyState
-            message="No Sessions data are available"
-            subMessage="Try adjusting the date range to explore your stats"
-            emptyStateIcon="session_and_hands_empty"
-          />
-        ) : (
-          <SessionListingCard data={item} isTournament={isTournament} onItemPresss={onSessionListItemPressed(item, filters)} />
-        )}
+        <SessionListingCard data={item} isTournament={isTournament} onItemPresss={onSessionListItemPressed(item, filters)} />
       </View>
     )
   }
@@ -364,11 +404,11 @@ export const EvChartsScreen: React.FC<IEVChart> = ({ route }) => {
       <View style={styles.mainContainer}>
         <ScreenHeader title={'EV Chart'} />
         <Shadow
-          distance={26}
+          distance={SHADOW_DISTANCE}
           startColor={colors.palette.gray00}
           finalColor={colors.palette.white00}
-          offset={[20, -15]}
-          radius={8}
+          offset={[SHADOW_OFFSET_X, SHADOW_OFFSET_Y]}
+          radius={SHADOW_RADIUS}
           style={styles.Width}
         >
           <View style={styles.FilterContainer}>
@@ -386,31 +426,14 @@ export const EvChartsScreen: React.FC<IEVChart> = ({ route }) => {
         <FlatList
           data={gameSessionDataWithHeader}
           renderItem={renderItem}
-          keyExtractor={(item, index) => item.id || index.toString()}
-          ItemSeparatorComponent={({ leadingItem }) => {
-            if (leadingItem?.type === 'chart' || leadingItem?.type === 'header') {
-              return null
-            }
-            return renderItemSeperator()
-          }}
+          keyExtractor={keyExtractor}
+          ItemSeparatorComponent={renderItemSeparator}
           onEndReached={onEndReachedHandListing}
           contentContainerStyle={styles.FlatListContainer}
           onEndReachedThreshold={0.5}
           nestedScrollEnabled={true}
           stickyHeaderIndices={[1]}
-          ListEmptyComponent={
-            isLoading ? (
-              <ListShimmerCardLoader />
-            ) : (
-              <View style={styles.EmptyListContainer}>
-                <EmptyState
-                  message="No Sessions data are available"
-                  subMessage="Try adjusting the date range to explore your stats"
-                  emptyStateIcon="session_and_hands_empty"
-                />
-              </View>
-            )
-          }
+          ListEmptyComponent={renderEmptyComponent}
           ListFooterComponent={renderFooterComponent}
         />
 

@@ -223,6 +223,12 @@ export const styles = StyleSheet.create({
   StickyHeader: {
     backgroundColor: colors.palette.white
   },
+  tooltipContainerMobile: {
+    width: 240,
+    maxHeight: 147,
+    left: 80
+
+  },
   BorderStyle: {
     width: '100%',
     borderWidth: 0.5,
