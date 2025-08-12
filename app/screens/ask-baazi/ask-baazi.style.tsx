@@ -13,6 +13,12 @@ export const styles = StyleSheet.create({
     paddingBottom: 24
   },
 
+  ModalContainer: {
+    flex: 1,
+    backgroundColor: colors.palette.white,
+    justifyContent: 'flex-end'
+  },
+
   background: {
     width: '100%',
     minHeight: CONTAINER_HEIGHT,
@@ -140,6 +146,18 @@ export const styles = StyleSheet.create({
     right: getIsWeb() ? 0 : 16, // Position from right instead of left for better responsiveness
     zIndex: 1 // Ensure it renders above the background
   },
+  SenseiHistoryButton: {
+    flexDirection: 'row',
+    justifyContent: 'center',
+    alignItems: 'center',
+    gap: 4,
+    paddingHorizontal: 8,
+    paddingVertical: 4,
+    borderRadius: 16
+  },
+  SenseiHistoryButtonText: {
+    color: colors.palette.white
+  },
   lottieIcon: {
     width: 100,
     height: 100,
@@ -154,5 +172,23 @@ export const styles = StyleSheet.create({
     height: '150%',
     justifyContent: 'center',
     alignItems: 'center'
+  },
+  ScrollToTopContainer: {
+    position: 'absolute',
+    bottom: Device.isWeb ? 85 : 120,
+    left: 0,
+    right: 0,
+    borderRadius: 24,
+    zIndex: 100,
+    alignItems: 'center'
+  },
+  ScrollToTop: {
+    flexDirection: 'row',
+    justifyContent: 'center',
+    alignItems: 'center',
+    backgroundColor: colors.palette.blue04,
+    height: 35,
+    width: 35,
+    borderRadius: 50
   }
 })

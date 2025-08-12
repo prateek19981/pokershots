@@ -23,6 +23,8 @@ import { createGAEvent, GA_EVENT_NAMES } from '../utils/ga-events'
 import PlatformLottieView from '../components/platform-aware-lottie/PlatformLottie'
 import { createNavigationContainerRef } from '@react-navigation/native'
 import { fetchUserData, getTokenExpiryTime } from './app-navigator.helpers'
+import { AskBaaziHistory } from '@poker-shots/screens'
+import { useSenseiHistoryStore } from '../store/sensei-history-store'
 
 // Bottom Tab Navigator
 const Tab = createBottomTabNavigator()
@@ -161,7 +163,6 @@ const TabNavigator = (props) => {
   }, [navigation])
 
   const shouldShowSensai = currentTab === 'PokerShotHome' || currentTab === 'More'
-
   const isRedirectedFromFooter = !showBackButton
 
   return (
@@ -315,6 +316,11 @@ export const getPokerShotStack = (PokerStack, screenNameRef = { current: '' }, s
         component={ScreensMap.AskBaaziScreen.component}
         initialParams={{ screenNameRef }}
       />
+      <PokerStack.Screen
+        name={ScreensMap.AskBaaziHistoryScreen.name}
+        component={ScreensMap.AskBaaziHistoryScreen.component}
+        initialParams={{ screenNameRef }}
+      />
       <PokerStack.Screen name={ScreensMap.OddsCalculator.name} component={ScreensMap.OddsCalculator.component} />
       <PokerStack.Screen name={ScreensMap.FullScreenChart.name} component={ScreensMap.FullScreenChart.component} />
     </>
@@ -331,6 +337,7 @@ export const AppNavigator = ({
 }) => {
   const navigation = useNavigation()
   const { showChatbot, setShowChatbot } = useChatbotStore()
+  const { openDesktopSensei } = useSenseiHistoryStore()
   const [screenName, setScreenName] = useState('')
 
   useEffect(() => {
@@ -357,7 +364,7 @@ export const AppNavigator = ({
 
         {Device.isWeb && showChatbot && (
           <View style={styles.Chatbot}>
-            <AskBaaziScreen setShowChatbot={setShowChatbot} screenNameRef={screenNameRef} />
+            {openDesktopSensei ? <AskBaaziHistory /> : <AskBaaziScreen setShowChatbot={setShowChatbot} screenNameRef={screenNameRef} />}
           </View>
         )}
 

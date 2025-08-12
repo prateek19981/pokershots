@@ -1,11 +1,8 @@
-import { useCallback, useState, useRef } from 'react'
+import { useCallback, useState } from 'react'
 import { CHAT_TYPE, SENDER_TYPE } from '../constants'
-import { createChatData } from '../helpers/askBaazi.helpers'
-import axios from 'axios'
-import { getIsWeb } from '@poker-shots/utils'
+import { getToken } from '@poker-shots/utils'
 
 import { generateMessagesToAdd } from '../helpers/askBaazi.helpers.ts'
-import { ApiService } from '@baazi-games/js-api-services'
 
 type Message = {
   data?: any
@@ -18,8 +15,7 @@ type Message = {
 // handles processing of chat before and after sending / receiving from seerver
 export const useChatComs = () => {
   const [messages, setMessages] = useState<Message[]>([])
-
-  const token = getIsWeb() ? localStorage.getItem('authToken') : ApiService.getInstance().getAuthToken().split(' ')[1]
+  const token = getToken()
 
   const handleSend = async ({
     apiUrl = '',
@@ -32,7 +28,6 @@ export const useChatComs = () => {
     setShowChatbotHandHistoryModal,
     selectedGameType
   }) => {
-
     const messagesToAdd = await generateMessagesToAdd({
       apiUrl,
       selectedItemDetails,

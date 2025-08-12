@@ -8,11 +8,10 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   HomeTrayList: {
-    marginTop: 352
+    marginTop: Device.isWeb ? 20 : 200
   },
 
-  TopContainer: {
-  },
+  TopContainer: {},
 
   Container: {
     backgroundColor: colors.palette.white,

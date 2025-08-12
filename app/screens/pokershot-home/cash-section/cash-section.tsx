@@ -76,6 +76,7 @@ const CashComponentSectionComponent = (props: CashComponentSectionComponentProps
   } = usePokerShotSummaryFilter({ defaultSelection: getLastWeekSelection(filters.filterType), type: isTournament ? 'TOUR' : 'CASH' })
   const { selectedTab } = usePokerShotHomeStore()
 
+  // Refetch data when tab changes by resetting filters to default
   useEffect(() => {
     setFilterType(DEFAULT_SECTION)
     lastSectionSetFilterType(getLastWeekSelection(DEFAULT_SECTION))

@@ -193,7 +193,7 @@ export const styles = StyleSheet.create({
   HeaderContainer: {
     flexDirection: 'row',
     gap: 8,
-    paddingHorizontal: 6,
+    paddingHorizontal: 16,
     paddingVertical: 8,
     borderRadius: 16,
     backgroundColor: colors.palette.greyF2

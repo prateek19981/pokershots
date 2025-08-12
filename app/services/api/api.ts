@@ -35,6 +35,7 @@ import { GetAnalyzedTaggedHandsFilters } from '../api-invokes/get-analyzed-tagge
 import { GetAnalyzedTaggedHands } from '../api-invokes/get-analyzed-tagged-hands'
 import { GetProfitLossTournaments } from '../api-invokes/get-profit-loss-tournaments'
 import { GetBottomSheetAnalyzedHandsList } from '../api-invokes/get-bottom-sheet-hands-list'
+import { GetSenseiHistory } from '../api-invokes/get-sensei-history'
 
 /**
  * Manages all requests to the API.
@@ -178,5 +179,9 @@ export class Api {
 
   static getBottomSheetAnalyzedHandsList(payload): Promise<APIResult> {
     return new GetBottomSheetAnalyzedHandsList().invoke(payload)
+  }
+
+  static getSenseiHistory(payload): Promise<APIResult> {
+    return new GetSenseiHistory().invoke(payload)
   }
 }

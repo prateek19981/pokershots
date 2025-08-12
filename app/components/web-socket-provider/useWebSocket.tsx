@@ -1,8 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { Centrifuge, Subscription } from 'centrifuge'
 import { WEBSOCKET_URL } from '@poker-shots/constants'
-import { getIsWeb } from '@poker-shots/utils'
-import { ApiService } from '@baazi-games/js-api-services'
+import { getToken } from '@poker-shots/utils'
 
 // Define the return type for our custom hook
 interface UseWebSocketReturn {
@@ -10,6 +9,7 @@ interface UseWebSocketReturn {
   isConnected: boolean
   setMessages: React.Dispatch<React.SetStateAction<string[]>>
   isLoadingMessages: boolean
+  isStreaming: boolean
 }
 
 /**
@@ -20,15 +20,16 @@ interface UseWebSocketReturn {
 export const useWebSocket = (userId = ''): UseWebSocketReturn => {
   const [messages, setMessages] = useState<string[]>([])
   const msgRef = useRef('')
+  const [isStreaming, setIsStreaming] = useState<boolean>(false)
   const [isConnected, setIsConnected] = useState<boolean>(false)
   const centrifugeClientRef = useRef<Centrifuge | null>(null)
+  const streamingTimeoutRef = useRef<NodeJS.Timeout | null>(null)
   const subscriptionRef = useRef<Subscription | null>(null)
   const timeoutRef = useRef<NodeJS.Timeout | null>(null)
   const [isLoadingMessages, setIsLoadingMessages] = useState(true)
   const channelRef = useRef<string>('')
   const connectionAttemptInProgressRef = useRef<boolean>(false)
-  const token = getIsWeb() ? localStorage.getItem('authToken') : ApiService.getInstance().getAuthToken().split(' ')[1]
-
+  const token = getToken()
   // Set the channel reference when userId changes
   useEffect(() => {
     if (userId) {
@@ -55,7 +56,16 @@ export const useWebSocket = (userId = ''): UseWebSocketReturn => {
 
       subscription.on('publication', (ctx) => {
         if (ctx.data?.content) {
+          setIsStreaming(true)
           msgRef.current += ctx.data.content
+
+          // Clear old timeout and set a new one to detect streaming end
+          if (streamingTimeoutRef.current) {
+            clearTimeout(streamingTimeoutRef.current)
+          }
+          streamingTimeoutRef.current = setTimeout(() => {
+            setIsStreaming(false)
+          }, 1000) // adjust the delay if needed
 
           setTimeout(() => {
             const msg = msgRef.current
@@ -121,6 +131,7 @@ export const useWebSocket = (userId = ''): UseWebSocketReturn => {
     messages,
     isConnected,
     setMessages,
-    isLoadingMessages
+    isLoadingMessages,
+    isStreaming
   }
 }

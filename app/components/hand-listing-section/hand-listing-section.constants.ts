@@ -12,8 +12,8 @@ export const HAND_LISTING_SECTION_HEADER_COLUMNS = [
     key: 'pl-bb'
   },
   {
-    label: 'Game Type',
-    key: 'game-type'
+    label: 'Game Features',
+    key: 'game-features'
   },
   {
     label: 'Duration',

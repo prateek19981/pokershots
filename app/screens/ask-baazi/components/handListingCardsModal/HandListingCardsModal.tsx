@@ -1,12 +1,12 @@
 import React, { useRef, useEffect, useMemo, useCallback, useState } from 'react'
-import BottomSheet, { BottomSheetBackdrop, BottomSheetView, BottomSheetFlatList } from '@gorhom/bottom-sheet'
+import BottomSheet, { BottomSheetBackdrop, BottomSheetFlatList } from '@gorhom/bottom-sheet'
 import { Text, View } from 'react-native'
 import { styles } from './handListingCards.styles'
 import { HandCard } from '../hand-card'
-import { getIsWeb, transformCardMapping } from '@poker-shots/utils'
+import { getIsWeb, getToken, transformCardMapping } from '@poker-shots/utils'
 import { useChatbotHandHistoryModalStore } from '../../../../store/chatbot-store'
 import { useInfiniteQuery } from '@tanstack/react-query'
-import { Api, ApiService, AppConfig } from '@poker-shots/services'
+import { AppConfig } from '@poker-shots/services'
 import { ListShimmerCardLoader, SortingModalButton } from '@poker-shots/components'
 import axios from 'axios'
 import { coreEnv } from '../../../../config/env.prod'
@@ -115,7 +115,7 @@ export const HandListingCardsModal: React.FC<HandListingCardsModalProps> = ({ on
     const sortingParams = getIsWeb() ? getSortingParams(filterSortingDetails.sortBy) : getSortingParams(selectedSortCategory)
     const { data: apiResponse } = await axios.get(`${coreEnv.API_BASE_URL}/v2/sensei/analyze-tag-hands`, {
       headers: {
-        Authorization: `Bearer ${getIsWeb() ? localStorage.getItem('authToken') : ApiService.getInstance().getAuthToken().split(' ')[1]}`
+        Authorization: `Bearer ${getToken()}`
       },
       params: {
         user_id: AppConfig.userId,

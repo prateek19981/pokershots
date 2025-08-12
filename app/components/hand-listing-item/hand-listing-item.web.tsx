@@ -135,9 +135,14 @@ export const HandListingItem = (props: HandListingItemProps) => {
     }
   }, [errorInHandReplayerData])
 
-  const handItemStyle = useMemo(
-    () => [styles.handItemContainer, isLast && styles.handItemContainerLast, isHovered && styles.handItemContainerHovered],
+  const handItemContainerStyle = useMemo(
+    () => [styles.handItemContainerWrapper, isLast && styles.handItemContainerLast, isHovered && styles.handItemContainerWrapperHovered],
     [isLast, isHovered]
+  )
+
+  const handItemStyle = useMemo(
+    () => [styles.handItemContainer, isHovered && styles.handItemContainerHovered],
+    [isHovered]
   )
   const boardCardsStyle = useMemo(
     () => [
@@ -221,7 +226,7 @@ export const HandListingItem = (props: HandListingItemProps) => {
     if (isTournament) return null
 
     return (
-      <View style={styles.handDataItem}>
+      <View style={styles.gameFeatures}>
         <View style={styles.GameTypeContainer}>
           {GAME_TYPE_LIST.map(renderGameTypeIcon)}
         </View>
@@ -252,7 +257,7 @@ export const HandListingItem = (props: HandListingItemProps) => {
   ), [handleBookmarkClick, tagMarkedIcon])
 
   return (
-    <View style={styles.handItemContainerWrapper}>
+    <View style={handItemContainerStyle}>
       <Pressable style={handItemStyle} onHoverIn={onHandItemHoverIn} onHoverOut={onHandItemHoverOut} onPress={onHandItemClick}>
         <CustomTouchableOpacity style={styles.handDataContainer} onPress={onHandItemClick}>
           {renderPlayerCardsSection()}

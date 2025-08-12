@@ -126,13 +126,28 @@ export const styles = StyleSheet.create({
     zIndex: 1000,
     backgroundColor: '#fff' // Use your app's background color
   },
+  SenseiHistory: {
+    position: 'absolute',
+    bottom: 0,
+    right: 0,
+    width: 350, // You can adjust width as needed
+    maxHeight: 580, // You can adjust max height as needed
+    borderRadius: 12,
+    overflow: 'hidden',
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.3,
+    shadowRadius: 6,
+    elevation: 8,
+    zIndex: 1000,
+    backgroundColor: '#fff' // Use your app's background color
+  },
   nonHoveredDesktopSensei: {
     width: 110,
     height: 56,
     // position: 'relative',
-    bottom: -68,
+    bottom: -68
     // marginRight: 5
-    backgroundColor: Device.isWeb ? palette.white : undefined
   },
   lottieViewWrapper: {
     elevation: 10,

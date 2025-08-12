@@ -10,7 +10,7 @@ export default StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    width: 207,
+    // width: 207,
     height: 36
   },
 
@@ -35,7 +35,7 @@ export default StyleSheet.create({
   optionCardContainer: {
     width: 237,
     borderRadius: 16,
-    padding: 16
+    paddingVertical: 8
   },
 
   optionCardContainerTitle: {

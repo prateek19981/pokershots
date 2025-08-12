@@ -43,7 +43,7 @@ interface HandCardProps {
     isHandTagged: boolean
     profit_loss_bb?: number
   }
-  isInBottomSheet?:  boolean
+  isInBottomSheet?: boolean
   onChatItemClick?: () => void
 }
 
@@ -82,13 +82,7 @@ export const HandCard = ({ data, onChatItemClick, isInBottomSheet }: HandCardPro
       )
     }
 
-    return (
-      <CustomImage
-        source={getImage(iconName)}
-        resizeMode="contain"
-        style={styles.AmountSectionIcon}
-      />
-    )
+    return <CustomImage source={getImage(iconName)} resizeMode="contain" style={styles.AmountSectionIcon} />
   }
 
   const HeaderComponent = (): JSX.Element | null => {
@@ -105,9 +99,7 @@ export const HandCard = ({ data, onChatItemClick, isInBottomSheet }: HandCardPro
         {splashAmount > 0 && (
           <View style={styles.SplashContainer}>
             <Text style={styles.SplashText}>{`${megaSplashDropped ? 'MEGA ' : ''}SPLASH: `}</Text>
-            <Text style={styles.SplashAmount}>
-              {convertNumberToCommasKLC(splashAmount, true, false)}
-            </Text>
+            <Text style={styles.SplashAmount}>{convertNumberToCommasKLC(splashAmount, true, false)}</Text>
           </View>
         )}
       </View>
@@ -148,18 +140,15 @@ export const HandCard = ({ data, onChatItemClick, isInBottomSheet }: HandCardPro
         </View>
 
         {/* Divider */}
-        <LinearGradient
-          colors={[colors.palette.grey06, colors.palette.grey524, colors.palette.grey06]}
-          style={styles.GradientLine}
-        />
+        <LinearGradient colors={[colors.palette.grey06, colors.palette.grey524, colors.palette.grey06]} style={styles.GradientLine} />
 
         {/* Board Cards */}
-        <View style={[styles.CardsView, (doubleBoardCards.length || tableRitCards.length) ? styles.DoubleCardsView : null]}>
-          <View style={{
-            width: tableCards.length
-              ? tableCards.length * CARD_DIMENSIONS.cardWidth
-              : 5 * CARD_DIMENSIONS.cardWidth
-          }}>
+        <View style={[styles.CardsView, doubleBoardCards.length || tableRitCards.length ? styles.DoubleCardsView : null]}>
+          <View
+            style={{
+              width: tableCards.length ? tableCards.length * CARD_DIMENSIONS.cardWidth : 5 * CARD_DIMENSIONS.cardWidth
+            }}
+          >
             <OverlapCardHolder
               cards={[tableCards, doubleBoardCards.length ? doubleBoardCards : tableRitCards]}
               cardHeight={CARD_DIMENSIONS.cardHeight}
@@ -189,14 +178,8 @@ export const HandCard = ({ data, onChatItemClick, isInBottomSheet }: HandCardPro
 
         {/* Right */}
         <View style={styles.InformationWrapper}>
-          <Text style={[styles.Information, { color: primaryColor }]}>
-            {convertNumberToCommasKLC(winLoss, true)}
-          </Text>
-          {profit_loss_bb !== undefined && (
-            <Text style={[styles.SubInformation, { color: primaryColor }]}>
-              {`(${profit_loss_bb}BB)`}
-            </Text>
-          )}
+          <Text style={[styles.Information, { color: primaryColor }]}>{convertNumberToCommasKLC(winLoss, true)}</Text>
+          {profit_loss_bb !== undefined && <Text style={[styles.SubInformation, { color: primaryColor }]}>{`(${profit_loss_bb}BB)`}</Text>}
         </View>
       </View>
     </View>
@@ -204,7 +187,7 @@ export const HandCard = ({ data, onChatItemClick, isInBottomSheet }: HandCardPro
 
   return (
     <View style={styles.doubleDeckerCardParentContainer}>
-      <View style={isInBottomSheet ? styles.fullWidth : styles.reducedWidth }>
+      <View style={isInBottomSheet ? styles.fullWidth : styles.reducedWidth}>
         <DoubleDeckerCard
           topContainerComponent={<HeaderComponent />}
           mainInfoComponent={<MainInfoComponent />}
