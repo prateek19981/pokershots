@@ -181,7 +181,13 @@ export const remoteImageMap: Record<ImageType, { uri: string } | null> = {
   bookmarked_icon: getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/session-listing-card/bookmarked.webp`),
   game_table_desktop: getRemoteSource('https://res.cloudinary.com/dwazskky2/image/upload/v1741632969/game-table-desktop_m68hk7.webp'),
   grouped_coins: getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/rival-hands-listing-card/grouped-coins.webp`),
-  session_listing_zero_profit: getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/session-listing-card/zero-profit.webp`)
+  session_listing_zero_profit: getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/session-listing-card/zero-profit.webp`),
+
+  //preflop images
+  preflop_mobile_step_1: getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/preflop-range/pre-flop-banner-step-1.webp`),
+  preflop_mobile_step_2: getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/preflop-range/pre-flop-banner-step-2.webp`),
+  preflop_mobile_step_3: getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/preflop-range/pre-flop-banner-step-3.webp`),
+  preflop_web: getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/preflop-range/pre-flop-banner-web.webp`)
 }
 
 export type RemoteImageType = keyof typeof remoteImageMap

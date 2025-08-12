@@ -56,7 +56,7 @@ export const styles = {
   },
   closeButtonPreflop: {
     marginLeft: 'auto',
-    color: palette.white,
+    color: palette.black212,
     cursor: 'pointer',
     transform: 'scale(1.5)',
     marginRight: 16
