@@ -36,7 +36,7 @@ const HandListingSection = (props: HandListingSectionProps) => {
   }, [data.length, onBookmarkClick, selectedGameType, screenName, isAnalyzedTaggedHands, isTournament])
 
   const renderColumn = useCallback((column) => (
-    <Text key={column.key} style={styles.HeaderColumn}>
+    <Text key={column.key} style={[styles.HeaderColumn, column.key === 'game-features' && styles.gameFeatures]}>
       {column.label}
     </Text>
   ), [])

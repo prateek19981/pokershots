@@ -44,11 +44,13 @@ export const styles = StyleSheet.create({
     color: colors.palette.black,
     textAlign: 'left'
   },
+  gameFeatures: {
+    flex: 1.5
+  },
   HandItemContainer: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    paddingHorizontal: 16,
     paddingVertical: 18,
     marginBottom: 0,
     backgroundColor: colors.palette.white,

@@ -12,7 +12,7 @@ export default StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    paddingHorizontal: 5,
+    paddingHorizontal: 16,
     paddingVertical: 8
   },
   handDataContainer: {
@@ -25,12 +25,18 @@ export default StyleSheet.create({
   handItemContainerLast: {
     borderBottomWidth: 0
   },
+  handItemContainerWrapperHovered: {
+    backgroundColor: colors.palette.blueF4
+  },
   handItemContainerHovered: {
     backgroundColor: colors.palette.blueF4,
     borderRadius: 8
   },
   handDataItem: {
     flex: 1
+  },
+  gameFeatures: {
+    flex: 1.5
   },
   CardsView: {
     gap: 16
