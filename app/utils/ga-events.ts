@@ -58,7 +58,11 @@ export const GA_EVENT_NAMES = {
   SENSEI_TAG_CLICKED: 'ps_sensei_tag_clicked',
   SENSEI_HANDID_CLICKED: 'ps_sensei_handId_clciked',
   POKERSHOT_APP_LOADED: 'ps_pokerShot_app_loaded',
-  POKERSHOT_APP_UNLOADED: 'ps_pokerShot_app_unloaded'
+  POKERSHOT_APP_UNLOADED: 'ps_pokerShot_app_unloaded',
+  SENSEI_HISTORY_CLICKED: 'ps_sensei_history_clicked',
+  SENSEI_HISTORY_ITEM_CLICKED: 'ps_sensei_history_item_clicked',
+  ASK_ME_ANYTHING_SEND_CLICKED: 'ps_ask_me_anything_send_clicked',
+  SENSEI_SCROLL_TOP_CLICKED: 'ps_sensei_scroll_top_clicked'
 } as const
 
 // Common screen names

@@ -5,10 +5,12 @@ import { SVGS } from '@poker-shots/assets'
 import { colors } from '@poker-shots/theme'
 import { CustomTouchableOpacity } from '@poker-shots/components'
 import { useSenseiHistoryStore } from '../../../../store/sensei-history-store'
+import { createGAEvent, GA_EVENT_NAMES } from '../../../../utils/ga-events'
 
 const HandAnalysisCard = ({ data }: any) => {
   const { setExpandHistory, setHistoryItem } = useSenseiHistoryStore()
   const handleExpand = () => {
+    createGAEvent(GA_EVENT_NAMES.SENSEI_HISTORY_ITEM_CLICKED, { screenName: 'AskBaaziHistoryScreen' })
     setExpandHistory(true)
     setHistoryItem(data)
   }

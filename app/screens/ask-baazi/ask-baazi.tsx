@@ -122,13 +122,14 @@ export const AskBaaziScreen: React.FC<Props> = ({
   const handleScroll = (event: NativeSyntheticEvent<NativeScrollEvent>) => {
     const { contentOffset, contentSize, layoutMeasurement } = event.nativeEvent
     const yOffset = Device.isWeb ? event.nativeEvent.contentOffset.y >= 100 : event.nativeEvent.contentOffset.y >= 200
-    const isAtBottom = Math.ceil(contentOffset.y + layoutMeasurement.height) >= contentSize.height
+    const isAtBottom = Math.ceil(contentOffset.y + layoutMeasurement.height) >= contentSize.height - 100
 
     if (isAtBottom) setShowScrollToTopButton(false)
     else setShowScrollToTopButton(yOffset)
   }
 
   const handleScrollToTop = () => {
+    createGAEvent(GA_EVENT_NAMES.SENSEI_SCROLL_TOP_CLICKED, { screenName: screenNameRef?.current || mobileScreenNameRef?.current })
     scrollViewRef.current?.scrollTo({ y: 0, animated: true })
   }
 
@@ -213,6 +214,7 @@ export const AskBaaziScreen: React.FC<Props> = ({
   }, [messages.length, isKeyboardVisible, i])
 
   const handleHistoryPress = () => {
+    createGAEvent(GA_EVENT_NAMES.SENSEI_HISTORY_CLICKED, { screenName: screenNameRef?.current || mobileScreenNameRef?.current })
     Device.isWeb ? setOpenDesktopSensei(true) : navigation.navigate(ScreensMap.AskBaaziHistoryScreen.name)
   }
 

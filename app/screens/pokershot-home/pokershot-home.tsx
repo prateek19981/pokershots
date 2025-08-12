@@ -1,4 +1,4 @@
-import React, { useState, useRef, FC, useMemo } from 'react'
+import React, { useState, useRef, FC, useMemo, useEffect } from 'react'
 import { View } from 'react-native'
 import { ProfileHeader, LoaderView, NetworkError } from '@poker-shots/components'
 import { getAvatarImage, getImage, SVGS } from '@poker-shots/assets'
@@ -8,10 +8,11 @@ import { useQuery } from '@tanstack/react-query'
 import { Api, AppConfig } from '@poker-shots/services'
 import { UserData } from '@poker-shots/types'
 import { PokerShotsHomeNavigator } from '../../navigation/pokershots-home-navigator/pokershots-home-navigator'
-import { getIsWeb } from '@poker-shots/utils'
+import { Device, getIsWeb } from '@poker-shots/utils'
 import OverViewHeader from '../../components/overview-header'
 import { useSharedValue } from 'react-native-reanimated'
 import { PREFERRED_GAME_TYPE, sections } from './constants'
+import { createGAEvent, GA_EVENT_NAMES } from '../../utils/ga-events'
 
 interface PokerShotsHomeProps {
   route: any
@@ -25,6 +26,12 @@ export const PokerShotHome: FC<PokerShotsHomeProps> = (props) => {
   const profileHeaderRef = useRef()
   const lastCashScrollPosition = useRef(0)
   const lastTournamentScrollPosition = useRef(0)
+
+  useEffect(() => {
+    if (!Device.isWeb) {
+      createGAEvent(GA_EVENT_NAMES.POKERSHOT_APP_LOADED, { screenName: 'PokerShotHome' })
+    }
+  }, [])
 
   const fetchUserData = async () => {
     const result = await Api.getUserInfo({})

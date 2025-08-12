@@ -5,10 +5,12 @@ import { styles } from './history-list.styles'
 import { colors } from '@poker-shots/theme'
 import { useSenseiHistoryStore } from '../../../../store/sensei-history-store'
 import { CustomTouchableOpacity } from '@poker-shots/components'
+import { createGAEvent, GA_EVENT_NAMES } from '../../../../utils/ga-events'
 
 const RegularChatCard = ({ data }: any) => {
   const { setExpandHistory, setHistoryItem } = useSenseiHistoryStore()
   const handleExpand = () => {
+    createGAEvent(GA_EVENT_NAMES.SENSEI_HISTORY_ITEM_CLICKED, { historyItemTitle: data?.question, screenName: 'AskBaaziHistoryScreen' })
     setExpandHistory(true)
     setHistoryItem(data)
   }

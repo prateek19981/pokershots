@@ -4,6 +4,7 @@ import { styles } from './ask-me-anything.styles'
 import { colors } from '@poker-shots/theme'
 import { SVGS } from '@poker-shots/assets'
 import { CustomTouchableOpacity } from '@poker-shots/components'
+import { createGAEvent, GA_EVENT_NAMES } from '../../../../utils/ga-events'
 
 interface AskMeAnythingProps {
   onAskAnything: (message: string) => void
@@ -17,6 +18,7 @@ export const AskMeAnything: FC<AskMeAnythingProps> = ({ onAskAnything }) => {
   const fillInnerColor = askInput.length === 0 ? colors.palette.greyA6A : colors.palette.white
 
   const askAnything = () => {
+    createGAEvent(GA_EVENT_NAMES.ASK_ME_ANYTHING_SEND_CLICKED, { senseiQuery: askInput, screenName: 'AskBaaziScreen' })
     const data = {
       onSelectionProps: {
         data: askInput,
