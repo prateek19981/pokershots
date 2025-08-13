@@ -1,4 +1,4 @@
-import React, { useEffect, useState, JSX, useRef } from 'react'
+import React, { useEffect, useState, JSX, useRef, useLayoutEffect } from 'react'
 import { getFocusedRouteNameFromRoute, NavigationContainer, useNavigation } from '@react-navigation/native'
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs'
 import { createNativeStackNavigator } from '@react-navigation/native-stack'
@@ -330,7 +330,8 @@ export const AppNavigator = ({
   screenNameRef = { current: '' },
   isAnalysedHandsScreen = false,
   showBackButton = true,
-  tabBarHeight
+  tabBarHeight,
+  redirectionScreen
 }) => {
   const navigation = useNavigation()
   const { showChatbot, setShowChatbot } = useChatbotStore()
@@ -347,6 +348,12 @@ export const AppNavigator = ({
       }
     }
   }, [])
+
+  useLayoutEffect(() => {
+    if (!Device.isWeb && redirectionScreen) {
+      navigation.navigate(redirectionScreen)
+    }
+  })
 
   return (
     <View style={[styles.rootContainer, Platform.OS === 'web' && styles.webContainer]}>
