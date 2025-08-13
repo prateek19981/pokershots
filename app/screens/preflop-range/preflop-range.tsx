@@ -1,6 +1,6 @@
 import React, { useRef, useCallback, useState, useEffect } from 'react'
-import { Text, View, ScrollView } from 'react-native'
-import { CustomTouchableOpacity, FilterButtonsNew, ScreenHeader } from '../../components'
+import { View, ScrollView } from 'react-native'
+import { FilterButtonsNew, ScreenHeader } from '../../components'
 import { styles } from './preflop-range.styles'
 import { create } from 'zustand'
 import { immer } from 'zustand/middleware/immer'
@@ -9,8 +9,12 @@ import { FilterStore, FILTERS, IFilterDetails, defaultFilterDetails } from './pr
 import WebHeader from '../../components/web-header'
 import { getIsWeb } from '@poker-shots/utils'
 import { createGAEvent, GA_EVENT_NAMES, GA_FILTER_NAME, GA_SCREEN_NAMES } from '../../utils/ga-events'
-import { SVGS } from '@poker-shots/assets'
-import { PreflopGuideModal } from './components/preflop-guide-modal'
+import PreflopImageCarousel from '../../components/preflop-image-carousel/preflop-image-carousel'
+import { PreflopWebBanner } from '../../components/preflop-web-banner'
+import { PreflopComparisionCard } from '../../components/preflop-comparision-card'
+import { Api, AppConfig } from '@poker-shots/services'
+import { getHeadingText, getPreflopPayload } from './preflop-range.utils'
+import { PREFLOP_HEADER_TITLE } from './preflop-range.constants'
 
 const useFilterStore = create<FilterStore>()(
   immer((set) => ({
@@ -30,9 +34,24 @@ const useFilterStore = create<FilterStore>()(
 
 export const PreflopRange = () => {
   const [isModalVisible, setIsModalVisible] = useState(false)
+  const [comparisonData, setComparisonData] = useState<any>(null)
   const preflopModal = useRef<PreflopModalRef>(null)
   const { filterDetails, applyFilter } = useFilterStore()
-  const [showGuide, setShowGuide] = useState(false)
+
+  const isWeb = getIsWeb()
+  const showCarousel = filterDetails.filterShowAll
+
+  const fetchPreflopModalData = useCallback(async () => {
+    const payload = getPreflopPayload(filterDetails)
+    const res = await Api.getPreflopModalData(payload)
+    const { msg } = res
+    setComparisonData(msg)
+  }, [filterDetails])
+
+  useEffect(() => {
+    if (showCarousel) return
+    fetchPreflopModalData()
+  }, [showCarousel, fetchPreflopModalData])
 
   const onItemPress = useCallback((firstCard: string, secondCard: string, cardType: string, position: string) => {
     window?.updateIsInSidebarBackdrop?.(true)
@@ -49,13 +68,25 @@ export const PreflopRange = () => {
     setIsModalVisible(false) // Update state when modal is hidden
   }, [])
 
-  useEffect(() => {
-    window?.updateIsInSidebarBackdrop?.(showGuide)
-  }, [showGuide])
+  const renderImageBanner = useCallback(() => {
+    if (!isWeb) {
+      return <PreflopImageCarousel />
+    }
+    return <PreflopWebBanner />
+  }, [])
+
+  const moreDetailsClick = useCallback(() => {
+    const headingTxt = getHeadingText(filterDetails)
+    const payload = getPreflopPayload(filterDetails)
+    const { first_card, second_card, card_type } = payload || {}
+    preflopModal.current?.show(first_card, second_card, card_type, 'ALL', headingTxt)
+  }, [filterDetails])
+
+  const renderComparisionCard = useCallback(() => <PreflopComparisionCard comparisonData={comparisonData} onMoreDetailsClick={moreDetailsClick} />, [comparisonData, moreDetailsClick])
 
   return (
     <View style={styles.Container}>
-      {getIsWeb() ? <WebHeader title={'Preflop Hand Guide'} /> : <ScreenHeader title={'Preflop Hand Guide'} />}
+      {isWeb ? <WebHeader title={PREFLOP_HEADER_TITLE} /> : <ScreenHeader title={PREFLOP_HEADER_TITLE} />}
       <View style={styles.FilterContainer}>
         <FilterButtonsNew
           applyFilter={applyFilter}
@@ -66,12 +97,8 @@ export const PreflopRange = () => {
           showViewAll={false}
         />
       </View>
-      <View style={styles.TagTextContainer}>
-        <Text style={styles.TagText}>{'Preflop Ranges for Cash Games'}</Text>
-        <CustomTouchableOpacity onPress={() => setShowGuide(true)}>
-          <SVGS.GuideIcon />
-        </CustomTouchableOpacity>
-      </View>
+      {showCarousel && renderImageBanner()}
+      {!showCarousel && renderComparisionCard()}
       <ScrollView
         horizontal={true}
         showsHorizontalScrollIndicator={false}
@@ -83,7 +110,6 @@ export const PreflopRange = () => {
       </ScrollView>
 
       <PreflopRangeModal ref={preflopModal} onHide={onModalHide} />
-      <PreflopGuideModal showGuide={showGuide} setShowGuide={setShowGuide} />
     </View>
   )
 }

@@ -89,6 +89,9 @@ export const PreflopRangeModal = forwardRef(({ onHide }: { onHide?: () => void }
   const [preflopRangeData, setPreflopRangeData] = useState<PreflopRangeData>(null)
   const modalRef = useRef<SwipeModalRef>(null)
   const { filterDetails, applyFilter } = useFilterStore()
+  const headingText = preflopRangeData?.headingText || `${preflopRangeData?.firstCard}-${preflopRangeData?.secondCard}${
+    preflopRangeData?.cardType ? `-${preflopRangeData.cardType}` : ''
+  }`
 
   useEffect(() => {
     if (!isVisible) return
@@ -119,9 +122,9 @@ export const PreflopRangeModal = forwardRef(({ onHide }: { onHide?: () => void }
     onHide?.()
   }
 
-  const show = async (firstCard: string, secondCard: string, cardType: string, position: string): Promise<void> => {
+  const show = async (firstCard: string, secondCard: string, cardType: string, position: string, headingTxt?: string): Promise<void> => {
     try {
-      setPreflopRangeData((prevState) => ({ ...prevState, firstCard, secondCard, cardType, position }))
+      setPreflopRangeData((prevState) => ({ ...prevState, firstCard, secondCard, cardType, position, headingText: headingTxt }))
       const data = await fetchPreflopModalData(firstCard, secondCard, cardType, position)
       const { userCards, top10PlayersCards } = data?.msg ?? {}
       setPreflopRangeData((prevState) => ({ ...prevState, userCards, top10PlayersCards }))
@@ -145,9 +148,7 @@ export const PreflopRangeModal = forwardRef(({ onHide }: { onHide?: () => void }
       containerStyle={styles.ModalContainer}
     >
       <View style={styles.HeaderContainer}>
-        <Text style={styles.HeaderText}>{`${preflopRangeData?.firstCard}-${preflopRangeData?.secondCard}${
-          preflopRangeData?.cardType ? `-${preflopRangeData.cardType}` : ''
-        }`}</Text>
+        <Text style={styles.HeaderText}>{headingText}</Text>
       </View>
       <View style={styles.Container}>
         <ScrollView style={styles.FilterContainer} horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.Padding}>

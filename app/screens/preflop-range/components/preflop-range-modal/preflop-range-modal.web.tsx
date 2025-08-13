@@ -95,11 +95,15 @@ export const PreflopRangeModal = forwardRef(( { onHide }: { onHide?: () => void 
       first_card: firstCard,
       second_card: secondCard,
       card_type: cardType,
-      position: position ?? getDefaultPosition()
+      position: position ?? getDefaultPosition(),
+      filter: 'TOP_20'
     }
     const res = await Api.getPreflopModalData(payload)
     return res
   }
+
+  const modalTitle = preflopRangeData?.headingText || `${preflopRangeData?.firstCard}-${preflopRangeData?.secondCard}${preflopRangeData?.cardType ? `-${preflopRangeData.cardType}` : ''}`
+
   const hide = (): void => {
     modalRef.current?.hide()
     setIsVisible(false) // Update visibility state
@@ -108,9 +112,9 @@ export const PreflopRangeModal = forwardRef(( { onHide }: { onHide?: () => void 
     }, 0)
     onHide?.()
   }
-  const show = async (firstCard: string, secondCard: string, cardType: string, position: string): Promise<void> => {
+  const show = async (firstCard: string, secondCard: string, cardType: string, position: string, headingTxt?: string): Promise<void> => {
     try {
-      setPreflopRangeData((prevState) => ({ ...prevState, firstCard, secondCard, cardType, position }))
+      setPreflopRangeData((prevState) => ({ ...prevState, firstCard, secondCard, cardType, position, headingText: headingTxt }))
       const data = await fetchPreflopModalData(firstCard, secondCard, cardType, position)
       const { userCards, top10PlayersCards } = data?.msg ?? {}
       setPreflopRangeData((prevState) => ({ ...prevState, userCards, top10PlayersCards }))
@@ -123,9 +127,7 @@ export const PreflopRangeModal = forwardRef(( { onHide }: { onHide?: () => void 
   useImperativeHandle(ref, () => ({ show, hide, isVisible }))
   return (
     <WebModal
-      title={`${preflopRangeData?.firstCard}-${preflopRangeData?.secondCard}${
-        preflopRangeData?.cardType ? `-${preflopRangeData.cardType}` : ''
-      }`}
+      title={modalTitle}
       isOpen={isVisible}
       onClose={hide}
       customModalOverlay={styles.CustomModalOverlay}

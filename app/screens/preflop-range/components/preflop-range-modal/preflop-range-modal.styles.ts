@@ -12,12 +12,15 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   HeaderContainer: {
-    backgroundColor: colors.palette.blue04,
-    alignItems: 'center',
-    justifyContent: 'center',
+    backgroundColor: colors.palette.white,
+    alignItems: 'flex-start',
+    justifyContent: 'flex-start',
     borderTopLeftRadius: 20,
     borderTopRightRadius: 20,
-    paddingVertical: 9
+    paddingVertical: 12,
+    paddingHorizontal: 16,
+    borderBottomWidth: 1,
+    borderBottomColor: colors.palette.greyF2
   } as ViewStyle,
 
   ContainerWeb: {
@@ -26,9 +29,10 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   HeaderText: {
-    fontSize: 14,
+    fontSize: 16,
     fontFamily: fonts.semibold,
-    color: colors.palette.white
+    color: colors.palette.black212,
+    fontWeight: '500'
   } as TextStyle,
 
   Container: {
@@ -144,19 +148,20 @@ export const styles = StyleSheet.create({
     fontSize: 10
   },
   customheaderWebStyles: {
-    backgroundColor: colors.palette.blue04,
-    justifyContent: 'center',
+    backgroundColor: colors.palette.white,
+    justifyContent: 'flex-start',
     paddingTop: 9,
     paddingBottom: 4
 
   },
   customHeaderTitleStyles: {
-    color: colors.palette.white,
-    marginLeft: 'auto',
+    color: colors.palette.black212,
+    marginLeft: 16,
     height: 32,
     display: 'flex',
     alignItems: 'center',
-    fontSize: 16
+    fontSize: 16,
+    fontWeight: '500'
   }
 
 })
