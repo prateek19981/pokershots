@@ -1,9 +1,9 @@
 import { colors } from '@poker-shots/theme'
 import { StyleSheet, Dimensions } from 'react-native'
 
-const { width } = Dimensions.get('window')
+const { width, height } = Dimensions.get('window')
 const imageWidth = width - 32
-const imageHeight = 175
+const imageHeight = height * 0.23
 
 export const styles = StyleSheet.create({
   container: {
