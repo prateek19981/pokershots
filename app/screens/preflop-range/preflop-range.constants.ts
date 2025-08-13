@@ -12,3 +12,6 @@ export const PREFLOP_COMPARISON_TABLE_COLUMNS = [
     title: 'Win Amount'
   }
 ]
+
+export const PREFLOP_GUIDE_TITLE = 'How to use Preflop hand guide?'
+export const PREFLOP_HEADER_TITLE = 'Preflop Hand Guide'

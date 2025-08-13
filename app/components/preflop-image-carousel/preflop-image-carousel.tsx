@@ -1,9 +1,10 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react'
 import { Dimensions, FlatList, Text, View, TouchableOpacity, NativeSyntheticEvent, NativeScrollEvent } from 'react-native'
 import { CustomImage } from '../custom-image'
-import { AUTO_SCROLL_INTERVAL, DUMMY_ARRAY, PREFLOP_IMAGE_CAROUSEL_DATA } from './preflop-image-constants'
+import { AUTO_SCROLL_INTERVAL, AUTO_SCROLL_START_DELAY, DUMMY_ARRAY, PREFLOP_IMAGE_CAROUSEL_DATA } from './preflop-image-constants'
 import { styles } from './preflop-image-carousel.styles'
 import { getImage } from '@poker-shots/assets'
+import { PREFLOP_GUIDE_TITLE } from '../../screens/preflop-range/preflop-range.constants'
 
 const { width } = Dimensions.get('window')
 const imageWidth = width - 32
@@ -13,6 +14,7 @@ const PreflopImageCarousel = () => {
   const flatListRef = useRef<FlatList>(null)
   const autoScrollTimerRef = useRef<ReturnType<typeof setInterval> | null>(null)
   const currentStepRef = useRef(0)
+  const imageCount = PREFLOP_IMAGE_CAROUSEL_DATA.length
 
   const stopAutoScroll = useCallback(() => {
     if (autoScrollTimerRef.current) {
@@ -24,10 +26,10 @@ const PreflopImageCarousel = () => {
   const startAutoScroll = useCallback(() => {
     stopAutoScroll()
     autoScrollTimerRef.current = setInterval(() => {
-      const nextStep = (currentStepRef.current + 1) % 3
+      const nextStep = (currentStepRef.current + 1) % imageCount
       currentStepRef.current = nextStep
       setActiveIndex(nextStep)
-      const currentScrollIndex = Math.floor(currentStepRef.current / 3) * 3 + nextStep
+      const currentScrollIndex = Math.floor(currentStepRef.current / imageCount) * imageCount + nextStep
       flatListRef.current?.scrollToIndex({
         index: currentScrollIndex,
         animated: true
@@ -37,17 +39,10 @@ const PreflopImageCarousel = () => {
 
   const restartAutoScroll = useCallback(() => {
     stopAutoScroll()
-    setTimeout(() => startAutoScroll(), 1000)
+    setTimeout(() => startAutoScroll(), AUTO_SCROLL_START_DELAY)
   }, [startAutoScroll, stopAutoScroll])
 
   useEffect(() => {
-    setTimeout(() => {
-      flatListRef.current?.scrollToIndex({
-        index: 0,
-        animated: false
-      })
-    }, 0)
-
     startAutoScroll()
     return () => {
       stopAutoScroll()
@@ -58,12 +53,10 @@ const PreflopImageCarousel = () => {
     setActiveIndex(stepIndex)
     currentStepRef.current = stepIndex
     const scrollIndex = stepIndex
-
     flatListRef.current?.scrollToIndex({
       index: scrollIndex,
       animated: true
     })
-
     restartAutoScroll()
   }, [restartAutoScroll])
 
@@ -103,7 +96,7 @@ const PreflopImageCarousel = () => {
 
   const onScrollEnd = (e: NativeSyntheticEvent<NativeScrollEvent>) => {
     const scrollIndex = Math.round(e.nativeEvent.contentOffset.x / imageWidth)
-    const stepIndex = scrollIndex % 3
+    const stepIndex = scrollIndex % imageCount
     setActiveIndex(stepIndex)
     currentStepRef.current = stepIndex
     restartAutoScroll()
@@ -111,7 +104,7 @@ const PreflopImageCarousel = () => {
 
   return (
     <View style={styles.container}>
-      <Text style={styles.guideTitle}>How to use Preflop hand guide?</Text>
+      <Text style={styles.guideTitle}>{PREFLOP_GUIDE_TITLE}</Text>
       <View style={styles.carouselContainer}>
         <FlatList
           ref={flatListRef}

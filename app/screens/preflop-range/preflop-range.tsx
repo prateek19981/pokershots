@@ -14,6 +14,7 @@ import { PreflopWebBanner } from '../../components/preflop-web-banner'
 import { PreflopComparisionCard } from '../../components/preflop-comparision-card'
 import { Api, AppConfig } from '@poker-shots/services'
 import { getHeadingText, getPreflopPayload } from './preflop-range.utils'
+import { PREFLOP_HEADER_TITLE } from './preflop-range.constants'
 
 const useFilterStore = create<FilterStore>()(
   immer((set) => ({
@@ -85,7 +86,7 @@ export const PreflopRange = () => {
 
   return (
     <View style={styles.Container}>
-      {isWeb ? <WebHeader title={'Preflop Hand Guide'} /> : <ScreenHeader title={'Preflop Hand Guide'} />}
+      {isWeb ? <WebHeader title={PREFLOP_HEADER_TITLE} /> : <ScreenHeader title={PREFLOP_HEADER_TITLE} />}
       <View style={styles.FilterContainer}>
         <FilterButtonsNew
           applyFilter={applyFilter}

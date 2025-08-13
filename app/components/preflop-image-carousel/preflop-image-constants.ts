@@ -42,3 +42,4 @@ export const DUMMY_ARRAY = Array.from({ length: 21 }, (_, index) => ({
 }))
 
 export const AUTO_SCROLL_INTERVAL = 3000
+export const AUTO_SCROLL_START_DELAY = 1000
