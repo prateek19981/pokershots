@@ -35,7 +35,7 @@ export interface ScreenHeaderProps extends HeaderProps {
 
 const DefaultStatusBarProps: StatusBarProps = {
   animated: false,
-  hidden: false,
+  hidden: true,
   barStyle: 'light-content',
   translucent: true,
   networkActivityIndicatorVisible: true,
