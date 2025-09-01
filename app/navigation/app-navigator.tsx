@@ -1,4 +1,4 @@
-import React, { useEffect, useState, JSX, useRef, useLayoutEffect } from 'react'
+import React, { useEffect, useState, JSX, useRef } from 'react'
 import { getFocusedRouteNameFromRoute, NavigationContainer, useNavigation } from '@react-navigation/native'
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs'
 import { createNativeStackNavigator } from '@react-navigation/native-stack'
@@ -25,6 +25,7 @@ import { createNavigationContainerRef } from '@react-navigation/native'
 import { fetchUserData, getTokenExpiryTime } from './app-navigator.helpers'
 import { AskBaaziHistory } from '@poker-shots/screens'
 import { useSenseiHistoryStore } from '../store/sensei-history-store'
+import { FilterFooter } from '../components/custom-filter-footer/custom-filter-footer'
 
 // Bottom Tab Navigator
 const Tab = createBottomTabNavigator()
@@ -59,6 +60,7 @@ const tabBarButton = (props) => (
     style={[styles.tabBarItemStyle, props.accessibilityState?.selected ? styles.activeTab : styles.inactiveTab]}
   />
 )
+
 export const FloatingHelpButton = ({ marginBottom = 0, screenName = '', setShowChatbotHandInfo, handInfo = false, screenNameRef }) => {
   const navigation = useNavigation()
   const { showChatbot, setShowChatbot } = useChatbotStore()
@@ -121,13 +123,10 @@ export const FloatingHelpButton = ({ marginBottom = 0, screenName = '', setShowC
 const EmptyComponent = () => null
 
 const TabNavigator = (props) => {
-  const { screenNameRef, showBackButton, tabBarHeight } = props.route?.params || {}
+  const { screenNameRef, showBackButton, tabBarHeight, footerHeight } = props.route?.params || {}
   const { showMoreFilterModal, setShowMoreFilterModal } = useFilterStore()
   const { showChatbot, setShowChatbot } = useChatbotStore()
-  const marginBottom = {
-    bottom: 34
-  }
-
+  
   const [currentTab, setCurrentTab] = useState('PokerShotHome')
   const navigation = useNavigation()
 
@@ -164,6 +163,14 @@ const TabNavigator = (props) => {
 
   const shouldShowSensai = currentTab === 'PokerShotHome' || currentTab === 'More'
   const isRedirectedFromFooter = !showBackButton
+  
+  // Check if current tab should show footer
+  const shouldShowFooter = currentTab !== 'PokerShotHome'
+  
+  // Adjust margin based on footer visibility
+  const marginBottom = {
+    bottom: shouldShowFooter ? (footerHeight || 0) + 34 : 34
+  }
 
   return (
     <>
@@ -173,7 +180,12 @@ const TabNavigator = (props) => {
           tabBarActiveTintColor: palette.blue04,
           tabBarInactiveTintColor: palette.white,
           tabBarLabelStyle: styles.tabBarLabelStyle,
-          tabBarStyle: [{ ...styles.tabBarStyle }, isRedirectedFromFooter && { marginBottom: tabBarHeight + 16 }],
+          tabBarStyle: [
+            { ...styles.tabBarStyle }, 
+            isRedirectedFromFooter && { 
+              marginBottom: (tabBarHeight || 0) + (shouldShowFooter ? (footerHeight || 0) : 0) + 16 
+            }
+          ],
           tabBarIconStyle: styles.tabBarIcon,
           tabBarButton,
           headerShown: false
@@ -182,7 +194,7 @@ const TabNavigator = (props) => {
         <Tab.Screen
           name={ScreensMap.PokerShotHome.name}
           component={ScreensMap.PokerShotHome.component}
-          initialParams={{ screenNameRef, showBackButton }}
+          initialParams={{ screenNameRef, showBackButton, footerHeight }}
           listeners={{
             tabPress: () => {
               createGAEvent(GA_EVENT_NAMES.BOTTOM_NAVIGATION_ITEM_CLICKED, { value: ScreensMap.PokerShotHome.name })
@@ -194,7 +206,7 @@ const TabNavigator = (props) => {
           name={ScreensMap.InsightsScreen.name}
           component={ScreensMap.InsightsScreen.component}
           options={{ tabBarStyle: styles.TabBarRemovalStyle }}
-          initialParams={{ screenNameRef }}
+          initialParams={{ screenNameRef, footerHeight }}
           listeners={{
             tabPress: () => {
               createGAEvent(GA_EVENT_NAMES.BOTTOM_NAVIGATION_ITEM_CLICKED, { value: ScreensMap.InsightsScreen.name })
@@ -205,7 +217,7 @@ const TabNavigator = (props) => {
         <Tab.Screen
           name="More"
           component={EmptyComponent}
-          initialParams={{ screenNameRef }}
+          initialParams={{ screenNameRef, footerHeight }}
           options={{
             tabBarButton: (props) => (
               <>
@@ -235,7 +247,9 @@ const TabNavigator = (props) => {
       </Tab.Navigator>
       {shouldShowSensai && (
         <FloatingHelpButton
-          marginBottom={isRedirectedFromFooter ? { marginBottom: tabBarHeight + 16 } : marginBottom}
+          marginBottom={isRedirectedFromFooter ? { 
+            marginBottom: (tabBarHeight || 0) + (shouldShowFooter ? (footerHeight || 0) : 0) + 16 
+          } : marginBottom}
           screenName={currentTab}
           screenNameRef={screenNameRef}
         />
@@ -253,73 +267,103 @@ const queryClient = new QueryClient({
   }
 })
 
-export const getPokerShotStack = (PokerStack, screenNameRef = { current: '' }, showBackButton = true): JSX.Element => {
+export const getPokerShotStack = (PokerStack, screenNameRef = { current: '' }, showBackButton = true, footerHeight = 0): JSX.Element => {
   useEffect(() => {
     // use below function to call functions needed on the main app loading
     fetchUserData()
   }, [])
 
-  // console.log('isAnalysedHandsScreen', isAnalysedHandsScreen)
-  // console.log('Result', getIsWeb() && isAnalysedHandsScreen)
-
   return (
     <>
-      {/* {((getIsWeb() && isAnalysedHandsScreen) || (!getIsWeb() && !isAnalysedHandsScreen)) && ( */}
-      {/* <PokerStack.Screen
-          name={ScreensMap.AnalyseTaggedHandsScreen.name}
-          component={ScreensMap.AnalyseTaggedHandsScreen.component}
-          initialParams={{ screenNameRef }}
-        /> */}
-      {/* )} */}
-
       {getIsWeb() && (
         <PokerStack.Screen
           name={ScreensMap.PokerShotHome.name}
           component={ScreensMap.PokerShotHome.component}
-          initialParams={{ screenNameRef, showBackButton }}
+          initialParams={{ screenNameRef, showBackButton, footerHeight }}
         />
       )}
 
-      <PokerStack.Screen name={ScreensMap.EvChartsScreen.name} component={ScreensMap.EvChartsScreen.component} />
-      <PokerStack.Screen name={ScreensMap.ChartsScreen.name} component={ScreensMap.ChartsScreen.component} />
+      <PokerStack.Screen 
+        name={ScreensMap.EvChartsScreen.name} 
+        component={ScreensMap.EvChartsScreen.component}
+        initialParams={{ footerHeight }}
+      />
+      <PokerStack.Screen 
+        name={ScreensMap.ChartsScreen.name} 
+        component={ScreensMap.ChartsScreen.component}
+        initialParams={{ footerHeight }}
+      />
       <PokerStack.Screen
         name={ScreensMap.GameSessions.name}
         component={ScreensMap.GameSessions.component}
-        initialParams={{ screenNameRef }}
+        initialParams={{ screenNameRef, footerHeight }}
       />
-      <PokerStack.Screen name={ScreensMap.FAQScreen.name} component={ScreensMap.FAQScreen.component} initialParams={{ screenNameRef }} />
+      <PokerStack.Screen 
+        name={ScreensMap.FAQScreen.name} 
+        component={ScreensMap.FAQScreen.component} 
+        initialParams={{ screenNameRef, footerHeight }} 
+      />
       <PokerStack.Screen
         name={ScreensMap.PreflopRange.name}
         component={ScreensMap.PreflopRange.component}
         options={{ headerShown: false }}
+        initialParams={{ footerHeight }}
       />
-      <PokerStack.Screen name={ScreensMap.SearchAndCompare.name} component={ScreensMap.SearchAndCompare.component} />
-      <PokerStack.Screen name={ScreensMap.GameCareerMobile.name} component={ScreensMap.GameCareerMobile.component} />
-      <PokerStack.Screen name={ScreensMap.EditDeleteTags.name} component={ScreensMap.EditDeleteTags.component} />
-      <PokerStack.Screen name={ScreensMap.InsightsScreen.name} component={ScreensMap.InsightsScreen.component} />
+      <PokerStack.Screen 
+        name={ScreensMap.SearchAndCompare.name} 
+        component={ScreensMap.SearchAndCompare.component}
+        initialParams={{ footerHeight }}
+      />
+      <PokerStack.Screen 
+        name={ScreensMap.GameCareerMobile.name} 
+        component={ScreensMap.GameCareerMobile.component}
+        initialParams={{ footerHeight }}
+      />
+      <PokerStack.Screen 
+        name={ScreensMap.EditDeleteTags.name} 
+        component={ScreensMap.EditDeleteTags.component}
+        initialParams={{ footerHeight }}
+      />
+      <PokerStack.Screen 
+        name={ScreensMap.InsightsScreen.name} 
+        component={ScreensMap.InsightsScreen.component}
+        initialParams={{ footerHeight }}
+      />
       <PokerStack.Screen
         name={ScreensMap.SessionDetails.name}
         component={ScreensMap.SessionDetails.component}
-        initialParams={{ screenNameRef }}
+        initialParams={{ screenNameRef, footerHeight }}
       />
-      <PokerStack.Screen name={ScreensMap.HandInfoScreen.name} component={ScreensMap.HandInfoScreen.component} />
+      <PokerStack.Screen 
+        name={ScreensMap.HandInfoScreen.name} 
+        component={ScreensMap.HandInfoScreen.component}
+        initialParams={{ footerHeight }}
+      />
       <PokerStack.Screen
         name={ScreensMap.AnalyseTaggedHandsScreen.name}
         component={ScreensMap.AnalyseTaggedHandsScreen.component}
-        initialParams={{ screenNameRef }}
+        initialParams={{ screenNameRef, footerHeight }}
       />
       <PokerStack.Screen
         name={ScreensMap.AskBaaziScreen.name}
         component={ScreensMap.AskBaaziScreen.component}
-        initialParams={{ screenNameRef }}
+        initialParams={{ screenNameRef, footerHeight }}
       />
       <PokerStack.Screen
         name={ScreensMap.AskBaaziHistoryScreen.name}
         component={ScreensMap.AskBaaziHistoryScreen.component}
-        initialParams={{ screenNameRef }}
+        initialParams={{ screenNameRef, footerHeight }}
       />
-      <PokerStack.Screen name={ScreensMap.OddsCalculator.name} component={ScreensMap.OddsCalculator.component} />
-      <PokerStack.Screen name={ScreensMap.FullScreenChart.name} component={ScreensMap.FullScreenChart.component} />
+      <PokerStack.Screen 
+        name={ScreensMap.OddsCalculator.name} 
+        component={ScreensMap.OddsCalculator.component}
+        initialParams={{ footerHeight }}
+      />
+      <PokerStack.Screen 
+        name={ScreensMap.FullScreenChart.name} 
+        component={ScreensMap.FullScreenChart.component}
+        initialParams={{ footerHeight }}
+      />
     </>
   )
 }
@@ -331,12 +375,13 @@ export const AppNavigator = ({
   isAnalysedHandsScreen = false,
   showBackButton = true,
   tabBarHeight,
-  redirectionScreen
+  footerHeight = 60 // Default footer height
 }) => {
   const navigation = useNavigation()
   const { showChatbot, setShowChatbot } = useChatbotStore()
   const { openDesktopSensei } = useSenseiHistoryStore()
   const [screenName, setScreenName] = useState('')
+  const [currentScreenName, setCurrentScreenName] = useState('PokerShotHome')
 
   useEffect(() => {
     if (Device.isWeb) {
@@ -344,46 +389,84 @@ export const AppNavigator = ({
       const screenNameFromUrl = params.get('screenName') || ''
       if (screenNameFromUrl) {
         setScreenName(screenNameFromUrl)
+        setCurrentScreenName(screenNameFromUrl)
         navigation.navigate(screenNameFromUrl)
       }
     }
   }, [])
 
-  useLayoutEffect(() => {
-    if (!Device.isWeb && redirectionScreen) {
-      navigation.navigate(redirectionScreen)
-    }
-  })
+  useEffect(() => {
+    const unsubscribe = navigation.addListener('state', (e) => {
+      try {
+        const state = e.data.state
+        if (state && state.routes) {
+          const currentRoute = state.routes[state.index]
+          if (currentRoute) {
+            // For mobile: check if we're in tab navigator and get the focused tab
+            if (currentRoute.name === 'PokerShotMain' && currentRoute.state) {
+              const tabRoute = currentRoute.state.routes[currentRoute.state.index]
+              setCurrentScreenName(tabRoute.name)
+            } else {
+              // For web: direct stack navigation
+              setCurrentScreenName(currentRoute.name)
+            }
+          }
+        }
+      } catch (error) {
+        console.log('Navigation state error:', error)
+      }
+    })
+
+    return unsubscribe
+  }, [navigation])
+
+  // Check if current screen should show footer
+  // Exclude PokerShotHome for both web and mobile
+  const shouldShowFooter = currentScreenName !== 'PokerShotHome' && currentScreenName !== 'AskBaaziScreen'
 
   return (
     <View style={[styles.rootContainer, Platform.OS === 'web' && styles.webContainer]}>
-      <View style={styles.mainContainer}>
+      <View style={[styles.mainContainer, shouldShowFooter && { paddingBottom: footerHeight }]}>
         {Platform.OS === 'web' && <Sidebar screenNameRef={screenNameRef} isAnalysedHandsScreen={isAnalysedHandsScreen} />}
 
         {Platform.OS === 'web' && !showChatbot && showSensei && (
-          <View style={{ position: 'absolute', bottom: 100, right: 20, zIndex: 9999 }}>
+          <View style={{ 
+            position: 'absolute', 
+            bottom: shouldShowFooter ? 100 + footerHeight : 100, 
+            right: 20, 
+            zIndex: 9999 
+          }}>
             <FloatingHelpButton screenNameRef={screenNameRef} />
           </View>
         )}
 
         {Device.isWeb && showChatbot && (
-          <View style={styles.Chatbot}>
+          <View style={[styles.Chatbot, shouldShowFooter && { bottom: footerHeight }]}>
             {openDesktopSensei ? <AskBaaziHistory /> : <AskBaaziScreen setShowChatbot={setShowChatbot} screenNameRef={screenNameRef} />}
           </View>
         )}
 
-        <DateRangeSelector />
         <Stack.Navigator
           screenOptions={{ headerShown: false }}
           initialRouteName={isAnalysedHandsScreen ? ScreensMap.AnalyseTaggedHandsScreen.name : ScreensMap.PokerShotHome.name}
         >
           {Platform.OS !== 'web' && (
-            <Stack.Screen name="PokerShotMain" component={TabNavigator} initialParams={{ screenNameRef, showBackButton, tabBarHeight }} />
+            <Stack.Screen 
+              name="PokerShotMain" 
+              component={TabNavigator} 
+              initialParams={{ screenNameRef, showBackButton, tabBarHeight, footerHeight }} 
+            />
           )}
-          {initPokerStack && getPokerShotStack(Stack, screenNameRef, showBackButton)}
+          {initPokerStack && getPokerShotStack(Stack, screenNameRef, showBackButton, footerHeight)}
         </Stack.Navigator>
         {Platform.OS !== 'web' && <MoreInfoModal />}
       </View>
+      
+      {/* Conditional Persistent Footer - Only show if not on PokerShotHome */}
+      {shouldShowFooter && <FilterFooter/>}
+      
+      {/* Original DateRangeSelector for modal functionality */}
+      <DateRangeSelector />
     </View>
   )
 }
@@ -393,8 +476,10 @@ export const RootRoutes = () => {
   const [appLoaded, setAppLoaded] = useState(false)
   const [showSensei, setShowSensei] = useState(true)
   const screenNameRef = useRef('')
+  const footerHeight = 60 // Define your footer height
 
   useFonts(fontSources)
+  
   const handleStateChange = (state) => {
     if (
       state.routes[state.index].name === 'AnalyseTaggedHandsScreen' ||
@@ -407,23 +492,17 @@ export const RootRoutes = () => {
       setShowSensei(true)
     }
   }
+  
   let refreshTimeoutId: number
-
   let currentAuthToken = ''
 
   const scheduleTokenRefresh = (token: string) => {
     if (Device.isWeb) {
-      // For testing: Set delay to 2 minutes (120000 ms)
-      // const delay = 120000
-
-      // Get the token's expiry time (in ms)
       const expirationTime = getTokenExpiryTime(token)
-
       const currentTime = Date.now()
       const buffer = 2000 // 2 seconds buffer after expiry
       let delay = expirationTime - currentTime + buffer
 
-      // If the delay is negative, it means the token is already expired or about to expire.
       if (delay < 0) {
         delay = 0
       }
@@ -441,7 +520,6 @@ export const RootRoutes = () => {
       const handleMessage = async (event: MessageEvent) => {
         if (event?.data?.type === 'AUTH_TOKEN') {
           const newToken = event.data.authToken
-          // setAuthToken(newToken)
           await AppConfig.init({ authToken: newToken })
           scheduleTokenRefresh(newToken)
         }
@@ -457,7 +535,6 @@ export const RootRoutes = () => {
     if (Device.isWeb) {
       const params = new URLSearchParams(window.location.search)
       currentAuthToken = params.get('authToken') || ''
-      // setAuthToken(currentAuthToken)
       scheduleTokenRefresh(currentAuthToken)
       localStorage.setItem('authToken', currentAuthToken)
     }
@@ -476,6 +553,7 @@ export const RootRoutes = () => {
       initialise()
     }
   }, [])
+  
   const isAnalysedHandsScreen =
     Device.isWeb && (window.location.href.includes('AnalyseTaggedHandsScreen') || window.location.href.includes('analyse-tagged-hands'))
 
@@ -496,6 +574,7 @@ export const RootRoutes = () => {
                 initPokerStack
                 showBackButton
                 tabBarHeight
+                footerHeight={footerHeight}
                 showSensei={showSensei}
                 screenNameRef={screenNameRef}
                 isAnalysedHandsScreen={isAnalysedHandsScreen}
